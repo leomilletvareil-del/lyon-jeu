@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_pages.py", line 26, in <module>
+    a = sys.argv[1:]; lot(int(a[1])) if a[0] == 'lot' else prepare(a[1], a[2], [q for q in a[3:] if re.fullmatch(r'-?\d+,-?\d+', q)])
+                      ~~~^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_pages.py", line 15, in lot
+    RAW = os.environ.setdefault('LYON_RAW', '/tmp/raw/'); EQ = RAW + 'eq_devantures/'; os.environ.update(LYON_FERME='1', LYON_RESEAUX=EQ + 'outils/', OMP_NUM_THREADS='1'); os.environ.setdefault('LYON_COEURS', str(os.cpu_count() or 4)); os.makedirs(EQ + 'robes', exist_ok=True); os.makedirs(R + '/sortie', exist_ok=True); subprocess.run('cat "$K"/pages.tar.gz.* | tar xz -C "$C"', shell=True, check=True, env=dict(os.environ, K=R + '/kit', C=RAW)); import cv2; cv2.setNumThreads(1); from habille import habille; C = json.load(open(R + '/tools/ferme/commande_pages.json')); L = next(l for l in C['lots'] if l['n'] == n)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/habille.py", line 7, in <module>
+    from rattache import portes_sures
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/rattache.py", line 5, in <module>
+    from registre import *
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/registre.py", line 8, in <module>
+    from sources import *
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/sources.py", line 10, in <module>
+    from pyproj import Transformer
+ModuleNotFoundError: No module named 'pyproj'
