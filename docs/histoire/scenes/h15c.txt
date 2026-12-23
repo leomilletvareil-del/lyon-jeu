@@ -1,0 +1,80 @@
+@ h15c « Le Gros Caillou : préparatifs » — Un ruban le lundi à neuf heures, ou une grue le dimanche à vingt-deux heures. Selon la mise en scène choisie.
+
+# ---------- A : l'arrêté ----------
+== a_ruban | Lundi 23 novembre, neuf heures, place Sathonay. Fine sort de son sac un ruban tricolore, deux poteaux de file d'attente et un micro qui n'est branché à rien.
+1 zef : Y viendra jamais.
+2 fine : C'est un homme qui a inauguré le même banc deux fois.
+3 zef : Et on inaugure quoi ?
+4 fine (regarde autour d'elle : un trottoir, un platane, un trottoir) : Ça.
+
+== a_appel [tel:clappier] | Le téléphone. Il décroche à la première sonnerie.
+5 clappier : Clappier, Perspectives, j'écoute.
+6 zef : Monsieur l'adjoint ? On n'attend plus que vous.
+7 clappier : Pour ?
+8 zef : Le ruban.
+9 clappier (un bruit de chaise, de porte, d'escalier) : Ne coupez RIEN !
+
+== a_discours | Une minute plus tard. Il arrive en courant, les ciseaux déjà ouverts.
+10 clappier : Mes chers amis ! Quel symbole !
+11 zef (bas) : Y sait même pas ce que c'est.
+12 fine (bas) : Applaudis.
+13 clappier : Car ce que nous ouvrons aujourd'hui, ce n'est pas un simple…
+53 clappier (il regarde le trottoir) : …un simple…
+14 clappier : C'est un entre-deux !
+15 clappier : On me dit : « Monsieur l'adjoint, à quoi ça sert ? » Je réponds : enfin une question !
+16 clappier (il coupe ; le ruban tombe ; derrière, un trottoir) : Voilà. …Quelle sobriété.
+17 fine (lui tend un grand registre) : Le livre d'or, monsieur l'adjoint. Page douze. Et page treize.
+18 clappier (signe sans lire) : Avec élan.
+19 zef : Et un petit coup de tampon ? Pour les anciens.
+20 clappier (le tire de sa poche intérieure) : Toujours sur moi !
+
+== a_papier | Il est reparti en saluant un platane. Fine souffle sur l'encre.
+21 fine : « Arrêté portant déplacement temporaire d'un caillou. »
+22 zef : T'as écrit « un caillou » ?
+23 fine : Je n'aime pas mentir.
+
+# ---------- B : la grue ----------
+== b_gardien | Dimanche 22 novembre, vingt-deux heures. La fourrière, quai Fulchiron. La même guérite, le même gardien, le même sandwich.
+24 passant~Le gardien : …Vous aviez pas perdu une tante, vous ?
+25 zef : Si.
+26 passant~Le gardien : Et là ?
+
+== b_oncle | Il a dit : son mari, de chagrin.
+27 zef : Son mari. De chagrin.
+28 passant~Le gardien : Et vous venez chercher… une grue ?
+29 zef : C'était un homme fort.
+30 passant~Le gardien (il ôte sa casquette) : Au fond à droite. Mes condoléances au châssis.
+
+== b_erreur | Il a dit : ce n'était pas elle.
+31 zef : C'était pas elle, finalement.
+32 passant~Le gardien : Vous avez enterré qui ?
+33 zef : On cherche. C'est pour ça, la grue.
+34 passant~Le gardien (longtemps) : …Au fond à droite. Je veux pas savoir la fin.
+
+== b_franc | Il a dit : une grue.
+35 zef : Je viens voler une grue.
+36 passant~Le gardien : …
+37 passant~Le gardien (il pose le sandwich) : Vingt-deux ans que je suis là. Vous êtes le premier qui dit bonjour ET pourquoi.
+38 passant~Le gardien : Au fond à droite. Je ferme l'œil gauche. C'est le bon.
+
+== b_route [route] | Une grue de seize tonnes, la nuit, dans une ville faite pour des charrettes. Fine au téléphone.
+39 fine : Tu fais quelle hauteur ?
+40 zef : Quatre mètres vingt.
+41 fine : Le pont fait quatre mètres.
+42 zef : …Lequel ?
+43 fine : Celui qui arrive.
+44 zef : Ah ! …Ah non, ça va. J'ai baissé la tête.
+45 fine : Joseph.
+46 zef : Ça marche, hein. Je sais pas pourquoi, ça marche.
+
+== b_garee | Le plateau, une rue sans lumière. Il coupe le moteur. Une fenêtre s'éclaire, s'éteint.
+47 zef : Voilà. Personne va remarquer.
+48 fine : C'est une grue, Joseph.
+49 zef : Y a des grues partout. C'est Lyon.
+
+== echec_grue [variantes] | La grue ne lèvera plus rien.
+50 zef : Je l'ai un peu… raccourcie.
+51 fine : C'était un engin de levage. C'est devenu un banc.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+52 basile : Préparatifs : achevés. Un adjoint a inauguré un trottoir, ou un gardien a fermé un œil. Le secrétaire n'était pas là. Il aurait aimé.

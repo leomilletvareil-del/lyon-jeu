@@ -98,12 +98,12 @@ export class Aide {
   // ---------- se déplacer
   /** ° va la voiture : jusqu'au lieu, garé */
   *roule(ref, texte, o = {}) { yield* this.m.va(this.pt(typeof ref === 'string' && !ref.includes('@') && !ref.includes(':') ? ref + '@auto' : ref), { rayon: 12, texte, ...o }); }
-  /** un trajet en voiture qui raconte quelque chose. cause : bavardage ; coupe : une fois la conversation finie et ces secondes passées, le reste se fait dans un fondu ; sinon le joueur peut l'écourter (E) */
-  *trajet(ref, texte, { cause = null, fil = null, coupe = 0, titre = '', heure, avec = null, apres = 2.5, ecart: gap = 0.9, reste = 5, ...o } = {}) {
-    const m = this.m, j = this.jeu, J = this.J, p = this.pt(typeof ref === 'string' && !ref.includes('@') ? ref + '@auto' : ref); if (this.rapide) { if (texte) m.ligne = texte; return; }
+  /** un trajet en voiture qui raconte quelque chose. cause : bavardage ; une fois la conversation finie, le joueur peut l'écourter (E, sauf passe: false) ; coupe : dans le prologue et pour les essais, au bout de ces secondes, le reste se fait tout seul dans un fondu */
+  *trajet(ref, texte, { cause = null, fil = null, coupe = 0, titre = '', heure, avec = null, apres = 2.5, ecart: gap = 0.9, reste = 5, passe = true, ...o } = {}) {
+    const m = this.m, j = this.jeu, J = this.J, force = coupe && (this.f === 'h00' || m.P.muet || j.faux), p = this.pt(typeof ref === 'string' && !ref.includes('@') ? ref + '@auto' : ref); if (this.rapide) { if (texte) m.ligne = texte; return; }
     const f = fil || (cause ? this.cause(cause, { apres, ecart: gap, avec }) : null); let t = 0, saute = false; const libre = () => (!f || f.fini) && ecart(p, J) > 320 && J.vehicule && !(j.police?.etoiles > 0) && !j.sceneActive;
-    const inv = j.invites.point({ x: J.x, z: J.z, r: 1e7, voiture: true, priorite: 3, texte: 'Passer le trajet', si: () => !J.pied && t > 12 && j.V.vitesse > 4 && libre(), action: () => (saute = true) }), otes = () => inv.retire(); m.defait.push(otes);
-    const va = m.va(p, { rayon: 12, texte, ...o }); while (!va.next().done) { t += m.dt; if ((saute || (coupe && t > coupe)) && libre()) { m.P.but(null); yield* m.promesse(j.ui.fondu(titre, async () => { const de = { x: J.x, z: J.z }; if (heure !== undefined) j.regleHeure(heure, 0); await j.tp(p.x, p.z, p.cap || 0); j.cam.saut = true; await this.charge(de); }, 0.6)); break; } yield; } otes(); if (texte) m.ligne = texte; if (f) yield* this.finit(fil ? this.bavarde : f, reste);
+    const inv = j.invites.point({ x: J.x, z: J.z, r: 1e7, voiture: true, priorite: 3, texte: 'Passer le trajet', si: () => passe && !J.pied && t > 12 && j.V.vitesse > 4 && libre(), action: () => (saute = true) }), otes = () => inv.retire(); m.defait.push(otes);
+    const va = m.va(p, { rayon: 12, texte, ...o }); while (!va.next().done) { t += m.dt; if ((saute || (force && t > coupe)) && libre()) { m.P.but(null); yield* m.promesse(j.ui.fondu(titre, async () => { const de = { x: J.x, z: J.z }; if (heure !== undefined) j.regleHeure(heure, 0); await j.tp(p.x, p.z, p.cap || 0); j.cam.saut = true; await this.charge(de); }, 0.6)); break; } yield; } otes(); if (texte) m.ligne = texte; if (f) yield* this.finit(fil ? this.bavarde : f, reste);
   }
   *marche(ref, texte, o = {}) { yield* this.m.va(this.pt(ref), { pied: true, libre: true, rayon: 2.6, texte, ...o }); }
   /** joue une suite, mais l'abandonne (rend null) dès que fini() est vrai */

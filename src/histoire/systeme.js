@@ -23,16 +23,23 @@ export async function creer(jeu) {
   amb = await facultatif('ambiance', async () => (await import('./ambiance.js')).creer(jeu, D));
   texs = await facultatif('téléphone', async () => (await import('./telephone.js')).creer(jeu, D));
 
+  const rue = await facultatif('rue', async () => (await import('./rue.js')).creer(jeu));
   const ant = await facultatif('antenne', async () => (await import('./antenne.js')).creer(jeu));
 
   // on a tué un des leurs, ils s'en souviennent (hors mission : l'histoire règle ses comptes elle-même)
   abo('mort', (e) => { const c = e.cible?.camp; if (!CLANS[c] || jeu.partie.m || (e.de !== jeu.J.entite && e.coup?.de !== jeu.J.entite)) return; H.relation(c, -9, 'mort'); });
   abo('touche', (e) => { if (e.nom === 'personnage' && e.bas) { D.roue(); e.annule = true; } });
-  const H = (jeu.histoire = { distribution: D, antenne: ant, disque, cleDe, get avance() { const S = jeu.save.done; return Object.keys(S).filter((k) => /^h\d\d/.test(k)).sort(); }, replique: (g, o) => amb?.replique(g, o) || null, messagerie: () => texs?.messagerie() || [], appli: (c) => texs?.appli(c) || [], astuce: () => texs?.astuce() || '', apprend: (c, n) => comp?.apprend(c, n), cris: (a) => amb?.cris(a) || null,
+  const H = (jeu.histoire = { distribution: D, antenne: ant, rue, disque, cleDe, get avance() { const S = jeu.save.done; return Object.keys(S).filter((k) => /^h\d\d/.test(k)).sort(); }, replique: (g, o) => amb?.replique(g, o) || null, messagerie: () => texs?.messagerie() || [], appli: (c) => texs?.appli(c) || [], astuce: () => texs?.astuce() || '', apprend: (c, n) => comp?.apprend(c, n), cris: (a) => amb?.cris(a) || null,
     clans: CLANS, clan: clanA, membre, vehiculeDe, relation: (c, d = 0, r) => { const v = relation(jeu.save, c, d, r); if (d) jeu.bus.emet('relation', { clan: c, valeur: v, delta: d, humeur: HUMEUR(v), raison: r }); return v; }, humeur: (c) => HUMEUR(relation(jeu.save, c)) });
   // messages et appels un peu après la mission, quand tout est calme
   const suite = (etat.suite ||= []); H.apres = (f, b, s = 20) => { suite.push({ f, b, t: s }); }; const libre = () => !jeu.partie.m && !jeu.sceneActive && !jeu.figeUi && !(jeu.police?.etoiles > 0) && !jeu.J.entite.mort && !jeu.dialogues.occupe;
   const livre = ({ f, b }) => { const B = bloc(f, b); if (!B) return; if (B.genre === 'sms') { B.l.forEach((r, i) => setTimeout(() => { const p = PERSONNAGES[r.qui] || {}; jeu.ui.message(p.nom || r.qui, r.texte, p.couleur || '#5a6272'); jeu.bus.emet('sms', { qui: r.qui, nom: p.nom, texte: r.texte, cle: r.cle }); }, i * 1500)); return; } const n = PERSONNAGES[B.avec]?.nom || ''; jeu.ui.enLigne?.(n.split(',')[0]); jeu.son?.('tel'); jeu.bus.emet('appel', { qui: B.avec, nom: n, actif: true }); let d = null; for (const r of B.l) { const p = PERSONNAGES[r.qui] || {}; d = jeu.dialogues.dis({ cle: r.qui, nom: r.nom || p.nom, couleur: p.couleur, voix: r.qui }, r.texte, { cle: r.cle }); } H.ligne = d; };
+  // le Gros Caillou sur son socle : posé quand on approche ; o = {} (le vrai), { faux, nez } ou { sans: true } (on est en train de le voler)
+  let roc = null, tR = 0; H.monument = (o) => { etat.roc = o || {}; if (roc) { roc.retire(); if (roc.socle) jeu.scene.remove(roc.socle); roc = null; } tR = 0; };
+  const monument = async (dt) => {
+    if ((tR -= dt) > 0 || jeu.M?.monuments?.gros_caillou) return; tR = 0.5; const J = jeu.J, W = jeu.W, d = Math.hypot(J.x - 187.4, J.z + 1868.1), o = etat.roc || {}; if (d > 520) { if (roc) { roc.retire(); if (roc.socle) jeu.scene.remove(roc.socle); roc = null; } return; } if (d > 430) return; if (!roc) { tR = 9; try { const C = await import('./caillou.js'); roc = C.esplanade(jeu, o); if (o.sans) roc.montre(false); } catch (e) { console.error('[histoire] caillou', e.stack || e); return; } tR = 0.5; }
+    if (d < 120 && !o.sans && Array.isArray(W.poteaux) && !W.poteaux.some((q) => q.cle === 'gros_caillou')) try { W.obstacles?.ajoute?.(187.4, -1868.1, 187.4, -1868.1, W.poteaux.length); W.poteaux.push({ x: 187.4, z: -1868.1, r: 1.75, leger: false, cle: 'gros_caillou', o: {}, y: null, h: 3.6, matiere: 'pierre', quoi: 'mobilier' }); } catch { /* sans obstacles */ }
+  };
   // l'horloge du jeu montre le jour : chaque mission a le sien, sans jamais reculer dans le calendrier
   H.jour = (d) => { const k = (((d - jeu.jourSemaine) % 7) + 7) % 7; if (d === undefined || !k || !Number.isFinite(k)) return; jeu.jour += k; jeu.bus.emet('jour', { j: jeu.jour }); }; abo('mission', (e) => { if (e.etat === 'debut') H.jour(JOURS[e.id]); }, -5);
   // une mission en appelle parfois une autre dans le même souffle
@@ -49,10 +56,10 @@ export async function creer(jeu) {
     /** photographies et essais : amène le jeu à une réplique d'une mission (essai.js) */
     essai: async (id, n, o) => (await import('./essai.js')).essai(jeu, id, n, o),
     maj(dt) { if (H.debut > 0 && !jeu.figeUi && !jeu.pause && (H.debut -= dt) <= 0) { H.debut = 0; if (!jeu.partie.m) jeu.partie.lance('h00'); } if (enchaine && !jeu.partie.m && !jeu.sceneActive && (enchaine.t -= dt) <= 0) { const q = enchaine.id; enchaine = null; if (!jeu.save.done[q]) jeu.partie.lance(q); }
-      if (H.ligne?.fini) { H.ligne = null; jeu.ui.enLigne?.(null); jeu.bus.emet('appel', { actif: false }); } if (suite.length && !enchaine && libre()) { suite[0].t -= dt; if (suite[0].t <= 0) livre(suite.shift()); } departs(); comp?.maj(dt); amb?.maj(dt); texs?.maj?.(dt); ant?.maj(dt); },
+      if (H.ligne?.fini) { H.ligne = null; jeu.ui.enLigne?.(null); jeu.bus.emet('appel', { actif: false }); } if (suite.length && !enchaine && libre()) { suite[0].t -= dt; if (suite[0].t <= 0) livre(suite.shift()); } departs(); comp?.maj(dt); amb?.maj(dt); texs?.maj?.(dt); ant?.maj(dt); rue?.maj(dt); if (typeof document !== 'undefined') monument(dt); },
     ambiance() {},
     sauve: () => ({ ...etat, distribution: D.sauve(), telephone: texs?.sauve?.(), ambiance: amb?.sauve?.(), antenne: ant?.sauve() }),
     charge(o) { etat = { version: 1 }; D.charge(o.distribution); texs?.charge?.(o.telephone); amb?.charge?.(o.ambiance); ant?.charge(o.antenne); },
-    dispose() { for (const f of defaits) f(); comp?.dispose?.(); amb?.dispose?.(); ant?.dispose(); },
+    dispose() { for (const f of defaits) f(); comp?.dispose?.(); amb?.dispose?.(); ant?.dispose(); rue?.dispose(); },
   };
 }

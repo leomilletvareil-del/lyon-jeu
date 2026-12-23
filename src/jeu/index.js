@@ -14,6 +14,7 @@ import { Son } from './son/index.js';
 import { NOMS_CAMERAS } from './camera.js';
 import { STATIONS } from './son/radio.js';
 import { fenetreCodes } from './codes.js';
+import { allege, rends } from './regime.js';
 import CREDITS from 'credits:jeu';
 
 { const s = document.createElement('style'); s.textContent = STYLE; document.head.append(s); }
@@ -68,10 +69,11 @@ async function demarre() {
   try {
     await new Promise((r) => setTimeout(r, 40)); let R; try { R = await creerRendu({ canvas, niveau: N, ...(ultra ? { ultra } : {}), ambiance: 'apresmidi', base: '', mobile: mobile && N === 'legere' }); if (R.cadence) R.cadence.cible = 1 / (reglages.cadence || 60); } catch (e) { throw new Error('l’affichage 3D (WebGL 2) n’a pas pu démarrer sur cet appareil. ' + e.message); }
     const choix = {}; for (const n of (P0.get('secours') || '').split(',').filter(Boolean)) choix[n] = 'secours'; for (const n of (P0.get('sans') || '').split(',').filter(Boolean)) choix[n] = false;
-    jeu = await creerJeu({ R, base: '', niveau: N, mobile: mobile && N === 'legere', prologue: PRO, ouvrier, save, ecrit: () => garde('lyon-sauvegarde', save), etape, choix, reglages, ville: P0.has('ville'), limite: P0.has('attente') ? +P0.get('attente') * 1000 : undefined, assemble: (j) => { jeu = j; assemble(); } }); netteteR(); etape('Les façades autour de toi', 0.93); ajuste(); if (PRO) { jeu.regleAmbiance('nuit', 0); jeu.regleHeure(20.66, 0); } else if (save.heure !== undefined) jeu.regleHeure(save.heure, 0); else jeu.regleAmbiance('apresmidi', 0); jeu.pas(1 / 60); await jeu.force(jeu.J); etape('Premier regard', 0.98); await R.precompile?.().catch(() => {}); jeu.pas(1 / 60); jeu.rend(); await new Promise((r) => setTimeout(r, 30));
+    jeu = await creerJeu({ R, base: '', niveau: N, mobile: mobile && N === 'legere', prologue: PRO, ouvrier, save, ecrit: () => garde('lyon-sauvegarde', save), etape, choix, reglages, ville: P0.has('ville'), limite: P0.has('attente') ? +P0.get('attente') * 1000 : undefined, assemble: (j) => { jeu = j; assemble(); } }); netteteR(); etape('Les façades autour de toi', 0.93); ajuste(); if (PRO) { jeu.regleAmbiance('nuit', 0); jeu.regleHeure(20.66, 0); } else if (save.heure !== undefined) jeu.regleHeure(save.heure, 0); else jeu.regleAmbiance('apresmidi', 0); jeu.pas(1 / 60); await jeu.force(jeu.J); etape('Premier regard', 0.98); await R.precompile?.().catch(() => {}); if (jeu.mobile) await allege(R); jeu.pas(1 / 60); jeu.rend(); await new Promise((r) => setTimeout(r, 30));
   } catch (e) { console.error(e); clearInterval(ta); txt.textContent = 'Le jeu n’a pas pu démarrer : ' + e.message; ast.textContent = 'Essaie la qualité « Légère » dans les réglages, ou un autre navigateur.'; $('#boutons').hidden = false; demarre.fait = false; return; }
-  clearInterval(ta); veille(); etape('C’est parti', 1); accueil.classList.add('fini'); setTimeout(() => accueil.remove(), 1000); ath.montre(true); if (!PRO) entree(); dernier = performance.now(); if (!P0.has('arret')) requestAnimationFrame(image); window.__pret = true; accueille();
+  if (jeu.mobile) for (const s of [2, 20, 90]) setTimeout(() => { try { rends(R_()); } catch (e) { console.warn('[régime]', e.message); } }, s * 1000); clearInterval(ta); veille(); if (son.ac) son.lance().catch((e) => console.error('[son]', e.stack || e)); etape('C’est parti', 1); accueil.classList.add('fini'); setTimeout(() => accueil.remove(), 1000); ath.montre(true); if (!PRO) entree(); dernier = performance.now(); if (!P0.has('arret')) requestAnimationFrame(image); window.__pret = true; accueille();
 }
+const R_ = () => jeu.R;
 /** premiers conseils, une fois la première scène finie ; au doigt ou au clavier selon l'appareil */
 function accueille() {
   let dit = false; const doigts = tactile?.oui, une = () => { if (dit || jeu.partie.m?.def.id === 'h00') return; dit = true; if (doigts && innerHeight > innerWidth) ath.toast('Tourne ton téléphone : la ville est plus large.', 6); ath.toast(doigts ? (reprise ? 'Content de te revoir. Le téléphone, en haut à droite, ouvre tout le reste.' : 'Pouce gauche : avancer et tourner. Pouce droit : glisser pour regarder. Le téléphone, en haut, ouvre le reste.') : reprise ? 'Content de te revoir. T : téléphone, J : missions.' : 'Bienvenue à Lyon. T : téléphone, J : missions, E : descendre de voiture.', 8); };

@@ -10,7 +10,7 @@ const mats = 'pierre_doree pierre_grise enduit enduit_vieux beton brique moellon
 const R = readdirSync(pub('ville/relief')).map((f) => /^r_(-?\d+_-?\d+)\.pk$/.exec(f)?.[1]).filter(Boolean), lieux = JSON.parse(readFileSync(pub('assets/interieurs/lieux.json'))).lieux;
 export const { F, tuiles } = essai;
 await F.regle({ lettres: ml, mt, deco: { r: md.rect, h: md.hauteurs, rideau: md.rideau, cannage: md.cannage }, pieces: Object.fromEntries(mi.noms.map((n, i) => [n, i])), ville: 'http://x/ville/', reliefs: R, places: 'http://x/assets/boutiques/places.pk', horaires: 'http://x/assets/boutiques/horaires.pk', lieux: lieux.filter((l) => l.devanture), lueurs: false });
-export async function charge(s) { const p = pk(`ville/facades/s_${s}.pk`), L = []; for (const k in p.index) if (k.startsWith('t_')) { const gz = p.brut(k); L.push(...(await F.tuile({ secteur: s, gz }))[0]); } return L; }
+export async function charge(s) { const p = pk(`ville/facades/s_${s}.pk`), L = [], rv = `ville/devantures/d_${s}.pk`; if (existsSync(pub(rv)) && !process.env.SANS_RELEVE) await F.releve({ gz: pk(rv).brut('lots') }); for (const k in p.index) if (k.startsWith('t_')) { const gz = p.brut(k); L.push(...(await F.tuile({ secteur: s, gz }))[0]); } return L; }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const S = process.argv[2]?.split(',') || readdirSync(pub('ville/facades')).map((f) => /^s_(-?\d+_-?\d+)\.pk$/.exec(f)?.[1]).filter(Boolean), det = +(process.argv[3] || 2);
   for (const s of S) {

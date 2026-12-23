@@ -156,10 +156,14 @@ def points(x, z, vis, F, REFS, maxi=900):
     P, c, w, fa, g = [np.concatenate(q) for q in zip(*T)]
     if len(P) > maxi: o = np.random.default_rng(1).choice(len(P), maxi, replace=False, p=w / w.sum()); P, c, w, fa, g = P[o], c[o], np.ones(maxi, np.float32), fa[o], g[o]
     return np.float64(P), c.astype(np.int64), np.float32(w), fa, g
-def candidats(im, x, z, cap, sol, pts, tt, libre, haut=2.35, garde=6, pente=None):
+def candidats(im, x, z, cap, sol, pts, tt, libre, haut=2.35, garde=6, pente=None, avant=None):
     """[(note, pose)] : meilleures poses, cherchées dans toute la rue à moins de 7 m de la position annoncée"""
-    P, c, w = pts[:3]; T, st = tt; C = ciel(im); Es = contours(im, (6., 2.6, 1.3)); X, Z_, d, r = libre; tg, ro = (pente or aplomb(im))[:2]; phi = np.radians(np.arange(-9., 9.1, 1.5)); g = np.array([haut - .3, haut + .2]); n = len(X)
-    k, a, b = [q.ravel() for q in np.meshgrid(np.arange(n), phi, g, indexing='ij')]; k = k.astype(int); pos = np.c_[X[k], sol + b, Z_[k], cap + a, np.full(len(k), tg), np.full(len(k), ro)]; s = _note(pos, P, c, w, Es[0], C, T, st, .30) - .010 * (r[k] / 2.5) ** 2 - .010 * (np.degrees(a) / 5) ** 2
+    P, c, w = pts[:3]; T, st = tt; C = ciel(im); Es = contours(im, (6., 2.6, 1.3)); X, Z_, d, r = libre; tg, ro = (pente or aplomb(im))[:2]; phi = np.radians(np.arange(-9., 9.1, 1.5)); g = np.array([haut - .3, haut + .2])
+    if avant is not None:                                      # l'image d'avant est recalée : même décalage à peu de chose près
+        dx, dz, dc, h = avant; a_ = np.arange(-1.6, 1.61, .4); X, Z_ = [q.ravel() for q in np.meshgrid(x + dx + a_, z + dz + a_)]; r = np.hypot(X - x - dx, Z_ - z - dz); phi = dc + np.radians(np.arange(-3.6, 3.7, 1.2)); g = np.array([h - .1, h + .1]); r = r * 2; cap0 = dc
+    else: cap0 = 0.
+    n = len(X)
+    k, a, b = [q.ravel() for q in np.meshgrid(np.arange(n), phi, g, indexing='ij')]; k = k.astype(int); pos = np.c_[X[k], sol + b, Z_[k], cap + a, np.full(len(k), tg), np.full(len(k), ro)]; s = _note(pos, P, c, w, Es[0], C, T, st, .30) - .010 * (r[k] / 2.5) ** 2 - .010 * (np.degrees(a - cap0) / 5) ** 2
     o = np.argsort(-s); choix = []
     for i in o[:900]:
         if all(math.hypot(pos[i, 0] - pos[j, 0], pos[i, 2] - pos[j, 2]) > 1.1 or abs(a[i] - a[j]) > .07 for j in choix): choix.append(i)

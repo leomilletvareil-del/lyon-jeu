@@ -39,7 +39,7 @@ const T = {
       S.json.set(nom, pk.brut(nom)); const im = (await pk.json(nom)).im.map(lisse), [, i, j] = nom.split('_').map(Number), m = (i & 3) >> 1 | j & 2; tuiles.push([nom, im]);
       im.forEach((b, k) => { S.ou.set(n + k, [nom, k]); }); if (!S.m.has(m)) S.m.set(m, []); S.m.get(m).push([nom, im, n]); n += im.length;
     }
-    raccords(tuiles.flatMap(([, im]) => im.flatMap((b) => b.f))); if (!S.nlo) S.pk = null;
+    raccords(tuiles.flatMap(([, im]) => im)); if (!S.nlo) S.pk = null;
     return [{ n, nlo: S.nlo, morceaux: [...S.m.keys()] }];
   },
   /** image lointaine numéro k ; la dernière servie, le paquet n'est plus gardé */
@@ -52,7 +52,7 @@ const T = {
   prendProche(d) { const S = secteurs.get(d.cle); if (S) S.px = new Paquet(d.buf); return [{}]; },
   async pageProche(d) { const S = secteurs.get(d.cle); if (!S?.px?.a('px_' + d.k)) throw new Error(`page proche ${d.cle}/${d.k} absente`); const L = await page(S.px, 'px_' + d.k, d.page); return [{ L }, L.map((a) => a.buffer)]; },
   oublieProche(d) { const S = secteurs.get(d.cle); if (S) S.px = null; return [{}]; },
-  async immeuble(d) { const S = secteurs.get(d.cle), [t, i] = S.ou.get(d.idx - S.idx0), b = (await tuile(S, t))[i], x = S.x.get(d.idx); b.f.forEach((f, k) => { f._x = x[k]; }); const sign = signature(b, d.niv, d.oeil); if (sign === d.sign) return [{ pareil: true }]; const r = immeuble(b, d.idx, d.niv, { cote, lo: S.lo, px: d.px, boutiques, noel, oeil: d.oeil }); r.sign = sign; return [r, [...tampons(r.mur), ...tampons(r.vitre), ...(r.vitres ? [r.vitres.buffer] : [])]]; },
+  async immeuble(d) { const S = secteurs.get(d.cle), [t, i] = S.ou.get(d.idx - S.idx0), b = (await tuile(S, t))[i], x = S.x.get(d.idx); b.f.forEach((f, k) => { f._x = x[k]; }); const sign = signature(b, d.niv, d.oeil); if (sign === d.sign) return [{ pareil: true }]; const r = immeuble(b, d.idx, d.niv, { cote, lo: S.lo, px: d.px, boutiques, noel, leger, oeil: d.oeil }); r.sign = sign; return [r, [...tampons(r.mur), ...tampons(r.vitre), ...(r.vitres ? [r.vitres.buffer] : [])]]; },
   ferme(d) { secteurs.delete(d.cle); for (const k of [...lus.keys()]) if (k.startsWith(d.cle + '/')) lus.delete(k); return [{}]; },
   async horizon(d) { return horizon(new Paquet(d.buf), d); },
   bilan() { return [{ secteurs: secteurs.size, tuiles: lus.size, proches: [...secteurs.values()].filter((s) => s.px).length }]; },

@@ -1,0 +1,98 @@
+@ h15a « Le Gros Caillou : repérages » — Dimanche 22 novembre, 15 h, grand vent. Zef et Fine. L'esplanade, puis le Théâtre de la Ficelle.
+
+== banc | L'esplanade du Gros Caillou. Le même banc que l'autre soir. Fine a posé les deux bandes de soie sur ses genoux, bord à bord. Le vent essaie de les prendre.
+1 fine : Le fil d'or sort de chez ta mère, il monte, il fait le tour du plateau. Et là, il entre quelque part.
+2 zef : Où ?
+3 fine (tend le doigt, sans lever les yeux) : Là-dessous.
+4 zef : …C'est le Gros Caillou.
+5 fine : Oui.
+6 zef : Fine. C'est LE Gros Caillou.
+7 fine : J'ai lu la plaque.
+8 zef : Tu te rends pas compte. C'est comme si tu me disais que la porte est sous ma mère.
+9 fine (sort le trousseau, retourne une clé) : « La douzième. Sous ce qui ne bouge pas. »
+
+== edmond | Un monsieur s'est assis à l'autre bout du banc. Manteau camel, gants. Il ouvre un parapluie. Il ne pleut pas.
+10 edmond : Il conviendrait que vous ne vous retournassiez pas.
+11 zef : Bonjour, Edmond.
+12 edmond : Madame souhaiterait un caillou.
+13 fine : Elle en a déjà un à chaque doigt.
+14 edmond : Celui-ci. Madame aura quatre-vingts ans au printemps. Elle aimerait le voir de son lit. Et surtout que la Croix-Rousse ne le vît plus.
+15 zef : Elle veut VOLER le Gros Caillou ?
+16 edmond : Madame ne vole pas, monsieur. Elle reçoit.
+17 edmond : Quatre cent mille.
+18 zef (compte sur ses doigts) : Ça fait combien, au kilo ?
+19 edmond : Vingt euros. Le prix du saint-marcellin.
+20 edmond (se lève, laisse le parapluie sur le banc) : Il pleuvra à dix-sept heures.
+
+== idee | Ils regardent le rocher. Des gens le photographient sans bien savoir pourquoi.
+21 fine : Il nous faut ce qu'il y a dessous. Elle veut ce qu'il y a dessus.
+22 zef : On peut pas, Fine. C'est pas un tableau. Les gens, demain matin, y vont se lever, y aura un trou.
+23 fine : Sauf si l'on en remet un.
+24 zef : Un quoi ?
+25 fine : Un autre. Il me faut ses mesures. Et quelque chose à côté, pour l'échelle.
+
+== basile | Basile Mermet est arrivé en courant. Il s'est plié en deux. Il cherche son air dans ses poches.
+26 basile : Vous m'avez… convoqué ?
+27 zef : On a besoin de toi pour l'échelle.
+28 basile : J'ai pas… d'échelle.
+29 zef : C'est toi, l'échelle.
+30 basile (se colle au rocher, les bras écartés) : Un mètre soixante-douze. Soixante-dix si je respire mal.
+
+== photos [variantes] | Entre deux photos. Il ne faut pas bouger.
+31 basile : On dit que c'est le cœur d'un huissier. Il avait mis une famille dehors, en plein hiver. Son cœur est tombé par terre, et il a dû le pousser toute sa vie.
+32 basile : Il vient des Alpes. À pied. Avec un glacier.
+33 basile : Je respire, ou vous préférez sans ?
+34 basile : Je crois qu'il me pousse.
+
+== claudius | Un très grand vieil homme, une écharpe, un marteau de géologue à la ceinture. Il pose la main sur la pierre, comme on flatte un cheval.
+35 claudius (très lentement) : Vous le… mesurez.
+36 zef : C'est pour un album.
+37 claudius : Il a… cent quarante mille ans.
+38 claudius : Il n'aime pas… la photo.
+39 fine : Vous venez souvent ?
+40 claudius : Le matin. Et le reste… du temps.
+41 claudius : Il bouge. On me croit pas. Un millimètre… par an.
+42 zef : Et y va où ?
+43 claudius (il réfléchit comme pousse une montagne) : Chez lui.
+
+== theatre | Au Théâtre de la Ficelle. Sur la scène, une maquette de l'esplanade, un banc, et une noix à la place du rocher.
+44 aime : On ne vole pas une chose que tout le monde voit. On la remplace pendant que tout le monde regarde ailleurs. C'est mon métier, depuis quarante ans.
+45 zef : Vous avez déjà fait des rochers ?
+46 aime : J'ai fait entrer une montagne par une porte de deux mètres. Elle a eu trois rappels.
+47 fine (pose les photographies) : Quatre mètres sur trois.
+48 zef : Vingt tonnes.
+49 aime : Le mien en pèsera onze.
+50 zef : Onze tonnes ?
+51 aime : Kilos.
+
+== approches | Il déplace la noix du bout d'une baguette.
+52 aime : Deux mises en scène. La première, en plein jour : quatre barrières, deux gilets, un arrêté. Personne ne regarde un homme en gilet orange. On en fait le tour.
+53 aime : La seconde, à trois heures du matin : une grue, et l'on court.
+54 zef : Moi, j'aime bien quand on court.
+55 fine : Moi, j'aime bien quand il y a un papier.
+
+== faux | Il ouvre le petit carnet. La distribution.
+56 aime : Le double. Je peux m'en charger. Douze pour cent, et le vrai s'y tromperait.
+57 hippolyte~Gnafron (la marionnette jaillit du castelet) : QUATRE pour cent ! Et ça ressemblera à un caillou !
+58 aime : Hippolyte travaille en papier mâché.
+59 hippolyte~Gnafron : En papier mâché D'AUTEUR !
+
+== levage | Il tourne la page.
+60 aime : La grue. Mademoiselle Ravat en a une. Quinze pour cent, et elle ne vous adressera pas la parole : c'est compris dans le prix.
+61 aime : Ou monsieur Chanay. Six pour cent. Il croit que nous mettons le rocher à l'abri de Valfleury. Il a fait voter la chose.
+62 zef : Et ça a donné quoi ?
+63 aime : Dix-sept pour. Une abstention. Le rocher.
+
+== fin | Il range la noix dans la poche de son gilet.
+64 aime : Nous jouons demain. Et personne ne prononce le mot.
+65 zef : Quel mot ?
+66 aime : Celui qui tient les rideaux.
+67 fine : « Corde » ?
+68 aime (il touche du bois, trois fois, très vite) : Dehors. Tous les deux. Faites trois tours sur vous-mêmes et revenez.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+69 basile : Rocher : mesuré. Échelle : essoufflée. Le secrétaire précise qu'il n'a pas posé de questions, et qu'il le regrette.
+
+== annonce [sms:fine] | Le dimanche matin.
+70 fine : Retrouve-moi au banc du Gros Caillou, à quinze heures. Apporte ta bande de soie.
+71 fine : Et un sandwich. Je n'ai rien contre les sandwichs.

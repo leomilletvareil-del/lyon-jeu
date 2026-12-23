@@ -16,7 +16,7 @@ export function creerEffets(jeu) {
     bouche(a, b, d, { ejection = null, droite = null, haut = null, vx = 0, vz = 0 } = {}) {
       const dist = loin(b.x, b.y, b.z); if (dist > 220) return; const E = a.eclair || {}, k = E.intensite || 3, sourd = a.sourd, o = { x: b.x, y: b.y, z: b.z, nx: d.x, ny: d.y, nz: d.z, vx, vz }, t = Math.min(1.5, 0.55 + k * 0.10), nuit = R.ambiance.nuit;
       if (a.type === 'impulsion') { R.eclair({ x: b.x, y: b.y, z: b.z, couleur: E.couleur, rayon: 5, intensite: 1.1, duree: 0.12, vacille: 0.6 }); P.emet('etincelles', { ...o, n: 0.4, force: 0.4, taille: 0.6, couleur: 0x9fd0ff }); return; }
-      if (!sourd) { P.emet('flamme_bouche', { ...o, taille: t }); if (dist < 60) P.emet('eclat_bouche', { ...o, taille: t }); R.eclair({ x: b.x + d.x * 0.25, y: b.y + d.y * 0.25 + 0.03, z: b.z + d.z * 0.25, couleur: E.couleur, rayon: E.rayon || 8, intensite: k * (0.5 - 0.40 * nuit), duree: 0.055 }); } // de nuit l'image est posée bien plus clair : un dixième suffit
+      if (!sourd) { P.emet('flamme_bouche', { ...o, taille: t }); if (dist < 60) P.emet('eclat_bouche', { ...o, taille: t }); R.eclair({ x: b.x + d.x * 0.25, y: b.y + d.y * 0.25 + 0.03, z: b.z + d.z * 0.25, couleur: E.couleur, rayon: (E.rayon || 8) * 0.8, intensite: k * (0.32 - 0.26 * nuit), duree: 0.055 }); } // de nuit l'image est posée bien plus clair : un vingtième suffit
       if (dist < 45) P.emet('fumee_bouche', { ...o, taille: t * (sourd ? 0.6 : 0.9), n: a.genre === 'pompe' ? 2 : 1 });
       const n = DOUILLE[a.cle]; if (n && ejection && droite && dist < 30 && a.mode !== 'pompe' && a.mode !== 'verrou') F.douille(n, ejection, droite, haut, d, vx, vz);
     },
@@ -41,7 +41,7 @@ export function creerEffets(jeu) {
     explosion(o) {
       const r = Math.max(o.rayon || 5, 1), k = r / 6, h = W.hAt ? W.hAt(o.x, o.z, o.y + 1) : 0, y = Math.max(o.y ?? h, h + 0.35), p = { x: o.x, y, z: o.z, sol: h }, dist = loin(o.x, y, o.z), bas = y - h < 2.2 * k + 0.6, q = dist < 60 ? 1 : 0.6;
       // l'explosion est celle de LUMIÈRE, la même pour tout le jeu ; la mienne ne sert que si ma boule simulée est là, ou sans elle
-      if (R.explosion && !P.recettes?.explosion_sim) { R.explosion({ x: o.x, y: o.y ?? h, z: o.z, rayon: r, force: o.force || 1 }); if (dist < 70) { plus(0.1, () => P.emet('papiers', { ...p, y: h + 0.4, n: 1.2, force: 2 })); if (bas) P.emet('poussiere_beton', { ...p, y: h + 0.1, n: 2 * q, taille: 2.4 * k, force: 2 }); } return; }
+      if (R.explosion && !P.recettes?.explosion_sim) { R.explosion({ x: o.x, y: o.y ?? h, z: o.z, rayon: r, force: o.force || 1 }); if (dist < 70) { plus(0.1, () => P.emet('papiers', { ...p, y: h + 0.4, n: 1.2, force: 2 })); } return; }
       // 1. éclair blanc très bref, puis lueur orange qui meurt
       R.eclair({ x: o.x, y: y + 0.8 * k, z: o.z, couleur: 0xfff0d8, rayon: 5 * r, intensite: 7 * k, duree: 0.07 }); R.eclair({ x: o.x, y: y + 1.6 * k, z: o.z, couleur: 0xff8a3c, rayon: 4.5 * r, intensite: 3.4 * k, duree: 1.0, vacille: 0.25 });
       // 2. boule de feu (planche simulée si elle est là), onde au ras du sol

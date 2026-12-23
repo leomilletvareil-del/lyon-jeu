@@ -14,14 +14,16 @@ import h10 from './h10.js';
 import { h11 } from './h11.js';
 import h12 from './h12.js';
 import h13 from './h13.js';
+import h14 from './h14.js';
+import { h15 } from './h15.js';
 
-export const LISTE = [h00, h01, h02, h03, h04, h05, h06, h07, h08, h09, h10, ...h11, h12, h13];
+export const LISTE = [h00, h01, h02, h03, h04, h05, h06, h07, h08, h09, h10, ...h11, h12, h13, h14, ...h15];
 /** les départs sont des noms de lieux (« bouchon », « bourse@auto ») : résolus ici, une fois les vraies portes connues */
 export const place = (d) => { if (typeof d !== 'string') return d; const [c, m] = d.split('@'), L = LIEUX[c]; return !L ? null : m === 'auto' && L.auto ? L.auto : [L.x, L.z, L.cap]; };
 export const missions = () => LISTE.map((d) => ({ ...d, depart: place(d.depart) }));
 /** missions qui s'enchaînent d'elles-mêmes : même nuit, même souffle */
 export const ENCHAINE = { h00: 'h01', h01: 'h02', h02: 'h03' };
 /** ce qui arrive au téléphone après une mission pour annoncer la suivante : { faite: [[fichier, bloc, secondes]] } */
-export const ANNONCES = { h04: [['h05', 'convocation', 60]], h12: [['h13', 'invitation', 70]] };
+export const ANNONCES = { h04: [['h05', 'convocation', 60]], h12: [['h13', 'invitation', 70]], h14: [['h15a', 'annonce', 80]] };
 /** jour de la semaine de chaque mission (0 = lundi) : l'horloge du jeu l'affiche */
-export const JOURS = { h00: 1, h01: 4, h02: 4, h03: 4, h04: 6, h05: 0, h06: 1, h07: 2, h08: 3, h09: 4, h10: 5, h11a: 5, h11b: 5, h11c: 5, h11d: 6, h12: 3, h13: 4 };
+export const JOURS = { h00: 1, h01: 4, h02: 4, h03: 4, h04: 6, h05: 0, h06: 1, h07: 2, h08: 3, h09: 4, h10: 5, h11a: 5, h11b: 5, h11c: 5, h11d: 6, h12: 3, h13: 4, h14: 5, h15a: 6, h15b: 6, h15d: 0 };

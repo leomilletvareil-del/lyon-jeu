@@ -32,7 +32,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - uses: actions/cache@v4
         with: { path: ~/.cache/ms-playwright, key: "navigateur-${{ hashFiles('package-lock.json') }}" }
-      - run: npx playwright install chromium
+      - run: npx playwright install chromium && tools/ferme/navigateur.sh
       - name: images
         env: { LYON_VERROU: '1', LOT: '${{ toJSON(matrix.lot) }}' }
         run: |
@@ -56,3 +56,10 @@ jobs:
           mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
           git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "images $N"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/$N"
+      - name: ménage des branches temporaires (celles de plus de deux heures, et celle de cet envoi)
+        run: |
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; M=$(TZ=Europe/Paris date +%H:%M | awk -F: '{print $1*60+$2}')
+          git push -q "$U" --delete "$GITHUB_REF_NAME" || true
+          for b in $(git ls-remote --heads "$U" 'refs/heads/images/*' 'refs/heads/resultats/*' | sed 's#.*refs/heads/##'); do
+            h=${b##*-}; case "$h" in [0-9][0-9][0-9][0-9][0-9][0-9]) a=$(( (M - (10#${h:0:2}*60 + 10#${h:2:2}) + 1440) % 1440 )); [ $a -gt 120 ] && [ $a -lt 1430 ] && git push -q "$U" --delete "$b" || true;; esac
+          done

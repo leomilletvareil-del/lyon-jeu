@@ -60,7 +60,7 @@ export class Loi {
   get letal() { return !this.jeu.seRend && (this.n >= 3 || (this.n === 2 && (this.jeu.temps - (this.recents.tir ?? -99) < 20 || !!this.jeu.armeVisible?.()))); }
 
   /** B tenu, à pied et recherché : mains en l'air, la police ne tire plus et vient l'arrêter */
-  seRend() { const j = this.jeu, oui = this.n > 0 && j.J.pied && !j.J.entite.mort && !!j.entrees?.k.parler && !j.figeUi; if (oui === !!j.seRend) return; j.seRend = oui; j.marcheur.r?.mainsEnLair?.(oui); j.bus.emet('reddition', { oui }); }
+  seRend() { const j = this.jeu, oui = this.n > 0 && j.J.pied && !j.J.entite.mort && !!j.entrees?.k.parler && !j.figeUi; if (oui === !!j.seRend) return; j.seRend = oui; j.marcheur.mainsEnLair?.(oui); j.bus.emet('reddition', { oui }); }
   /** renvoie 'arrete' ou 'seme' au moment où cela arrive */
   maj(dt) {
     const J = this.jeu.J; this.temoins.maj(dt); this.seRend(); this.chaleur = this.n ? this.chaleur : Math.max(0, this.chaleur - dt * 0.05); const vu = this.forces.maj(dt); if (!this.n) return null;

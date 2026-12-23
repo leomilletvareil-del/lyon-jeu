@@ -11,5 +11,5 @@ I=$(mktemp -u /tmp/ferme-idx-XXXX); export GIT_INDEX_FILE=$I; cp .git/index $I 2
 T=$(git write-tree); C=$(git -c user.name=Claude -c user.email=noreply@anthropic.com commit-tree $T -p HEAD -m "images : $NOM"); rm -f $I; unset GIT_INDEX_FILE
 essaie git push -q origin "$C:refs/heads/images/$NOM"; echo "$(date +%H:%M:%S) envoyé : $NOM"
 for k in $(seq 1 240); do sleep 8; if gh api "repos/$D/git/ref/heads/resultats/$NOM" >/dev/null 2>&1; then
-  essaie git fetch -q origin "+refs/heads/resultats/$NOM:refs/ferme/$NOM"; mkdir -p "$SORTIE"; git archive "refs/ferme/$NOM" | tar -x -C "$SORTIE"; echo "$(date +%H:%M:%S) reçu dans $SORTIE : $(git ls-tree --name-only refs/ferme/$NOM | tr '\n' ' ')"; git update-ref -d "refs/ferme/$NOM"; essaie git push -q origin --delete "images/$NOM" "resultats/$NOM" || true; exit 0; fi; done
+  essaie git fetch -q origin "+refs/heads/resultats/$NOM:refs/ferme/$NOM"; mkdir -p "$SORTIE"; git archive "refs/ferme/$NOM" | tar -x -C "$SORTIE"; echo "$(date +%H:%M:%S) reçu dans $SORTIE : $(git ls-tree --name-only refs/ferme/$NOM | tr '\n' ' ')"; git update-ref -d "refs/ferme/$NOM"; exit 0; fi; done
 echo "rien reçu en 32 minutes (voir : gh api repos/$D/actions/runs?per_page=3)"; exit 1

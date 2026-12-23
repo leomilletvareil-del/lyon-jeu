@@ -25,6 +25,12 @@ def tuile(m, b, d, i, j):
     P = pose(L.plans(n, 3)); a = L.pris(n * 6).reshape(6, n); N = np.stack([a[0].view(np.int8), np.zeros(n), a[1].view(np.int8)], 1) / 124.; N[:, 1] = np.sqrt(np.maximum(1 - N[:, 0] ** 2 - N[:, 2] ** 2, .01)); o['nappe'] = dict(P=P, N=N, om=a[2] / 100., an=a[3] * math.pi / 240, mat=a[4], pal=np.asarray(m['pal'])[a[5]], I=L.plansi(d['ni']).reshape(-1, 3))
     if d.get('vv'):
         v = d['vv']; q = L.plans(v, 5); P = pose(q); a = L.pris(v * 4).reshape(4, v); I = L.plansi(d['vi']); o['murs'] = [(g, P, np.stack([a[0].view(np.int8), a[1].view(np.int8), a[2].view(np.int8)], 1) / 124., a[3] / 250., I[s:s + c].reshape(-1, 3), q[:, 3:5] / d['u']) for g, s, c in d['vg']]
+    if d.get('bo'):
+        q = L.plans(sum(d['bo']), 5); R, I, s0 = [], [], 0
+        for c in d['bo']:
+            p = pose(q[s0:s0 + c]); h, hi = q[s0:s0 + c, 3] * d['ys'] + d['y0'], q[s0:s0 + c, 4] * d['ys'] + d['y0']; s0 += c; t = np.gradient(p[:, [0, 2]], axis=0); t /= np.maximum(np.hypot(*t.T), 1e-9)[:, None]; nx, nz = t[:, 1], -t[:, 0]; b = sum(len(r) for r in R); m = np.maximum(h - .018, p[:, 1])
+            R += [np.c_[p[:, 0], p[:, 1] - .02, p[:, 2]], np.c_[p[:, 0], m, p[:, 2]], np.c_[p[:, 0] + nx * .02, h + .004, p[:, 2] + nz * .02], np.c_[p[:, 0] + nx * .24, hi + .003, p[:, 2] + nz * .24]]; i = np.arange(c - 1); I += [np.concatenate([np.stack([b + r * c + i, b + r * c + i + 1, b + r * c + c + i + 1], 1), np.stack([b + r * c + i, b + r * c + c + i + 1, b + r * c + c + i], 1)]) for r in range(3)]
+        P = np.concatenate(R); I = np.concatenate(I); N = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]]); N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; K_ = np.arange(len(I) * 3).reshape(-1, 3); o.setdefault('murs', []).append(('bordure', P[I].reshape(-1, 3), np.repeat(N, 3, 0), np.ones(len(I) * 3), K_, None))
     o['marques'] = []
     for nom, v, ni in d.get('m', []): q = L.plans(v, 6); c = q[:, 5]; o['marques'].append((nom, pose(q), np.stack([(c >> 11 & 31) / 31, (c >> 5 & 63) / 63, (c & 31) / 31], 1), q[:, 3:5] / 4096, L.plansi(ni).reshape(-1, 3)))
     return o

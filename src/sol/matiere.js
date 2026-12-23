@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { chargePaquet, oublie } from '../core/paquet.js';
 const COTE = 1536, SECT = 512;
 class Passe { // un rectangle plein cadre, pour ranger les images dans les tableaux de textures
-  constructor(frag, u) { this.m = new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = vec2( uv.x, 1. - uv.y ); gl_Position = vec4( position.xy, 0., 1. ); }', fragmentShader: frag }); this.g = new THREE.PlaneGeometry(2, 2); this.s = new THREE.Scene(); const q = new THREE.Mesh(this.g, this.m); q.frustumCulled = false; this.s.add(q); this.c = new THREE.Camera(); }
+  constructor(frag, u) { this.m = new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = vec2( uv.x, 1. - uv.y ); gl_Position = vec4( position.xy, 0., 1. ); }', fragmentShader: frag }); this.g = new THREE.PlaneGeometry(2, 2); this.s = new THREE.Scene(); const q = new THREE.Mesh(this.g, this.m); q.frustumCulled = false; this.s.add(q); this.c = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); }
   rend(r) { const a = r.autoClear; r.autoClear = false; r.render(this.s, this.c); r.autoClear = a; }
   dispose() { this.g.dispose(); this.m.dispose(); }
 }

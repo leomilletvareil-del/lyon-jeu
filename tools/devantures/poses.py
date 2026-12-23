@@ -56,40 +56,33 @@ def choisit(I, J, rue=None, par=5):
             mis.append(j); vus[sq[k]] += 1; pris[j] = 1; servis[j].add(cle)
             if len(mis) >= par: break
     return vises, servis, (F, REFS, A, emps)
+def recale_un(i, P, F, REFS, A, emps, avant=None):
+    """vraie pose d'un panorama -> fiche {pose, note, err, n…} ou {raison}"""
+    x, z, cap = float(P['x'][i]), float(P['z'][i]), math.radians(float(P['cap'][i])); lib = dans_la_rue(x, z, emps, F, A)
+    if lib is None: return dict(raison='position au milieu des immeubles')
+    if avant is not None: xr, zr = x + avant[0], z + avant[1]
+    else: k = int(np.argmax(np.minimum(lib[2], 6) - .25 * lib[3])); xr, zr = float(lib[0][k]), float(lib[1][k])
+    vis = visibles(xr, zr, F, A, emps); pts = points(xr, zr, vis, F, REFS)
+    if pts is None or len(pts[0]) < 90: return dict(raison='pas assez de murs connus autour')
+    im = pano.image_sd(P['id'][i])
+    if im is None: return dict(raison='image absente')
+    sol = float(np.median([max(F[k]['s']) for k in vis])); tt = toits(xr, zr, vis, F, REFS); pente = aplomb(im); c, _ = candidats(im, x, z, cap, sol, pts, tt, lib, 2.0 if P['dens'][i] < 20 else 2.6, 3 if avant is not None else 6, pente, avant); best = None; fins = points(xr, zr, vis, F, REFS, 5000)
+    for n, p in c[:1 if avant is not None else 3]:
+        q, e, m = serre(im, p, fins, F); v = (e if e is not None else .3) + .25 * (c[0][0] - n)
+        if math.hypot(q[0] - p[0], q[2] - p[2]) > 1.3: v += .3
+        if best is None or v < best[0]: best = (v, q, e, m, n)
+    _, q, e, m, n = best; return dict(pose=q, note=n, second=c[1][0] if len(c) > 1 else 0., err=e, n=m, t=int(P['t'][i]), dens=int(P['dens'][i]), seq=int(P['seq'][i]), dx=q[0] - x, dz=q[2] - z, dcap=q[3] - cap, h=q[1] - sol, pente=pente)
+def bonne(d): return d.get('err') is not None and d['err'] < .11 and d['n'] >= 6 and d['note'] > .45
 def poses(I, J, rue=None, duree=1e9, par=5):
-    t0 = time.time(); os.makedirs(EQ + 'poses', exist_ok=True); p = f'{EQ}poses/s_{I}_{J}.pkl'; D = pickle.load(open(p, 'rb')) if os.path.exists(p) else {}; vises, servis, M = choisit(I, J, rue, par); F, REFS, A, emps = M; P = index(); L = [i for i in servis if P['id'][i].decode() not in D]
-    print(len(vises), 'façades à commerces,', len(servis), 'panoramas utiles,', len(L), 'à recaler', flush=True); L.sort(key=lambda i: (P['seq'][i], P['t'][i])); from rattache import nu; sys.path.insert(0, R + '/tools/ville'); from relief import Sol; sol = Sol(); G = collections.defaultdict(list)
-    for i in L: G[P['seq'][i]].append(i)
-    n = 0
-    for sq, K in sorted(G.items(), key=lambda t: -len(t[1])):
-        E = []                                                     # meilleures poses de chaque image de la séquence
-        for i in K:
-            x, z, cap = float(P['x'][i]), float(P['z'][i]), math.radians(float(P['cap'][i])); im = pano.image_sd(P['id'][i])
-            if im is None: D[P['id'][i].decode()] = dict(mort=1); continue
-            vis = visibles(x, z, F, A, emps); pts = points(x, z, vis, F, REFS)
-            if pts is None or len(pts[0]) < 60: D[P['id'][i].decode()] = dict(raison='pas assez de murs connus autour'); continue
-            f = min((F[k] for k in vis), key=lambda f: abs((x - f['o'][0]) * f['n'][0] + (z - f['o'][1]) * f['n'][1])); s = float(sol.h(np.array([x]), np.array([z]))[0]); s = s if s == s else REFS[f['cle']]['sol'] if f['cle'] in REFS else 0.; c, Es = candidats(im, x, z, cap, s, pts, f['d'], 2.5 if P['dens'][i] < 20 else 2.7); E.append((i, x, z, cap, s, vis, c, im)); n += 1
-            if len(E) >= 24: suite(E, D, P, F, REFS); E = []; pickle.dump(D, open(p + '.tmp', 'wb'), protocol=4); os.replace(p + '.tmp', p)
-            if time.time() - t0 > duree: break
-        if E: suite(E, D, P, F, REFS)
-        pickle.dump(D, open(p + '.tmp', 'wb'), protocol=4); os.replace(p + '.tmp', p); print(sq, len(K), 'images', round(time.time() - t0), 's', flush=True)
-        if time.time() - t0 > duree: print('pause', flush=True); return 3
-    bons = [d for d in D.values() if d.get('err') is not None]; print(len(D), 'panoramas,', len(bons), 'recalés, erreur médiane', round(float(np.median([d['err'] for d in bons])), 3) if bons else '-', 'm ;', sum(d['err'] < .06 for d in bons), 'sous 6 cm'); return 0
-def suite(E, D, P, F, REFS):
-    """enchaînement le plus régulier des corrections le long de la séquence (Viterbi), puis serrage bloc par bloc"""
-    V, B = [], []
-    for k, (i, x, z, cap, s, vis, c, im) in enumerate(E):
-        co = [(p[0] - x, p[2] - z, p[3] - cap) for _, p in c]; no = np.array([v for v, _ in c]); no = (no.max() - no) * 14
-        if k == 0: V.append(no); B.append(None); continue
-        i0, x0, z0, cap0, *_ = E[k - 1]; c0 = [(p[0] - x0, p[2] - z0, p[3] - cap0) for _, p in E[k - 1][6]]; ec = math.hypot(x - x0, z - z0); sg = .35 + .05 * min(ec, 60); T = np.array([[min(6, (math.hypot(a[0] - b[0], a[1] - b[1]) / sg) ** 2 * .5 + (abs(a[2] - b[2]) / .06) ** 2 * .3) for b in c0] for a in co]); q = T + V[-1][None]; B.append(q.argmin(1)); V.append(q.min(1) + no)
-    j = int(np.argmin(V[-1])); ch = [j]
-    for k in range(len(E) - 1, 0, -1): j = int(B[k][j]); ch.append(j)
-    for (i, x, z, cap, s, vis, c, im), j in zip(E, ch[::-1]):
-        no, p = c[j]; e = None
-        for t in range(3):
-            q = erreur(im, p, vis, F, REFS, cher=(.7, .45, .3)[t])
-            if len(q) < 8: break
-            p2, _ = resserre(p, q, F)
-            if np.abs(p2 - p)[[0, 1, 2]].max() > 1.2 or abs(p2[3] - p[3]) > .1: break
-            p = p2
-        q = erreur(im, p, vis, F, REFS, cher=.3); e = np.array([math.hypot(a[3], a[4]) for a in q]); D[P['id'][i].decode()] = dict(pose=p, note=no, second=c[1][0] if len(c) > 1 else 0, err=float(np.median(e)) if len(e) >= 6 else None, n=len(e), t=int(P['t'][i]), dens=int(P['dens'][i]), seq=int(P['seq'][i]), dx=p[0] - x, dz=p[2] - z, dcap=math.degrees(p[3] - cap), h=p[1] - s)
+    t0 = time.time(); os.makedirs(EQ + 'poses', exist_ok=True); p = f'{EQ}poses/s_{I}_{J}.pkl'; D = pickle.load(open(p, 'rb')) if os.path.exists(p) else {}; vises, servis, M = choisit(I, J, rue, par); F, REFS, A, emps = M; P = index(); L = [i for i in servis if P['id'][i].decode() not in D]; sauve = lambda: (pickle.dump(D, open(p + '.tmp', 'wb'), protocol=4), os.replace(p + '.tmp', p))
+    print((I, J), len(vises), 'façades à commerces,', len(servis), 'panoramas utiles,', len(L), 'à recaler', flush=True); L.sort(key=lambda i: (P['seq'][i], P['t'][i])); avant, der = None, None
+    for k, i in enumerate(L):
+        if der is not None and (P['seq'][i] != P['seq'][der] or P['t'][i] - P['t'][der] > 40 or math.hypot(P['x'][i] - P['x'][der], P['z'][i] - P['z'][der]) > 60): avant = None
+        d = recale_un(i, P, F, REFS, A, emps, avant)
+        if avant is not None and not bonne(d): d2 = recale_un(i, P, F, REFS, A, emps); d = d2 if 'pose' in d2 and ('pose' not in d or (d2['err'] or .3) - .1 * d2['note'] < (d['err'] or .3) - .1 * d['note']) else d
+        D[P['id'][i].decode()] = d
+        if bonne(d): avant, der = (d['dx'], d['dz'], d['dcap'], d['h']), i
+        elif der is not None and P['t'][i] - P['t'][der] > 12: avant = None
+        if k % 10 == 9: sauve(); print(k + 1, '/', len(L), round(time.time() - t0), 's', flush=True)
+        if time.time() - t0 > duree: sauve(); print('pause', flush=True); return 3
+    sauve(); E = [d for d in D.values() if 'pose' in d]; B = [d for d in E if bonne(d)]; R_ = collections.Counter(d['raison'] for d in D.values() if 'raison' in d); print(len(D), 'panoramas,', len(B), 'recalés à moins de 11 cm', '(erreur médiane', round(float(np.median([d['err'] for d in B])), 3) if B else '-', 'm sur des fenêtres gardées à part) ;', len(E) - len(B), 'douteux ;', dict(R_), round(time.time() - t0), 's', flush=True); return 0

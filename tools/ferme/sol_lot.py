@@ -1,7 +1,7 @@
 """Un lot de secteurs sur une machine de GitHub : déballe le kit, prend la photo aérienne, lance quatre copies de tools/sol/ville_entiere.py, range les résultats dans sortie/. Lancé par .github/workflows/sol.yml (variable LOT)."""
 import os, sys, json, lzma, pickle, subprocess, time, glob, shutil, concurrent.futures as cf
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(os.path.dirname(ICI)); sys.path[:0] = [ICI, RAC + '/tools/sol']; T0 = time.time(); dit = lambda *a: print(f'{time.time() - T0:6.0f} s', *a, flush=True)
-LOT = json.loads(os.environ['LOT']); S = LOT['secteurs']; EQ = '/home/claude/raw/eq_rues/'; os.makedirs(EQ + 'log', exist_ok=True); os.makedirs('sortie', exist_ok=True); import sol_kit
+LOT = json.loads(os.environ['LOT']); S = LOT['secteurs']; EQ = '/home/claude/raw/eq_rues/'; os.makedirs(EQ + 'log', exist_ok=True); os.makedirs('sortie', exist_ok=True); os.makedirs(RAC + '/public/ville/sol', exist_ok=True); import sol_kit
 for f, b in pickle.load(lzma.open(f'{RAC}/kit/commun.xz')).items(): os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'wb').write(b)
 with lzma.open(f'{RAC}/kit/lot_{LOT["n"]}.xz') as z:
     while True:

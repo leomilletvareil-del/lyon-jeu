@@ -158,7 +158,7 @@ def releve(I, J, zones=None):
                         if so and ob > .21: fauxr += 1; continue               # reflet de fenêtre sur une rue à l'ombre
                         e = 2 * aire / max(2 * lo, 1e-6) if plein > .9 else aire / lo; rects.append((ox + (rx + .5) * PAS, oz + (ry + .5) * PAS, math.radians(an), lo, max(e, .06), coul - 1, net)); continue
                     if ep < .03: continue
-                    divers.append((cx, cz, aire, so, coul, d, ox, oz, net, plein, lo, la, ob))
+                    divers.append((cx, cz, aire, so, coul, d, ox, oz, net, plein, lo, la, ob, float(dr[Y:Y + h, X:X + w][u].mean())))
             # symboles : amas de morceaux reconnus d'après l'atlas, dans l'axe de la voie
             pris, essais = [], []
             for cx, cz, aire, so, coul, *_ in sorted(divers, key=lambda q: -q[2]):
@@ -169,13 +169,13 @@ def releve(I, J, zones=None):
                 z = symbole(r, vis, a, b, cx, cz, np.asarray(t))
                 if z: pris.append(z)
             sym += [z for z in pris if not any((z[1] - y[1]) ** 2 + (z[2] - y[2]) ** 2 < 1.2 for y in sym)]
-            for cx, cz, aire, so, coul, d, ox, oz, net, plein, lo, la, ob in divers:
+            for cx, cz, aire, so, coul, d, ox, oz, net, plein, lo, la, ob, drm in divers:
                 dans = False
                 for nom, x, z, t, l_, w_, v in pris:
                     e = np.array([cx - x, cz - z]); dans |= abs(e @ np.array(t)) < l_ / 2 + .25 and abs(e @ np.array([-t[1], t[0]])) < w_ / 2 + .25
-                if dans or aire < .10 or so and (ob > .17 or plein < .4 or net < 1.2): continue
+                if dans or lo > 3 and drm < 1.3 or aire < .16 or aire < .32 and (net < 1.3 or plein < .5) or so and (ob > .17 or plein < .4 or net < 1.2): continue
                 g = cv2.GaussianBlur(cv2.resize(d * 255, None, fx=2, fy=2, interpolation=cv2.INTER_LINEAR), (0, 0), 1.6); cs, hi = cv2.findContours((g > 118).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE); T = []
-                for c in cs: q = cv2.approxPolyDP(c, .9, True)[:, 0]; T.append(q * PAS / 2 + [ox + PAS / 4, oz + PAS / 4])
+                for c in cs: q = cv2.approxPolyDP(c, 1.4, True)[:, 0]; T.append(q * PAS / 2 + [ox + PAS / 4, oz + PAS / 4])
                 if hi is None: continue
                 for j, c in enumerate(T):
                     if hi[0][j][3] < 0 and len(c) > 2: pol.append((c, [T[u] for u in range(len(T)) if hi[0][u][3] == j and len(T[u]) > 2 and Polygon(T[u]).area > .02], coul - 1, net))

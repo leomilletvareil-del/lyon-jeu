@@ -15,12 +15,16 @@ export async function creerMarcheur(G, ctx, collision) {
   let r = null; const W = ctx.monde;
   if (G.marcheur && !G.secours) try { r = G.marcheur({ collision: (x, z, ray) => { const q = r ? { x: r.x, y: r.y, z: r.z } : { x, y: W.h(x, z), z }; if (Math.hypot(x - q.x, z - q.z) > 2) return { x, z }; collision.bouge(q, x - q.x, z - q.z, ray); r.touche = q.mur; return q; }, vueLibre: (x0, y0, z0, x1, y1, z1) => collision.vue(x0, z0, x1, z1) }); } catch (e) { console.error('[jeu] Marcheur en panne, secours :', e.stack); }
   if (!r) { const m = new Simple({ ctx, collision }); m.montre(false); return Object.assign(m, { reel: false, installe() { m.montre(false); }, get touche() { return m.p.mur; } }); }
-  const pos = new THREE.Vector3(); let av = 0;
+  const pos = new THREE.Vector3(); let av = 0, tLeve = 0; const leve_ = (md, mg, Q, P) => { const w = Math.min(1, (performance.now() - tLeve) / 330), k = 0.02 * Math.sin(performance.now() / 600), y = P[16] + 0.1 + k; for (const m of [md, mg]) { const s = m === md ? -1 : 1; m.poids = w; m.cible[0] = s * 0.3; m.cible[1] = y; m.cible[2] = P[17] + 0.07; m.pole = [s, -0.5, -0.1]; m.main = null; } };
   const A = {
     reel: true, r, position: pos, pas: false, get cap() { return r.cap; }, get lacet() { return r.camCap; }, set lacet(v) { r.camCap = v; }, get hauteur() { return -r.camTan; }, get touche() { return r.touche; }, get occupe() { return r.mode === 'entre' || r.mode === 'sort'; },
     leve() { if (r.libere) { r.libere(); return; } if (r.mode === 'voiture') { r.C.libere(r.fig); r.e.ik = r.jambes; r.e.racine = null; r.e.poings = null; r.e.lacet = r.e.tangage = 0; r.voiture = null; r.e.joue('souffle', { fondu: 0 }); } r.mode = 'pied'; r.anime = null; r.attentes.length = 0; },
     place(x, y, z, cap) { A.leve(); r.place(x, z, cap); r.y = y; r.synchro(); r.fig.visible = true; pos.set(x, y, z); },
     montre(v) { if (r.mode !== 'voiture') r.fig.visible = v; },
+    /** mains en l'air devant la police : les poignets montent au-dessus des épaules en un tiers de seconde */
+    mainsEnLair(oui) {
+      if (r.mainsEnLair) return r.mainsEnLair(oui); if (!oui) { if (r.brasForce === leve_) r.brasForce = null; return; } if (!('brasForce' in r) && !r.md) return; if (r.vis) r.vis.oui = false; tLeve = performance.now(); r.brasForce = leve_;
+    },
     maj(dt, e, cam) { r.maj(dt, e, cam); pos.set(r.x, r.y, r.z); av += (r.vr || 0) * dt; A.pas = false; const p = r.v > 2.6 ? 1.25 : 0.72; if (av > p && r.mode === 'pied') { av = 0; A.pas = true; } },
     camera: null, /* la caméra est posée par maj */
     /** assoit tout de suite le joueur au volant */

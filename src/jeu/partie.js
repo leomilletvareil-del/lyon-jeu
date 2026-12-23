@@ -30,6 +30,11 @@ export class Partie {
   accroche(x, z, pied = false) {
     const f = pied ? (e) => e.t >= 3 && !e.b : (e) => this.bonE(e), q = this.W.reseau.proche(x, z, 90, f) || this.W.reseau.proche(x, z, 400, f); if (!q) return { x, z, cap: 0 }; const e = q.e, s = borne(q.s, Math.min(6, e.len / 2), Math.max(e.len - 6, e.len / 2)); pointSur(e.pts, e.cum, s, t4); return { x: t4[0], z: t4[1], cap: Math.atan2(t4[2], t4[3]), rue: e.name };
   }
+  /** debout sur le trottoir, près d'une adresse, tourné vers la rue : réveil à l'hôpital, sortie du poste */
+  trottoir(x, z) {
+    const W = this.W, f = (e) => e.t >= 3 && e.t <= 9 && !e.b && e.len > 8, q = W.reseau.proche(x, z, 90, f) || W.reseau.proche(x, z, 400, f); if (!q) return { x, z, cap: 0 }; pointSur(q.e.pts, q.e.cum, borne(q.s, Math.min(4, q.e.len / 2), Math.max(q.e.len - 4, q.e.len / 2)), t4); const [a, b, dx, dz] = t4, cote = (x - a) * dz - (z - b) * dx < 0 ? -1 : 1;
+    for (const s of [cote, -cote]) for (const m of [1.5, 0.9, 2.4]) { const l = (q.e.width / 2 + m) * s, u = a + dz * l, v = b - dx * l; if (!W.batimentA(u, v) && !W.surEau(u, v) && W.murs.rayon(a, b, u, v) >= 1) return { x: u, z: v, cap: Math.atan2(-dz * s, dx * s), rue: q.e.name }; } return { x: a, z: b, cap: Math.atan2(dx, dz), rue: q.e.name };
+  }
   /** trottoir devant une adresse : { x, z, ok } */
   devant(x, z) { const q = this.W.reseau.proche(x, z, 30, (e) => e.t >= 3 && !e.b); if (!q) return { x, z, ok: false }; pointSur(q.e.pts, q.e.cum, q.s, t4); let dx = x - t4[0], dz = z - t4[1]; const d = Math.hypot(dx, dz) || 1; dx /= d; dz /= d; const l = this.W.murs.rayon(t4[0], t4[1], t4[0] + dx * d, t4[1] + dz * d) * d; const r = Math.max(0, Math.min(l - 0.9, d)); return { x: t4[0] + dx * r, z: t4[1] + dz * r, ok: d < 28 }; }
   /** ville entière : les murs d'un secteur viennent d'arriver, ses portes se recalent dessus */

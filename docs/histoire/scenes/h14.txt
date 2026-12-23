@@ -1,0 +1,299 @@
+@ h14 « Coup de cœur » — Samedi 21 novembre, 10 h, froid clair. Zef et Fine. Rue Lebrun, chez Zélie Brossard, dernière canuse.
+
+== porte | Rue Lebrun. Un immeuble de canuts, cinq étages, tous les volets fermés sauf deux. Sur la porte, une affiche : « Entre-Deux. Lyon, entre nous. »
+1 zef (déplie l'enveloppe) : « 5, rue Lebrun. Troisième gauche. »
+2 fine : C'est chez Zélie.
+3 zef : …Y nous l'a pas dit, ça.
+4 fine : Il nous l'a laissé trouver. C'est plus délicat.
+5 zef : Y avait du linge, au deuxième. La semaine dernière.
+6 fine : Et une dame qui chantait, au quatrième.
+7 zef (la tête levée) : Elle chante plus.
+
+== chez_elle | L'atelier. Le métier, grand comme une chapelle. Sur la table, une montagne de bugnes.
+8 zelie (hurle, ravie) : Mes affreux ! Vous tombez bien ! J'en ai fait pour douze !
+9 zef : On est deux, Zélie.
+10 zelie : Hein ?
+11 zef : DEUX !
+12 zelie : C'est ce que je dis ! Douze !
+13 fine : Des bugnes. En novembre.
+14 zelie : Y a pas de saison pour les bugnes, ma belle ! Y a que des gens qui attendent mardi gras !
+15 zef (sort l'enveloppe, la rentre, la ressort) : Dites, Zélie… Vous avez jamais pensé à déménager ?
+16 zelie (d'un coup, elle ne crie plus) : C'est le barbu qui vous envoie.
+17 zelie : Y me fait porter des fleurs, le premier du mois. Y sent le beurre. Y attend que je meure.
+18 fine : Et vous ?
+19 zelie (elle recommence à crier) : Moi, j'attends qu'y se lasse ! Mangez ! C'est chaud !
+
+== papier | Zef a posé le papier à côté de l'assiette, un stylo dessus.
+20 fine (bas) : Elle n'a pas ses lunettes. Si c'est toi qui le tends, elle signera.
+21 zef (bas) : Je sais. C'est bien ça qui me coupe l'appétit.
+
+# ---------- obéir ----------
+== signe | Il pousse le papier vers elle.
+22 zelie : C'est quoi ?
+23 zef : C'est… pour l'assurance.
+24 zelie (elle passe le doigt sur les lignes imprimées, lentement, comme sur un carton percé) : …
+25 zelie (sans crier) : J'ai les doigts qui lisent, mon petit. Soixante-dix ans de cartons.
+26 zef : Zélie…
+27 zelie (elle signe, en grand) : C'est du beau papier. Y a mon nom partout. Je te le signe parce que c'est toi.
+28 zelie (lui met l'assiette dans les mains) : Emporte. J'aime pas voyager chargée.
+29 fine (dans l'escalier) : Ne dis rien.
+30 zef : J'allais rien dire.
+
+== palier_signe | En bas, sur les marches de l'allée, deux hommes en combinaison blanche se lèvent en même temps.
+31 ravaleur : Déjà ?
+32 ravaleur~L'autre : Ça a séché vite.
+33 zef (sans s'arrêter) : Touchez pas au métier.
+34 ravaleur : On touche à rien. On garde la façade.
+
+== merci [tel:valfleury] | Le téléphone sonne avant qu'ils aient trouvé la voiture.
+35 valfleury : Joseph. C'est fait ? Avec délicatesse, j'en suis sûr. C'est un don, de savoir tendre un stylo.
+36 zef : Elle va où ?
+37 valfleury : Au calme. Une très belle maison, avec un parc. On n'y entend rien.
+38 fine (à côté de lui) : Elle l'entendait avec les mains, le bruit.
+39 valfleury : Pardon ?
+40 zef : Rien. Ça coupe.
+
+# ---------- désobéir ----------
+== range | Il plie le papier en quatre et le glisse sous le pied de la table, qui boitait.
+41 zef : Voilà. Elle boite plus.
+42 zelie : Hein ?
+43 zef : J'AI RÉPARÉ LA TABLE !
+44 zelie : T'es un bon petit ! Ton père, y réparait rien !
+
+== talons | Des talons dans l'escalier. Une voix claire monte jusqu'au palier.
+45 philomene (en dessous) : Attention à la marche, elle est d'époque ! On commence par le deuxième ! Le troisième se libère, on y reviendra !
+46 zelie (la main à plat sur le plancher) : C'est la dame aux talons ! Tous les samedis ! Elle vend sous mes pieds !
+47 fine : Et qui habite sous vos pieds ?
+48 zelie : Personne ! Depuis lundi ! Les meubles en camion, les gens en taxi !
+49 zef (il regarde le métier, le plancher, le métier) : Dites, Zélie. Il est juste au-dessus de leur salon, votre métier ?
+50 zelie : HEIN ?
+51 zef (un sourire lui vient) : Parfait.
+
+== lecon | Fine, au milieu de l'atelier, les mains dans le dos, comme avant d'ouvrir un piano.
+52 fine : Elle va dire une qualité. On la contredit au moment exact où elle la dit. Ni avant, ni après.
+53 zef : T'as déjà fait ça.
+54 fine : J'ai vécu trente-trois ans avec ma mère.
+55 fine : Le métier, pour le calme. L'évier, pour le sec. La fenêtre, pour le vis-à-vis.
+56 zef : Y a quoi, en face ?
+57 fine (écarte le rideau) : Bébert. Il fait sa gymnastique. Siffle, il se retourne.
+58 zef : …Il a rien sur lui.
+59 fine : Si. Une serviette. Sur l'épaule.
+
+== v1 | Premier couple. On entend tout, à travers le plancher.
+60 philomene : Je vous préviens : c'est un coup de cœur.
+61 passant~Monsieur : Nous, on n'habiterait pas. On louerait.
+62 passante~Madame : À la nuit. À des gens qui passent.
+
+== v1_calme | Elle vante le calme.
+63 philomene : D'abord, le calme. L'immeuble est d'un calme absolu…
+
+== v1_calme_ok | BIS. TAN. CLAQUE. PAN. Le plafond tremble.
+64 passant~Monsieur : C'est quoi, ça ?
+65 philomene : Ça ? C'est… l'horloge ! Une horloge d'époque ! Elle est dans les charges !
+
+== v1_calme_non | Personne ne la contredit.
+66 passante~Madame : On s'entend penser.
+67 passant~Monsieur : Ça, on peut le facturer.
+
+== v1_sec | Elle vante le sec.
+68 philomene : Et c'est sain ! Aucune trace d'humidité depuis 1840…
+
+== v1_sec_ok | Une goutte. Une autre. Un filet.
+69 passante~Madame : Il me pleut dessus.
+70 philomene : C'est un plafond vivant !
+
+== v1_sec_non | Personne ne la contredit.
+71 passant~Monsieur : On mettra un bain bouillonnant.
+
+== v1_vis | Elle vante la vue.
+72 philomene : Et ici, le grand luxe : aucun vis-à-vis…
+
+== v1_vis_ok | En face, Bébert se retourne.
+73 passante~Madame (un cri) : Il y a un homme !
+74 passant~Monsieur : Il nous salue. Avec la serviette.
+75 philomene : C'est un voisin très… intégré !
+
+== v1_vis_non | Personne ne la contredit.
+76 passante~Madame : On fera la photo ici.
+
+== v1_fin | Ils s'en vont.
+77 passant~Monsieur : On va réfléchir. Ailleurs.
+78 philomene : Je vous rappelle !
+79 zef (à plat ventre, l'oreille sur le plancher) : Ils courent ?
+80 fine : Ils trottent.
+
+== v2 | Deuxième couple. Ils parlent bas, par principe.
+81 passant~Maxence : On cherche un lieu pour des retraites.
+82 philomene : Des retraités ! Mais c'est très bien, les retraités !
+83 passante~Philippine : Des retraites de silence. Mille deux cents euros le week-end.
+84 zef (au plancher) : Oh, Zélie. Ma Zélie.
+
+== v2_lumiere | Elle vante la lumière.
+85 philomene : Voyez comme c'est lumineux ! Traversant, baigné de lumière du matin au soir…
+
+== v2_lumiere_ok | Le noir.
+86 passante~Philippine : On ne voit plus rien.
+87 philomene : C'est tamisé !
+88 passant~Maxence : C'est éteint.
+
+== v2_lumiere_non | Personne ne la contredit.
+89 passant~Maxence : On sent les photons.
+
+== v2_air | Elle vante l'air.
+90 philomene : Et l'air ! Respirez. Fermez les yeux et respirez…
+
+== v2_air_ok | Une odeur descend par la cheminée.
+91 passant~Maxence : Ça sent la friture.
+92 philomene : C'est l'authenticité ! Elle descend du troisième !
+
+== v2_air_non | Personne ne la contredit.
+93 passante~Philippine : Je respire jusque-là. Je ne savais pas que j'avais un là.
+
+== v2_silence | Elle vante le silence.
+94 philomene : Et surtout, vous qui aimez ça : écoutez. Écoutez-moi ce silence…
+
+== v2_silence_ok | BIS. TAN. CLAQUE. PAN.
+95 passante~Philippine (hurle) : COMMENT ?
+96 philomene (hurle) : LE SILENCE !
+
+== v2_silence_non | Personne ne la contredit.
+97 passant~Maxence (très bas) : On pourrait le vendre en flacon.
+
+== v2_vis | Elle vante l'intimité.
+98 philomene : Et là, vous êtes seuls au monde. Personne ne vous regarde, personne ne vous juge…
+
+== v2_vis_ok | En face, Bébert a fini les pompes. Il s'étire.
+99 passant~Maxence : Il y a un monsieur.
+100 passante~Philippine : Il nous juge.
+
+== v2_vis_non | Personne ne la contredit.
+101 passante~Philippine : On est dans une bulle.
+
+== v2_fin | Ils s'en vont.
+102 passant~Maxence : On n'est pas alignés avec le lieu.
+103 philomene : Attendez ! Il y a une cave !
+104 passante~Philippine : Justement.
+
+== v3 | Troisième couple. Ils sont venus à pied.
+105 passante~Aline : Oh, Noé ! La marche est usée au milieu !
+106 passant~Noé : Tous les gens qui sont passés là, dis donc.
+107 philomene (elle se méfie, maintenant) : …Vous êtes sérieux ?
+
+== v3_calme | Elle n'ose plus.
+108 philomene (un œil au plafond) : Alors, c'est calme. La plupart du temps…
+
+== v3_calme_ok | BIS. TAN. CLAQUE. PAN.
+109 passante~Aline : C'est un métier ? Un VRAI ? Au-dessus de nous ?
+110 passant~Noé : Tous les matins ?
+111 philomene : Je suis désolée, je ne…
+112 passante~Aline : On n'aura plus besoin de réveil !
+
+== v3_sec | Elle n'ose plus du tout.
+113 philomene : Et il se peut qu'il y ait, par moments, une petite fuite…
+
+== v3_sec_ok | Une goutte.
+114 passant~Noé : Elle tombe pile dans l'évier !
+115 passante~Aline : Elle a ses habitudes !
+
+== v3_vis | Elle a renoncé.
+116 philomene : Et je préfère vous le dire tout de suite, il y a un voisin…
+
+== v3_vis_ok | En face, Bébert se retourne une dernière fois.
+117 passant~Noé (ouvre la fenêtre) : BONJOUR !
+118 passante~Aline : Il n'a rien sur lui, Noé.
+119 passant~Noé : Il est CHEZ LUI, Aline !
+
+== panique | Zef s'est assis par terre. En dessous, on parle déjà de la couleur des rideaux.
+120 zef : Ils sont adorables. C'est une horreur.
+121 fine : Elle a choisi la place du lit.
+122 zef : Fais quelque chose. T'as pas un mensonge ? Un petit ?
+123 fine (elle va au fond de l'atelier, soulève un drap) : Zélie. C'est un harmonium ?
+124 zelie : C'était à mon Claude ! Personne y a touché depuis lui !
+125 fine : Je peux ?
+126 zelie (elle a très bien entendu) : …Un accord. Un seul.
+
+== accord_gai | Do majeur. Le soleil entre dans l'escalier.
+127 passante~Aline : Et en plus, il y a de la MUSIQUE !
+128 zef (le front sur le plancher) : Pas celui-là.
+
+== accord_triste | La mineur. C'est beau à pleurer.
+129 passant~Noé (ému) : On devrait se marier ici.
+130 passante~Aline : On est mariés.
+131 passant~Noé : Encore, alors.
+132 zef : Pas celui-là non plus.
+
+== accord_vide | Deux notes. Ni gaies, ni tristes. Il manque celle du milieu. En dessous, plus personne ne parle.
+133 passant~Noé (après un long moment) : …Je pensais à mon père.
+134 passante~Aline : Moi aussi. Au tien.
+135 passant~Noé : On pourrait passer le voir. Avant.
+136 passante~Aline : Oui. Prends ton manteau.
+
+== tierce | Leurs pas dans l'escalier, puis la porte, refermée très doucement.
+137 zef : C'était quoi, cet accord ?
+138 fine : Une quinte à vide. On enlève la tierce, et on ne sait plus si c'est gai ou si c'est triste.
+139 zef : Elle est où, d'habitude, la tierce ?
+140 fine (elle rabat le drap) : Au milieu.
+141 zelie (très bas, pour une fois) : Ça s'entend, quand elle est pas là. Même moi.
+
+== philomene | On frappe. Philomène Decombles, quarante-deux ans, ses chaussures à la main.
+142 philomene : C'était vous.
+143 zef : C'était quoi ?
+144 philomene : J'ai vendu un placard à balais avec le mot « potentiel ». Dix-huit ans de métier. On ne m'a jamais fait ça.
+145 philomene (elle regarde le métier, les bugnes, l'harmonium) : …Je peux m'asseoir ?
+146 zelie : MANGE !
+147 philomene (la bouche pleine) : C'est le troisième immeuble de l'année. On garde le devant, on vide derrière. Et moi, je fais visiter ce qui reste.
+148 fine : Et vous, vous habitez où ?
+149 philomene : Dans neuf mètres carrés. Mais traversants.
+150 philomene (se lève, remet une chaussure) : Je dirai que c'est hanté. Ça se vendra plus cher. Mais pas avant un an.
+151 philomene (à la porte, sans se retourner) : Vous me remettriez l'accord ? Celui où il n'y a personne au milieu.
+
+== palier | En bas, sur les marches de l'allée, deux hommes en combinaison blanche, assis côte à côte, les mains sur les genoux. Leurs seaux sont vides.
+152 zef : Vous repeignez quoi ?
+153 ravaleur : Rien.
+154 fine : Vous attendez quelque chose ?
+155 ravaleur : Que ça sèche.
+156 zef : Quoi donc ?
+157 ravaleur~L'autre (il lève les yeux vers le troisième) : Elle.
+158 zef : Ça risque d'être long.
+159 ravaleur (il se lève, sans se presser) : On a le temps. On est payés à la façade.
+
+== horloge [tel:valfleury] | Le téléphone sonne avant qu'ils aient trouvé la voiture.
+160 valfleury : Joseph. On me dit que l'immeuble est bruyant, le samedi.
+161 zef : C'est… une horloge.
+162 valfleury (il rit de bon cœur) : Une horloge ! Ah, c'est bien. J'ai mis trente ans à racheter la maison où je suis né, vous savez. J'ai commencé par la loge.
+163 valfleury : Lundi, pour la signature. Et mangez autre chose que des bugnes.
+164 zef (raccroche) : …Comment y sait, pour les bugnes ?
+165 fine : Lève la tête.
+166 zef (en face, au cinquième, un homme en blanc suspendu à une corde leur fait un petit signe) : Ah.
+
+# ---------- pendant les visites ----------
+== faux [variantes] | Ce n'était pas le bon bruit.
+167 philomene : Ça ? C'est la plomberie. Elle chante. Elle est comprise.
+168 passant~Une voix : Il y a quelqu'un, au-dessus ?
+169 philomene : Non ! Enfin si ! Enfin bientôt plus !
+170 philomene : Le charme de l'ancien ! On ne s'en lasse pas, il ne nous laisse pas le temps !
+
+== tot [variantes] | Trop tôt, ou trop tard.
+171 fine : Trop tôt. Elle n'avait encore rien promis.
+172 fine : Trop tard. Le mensonge est passé.
+173 fine : Une mesure après. Écoute-la respirer.
+
+== remue [variantes] | Zélie, pendant qu'on court autour d'elle.
+174 zelie : Doucement, avec mon métier !
+175 zelie : Tu lui veux quoi, à mon évier ?
+176 zelie : Voilà qu'y sifflent, maintenant !
+177 zelie : C'est la fête ? On me dit jamais rien !
+178 zelie : Prends une bugne en passant !
+
+== echec_achat [variantes] | Ils ont signé un papier, en bas.
+179 zef : Ils achètent. Ils achètent PLUS CHER.
+180 fine : Nous venons de faire monter le quartier.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+181 basile : Visites : trois. Offres : aucune. Bugnes : plus aucune. Le voisin d'en face demande à être prévenu, la prochaine fois.
+
+== bilan_signe [variantes] | Procès-verbal, B. Mermet.
+182 basile : Une signature. Vingt mille euros. Il reste des bugnes. Personne n'en a repris.
+
+== apres_bebert [sms:bebert] | Le soir.
+183 bebert : On m'a sifflé tout le samedi matin. Je dépose une motion. Je sais pas encore si elle est pour ou contre.

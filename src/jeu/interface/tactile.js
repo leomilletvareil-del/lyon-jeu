@@ -28,7 +28,7 @@ export class Tactile {
   }
   montre(oui) { this.oui = oui; document.body.classList.toggle('tactile', oui); if (!oui) this.lache(); this.etat = ''; }
   /** tout est relâché : fenêtre ouverte, page quittée, doigt perdu */
-  lache() { const T = this.T; T.volant = T.gaz = T.frein = T.avance = T.cote = 0; T.main = T.boost = T.course = T.tire = T.vise = false; this.boule.style.transform = ''; this.doigt = null; this.el.classList.remove('visee'); for (const k in this.b) { const b = this.b[k]; if (b.classList.contains('bas')) { b.classList.remove('bas'); const B = BOUTONS[k]; if (B?.[2] === 'touche') this.En.appuie(B[3], false); } } }
+  lache() { const T = this.T; T.volant = T.gaz = T.frein = T.avance = T.cote = 0; T.main = T.boost = T.course = T.tire = T.vise = false; this.boule.style.transform = ''; this.doigt = null; this.el.classList.remove('visee'); for (const k in this.b) { const b = this.b[k]; if (b.classList.contains('enfonce')) { b.classList.remove('enfonce'); const B = BOUTONS[k]; if (B?.[2] === 'touche') this.En.appuie(B[3], false); } } }
 
   // ---------- pouce gauche
   pouce(z, surFond) {
@@ -53,7 +53,7 @@ export class Tactile {
       if (k === 'passer') { if (v) this.action('valide', true); return; } if (k === 'agir') { if (v) this.action('action', true); return; }
       if (facon === 'tenu') { T[a] = a === 'gaz' || a === 'frein' ? +v : v; if (k === 'tire' && v && !this.j.J.pied) this.vibre(); } else if (facon === 'touche') { En.appuie(a, v); } else if (facon === 'vise') { if (v) { T.vise = !T.vise; this.el.classList.toggle('visee', T.vise); } } else if (v) this.action(k === 'roue' && !this.j.J.pied ? 'arme+' : a, true);
     };
-    b.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button) return; e.preventDefault(); if (id !== null) return; id = e.pointerId; try { b.setPointerCapture(id); } catch { /* doigt déjà levé */ } b.classList.add('bas'); this.vibre(); met(true); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, (e) => { if (id !== e.pointerId) return; id = null; b.classList.remove('bas'); met(false); });
+    b.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button) return; e.preventDefault(); if (id !== null) return; id = e.pointerId; try { b.setPointerCapture(id); } catch { /* doigt déjà levé */ } b.classList.add('enfonce'); this.vibre(); met(true); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, (e) => { if (id !== e.pointerId) return; id = null; b.classList.remove('enfonce'); met(false); });
     if (k === 'tire' || k === 'vise') this.suit(b, null, 1.1);
   }
   vibre(ms = 7) { try { navigator.vibrate?.(ms); } catch { /* sans vibration */ } }

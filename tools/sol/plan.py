@@ -338,7 +338,9 @@ def teinte(m, soleil, ombre, refo, sur=False):
     if soleil is None: Ld = d @ [.2126, .7152, .0722]; L2 = min(max(L2, .72 * Ld), 1.35 * Ld)      # à l'ombre, la clarté est mal connue; c = c * L2 / max(L, 1e-4)
     if sur and m in ('enrobe', 'asphalte'): s = .5                                                 # vaste surface bien vue au soleil : un enrobé rouge est rouge
     if s < 9: g = c.mean(); c = g + np.clip(c - g, -s * g, s * g)            # enrobés et pavés gris : la teinte reste presque neutre
-    k = .85 if soleil is not None else .30; return np.clip(d * (1 - k) + c * k, .01, .8)
+    k = .85 if soleil is not None else .30; c = d * (1 - k) + c * k
+    if m in ('dalles', 'pave', 'mosaique', 'pave_vieux', 'beton', 'desactive', 'bordure', 'bois'): c[0] = min(c[0], 1.14 * c[1]); c[2] = min(max(c[2], .72 * c[1]), 1.03 * c[1])      # une pierre n'est ni rose ni bleue : c'était un store
+    return np.clip(c, .01, .8)
 def matiere_photo(soleil, ombre, vert, refo):
     """revêtement probable d'un sol privé ou mal renseigné, d'après sa couleur"""
     if vert > .55: return 'herbe'

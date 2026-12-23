@@ -1,0 +1,61 @@
+@ h15b « Le Gros Caillou : onze kilos » — Dimanche 22 novembre, 17 h. Vent du midi en rafales. Zef au volant, Fine sur le plateau. Du théâtre au garage de Paulo.
+
+== charge_aime | Devant le théâtre. Sur le plateau de la camionnette, un rocher de quatre mètres. Aimé le soulève d'un doigt.
+1 aime : Résine, toile, six couches. La mousse est cousue. Les pigeons sont peints.
+2 zef : Vous avez peint les… ?
+3 aime : Une par une.
+
+== charge_hippolyte | Devant le théâtre. Sur le plateau de la camionnette, quelque chose de gris, de quatre mètres, avec une expression.
+4 hippolyte~Gnafron : Alors ? ALORS ?
+5 zef (en fait le tour) : …Il a un nez.
+6 hippolyte~Gnafron : C'est un caillou de FACE !
+7 fine : On dirait votre marionnette.
+8 hippolyte~Gnafron (très ému) : Merci.
+
+== consigne | Le vent couche une poubelle, au bout de la rue.
+9 fine : Onze kilos, et la voilure d'un trois-mâts. Je monte derrière. Pas plus de quarante, et tu freines aux rafales.
+10 zef : C'est un caillou, y va pas s'envoler.
+11 fine : Joseph. C'est un cerf-volant.
+
+== rafale [variantes] | Le vent se lève d'un coup.
+12 fine : Rafale !
+13 fine : Il se soulève ! Doucement !
+14 zef : Y décolle, y décolle, y décolle !
+15 fine : Je le tiens par la mousse !
+16 fine : Au prochain carrefour, ça vient de la gauche !
+17 zef : Tiens-le ! — Je le TIENS !
+
+== route [route] | Elle est assise contre le rocher, une main derrière elle, comme on tient un cheval.
+18 zef : Ça va, là-derrière ?
+19 fine : Je suis adossée à une montagne creuse. C'est très reposant.
+20 zef : Inès a laissé un mot à ma mère. Elle voulait savoir ta pointure.
+21 fine : …Pour quoi faire ?
+22 zef : Marcher, je suppose.
+23 fine (après un feu) : Et Durance ?
+24 zef : Elle me compte.
+25 fine : Elle compte sur toi, ou elle te compte ?
+26 zef : Elle me compte.
+27 fine : Avec une préposition, ça changerait tout.
+28 zef : Un jour, on va se marier, toi et moi.
+29 fine : Pardon ?
+30 zef : Chacun de son côté !
+31 zef : Et y sera pas là pour découper le poulet.
+32 fine : Non.
+33 zef : Remarque. Y le découpait très mal.
+34 fine (elle sourit, il ne peut pas le voir) : Très mal.
+
+== garage | Le garage de Paulo. Ils ont poussé le rocher entre deux voitures.
+35 paulo (en fait le tour, une clé à la main) : C'est le… Ah, vous avez… Non mais c'est LE…
+36 zef : C'est le faux, Paulo.
+37 paulo : Ah ! Ben oui. Parce que le vrai, il est plus… Enfin, il est moins… Voilà.
+
+== garage_nez | Il s'est arrêté devant le nez.
+38 paulo : Et le nez, c'est… ?
+39 zef : C'est de face.
+
+== echec_envol [variantes] | Une rafale. Le plateau est vide.
+40 zef : Il est sur la Saône. Il flotte. Il a l'air bien.
+41 fine : Nous venons de perdre un rocher dans le ciel.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+42 basile : Rocher factice livré. Poids à l'arrivée : onze kilos, moins un peu de mousse.

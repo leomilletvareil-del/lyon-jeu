@@ -1,0 +1,201 @@
+@ h15d « Le Gros Caillou » — Lundi 23 novembre. En plein jour, avec un papier ; ou à trois heures du matin, avec de l'élan. Puis la descente, pour tout le monde.
+
+# ---------- A : en plein jour ----------
+== a_arrete | L'esplanade, dix heures. Quatre barrières, deux gilets orange, un gyrophare. Fine colle l'arrêté sur un poteau.
+1 fine : Lis-le.
+2 zef : C'est toi qui l'as écrit.
+3 fine : Lis-le, Joseph. Il y a toujours quelqu'un qui lit.
+
+== a_ferlay | Une dame, un cabas, des lunettes au bout d'une chaînette. Elle a tout lu.
+4 ferlay : C'est vous, le responsable ?
+5 zef : Non. …Oui.
+6 ferlay : J'ai lu.
+7 zef (bas) : Oh non.
+8 ferlay : Deux fois.
+
+== a_q1 | Première question.
+9 ferlay : Alors. C'est de quelle heure à quelle heure ?
+== a_q1_ok | C'était écrit.
+10 ferlay : Pause comprise. Bon.
+== a_q2 | Deuxième question.
+11 ferlay : Et on le déplace pour quoi faire, au juste ?
+== a_q2_ok | C'était écrit.
+12 ferlay : C'est vrai qu'il est sale. Personne le dit.
+== a_q3 | Troisième question.
+13 ferlay : Et les pigeons ?
+== a_q3_ok | C'était écrit.
+14 ferlay : C'est bien. On les prévient jamais.
+== a_q4 | Dernière question.
+15 ferlay : Et nous, pendant ce temps-là, on regarde quoi ?
+== a_q4_ok | C'était écrit.
+16 ferlay (très digne) : De courtoisie. Comme pour les voitures.
+
+== a_faux [variantes] | Ce n'était pas écrit.
+17 ferlay : C'est pas ce qu'y a d'affiché.
+18 ferlay : Vous l'avez pas lu, vous.
+19 ferlay (remet ses lunettes) : Article combien ?
+
+== a_convaincue | Elle replie ses lunettes.
+20 ferlay : Je vais vous dire une chose, jeune homme. C'est le premier arrêté que je comprends.
+21 fine (de loin, sans se retourner) : Merci.
+
+== echec_ferlay [variantes] | Elle a sorti un sifflet de son cabas.
+22 ferlay : THÉRÈSE ! SOLÈNE ! Y NOUS PRENNENT LE CAILLOU !
+23 fine : Elle n'a même pas eu besoin du troisième exemplaire.
+
+# ---------- B : la nuit ----------
+== b_nuit | Trois heures du matin. Le vent est tombé. La nuit, le rocher a l'air plus gros.
+24 fine : Trois sangles. Une devant, une derrière, une dessous.
+25 zef : Et si quelqu'un passe ?
+26 fine : On fait comme s'il n'y avait rien.
+27 zef : Y a une GRUE, Fine.
+
+== b_sangles [variantes] | Une sangle passe sous la pierre.
+28 fine : Plus bas. Sous le ventre.
+29 zef : Y dort, tu crois ?
+30 fine : Doucement. On ne réveille pas cent quarante mille ans.
+
+== b_mouton | Deux agents, à pied, au bout de l'esplanade. L'un des deux mange une brioche.
+31 agente : Chef. Y a une grue.
+32 mouton (il mâche) : J'ai noté.
+33 agente : On fait quoi ?
+34 mouton : On note.
+
+== echec_mouton [variantes] | Il a levé sa lampe.
+35 mouton : Là, j'ai noté un monsieur sous un caillou. Ça fait deux choses.
+
+# ---------- le levage ----------
+== grutier_durance | La cabine de la grue. Elle ne le regarde pas.
+36 durance : C'est pour qui, ton caillou ?
+37 zef : Pour un jardin.
+38 durance : J'ai un père à mettre à l'eau. Il me faut quinze pour cent, pas une réponse.
+
+== grutier_bebert | La cabine de la grue. Il a mis un casque, et une cravate sous le casque.
+39 bebert : Camarade ! Levage du patrimoine commun, mise à l'abri, article unique, adopté !
+40 zef : C'est ça.
+41 bebert : Y le trouvera jamais, le barbu ! On le met où ?
+42 zef : À l'abri.
+43 bebert (ému) : À l'abri.
+
+== leve | Le câble se tend. Vingt tonnes quittent le sol sans un bruit. Dessous, un rond de terre très pâle, qui n'avait pas vu le jour depuis longtemps.
+44 zef : …Y vole.
+45 fine : Il est beau, dessous.
+46 claudius (derrière eux ; personne ne l'a entendu venir) : Il… part ?
+47 zef : Claudius. C'est pas ce que… Y va revenir.
+48 claudius (il pose sa paume sur la pierre, en l'air) : Dites-lui… de prendre son temps.
+
+== casse | Un claquement sec, très haut. Le câble a lâché.
+49 aime (dans l'oreillette, blanc jusque dans la voix) : Qui a dit le mot ?
+50 zef : Quel mot ?
+51 fine : « Corde ».
+52 aime : ENCORE ?
+
+== roule | Le Gros Caillou touche terre. Il hésite. Puis il prend la descente.
+53 zef : Fine.
+54 fine : Je vois.
+55 zef : Fine, y descend.
+56 fine : Je VOIS.
+57 zef : MONTE !
+
+== course [route] | Le camion derrière, le rocher devant. Il roule sans se presser, comme quelqu'un qui connaît le chemin.
+58 zef (par la fenêtre) : PARDON ! PARDON, MADAME !
+59 fine : À gauche ! Il prend à gauche !
+60 zef : Y met jamais son clignotant !
+61 fine : Cent quarante mille ans qu'il attend une pente.
+62 zelie (à sa fenêtre, au troisième) : C'EST QUOI, CE BRUIT ?
+63 zef : RIEN, ZÉLIE ! C'EST LE CAILLOU !
+64 zelie : AH ! Y S'EST DÉCIDÉ !
+65 karim (dans le poste) : Allô la Colline. On me signale montée Bonafous un véhicule… minéral. À contresens. Je le dis comme on me le dit.
+66 passant : C'était le Gros Caillou ?
+67 passante : Non. …Si.
+68 fine : Il a grillé le feu.
+69 zef : Y en a vu d'autres.
+
+== pousse [variantes] | Le pare-chocs contre la pierre.
+70 fine : Ne le pousse pas, il se vexe !
+71 fine : Oui ! Par là ! Vers le mur !
+72 zef : Allez, mon gros. Allez. À la maison.
+
+== crochet [variantes] | Le crochet de la grue a mordu une sangle.
+116 fine : Accroché ! Freine !
+117 zef : Allez, mon gros. Reviens.
+118 fine : On le tient. …Est-ce qu'on le tient ?
+
+== lache [variantes] | Le câble a lâché, encore.
+119 fine : Il a lâché !
+120 aime : Personne. Ne dit. Le mot.
+121 zef : On en a d'autre, du câble ?
+
+== choc_voiture [variantes] | Une voiture garée n'est plus garée.
+73 zef : C'est lui ! C'est pas moi, c'est LUI !
+74 fine : Elle était mal garée. Maintenant, elle est plate.
+75 passant~Un monsieur (du balcon) : MA VOITURE !
+
+== arret | Le quai, le Rhône. Le rocher s'est arrêté à vingt centimètres d'un banc. Sur le banc, une dame lit le journal. Elle tourne la page.
+76 zef (à bout de souffle) : Bonjour, madame.
+77 passante~La dame (sans lever les yeux) : Il reste là ?
+78 fine : Non, madame. Il est attendu.
+
+== echec_rhone [variantes] | Il n'a pas trouvé le banc. Il a trouvé le Rhône.
+79 zef : C'est un gros caillou dans l'eau. Remarque, y a plus rien qui dépasse.
+80 fine : La mer est à trois cents kilomètres. Il y sera pour Noël.
+
+== echec_perdu [variantes] | Il est loin devant.
+81 fine : Il nous a semés, Joseph. Un caillou.
+
+# ---------- qui a le vrai ? ----------
+== deux | Le jour se lève, ou se couche. Deux rochers sur deux plateaux, côte à côte, sous un pont.
+82 zef : On en a deux. Un vrai et un faux. Et deux personnes qui attendent le vrai.
+83 fine : L'une paie quatre cent mille euros.
+84 zef : Et l'autre vient lui parler tous les matins.
+
+== jardin_vrai | Un jardin d'Ainay, derrière un mur. Le rocher sur la pelouse. Une très vieille dame, un châle.
+85 hortense (la main sur la pierre, longtemps) : Comme il est laid.
+86 edmond : Madame est heureuse.
+87 hortense : Il est froid. C'est bien lui. Toute ma vie, je les ai vus de ma fenêtre, là-haut, assis dessus à refaire le monde.
+88 hortense : Eh bien, mes petits, refaites-le debout.
+
+== jardin_faux | Un jardin d'Ainay, derrière un mur. Le rocher sur la pelouse. Une très vieille dame, un châle.
+89 hortense (la main sur la pierre, longtemps) : Comme il est laid.
+90 edmond (il l'a touché du bout du parapluie ; ça sonne creux ; il regarde Zef ; il ne dit rien) : …
+91 hortense : Il paraissait plus lourd, de loin.
+92 edmond : Tout paraît plus lourd de loin, madame.
+93 edmond (à Zef, en le raccompagnant) : Il conviendrait qu'il ne plût pas.
+
+== jardin_nez | Il y a aussi le nez.
+94 hortense : Il me regarde, Edmond.
+95 edmond : Il admire Madame.
+
+== socle | L'esplanade, le lendemain matin. Des gens passent devant le rocher. Personne ne s'arrête. Puis si.
+96 ferlay : Je trouve qu'il a maigri.
+97 bebert : C'est le dépoussiérage !
+
+== socle_vrai | Le Grand Claudius a posé la main à plat sur la pierre. Il a fermé les yeux.
+98 claudius (après très longtemps) : Il est rentré… par la route.
+99 zef : Comment vous savez ?
+100 claudius : Il sent… le goudron.
+
+== socle_faux | Le Grand Claudius a posé la main à plat sur la pierre. Il a fermé les yeux. Il les rouvre.
+101 claudius : …
+102 zef : Claudius ?
+103 claudius (il ne retire pas sa main) : Il a… changé.
+104 zef : C'est l'âge.
+105 claudius : On change… tous.
+
+== puits | La nuit d'avant. Sous le socle, une plaque de fonte. Une échelle. En bas, une porte.
+106 fine (la clé, du premier coup) : Douze.
+107 zef (en haut de l'échelle, il ne descend pas) : C'est étroit ?
+108 fine : …Non.
+109 fine (elle passe la main sur le mur) : La pierre est neuve, là. Il l'a fait élargir.
+110 zef : Pourquoi y l'aurait élargi ?
+111 fine : Il y a quelqu'un, dans la famille, qui n'aime pas les endroits étroits.
+112 zef (un temps ; il pose le pied sur le premier barreau) : …
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+113 basile : Reçu : quatre cent mille. Versé à la Caution : trois cent quarante. Déplacé : un caillou. Replacé : un caillou. Le secrétaire, qui a servi d'échelle, en certifie les dimensions.
+
+== apres_mado [sms:mado] | Le midi.
+114 mado : Y a Léon au comptoir qui rit tout seul depuis dix minutes. Qu'est-ce que vous avez encore fait, tous les deux ?
+
+== apres_valfleury [sms:valfleury] | Le soir.
+115 valfleury : Lundi est passé, mes enfants. Je ne vous presse pas. Une sauce qu'on presse, elle tourne.

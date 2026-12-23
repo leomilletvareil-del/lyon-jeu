@@ -15,26 +15,33 @@ F.matiereA(x, y, z)           // 'verre' | 'enduit' | 'pierre' | 'beton' | … a
 F.vitre({ x, y, z })          // casse le carreau et rend { x, y, z, L, H, nx, nz } ; fait tout seul à l'évènement bus `vitre`
 F.batimentA(x, z)  F.dansBatiment(x, z)  F.toitA(x, z)  F.murs(x, z, r)      // immeuble { id, adr, st, bb… }, booléen, altitude du toit, segments au sol [x0, z0, x1, z1, bas, haut]
 F.heure(h)                    // part des logements éclairés ; lue toute seule dans jeu.heure
-F.palierDe(id)   F.bilan()    // 0 lointain, 1 complet, 2 simplifié ; ce qui est vivant en ce moment
+F.fenetres(x, y, z, r)        // carreaux autour d'un point : [{ x, yc, z, L, H, nx, nz, d }]
+F.retire(id, { f, ou: [n…] }) F.remet(id)   // logements où l'on entre : la vitre et la fausse pièce de ces ouvertures ne sont plus dessinées (aussi : ctx.percees au départ)
+F.palierDe(id)   F.bilan()    // 0 lointain, 1 complet, 2 simplifié ; ce qui est vivant en ce moment ; bilan().video = mémoire vidéo en Mo (images, lointain, proches, horizon, matières)
 ```
 Tout cela ne connaît que les secteurs chargés (1 à 1,5 km autour de la caméra). Les immeubles remplacés par un monument ne sont pas dessinés mais gardent leurs murs.
 
 ## Les trois couronnes
 | | Portée (haute / moyenne / legere) | Contenu |
 |---|---|---|
-| Proche, palier 1 | 38 / 26 / jamais | tout en volume : menuiseries, lames, lambrequins, moulures, consoles, génoise, bouts de tuiles |
+| Proche, palier 1 | 38 / 26 / jamais (46 m au plus pour une façade ou une fenêtre) | tout en volume : menuiseries, lames, lambrequins, moulures, consoles, génoise, bouts de tuiles |
 | Proche, palier 2 | 118 / 85 / 45 m | murs percés, tableaux, volets, encadrements, corniches, balcons, gouttières, cheminées à mitrons |
-| Lointain | 1 250 / 900 / 560 m | par secteur, en 4 morceaux : murs et toits réels avec l'image lointaine, un rectangle par fenêtre (dessiné par le shader, éclairé la nuit), avant-toits, faîtages, souches. Secteurs sans photo (`v_`) : façades composées, portée 62 % |
+| Lointain | 1 250 / 900 / 440 m | par secteur, en 4 morceaux : murs et toits réels avec l'image lointaine, un rectangle par fenêtre (dessiné par le shader, éclairé la nuit), avant-toits, faîtages, souches. Secteurs sans photo (`v_`) : façades composées, portée 62 % |
 | Horizon | toute la ville | un seul fichier, deux teintes par immeuble, étages et travées dessinés par le shader |
 
 - **Vie d'un secteur** (`secteurs.js`) : téléchargé par `ctx.flux`, ouvert par un ouvrier (toujours le même : `I + J`), géométrie et images posées une à une par `flux.tache`, fondu de 1,1 s par trame pendant que l'horizon s'efface ; à 260 m au-delà de la portée, fondu inverse puis tout est rendu (géométries, couches d'images, numéros d'immeubles, mémoire de l'ouvrier).
-- **Réserves fixes** : 16 384 immeubles, 92 + 40 couches d'images de 2 048 px en BC1 (360 Mo de mémoire vidéo, moitié moins en `moyenne`).
+- **Réserves fixes** : 16 384 immeubles ; images : 72 + 24 couches de 2 048 px (268 Mo) en `haute`, 60 + 28 de 1 024 px (61 Mo) en `moyenne`, 24 + 8 de 1 024 px (22 Mo) en `legere`. BC1 sur ordinateur, ETC sur téléphone (`src/coeur/etc.js`, `?etc` dans l'adresse pour l'essayer) ; dans les pages photographiées, 26 + 20 couches et 560 m de portée (`floin=1250` pour tout voir).
+- **Détail selon l'œil** (`niveauDe`, `signature` dans `proche.js`) : façade ou fenêtre à plus de 46 m -> palier 2, à plus de 130 m ou vue de dos -> l'essentiel. L'immeuble n'est remonté que si cette signature change.
+- **Téléphone** (`legere`, `reserve.js`) : tous les immeubles proches dans deux maillages communs (2 appels de dessin), ombres portées par le lointain seul, garde-corps en couverture partielle, un seul secteur ouvert à la fois dans l'ouvrier. Compté aux vraies cascades : 16 à 23 appels et 75 à 89 Mo de mémoire vidéo pour toutes les façades.
+- **Horizon** : un seul `BatchedMesh` (1 appel), carrés de 1 km, les plus gros immeubles d'abord ; ce qui ferait moins de quelques pixels n'est pas dessiné (`grain`).
 - **État** : une texture d'un point par immeuble (paliers, apparition) et une par secteur (horizon effacé), lues par les shaders ; aucun appel de dessin à changer.
 - `atelier.js` : 2 ouvriers (1 en `legere`), file par priorité (l'immeuble le plus proche d'abord), deux travaux d'avance.
-- Essai : `tools/verrou.sh node --expose-gc tools/kit-facades/trajet.mjs --km 8` traverse Lyon sans écran et vérifie que rien ne s'accumule.
+- **Tampons** : `flux.telecharge` rend le même tampon à tous ceux qui demandent un fichier en même temps : on le copie avant de le donner à l'ouvrier.
+- Essai : `tools/verrou.sh node --expose-gc tools/kit-facades/trajet.mjs --km 8 [--q legere --etc]` traverse Lyon sans écran et vérifie que rien ne s'accumule et qu'aucun tampon partagé n'est vidé.
 
 ## Façades
 - `proche.js`, `pieces.js`, `ferronnerie.js`, `styles.js`, `toits.js` : le kit lyonnais. `modernes.js` : murs-rideaux, balcons récents, brise-soleil, toits-terrasses équipés. `percements.js` : compose les façades des immeubles sans photo. `decor.js` : jardinières, plantes, linge, climatiseurs, paraboles, guirlandes du 6 décembre au 7 janvier.
+- `releves.js` : lucarnes (`lu`), édicules (`ed`) et gaines mesurés au laser. `lointain.js`, `raccords` : bouts de façades prolongés jusqu'au voisin, petits murs de retour (avant-corps, façades décalées) absents des données.
 - `matieres.js` : trois matières. `facades_mur` = couleur de la photo × grain, normale, rugosité ; `facades_vitre` = pièce en fausse perspective, rideaux, reflets, lampes, silhouettes derrière les voilages, télévisions, carreaux cassés ; `facades_horizon`. Toutes passent par `mat.prepare`.
 - **Boutiques.** Avec `ctx.boutiques === true` : rien entre le sol et `rd.y` (juste un fond sombre en retrait), sauf dans les secteurs `v_` où les rez-de-chaussée sont faits ici.
 - Ombres : les pièces fines et les fenêtres sont en fin d'index et n'en portent pas ; la plus grande cascade ne dessine que le lointain.
@@ -42,9 +49,13 @@ Tout cela ne connaît que les secteurs chargés (1 à 1,5 km autour de la camér
 ## Commandes
 ```bash
 python3 tools/index_ville.py                                       # après chaque export : sinon un secteur nouveau n'est pas chargé
-tools/verrou.sh python3 tools/kit-facades/volumes.py secteurs      # v_I_J.pk pour toute la ville (7 min) ; « … secteurs 6,3 6,4 » pour quelques-uns
-tools/verrou.sh python3 tools/kit-facades/volumes.py horizon       # horizon.pk (4 min)
-tools/verrou.sh python3 tools/kit-facades/detail.py                # detail.pk (15 s)
+tools/verrou.sh --fond python3 tools/kit-facades/volumes.py secteurs   # v_I_J.pk pour toute la ville (7 min) ; « … secteurs 6,3 6,4 » pour quelques-uns. Lit aussi raw/laser/toits et raw/laser/neufs
+tools/verrou.sh --fond python3 tools/kit-facades/volumes.py horizon    # horizon.pk (10 min)
+tools/verrou.sh python3 tools/kit-facades/detail.py                # detail.pk (15 s) ; puis « … detail.py --leger » : detail_leger.pk (téléphones, 0,47 Mo)
+node tools/kit-facades/verifie_glsl.mjs                            # tous les shaders, sans navigateur (3 s)
+tools/verrou.sh node tools/kit-facades/appels.mjs --q legere --etc --vues republique,quai   # appels de dessin, triangles et mémoire vidéo par point de vue
+tools/verrou.sh node tools/kit-facades/essai_rayon.mjs s_2_4       # précision des tirs
+node tools/photo.mjs lab/toits.js fourviere --p floin=1250         # la ville vue de haut, dans le jeu entier : lourd, à réserver aux images finales
 node tools/photo.mjs lab/facades.js [vues] [--q moyenne] [--amb nuit] [--p "floin=1250&secteurs=2_3&vues=nom,x,h,z,cx,ch,cz,fov"]
 ```
 
@@ -52,7 +63,8 @@ node tools/photo.mjs lab/facades.js [vues] [--q moyenne] [--amb nuit] [--p "floi
 - Façade `m` : matière du mur parmi `enduit, enduit_vieux, pierre, pierre_doree_assise, pierre_grise_assise, moellon, beton, brique`. Sinon : choisie selon le style.
 - Façade `mr: { y0, y1, et, tr, al }` : mur-rideau entre y0 et y1 (hauteur d'étage, largeur d'un panneau, hauteur de l'allège pleine), à la place des ouvertures.
 - `li` balcon, 7e champ : `'plein' | 'verre' | 'barreaux'`.
-- Immeuble `ch` : souches `[[x, z, dx, dz, longueur, largeur, y bas, y haut], …]`. Sinon : souches plausibles sur les faîtages, toujours les mêmes.
+- Immeuble `ch` : souches `[[x, z, dx, dz, longueur, largeur, y bas, y haut], …]` (le haut comprend les mitrons). Sinon : souches plausibles sur les faîtages, toujours les mêmes. `lu` lucarnes et `ed` édicules, même forme. `lz: 1` : toit mesuré au laser, on n'y invente plus rien.
+- Immeuble `mo` sans modèle chargé : dessiné ici en entier, rez-de-chaussée compris.
 - Options d'ouverture absentes : complétées par le style. Présentes : respectées. Pages d'images : 2048 px de côté au plus.
 
 ## Format de l'horizon

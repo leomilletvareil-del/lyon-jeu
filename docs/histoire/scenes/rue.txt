@@ -1,0 +1,174 @@
+@ rue — Ce qui arrive dans la rue quand on ne cherche rien. On peut toujours passer son chemin. Les répliques « _zef » et « _fine » se jouent selon qui l'on est.
+
+# ---------- le portefeuille
+== portefeuille_rendre_zef | Il court après le passant.
+1 zef : Monsieur ! Vous avez fait tomber ça.
+2 passant : Mon portefeuille ! Je l'ai fait tomber, moi ?
+3 zef : Vous, non. Votre poche.
+4 passant : Tenez. Si, si. J'insiste. Ça m'arrive pas souvent, d'insister.
+== portefeuille_rendre_fine | Elle rattrape le passant sans courir.
+5 fine : Monsieur. Ceci vous appartient, je crois.
+6 passant : Mon portefeuille ! Il manque rien ?
+7 fine : Il ne manque rien. C'est très inhabituel pour moi.
+8 passant : …Tenez. Pour vous.
+== portefeuille_leger | Il l'ouvre. Il compte.
+9 passant : Il manque vingt euros.
+10 passant : J'avais compté en bas de l'immeuble. Et au coin. Et là.
+11 passant : Vous, par contre, vous comptez pas assez.
+== portefeuille_garder | Dedans : quarante-cinq euros, et un mot plié en quatre.
+12 passant~Le mot, plié en quatre : « Si vous l'avez trouvé, merci de le rendre. Si vous le gardez, j'espère que ça ira mieux. »
+
+# ---------- deux voitures, un constat
+== bugne [fond] | Deux conducteurs, deux pare-chocs, un formulaire.
+13 passant~Le conducteur : Je serrais à droite !
+14 passante~La conductrice : Vous serriez à droite À GAUCHE !
+15 passant~Le conducteur : Vous avez un stylo ?
+16 passante~La conductrice : Il écrit pas.
+17 passant~Le conducteur : Croix dans la case douze. Non, ça, c'est la case « caravane ».
+18 passante~La conductrice : Dessinez-moi une voiture. C'est une voiture, ça ? On dirait un poulet.
+== bugne_stylo | Quelqu'un leur tend un stylo.
+19 passant~Le conducteur : Ah ! Merci. Vous avez vu l'accident ?
+20 passant~Le conducteur : Non ? Parfait. Un témoin neutre.
+21 passante~La conductrice (elle écrit) : Et là, c'est votre numéro ?
+22 passant~Le conducteur : C'est pour le constat.
+23 passante~La conductrice : Bien sûr que c'est pour le constat.
+24 passant~Le conducteur : …Vous dînez tôt, vous ?
+
+# ---------- le violoncelle
+== violoncelle [fond] | Un étui descend la rue sur ses roulettes. Quelqu'un court derrière.
+25 passante~La violoncelliste : Arrêtez-le ! ARRÊTEZ-LE !
+26 passante~La violoncelliste : Il a cent trente ans ! Il a jamais couru !
+27 passante~La violoncelliste : Pas par les cordes ! Par le MANCHE !
+== violoncelle_sauve_zef | Il l'a arrêté du pied.
+28 passante~La violoncelliste (pliée en deux) : Vous lui avez sauvé les ouïes.
+29 zef : Y roule bien, pour son âge.
+30 passante~La violoncelliste : Tenez. C'est mon cachet de ce soir. Sans lui, y a pas de ce soir.
+== violoncelle_sauve_fine | Elle l'a arrêté d'une main. Elle a ouvert l'étui.
+31 fine : Votre la est descendu.
+32 passante~La violoncelliste : Il a eu peur.
+33 fine (elle tourne une cheville, d'un rien) : Voilà.
+34 passante~La violoncelliste : …Vous êtes qui ?
+== violoncelle_perdu | Au bas de la rue, un bruit de bois.
+35 passante~La violoncelliste : …C'était un ré.
+
+# ---------- le mime
+== mime | Rue Saint-Jean. Un mime agite les bras. Deux passants l'observent.
+36 passante : Il dit qu'on l'a volé.
+37 passant : Non. Il dit qu'il est dans une boîte.
+38 passante : C'est SA boîte qu'on a volée !
+39 passant : Ah, celle avec l'argent !
+== mime_voleur [variantes] | Un jeune homme, rattrapé, la caisse sous le bras.
+40 passant~Le voleur : Ça va, ça va ! Y a que des centimes !
+41 passant~Le voleur : Il a même pas crié ! Je croyais qu'il était d'accord !
+== mime_merci | La caisse est revenue. Le mime s'incline. Il cueille quelque chose dans l'air et le tend.
+42 passante : Il vous offre une fleur.
+43 passant : Non, c'est un parapluie.
+44 passante : C'est une FLEUR, Bernard.
+
+# ---------- le faux agent
+== agent [fond] | Un homme en uniforme approximatif contrôle un couple de touristes.
+45 passant~L'agent : Contrôle ! Passeports, bagues et montres.
+46 passant~Un touriste : La montre aussi ?
+47 passant~L'agent : Surtout la montre. C'est un contrôle horaire.
+48 passant~L'agent : Et le petit sac. Il a l'air fatigué, le petit sac. Je le garde en observation.
+== agent_zef | Zef s'est approché.
+49 zef : Et vous, vos papiers ?
+50 passant~L'agent (il transpire) : Ils sont… en contrôle.
+51 zef : Un vrai, ça met pas des baskets à scratch.
+52 passant~L'agent : …Bon.
+== agent_fine | Fine s'est approchée.
+53 fine : Votre insigne vient d'une boîte de céréales.
+54 passant~L'agent : C'est un modèle ancien.
+55 fine : Il y a un tigre dessus.
+56 passant~L'agent : …Bon.
+== agent_fin | Il est parti en courant. Il a laissé le petit sac.
+57 passant~Un touriste : C'était pas un vrai ?
+58 passant~Un touriste : Nous, on a trouvé qu'il était très bien.
+
+# ---------- l'abonnement
+== fleurs | Un marchand de fleurs, deux jeunes gens en doudoune sans manches.
+59 collaborateur : Tu n'as pas ouvert l'application depuis douze jours. On s'inquiète.
+60 passant~Le fleuriste : J'ai payé le mois dernier !
+61 collaborateur : Et on a adoré.
+62 collaborateur : Tu as de très belles vitres. Tu veux qu'on en parle ?
+== fleurs_merci | Les deux jeunes gens sont repartis en trottinette, l'un portant l'autre.
+63 passant~Le fleuriste : Vous aimez les pivoines ?
+64 passant~Le fleuriste : En novembre, j'en ai pas. Mais en mai, venez. Venez tous les ans.
+
+# ---------- la file
+== file [fond] | Huit heures du matin, une boulangerie, six personnes. Un homme passe devant tout le monde.
+65 passant~Le monsieur pressé : Je suis pressé, j'ai juste une question.
+66 passante : On a TOUS une question !
+67 passant : Moi, j'en ai deux, et une brioche.
+68 passante : Y a des gens qui attendent depuis Pâques, ici.
+== file_zef | Zef lui a montré le bout du trottoir.
+69 zef : La question, elle commence là-bas. Au bout.
+70 passant~Le monsieur pressé : Vous savez qui je suis ?
+71 passante : Le dernier.
+== file_fine | Fine l'a regardé, simplement.
+72 fine : Monsieur. Non.
+73 passant~Le monsieur pressé : …Pardon.
+74 passante : Elle a dit « non ». Vous avez entendu ? Comme ça : « non ».
+== file_merci | Toute la file applaudit. Une brioche passe de main en main jusqu'au joueur.
+75 passant : C'est de la part de tout le monde.
+
+# ---------- l'assemblée de trottoir
+== vote | Dans les pentes. Une table pliante en travers du trottoir, trois sociétaires, une boîte à chaussures.
+76 mutualiste : Halte ! On vote pour savoir si tu passes.
+77 mutualiste~Une sociétaire : Qui est pour ?
+78 mutualiste~Un autre : Je m'abstiens. Il a une tête d'amendement.
+== vote_attendre | On a attendu le dépouillement.
+79 mutualiste : Deux pour, un nul. Le nul, c'est un dessin.
+80 mutualiste~Une sociétaire : Adopté ! Tu peux passer. Avec une réserve sur les chaussures.
+== vote_urne | On a voté.
+81 mutualiste : T'as voté quoi ?
+82 mutualiste~Une sociétaire : C'est SECRET, Marcel !
+83 mutualiste : Trois pour, un nul. Bienvenue. C'est quatre euros la cotisation. Non ? Bon. Bienvenue quand même.
+== vote_trottoir | On a traversé la rue.
+84 mutualiste : Y change de trottoir ! C'est permis, ça ?
+85 mutualiste~Un autre : C'est une motion de contournement.
+
+# ---------- jusqu'au pont
+== course_defi | La nuit, à un feu, sur les quais. Une vitre se baisse.
+86 passant~Le pilote : Jusqu'au pont ?
+87 passant~Le pilote : Celui où t'arrives deuxième.
+== course_gagne | Il s'arrête à côté, essoufflé comme s'il avait couru.
+88 passant~Le pilote : T'as triché.
+89 passant~Le pilote : Je sais pas à quoi. Mais t'as triché. Tiens.
+== course_perd | Il est déjà adossé au parapet.
+90 passant~Le pilote : Elle est jolie, ta voiture. De loin, dans le rétro.
+
+# ---------- le visiteur du soir
+== visiteur | Tard, un beau quartier. Quelqu'un chuchote, un étage plus haut.
+91 passant~Une voix, là-haut : Psst. Vous auriez pas un tournevis ?
+== visiteur_fine | Fine lève la tête.
+92 fine : Cruciforme ?
+93 passant~Une voix, là-haut : Plat.
+94 fine : Vous êtes entré par la fenêtre ?
+95 passant~Une voix, là-haut : Je suis SORTI par la fenêtre. C'est maintenant que je sais plus.
+96 fine : Votre pied gauche. Il y a une corniche. Non, l'autre gauche. Et descendez comme on descend de cheval.
+97 passant~Une voix, là-haut (il est en bas, il n'en revient pas) : Vous faites ça depuis longtemps ?
+98 fine : Le rez-de-chaussée et le premier. Au-delà, c'est de la prétention.
+== visiteur_zef | Zef lève la tête.
+99 zef : Vous faites quoi, là-haut ?
+100 passant~Une voix, là-haut : Je réfléchis.
+101 zef : Sautez, y a une benne.
+102 passant~Une voix, là-haut : Elle est pleine de verre, la benne !
+103 zef : Alors sautez pas. …Attendez, je rapproche une voiture.
+104 passant~Une voix, là-haut (il est en bas, il n'en revient pas) : Je vous dois quelque chose. Tenez. C'est à… c'est à moi, maintenant.
+
+# ---------- ce qu'il en reste
+== velo | Un homme assis sur le trottoir, à côté d'un antivol fermé et d'un guidon.
+105 passant~Le propriétaire : Ils ont laissé l'antivol. C'est délicat.
+106 passant~Le propriétaire : C'est le quatrième. Je crois que c'est le même voleur. À force, on s'attache.
+== velo_zef | Zef s'assoit une seconde à côté.
+107 zef : Faudrait en prendre un moche.
+108 passant~Le propriétaire : C'était lui, le moche.
+== velo_fine | Fine s'arrête.
+109 fine : Votre antivol s'ouvre avec une épingle.
+110 passant~Le propriétaire : Je sais. C'est pour ça qu'ils me l'ont laissé.
+
+# ---------- l'homme en blanc
+== blanc | Un homme en combinaison blanche photographie une façade, étage par étage.
+111 ravaleur : Bougez plus.
+112 ravaleur : Pas vous. L'immeuble.

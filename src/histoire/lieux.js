@@ -28,11 +28,13 @@ export const LIEUX = {
   bellevue: L('Place Bellevue', 'Place Bellevue', [240.9, -1827.7, 1.5], [244.5, -1826.6, 1.5]),
   canut_zef: I('Chez Zef', 'Rue Bodin', 'canut_zef', [300.7, -1795.2, -0.6]),
   zelie: I('Chez Zélie', 'Rue Lebrun', 'canut_zelie', [315.7, -1929.9, 0]),
-  gros_caillou: L('Le Gros Caillou', 'Boulevard de la Croix-Rousse', [187, -1868, 1.2], [183, -1856.6, 1.6]),
+  gros_caillou: L('Le Gros Caillou', 'Boulevard de la Croix-Rousse', [185.6, -1864.2, 2.71], [183, -1856.6, 1.6]),
+  banc_rhone: L('Un banc, face au Rhône', 'Cours d’Herbouville', [480.4, -1786.6, 1.5], [473.4, -1784.6, 3.0]),
   banc_caillou: L('Le banc du Gros Caillou', 'Esplanade du Gros Caillou', [195, -1878, 1.6]),
   grenaille: I('Quincaillerie Grenaille', 'Rue du Griffon', 'quincaillerie', [238.6, -1282.5, 2.4]),
   plateau: L('Grande Rue de la Croix-Rousse', 'Grande Rue de la Croix-Rousse', [-42, -2183, 0]),
 
+  jardin_aubepin: L('Un jardin d’Ainay', 'Derrière un mur', [-292, 354, 0.3], null, { cour: true }),
   carriere: I('La carrière', 'Quai Pierre-Scize', 'carriere', [-886.4, -987.5, 1.95]),
 
   // ---------- Presqu'île
@@ -113,7 +115,7 @@ export const lieu = (cle) => LIEUX[cle] || null;
 export const PORTES = [
   ['Passage Thiaffait', 52, -1356, 'La première. On n’oublie pas la première.'], ['Cour des Voraces', 164, -1601, 'Six étages d’escaliers. On m’a vu. On m’a toujours vu.'], ['Passage Mermet', 110, -1416, 'Attention à la tête. Pas la tienne, la mienne.'], ['Montée du Perron', 128, -1425, 'Un coude, une rampe, un chat.'], ['Impasse des Capucins', 41.6, -1265.3, 'Une impasse, c’est une porte timide.'],
   ['Rue Lorette', 326, -1303, 'Personne ne la connaît. Elle ne s’en plaint pas.'], ['La cave de Chez Mado', 75.4, -1335.8, 'Celle du mercredi matin.'], ['Rue Capponi', 1, -1501, 'Le numéro impair.'], ['Tables-Claudiennes', -120.1, -1488.7, 'Les Romains passaient déjà. En se plaignant.'], ['Montée de l’Amphithéâtre', -167, -1348, 'Ça sent la pierre mouillée et le lion.'],
-  ['Passage de l’Abbaye', -187.3, -1214.8, 'Des dames très silencieuses. On s’entendait bien.'], ['Impasse du Mont-Sauvage', -298, -1600, 'Pas si sauvage.'], ['Cour des Moirages', 311, -1337, 'On y pliait la soie. On y plie encore les gens.'], ['Montée Saint-Sébastien', 263, -1410, 'Trois paliers. Je compte pour toi.'], ['Montée de la Grande-Côte', -57, -1600, 'Par la porte que tout le monde voit.'],
+  ['Passage de l’Abbaye', -187.3, -1214.8, 'Des dames très silencieuses. On s’entendait bien.'], ['Sous le Gros Caillou', 187.4, -1866.2, 'Sous ce qui ne bouge pas.'], ['Cour des Moirages', 311, -1337, 'On y pliait la soie. On y plie encore les gens.'], ['Montée Saint-Sébastien', 263, -1410, 'Trois paliers. Je compte pour toi.'], ['Montée de la Grande-Côte', -57, -1600, 'Par la porte que tout le monde voit.'],
   ['La cave de la rue Burdeau', -10, -1394, 'Le milieu des pentes. Pas encore le milieu.'], ['Passage des Terreaux', -5, -1034.7, 'Il fait un coude. Moi aussi.'], ['Passage Tolozan', 125, -902, 'Deux portes, un seul concierge, il dort.'], ['Le soupirail des Terreaux', 110, -1085, 'On entend les gens s’aimer au-dessus.'], ['Passage Ménestrier', 443, -858, 'Côté Rhône. L’autre pays.'],
   ['Rue Dubois', 2, -665, 'Une voûte. Un courant d’air. Rien d’autre, et c’est déjà bien.'], ['Passage des Imprimeurs', -8, -533, 'Ils travaillaient la nuit, eux aussi.'], ['Traboule du quai Saint-Antoine', 16, -525, 'Entre les poissons et les livres.'], ['Rue Thomassin', 35, -424, 'Elle ne mène nulle part. J’y vais souvent.'], ['Passage de l’Argue', 101, -373, 'La seule où je mets une cravate.'],
   ['Petit passage de l’Argue', 188.4, -390.9, 'La petite sœur.'], ['Cour des Archers', 176.3, -206.8, 'Trois marches de trop.'], ['La petite porte de la rue de Pazzi', -35.4, -176.7, 'Le mardi.'], ['Rue Moncharmont', -13, -170, 'Le théâtre est à côté. Personne n’a jamais demandé.'], ['Rue des Trois-Passages', 28, 525, 'Trois. Comme quoi, d’autres y ont pensé avant.'],

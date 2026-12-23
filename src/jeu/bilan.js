@@ -21,6 +21,6 @@ export class Bilan {
   /** toutes les deux secondes : rien d'urgent ici */
   maj(dt) {
     const j = this.jeu, J = j.J; if (!J.pied && J.vehicule?.modele === 'velo') this.s.velo += (J.v * dt) / 1000; if (!j.loi.n) this.calme += dt; if ((this.t -= dt) > 0) return; this.t = 2; if (this.calme > 3600) { this.calme = 0; this.s.joursCalmes++; } if (this.triche || j.partie.muet) return; const S = j.save;
-    for (const [cle, nom, , f] of SUCCES) { if (S.succes[cle] || !f(this.s, S, j)) continue; S.succes[cle] = 1; j.ui.titreMission(nom, 'Succès obtenu'); j.son?.('prime'); j.bus.emet('succes', { cle, nom }); break; }
+    for (const [cle, nom, , f] of SUCCES) { if (S.succes[cle] || !f(this.s, S, j)) continue; S.succes[cle] = 1; j.ui.toast(`Succès : ${nom}`, 5.5); j.son?.('prime'); j.bus.emet('succes', { cle, nom }); break; }
   }
 }

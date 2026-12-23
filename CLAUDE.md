@@ -1,76 +1,46 @@
 # Lyon entre deux collines
 
-Jeu de conduite en monde ouvert dans le centre de Lyon (Presqu'île, Vieux Lyon, Fourvière, Croix-Rousse), qui tourne dans le navigateur. Le propriétaire, Léo, l'appelle « GTA Lyon ». Three.js 0.170, JavaScript sans framework, données de la ville générées en Python.
+Monde ouvert réaliste dans le vrai Lyon, dans l'esprit des grands jeux d'action en monde ouvert : à pied, en voiture, armes, police, histoire à missions, commerces. Three.js 0.188 (WebGL2), JavaScript sans framework, données de la ville fabriquées en Python. Tourne entièrement dans le navigateur, hébergé gratuitement sur un Worker Cloudflare (fichiers statiques).
 
-## Contraintes du propriétaire
+## Contraintes du propriétaire (Léo)
+- **Entièrement gratuit** : outils, données, hébergement. Aucune clé d'API, aucun compte pour jouer.
+- **Exactitude** : immeubles, commerces (nom, place, devanture), rues, arbres, mobilier, monuments sont les vrais. Règles et mesures : `docs/EXACTITUDE.md`. Un lieu inventé ne prend jamais la place d'un vrai commerce.
+- **Réalisme** du rendu et des mouvements, et **fluidité** : trois niveaux, `haute` (portable récent avec une bonne puce graphique, 60 images/s), `moyenne`, `legere` (téléphone).
+- **Français** partout : interface, textes, commentaires, messages d'enregistrement.
+- Il n'est pas développeur : lui expliquer simplement ce qui a changé et comment le voir dans le jeu, sans jargon.
 
-- **Entièrement gratuit** : outils, données et hébergement. Aucun service payant, aucune clé d'API, aucun compte nécessaire pour jouer.
-- **Ordinateur peu puissant** : garder les trois niveaux de qualité (`QUALITY` dans `src/main.js`) et la résolution dynamique. Budget de rendu au départ (mesuré par `npm test`) : environ 320 000 triangles et 235 appels de dessin en qualité `med`, 230 000 et 170 en `low`. Tout ajout visuel doit rester dans ce budget ou être réservé à `high`.
-- **Un seul fichier autonome** : `dist/index.html` embarque le code et `src/city.json`. Aucune requête réseau pendant le jeu.
-- **Français** partout : interface, textes du jeu, commentaires, messages de commit.
-- **Pas de « GTA »** ni d'élément de Rockstar dans le jeu, pas de marque réelle sur les véhicules. Les piétons s'écartent et ne peuvent pas être percutés : choix assumé, ne pas le changer sans demande explicite.
-- **Crédits** obligatoires dans le menu (déjà présents dans `index.template.html`) : OpenStreetMap (ODbL), IGN BD TOPO, NASA SRTM, Métropole de Lyon.
-- Léo est étudiant en photographie, pas développeur : lui expliquer en français simple ce qui a changé et comment le voir dans le jeu, sans jargon.
+## Règles de contenu
+Tout ce que permet le genre (vols de voitures, fusillades, police, braquages de lieux inventés) est permis, avec ces limites : aucun enfant dans le jeu ; pas de contenu sexuel, ni torture, ni démembrement ; pas de violence scénarisée dans un lieu de culte, une école ou un hôpital ; aucune personne, marque, organisation ou affaire criminelle réelle ; aucun mode d'emploi du monde réel. Les vrais commerces sont un décor ou un lieu d'achat, jamais une cible. Le nom d'un autre jeu n'apparaît jamais dans le jeu. Crédits et licences obligatoires (`docs/credits/`, écran Sources).
 
 ## Commandes
-
 ```bash
 npm install
-npx playwright install chromium   # une fois, pour les tests
-npm run dev                       # http://localhost:8000, reconstruit et recharge à chaque modification
-npm run build                     # produit dist/index.html (environ 2,9 Mo)
-npm test                          # démarre le jeu dans Chromium sans écran, captures dans shots/
-npm run test:missions             # joue chaque mission en pilote automatique
-node tools/smoke.mjs --sim relief # conduite en pente, circulation et police sur la colline
-node tools/smoke.mjs --quality high|low   --mobile   --steps etapes.json   (voir docs/TESTS.md)
-npm run data:fetch && npm run data:build  # régénère src/city.json (voir docs/DONNEES.md)
+npm run donnees       # la ville et les modèles (branche « donnees » du dépôt) dans public/
+npm run dev           # http://localhost:8000, reconstruit et recharge à chaque modification
+npm run build         # dist/ prêt pour Cloudflare, vérifie les limites de l'offre gratuite
+npm test              # démarre le jeu dans un navigateur sans écran ; captures dans shots/smoke/
+node tools/smoke.mjs --joue h00,h01                         # joue des missions de bout en bout
+node tools/photo.mjs lab/jeu.js bellecour,jacobins --n 3    # images du vrai jeu -> shots/
+tools/ferme/images.sh essai shots/essai '[{"vues":"bellecour"},{"fumee":["--mobile","--iphone","--q","legere"]}]'   # la même chose sur les machines gratuites de GitHub
 ```
+Chaque modification : `npm test` finit par « OK : aucune erreur » ; un changement visuel se juge en images ; un changement de règles se joue. La vitesse mesurée ici ne veut rien dire (pas de carte graphique).
 
-## Vérifier chaque modification
-
-1. `npm test` doit se terminer par « OK : aucune erreur ».
-2. Missions, argent, garage, GPS, police modifiés : `npm run test:missions`. Relief, collisions, véhicules : `--sim relief`.
-3. Changement visuel : regarder les captures `shots/*.png` (se placer avec `__game.tp` ou `__game.view`, voir plus bas) et comparer le nombre de triangles affiché par le test avec le budget.
-4. Les images par seconde mesurées dans le Chromium de test ne veulent rien dire (rendu logiciel, sans carte graphique). Ne jamais conclure sur la fluidité à partir d'elles : demander à Léo le nombre affiché en haut à droite du jeu.
-
-## Architecture
-
-Détail par module : `docs/ARCHITECTURE.md`.
-
-| Fichier | Rôle |
+## Où trouver quoi
+| Dossier | Contenu |
 |---|---|
-| `src/main.js` | Démarrage, boucle de jeu, caméra, ambiances et cycle jour/nuit, audio, interface, commandes clavier/tactile/manette, fenêtres Missions et Garage, API `window.__game` |
-| `src/world.js` | Construit la ville depuis `city.json` : relief, sol, eau, rues, feux, bâtiments, arbres, lampadaires ; collisions (`SegHash`) ; altitude `W.hAt(x, z)` |
-| `src/monuments.js` | Modèles dédiés des monuments (outil `Kit`) |
-| `src/textures.js` | Textures dessinées en canvas (façades, toits, sol) |
-| `src/car.js` | Géométries des véhicules, voiture du joueur (`Player`, physique) |
-| `src/traffic.js` | Circulation, feux, police et poursuite |
-| `src/peds.js` | Piétons |
-| `src/game.js` | GPS (`Nav`), voitures à vendre (`CARS`), missions, dégâts, garages, primes (`Game`), fumée |
-| `src/hud.js` | Mini-carte, nom de la rue, liste des destinations |
-| `src/city.json` | Données générées par `tools/build_data.py`. **Ne pas éditer à la main.** |
-| `index.template.html` | HTML et CSS de l'interface ; le code est injecté à la place de `/*__BUNDLE__*/` |
+| `src/jeu/` | assemblage, boucle, joueur, police, missions, interface, téléphone, sauvegarde |
+| `src/coeur/`, `src/core/` | bus d'événements, entités, file de téléchargement, relief, paquets `.pk`, constantes |
+| `src/facades/`, `src/sol/`, `src/boutiques/`, `src/interieurs/`, `src/monuments/` | la ville |
+| `src/gens/`, `src/armes/`, `src/vehicules/`, `src/histoire/` | personnages et mouvements, combat, véhicules, récit |
+| `src/rendu/` | ciel, lumière, effets, traitement d'image |
+| `tools/<équipe>/` | fabrication des données de chaque domaine ; `tools/ferme/` et `.github/workflows/` : calculs sur GitHub |
+| `docs/equipes/<équipe>.md` | la référence de chaque domaine ; `docs/journal/` : où en est chacun |
+
+À lire avant de coder : `docs/CONTRAT.md` et `docs/CONTRAT2.md` (interfaces communes), puis la fiche du domaine touché. `docs/VISION.md` décrit le jeu visé, `docs/histoire/` le récit, `docs/IMMEUBLES.md` le format des immeubles.
 
 ## Conventions
-
-- **Unités et repère** : mètres dans le jeu ; `city.json` en décimètres entiers (`U = 0.1`). x = est, z = sud (z = −nord), y = haut. Origine : statue de Louis XIV, place Bellecour. Cap `h` : 0 vers +z, calculé avec `Math.atan2(dx, dz)`.
-- **Relief** : tout objet posé au sol prend son altitude avec `W.hAt(x, z)` (0 sur la partie plate).
-- **Performances** : fusionner la géométrie statique avec `MB` (`src/util.js`) par zones de 300 m, enregistrées dans `W.cull` pour le masquage par distance. Objets répétés : `InstancedMesh`. Jamais un `Mesh` par objet.
-- **Hasard** : `rng(graine)` de `util.js` pour tout ce qui construit la ville, afin qu'elle soit identique à chaque partie.
-- **Sauvegarde** : `localStorage` clés `lyon-sauvegarde` (argent, voitures, couleur, records, lieux découverts) et `lyon-qualite`, toujours dans `try/catch`. Garder la compatibilité avec les sauvegardes existantes.
-- Nouveau texte affiché : en français, phrases courtes, guillemets « », espace avant `: ; ! ?`.
-
-## API de débogage
-
-Disponible dans la console du navigateur et dans les tests (`page.evaluate`) :
-
-- `__game.tp(x, z, cap)` téléporte la voiture ; `__game.view(cx, cy, cz, lx, ly, lz)` caméra libre, `__game.view()` pour revenir.
-- `__game.setPreset(0..4)` ambiance (heure dorée, jour, nuit, pluie, cycle) ; `__game.setCam(0..2)` ; `__game.setWanted(0..3)`.
-- `__game.game.start('taxi' | 'livraison' | 'fuite')`, `__game.game.start('course', 'presquile' | 'fourviere' | 'pentes' | 'quais')`.
-- `__game.dests` lieux nommés, `__game.mons` monuments, `__game.W` monde, `__game.renderer.info.render` triangles et appels.
-
-Repères utiles (x, z), centres des places : Bellecour (0, 20) ; Terreaux (90, −1080) ; esplanade de Fourvière (−745, −525) ; place de la Croix-Rousse (−45, −1890). Point de départ de la voiture : rue au nord de Bellecour, vers (20, −118).
-
-## Historique, limites, pistes
-
-`docs/HISTORIQUE.md` : ce qu'apporte chaque prototype, limites connues et prochaines étapes souhaitées par Léo.
+- Mètres ; x = est, y = haut, z = sud ; origine : statue de Louis XIV, place Bellecour. EPSG:3946 : x = X − 1842511,1137 ; z = −(Y − 5174721,0176) ; y = altitude NGF − 168.
+- La ville se charge par secteurs de 512 m (`<dossier>/<préfixe>_I_J.pk`, indices négatifs permis), jamais tout d'un coup : moins de 45 Mo avant de jouer, moins de 8 Mo par secteur.
+- Calcul lourd dans un ouvrier (`src/<équipe>/ouvrier*.js`), travail étalé par la file de tâches de `src/coeur/flux.js` ; géométrie fusionnée ou répétée par instances, jamais un objet par élément.
+- `localStorage` toujours dans `try/catch` ; garder la compatibilité des sauvegardes.
+- `public/ville` et `public/assets` ne sont pas dans `main` : ils viennent de la branche `donnees` (un seul commit, remplacé par `tools/publication/pousse.sh`).

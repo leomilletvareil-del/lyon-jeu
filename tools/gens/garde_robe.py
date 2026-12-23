@@ -47,9 +47,9 @@ GARDE_ROBE = {
     # personnages de l'histoire (jamais tirés au hasard dans la foule)
     'security-male-01': dict(manteau='manteau', sac=1, haut=[3, 4, 5], bas=[0, 1], retire=('equipment',), efface=[(.115, .485, .195, .565), (.815, .485, .895, .565), (.52, .43, .60, .48)], sourire=.12, role='histoire', age='senior'),
     'business-male-04': dict(manteau='manteau', sac=1, haut=[3, 4, 5], bas=[0, 1, 2], sourire=.16, role='histoire'),
-    'female-adult-12': dict(manteau='doudoune', sacados=1, sac=1, haut=[0], bas=[1], efface=[(.52, .55, .62, .66)], colle=[([3, 5, 7], [(0, .74, .33, 1), (.67, .74, 1, 1)], (34, 40, 54), .5)], sourire=.1, role='histoire'),
+    'female-adult-12': dict(manteau='doudoune', sacados=1, sac=1, haut=[0, 1], bas=[0, 1], efface=[(.52, .55, .62, .66)], colle=[([3, 5, 7], [(0, .74, .33, 1), (.67, .74, 1, 1)], (34, 40, 54), .5)], sourire=.1, role='histoire'),
     'wood-male-01': dict(manteau='parka', haut=[4, 7, 8], bas=[3, 5], sourire=.2, role='histoire'),
     'construction-male-02': dict(haut=[2, 3, 4], bas=[1, 2, 3], coin=dict(helmet=(.66, .74, .33, .25)), echarpe=0, parapluie=0, sourire=.04, role='histoire'),
     'male-adult-08': dict(manteau='manteau', sac=1, haut=[4, 7, 8], bas=[1, 2, 3], sourire=.3, role='histoire'),
-    'business-male-03': dict(manteau='manteau', sac=1, haut=[1, 2, 3], bas=[1, 2], sourire=.24, role='histoire'),
+    'business-male-03': dict(manteau='manteau', sac=1, haut=[0, 1, 2, 3], bas=[0, 1, 2, 3], sourire=.24, role='histoire'),
 }

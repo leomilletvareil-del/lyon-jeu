@@ -7,7 +7,8 @@ class Vino:
     """le même réseau par OpenVINO (Apache 2.0), deux fois plus rapide sur ce processeur (calcul en bf16) ; pip install --target /home/claude/raw/eq_photo/py_ov openvino"""
     def __init__(s):
         sys.path.append(EQ + 'py_ov'); import openvino as ov
-        c = ov.Core(); s.q = c.compile_model(c.read_model(EQ + 'modeles/cmp3.onnx'), 'CPU', {'INFERENCE_NUM_THREADS': 1, 'NUM_STREAMS': 1, 'INFERENCE_PRECISION_HINT': 'bf16', 'CPU_RUNTIME_CACHE_CAPACITY': int(os.environ.get('OVC', 20000))}).create_infer_request()
+        bf = any(m in open('/proc/cpuinfo').read() for m in ('avx512_bf16', 'amx_bf16'))       # calcul en 16 bits seulement là où le processeur sait le faire
+        c = ov.Core(); s.q = c.compile_model(c.read_model(EQ + 'modeles/cmp3.onnx'), 'CPU', {'INFERENCE_NUM_THREADS': 1, 'NUM_STREAMS': 1, 'INFERENCE_PRECISION_HINT': 'bf16' if bf else 'f32', 'CPU_RUNTIME_CACHE_CAPACITY': int(os.environ.get('OVC', 20000))}).create_infer_request()
     def run(s, _, e): s.q.infer({'x': np.ascontiguousarray(e['x'])}); return [s.q.get_output_tensor(0).data.copy()]
 def net():
     global _net

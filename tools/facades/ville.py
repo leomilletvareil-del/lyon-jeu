@@ -1,7 +1,7 @@
 """Toute la ville, secteur par secteur, du centre vers les bords : assemble le bloc si besoin, traite, exporte, contrôle, refait les sommaires, range le disque. Reprend où il s'était arrêté.
   tools/verrou.sh --fond python3 tools/facades/ville.py [I,J …] [--duree s] [--centre]      code de sortie 3 = pas fini, relancer (boucle : /home/claude/raw/eq_photo/boucle.sh)
 État : /home/claude/raw/eq_photo/etat.json  { 'I_J': { v: version, n: immeubles, s: secondes de calcul, mo: [s, p] } }"""
-import sys, time, re, subprocess, traceback, shutil, gc, ctypes
+import sys, time, re, subprocess, traceback, shutil, gc, ctypes, fcntl
 from traite import *
 from export import exporte, SORTIE
 from photos import assure, efface, dossier
@@ -9,7 +9,8 @@ from locaux import resol
 CENTRE = [tuple(map(int, s.split(','))) for s in '2,3 2,4 1,3 1,4 2,2 1,2 2,1 2,5 3,3 3,4 3,2 1,5 1,1 3,5 3,1 2,0 1,0 3,0 0,2 0,3 0,1 0,4 0,5 0,0 4,2 4,3 4,4 4,1 4,5 4,0'.split()]
 ETAT = EQ + 'etat.json'
 def etat(): return json.load(open(ETAT)) if os.path.exists(ETAT) else {}
-def note(k, **v): e = etat(); e.setdefault(k, {}).update(v); json.dump(e, open(ETAT + '.tmp', 'w'), indent=0); os.replace(ETAT + '.tmp', ETAT)
+def note(k, **v):
+    with open('/tmp/lyon-verrou-etat-facades', 'w') as f: fcntl.flock(f, fcntl.LOCK_EX); e = etat(); e.setdefault(k, {}).update(v); json.dump(e, open(ETAT + '.tmp', 'w'), indent=0); os.replace(ETAT + '.tmp', ETAT)      # la récolte de la ferme y écrit aussi
 ENSUITE = [(range(5, 8), range(2, 5)), (range(4, 8), range(-2, 2)), (range(4, 7), range(4, 7)), (range(1, 7), range(7, 13))]      # Part-Dieu, 6e, Guillotière, Gerland
 def ordre():
     """le centre (trous, puis anciennes versions), Part-Dieu, 6e, Guillotière, Gerland, le centre remis à la dernière version, enfin la ville du centre vers les bords"""

@@ -113,7 +113,7 @@ def exporte(I, J, prov=False):
                 if v: o[k] = [list(q) for q in v]
             im.append(o)
         tuiles[f't_{i}_{j}'] = im
-    teintes_ville(I, J, [b for T in S.values() for b in T], tuiles)
+    if not os.environ.get('FERME'): teintes_ville(I, J, [b for T in S.values() for b in T], tuiles)      # sur la ferme : relevées à la récolte
     il = pages(lo, 2048, 2048, 'lo', QLO); ip = pages(px, 2048, 2048, 'px', QPX); os.makedirs(SORTIE, exist_ok=True)
     for v in tuiles.values():
         for o in v: allege(o)

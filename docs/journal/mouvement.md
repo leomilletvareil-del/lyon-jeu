@@ -40,3 +40,13 @@ Lu : REPRISE, CONTRAT, CONTRAT2, VISION, équipes gens / jeu / véhicules, tout 
 - Test de fumée et simulations de JEU dans la file (`/tmp/smoke_mvt.log`, `/tmp/sims_mvt.log`).
 ### Ensuite
 - Vérifier dans le vrai jeu (tir dans la foule, voiture volée, saut sur une voiture), `W.salle`, avatars de l'histoire, cheveux de la dame âgée.
+
+## 15 h 55 (reprise de 15 h 15)
+### Fait
+- **`tools/gens/essai.sh vraijeu <scénario>`** : le vrai jeu entier (carte, circulation, police, armes, histoire) sous Node avec les vrais personnages, 300 Mo, 10 à 60 s, sans navigateur : `promene`, `tir`, `vol`, `saute`, `murs`, `pieds`, `corps`, `singe`. Planches `shots/gens/film/vrai_*.jpg`.
+- Trouvé et corrigé grâce à lui : le joueur courait vers une fausse portière quand la voiture venait d'être posée ; 6 % des passants marchaient dans des immeubles (trottoirs vérifiés contre les emprises, décalés, rétrécis ou fermés : 0,1 %) ; passants écrasés par la circulation et la police (ils bondissent de côté) ; le joueur marchait sur place contre un mur.
+- Mesures sur le vrai relief (pavés, dalles, escaliers de la Grande Côte, quai) : glissement 0,1 à 0,5 cm par appui (95 %), pied posé à moins de 2 cm du sol.
+- Coût réel (temps processeur) : foule de 120 : 0,32 ms, poses 0,25 ms, joueur 0,03 à 0,09 ms, 6 acteurs 0,2 ms, 6 chutes 1,1 ms.
+- Sept personnages de l'histoire emballés (`pres_8`, `pres_9`). Neutralisation par-derrière, échelles, autoportrait, arme visible en première personne, garde de boxe, mains en l'air quand on tient quelqu'un en joue.
+### En cours
+- Vérification des nuanceurs dans `lab/gens.js` (file des images), vues d'action demandées au tour (`mvt_*`).

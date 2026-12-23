@@ -139,11 +139,7 @@ def assemble(T, t, niv, V, ctx):
         Bo = aretes(1, 0)
         for c in chaines(Bo[:, :2].tolist()):                                # bordures : trois facettes, arête adoucie, dessus de 24 cm
             c = np.array(c); p = P[c]; nn = normales2(P, c); L = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))] + (p[0, 0] * 7.3 % 1); f = Bo[(Bo[:, 0] == c[0]) & (Bo[:, 1] == c[1])][0, 2]; nn = nn * (np.sign(np.dot(nn[0], P[tri[f]].mean(0) - p[0])) or 1)
-            r, h = zr[c], zh[c]; i2 = p + nn * .24; hi = t['zsol'](i2[:, 0], i2[:, 1]) + (T.k(i2[:, 0], i2[:, 1]) if not t['pont'] else .14); i1 = p + nn * .02; uv = lambda v: np.stack([L, np.full(len(L), v)], 1); prof = [(X(p, r - .02), uv(0)), (X(p, np.maximum(h - .018, r)), uv(.13)), (X(i1, h + .004), uv(.155)), (X(i2, hi + .003), uv(.375))]
-            for (A, ua), (D, uc), sh in zip(prof[:-1], prof[1:], (.86, 1, 1)):
-                f = (A[:-1], A[1:], D[1:], D[:-1], ua[:-1], ua[1:], uc[1:], uc[:-1]); nv = np.cross(f[1] - f[0], f[2] - f[0]).sum(0)
-                if nv @ np.array([-nn[0, 0], .8, -nn[0, 1]]) < 0: f = (A[1:], A[:-1], D[:-1], D[1:], ua[1:], ua[:-1], uc[:-1], uc[1:])
-                V.quad('bordure', *f, sh)
+            r, h = zr[c], zh[c]; i2 = p + nn * .24; hi = t['zsol'](i2[:, 0], i2[:, 1]) + (T.k(i2[:, 0], i2[:, 1]) if not t['pont'] else .14); g_ = normales2(P, c); b_ = np.c_[p[:, 0], r, p[:, 1], h, hi]; V.bo.append(b_ if g_[0] @ nn[0] > 0 else b_[::-1])      # suite de points, trottoir à gauche ; les trois facettes sont montées par le lecteur (decode_v2.js, bordures)
     # quais : paroi verticale entre la terre et l'eau
     qe = np.concatenate([aretes(1, 3), aretes(0, 3), aretes(4, 3)])
     if len(qe):
@@ -257,14 +253,15 @@ def nappe(t, Z, ch, ht, niv, ctx):
     om = np.full(len(iv), 1.); om[(kv == 0) & ch[iv] & ht[iv]] = .93
     if ctx['bati'] is not None: i, d = ctx['bati'].query_nearest(shapely.points(P[iv]), max_distance=.35, return_distance=True, all_matches=False); om[i[0]] = .84
     hz = np.stack([Z[T_[:, k], k_] for k in range(3)], 1); return dict(pos=pos, N=N, om=om, an=av, mat=mv, tei=tv, tri=inv, P=P[T_], hz=hz, route=k_ == 0, dur=~dy)
-def a_plat(T2, TY, L):
-    """petits décalques (moins de 40 cm) : un seul rectangle dans le plan du triangle qui porte leur centre ; même sortie que pose()"""
-    c = np.array([m[0].mean(0) for m in L]); i, j = STRtree(shapely.polygons(T2)).query(shapely.points(c), predicate='intersects')
-    if not len(i): return np.zeros((0, 6))
-    i, k = np.unique(i, return_index=True); j = j[k]; p = np.array([L[a][0] for a in i]); u = np.array([L[a][1] for a in i]); a, b, d = T2[j, 0], T2[j, 1] - T2[j, 0], T2[j, 2] - T2[j, 0]; de = b[:, 0] * d[:, 1] - b[:, 1] * d[:, 0]; ok = np.abs(de) > 1e-7; de = np.where(ok, de, 1); e = p - a[:, None]; s = (e[..., 0] * d[:, None, 1] - e[..., 1] * d[:, None, 0]) / de[:, None]; t = (b[:, None, 0] * e[..., 1] - b[:, None, 1] * e[..., 0]) / de[:, None]
-    y = TY[j, 0][:, None] * (1 - s - t) + TY[j, 1][:, None] * s + TY[j, 2][:, None] * t; r = np.concatenate([p[..., :1], y[..., None], p[..., 1:], u, np.broadcast_to(i[:, None, None], (len(i), 4, 1)).astype(float)], 2)[ok]; return r[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 6)
+def a_plat(T2, TY, L, tol=.009):
+    """décalques posés d'un seul rectangle dans le plan du triangle qui porte leur centre, quand le sol y est plan (les très petits toujours) : (même sortie que pose(), pris ou non)"""
+    p = np.array([m[0] for m in L]); u = np.array([m[1] for m in L]); n = len(L); q = np.concatenate([p.mean(1)[:, None], p], 1); tr = np.full((n, 5), -1); i, j = STRtree(shapely.polygons(T2)).query(shapely.points(q.reshape(-1, 2)), predicate='intersects'); tr.reshape(-1)[i] = j
+    a, b, d = T2[:, 0], T2[:, 1] - T2[:, 0], T2[:, 2] - T2[:, 0]; de = b[:, 0] * d[:, 1] - b[:, 1] * d[:, 0]; de = np.where(np.abs(de) > 1e-7, de, 1e-7)
+    def plan(k, x): e = x - a[k]; s = (e[..., 0] * d[k, 1] - e[..., 1] * d[k, 0]) / de[k]; t = (b[k, 0] * e[..., 1] - b[k, 1] * e[..., 0]) / de[k]; return TY[k, 0] * (1 - s - t) + TY[k, 1] * s + TY[k, 2] * t
+    c = tr[:, 0]; y = np.stack([plan(c, p[:, k]) for k in range(4)], 1); v = np.stack([np.where(tr[:, k + 1] >= 0, plan(tr[:, k + 1], p[:, k]), np.nan) for k in range(4)], 1); petit = np.array([m[4] < .05 for m in L]); ok = (c >= 0) & (petit | (np.nan_to_num(np.abs(y - v), nan=9.).max(1) < tol))
+    r = np.concatenate([p[..., :1], y[..., None], p[..., 1:], u, np.broadcast_to(np.arange(n)[:, None, None], (n, 4, 1)).astype(float)], 2)[ok]; return r[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 6), ok
 def fabrique(P, T, cl, clp, seuls, M, x0, z0, niv, ctx):
-    t = tuile(T, cl, x0, z0, niv); V = Tampon()
+    t = tuile(T, cl, x0, z0, niv); V = Tampon(); V.bo = []
     if t is None or not len(t['tri']): return None
     Z, ch, ht = assemble(T, t, niv, V, ctx); NA = [nappe(t, Z, ch, ht, niv, ctx)]; dressees(P, T, seuls, x0, z0, niv, V, ctx); tp = tuile(T, clp, x0, z0, niv, True) if clp else None; NA.append(nappe(tp, *assemble(T, tp, niv, V, ctx), niv, ctx) if tp is not None and len(tp['tri']) else None); ok = [q for q in NA if q is not None]
     if not ok: return None
@@ -280,17 +277,19 @@ def fabrique(P, T, cl, clp, seuls, M, x0, z0, niv, ctx):
         r = np.concatenate([Q(vp), np.round(np.clip(vu, 0, 63.9) * [256, 64][niv]).astype(np.uint16)], 1); a = np.concatenate([(np.round(vn * 31).astype(np.int8) * 4).view(np.uint8), (np.round(vo * 50).clip(0, 63) * 4).astype(np.uint8)[:, None]], 1); d['u'] = [256, 64][niv]; full = np.concatenate([r.view(np.uint8).reshape(nn, -1), a], 1); u, ix, gv2 = [], [], []; bas = ni = 0
         for m, s, c in gv: uu, i2 = np.unique(full[s:s + c].copy().view(np.dtype((np.void, full.shape[1]))).ravel(), return_inverse=True); i2, oo = ordre(i2.reshape(-1), len(uu)); u.append(uu.view(np.uint8).reshape(-1, full.shape[1])[oo]); ix.append(i2 + bas); bas += len(uu); gv2.append([m, ni, c]); ni += c
         u = np.concatenate(u); ix = np.concatenate(ix); d.update(vv=len(u), vi=len(ix), vg=gv2); blob += plans(u[:, :10].copy().view(np.uint16).reshape(-1, 5)) + cale(u[:, 10:14].T.tobytes()) + plansi(ix)
+    if V.bo:
+        q = np.concatenate(V.bo); d['bo'] = [len(b) for b in V.bo]; blob += plans(np.concatenate([Q(q[:, :3]), np.clip(np.round((q[:, 3:] - y0) / ys), 0, 65535).astype(np.uint16)], 1))
     dm = []
     for nom in ('peinture', 'decalque') if niv == 0 else ('peinture',):     # marquages et décalques épousent les triangles du sol
         L_ = M[nom].get((int(round((x0 - X0) / 128)), int(round((z0 - Z0) / 128))), []); rs = []
-        if niv and nom == 'peinture': L_ = [m for m in L_ if m[4] > .25]
+        if niv and nom == 'peinture': L_ = [m for m in L_ if m[4] > .45]
         for sp, q in enumerate(NA):
             l = [m for m in L_ if m[3] == bool(sp)] if len(ok) > 1 else ([] if q is None else L_)
             if q is None or not l: continue
-            f = q['dur']; pt = nom == 'decalque' and [m for m in l if m[4] < .17]
-            if pt: l = [m for m in l if m[4] >= .17]
+            f = q['dur']; pt = nom == 'decalque' and [m for m in l if m[4] < 1.3]; r2 = None
+            if pt: r2, ok_ = a_plat(q['P'][f], q['hz'][f], pt); l = [m for m in l if m[4] >= 1.3] + [m for m, k_ in zip(pt, ok_) if not k_]
             r = pose(q['P'][f], q['hz'][f], [(m[0], m[1]) for m in l], x0, z0)
-            if pt: r2 = a_plat(q['P'][f], q['hz'][f], pt); r2[:, 5] += len(l); r = np.concatenate([r, r2]); l = l + pt
+            if pt: r2[:, 5] += len(l); r = np.concatenate([r, r2]); l = l + pt
             if not len(r): continue
             r[:, 5] = np.array([m[2] for m in l])[r[:, 5].astype(int)]; r = r.reshape(-1, 3, 6); r = r[np.isfinite(r).all((1, 2))]; ab, ac = r[:, 1] - r[:, 0], r[:, 2] - r[:, 0]; ny = ab[:, 2] * ac[:, 0] - ab[:, 0] * ac[:, 2]; k = np.abs(ny) > 1e-5; r, ny = r[k], ny[k]; r[ny < 0] = r[ny < 0][:, [0, 2, 1]]; rs.append(r.reshape(-1, 6))
         if not rs: continue
