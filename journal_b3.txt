@@ -1,0 +1,40 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:15:54 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=bruits
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'transformers<5'
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "b3", "etape": "bruits", "faire": "bruits.ferme:trie", "minutes": 36, "sons": ["amb_place", "amb_vent_haut", "amb_stade", "tonnerre_loin", "pas_pave", "pas_course", "frappe_porte", "casserole", "parapluie", "gravats", "moteur_demarre", "camion_passe", "tram_cloche", "mouette", "foule_panique", "applaudit", "feu"]}
+amb_place 38 écoutés ; 0.312 Birds 3 (city park) (giddster, CC0, 24.52 s) | 0.28 pidgeons city park.wav (pawsound, CC0, 13.18 s) | 0.277 Park-Melbourne traffic (eaglechopper, CC0, 29.68 s) | 0.246 Bird song City Park.wav (pawsound, CC0, 21.94 s)
+amb_vent_haut 38 écoutés ; 0.432 kitchen window 15 - 3.2.11.wav (toiletrolltube, CC0, 7.33 s) | 0.419 kitchen window 1 - 3.2.11.wav (toiletrolltube, CC0, 8.12 s) | 0.403 Wind_Arctic_Storm_Breeze-022.wav (erothebest, CC0, 11.38 s) | 0.393 Wind_Arctic_Storm_Breeze-001.wav (erothebest, CC0, 14.33 s)
+amb_stade 41 écoutés ; 0.454 Scored Basket at a Basketball Game (phillyfan972, CC0, 20.02 s) | 0.441 Stadium Crowd (stomachache, CC0, 8.19 s) | 0.437 Maraca_05.aif (_vk, CC0, 27.75 s) | 0.397 Football Crowd - Near Miss ooh - South (Quistard, CC-BY 3.0, 15.73 s)
+tonnerre_loin 45 écoutés ; 0.487 Deep thunder clap 01.wav (klankbeeld, CC-BY 3.0, 21.77 s) | 0.467 Thunder (close up) (Martineerok, CC0, 25.51 s) | 0.465 Distant Thunder isolated.wav (dr19, CC0, 16.55 s) | 0.44 thunder rumble 1.wav (FenrirFangs, CC0, 10.0 s)
+pas_pave 43 écoutés ; 0.323 FOOTSTEPS_005.wav (rollingmill, CC0, 29.43 s) | 0.318 Indoor Footsteps.wav (dkiller2204, CC0, 3.82 s) | 0.299 Footsteps On Sidewalk.wav (danhelbling, CC0, 4.77 s) | 0.278 Footsteps_On_Rough_Gravel.wav (purplewalrus23, CC0, 8.96 s)
+pas_course 45 écoutés ; 0.392 Running 03.wav (kingsrow, CC0, 4.56 s) | 0.384 Footsteps Running Away Fading 2 (Rudmer_Rotteveel, CC0, 2.47 s) | 0.382 01-22 Footsteps, Tile, Slippers, Runni (SpliceSound, CC0, 19.78 s) | 0.367 Running Dirt Tennis Shoes.wav (worthahep88, CC0, 18.86 s)
+frappe_porte 45 écoutés ; 0.539 Door Knock.wav (taylorsyoung@gmail.com, CC0, 4.53 s) | 0.522 Door Knock 2 (Timmeh515, CC0, 3.07 s) | 0.507 Door Knock (Timmeh515, CC0, 2.57 s) | 0.48 Knock on office door (chrillz3r, CC0, 8.01 s)
+casserole 45 écoutés ; 0.375 Skillet Hit (tm1000, CC0, 4.8 s) | 0.372 Pots and Pans Clatter 1 (OwlStorm, CC-BY 3.0, 3.67 s) | 0.365 Wooden Spoon Hit Pan Filled With Water (riddzy, CC-BY 3.0, 0.75 s) | 0.364 Wooden Spoon Hit Pan Filled With Water (riddzy, CC-BY 3.0, 0.75 s)
+parapluie 45 écoutés ; 0.266 Candle lighting.wav (mfearnley, CC0, 6.72 s) | 0.156 outside-rain-medium-umbrella1.wav (tomc1985, CC-BY 3.0, 10.91 s) | 0.148 outside-rain-medium-umbrella-dogbark.w (tomc1985, CC-BY 3.0, 8.68 s) | 0.126 Efecto de lluvia sobre una sombrilla ( (cdangels, CC-BY 3.0, 10.75 s)
+gravats 45 écoutés ; 0.337 Ambience - Freezing Rain falling on sn (jaegrover, CC0, 14.37 s) | 0.324 Autumn leaves falling on forest floor, (Mjeno, CC0, 19.46 s) | 0.318 Walking down the mountain river (steps (DallasBass, CC0, 10.0 s) | 0.316 Explosion and Rubble/Debris (CkSned, CC0, 7.55 s)
+moteur_demarre 45 écoutés ; 0.622 car start 5 feet from engine (open hoo (soundman9826, CC0, 8.53 s) | 0.573 car start starter side (soundman9826, CC0, 6.0 s) | 0.559 carstart.wav (j1987, CC0, 9.24 s) | 0.551 Car Start (snakebarney, CC0, 2.8 s)
+camion_passe 44 écoutés ; 0.379 truck_passes_by.wav (Heigh-hoo, CC0, 22.0 s) | 0.367 cars in motion passby gas engine truck (Soundholder, CC-BY 3.0, 16.73 s) | 0.367 Truck Driving (jberkuta14, CC0, 12.96 s) | 0.366 car_pass_01_070812.wav (volivieri, CC-BY 3.0, 25.21 s)
+tram_cloche 45 écoutés ; 0.272 Restaurant Bell.mp3 (Diego25, CC0, 4.66 s) | 0.264 Christmas Bell 2.wav (erickvillegas1986, CC0, 9.03 s) | 0.245 reception bell1.mp3 (kleinhirn2000, CC0, 3.89 s) | 0.237 Old Style Door Bell.flac (laft2k, CC0, 6.75 s)
+mouette 43 écoutés ; 0.482 seagull echo 140bpm.wav (Snapper4298, CC0, 22.43 s) | 0.482 seagull 2 fx.wav (Snapper4298, CC0, 14.98 s) | 0.477 seagull.wav (hazure, CC-BY 3.0, 9.25 s) | 0.446 110728_01 (6) seagull.wav (toiletrolltube, CC0, 22.36 s)
+foule_panique 33 écoutés ; 0.385 Small crowd cheering (misjoc, CC0, 5.66 s) | 0.38 Large crowd outdoor screaming and yell (felix.blume, CC0, 17.08 s) | 0.366 Medium crowd cheering 01 (misjoc, CC0, 5.76 s) | 0.338 Orgasm2_ses1.wav (freesound, CC0, 18.01 s)
+applaudit 45 écoutés ; 0.336 applause (daenerys, CC-BY 3.0, 12.0 s) | 0.328 Theatre Applause.wav (makosan, CC0, 16.45 s) | 0.328 Applause1.aif (E330, CC-BY 3.0, 21.45 s) | 0.313 Aplodit, klubi, musiikki / Applause at (YleArkisto, CC-BY 3.0, 23.51 s)
+feu 33 écoutés ; 0.578 Campfire 2_01.aif (bobv2, CC0, 25.93 s) | 0.559 FireSound.ogg (mah1taS, CC0, 19.33 s) | 0.539 Fire_3.wav (coldwellw, CC-BY 3.0, 13.0 s) | 0.535 FireBurning.wav (pcaeldries, CC-BY 3.0, 26.89 s)
+fini en 344 s
+Wed Dec 23 21:22:04 UTC 2026
