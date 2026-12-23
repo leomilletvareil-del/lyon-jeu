@@ -1,0 +1,65 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:14:04 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "v0", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 3, "minutes": 38, "voix": ["lucien", "loic", "hortense", "ludivine", "pinchard", "mika", "passant.1", "passante.2", "agente.0", "mutualiste.2", "auditeur.0"]}
+[0;93m2026-12-23 21:14:32.471331590 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+lucien~vox50 3.142 {'duree': np.float64(8.7), 'per': 0.009, 'mos': 3.89, 'f0': 164.1, 'f0_etendue': 7.1, 'voise': 0.67, 'trou': 0.03} I knew that at all the bouquet of diable. Now we tell the people sending it.
+lucien~vox51 4.574 {'duree': np.float64(8.2), 'per': 0.0, 'mos': 4.31, 'f0': 99.5, 'f0_etendue': 4.4, 'voise': 0.57, 'trou': 0.23} J'ai connu cette rue avec des métiers à tisser à tous les étages, ça faisait un boucan du 
+lucien~vox52 4.36 {'duree': np.float64(8.1), 'per': 0.0, 'mos': 3.82, 'f0': 111.8, 'f0_etendue': 12.0, 'voise': 0.66, 'trou': 0.02} J'ai connu cette rue avec des métiers à tisser à tous les étages, ça faisait un boucan du 
+loic~vox50 3.099 {'duree': np.float64(10.18), 'per': 0.009, 'mos': 3.65, 'f0': 237.4, 'f0_etendue': 7.4, 'voise': 0.61, 'trou': 0.01} Oui, pardon, j'arrive. J'ai imprimé le document en trois exemplaires, enfin en quatre. Mai
+loic~vox51 4.183 {'duree': np.float64(7.34), 'per': 0.009, 'mos': 3.74, 'f0': 148.4, 'f0_etendue': 13.8, 'voise': 0.7, 'trou': 0.07} Oui, pardon, j'arrive, j'ai imprimé le document en trois exemplaires, enfin en quatre, mai
+loic~vox52 3.906 {'duree': np.float64(6.4), 'per': 0.0, 'mos': 3.53, 'f0': 156.7, 'f0_etendue': 14.0, 'voise': 0.64, 'trou': 0.07} Oui, pardon, j'arrive, euh... J'ai imprimé le document en trois exemplaires, enfin en quat
+hortense~vox50 5.035 {'duree': np.float64(9.55), 'per': 0.0, 'mos': 4.52, 'f0': 174.4, 'f0_etendue': 8.8, 'voise': 0.47, 'trou': 0.17} Approchez, mon petit. Je ne parle jamais fort, il faut venir jusqu'à moi. Mon grand-père d
+hortense~vox51 4.788 {'duree': np.float64(11.27), 'per': 0.0, 'mos': 4.35, 'f0': 202.1, 'f0_etendue': 7.3, 'voise': 0.46, 'trou': 0.57} Approchez, mon petit. Je ne parle jamais fort, il faut venir jusqu'à moi. Mon grand-père d
+hortense~vox52 4.786 {'duree': np.float64(11.33), 'per': 0.0, 'mos': 4.51, 'f0': 249.9, 'f0_etendue': 7.5, 'voise': 0.39, 'trou': 1.19} Approchez, mon petit. Je ne parle jamais fort. Il faut venir jusqu'à moi. Mon grand-père d
+ludivine~vox50 4.632 {'duree': np.float64(7.54), 'per': 0.0, 'mos': 4.5, 'f0': 176.6, 'f0_etendue': 5.2, 'voise': 0.48, 'trou': 1.2} Vingt et quarante, soixante et huit, soixante-huit, il manque deux euros. Personne ne sort
+ludivine~vox51 4.294 {'duree': np.float64(6.39), 'per': 0.012, 'mos': 4.0, 'f0': 151.0, 'f0_etendue': 7.7, 'voise': 0.55, 'trou': 0.38} 20 et 40, 68, 68, il manque 2 euros, personne ne sort, je ne dis pas que c'est un vol, je 
+ludivine~vox52 4.965 {'duree': np.float64(6.44), 'per': 0.0, 'mos': 4.48, 'f0': 195.4, 'f0_etendue': 8.1, 'voise': 0.71, 'trou': 0.12} 20 et 40, 60 et 8, 68. Il manque 2 euros. Personne ne sort. Je ne dis pas que c'est un vol
+pinchard~vox50 3.691 {'duree': np.float64(6.22), 'per': 0.0, 'mos': 3.38, 'f0': 113.5, 'f0_etendue': 7.5, 'voise': 0.79, 'trou': 0.03} Mon cher client, mon cher ami, vous êtes innocent, c'est 120 euros. Et si vous me dites qu
+pinchard~vox51 4.195 {'duree': np.float64(5.78), 'per': 0.0, 'mos': 3.85, 'f0': 128.5, 'f0_etendue': 10.5, 'voise': 0.64, 'trou': 0.12} Mon cher client, mon cher ami, vous êtes innocent, c'est 120 euros. Et si vous me dites qu
+pinchard~vox52 4.31 {'duree': np.float64(7.34), 'per': 0.0, 'mos': 3.77, 'f0': 146.6, 'f0_etendue': 14.5, 'voise': 0.49, 'trou': 0.25} My change client, my chair among the innocent, c'est 120 euros, and if you meet that you'r
+mika~vox50 4.217 {'duree': np.float64(8.72), 'per': 0.011, 'mos': 4.07, 'f0': 113.0, 'f0_etendue': 4.7, 'voise': 0.39, 'trou': 0.53} Chot, c'est Mika. Je suis dans l'escalier, il est tard, la voisine du Dessous d'or. Alors 
+mika~vox51 4.36 {'duree': np.float64(8.13), 'per': 0.0, 'mos': 4.22, 'f0': 103.1, 'f0_etendue': 15.0, 'voise': 0.55, 'trou': 0.23} Shut, it's Mika. I sit down l'escalier, it is tard, la voisine du dessous d'or. Alors on v
+mika~vox52 4.79 {'duree': np.float64(8.74), 'per': 0.034, 'mos': 4.42, 'f0': 112.6, 'f0_etendue': 13.9, 'voise': 0.28, 'trou': 0.41} Chot, c'est Mika. Je suis dans l'escalier, il est tard, la voisine du Tsudor. Alors on va 
+passant.1~vox50 3.739 {'duree': np.float64(4.56), 'per': 0.0, 'mos': 4.08, 'f0': 158.2, 'f0_etendue': 11.3, 'voise': 0.53, 'trou': 0.05} Excusez-moi, la rue c'est pour tout le monde. Ça fait un quart d'heure que je tourne pour 
+passant.1~vox51 3.959 {'duree': np.float64(4.94), 'per': 0.0, 'mos': 3.86, 'f0': 143.2, 'f0_etendue': 13.2, 'voise': 0.63, 'trou': 0.08} Excusez-moi, la rue c'est pour tout le monde, ça fait un quart d'heure que je tourne pour 
+passant.1~vox52 3.321 {'duree': np.float64(5.66), 'per': 0.115, 'mos': 3.37, 'f0': 120.0, 'f0_etendue': 18.0, 'voise': 0.33, 'trou': 0.06} La rue, c'est pour tout le monde, ça fait un quart d'heure que je tourne pour me garer, al
+passante.2~vox50 5.16 {'duree': np.float64(6.72), 'per': 0.0, 'mos': 4.62, 'f0': 184.5, 'f0_etendue': 12.2, 'voise': 0.72, 'trou': 0.16} Je ne suis pas curieuse, mais quand même, la dame du troisième, elle a changé ses rideaux,
+passante.2~vox51 5.08 {'duree': np.float64(6.76), 'per': 0.0, 'mos': 4.54, 'f0': 184.0, 'f0_etendue': 10.4, 'voise': 0.61, 'trou': 0.42} Je ne suis pas curieuse, mais quand même. La dame du troisième, elle a changé ses rideaux.
+passante.2~vox52 4.928 {'duree': np.float64(6.96), 'per': 0.0, 'mos': 4.61, 'f0': 204.5, 'f0_etendue': 5.3, 'voise': 0.65, 'trou': 0.73} Je ne suis pas curieuse, mais quand même, la dame du troisième, elle a changé ses rideaux,
+agente.0~vox50 4.236 {'duree': np.float64(6.57), 'per': 0.015, 'mos': 4.15, 'f0': 240.0, 'f0_etendue': 8.2, 'voise': 0.6, 'trou': 0.26} Police, éloignez-vous du véhicule. Je ne le répéterai pas enfin si, je le répéterai, mais 
+agente.0~vox51 3.785 {'duree': np.float64(5.25), 'per': 0.015, 'mos': 4.2, 'f0': 277.2, 'f0_etendue': 10.4, 'voise': 0.74, 'trou': 0.17} Paulis, éloignez vous du véhicule, je ne le répéterai pas, enfin si je le répéterai, mais 
+agente.0~vox52 4.732 {'duree': np.float64(8.03), 'per': 0.0, 'mos': 4.36, 'f0': 175.5, 'f0_etendue': 6.2, 'voise': 0.52, 'trou': 0.57} Police, éloignez-vous du véhicule. Je ne le répéterai pas. Enfin si, je le répéterai, mais
+mutualiste.2~vox50 4.984 {'duree': np.float64(8.24), 'per': 0.0, 'mos': 4.48, 'f0': 123.7, 'f0_etendue': 8.4, 'voise': 0.31, 'trou': 0.85} Ici on partage tout, camarades. Le pain, le chauffage et les ennuis. Surtout les ennuis, m
+mutualiste.2~vox51 4.345 {'duree': np.float64(5.66), 'per': 0.041, 'mos': 4.01, 'f0': 111.9, 'f0_etendue': 10.1, 'voise': 0.57, 'trou': 0.1} Ça y est, on partage tout, camarades, le pain, le chauffage et les ennuis, surtout les enn
+mutualiste.2~vox52 4.557 {'duree': np.float64(8.16), 'per': 0.0, 'mos': 4.48, 'f0': 146.8, 'f0_etendue': 9.8, 'voise': 0.65, 'trou': 0.11} Ici on partage tout camarades, le pain, le chauffage et les ennuis, surtout les ennuis, ma
+auditeur.0~vox50 4.118 {'duree': np.float64(4.34), 'per': 0.0, 'mos': 3.82, 'f0': 128.1, 'f0_etendue': 13.3, 'voise': 0.53, 'trou': 0.19} Oui, bonsoir, je vous appelle parce que j'ai une question, enfin c'est pas une question, c
+auditeur.0~vox51 4.517 {'duree': np.float64(5.28), 'per': 0.0, 'mos': 4.07, 'f0': 125.9, 'f0_etendue': 9.1, 'voise': 0.5, 'trou': 0.05} Oui, bonsoir, je vous appelle parce que j'ai une question. Enfin, c'est pas une question, 
+auditeur.0~vox52 3.306 {'duree': np.float64(4.9), 'per': 0.0, 'mos': 2.92, 'f0': 134.7, 'f0_etendue': 9.1, 'voise': 0.58, 'trou': 0.08} Oui, bonsoir, je vous appelle parce que j'ai une question enfin, c'est pas une question, c
+fini en 1991 s
+Wed Dec 23 21:47:46 UTC 2026
