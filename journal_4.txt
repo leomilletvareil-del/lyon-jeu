@@ -1,0 +1,32 @@
+(2, 4) 222 façades à commerces, 1160 panoramas utiles, 1160 à recaler
+313 / 1160 125 s
+643 / 1160 267 s
+905 / 1160 390 s
+1160 / 1160 476 s
+1160 panoramas, 347 du relevé de la Métropole ; 886 recalés à moins de 11 cm ; 222 douteux ; {'position au milieu des immeubles': 15, 'pas de mur connu autour': 25, 'pas assez de murs connus autour': 12} 476 s
+  poses 476 s
+  liaisons : 3076 paires, 74094 points ; 0 panoramas repris d’après leurs voisins 68 s
+  liaisons : 2966 paires, 72028 points ; 495 panoramas repris d’après leurs voisins 129 s
+  glissement le long de la rue, séquence 0 : [0.25, 0.25, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.5, -0.5, -0.5, -0.5, -0.5, -0.25, -1.0, -1.0] gain 0.055
+  glissement le long de la rue, séquence 2 : [-0.25, -0.25, -0.25, -0.25] gain 0.064
+  glissement le long de la rue, séquence 3 : [0.5, 0.25, -0.25, -1.5, -1.5, -1.75, -1.75, -1.75, -0.75, -0.5, -0.25, -0.5, -1.0, -0.5] gain 0.419
+  glissement le long de la rue, séquence 4 : [0.5, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.0, -0.25, -0.5, -0.75, -0.75] gain 0.079
+  glissement le long de la rue, séquence 5 : [-1.5, 0.0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.5, 0.0, 0.5, 1.25, -2.5, -3.75] gain 0.123
+  glissement le long de la rue, séquence 8 : [-1.25, -1.0, -0.5, -0.25, -0.5, -0.75, -0.25, -0.5, -0.5, -1.0, -0.75, -2.0, -2.0, -2.25, -2.0, -1.0, -0.75] gain 0.258
+  glissement le long de la rue, séquence 9 : [0.0, -0.5, -0.25, 0.5, 0.25, 1.0, 0.5, 0.25, 0.25, 2.0, -0.25, 0.0, 2.5] gain 0.141
+  glissement le long de la rue, séquence 11 : [0.25, 0.0, 0.0, 0.0, 0.0, 0.0, -0.25, 0.25, 0.25, -1.0, -1.5, -1.5, -1.25, -1.25, -1.5] gain 0.106
+  glissement le long de la rue, séquence 12 : [-3.75, 2.75, 2.25, 3.0, 1.0, 0.5, 1.0, 0.75, 0.25, 1.0, -2.75, -2.75, 4.5] gain 0.227
+  glissement le long de la rue, séquence 13 : [-1.0, -1.25, -1.25, -1.0, -1.0, -1.0, -1.0, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.5, -2.0, -2.25, -2.25, -2.25] gain 0.172
+  glissement le long de la rue, séquence 14 : [0.0, 2.75, 2.75, 2.75, 3.0] gain 0.076
+  glissement le long de la rue, séquence 15 : [0.75, 0.0, 0.0, 0.0, 0.0, -0.25, 0.0, 0.25, 0.75, 1.5, 1.5, 2.0, 1.75] gain 0.124
+  glissement le long de la rue, séquence 16 : [2.75] gain 0.486
+  glissement le long de la rue, séquence 17 : [-1.0, -0.75, -0.25, 0.0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.5, 0.75, 0.75, 1.0, 1.0, 1.25, 1.0, 1.0] gain 0.155
+  glissement le long de la rue, séquence 19 : [0.25, 0.5, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.25, 0.25] gain 0.163
+  glissement le long de la rue, séquence 20 : [3.25, 3.25, 3.25, 3.25, 2.75, 2.75, 2.75, 2.75, 2.75] gain 0.145
+  glissement le long de la rue, séquence 21 : [-2.5, -2.5, -2.5, -2.5, -2.75, -3.0, -3.0] gain 0.575
+  glissement le long de la rue, séquence 22 : [-0.25, -0.25, 0.0] gain 0.019
+  glissement le long de la rue, séquence 23 : [1.25, 0.75, 0.5, 0.25, 0.25, 0.5, 0.25, -0.25, -0.25, -0.25, -0.5, 0.0, 0.5, -2.5, -3.25] gain 0.201
+  glissement le long de la rue, séquence 25 : [-0.75, -0.5, -1.0, -1.0, -1.0, -1.0, -0.75, -0.5, 0.0, 0.0, 0.5, 0.25, 0.25, 0.25] gain 0.126
+  glissement le long de la rue, séquence 26 : [4.25, 4.0, -3.0, -1.75, -1.0, 0.25, 0.5, 0.75, 1.0, 1.0, 1.25, 1.0, 0.25, 0.25] gain 0.124
+   178 s
+  liaisons : 4883 paires, 118248 points ; 495 panoramas repris d’après leurs voisins 241 s
