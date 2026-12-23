@@ -1,0 +1,1 @@
+  photos (3, 0) {'échecs': 0, 'intrus effacés': 13, 'façades mal calées': 1, 'façades recalées': 9, 'mesurées': 16, 'boutiques': 17, 'refusées : autre enseigne': 3, 'refusées : photo ancienne sans enseigne lue': 13, 'façades': 16, 'noms lus': 1, 'refusées : floue': 0, 'livrées': 1} 1 pages, 0.02 Mo 9 s
