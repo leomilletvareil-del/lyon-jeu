@@ -1,0 +1,40 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:00:34 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=bruits
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'transformers<5'
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "b5", "etape": "bruits", "faire": "bruits.ferme:trie", "minutes": 36, "sons": ["amb_loin", "amb_pluie_forte", "amb_salle", "alarme_voiture", "pas_herbe", "porte_grince", "serrure", "caisse", "bouchon", "coup_poing", "moteur_accelere", "freins_air", "metro_part", "merle", "cri_femme", "coup_feu_sec", "ricochet"]}
+amb_loin 43 écoutés ; 0.251 120308_Manhattan59th01.wav (blaukreuz, CC0, 19.96 s) | 0.245 riverside traffic ambient noise.wav (13GPanska_Kubinova_Karolina, CC0, 19.65 s) | 0.24 Ambience EXT night beach waves strong  (corkob, CC0, 19.37 s) | 0.236 City_Ambience_Cars_Night.wav (kmyers1316, CC0, 22.51 s)
+amb_pluie_forte 38 écoutés ; 0.505 Rain pouring on Leafy surface - Sample (OGsoundFX, CC-BY 3.0, 19.63 s) | 0.472 Rain_01.wav (Q.K., CC0, 25.76 s) | 0.462 Storm thunder rain 2.wav (blukotek, CC0, 29.49 s) | 0.456 rain_session_13sec_2007.wav (vibe_crc, CC0, 13.51 s)
+amb_salle 43 écoutés ; 0.367 fan 01.wav (Anthousai, CC0, 16.99 s) | 0.342 ventilator.wav (soundhunterjulie, CC-BY 3.0, 18.4 s) | 0.286 Loud air condition/ventilator (askeseverin, CC0, 25.79 s) | 0.273 Car air conditioner (Audy_Leonard, CC0, 24.0 s)
+alarme_voiture 41 écoutés ; 0.54 Car Alarm.wav (marcolo91, CC0, 2.32 s) | 0.524 Car Alarm, Distant, A.wav (InspectorJ, CC-BY 3.0, 28.86 s) | 0.522 Car Alarm.flac (qubodup, CC0, 9.3 s) | 0.522 Carr_alarm.wav (anez, CC-BY 3.0, 4.29 s)
+pas_herbe 43 écoutés ; 0.385 Grass Running.aif (Shadowedhunter, CC0, 29.56 s) | 0.333 grass footsteps fast.mp3 (DSOADigital, CC0, 8.52 s) | 0.325 Footsteps; sloshing_1-2.aif (domrodrig, CC0, 9.01 s) | 0.319 Dry Grass Crunch.wav (worthahep88, CC0, 3.24 s)
+porte_grince 45 écoutés ; 0.535 House_creak_door_squeak.aif (vrodge, CC0, 3.87 s) | 0.533 Door Squeak, Normal, D.wav (InspectorJ, CC-BY 3.0, 2.95 s) | 0.509 Door squeak (idabrandao, CC0, 7.72 s) | 0.493 Puuovi narisee / A wooden door creaks  (YleArkisto, CC-BY 3.0, 6.13 s)
+serrure 45 écoutés ; 0.529 Unlock and Lock the Front door.wav (FunnyMan374, CC0, 6.35 s) | 0.49 Keys opening door (FillSoko, CC0, 19.09 s) | 0.468 Key In Door.mp3 (bmusic92, CC0, 9.2 s) | 0.453 opening_door_using_keys.wav (l4red0, CC0, 7.42 s)
+caisse 45 écoutés ; 0.514 cash register.wav (cognito perceptu, CC0, 16.86 s) | 0.511 Till With Bell.wav (Benboncan, CC-BY 3.0, 2.16 s) | 0.458 20131119_Receipt printer at checkout_Z (Soundscape_Leuphana, CC0, 4.82 s) | 0.456 cash register.mp3 (SoundCollectah, CC0, 9.74 s)
+bouchon 45 écoutés ; 0.452 Wine Bottle Uncorking (ultradust, CC-BY 3.0, 5.85 s) | 0.435 Cork pop.wav (mfearnley, CC0, 13.48 s) | 0.419 Squeaky cork pull (Kinoton, CC0, 3.64 s) | 0.407 Cremant.aiff (loberg77, CC0, 11.02 s)
+coup_poing 45 écoutés ; 0.465 Fist Hitting Hand (Timmeh515, CC0, 21.5 s) | 0.417 Kung Fu punch 1 (peridactyloptrix, CC0, 1.04 s) | 0.416 Kung Fu punch 3 (peridactyloptrix, CC0, 1.04 s) | 0.365 Concrete block hitting the ground.flac (CGEffex, CC-BY 3.0, 22.52 s)
+moteur_accelere 45 écoutés ; 0.468 car-leave-2.wav (csproductions, CC0, 6.73 s) | 0.457 Auston Martin Rapide Start Engine, Eng (Paul368, CC0, 25.0 s) | 0.457 engine revving starter side (soundman9826, CC0, 14.05 s) | 0.453 car reving muffler 2 (soundman9826, CC0, 9.2 s)
+freins_air 45 écoutés ; 0.39 Bus Pop (lauramellis, CC0, 8.01 s) | 0.371 Train Air Brake 02.wav (totalcult, CC0, 4.72 s) | 0.358 Bus Step Lowering FS.wav (Sailor55, CC-BY 3.0, 7.76 s) | 0.353 GarbageTruck_streetnoise.WAV (MJLaudio, CC0, 28.76 s)
+metro_part 37 écoutés ; 0.5 Metro_station_161021_0324.wav (AlexanderChe, CC0, 23.4 s) | 0.489 subway arrival (valibuck, CC0, 16.8 s) | 0.487 subway door sounds and train leaving ( (derjuli, CC0, 24.01 s) | 0.485 bart departure.wav (metamorphmuses, CC-BY 3.0, 21.83 s)
+merle 32 écoutés ; 0.447 Blackbird in Spring (waxsocks, CC0, 21.77 s) | 0.398 birdcall.wav (ReadeOnly, CC0, 3.43 s) | 0.392 Birdsong 2.mp3 (Percy Duke, CC-BY 3.0, 29.52 s) | 0.389 Birdsong.mp3 (Percy Duke, CC-BY 3.0, 24.03 s)
+cri_femme 45 écoutés ; 0.487 Jeanette - Scream 2.wav (Vampirella17, CC0, 3.12 s) | 0.483 Scream NO - Female.wav (guamorims, CC0, 3.84 s) | 0.481 Scream (claracarpintero, CC0, 1.2 s) | 0.475 Woman Scream Monique 2.wav (J.Zazvurek, CC-BY 3.0, 1.14 s)
+coup_feu_sec 45 écoutés ; 0.567 ToyGun 005.MP3 (VKProduktion, CC0, 1.04 s) | 0.524 ToyGun 004.MP3 (VKProduktion, CC0, 1.04 s) | 0.45 Pistooli, laukaus sisällä / Pistol, Ma (YleArkisto, CC-BY 3.0, 8.7 s) | 0.449 9mm pistol shot (michorvath, CC0, 1.66 s)
+ricochet 45 écoutés ; 0.54 Ricochet wood3.wav (CGEffex, CC-BY 3.0, 1.35 s) | 0.509 Ricochet wood2.wav (CGEffex, CC-BY 3.0, 1.33 s) | 0.362 M16 Single Shot 5.flac (qubodup, CC0, 0.94 s) | 0.34 pistol shot ricochet.wav (cetsoundcrew, CC-BY 3.0, 10.0 s)
+fini en 263 s
+Wed Dec 23 21:05:22 UTC 2026
