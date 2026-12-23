@@ -1,0 +1,14 @@
+[    0s] lot 3 ['1,0'] 1 secteurs 2836 immeubles, 4 cœurs
+[    4s] kit en place
+[    9s] bloc (1, 0) 4128 immeubles dont 843 neufs, 52 disparus
+[    9s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[   51s] façades {'rue': 18990, 'cour': 16956, 'pignon': 7029}
+[   53s] 2466 commerces 3731 numéros 4260 seuils placés
+[   54s] bloc (1, 0) 3334 immeubles 16 secteurs dont 16 nouveaux ou changés
+[   59s] blocs assemblés
+[   59s] photos : 2836 fichiers 
+[   73s] outils compilés
+[   92s] vues de rue : 140 façades mal vues d’avion, 17 servies, 33 panoramas, 14 sûrs
+[  160s] 24 / 30 immeubles
+[  160s] lecture finie, 79 s de processeur
+[  161s] couleurs relevées dans la rue : 0 façades sur 0 
