@@ -1,0 +1,9 @@
+(2, 1) 319 façades à commerces, 1489 panoramas utiles, 1489 à recaler
+359 / 1489 153 s
+667 / 1489 275 s
+1016 / 1489 421 s
+1390 / 1489 575 s
+1489 / 1489 632 s
+1489 panoramas, 734 du relevé de la Métropole ; 1020 recalés à moins de 11 cm ; 424 douteux ; {'pas assez de murs connus autour': 24, 'position au milieu des immeubles': 12, 'pas de mur connu autour': 9} 632 s
+  poses 632 s
+  liaisons : 3660 paires, 96758 points ; 0 panoramas repris d’après leurs voisins 68 s
