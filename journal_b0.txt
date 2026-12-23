@@ -1,0 +1,41 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:26:21 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=bruits
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'transformers<5'
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "b0", "etape": "bruits", "faire": "bruits.ferme:trie", "minutes": 36, "sons": ["amb_rue", "amb_parc", "amb_metro_dedans", "cloches_volee", "sonnette_velo", "pas_carrelage", "portiere_ouvre", "verre_tombe", "clavier", "choc_leger", "nage", "voiture_passe", "avion", "ascenseur", "chien_grogne", "toux", "culasse", "boules"]}
+amb_rue 26 écoutés ; 0.42 Yo Momma.wav (dggrunzweig, CC0, 24.29 s) | 0.388 Mensen op de achtergrond.001.wav (kupper, CC0, 16.0 s) | 0.367 Crowd Noise 1.wav (iamazerrad, CC0, 14.75 s) | 0.34 Crowd noise at parade (SoundsAreGr8, CC0, 13.44 s)
+amb_parc 37 écoutés ; 0.368 Birds_Outside_2_SR.wav (Cribbler, CC0, 27.25 s) | 0.359 Birds_Outside_1_SR.wav (Cribbler, CC0, 29.12 s) | 0.353 birds_early_morning_5.flac (Zabuhailo, CC-BY 3.0, 17.17 s) | 0.333 Birds.mp3 (SomeoneCool14, CC0, 16.69 s)
+amb_metro_dedans 31 écoutés ; 0.472 Metro_station_161021_0324.wav (AlexanderChe, CC0, 23.4 s) | 0.467 waiting_for_subway.wav (martats, CC0, 26.54 s) | 0.41 Tube Underground Train Stopping and Op (bass-95, CC0, 28.5 s) | 0.406 metro_train coming.wav (yssd, CC0, 22.95 s)
+cloches_volee 43 écoutés ; 0.452 Bled Church Bells Snippet.wav (freesoundjon01, CC0, 21.74 s) | 0.45 Town bells (bolkmar, CC0, 11.56 s) | 0.448 Bells_distant_in_town.wav (ivolipa, CC0, 25.37 s) | 0.434 BELLS (SamuelGremaud, CC0, 22.56 s)
+sonnette_velo 45 écoutés ; 0.503 Bicycle_Bell_from_BikeKitchen_Augsburg (geraldfiebig, CC0, 6.76 s) | 0.496 Bicycle_Bell_from_BikeKitchen_Augsburg (geraldfiebig, CC0, 11.56 s) | 0.49 bicycle bell.wav (marcolo91, CC0, 0.55 s) | 0.482 bicycle_bell_01.wav (magedu, CC-BY 3.0, 5.52 s)
+pas_carrelage 45 écoutés ; 0.3 Footsteps On Sidewalk.wav (danhelbling, CC0, 4.77 s) | 0.289 Footsteps Metallic Muffled Louder.wav (RutgerMuller, CC0, 5.66 s) | 0.288 Walking down hallway_hardwood_quiet he (tlcolbe, CC0, 6.67 s) | 0.287 Footsteps on tile.wav (theshuggie, CC0, 3.03 s)
+portiere_ouvre 45 écoutés ; 0.524 Opening Closing Car Truck Vehicle Door (deleted_user_7146007, CC0, 9.88 s) | 0.515 Car door open and close.wav (happy_boozer, CC0, 8.81 s) | 0.513 Caropeningclosing.wav (mikaelfernstrom, CC-BY 3.0, 8.68 s) | 0.513 Car Door Open Ignition Star.wav (alexftw123, CC0, 17.0 s)
+verre_tombe 45 écoutés ; 0.623 breaking_glass.wav (Mystikuum, CC0, 6.63 s) | 0.613 Glass Smash 1 (MysteryPancake, CC-BY 3.0, 3.84 s) | 0.577 Glass Smash 10 (MysteryPancake, CC-BY 3.0, 3.11 s) | 0.565 Glass_Smash.wav (Brokenphono, CC0, 17.47 s)
+clavier 45 écoutés ; 0.569 Typing on keyboard.mp3 (DigPro120, CC0, 10.48 s) | 0.509 keyboardtyping.wav (guitarguy1985, CC0, 20.93 s) | 0.504 Determined Typing on a Keyboard (IrishCinema, CC0, 9.11 s) | 0.486 typing on a laptop keyboard (supersnd, CC0, 13.61 s)
+choc_leger 45 écoutés ; 0.242 Bump against metal plate 02 170704_119 (klankbeeld, CC-BY 3.0, 3.67 s) | 0.222 BS_Hit_6.wav (eardeer, CC-BY 3.0, 4.0 s) | 0.216 #1 Thump Metal .wav (LittleLuigi, CC0, 3.27 s) | 0.205 Bump against metal plate 03 170704_119 (klankbeeld, CC-BY 3.0, 2.46 s)
+nage 34 écoutés ; 0.456 Water Splashes (alegemaate, CC0, 5.77 s) | 0.443 foots playing in the water (akisloukas, CC0, 15.0 s) | 0.441 water splash (audiosmedia, CC0, 4.42 s) | 0.435 Water Splash (kanalgas, CC0, 6.28 s)
+voiture_passe 44 écoutés ; 0.366 car pass me by.wav (Zbyhek, CC-BY 3.0, 7.91 s) | 0.36 traffic pass by close.wav (memuse, CC0, 18.69 s) | 0.341 Car race, Nordschleife, VLN, single ca (Dominik_W, CC0, 15.04 s) | 0.332 dune buggy muscle car approach and pas (kyles, CC0, 22.02 s)
+avion 45 écoutés ; 0.45 Airplane Flyby (oscaraudiogeek, CC0, 15.85 s) | 0.42 Airplane Overhead.wav (mffm, CC0, 17.04 s) | 0.403 Stereo Jet Landing Sample 1.wav (bigpickle51, CC0, 28.0 s) | 0.402 airliner_approach_1.aif (Heigh-hoo, CC0, 17.73 s)
+ascenseur 45 écoutés ; 0.528 Ascenseur montée - elevator _ lift up. (Glaneur de sons, CC-BY 3.0, 24.36 s) | 0.523 Elevator (Bradovic, CC0, 29.73 s) | 0.488 elevator door open_close.wav (Tomlija, CC-BY 3.0, 20.2 s) | 0.485 elevator door open 1a (Yoyodaman234, CC0, 4.2 s)
+chien_grogne 44 écoutés ; 0.493 Dog Shih Tzu Growling 06.wav (Glitchedtones, CC0, 4.92 s) | 0.472 Sky Growls.wav (salsaaqua, CC0, 18.69 s) | 0.459 Chihuahuas Fight/Growl (Mewsel, CC0, 6.5 s) | 0.454 Dog/Gremlin (elliotrambach, CC0, 23.83 s)
+toux 45 écoutés ; 0.559 Breathless Coughing_2 (Drkvixn91, CC0, 3.65 s) | 0.525 Man cough (dersuperanton, CC-BY 3.0, 3.56 s) | 0.521 Coughing Young Man (me).wav (RutgerMuller, CC0, 5.4 s) | 0.516 Male cough (aldenroth2, CC0, 0.88 s)
+culasse 45 écoutés ; 0.312 shot and reload (deathnsorrow, CC0, 1.53 s) | 0.305 Ratcheting Air Wrench Gun (deleted_user_7146007, CC0, 8.53 s) | 0.299 Hitting Metal Hammering Slide Hammer (deleted_user_7146007, CC0, 24.83 s) | 0.272 shotgun sounds (lensflare8642, CC0, 14.55 s)
+boules 45 écoutés ; 0.451 MetalTableBaseSlide.WAV (nicStage, CC-BY 3.0, 27.54 s) | 0.405 Metal door closing, locking and leavin (avakas, CC-BY 3.0, 26.17 s) | 0.347 bullet shells - single - consolidated. (Anthousai, CC0, 25.0 s) | 0.341 bullet shells - handfull - consolidate (Anthousai, CC0, 18.98 s)
+fini en 298 s
+Wed Dec 23 21:33:56 UTC 2026
