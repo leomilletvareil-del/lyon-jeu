@@ -1,0 +1,66 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:17:29 UTC 2026
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      132%
+avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "v1", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 3, "minutes": 38, "voix": ["mado", "bebert", "foulques", "aime", "ben", "priscilla", "passant.2", "passante.3", "agente.1", "collaborateur.0", "auditeur.1"]}
+[0;93m2026-12-23 21:17:56.069500187 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+mado~vox50 4.022 {'duree': np.float64(7.45), 'per': 0.0, 'mos': 3.96, 'f0': 221.1, 'f0_etendue': 12.9, 'voise': 0.64, 'trou': 0.2} Assieds-toi, tu me donnes le tournis, j'ai du saucisson chaud, des quenelles, et si tu con
+mado~vox51 4.604 {'duree': np.float64(7.25), 'per': 0.0, 'mos': 4.55, 'f0': 216.0, 'f0_etendue': 7.4, 'voise': 0.6, 'trou': 0.21} Assieds-toi, tu me donnes le tournis, j'ai du saucisson chaud des quenelles, et si tu cont
+mado~vox52 4.425 {'duree': np.float64(9.8), 'per': 0.037, 'mos': 4.07, 'f0': 175.4, 'f0_etendue': 9.1, 'voise': 0.45, 'trou': 0.49} Assis-toi, tu me donnes le tournis, j'ai du saucisson chaud, des quenelles, et si tu conti
+bebert~vox50 1.767 {'duree': np.float64(7.43), 'per': 0.072, 'mos': 3.51, 'f0': 210.0, 'f0_etendue': 13.0, 'voise': 0.62, 'trou': 1.3} Camarades, je dépose une motion contre les motions déposées après 22h, et je demande qu'on
+bebert~vox51 0.957 {'duree': np.float64(8.36), 'per': 0.01, 'mos': 3.0, 'f0': 262.5, 'f0_etendue': 13.3, 'voise': 0.72, 'trou': 0.01} Camarades, je dépose une motion contre les motions déposées après vingt-deux heures et je 
+bebert~vox52 2.894 {'duree': np.float64(5.74), 'per': 0.072, 'mos': 3.57, 'f0': 158.5, 'f0_etendue': 7.9, 'voise': 0.68, 'trou': 0.03} Camarades, je dépose une motion contre les motions déposées après 22h et je demande qu'on 
+foulques~vox50 4.388 {'duree': np.float64(6.51), 'per': 0.03, 'mos': 4.15, 'f0': 114.5, 'f0_etendue': 6.8, 'voise': 0.61, 'trou': 0.23} No, but frankly, it's hyper gênant. I have a super important and I demand to take a valise
+foulques~vox51 4.441 {'duree': np.float64(5.92), 'per': 0.03, 'mos': 4.28, 'f0': 133.5, 'f0_etendue': 6.9, 'voise': 0.73, 'trou': 0.2} Non mais franchement c'est hyper gênant. Moi j'avais un call, là j'avais un truc super imp
+foulques~vox52 4.53 {'duree': np.float64(7.18), 'per': 0.02, 'mos': 4.09, 'f0': 120.9, 'f0_etendue': 11.4, 'voise': 0.71, 'trou': 0.25} No, but franchise, it's hyper gênant. Moi j'avais un call, là j'avais un truc super import
+aime~vox50 4.676 {'duree': np.float64(14.29), 'per': 0.01, 'mos': 4.54, 'f0': 126.3, 'f0_etendue': 13.9, 'voise': 0.31, 'trou': 1.49} On ne siffle pas sur un plateau. Jamais. La dernière fois que quelqu'un a sifflé ici, le l
+aime~vox51 4.276 {'duree': np.float64(12.48), 'per': 0.01, 'mos': 4.11, 'f0': 108.1, 'f0_etendue': 5.0, 'voise': 0.42, 'trou': 1.04} On ne siffle pas sur un plateau. Jamais. La dernière fois que quelqu'un a sifflé ici, le l
+aime~vox52 4.631 {'duree': np.float64(12.67), 'per': 0.01, 'mos': 4.33, 'f0': 89.5, 'f0_etendue': 9.3, 'voise': 0.29, 'trou': 1.18} On ne siffle pas sur un plateau. Jamais. La dernière fois que quelqu'un a sifflé ici, le l
+ben~vox50 4.245 {'duree': np.float64(5.34), 'per': 0.0, 'mos': 3.87, 'f0': 198.5, 'f0_etendue': 11.3, 'voise': 0.74, 'trou': 0.03} Ok les gars, là c'est du lourd, on est en direct, il est minuit, il pleut, et je vais saut
+ben~vox51 2.796 {'duree': np.float64(5.86), 'per': 0.0, 'mos': 3.86, 'f0': 297.6, 'f0_etendue': 9.2, 'voise': 0.67, 'trou': 0.25} Ok les gars, là c'est du lourd, on est en direct, il est minuit, il pleut, et je vais saut
+ben~vox52 3.51 {'duree': np.float64(6.62), 'per': 0.012, 'mos': 3.03, 'f0': 182.9, 'f0_etendue': 16.4, 'voise': 0.67, 'trou': 0.25} Ok les gars, là c'est du lourd ! On est en direct, il est minuit, il pleut et je vais saut
+priscilla~vox50 4.338 {'duree': np.float64(7.64), 'per': 0.0, 'mos': 4.12, 'f0': 188.4, 'f0_etendue': 11.4, 'voise': 0.61, 'trou': 0.11} Bonjour, bonjour, bonjour. Vous êtes sur la radio qui sourit, il fait beau. Et s'il ne fai
+priscilla~vox51 4.081 {'duree': np.float64(5.44), 'per': 0.0, 'mos': 3.89, 'f0': 209.0, 'f0_etendue': 6.4, 'voise': 0.73, 'trou': 0.0} Bonjour, bonjour, bonjour, vous êtes sur la radio qui sourit, il fait beau. Et s'il ne fai
+priscilla~vox52 3.105 {'duree': np.float64(6.28), 'per': 0.0, 'mos': 2.83, 'f0': 261.0, 'f0_etendue': 5.9, 'voise': 0.78, 'trou': 0.04} Bonjour, bonjour, bonjour. Vous êtes sur la radio qui sourit, il fait beau, et s'il ne fai
+passant.2~vox50 4.435 {'duree': np.float64(7.04), 'per': 0.013, 'mos': 3.96, 'f0': 118.4, 'f0_etendue': 12.2, 'voise': 0.49, 'trou': 0.35} De Mantan, on refaisait le trottoir une fois tous les 30 ans. Maintenant, c'est tous les m
+passant.2~vox51 3.921 {'duree': np.float64(6.31), 'per': 0.0, 'mos': 3.57, 'f0': 136.6, 'f0_etendue': 9.9, 'voise': 0.66, 'trou': 0.05} 
+passant.2~vox52 4.64 {'duree': np.float64(7.04), 'per': 0.0, 'mos': 4.1, 'f0': 103.4, 'f0_etendue': 10.4, 'voise': 0.67, 'trou': 0.08} De mon temps, on refaisait le trottoir une fois tous les 30 ans. Maintenant c'est tous les
+passante.3~vox50 4.678 {'duree': np.float64(8.8), 'per': 0.0, 'mos': 4.67, 'f0': 172.1, 'f0_etendue': 5.4, 'voise': 0.45, 'trou': 1.32} C'est d'un goût. Enfin, je ne juge pas. Vous savez, moi j'habite de l'autre côté. Alors, i
+passante.3~vox51 4.83 {'duree': np.float64(6.76), 'per': 0.0, 'mos': 4.47, 'f0': 180.8, 'f0_etendue': 6.0, 'voise': 0.47, 'trou': 0.67} C'est d'un goût, enfin je ne juge pas. Vous savez, moi j'habite de l'autre côté, alors ici
+passante.3~vox52 4.455 {'duree': np.float64(5.0), 'per': 0.0, 'mos': 4.07, 'f0': 209.0, 'f0_etendue': 6.8, 'voise': 0.69, 'trou': 0.14} C'est d'un goût, enfin je ne juge pas. Vous savez, moi j'habite de l'autre côté, alors ici
+agente.1~vox50 5.12 {'duree': np.float64(9.64), 'per': 0.0, 'mos': 4.58, 'f0': 172.2, 'f0_etendue': 11.7, 'voise': 0.43, 'trou': 0.75} Alors qu'est-ce qu'on a? Un scooter sur un banc. D'accord. Et le banc, il a dit quelque ch
+agente.1~vox51 4.112 {'duree': np.float64(8.24), 'per': 0.0, 'mos': 4.44, 'f0': 251.2, 'f0_etendue': 11.7, 'voise': 0.48, 'trou': 0.77} Alors qu'est-ce qu'on a ? Un scooter sur un banc. D'accord. Et le banc, il a dit quelque c
+agente.1~vox52 4.332 {'duree': np.float64(10.04), 'per': 0.0, 'mos': 4.08, 'f0': 177.0, 'f0_etendue': 7.6, 'voise': 0.36, 'trou': 1.24} Alors, qu'est-ce qu'on a ? Un scooter sur un banc. D'accord ? Et le banc, il a dit quelque
+collaborateur.0~vox50 3.744 {'duree': np.float64(6.4), 'per': 0.0, 'mos': 4.22, 'f0': 90.3, 'f0_etendue': 4.6, 'voise': 0.35, 'trou': 0.22} Super question. Vraiment, je la note. On va la faire vivre ensemble, cette question, et on
+collaborateur.0~vox51 5.03 {'duree': np.float64(5.74), 'per': 0.0, 'mos': 4.52, 'f0': 117.5, 'f0_etendue': 8.5, 'voise': 0.55, 'trou': 0.15} Super question, vraiment, je la note. On va la faire vivre ensemble, cette question, et on
+collaborateur.0~vox52 3.133 {'duree': np.float64(6.84), 'per': 0.024, 'mos': 3.11, 'f0': 99.1, 'f0_etendue': 27.8, 'voise': 0.2, 'trou': 0.17} Super question, vraiment, je la la note. On va la faire vivre ensemble, cette question, et
+auditeur.1~vox50 4.478 {'duree': np.float64(4.94), 'per': 0.0, 'mos': 4.06, 'f0': 123.7, 'f0_etendue': 7.4, 'voise': 0.54, 'trou': 0.27} Je téléphone depuis ma cuisine, mademoiselle. J'ai toute ma tête et une vue dégagée. Et je
+auditeur.1~vox51 5.05 {'duree': np.float64(7.25), 'per': 0.0, 'mos': 4.51, 'f0': 125.9, 'f0_etendue': 9.8, 'voise': 0.59, 'trou': 0.57} Je téléphone depuis ma cuisine, mademoiselle. J'ai toute ma tête et une vue dégagée, et je
+auditeur.1~vox52 5.01 {'duree': np.float64(8.17), 'per': 0.0, 'mos': 4.47, 'f0': 136.2, 'f0_etendue': 9.4, 'voise': 0.61, 'trou': 0.8} Je téléphone depuis ma cuisine, mademoiselle, j'ai toute ma tête et une vue dégagée, et je
+fini en 1342 s
+Wed Dec 23 21:40:19 UTC 2026
