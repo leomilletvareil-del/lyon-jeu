@@ -18,6 +18,8 @@ export class Registre {
     this.matrices.needsUpdate = true; this.dyn.needsUpdate = true; if (!this.sales.size) return; const f = this.fixe;
     if (this.sales.size + f.updateRanges.length > LIGNES / 3) this.complet = true; if (this.complet) f.clearUpdateRanges(); else for (const l of this.sales) f.addUpdateRange(l * LARG * 4, LARG * 4); f.needsUpdate = true; this.sales.clear();
   }
+  /** la carte a tout oublié (contexte perdu puis rendu, courant sur téléphone) : tout renvoyer */
+  renvoie() { this.complet = true; for (const t of [this.fixe, this.matrices, this.dyn]) { t.clearUpdateRanges(); t.needsUpdate = true; } }
   dispose() { this.matrices.dispose(); this.dyn.dispose(); this.fixe.dispose(); }
 }
 export { TREILLIS };

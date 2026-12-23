@@ -36,6 +36,7 @@ def main(d, force):
         with verrou(I, J):
             for q in 'ps': b = open(f'{d}/{q}_{k}.pk', 'rb').read(); t = f'{SORTIE}{q}_{k}.pk'; open(t + '.tmp', 'wb').write(b); os.replace(t + '.tmp', t)
         if os.path.exists(f'{d}/calib_{k}.npy'): os.makedirs(EQ + 'calib', exist_ok=True); open(f'{EQ}calib/{k}.npy', 'wb').write(open(f'{d}/calib_{k}.npy', 'rb').read())
+        if os.path.exists(f'{d}/rue_{k}.pkl'): os.makedirs(EQ + 'rue', exist_ok=True); open(f'{EQ}rue/{k}.pkl', 'wb').write(open(f'{d}/rue_{k}.pkl', 'rb').read())
         D.update(teintes(T)); note(k, **{q: v for q, v in e.items() if q != 'rates'}, t=time.time() + 1, echec=0, ferme=1); print(k, note_, e['mo'], 'Mo', f"{e['rates']} ratés" if e.get('rates') else '', flush=True)
     if D: p = EQ + 'teintes_ville.pkl'; T = pickle.load(open(p, 'rb')) if os.path.exists(p) else {}; T.update(D); pickle.dump(T, open(p + '.tmp', 'wb'), protocol=4); os.replace(p + '.tmp', p)
     for c in ('/tools/index_ville.py', '/tools/kit-facades/index_secteurs.py'): subprocess.run([sys.executable, R + c], cwd=R, stdout=subprocess.DEVNULL)

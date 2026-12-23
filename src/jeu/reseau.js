@@ -60,15 +60,17 @@ export class Reseau {
     return { e, s: e.cum[i] + bt * (e.cum[Math.min(i + 1, e.cum.length - 1)] - e.cum[i]), d: bd };
   }
   /** nombre de files dans un sens */
-  nbFiles(e) { return e.o ? borne(e.l || Math.round(e.width / 3.4), 1, 3) : e.l >= 4 ? 2 : 1; }
+  nbFiles(e) { const n = e.o ? borne(e.l || Math.round(e.width / 3.4), 1, 3) : e.l >= 4 ? 2 : 1; return e.lu ? Math.min(n, Math.max(1, Math.floor(e.lu / (e.o ? 2.6 : 5.2)))) : n; }
+  /** partie roulée d'une rue, une fois les voitures garées mises de côté : milieu (ax, mètres à droite du tracé) et largeur (lu) */
+  axe(e, ax, lu) { e.ax = ax; e.lu = lu; e.files = []; e.pv = Math.abs(ax) > 0.15 ? decale(e.pts, ax) : null; }
   /** ligne suivie par une file (dir = 1 ou -1, k = 0 à droite) : { pts, cum, len }, raccourcie aux carrefours */
   file(e, dir, k = 0) {
     const cle = (dir > 0 ? 0 : 1); let F = e.files[cle]; if (!F) F = e.files[cle] = [];
     if (F[k]) return F[k];
     let p = e.pts;
     if (dir < 0) { p = new Float32Array(p.length); for (let i = 0; i < p.length; i += 2) { p[i] = e.pts[e.pts.length - 2 - i]; p[i + 1] = e.pts[e.pts.length - 1 - i]; } }
-    const n = this.nbFiles(e), lf = Math.min(3.4, e.width / (e.o ? n : n * 2));
-    const off = e.o ? (n === 1 ? 0 : ((n - 1) / 2 - k) * lf) : borne(e.width / 2 - lf * (k + 0.5), 0.9, 6);
+    const n = this.nbFiles(e), large = e.lu || e.width, lf = Math.min(3.4, large / (e.o ? n : n * 2));
+    const off = (e.o ? (n === 1 ? 0 : ((n - 1) / 2 - k) * lf) : borne(large / 2 - lf * (k + 0.5), 0.9, 6)) + (e.ax || 0) * (dir > 0 ? 1 : -1);
     const A = this.nodes[dir > 0 ? e.a : e.b2], B = this.nodes[dir > 0 ? e.b2 : e.a];
     let ra = A.deg > 2 ? A.r * 1.05 + 1.2 : A.deg === 2 ? 1 : 0, rb = B.deg > 2 ? B.r * 1.05 + 1.2 : B.deg === 2 ? 1 : 0;
     const dispo = e.len * 0.7; if (ra + rb > dispo) { const f = dispo / (ra + rb); ra *= f; rb *= f; }
@@ -128,9 +130,10 @@ export class Gps {
       tas.tire(); const v = tas.pv, i = tas.pn; if (v > d[i] + 1e-3) continue; const l = N[i].tous; for (let k = 0; k < l.length; k++) { const o = l[k], q = o.e; if (q.len < 0.5 || (q.o && o.dir > 0 && !tous)) continue; const nv = v + this.cout(q); if (nv < d[o.o] - 0.01) { d[o.o] = nv; tas.mets(nv, o.o); } }
     } return true;
   }
-  vise(x, z, mode = 'voiture') {
+  /** sens : faux pour une voiture de police, qui prend les sens interdits */
+  vise(x, z, mode = 'voiture', sens = true) {
     this.mode = mode; const n = this.R.proche(x, z, 60, this.filtre()) || this.R.proche(x, z, 220, this.filtre()); if (!n) { this.a = false; return false; }
-    this.te = n.e; this.ts = n.s; this.tx = x; this.tz = z; this.a = true; this.champ(false); return true;
+    this.te = n.e; this.ts = n.s; this.tx = x; this.tz = z; this.a = true; this.champ(!sens); return true;
   }
   /** itinéraire depuis (x, z) : { pts, len, restant } ou null */
   route(x, z, cap = null, ms = Infinity) {
@@ -141,7 +144,7 @@ export class Gps {
   trace(x, z, n, cap) {
     const d = this.dist, libre = this.libre || this.mode === 'pied', te = this.te, pts = [x, z], virages = [];
     const long = (e, s0, s1) => {
-      const c = e.cum, p = e.pts, m = c.length; pointSur(p, c, s0, tmp); if (pts.length === 2) pts.push(tmp[0], tmp[1]);
+      const c = e.cum, p = (this.mode !== 'pied' && e.pv) || e.pts, m = c.length; pointSur(p, c, s0, tmp); { const k = pts.length; if (k === 2 || Math.hypot(pts[k - 2] - tmp[0], pts[k - 1] - tmp[1]) > 0.3) pts.push(tmp[0], tmp[1]); } /* rue aux voitures garées : on se décale dès le carrefour */
       if (s1 >= s0) { for (let i = 0; i < m; i++) if (c[i] > s0 + 0.01 && c[i] < s1 - 0.01) pts.push(p[i * 2], p[i * 2 + 1]); } else for (let i = m - 1; i >= 0; i--) if (c[i] < s0 - 0.01 && c[i] > s1 + 0.01) pts.push(p[i * 2], p[i * 2 + 1]);
       pointSur(p, c, s1, tmp); pts.push(tmp[0], tmp[1]);
     };

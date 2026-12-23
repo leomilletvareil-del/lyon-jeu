@@ -50,3 +50,14 @@ Lu : REPRISE, CONTRAT, CONTRAT2, VISION, équipes gens / jeu / véhicules, tout 
 - Sept personnages de l'histoire emballés (`pres_8`, `pres_9`). Neutralisation par-derrière, échelles, autoportrait, arme visible en première personne, garde de boxe, mains en l'air quand on tient quelqu'un en joue.
 ### En cours
 - Vérification des nuanceurs dans `lab/gens.js` (file des images), vues d'action demandées au tour (`mvt_*`).
+
+## 16 h 50
+### Fait
+- **Uniforme de police inventé** (demande du chef) : `tools/gens/uniforme.py`. Agent `police-male-01`, agente `security-female-01` (une patrouille sur trois), groupe d'assaut `police-male-02` à la même teinte : bleu nuit, vrai gilet en volume greffé d'un autre corps de la même bibliothèque (page 2 « raide », bit 11), une bande claire, brassard orange « POLICE », casquette souple, ceinture. Aperçu avant emballage : `python3 tools/gens/_vue_tex.py sortie.jpg id,id [hauteur] [bas]`.
+- Trois femmes âgées (`female-agee-02`, `-09`, `-03`) par reprise de corps existants (`VARIANTES`, `textures.agee`).
+- Images de la ferme : partie jouée en qualité haute sans erreur ; visée, tir, foule, vol de fourgon conformes. Défauts vus et corrigés : manches de chemise qui ressortaient du manteau au coude (cachées à l'emballage) ; lunettes et casquette peintes par-dessus les cheveux de deux femmes ; pieds du joueur coupés par le bas de l'image (caméra à 3,35 m).
+- Foule : contourne arbres, potelets, bancs et tables (`foule.couloirs`, `esquive`), naît surtout là où le joueur peut la voir, se recycle derrière les immeubles, occupe les terrasses dès l'arrivée.
+- Mémoire vidéo des personnes : 535 -> 253 Mo (haute), 44 Mo sur téléphone. Première personne : cran de mire sur l'axe de la caméra, arme longue visible au repos. Retouches d'ARMES reprises (buste de profil, recharge devant la poitrine).
+- `conducteur.js` accepte tout nom de deux-roues.
+### En cours
+- Emballage (`/tmp/emballe.log`), puis envoi à la ferme de `/tmp/etapes2.json` (21 étapes, 18 photos) ; mesure `vraijeu foule` dans la file.

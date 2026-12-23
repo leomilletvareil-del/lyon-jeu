@@ -55,8 +55,9 @@ void main() {
   vec3 c = vCo.rgb * e; float T = b.a, add = floor( vEm.y * 100. ) * .01;
   vec3 feu = vec3( pow( T, 2.2 ), pow( T, 3.6 ) * .62, pow( T, 6. ) * .26 ) * vEm.x; // rouge sombre, orange, jaune, blanc jaune : l'éclat monte bien plus vite que la chaleur
   vec3 r = c * o * ( 1. - add ) + feu * o; float voile = o * ( 1. - add ); r = r * ( 1. - vAir.a ) + vAir.rgb * vAir.a * voile;
-  gl_FragColor = vec4( min( r, vec3( 60. ) ), voile );
-  ${niveau === 'legere' ? '#include <tonemapping_fragment>\n#include <colorspace_fragment>' : ''}
+  // en qualité légère l'image n'est pas étalonnée après coup : la courbe s'applique ici, avant de multiplier par l'opacité (sinon les fumées brûlent en blanc)
+  gl_FragColor = vec4( min( ${niveau === 'legere' ? 'r / max( o, 1e-4 )' : 'r'}, vec3( 60. ) ), voile );
+  ${niveau === 'legere' ? '#include <tonemapping_fragment>\n#include <colorspace_fragment>\n  gl_FragColor.rgb *= o;' : ''}
 }` });
   const panneaux = new THREE.Mesh(geo, m); panneaux.frustumCulled = false; panneaux.name = 'particules'; panneaux.renderOrder = 100; panneaux.visible = false; panneaux.layers.set(apres ? 0 : 1); (apres ? R.apres : R.scene).add(panneaux);
 

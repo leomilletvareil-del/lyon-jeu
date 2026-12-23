@@ -9,19 +9,21 @@ import { commun, matiereLot, matierePres, reglages, LIGNES } from './matieres.js
 import { Reserve, compression, textureSeule } from './reserve.js';
 import { Volumes } from './collisions.js';
 import { creerFontaines } from './fontaines.js';
-// distances en mètres : près, pièces fines, ombre des pièces fines, moyen ; images de près gardées, côté maximal de ces images
+// distances en mètres : près (jusqu'à 2,2 fois plus pour les plus hauts), pièces fines, ombre des pièces fines, moyen ; images de près gardées, côté maximal de ces images
 const REG = {
   haute: { pres: 110, fines: 75, ombre: 42, moyen: 900, couches: 40, garde: 6, max: 4096, aniso: 8 },
   moyenne: { pres: 65, fines: 45, ombre: 24, moyen: 550, couches: 28, garde: 3, max: 2048, aniso: 4 },
   legere: { pres: 0, fines: 0, ombre: 0, moyen: 260, couches: 14, garde: 0, max: 1024, aniso: 2 },
 };
 const VITRAUX = new Set(['fourviere', 'saint_jean', 'saint_nizier', 'saint_bonaventure', 'saint_paul', 'saint_georges', 'saint_bruno', 'ainay']);
-const FONDU = 0.35, v3 = new THREE.Vector3(), v4 = new THREE.Vector4();
+const FONDU = 0.35, v3 = new THREE.Vector3(), v4 = new THREE.Vector4(), v5 = new THREE.Vector3(), v6 = new THREE.Vector3();
 
 /** modèle décodé -> BufferGeometry ; les valeurs restent quantifiées, la matrice du maillage les remet à l'échelle */
 function geometrie(q) {
   const g = new THREE.BufferGeometry(); for (const k in q.attributs) { const a = q.attributs[k]; g.setAttribute(k, new THREE.BufferAttribute(a.t, a.pas, a.norme)); } g.setIndex(new THREE.BufferAttribute(q.indices, 1)); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
 }
+/** vrai si la liste de triangles ne dessine rien (coins répétés) : on garde alors le niveau du dessous */
+const abime = (I) => { let n = 0, d = 0; const pas = Math.max(3, Math.floor(I.length / 900) * 3); for (let i = 0; i + 2 < I.length; i += pas) { n++; if (I[i] === I[i + 1] || I[i + 1] === I[i + 2] || I[i] === I[i + 2]) d++; } return !n || d > n * 0.5; };
 const matrice = (q, m = new THREE.Matrix4()) => m.makeScale(q.matrice[0], q.matrice[1], q.matrice[2]).setPosition(q.matrice[3], q.matrice[4], q.matrice[5]);
 
 /** décodage dans un ouvrier, ou sur place si le navigateur le refuse */
@@ -43,8 +45,9 @@ export async function creer(ctx) {
   const [loin] = await Promise.all([dec.fais({ t: 'modele', buf: pk.brut('g') }), ...Array.from({ length: nIm }, async (_, k) => { const r = await dec.fais({ t: 'image', buf: pk.brut('im_' + k), options: { bc, niveaux: 6 } }); reserve.libres.splice(reserve.libres.indexOf(k), 1); reserve.envoie(k, r.image.L); })]);
   let nv = 0, ni = 0; for (const q of loin.mailles) { nv += q.attributs.position.nombre; ni += q.indices.length; }
   const lot = new THREE.BatchedMesh(N, nv, ni, matLoin); lot.name = 'monuments_loin'; lot.castShadow = lot.receiveShadow = true; lot.sortObjects = false; lot.frustumCulled = false; lot.matrixAutoUpdate = false; groupe.add(lot);
+  let images = 0; lot.onAfterRender = (r, sc, c, g, mat) => { if (mat === matLoin) images++; }; // vraies images du jeu : avant la première, ombres et ciel n'existent pas, rien ne peut être vérifié
   const parNom = new Map(loin.mailles.map((q) => [q.nom, q])), mons = infos.map((m, i) => {
-    const o = { ...m, i, octets: m.pres, pres: null, maille: null, fines: null, uni: null, boite: new THREE.Box3(new THREE.Vector3(...m.min), new THREE.Vector3(...m.max)), etat: 'absent', moyen: 'absent', vu: 'l', avant: null, t: 1, d: 1e9 }; o.reglages = reglages(m, VITRAUX.has(m.cle) || m.vitraux); ligne(i, o.reglages, m.im);
+    const o = { ...m, i, octets: m.pres, pres: null, maille: null, fines: null, uni: null, boite: new THREE.Box3(new THREE.Vector3(...m.min), new THREE.Vector3(...m.max)), loupe: Math.min(2.2, Math.max(1, (m.max[1] - m.min[1]) / 30)), etat: 'absent', moyen: 'absent', vu: 'l', avant: null, t: 1, d: 1e9 }; o.reglages = reglages(m, VITRAUX.has(m.cle) || m.vitraux); ligne(i, o.reglages, m.im);
     const q = parNom.get(m.cle); if (q) { const g = geometrie(q), k = lot.addInstance(lot.addGeometry(g)); lot.setMatrixAt(k, matrice(q)); g.dispose(); if (k !== i) console.warn('monuments : rang inattendu', m.cle, k, i); } return o;
   });
   const parCle = Object.fromEntries(mons.map((m) => [m.cle, m])), secteurs = new Map(), volumes = new Volumes(), fontaines = creerFontaines(ctx, groupe);
@@ -56,7 +59,7 @@ export async function creer(ctx) {
     try {
       const p = await s.p; if (m.moyen !== 'charge') return; if (p.a(m.cle + '.c')) volumes.ajoute(m.cle, await p.bin(m.cle + '.c'));
       const k = reserve.prend(); if (k < 0) { m.moyen = 'volume'; return; } m.couche = k;
-      const [g, im] = await Promise.all([dec.fais({ t: 'modele', buf: p.brut(m.cle + '.g') }), dec.fais({ t: 'image', buf: p.brut(m.cle + '.im'), options: { bc, niveaux: 6 } })]); if (m.moyen !== 'charge') { reserve.rend(k); return; }
+      const [g, im] = await Promise.all([dec.fais({ t: 'modele', buf: p.brut(m.cle + '.g') }), dec.fais({ t: 'image', buf: p.brut(m.cle + '.im'), options: { bc, niveaux: 6 } })]); if (m.moyen !== 'charge') { reserve.rend(k); return; } if (abime(g.mailles[0].indices)) { reserve.rend(k); m.couche = undefined; throw new Error('modèle moyen abîmé, le lointain reste à l’écran'); }
       await flux.tache(function* () {
         reserve.envoie(k, im.image.L); yield; const q = g.mailles[0], a = q.attributs._info, l = N + m.i; for (let i = 0; i < a.nombre; i++) { a.t[i * a.pas] = l & 255; a.t[i * a.pas + 3] = l >> 8; }
         const o = new THREE.Mesh(geometrie(q), matMoyen); o.name = m.cle + '_moyen'; matrice(q, o.matrix); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.visible = false; groupe.add(o); o.updateMatrixWorld(true); m.maille = o; ligne(l, m.reglages, [k, 0, 0, 512]); m.moyen = 'pret';
@@ -65,20 +68,46 @@ export async function creer(ctx) {
   }
   function oublieMoyen(m) { if (m.moyen === 'absent') return; volumes.retire(m.cle); if (m.maille) { groupe.remove(m.maille); m.maille.geometry.dispose(); m.maille = null; } if (m.couche !== undefined) reserve.rend(m.couche); m.couche = undefined; m.moyen = 'absent'; }
 
-  // ---------- niveau proche : un fichier par monument
+  // ---------- preuve du modèle proche : il ne remplace le moyen qu'après un premier vrai dessin, fait à part dans une petite image et compté en pixels
+  const COUCHE = 29, PX = 48, px = new Uint8Array(PX * PX * 4), teinte0 = new THREE.Color(); let petite = null, oeil = null;
+  const vise = (m) => { petite ||= new THREE.WebGLRenderTarget(PX, PX, { depthBuffer: true }); oeil ||= new THREE.PerspectiveCamera(45, 1, 1, 6000); const s = m.boite.getSize(v5).length() / 2, c = m.boite.getCenter(v6); oeil.position.set(c.x + s * 1.5, c.y + s * 0.8, c.z + s * 1.5); oeil.lookAt(c); oeil.updateMatrixWorld(); oeil.layers.set(COUCHE); };
+  /** nombre de pixels écrits par le modèle proche (sur 2 304), mesuré sur la carte graphique avec sa vraie matière ; -1 si la mesure est impossible */
+  function preuve(m, gr, u) {
+    const gl = renderer.getContext?.(); if (!gl || !renderer.readRenderTargetPixels) return -1; vise(m);
+    const cible = renderer.getRenderTarget(), auto = renderer.autoClear, alpha = renderer.getClearAlpha(), fond = scene.background, vu = gr.visible, f = u[1].w; renderer.getClearColor(teinte0); let n = 0;
+    try {
+      gr.visible = true; gr.traverse((o) => o.layers.enable(COUCHE)); scene.traverse((o) => { if (o.isLight) o.layers.enable(COUCHE); }); u[1].w = 1; scene.background = null; while (gl.getError() !== 0 && !gl.isContextLost()) { /* fautes des autres : oubliées */ }
+      renderer.setRenderTarget(petite); renderer.setClearColor(0, 0); renderer.autoClear = true; renderer.render(scene, oeil); renderer.readRenderTargetPixels(petite, 0, 0, PX, PX, px); for (let i = 3; i < px.length; i += 4) if (px[i] > 127) n++;
+      const e = gl.getError(); if (e === gl.OUT_OF_MEMORY || gl.isContextLost()) throw new Error('mémoire vidéo pleine');
+    } finally { gr.traverse((o) => o.layers.disable(COUCHE)); gr.visible = vu; u[1].w = f; scene.background = fond; renderer.setClearColor(teinte0, alpha); renderer.autoClear = auto; renderer.setRenderTarget(cible); }
+    return n;
+  }
+
+  // ---------- niveau proche : un fichier par monument. Le moyen (ou le lointain) reste à l'écran jusqu'à la preuve ; tout échec le laisse en place et s'écrit dans la console
   let enCours = 0;
   async function charge(m) {
-    m.etat = 'charge'; enCours++;
+    m.etat = 'charge'; enCours++; let gr = null, atlas = null, mat = null; const jette = () => { if (gr) { groupe.remove(gr); gr.traverse((o) => o.geometry?.dispose()); } mat?.dispose(); atlas?.dispose(); m.fines = null; };
     try {
       const x = (m.min[0] + m.max[0]) / 2, z = (m.min[2] + m.max[2]) / 2, b = await flux.telecharge(`${D}${m.cle}.glb`, { x, z }); if (m.etat !== 'charge') return; const r = await dec.fais({ t: 'modele', buf: b, options: { bc, max: reg.max } }); if (m.etat !== 'charge') return;
+      if (!r.image || !r.mailles.length || r.mailles.some((q) => abime(q.indices))) throw new Error('modèle abîmé'); const u = m.reglages.map((q) => q.clone());
       await flux.tache(function* () {
-        const atlas = textureSeule(r.image, bc, reg.aniso); renderer.initTexture?.(atlas); yield; const u = m.reglages.map((q) => q.clone()), mat = matierePres(ctx, atlas, u, m.cle), gr = new THREE.Group(); gr.name = m.cle; gr.matrixAutoUpdate = false; gr.visible = false; m.fines = null;
+        atlas = textureSeule(r.image, bc, reg.aniso); renderer.initTexture?.(atlas); yield; mat = matierePres(ctx, atlas, u, m.cle); gr = new THREE.Group(); gr.name = m.cle; gr.matrixAutoUpdate = false; gr.visible = false; m.fines = null;
         for (const q of r.mailles) { const o = new THREE.Mesh(geometrie(q), mat); o.name = m.cle + '_' + q.nom; matrice(q, o.matrix); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; if (q.nom === 'fin') m.fines = o; gr.add(o); yield; }
-        groupe.add(gr); gr.updateMatrixWorld(true); Object.assign(m, { pres: gr, atlas, mat, uni: u, etat: 'pret' });
+        groupe.add(gr); gr.updateMatrixWorld(true);
       }, { x, z, nom: 'monuments', priorite: 1 });
-    } catch (e) { if (m.etat === 'charge') { m.etat = 'erreur'; console.warn('[monuments]', m.cle, e.message); } } finally { enCours--; }
+      if (m.etat !== 'charge') return jette();
+      if (renderer.compileAsync && renderer.getContext().getExtension('KHR_parallel_shader_compile')) { vise(m); const c = renderer.getRenderTarget(); let q; try { renderer.setRenderTarget(petite); q = renderer.compileAsync(gr, oeil, scene); } finally { renderer.setRenderTarget(c); } await Promise.race([q, new Promise((ok) => setTimeout(ok, 6000))]).catch(() => {}); if (m.etat !== 'charge') return jette(); } // programme préparé sans à-coup
+      Object.assign(m, { pres: gr, atlas, mat, uni: u, etat: 'pret', prouve: false, essais: 0 });
+    } catch (e) { if (m.pres) refuse(m, e.message); else { jette(); if (m.etat === 'charge') { m.etat = 'erreur'; dit(m, e.message); } } } finally { enCours--; }
   }
-  function oublie(m) { if (m.etat === 'absent') return; if (m.pres) { groupe.remove(m.pres); m.pres.traverse((o) => o.geometry?.dispose()); m.mat.dispose(); m.atlas.dispose(); } m.pres = m.atlas = m.mat = m.fines = null; m.etat = 'absent'; }
+  const dit = (m, x) => console.warn(`[monuments] ${m.cle} : modèle proche refusé, ${x} ; le modèle ${m.maille ? 'moyen' : 'lointain'} reste à l’écran`);
+  const refuse = (m, x) => { oublie(m); m.etat = 'erreur'; dit(m, x); };
+  /** tente la preuve ; plusieurs essais avant de refuser (la première image du jeu peut manquer) */
+  function verifie(m) {
+    if (m.prouve || !m.pres || !images) return m.prouve; m.essais++;
+    try { const n = preuve(m, m.pres, m.uni); m.pixels = n; if (n < 0 || n >= 6) m.prouve = true; else if (m.essais >= 24) refuse(m, `rien ne se dessine (${n} pixel sur ${PX * PX})`); } catch (e) { refuse(m, e.message); } return m.prouve;
+  }
+  function oublie(m) { if (m.etat === 'absent') return; if (m.pres) { groupe.remove(m.pres); m.pres.traverse((o) => o.geometry?.dispose()); m.mat.dispose(); m.atlas.dispose(); } m.pres = m.atlas = m.mat = m.fines = null; m.prouve = false; m.etat = 'absent'; }
 
   // ---------- choix du niveau et passage de l'un à l'autre, par trame
   const visible = (m, n, v) => { if (n === 'l') lot.setVisibleAt(m.i, v); else if (n === 'm') { if (m.maille) m.maille.visible = v; } else if (m.pres) m.pres.visible = v; };
@@ -90,17 +119,17 @@ export async function creer(ctx) {
     const att = []; for (const m of mons) m.d = m.boite.distanceToPoint(p); const L = mons.filter((m) => m.d < reg.moyen * 1.3 || m.moyen !== 'absent' || m.etat !== 'absent').sort((a, b) => a.d - b.d); let gardes = 0;
     for (const m of L) {
       if (m.moyen === 'absent' && m.d < reg.moyen * 1.1) { if (tout || m.d < 400 || secteurs.size < 3) att.push(chargeMoyen(m)); } else if (m.moyen !== 'absent' && m.d > reg.moyen * 1.35 && m.vu !== 'm' && m.avant !== 'm') oublieMoyen(m);
-      if (reg.pres) { if (m.etat === 'absent' && m.d < reg.pres * 1.35 && (tout || enCours < 1)) att.push(charge(m)); if (m.etat === 'pret' && ++gardes > reg.garde && m.d > reg.pres * 1.5 && m.vu !== 'p' && m.avant !== 'p') oublie(m); }
-      const k = m.vu === 'p' ? 1.1 : 1, q = m.vu === 'm' ? 1.05 : 1; montre(m, m.pres && m.d < reg.pres * k ? 'p' : m.maille && m.d < reg.moyen * q ? 'm' : 'l');
+      if (reg.pres) { const rp = reg.pres * m.loupe; if (m.etat === 'absent' && m.d < rp * 1.35 && (tout || enCours < 1)) att.push(charge(m)); if (m.etat === 'pret' && ++gardes > reg.garde && m.d > rp * 1.5 && m.vu !== 'p' && m.avant !== 'p') oublie(m); }
+      const k = m.vu === 'p' ? 1.1 : 1, q = m.vu === 'm' ? 1.05 : 1; montre(m, m.prouve && m.pres && m.d < reg.pres * m.loupe * k ? 'p' : m.maille && m.d < reg.moyen * q ? 'm' : 'l');
       if (m.fines) { m.fines.visible = m.d < reg.fines; m.fines.castShadow = m.d < reg.ombre; }
     } return Promise.all(att);
   };
-  let horloge = 1;
+  let horloge = 1, tour = 0;
   const api = {
     monuments: parCle, groupe, volumes, pret: Promise.resolve(),
     /** charge tout de suite ce qui est proche d'un point (téléportation, photos) et saute les fondus */
-    async force(p) { const a = choisit(p, true); if (!ctx.flux) { let fini = false; a.finally(() => { fini = true; }); while (!fini) { flux.maj(0); await new Promise((ok) => setTimeout(ok, 4)); } } await a; choisit(p); avance(9); fontaines.maj(0, p); },
-    maj(dt, camera) { commun.uTemps.value = (commun.uTemps.value + dt) % 1000; horloge += dt; camera.getWorldPosition(v3); if (horloge > 0.25) { horloge = 0; if (!ctx.flux) flux.place(v3.x, v3.z); choisit(v3); } if (enFondu.size) avance(dt); if (!ctx.flux) flux.maj(3); fontaines.maj(dt, v3); },
+    async force(p) { const a = choisit(p, true); if (!ctx.flux) { let fini = false; a.finally(() => { fini = true; }); while (!fini) { flux.maj(0); await new Promise((ok) => setTimeout(ok, 4)); } } await a; for (const m of mons) if (m.pres && !m.prouve) { m.direct = true; verifie(m); } choisit(p); avance(9); fontaines.maj(0, p); },
+    maj(dt, camera) { commun.uTemps.value = (commun.uTemps.value + dt) % 1000; horloge += dt; camera.getWorldPosition(v3); tour++; for (const m of mons) if (m.pres && !m.prouve && (m.essais < 4 || tour % 20 === 0) && verifie(m)) { choisit(v3); if (m.direct) { m.direct = false; avance(9); } } if (horloge > 0.25) { horloge = 0; if (!ctx.flux) flux.place(v3.x, v3.z); choisit(v3); } if (enFondu.size) avance(dt); if (!ctx.flux) flux.maj(3); fontaines.maj(dt, v3); },
     ambiance(e) { commun.uNuit.value = e.nuit ?? 0; fontaines.ambiance(e); },
     /** premier point touché : { t, x, y, z, nx, ny, nz, matiere, quoi: 'monument', cle } ou null */
     rayon: (o, d, portee) => volumes.rayon(o, d, portee),
@@ -110,7 +139,7 @@ export async function creer(ctx) {
     murs: (x, z, r, y) => volumes.coupe(x, z, r, y),
     /** bords auxquels s'accrocher : [{ x0, y0, z0, x1, y1, z1, nx, nz (vers le vide), h (hauteur du mur dessous), cle }…] */
     rebords: (x, z, r) => volumes.rebords(x, z, r),
-    dispose() { scene.remove(groupe); for (const m of mons) { oublie(m); oublieMoyen(m); } lot.dispose(); matLoin.dispose(); matMoyen.dispose(); reserve.dispose(); table.dispose(); fontaines.dispose(); dec.fin(); },
+    dispose() { scene.remove(groupe); for (const m of mons) { oublie(m); oublieMoyen(m); } lot.dispose(); matLoin.dispose(); matMoyen.dispose(); reserve.dispose(); petite?.dispose(); table.dispose(); fontaines.dispose(); dec.fin(); },
   };
   if (R?.ambiance) api.ambiance(R.ambiance); return api;
 }

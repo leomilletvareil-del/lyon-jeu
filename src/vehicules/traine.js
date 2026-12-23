@@ -5,7 +5,7 @@ import FICHES from './fiches.js';
 const fiche = (m) => FICHES[MODELES[m]?.fichier] || {};
 export class Traine {
   constructor(flotte, modele, couleur, opts = {}) {
-    this.f = flotte; this.tete = fiche(modele); this.l = (MODELES[modele].suite || []).filter((m) => FICHES[MODELES[m]?.fichier]).map((m) => { const F = fiche(m); return { id: flotte.ajoute(m, couleur, { graine: opts.graine, salete: opts.salete, usure: opts.usure }), F, av: F.attelage_av ?? F.longueur / 2, timon: F.timon ?? F.longueur * .6, ar: F.attelage ?? -F.longueur / 2, cap: null, bx: 0, bz: 0, x: 0, y: 0, z: 0 }; });
+    this.f = flotte; this.tete = fiche(modele); this.l = (MODELES[modele].suite || []).filter((m) => FICHES[MODELES[m]?.fichier]).map((m) => { const F = fiche(m); return { id: flotte.ajoute(m, couleur, { graine: opts.graine, salete: opts.salete, usure: opts.usure, peinture: opts.peinture }), F, av: F.attelage_av ?? F.longueur / 2, timon: F.timon ?? F.longueur * .6, ar: F.attelage ?? -F.longueur / 2, cap: null, bx: 0, bz: 0, x: 0, y: 0, z: 0 }; });
   }
   /** suit la caisse de tête, posée en (x, y, z, cap) ; h(x, z, y) : hauteur du sol, facultative */
   pose(x, y, z, cap, o, h) {

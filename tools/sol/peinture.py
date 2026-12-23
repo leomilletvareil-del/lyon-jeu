@@ -124,7 +124,7 @@ def releve(I, J, zones=None):
                 b = (x0 + bx * 128 - 4, z0 + bz * 128 - 4, x0 + bx * 128 + 132, z0 + bz * 128 + 132)
                 if Rz.intersects(box(*b)): A += [a for a in autos.autos(*b, utile=lambda *q: Rz.intersects(box(*q))) if b[0] + 4 <= a[0] < b[2] - 4 and b[1] + 4 <= a[1] < b[3] - 4]
         print('  véhicules', len(A), round(time.time() - t0), 's', flush=True)
-    pas = 64; mg = 6; rects, pol, sym = [], [], []; vus = cach = 0.; Ax = Axes(P['voies']); G = np.zeros((C * 10, C * 10), np.uint8); shapely.prepare(Rz); fauxr = 0
+    pas = 64; mg = 6; rects, pol, sym, bord = [], [], [], []; vus = cach = 0.; Ax = Axes(P['voies']); G = np.zeros((C * 10, C * 10), np.uint8); shapely.prepare(Rz); fauxr = 0
     for bx in range(C // pas):
         for bz in range(C // pas):
             a, b = x0 + bx * pas - mg, z0 + bz * pas - mg; n = int(round((pas + 2 * mg) / PAS)); q = shapely.clip_by_rect(Rz, a, b, a + pas + 2 * mg, b + pas + 2 * mg)
@@ -153,7 +153,9 @@ def releve(I, J, zones=None):
                     if rw < rh: rw, rh, an = rh, rw, an + 90
                     aire = s * PAS * PAS; lo, la = rw * PAS, rh * PAS; plein = s / (rw * rh); u = lab[Y:Y + h, X:X + w] == i; net = float(r[Y:Y + h, X:X + w][u].mean()); so = omb[Y:Y + h, X:X + w][u].mean() > .5; ox, oz = a + (X - 2) * PAS, b + (Y - 2) * PAS; t = Ax.dir(cx, cz); ob = 0. if t is None else abs((math.radians(an) - math.atan2(t[1], t[0]) + math.pi / 4) % (math.pi / 2) - math.pi / 4)   # écart à l'axe de la voie ou à sa perpendiculaire
                     if aire < .035 and lo < .4: continue
-                    if coul == 1 and lo > .8 and (dr[Y:Y + h, X:X + w][u] < .42).mean() > .55: continue      # pierre claire de la bordure ou du caniveau
+                    if coul == 1 and lo > .8 and (dr[Y:Y + h, X:X + w][u] < .42).mean() > .55:             # pierre claire de la bordure ou du caniveau… sauf la dernière bande d'un passage piéton (voir plus bas)
+                        if 1.8 < lo < 6.5 and .36 < la < .8 and plein > .8: bord.append((ox + (rx + .5) * PAS, oz + (ry + .5) * PAS, math.radians(an), lo, aire / lo if plein < .9 else 2 * aire / (2 * lo), 0, net))
+                        continue
                     if plein > .70 and la < .85 and (lo > 1.6 * la or aire > .05):
                         if so and ob > .21: fauxr += 1; continue               # reflet de fenêtre sur une rue à l'ombre
                         e = 2 * aire / max(2 * lo, 1e-6) if plein > .9 else aire / lo; rects.append((ox + (rx + .5) * PAS, oz + (ry + .5) * PAS, math.radians(an), lo, max(e, .06), coul - 1, net)); continue
@@ -180,6 +182,9 @@ def releve(I, J, zones=None):
                 for j, c in enumerate(T):
                     if hi[0][j][3] < 0 and len(c) > 2: pol.append((c, [T[u] for u in range(len(T)) if hi[0][u][3] == j and len(T[u]) > 2 and Polygon(T[u]).area > .02], coul - 1, net))
     rects = np.array(rects, float).reshape(-1, 7)
+    for q in bord:                                                          # bande au ras du trottoir : gardée si une voisine lui ressemble (même longueur, même largeur, parallèle, au pas d'un passage)
+        t = np.array([math.cos(q[2]), math.sin(q[2])]); e = rects[:, :2] - q[:2]; al, la_ = np.abs(e @ t), np.abs(e @ np.array([-t[1], t[0]])); da = np.abs((rects[:, 2] - q[2] + math.pi / 2) % math.pi - math.pi / 2)
+        if ((da < .12) & (al < .35 * q[3]) & (la_ > .6) & (la_ < 1.9) & (np.abs(rects[:, 3] / q[3] - 1) < .3) & (np.abs(rects[:, 4] / q[4] - 1) < .35) & (rects[:, 5] == 0)).any(): rects = np.vstack([rects, q])
     for nom, x, z, t, l_, w_, v in sym:                                      # les barres d'une lettre ne sont pas des lignes
         e = rects[:, :2] - [x, z]; rects = rects[~((np.abs(e @ np.array(t)) < l_ / 2) & (np.abs(e @ np.array([-t[1], t[0]])) < w_ / 2) & (rects[:, 3] < l_ + .3))]
     rects, nb = passages(rects, Rz, G, x0, z0); d = dict(r=rects, p=pol, s=sym, autos=A, cache=cach / max(vus, 1))

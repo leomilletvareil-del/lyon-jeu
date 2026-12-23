@@ -4,7 +4,7 @@ from lecture import *
 D = EQ + 'seg/'; os.makedirs(D, exist_ok=True)
 def cle(f): return (round(f['o'][0], 2), round(f['o'][1], 2), round(f['L'], 2), round(f['v0'], 2), round(f['v1'], 2), f['cl'])
 def utile(f):
-    A = f['L'] * (f['v1'] - f['v0']); return bool(f['src']) and f['v1'] - f['v0'] > 2.4 and f['L'] > 1.0 and A > (6 if f['cl'] == 'rue' else 22) and f['cl'] != 'pignon'
+    A = f['L'] * (f['v1'] - f['v0']); return (bool(f['src']) or f['cl'] == 'rue') and f['v1'] - f['v0'] > 2.4 and f['L'] > 1.0 and A > (6 if f['cl'] == 'rue' else 22) and f['cl'] != 'pignon'
 def lis(b):
     p = f'{D}{b["id"]}.pkl'
     if not os.path.exists(p): return {}

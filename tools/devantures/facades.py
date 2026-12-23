@@ -5,7 +5,7 @@ import os, sys, pickle, json, math, functools
 import numpy as np
 from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-RAW = '/home/claude/raw/'; EQ = RAW + 'eq_devantures/'; R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); TX0, TZ0, COTE = -1280., -2176., 512.
+RAW = os.environ.get('LYON_RAW', '/home/claude/raw/'); EQ = RAW + 'eq_devantures/'; FERME = 'LYON_FERME' in os.environ; R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); TX0, TZ0, COTE = -1280., -2176., 512.
 @functools.lru_cache(maxsize=1)
 def monuments():
     p = R + '/public/ville/monuments/emprises.json'
@@ -21,6 +21,7 @@ def seuils(S):
 @functools.lru_cache(maxsize=12)
 def fiche(I, J):
     src, p = f'{RAW}ville/s_{I}_{J}.pkl', f'{EQ}fac/s_{I}_{J}.pkl'
+    if FERME: return pickle.load(open(p, 'rb')) if os.path.exists(p) else []
     if not os.path.exists(src): return []
     if os.path.exists(p) and os.path.getmtime(p) > max(os.path.getmtime(src), os.path.getmtime(os.path.abspath(__file__))): return pickle.load(open(p, 'rb'))
     out = []

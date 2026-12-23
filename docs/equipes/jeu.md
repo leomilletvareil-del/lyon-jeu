@@ -62,6 +62,8 @@ etat : 'roule' (circulation) · 'gare' · 'pilote' (dirigé : police, mission, c
 - `dirige(v, ordre)` : met un pilote automatique avec la vraie physique. `ordre = { vers: {x, z} | route: [[x, z]…] | suit: cible, distance | fuit: cible, vitesse (m/s), style: 'calme' | 'presse' | 'furieux', arret: true, fini: () => … }`. `libere(v)` : rend le véhicule à l'état garé.
 - `creve(v, i)`, `abime(v, degats, partie, de)`, `enflamme(v)`, `detruit(v, { de })`, `repare(v)`, `alarme(v, s)`, `verrouille(v, oui)`, `peint(v, couleur)`.
 - `regle(v, 0..100)` fixe l'état ; `casseDe(v)` l'objet détaillé ; `local(v, x, y, z)` point du monde -> repère du véhicule. La circulation et le stationnement tirent leurs modèles de `V.tire()` (VÉHICULES).
+- **Voitures garées** (`stationnement.js`) : vraies places, dans l'ordre : véhicules vus sur la photo aérienne (`sol/p`, RUES), places dessinées dans OpenStreetMap entre eux, bords des quais et avenues sous les arbres. Remplies à 89 % autour du joueur (165 m et 230 voitures au niveau haut, 95 m et 60 sur téléphone : table `NIV` de `jeu.js`). Chaque rue bordée resserre ses files (`reseau.axe(e, ax, lu)` : milieu et largeur de la partie roulée) ; les itinéraires des voitures suivent ce milieu.
+- Un véhicule dirigé coincé plus de 5 s contourne ; au bout de 13 s, si le joueur ne le voit pas (`pilotes.vu`), il reprend plus loin sur sa route.
 - Monter dans un véhicule : `jeu.monteDans(v)` choisit tout seul (éjecter, fracturer, fils, clef). Conducteurs éjectés, en colère ou affolés : `jeu.civils`.
 - Parties de l'`entite` (sans la casse détaillée) : `pneu0..3` (0 avant gauche, 1 avant droite, 2 arrière gauche, 3 arrière droite), `vitre`, `moteur`, `reservoir`, `caisse`, `passager` (touche le conducteur).
 
@@ -184,6 +186,8 @@ Un récit est une fonction génératrice : elle avance d'un pas par image. **`yi
 - `W.rayon(o, d, portee, out?)` -> `{ t, x, y, z, nx, ny, nz, matiere, quoi, objet }` ou `null`. `o`, `d` = `{ x, y, z }`, `d` de longueur 1. `quoi` : `sol, eau, mur, toit, arbre, mobilier, pont`. `matiere` : `asphalte, pave, dalle, gore, herbe, terre, eau, pierre, enduit, beton, verre, bois, metal, tuile, ardoise, zinc`. Passer `out` évite de créer un objet. Coût : quelques microsecondes.
 - Facultatif, pour plus de précision : `M.boutiques.matiereA(x, y, z)` et `M.facades.matiereA(x, y, z)` -> `'verre' | 'bois' | …` ou `null` ; dans `obstacles()`, champs `h` (hauteur) et `matiere`.
 - `W.salle` (posé par BOUTIQUES, `null` dehors) : `{ cle, dans(x, z, y), h(x, z, y), murs, rayon(o, d, portee), plafond }`. `W.h`, `W.rayon`, `W.voit`, la marche et la caméra le consultent d'abord. `dans(x, z)` sans hauteur doit répondre pour l'étage courant.
+- **Affluence** (`apied.js`, `affluence(heure, commerces)`) : effectif de passants selon l'heure et le nombre de commerces à moins de 70 m ; `jeu.densiteFoule` (0 à 1, posé par `m.decor({ foule })`) le multiplie. `jeu.densiteCirculation` : même rôle pour les voitures.
+- **Itinéraire à pied** (`partie.raccourcis`) : trottoirs et escaliers, sans les coudes inutiles sur les 120 premiers mètres (ligne droite dès qu'elle est libre).
 - `ctx.monde.hAt(x, z, y?)` : hauteur où l'on roule et marche, **trottoirs compris** ; `solAt` = chaussée ; `pontAt` = tablier ou null.
 
 ## 10. Modules d'affichage (rappel)

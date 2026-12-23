@@ -21,8 +21,11 @@ export function eclairePar(ctx) {
   if (cache.has(ctx.mat)) return cache.get(ctx.mat);
   const m = new THREE.MeshStandardMaterial({ name: 'interieur simple', color: 0xffffff, roughness: 1, metalness: 0, vertexColors: true }); m.defaultAttributeValues = { color: [1, 1, 1], uv: [0, 0], aMat: [0], aLum: [.3, .3, .3] };
   ctx.mat.prepare(m, { biblio: {}, multi: true, interieur: true, reflets: false });
-  branche(m, { tetev: 'attribute vec3 aLum; varying vec3 vLum;', som: 'vLum = aLum * aLum * 4.;', tetef: 'uniform vec4 uLieu; varying vec3 vLum;', lum: 'gCuite = vLum * uLieu.xyz;', couleur: 'if ( vLum.g > 3.5 ) totalEmissiveRadiance = vec3( 1., .93, .82 ) * 1.6 * uLieu.w;', uniforms: { uLieu: ULIEU }, cle: 'simple' });
+  branche(m, { tetev: 'attribute vec3 aLum; varying vec3 vLum;', som: 'vLum = aLum * aLum * 4.;', tetef: 'uniform vec4 uLieu; varying vec3 vLum;', lum: 'gCuite = vLum * uLieu.xyz;', couleur: 'if ( vLum.g > 3.97 ) totalEmissiveRadiance = vec3( 1., .93, .82 ) * 1.6 * uLieu.w; else if ( vLum.g > 3.9 ) totalEmissiveRadiance = vec3( 1., .66, .34 ) * .5 * uLieu.w;', uniforms: { uLieu: ULIEU }, cle: 'simple' });
   cache.set(ctx.mat, m); return m;
 }
+const dehors = new WeakMap();
+/** même bibliothèque, éclairée par le ciel et le soleil : portails vus de la rue */
+export function auDehors(ctx) { if (dehors.has(ctx.mat)) return dehors.get(ctx.mat); const m = new THREE.MeshStandardMaterial({ name: 'portail', color: 0xffffff, roughness: 1, metalness: 0, vertexColors: true }); ctx.mat.prepare(m, { biblio: {}, multi: true }); dehors.set(ctx.mat, m); return m; }
 /** courant de la pièce : rgb = facteur de lumière (coupure, alarme), w = lampes allumées */
 export const ULIEU = { value: new THREE.Vector4(1, 1, 1, 1) };

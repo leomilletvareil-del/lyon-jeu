@@ -1,39 +1,9 @@
 {
- "arme_tir": [
-  276,
-  -470,
-  277,
-  -530,
-  true,
-  "apresmidi",
-  null,
-  {
-   "essai": [
-    "armes",
-    "tir"
-   ]
-  }
- ],
- "arme_premiere": [
-  276,
-  -470,
-  277,
-  -530,
-  true,
-  "apresmidi",
-  null,
-  {
-   "essai": [
-    "armes",
-    "premiere"
-   ]
-  }
- ],
  "arme_impacts": [
   276,
   -470,
-  296,
-  -470,
+  277,
+  -530,
   true,
   "apresmidi",
   null,
@@ -44,20 +14,94 @@
    ]
   }
  ],
- "arme_vitrine": [
+ "arme_impacts_apres": [
   276,
   -470,
-  276,
-  -510,
+  277,
+  -530,
   true,
-  "matin",
+  "apresmidi",
   null,
   {
    "essai": [
     "armes",
-    "vitrine",
+    "impacts",
     {
-     "t": 0.45
+     "t": 2.2
+    }
+   ]
+  }
+ ],
+ "arme_yeux": [
+  276,
+  -470,
+  277,
+  -530,
+  true,
+  "apresmidi",
+  null,
+  {
+   "essai": [
+    "armes",
+    "premiere",
+    {
+     "arme": "pistolet"
+    }
+   ]
+  }
+ ],
+ "arme_yeux_repos": [
+  276,
+  -470,
+  277,
+  -530,
+  true,
+  "apresmidi",
+  null,
+  {
+   "essai": [
+    "armes",
+    "premiere",
+    {
+     "arme": "pompe",
+     "repos": 1
+    }
+   ]
+  }
+ ],
+ "arme_yeux_fusil": [
+  276,
+  -470,
+  277,
+  -530,
+  true,
+  "apresmidi",
+  null,
+  {
+   "essai": [
+    "armes",
+    "premiere",
+    {
+     "arme": "assaut"
+    }
+   ]
+  }
+ ],
+ "arme_recharge": [
+  276,
+  -470,
+  277,
+  -530,
+  true,
+  "apresmidi",
+  null,
+  {
+   "essai": [
+    "armes",
+    "recharge",
+    {
+     "arme": "assaut",
+     "t": 1.5
     }
    ]
   }
@@ -77,21 +121,114 @@
    ]
   }
  ],
- "arme_police": [
+ "arme_explosion": [
+  272,
+  -450,
+  276,
+  -530,
+  true,
+  "heuredoree",
+  null,
+  {
+   "essai": [
+    "armes",
+    "explosion",
+    {
+     "t": 0.12
+    }
+   ]
+  }
+ ],
+ "arme_explosion2": [
+  272,
+  -450,
+  276,
+  -530,
+  true,
+  "apresmidi",
+  null,
+  {
+   "essai": [
+    "armes",
+    "explosion",
+    {
+     "t": 0.4
+    }
+   ]
+  }
+ ],
+ "arme_incendie": [
+  272,
+  -450,
+  276,
+  -530,
+  true,
+  "heuredoree",
+  null,
+  {
+   "essai": [
+    "armes",
+    "incendie"
+   ]
+  }
+ ],
+ "arme_incendie_nuit": [
+  272,
+  -450,
+  276,
+  -530,
+  true,
+  "nuit",
+  null,
+  {
+   "essai": [
+    "armes",
+    "incendie"
+   ]
+  }
+ ],
+ "arme_impacts_nuit": [
   276,
   -470,
   277,
   -530,
   true,
-  "matin",
+  "nuit",
   null,
   {
    "essai": [
     "armes",
-    "ennemi",
-    {
-     "camp": "police"
-    }
+    "impacts"
+   ]
+  }
+ ],
+ "arme_fusillade_nuit": [
+  273,
+  -436,
+  276,
+  -530,
+  true,
+  "nuit",
+  null,
+  {
+   "essai": [
+    "armes",
+    "fusillade"
+   ]
+  }
+ ],
+ "arme_tir": [
+  276,
+  -470,
+  277,
+  -530,
+  true,
+  "apresmidi",
+  null,
+  {
+   "essai": [
+    "armes",
+    "tir"
    ]
   }
  ],
@@ -113,51 +250,21 @@
    ]
   }
  ],
- "arme_explosion": [
-  272,
-  -450,
-  276,
-  -530,
-  true,
-  "heuredoree",
-  null,
-  {
-   "essai": [
-    "armes",
-    "explosion",
-    {
-     "t": 0.3
-    }
-   ]
-  }
- ],
- "arme_recharge": [
+ "arme_police": [
   276,
   -470,
   277,
   -530,
   true,
-  "apresmidi",
+  "matin",
   null,
   {
    "essai": [
     "armes",
-    "recharge"
-   ]
-  }
- ],
- "arme_incendie": [
-  272,
-  -450,
-  276,
-  -530,
-  true,
-  "heuredoree",
-  null,
-  {
-   "essai": [
-    "armes",
-    "incendie"
+    "ennemi",
+    {
+     "camp": "police"
+    }
    ]
   }
  ],
@@ -176,18 +283,21 @@
    ]
   }
  ],
- "arme_fusillade_nuit": [
-  273,
-  -436,
+ "arme_vitrine": [
   276,
-  -530,
+  -470,
+  276,
+  -510,
   true,
-  "nuit",
+  "matin",
   null,
   {
    "essai": [
     "armes",
-    "fusillade"
+    "vitrine",
+    {
+     "t": 0.45
+    }
    ]
   }
  ]

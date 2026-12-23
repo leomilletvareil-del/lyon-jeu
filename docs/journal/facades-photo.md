@@ -2,6 +2,16 @@
 
 **Pour reprendre** : `cd /home/claude/raw/eq_photo && nohup setsid ./boucle.sh >> boucle.log 2>&1 &` : le centre (30 secteurs, le plus vu d'abord) puis toute la ville, tout seul ; une seconde boucle s'arrête d'elle-même. État : `eq_photo/etat.json` (par secteur : version, secondes de processeur, Mo). Après toute modification validée des outils : `./fige.sh` (la boucle travaille sur la copie figée `eq_photo/chaine/`).
 
+## 23 décembre, 16 h 50 : TOUTE LA VILLE EST PARTIE SUR LA FERME
+**Envoi : `ville-164512`** (branche `facades/ville-164512`, version 9, 14 lots, 223 secteurs, centre compris). **Pour récolter, même après un arrêt du serveur : `tools/ferme/facades.sh recolte ville-164512`** (contrôle chaque secteur, installe, refait les sommaires, efface les deux branches). État du travail : `gh run list -R leomilletvareil-del/lyon-jeu --workflow facades.yml`.
+**Fait depuis 11 h**
+- Centre complet (30 secteurs) à 11 h 33. Arrêt de la boucle à 11 h 35 : ma faute (fonction `perime` effacée en changeant l'ordre), corrigée.
+- Ferme : `tools/ferme/facades.sh` (prepare, envoie, recolte, essai), `facades_kit.py`, `facades.py`, `facades_recolte.py`, `.github/workflows/facades.yml`. Essai du bloc 1,0 : 15 secteurs sur 15, 2 687 immeubles en 11 minutes de calcul (plus 15 min de téléchargement des photos à la Métropole).
+- **Version 9 : couleurs étalonnées sur la rue** (`rue.py` : panoramas de la Métropole, placés à 10-30 cm ; couleur du mur entre les fenêtres, chaussée prise pour neutre). Mesuré sur 880 façades : mes murs étaient deux fois trop jaunes (log B/V -0,29 au lieu de -0,14), le rouge était juste. Chaque façade mesurée prend sa vraie couleur, les autres suivent leur immeuble. Champ `co: 1` dans chaque tuile des paquets étalonnés.
+- Version 9 : portes d'allée posées d'après une preuve (entrée relevée, seuil, porte vue), sinon en bout de façade et plus au milieu des boutiques ; façades dont un ou deux étages dépassent des toits lues au lieu d'être composées.
+
+**Prochain pas** : récolter ; comptage honnête sur 60 façades (`echantillon.py 60 1`) et mesure dans `docs/EXACTITUDE.md` ; prévenir FAÇADES-3D d'enlever sa correction de teinte pour les tuiles `co: 1`.
+
 ## 23 décembre, 11 h
 **Fait**
 - Boucle prioritaire (le chef l'a passée devant tout) : un secteur du centre toutes les 2 à 3 minutes. Centre en version 7 : 1_1 1_2 1_5 2_0 2_1 2_5 3_1 3_2 3_3 3_4 3_5 (et 1_0 en cours). Restent 3_0, 0_*, 4_*, puis les anciens 1_3 1_4 2_2 2_3 2_4 ; tout repasse ensuite en version 8.

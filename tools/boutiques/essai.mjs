@@ -5,7 +5,7 @@ globalThis.fetch = async (u) => { const f = String(u).replace(/^https?:\/\/x\//,
 const { essai } = await import(pathToFileURL(path.join(RAC, 'src/boutiques/ouvrier.js'))), { Paquet } = await import(pathToFileURL(path.join(RAC, 'src/core/paquet.js')));
 const pk = (f) => { const b = readFileSync(pub(f)); return new Paquet(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
 const { ouvertA } = await import(pathToFileURL(path.join(RAC, 'src/boutiques/horaires.js')));
-const ml = await pk('assets/boutiques/lettres.pk').json('meta'), md = await pk('assets/boutiques/decors.pk').json('meta'), mi = await pk('assets/boutiques/interieurs.pk').json('meta');
+const ml = await pk('assets/boutiques/lettres.pk').json('meta'), md = await pk('assets/boutiques/decors.pk').json('meta'), mi = await pk('assets/boutiques/vitrines.pk').json('meta');
 const mats = 'pierre_doree pierre_grise enduit enduit_vieux beton brique moellon tuile_canal tuile_plate ardoise zinc toit_bitume bois bois_peint metal metal_peint fonte asphalte asphalte_use trottoir dalle_granit pave pave_vieux bordure gore_rouge herbe terre gravier tissu plastique marbre quai pierre_doree_assise pierre_grise_assise laiton caoutchouc'.split(' '), mt = Object.fromEntries(mats.map((n, i) => [n, i]));
 const R = readdirSync(pub('ville/relief')).map((f) => /^r_(-?\d+_-?\d+)\.pk$/.exec(f)?.[1]).filter(Boolean), lieux = JSON.parse(readFileSync(pub('assets/interieurs/lieux.json'))).lieux;
 export const { F, tuiles } = essai;

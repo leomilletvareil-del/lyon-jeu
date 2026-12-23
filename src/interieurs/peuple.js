@@ -1,6 +1,6 @@
 // Employés, clients et gardes d'un lieu : de quoi ne jamais entrer dans une pièce vide. Les missions les remplacent par I.peuple(cle, false).
-const QUI = { superette: [1, 2], armurerie: [1, 1], vetements: [1, 2], coiffeur: [1, 1], tatoueur: [1, 0], garage: [1, 0], bouchon: [1, 4], bar: [1, 3], bijouterie: [1, 1, 1], banque: [3, 4, 2], casino: [0, 4, 3], musee: [0, 3, 3], hopital: [0, 2], commissariat: [0, 0], sport: [1, 2], discotheque: [0, 3, 2], metro: [0, 2], theatre: [0, 0] };
-const TENUE = { superette: 'homme', armurerie: 'homme', vetements: 'femme', coiffeur: 'femme', tatoueur: 'femme', garage: 'homme', bouchon: 'serveur', bar: 'serveur', bijouterie: 'femme', banque: 'femme', sport: 'homme' };
+const QUI = { superette: [1, 2], armurerie: [1, 1], vetements: [1, 2], coiffeur: [1, 1], tatoueur: [1, 0], garage: [1, 0], bouchon: [1, 4], bar: [1, 3], bijouterie: [1, 1, 1], banque: [3, 4, 2], casino: [0, 4, 3], musee: [0, 3, 3], hopital: [1, 2], commissariat: [1, 1], sport: [1, 2], discotheque: [0, 3, 2], metro: [0, 2], theatre: [0, 0] };
+const TENUE = { superette: 'homme', armurerie: 'homme', vetements: 'femme', coiffeur: 'femme', tatoueur: 'femme', garage: 'homme', bouchon: 'serveur', bar: 'serveur', bijouterie: 'femme', banque: 'femme', sport: 'homme', hopital: 'secours', commissariat: 'police' };
 export class Peuple {
   constructor(jeu, o) { this.jeu = jeu; Object.assign(this, o); this.regles = new Map(); this.l = new Map(); this.t = 0; }
   gens(c) { return this.l.get(c) || { employe: null, clients: [], gardes: [] }; }

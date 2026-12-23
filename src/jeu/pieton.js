@@ -30,6 +30,6 @@ export function collisionPieton(W, vehicules = () => []) {
       return p;
     },
     /** distance libre pour la caméra, de 0 à 1 */
-    vue: (x0, z0, x1, z1) => (W.salle && W.salle.dans(x0, z0) ? W.salle.murs : W.murs).rayon(x0, z0, x1, z1),
+    vue: (x0, z0, x1, z1) => { const S = W.salle; if (!S || !S.dans(x0, z0)) return W.murs.rayon(x0, z0, x1, z1); let t = S.murs.rayon(x0, z0, x1, z1); for (let i = 1; i <= 10; i++) if (i / 10 <= t + 0.1 && !S.dans(x0 + ((x1 - x0) * i) / 10, z0 + ((z1 - z0) * i) / 10)) { t = Math.min(t, (i - 1) / 10); break; } return t; }, /* le regard ne sort pas d'une pièce par sa porte */
   };
 }

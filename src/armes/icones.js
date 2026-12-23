@@ -28,9 +28,20 @@ export const SILHOUETTES = {"assaut":"M49.4 19.1L40 19.2L39.9 18.4L38.1 18.2L37.
 "silencieux":"M0.6 21.9L0.6 28L0.9 28.9L2.3 29.9L2.9 30.1L47.2 30.1L48.8 29.8L49.4 29.2L49.4 20.8L48.7 20.2L47 19.8L3 19.8L0.9 21.1Z"};
 /** tracé prêt pour la roue (ui.roue : champ svg) ou une image seule */
 // couleur en style et non en attribut : la feuille de style de l'interface colore tous les tracés de la roue
-export const trace = (cle) => `<path d="${SILHOUETTES[cle] || POING}" style="fill:currentColor;stroke:none" fill-rule="evenodd"/>`;
+export const trace = (cle) => `<path d="${DESSINS[cle] || SILHOUETTES[cle] || POING}" style="fill:currentColor;stroke:none" fill-rule="evenodd"/>`;
 const LONG = { pm: 1.5, lance_grenades: 1.6, mitrailleuse: 1.7, assaut: 1.75, pompe: 1.8, carabine: 1.8, precision: 1.8, lance_roquettes: 1.75, couteau: 1.45, batte: 1.65, cle: 1.5, matraque: 1.6, pied_de_biche: 1.5, bouteille: 1.3 };
 /** le même, agrandi autour de son centre quand la forme est allongée (roue des armes) */
 export const large = (cle) => (LONG[cle] ? `<g transform="translate(25 25) scale(${LONG[cle]}) translate(-25 -25)">${trace(cle)}</g>` : trace(cle));
-export const svg = (cle, l = 50, classe = '') => `<svg class="${classe}" viewBox="0 0 50 50" width="${l}" height="${l}" aria-hidden="true">${trace(cle)}</svg>`;
-const POING = 'M12 22c0-4 3-6 6-6h14c4 0 7 3 7 7v5c0 6-4 10-10 10h-7c-5 0-10-4-10-9zM18 16v9M24 16v9M30 16v9';
+/** image seule : les armes longues prennent toute la largeur d'une case allongée (66 x 42) */
+export const svg = (cle, l = 50, classe = '') => `<svg class="${classe}" viewBox="${LONG[cle] ? '0 9 50 32' : '0 0 50 50'}" width="${l}" height="${LONG[cle] ? Math.round(l * 0.64) : l}" aria-hidden="true">${trace(cle)}</svg>`;
+/** rectangle aux coins ronds */ const rr = (x, y, l, h, r) => `M${x + r} ${y}h${l - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - l}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+/** poing fermé, vu de face : quatre doigts repliés, le pouce en travers, le poignet */
+export const POING = rr(8.6, 13, 7.4, 15.5, 3.3) + rr(17.2, 11.2, 7.4, 17.3, 3.3) + rr(25.8, 11.2, 7.4, 17.3, 3.3) + rr(34.4, 13, 7.4, 15.5, 3.3) + rr(11, 29.8, 20.5, 7.2, 3.3) + rr(32.7, 29.8, 9.1, 7.2, 3.2) + rr(15, 38.3, 21, 6.2, 2);
+const rond = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+/** petits accessoires : leur silhouette vraie n'est qu'un pavé, on dessine donc ce qu'ils font */
+const DESSINS = {
+  point_rouge: rr(9, 6, 32, 28, 7) + rr(13.5, 10.5, 23, 19, 4) + rond(25, 20, 3) + rr(6, 36.5, 38, 7, 2.5), // cadre, point, embase
+  laser: rr(3, 16, 19, 18, 3.5) + rr(25, 23.4, 22, 3.2, 1.6) + rond(12.5, 25, 3.6),
+  lampe: rr(2, 18.5, 21, 13, 3) + 'M23 17.5L32 12.5V37.5L23 32.5z' + rr(36, 23.6, 11, 2.8, 1.4) + 'M36.2 16.2l9.2-3.6 1 2.6-9.2 3.6zM36.2 33.8l9.2 3.6 1-2.6-9.2-3.6z',
+  chargeur_long: 'M14 4.5h16.5l6.8 33.5-15.6 6.6z' + 'M18.6 13.5h11.6l.5 2.6H19.1zM20.3 21.5h11.6l.5 2.6H20.8zM22 29.5h11.6l.5 2.6H22.5z', // chargeur courbe à trois rainures
+};

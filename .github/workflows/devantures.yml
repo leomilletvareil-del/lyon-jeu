@@ -1,0 +1,46 @@
+# Ferme des devantures : photos de rue Panoramax (licence ouverte Etalab 2.0) -> vraies enseignes, largeurs et couleurs des commerces. Lancé par tools/ferme/devantures.sh, jamais à la main.
+#   plan : lots (une machine chacun), d'après tools/ferme/commande_devantures.json
+#   lot  : place les panoramas, redresse les rez-de-chaussée, lit les enseignes ; 8 machines à la fois et 3 téléchargements par machine, pour ménager Panoramax.
+#          Chaque lot renvoie ses résultats dès qu'il a fini, sur sa propre branche resultats/devantures-<nom>-l<n> : un échec n'en bloque aucun autre.
+name: devantures
+on:
+  push:
+    branches: ['devantures/**']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      lots: ${{ steps.p.outputs.lots }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
+      - id: p
+        run: echo "lots=$(jq -c '[.lots[].n]' tools/ferme/commande_devantures.json)" >> "$GITHUB_OUTPUT"
+  lot:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        n: ${{ fromJSON(needs.plan.outputs.lots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: tools/ferme/devantures_exige.txt }
+      - run: pip install -q -r tools/ferme/devantures_exige.txt && mkdir -p sortie
+      - name: lecture des devantures
+        env: { LYON_TELE: '3' }
+        run: |
+          set -o pipefail
+          python3 -u tools/devantures/ferme_lot.py ${{ matrix.n }} 2>&1 | tee sortie/journal_${{ matrix.n }}.txt
+      - name: renvoi sur une branche de résultats
+        if: always()
+        run: |
+          N="${GITHUB_REF_NAME#devantures/}"; mkdir -p sortie /tmp/g && cd /tmp/g && git init -q && cp -r "$GITHUB_WORKSPACE/sortie/." . && ls -la && git add -A
+          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -q --allow-empty -m "devantures $N lot ${{ matrix.n }}"
+          for e in 1 2 3 4; do git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/devantures-$N-l${{ matrix.n }}" && break; sleep $((e*15)); done

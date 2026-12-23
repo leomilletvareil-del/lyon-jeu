@@ -1,26 +1,26 @@
 {
 "hotel_de_ville": {
-"cases": 14447,
-"biais": 0.98,
-"sans_biais": 0.627,
-"mediane": 1.01,
-"a50cm": 0.141,
-"a1m": 0.492,
+"cases": 14522,
+"biais": 0.02,
+"sans_biais": 0.668,
+"mediane": 0.29,
+"a50cm": 0.669,
+"a1m": 0.86,
 "decalage": [
--0.5,
-0.5
+0.0,
+0.0
 ]
 },
 "opera": {
 "cases": 8134,
-"biais": -3.33,
-"sans_biais": 0.793,
-"mediane": 3.34,
-"a50cm": 0.007,
-"a1m": 0.039,
+"biais": 0.06,
+"sans_biais": 0.778,
+"mediane": 0.15,
+"a50cm": 0.775,
+"a1m": 0.869,
 "decalage": [
--1.5,
--1.5
+-0.75,
+0.25
 ]
 },
 "saint_nizier": {
@@ -109,14 +109,14 @@
 },
 "clocher_charite": {
 "cases": 186,
-"biais": -9.44,
-"sans_biais": 0.296,
-"mediane": 9.44,
-"a50cm": 0.0,
-"a1m": 0.0,
+"biais": -1.37,
+"sans_biais": 0.161,
+"mediane": 1.37,
+"a50cm": 0.36,
+"a1m": 0.468,
 "decalage": [
--1.25,
--0.5
+-0.75,
+-0.25
 ]
 },
 "tour_metallique": {
@@ -177,6 +177,42 @@
 "decalage": [
 0.25,
 0.5
+]
+},
+"beaux_arts": {
+"cases": 30896,
+"biais": 0.31,
+"sans_biais": 0.875,
+"mediane": 0.37,
+"a50cm": 0.762,
+"a1m": 0.942,
+"decalage": [
+0.0,
+-0.25
+]
+},
+"ainay": {
+"cases": 7269,
+"biais": -0.19,
+"sans_biais": 0.943,
+"mediane": 0.19,
+"a50cm": 0.907,
+"a1m": 0.959,
+"decalage": [
+0.0,
+0.0
+]
+},
+"gare_saint_paul": {
+"cases": 3285,
+"biais": -0.13,
+"sans_biais": 0.848,
+"mediane": 0.17,
+"a50cm": 0.859,
+"a1m": 0.899,
+"decalage": [
+-0.25,
+0.0
 ]
 }
 }

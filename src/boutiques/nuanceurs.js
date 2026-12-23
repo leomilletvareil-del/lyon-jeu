@@ -40,14 +40,14 @@ float hb(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.3
 `;
 const sommet = (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + V_PARS).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + V_CORPS).replace('#include <project_vertex>', '#include <project_vertex>\n' + V_MONDE); };
 export function materiaux(ctx, R) {
-  const u = { uNuit: { value: 0 }, uT: { value: 0 }, uMouille: { value: 0 }, uPie: { value: R.pieces }, uPan: { value: R.panneaux }, uDeco: { value: R.deco }, uLet: { value: R.lettres }, uLetM: { value: new THREE.Vector4(R.meta.w, R.meta.h, R.meta.marge, R.meta.cap) }, uLibA: { value: null }, uLibB: { value: null }, uEtat: { value: R.etats }, uEns: { value: R.photos || null }, uTab: { value: R.table }, uMoy: { value: R.moyennes }, uJour: { value: .5 }, uRue: { value: new THREE.Vector4(.34, .31, .27, 10) } };
+  const u = { uNuit: { value: 0 }, uT: { value: 0 }, uMouille: { value: 0 }, uPie: { value: R.pieces }, uFon: { value: R.fonds }, uPan: { value: R.panneaux }, uDeco: { value: R.deco }, uLet: { value: R.lettres }, uLetM: { value: new THREE.Vector4(R.meta.w, R.meta.h, R.meta.marge, R.meta.cap) }, uLibA: { value: null }, uLibB: { value: null }, uEtat: { value: R.etats }, uEns: { value: R.photos || null }, uTab: { value: R.table }, uMoy: { value: R.moyennes }, uJour: { value: .5 }, uRue: { value: new THREE.Vector4(.34, .31, .27, 10) }, uSol: { value: new THREE.Vector3(0, 1, 0) } };
   const bib = ctx.mat.textures; u.uLibA = bib?.A || u.uLibA; u.uLibB = bib?.B || u.uLibB; const NB = R.table.length, simple = ctx.niveau === 'legere';
   // ----- OPAQUE
   const opaque = new THREE.MeshStandardMaterial({ name: 'boutiques_opaque', roughness: 1, metalness: 0 }); opaque.defines = { ...opaque.defines, B_NUIT: 1, ...(bib ? { B_LIB: 1 } : {}) };
   opaque.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u); sommet(s);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + F_PARS + /* glsl */`
-uniform sampler2DArray uLibA, uLibB, uDeco; uniform sampler2D uEns; uniform vec4 uTab[${NB}]; uniform vec3 uMoy[${NB}]; uniform float uMouille;
+uniform sampler2DArray uLibA, uLibB, uDeco; uniform sampler2D uEns; uniform vec4 uTab[${NB}]; uniform vec3 uMoy[${NB}]; uniform float uMouille, uJour;
 float bRug = .8, bMet = 0., bOcc = 1.; vec3 bNor = vec3(0., 0., 1.); vec3 bEmi = vec3(0.);
 mat3 bRep(vec3 p, vec3 n, vec2 uv) { vec3 a = dFdx(p), b = dFdy(p); vec2 s = dFdx(uv), t = dFdy(uv); vec3 q = cross(b, n), r = cross(n, a); vec3 T = q * s.x + r * t.x, B = q * s.y + r * t.y; float d = max(dot(T, T), dot(B, B)), k = d == 0. ? 0. : inversesqrt(d); return mat3(T * k, B * k, n); }
 `).replace('#include <map_fragment>', /* glsl */`
@@ -61,7 +61,7 @@ mat3 bRep(vec3 p, vec3 n, vec2 uv) { vec3 a = dFdx(p), b = dFdy(p); vec2 s = dFd
   #endif
   if (cd == ${CODE.REFEND}) { // assises à joints creux : lignes tous les re x 1 m, joints montants décalés
     float m = max(re, .2), y = vUvm.y / m, r = floor(y), L = m * 2.35, x = vUvm.x / L + .5 * mod(r, 2.) + .13 * r; vec2 d = vec2(abs(fract(x) - .5) * L, abs(fract(y) - .5) * m), e = vec2(L, m) * .5 - d, w = max(fwidth(vUvm), vec2(1e-4)); // e = distance au joint
-    vec2 c = clamp((vec2(.010, .013) - e) / w + .5, 0., 1.) * min(vec2(1.), vec2(.020, .026) / w); float g = max(c.x * .75, c.y); base *= 1. - .52 * g; bOcc *= 1. - .45 * g; base *= .965 + .07 * hb(vec2(floor(x) * 3.1, r * 7.7));
+    vec2 c = clamp((vec2(.010, .013) - e) / w + .5, 0., 1.) * min(vec2(1.), vec2(.020, .026) / w); float g = max(c.x * .75, c.y); base *= 1. - .30 * g; bOcc *= 1. - .28 * g; base *= .965 + .07 * hb(vec2(floor(x) * 3.1, r * 7.7));
     vec2 b = smoothstep(vec2(.034), vec2(.012), e) * (1. - c) * smoothstep(.030, .006, w.yy); bNor = normalize(vec3(bNor.xy + vec2(sign(fract(x) - .5), sign(fract(y) - .5)) * b * .85, bNor.z)); }
   if (cd == ${CODE.PHOTO} && vEt.x > -.5) { base = texture2D(uEns, vUvm).rgb; bRug = .55; bMet = 0.; bNor = vec3(0., 0., 1.); bEmi = base * .55 * uNuit * step(.5, vEt.y + 1.); }
   if (cd == 0 || cd == ${CODE.NUIT} || cd == ${CODE.REFEND}) { // usure : bas des murs sali, voile de poussière
@@ -77,6 +77,7 @@ mat3 bRep(vec3 p, vec3 n, vec2 uv) { vec3 a = dFdx(p), b = dFdy(p); vec2 s = dFd
     else if (cd == ${CODE.ENSEIGNE}) { bEmi = base * re * uNuit * 1.7; }
     else if (cd == ${CODE.CROIX}) { vec2 g = fract(vUvm * 10.5) - .5; float px = max(fwidth(vUvm.x), fwidth(vUvm.y)) * 10.5, pt = mix(smoothstep(.42, .30, length(g)), .42, smoothstep(.3, 1.1, px)); vec2 c = abs(floor(vUvm * 10.5) + .5) / 10.5; float m = max(min(c.x, c.y) * 3., max(c.x, c.y)), ph = mod(uT, 9.), v; if (ph < 3.6) v = smoothstep(.16, .0, abs(fract(m - uT * .55) - .5)); else if (ph < 5.4) v = step(.5, fract(uT * 1.1)); else v = step(m, (ph - 5.4) / 2.4) * step(ph, 8.6); bEmi = vec3(.05, 1., .42) * pt * (.10 + .95 * v) * mix(1.5, 3.2, uNuit); base *= .4; }
     else if (cd == ${CODE.TISSU}) { bRug = .95; }
+    else if (cd == ${CODE.DEDANS}) bEmi = base * bOcc * mix(vec3(.94, .97, 1.) * uJour * .62, vec3(1., .74, .46) * .34, smoothstep(.3, .7, uNuit)); // fond de passage : le jour y entre par la porte, la lanterne la nuit
   }
   if (uMouille > 0.) { base *= 1. - .25 * uMouille * smoothstep(.2, .9, vNo.y); }
   diffuseColor.rgb = clamp(base, 0., .92);
@@ -89,47 +90,57 @@ mat3 bRep(vec3 p, vec3 n, vec2 uv) { vec3 a = dFdx(p), b = dFdy(p); vec2 s = dFd
   const ombre = new THREE.MeshDepthMaterial({ depthPacking: THREE.BasicDepthPacking }); ombre.defines = { ...ombre.defines, B_NUIT: 1 }; ombre.side = THREE.DoubleSide;
   ombre.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aUv; attribute vec4 aInf; uniform float uNuit; varying vec2 vUvm; flat varying vec4 vInf;').replace('#include <begin_vertex>', `#include <begin_vertex>\nvUvm = aUv; vInf = aInf; if (abs(aInf.z - ${CODE.NUIT}.) < .5) transformed = vec3(0.);`); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray; uniform sampler2DArray uDeco; varying vec2 vUvm; flat varying vec4 vInf;').replace('#include <map_fragment>', `if (int(vInf.z + .5) == ${CODE.FEUILLE} && texture(uDeco, vec3(vUvm, vInf.x - ${DECO}.)).a < .5) discard;`); };
   // ----- VITRINE
-  const vitrine = new THREE.MeshStandardMaterial({ name: 'boutiques_vitrine', color: 0x000000, roughness: .05, metalness: 0 }); vitrine.defines = { ...vitrine.defines, ...(simple ? { SIMPLE: 1 } : {}), PAS: ctx.niveau === 'haute' ? 46 : 26, B_VITRE: 1 };
+  const vitrine = new THREE.MeshStandardMaterial({ name: 'boutiques_vitrine', color: 0x000000, roughness: .05, metalness: 0 }); vitrine.defines = { ...vitrine.defines, ...(simple ? { SIMPLE: 1 } : {}), B_VITRE: 1 };
   vitrine.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u); sommet(s);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + F_PARS + /* glsl */`
-uniform sampler2DArray uPie; uniform highp sampler2D uPan; uniform float uJour; uniform vec4 uRue; uniform float uMouille; vec3 pEmi = vec3(0.); vec3 pN = vec3(0., 0., 1.), pRd = vec3(0.); float pOp = 0., pNu = 0.; vec3 pDif = vec3(0.);
-#define PROF 6.5
+uniform sampler2DArray uPie, uFon; uniform highp sampler2D uPan; uniform float uJour; uniform vec4 uRue; uniform vec3 uSol; uniform float uMouille; vec3 pEmi = vec3(0.); vec3 pN = vec3(0., 0., 1.), pRd = vec3(0.); float pOp = 0., pNu = 0.; vec3 pDif = vec3(0.);
+#define PROF 2.72
+#ifdef SIMPLE
+#define NUITF .45
+#else
+#define NUITF 1.
+#endif
 vec2 proj(vec3 p) { float k = 5. / (5. + p.z); return vec2(.5 + p.x * .2 * k, .5 - (p.y - 1.6015) / 3.203 * k); }
-/** pièce : la photo rendue (vue de face) porte sa profondeur en alpha ; on suit le rayon dedans */
-vec3 lisPiece(vec3 p0, vec3 r, float c, float lod0, bool envers) {
-  r /= max(r.z, 1e-3); float zm = PROF; if (abs(r.x) > 1e-3) zm = min(zm, (2.5 - sign(r.x) * p0.x) / abs(r.x)); if (abs(r.y) > 1e-3) zm = min(zm, (r.y > 0. ? 3.2 - p0.y : p0.y) / abs(r.y)); zm = clamp(zm * 1.03 + .03, .04, PROF);
+/** pièce en deux calques : les objets proches de la glace, avec leur profondeur, qu'on traverse à petits pas ; derrière, le fond sans eux, plaqué sur les murs, le sol et le plafond.
+    Rien n'est deviné : pas de traînées, pas de morceaux répétés, même en dix pas. Rend la couleur, et la profondeur touchée (m). */
+vec4 lisPiece(vec3 p0, vec3 r, float c, float lod0, bool envers) {
+  int ic = int(c + .5); r /= max(r.z, 1e-3); r.xy /= sqrt(1. + dot(r.xy, r.xy) / 3.4); /* en vue rasante, la profondeur se tasse au lieu de se briser */ float fo = texelFetch(uPan, ivec2(6, ic), 0).x, zm = fo; if (abs(r.x) > 1e-3) zm = min(zm, (2.5 - sign(r.x) * p0.x) / abs(r.x)); if (abs(r.y) > 1e-3) zm = min(zm, (r.y > 0. ? 3.2 - p0.y : p0.y) / abs(r.y)); zm = clamp(zm, .02, fo);
   #ifdef SIMPLE
-  const int N = 7;
+  const int N = 14;
   #else
-  const int N = PAS;
+  const int N = 24;
   #endif
-  float z0 = 0., zh = zm; vec2 uh = proj(p0 + r * zm); bool devant = true; float ld = min(lod0, 1.);
+  float zf = min(2.7, zm), z0 = 0., e0 = -PROF, ld = min(lod0, 1.); vec4 h = vec4(0., 0., 0., -1.);
   for (int i = 1; i <= N; i++) {
-    float f = float(i) / float(N), z = zm * f * mix(f, 1., .6); vec2 q = clamp(proj(p0 + r * z), vec2(.001), vec2(.999)); float e = z - textureLod(uPie, vec3(q, c), ld).a * PROF;
-    if (e >= 0.) {
-      if (devant) { // le rayon vient de passer derrière quelque chose : surface touchée, ou simple silhouette contournée ?
-        float a = z0, b = z; for (int k = 0; k < 6; k++) { float m = (a + b) * .5; vec2 g = clamp(proj(p0 + r * m), vec2(.001), vec2(.999)); if (m >= textureLod(uPie, vec3(g, c), ld).a * PROF) b = m; else a = m; }
-        vec2 g = clamp(proj(p0 + r * b), vec2(.001), vec2(.999)); if (b - textureLod(uPie, vec3(g, c), ld).a * PROF < .07 + .02 * b) { zh = b; uh = g; break; }
+    float t = float(i) / float(N), z = zf * t * (.5 + .5 * t), pas = z - z0; vec2 q = proj(p0 + r * z);
+    if (abs(q.x - .5) < .498 && abs(q.y - .5) < .498) {
+      float e = z - textureLod(uPie, vec3(q, c), ld).a * PROF;
+      if (e >= 0. && e < pas + .07) { // le rayon vient peut-être de toucher un objet : on resserre, puis on vérifie sa silhouette ; un saut de profondeur au point trouvé = il passe derrière
+        float a = z0, b = z, da = z0 - e0, db = z - e; for (int k = 0; k < 6; k++) { float m = (a + b) * .5; vec2 g = clamp(proj(p0 + r * m), vec2(.002), vec2(.998)); float d = textureLod(uPie, vec3(g, c), ld).a * PROF; if (m >= d) { b = m; db = d; } else { a = m; da = d; } }
+        vec2 g = clamp(proj(p0 + r * b), vec2(.002), vec2(.998)); float s = textureLod(uFon, vec3(g, c), 0.).a; if (s > .44 && min(da - db, b - db) < .16) { h = vec4(g, s, b); break; }
       }
-      if (e < (z - z0) * 1.6 + .07) { zh = z; uh = q; break; } devant = false; // à peine derrière : même surface
-    } else devant = true;
+      e0 = e;
+    } else e0 = z - PROF;
     z0 = z;
   }
-  if (envers) for (int i = 0; i < 6; i++) { vec4 q = texelFetch(uPan, ivec2(i, int(c + .5)), 0); if (q.z <= 0.) break; if (abs(uh.x - q.x) < q.z && abs(uh.y - q.y) < q.w) { uh.x = 2. * q.x - uh.x; break; } } // un texte ne se lit jamais à l'envers
-  uh = clamp(uh, vec2(.001), vec2(.999)); return textureLod(uPie, vec3(uh, c), clamp(lod0 + log2(1. + zh * .12), 0., 8.)).rgb;
+  vec2 uf = clamp(proj(p0 + r * zm), vec2(.003), vec2(.997)); vec3 f = textureLod(uFon, vec3(uf, c), clamp(lod0 - 1. + zm * .16, 0., 6.)).rgb; if (h.w < 0.) return vec4(f, zm);
+  vec2 g = h.xy; if (envers) for (int i = 0; i < 6; i++) { vec4 q = texelFetch(uPan, ivec2(i, ic), 0); if (q.z <= 0.) break; if (abs(g.x - q.x) < q.z && abs(g.y - q.y) < q.w) { g.x = 2. * q.x - g.x; break; } } // un texte ne se lit jamais à l'envers
+  float w = clamp(.05 * exp2(clamp(lod0, 0., 3.)), .05, .3); return vec4(mix(f, textureLod(uPie, vec3(g, c), clamp(lod0, 0., 8.)).rgb, smoothstep(.5 - w, .5 + w * .4, h.z)), h.w);
 }
 `).replace('#include <map_fragment>', /* glsl */`
   efface(vViewPosition.z); pN = normalize(vNo); vec3 T0 = vec3(pN.z, 0., -pN.x), rd = normalize(vMo - cameraPosition); pRd = rd; float sens = vInf.y > .5 ? -1. : 1., ech = max(vInf.z / 200., .3); vec3 r = vec3(dot(rd, T0) * sens, rd.y * ech, max(-dot(rd, pN), .02)); int film = int(vInf.w + .5);
   float X = vUvm.x + 2.5, m = mod(X, 10.); bool mir = m > 5.; vec3 p0 = vec3((mir ? 10. - m : m) - 2.5, vUvm.y, 0.); if (mir) r.x = -r.x;
-  float px = max(length(vec2(dFdx(vUvm.x), dFdy(vUvm.x))), length(vec2(dFdx(vUvm.y), dFdy(vUvm.y)))) * 256.; vec3 c = lisPiece(p0, r, vInf.x, max(log2(max(px, 1e-3)), 0.), (sens < 0.) != mir) * vCo.rgb;
-  float nu = smoothstep(.35, .75, uNuit), ouvert = mix(vCo.a, 1., vEt.y), fo = mix(uJour * mix(.45, 1., vEt.y), .03 + 1.0 * ouvert, nu); vec3 teinte = mix(vec3(1.), vec3(1.06, .98, .86), nu); pEmi = c * fo * teinte; float bo = 1.;   // vEt.y : lampes de la boutique (horaires)
+  float px = max(length(vec2(dFdx(vUvm.x), dFdy(vUvm.x))), length(vec2(dFdx(vUvm.y), dFdy(vUvm.y)))) * float(textureSize(uPie, 0).x) * .2; vec4 pc = lisPiece(p0, r, vInf.x, max(log2(max(px, 1e-3)), 0.), (sens < 0.) != mir); vec3 c = pc.rgb * vCo.rgb;
+  float nu = smoothstep(.35, .75, uNuit), ouvert = mix(vCo.a, 1., vEt.y), fo = mix(uJour * mix(.015, .035, vEt.y), .03 + NUITF * ouvert, nu); vec3 teinte = mix(vec3(1.14, .92, .68), vec3(1.06, .98, .86), nu); // vEt.y : lampes de la boutique (horaires)
+  // de jour, la rue est dix fois plus claire que la boutique : seuls les cinquante premiers centimètres reçoivent le jour et les spots, le fond se perd dans le noir ; la nuit, l'inverse
+  float dv = 1. - smoothstep(.12, 1.35, pc.w); vec3 devant = vec3(1.05, .97, .85) * uJour * mix(.15, .33, vEt.y) * dv * dv * (1. - nu); pEmi = c * (fo * teinte + devant); float bo = 1.;
   // ce qui est posé sur la glace ou juste derrière
-  vec2 g = vUvm; float jl = mix(uJour * .9, .06 + .8 * ouvert, nu);
+  vec2 g = vUvm; float jl = mix(uJour * .55, .06 + .8 * NUITF * ouvert, nu);
   if (film == 1) { float fe = .86 + .045 * abs(sin(g.x * 15.7)), b = smoothstep(fe, fe + .012, g.y) * smoothstep(1.46, 1.44, g.y), pl = .88 + .12 * sin(g.x * 34. + 2. * sin(g.x * 9.)), tr = .45 + .55 * step(.34, length(fract(g * 24.) - .5)), ou = smoothstep(fe + .07, fe + .05, g.y); tr = mix(tr, .78, smoothstep(.012, .03, fwidth(g.x))); float a = b * mix(mix(.35, .72, tr), .85, ou); pEmi = mix(pEmi, vec3(.80, .77, .69) * pl * jl * .55, a); pDif = vec3(.26) * a * pl; float ba = smoothstep(.012, .006, abs(g.y - 1.45)); pEmi = mix(pEmi, vec3(.5, .33, .12) * jl, ba); pOp = max(a * .7, ba); }
   else if (film == 2) { pEmi *= .35; pDif = vec3(.02); pOp = .2; }
-  else if (film == 3) { float pl = .7 + .3 * sin(g.x * 40. + 3. * sin(g.x * 7.)); pEmi = mix(pEmi * .4, vec3(.62, .60, .55) * pl * jl * .7, .86); pDif = vec3(.34) * pl; pOp = .8; }
-  else if (film == 4) { float a = smoothstep(1.78, 1.76, g.y) * smoothstep(.02, .03, g.y); float ra = smoothstep(.46, .5, abs(fract(g.y * 9.) - .5)); a *= .86 * (1. - .5 * ra * step(1.3, g.y)); vec3 f = textureLod(uPie, vec3(clamp(proj(p0 + r / r.z * 1.2), .01, .99), vInf.x), 5.).rgb; pEmi = mix(pEmi, f * fo * .8 + .04 * jl, a); pDif = vec3(.42) * a; pOp = a * .8; }
+  else if (film == 3) { float pl = .7 + .3 * sin(g.x * 40. + 3. * sin(g.x * 7.)); pEmi = mix(pEmi * .4, vec3(.62, .60, .55) * pl * jl * mix(.26, .7, nu), .86); pDif = vec3(.24) * pl; pOp = .55; }
+  else if (film == 4) { float a = smoothstep(1.78, 1.76, g.y) * smoothstep(.02, .03, g.y); float ra = smoothstep(.46, .5, abs(fract(g.y * 9.) - .5)); a *= .86 * (1. - .5 * ra * step(1.3, g.y)); vec3 f = textureLod(uFon, vec3(clamp(proj(p0 + r / r.z * 1.2), .01, .99), vInf.x), 4.).rgb; pEmi = mix(pEmi, f * fo * .8 + .04 * jl, a); pDif = vec3(.17) * a; pOp = a * .5; }
   else if (film == 5) { pEmi *= .10; pDif = vec3(.012); pOp = .35; }
   else if (film == ${FILM.CASSE} || film == ${FILM.OUVERT}) pNu = 1.; // plus de glace : ni reflet ni voile
   diffuseColor.rgb = pDif;
@@ -138,9 +149,10 @@ vec3 lisPiece(vec3 p0, vec3 r, float c, float lod0, bool envers) {
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += pEmi;')
       .replace('#include <lights_fragment_end>', /* glsl */`#include <lights_fragment_end>
   { // la façade d'en face, le ciel et le pavé se reflètent dans la glace
-    vec3 nw = normalize(inverseTransformDirection(normal, viewMatrix)), rw = reflect(pRd, nw); float av = max(dot(rw, pN), .03), D = uRue.w, L = D / av, yh = rw.y * L + 1.6; vec3 pf = vMo + rw * L; float xf = dot(pf, T0), fr = .085 + .915 * pow(1. - clamp(dot(-pRd, nw), 0., 1.), 5.), H = 15. + 4. * hb(vec2(floor(xf / 13.), 3.)), dans = smoothstep(H + .6, H - .6, yh);
+    vec3 nw = normalize(inverseTransformDirection(normal, viewMatrix)), rw = reflect(pRd, nw); float av = max(dot(rw, pN), .03), D = uRue.w, L = D / av, yh = rw.y * L + 1.6; vec3 pf = vMo + rw * L; float xf = dot(pf, T0), fr = .13 + .87 * pow(1. - clamp(dot(-pRd, nw), 0., 1.), 5.), H = 15. + 4. * hb(vec2(floor(xf / 13.), 3.)), dans = smoothstep(H + .6, H - .6, yh);
     vec3 mu = mix(vec3(1.12, .98, .78), vec3(.86, .88, .92), hb(vec2(floor(xf / 13.), 7.))); float fx = fract(xf / 2.7), fy = fract((yh - 4.2) / 3.35), fen = smoothstep(.27, .30, fx) * smoothstep(.73, .70, fx) * smoothstep(.20, .24, fy) * smoothstep(.86, .82, fy) * step(4.2, yh); mu = mix(mu, vec3(.22, .25, .28), fen * .85); if (yh < 4.2) mu *= mix(vec3(.55, .5, .45), vec3(.25, .27, .3), step(.35, fract(xf / 5.)) * step(yh, 3.2)); mu *= .75 + .25 * smoothstep(0., H, yh); if (yh < 0.) { mu = vec3(.55, .54, .52) * (.7 + .3 * smoothstep(-4., 0., yh)); }
-    vec3 re = mu * uRue.rgb * (1. - .97 * uNuit); reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, re * fr * (1. - pOp), dans); reflectedLight.indirectSpecular *= 1. - pNu; reflectedLight.directSpecular *= 1. - pNu; }
+    float fs = -dot(uSol.xz, pN.xz), hs = 17. - D * uSol.y / max(fs, .04); mu *= mix(.30, 1.15, smoothstep(.02, .12, fs) * smoothstep(hs - .8, hs + .8, yh));
+    vec3 re = mu * uRue.rgb * (1. - .97 * uNuit); reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular * mix(1.9, 1., uNuit), re * fr * 1.25 * (1. - pOp), dans); reflectedLight.indirectSpecular *= 1. - pNu; reflectedLight.directSpecular *= 1. - pNu; }
 `);
   };
   // ----- LETTRES et décalcomanies : couleur prémultipliée

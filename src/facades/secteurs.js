@@ -42,7 +42,7 @@ export class Secteurs {
     } catch (e) { if (!estAnnule(e)) { console.error('façades', cle, e.message); this.rate.set(cle, X.horloge + 20); } s.etat = 'part'; } finally { s.travaux--; }
   }
   montre(s, r) {
-    const { X } = this; for (const b of r.bats) { b.s = s; b.f = [0, 0]; b.v = [null, null, null]; b.att = 0; b.but = 0; s.bats.push(b); X.ecritFiche(b.idx, b.te, b.prof); }
+    const { X } = this; for (const b of r.bats) { b.s = s; b.f = [0, 0]; b.v = [null, null, null]; b.att = 0; b.but = 0; s.bats.push(b); X.ecritFiche(b.idx, b.te, b.prof, b.tv); }
     s.solides.push(X.col.ajoute(r.solides, r.bats)); X.st.fenetres += r.stats.fen; X.st.immeubles += r.bats.length; if (!r.geo) return;
     const m = X.maille(r.geo, X.M.mur, 'loin_' + s.cle), g = m.geometry, gros = r.geo.gros, tout = r.geo.I.length; m.castShadow = m.receiveShadow = true; m.customDepthMaterial = X.M.ombre; X.st.triLoin += r.stats.tri;
     // les fenêtres dessinées ne servent ni aux ombres ni au-delà de `fen` mètres le jour (la photo les montre déjà)

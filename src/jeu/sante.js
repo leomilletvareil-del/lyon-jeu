@@ -18,7 +18,7 @@ export class Sante {
   /** nouvelle chance, debout devant l'hôpital ou le commissariat */
   revient() {
     const j = this.jeu, J = j.J, X = J.entite, S = j.save, mort = this.phase === 'mort', [x, z, nom] = proche(mort ? HOPITAUX : POSTES, J.x, J.z), p = j.partie.trottoir(x, z), prix = mort ? Math.min(Math.round(S.money * 0.08), 400) : Math.min(Math.round(S.money * 0.12) + 40 * (this.etoiles || 1), S.money); S.money = Math.max(0, S.money - prix);
-    j.loi.calme(); j.loi.forces.vide(); j.joueur.tp(p.x, p.z, p.cap, { pied: true }); j.flux.place(p.x, p.z); X.mort = false; X.vie = mort ? 70 : Math.max(X.vie, 50); X.gilet = 0; X.invincible = false; this.abri = 3; j.vitesse = 1; j.vehicules.joueur && j.joueur.laisse();
+    j.partie.tOffre = Math.max(j.partie.tOffre || 0, 35); /* on souffle avant la prochaine proposition */ j.loi.calme(); j.loi.forces.vide(); j.joueur.tp(p.x, p.z, p.cap, { pied: true }); j.flux.place(p.x, p.z); X.mort = false; X.vie = mort ? 70 : Math.max(X.vie, 50); X.gilet = 0; X.invincible = false; this.abri = 3; j.vitesse = 1; j.vehicules.joueur && j.joueur.laisse();
     if (j.perso && !j.perso.garee) { /* détruite : elle attend au garage */ } if (!mort && j.perso && j.perso.garee && Math.hypot(j.perso.x - p.x, j.perso.z - p.z) > 60) { const q = j.partie.accroche(p.x + 25, p.z + 10); j.vehicules.retire(j.perso); j.perso = j.vehicules.cree({ modele: S.car, couleur: S.color, x: q.x - Math.cos(q.cap) * 2.2, z: q.z + Math.sin(q.cap) * 2.2, cap: q.cap, perso: true, camp: 'joueur' }); }
     j.regleHeure(j.heure + (mort ? 4 : 6), 0); j.bus.emet(mort ? 'hopital' : 'arrete', { prix, amende: prix, lieu: nom, x: p.x, z: p.z }); this.nom = nom; this.prix = prix; j.sauve();
   }

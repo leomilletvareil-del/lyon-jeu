@@ -325,7 +325,7 @@ def horizon(vite=False):
                 F.murs(H)
                 if tol < 6 and (len(F.t) + 2 * len(F.m) > droit or len(F.v) > 250): continue
                 st = STYLES.index(b['st']) + (8 if b['culte'] or b['us'] == 'Dépendance' or (b['us'].startswith('Tert') and b['aire'] > 1500 and b['h'] < 9) else 0) + (16 if b['bur'] and b['h'] > 24 else 0)
-                if ajoute(F, st, 0 if st & 8 else b['niv'], b['te'], b['tt'], MAT.index(b['mm']), b['y0'] - 1, b['c'], 1 if b['id'] in mon else 0): break
+                if ajoute(F, st, 0 if st & 8 else b['niv'], b['te'], b['tt'], MAT.index(b['mm']), b['y0'] - 1, b['c'], (1 if b['id'] in mon else 0) | (2 if (T.get(b['id']) or {}).get('co') else 0)): break
         dit('horizon', k, len(L), 'immeubles', sum(len(q[1].t) + 2 * len(q[1].m) for q in L), 'triangles')
     if not vite or not os.path.exists(ville): pose(ville, L)
     couronne(ajoute, H, T); dit('avec la couronne', len(L), sum(len(q[1].t) + 2 * len(q[1].m) for q in L), 'triangles')

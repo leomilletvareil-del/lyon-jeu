@@ -24,7 +24,7 @@ export const VUES = {
   republique_nuit: [274.5, -452, 278, -640, true, 'nuit'],
   capot: [205, -760, 180, -900, false, 'apresmidi', 'capot'],
   interieur: [205, -760, 180, -900, false, 'heuredoree', 'interieur'],
-  accueil: [-262, -174, -210, -154, false, 'heuredoree', 'poursuite', { place: [-261.5, -171.2, 1.18], de: [-253.6, -166.4, 1.35], vers: [-290, -200, 3.1], fov: 46 }],   // image de l'écran titre : pont Bonaparte, cathédrale et basilique
+  accueil: [-262, -174, -210, -154, false, 'heuredoree', 'poursuite', { place: [-258.2, -174.8, 1.18], de: [-253.6, -166.4, 1.35], vers: [-290, -200, 3.1], fov: 46 }],   // la voiture à droite, le titre se pose à gauche ; image de l'écran titre : pont Bonaparte, cathédrale et basilique
   pentes_voiture: [-105, -1420, -120, -1600, false, 'matin', 'poursuite'],
 };
 window.__VUES = VUES;   // le tour permanent (tools/tour.sh) y ajoute les vues demandées par les équipes

@@ -49,6 +49,8 @@ export async function creer(jeu) {
   abo('mission', (e) => { if (e.etat === 'debut' || e.etat === 'reprise' || (e.etat === 'reussite' && ENCHAINE[e.id])) return; if (!D.ouverts.includes(D.cle)) { D.impose('zef'); if (e.id === 'h00') H.debut = 0; } });
   // point de départ d'une mission dans la ville : un halo, et E
   const halos = new Map(); let tH = 0; const departs = () => { if ((tH -= 0.1) > 0) return; tH = 1; const P = jeu.partie, vis = new Set(P.m || P.police?.etoiles ? [] : P.visibles.filter((d) => d.genre === 'histoire' && d.lieu)); for (const [d, o] of halos) if (!vis.has(d)) { o.halo.visible = false; o.inv.retire(); halos.delete(d); jeu.reperes.groupe.remove(o.halo); } for (const d of vis) if (!halos.has(d)) { const halo = jeu.reperes.halo(0xe0a458, 1.5); halo.visible = true; halo.position.set(d.lieu.x, jeu.W.h(d.lieu.x, d.lieu.z) - 0.05, d.lieu.z); const inv = jeu.invites.point({ x: d.lieu.x, z: d.lieu.z, r: 4.5, voiture: true, priorite: 1, texte: `${d.titre}, avec ${PERSONNAGES[d.de]?.nom || 'quelqu’un'}`, si: () => !P.m && jeu.V.vitesse < 4, action: () => P.lance(d.id) }); halos.set(d, { halo, inv }); } };
+  // pendant une scène, pas de halo ni de balise dans le champ
+  abo('scene', (e) => { const g = jeu.reperes?.groupe; if (g) g.visible = !e.active; });
   // première partie : le prologue commence tout seul ; ensuite, la suite de l'histoire se signale au téléphone
   abo('pret', () => { const S = jeu.save.done; if (!S.h00 && !Object.keys(S).some((k) => /^h\d\d/.test(k)) && jeu.reglages?.histoire !== false && jeu.ui.actif !== false && !jeu.save.runs) H.debut = 0.15; });
 

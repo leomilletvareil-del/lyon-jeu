@@ -47,7 +47,7 @@ export class Circulation {
     const a = this.r(), M = this.modeles, a2 = (l) => { const q = l.filter((m) => M.includes(m)); return q.length ? q[Math.floor(this.r() * q.length)] : M[0]; };
     if (a < 0.1 && M.includes('velo')) return 'velo'; if (a < 0.18 && M.includes('scooter')) return 'scooter';
     if (e.t <= 3 && a < 0.24 && M.includes('bus') && this.cars.filter((c) => c.modele === 'bus').length < 4) return 'bus';
-    if (a < 0.27) return a2(['taxi', 'berline']); if (this.parc.tire) { const q = this.parc.tire('roule', this.r, { route: e.t, quartier: this.quartier, heure: this.heure }); if (q && this.parc.connait(q.modele)) { this.tirage = q; return q.modele; } }
+    if (a < 0.27) return a2(['taxi', 'berline']); if (this.parc.tire) { const q = this.parc.tire('roule', this.r, { route: e.t, quartier: this.quartier, heure: this.heure, postures: true }); if (q && this.parc.connait(q.modele)) { this.tirage = q; return q.modele; } }
     if (a < 0.36) return a2(['utilitaire', 'camionnette', 'fourgon']); if (a < 0.41) return a2(['taxi', 'berline']); if (a < 0.43) return a2(['sportive', 'cabriolet']);
     return a2(['citadine', 'citadine', 'compacte', 'berline', 'suv', 'break']);
   }

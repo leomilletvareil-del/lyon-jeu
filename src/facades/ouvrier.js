@@ -8,10 +8,12 @@ import { immeuble, signature } from './proche.js';
 import { tampons } from './maille.js';
 import { tamponsSolides } from './collisions.js';
 import { compose } from './percements.js';
+import { prepare } from './eglise.js';
 import { champsMotifs } from './ferronnerie.js';
 import { horizon } from './horizon.js';
 const secteurs = new Map(), lus = new Map(), NIV = 7; let cote = 2048, fmt = 's3tc', boutiques = false, noel = false, leger = false;
-const lisse = (b) => (b.gen ? compose(b) : b);
+/** immeubles d'une tuile ; co : 1 = couleurs déjà étalonnées sur la rue par FAÇADES-PHOTO, à ne plus corriger */
+const lis = (t) => t.im.map((b) => { if (t.co) b.co = 1; return b.gen ? compose(b) : prepare(b); });
 /** page d'images -> réductions prêtes pour la carte graphique, rangée en haut à gauche d'une couche carrée */
 async function page(pk, nom, N) {
   const im = await pk.image(nom), f = N / cote, c = new OffscreenCanvas(N, N), g = c.getContext('2d', { willReadFrequently: true });
@@ -20,7 +22,7 @@ async function page(pk, nom, N) {
 }
 const texte = new TextDecoder(), gunzip = async (b) => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 /** les immeubles d'une tuile, relus quand il faut (les 14 dernières tuiles restent en mémoire, 4 sur téléphone) */
-async function tuile(S, nom) { const k = S.cle + '/' + nom; let t = lus.get(k); if (!t) { t = JSON.parse(texte.decode(await gunzip(S.json.get(nom)))).im.map(lisse); if (lus.size > (leger ? 4 : 14)) lus.delete(lus.keys().next().value); } else lus.delete(k); lus.set(k, t); return t; }
+async function tuile(S, nom) { const k = S.cle + '/' + nom; let t = lus.get(k); if (!t) { t = lis(JSON.parse(texte.decode(await gunzip(S.json.get(nom))))); if (lus.size > (leger ? 4 : 14)) lus.delete(lus.keys().next().value); } else lus.delete(k); lus.set(k, t); return t; }
 const T = {
   regle(d) { cote = d.cote; fmt = d.fmt; boutiques = d.boutiques; noel = !!d.noel; leger = !!d.leger; return [{ version: VERSION }]; },
   /** grain des matières : 4 plans gris côte à côte -> une couche RVBA par matière */
@@ -36,7 +38,7 @@ const T = {
   async ouvre(d) {
     const pk = new Paquet(d.buf), S = { cle: d.cle, pk, json: new Map(), nlo: 0, m: new Map(), x: new Map(), ou: new Map(), px: null }; secteurs.set(d.cle, S); let n = 0; const tuiles = [];
     for (const nom of Object.keys(pk.index)) if (nom.startsWith('lo_')) S.nlo++; else if (nom.startsWith('t_')) {
-      S.json.set(nom, pk.brut(nom)); const im = (await pk.json(nom)).im.map(lisse), [, i, j] = nom.split('_').map(Number), m = (i & 3) >> 1 | j & 2; tuiles.push([nom, im]);
+      S.json.set(nom, pk.brut(nom)); const im = lis(await pk.json(nom)), [, i, j] = nom.split('_').map(Number), m = (i & 3) >> 1 | j & 2; tuiles.push([nom, im]);
       im.forEach((b, k) => { S.ou.set(n + k, [nom, k]); }); if (!S.m.has(m)) S.m.set(m, []); S.m.get(m).push([nom, im, n]); n += im.length;
     }
     raccords(tuiles.flatMap(([, im]) => im)); if (!S.nlo) S.pk = null;

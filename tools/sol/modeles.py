@@ -121,9 +121,15 @@ def corbeille(m):
 @modele
 def arceau(m): m.mat(ACIER, .35, .7); t = np.linspace(0, np.pi / 2, 5); q = [(-.38, 0, 0), (-.38, .62, 0)] + [(-.38 + .16 * (1 - np.cos(a)), .66 + .16 * np.sin(a), 0) for a in t] + [(.38 - .16 * (1 - np.cos(a)), .66 + .16 * np.sin(a), 0) for a in t[::-1]] + [(.38, .62, 0), (.38, 0, 0)]; m.tube(q, .025, 8); m.tube([(-.38, .4, 0), (.38, .4, 0)], .014, 6)
 @modele
-def potelet(m): m.mat(FONTE, .5, .3); m.tour([(.07, 0), (.07, .05), (.05, .08), (.042, .16), (.036, .86), (.052, .88), (.052, .92), (.03, .94), (.05, .99), (.05, 1.02), (.03, 1.06), (0, 1.07)], 10)
+def potelet(m): m.mat('#3b4043', .42, .35); m.tour([(.038, 0), (.038, 1.03), (.034, 1.036), (.034, 1.05), (.038, 1.056), (.038, 1.085), (.031, 1.104), (.018, 1.113), (0, 1.115)], 12)      # tube d'acier gris, tel que sur les photos de rue de 2023 à 2025
 @modele
 def borne_pierre(m): m.mat('#a49f94', .85); m.tour([(.2, 0), (.19, .5), (.17, .6), (.1, .66), (0, .68)], 12)
+@modele
+def borne_ronde(m): m.mat('#b9b6ae', .85); m.tour([(.21, 0), (.21, .43), (.2, .462), (.18, .478), (0, .482)], 20)
+@modele
+def borne_carree(m): m.mat('#bab4a8', .85); m.boite((0, .23, 0), (.34, .46, .34), .015)
+@modele
+def borne_cube(m): m.mat('#bcb9b1', .85); m.boite((0, .25, 0), (.6, .5, .6), .02)
 @modele
 def velo_station(m):
     m.mat(GRIS, .45, .4); m.boite((0, .38, 1.0), (.16, .76, .2), .03); m.mat(ACIER, .3, .6); m.boite((0, .74, .9), (.1, .08, .16), .02)

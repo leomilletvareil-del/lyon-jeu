@@ -23,7 +23,7 @@ export class Tactile {
     // le doigt fait apparaître les boutons, la souris ou le clavier les cachent
     const vu = (e) => { if (e.pointerType === 'mouse') { if (this.oui && (Math.abs(e.movementX) + Math.abs(e.movementY) > 3 || e.type === 'pointerdown')) this.montre(false); } else if (!this.oui) this.montre(true); if (e.pointerType !== 'mouse') En.dernier = 'tactile'; };
     addEventListener('pointerdown', vu, true); addEventListener('pointermove', vu, { capture: true, passive: true }); addEventListener('keydown', (e) => { if (this.oui && !e.repeat && !/^(Audio|Volume|Media)/.test(e.code)) this.montre(false); });
-    for (const t of ['gesturestart', 'dblclick', 'contextmenu']) document.addEventListener(t, (e) => { if (this.oui) e.preventDefault(); }, { passive: false }); document.addEventListener('touchmove', (e) => { if (this.oui && !e.target.closest?.('.defile, .dedans, .colonnes, #vueT, #garage, nav, .filtres, input')) e.preventDefault(); }, { passive: false });
+    for (const t of ['gesturestart', 'dblclick', 'contextmenu']) document.addEventListener(t, (e) => { if (this.oui) e.preventDefault(); }, { passive: false }); document.addEventListener('touchmove', (e) => { if (this.oui && e.cancelable && !e.target.closest?.('.defile, .dedans, .colonnes, #vueT, #garage, nav, .filtres, input')) e.preventDefault(); }, { passive: false });
     addEventListener('blur', () => this.lache()); addEventListener('orientationchange', () => this.lache());
   }
   montre(oui) { this.oui = oui; document.body.classList.toggle('tactile', oui); if (!oui) this.lache(); this.etat = ''; }
@@ -61,7 +61,7 @@ export class Tactile {
   // ---------- ce qui est montré, dix fois par seconde
   maj(dt) {
     if (!this.oui || (this.t -= dt) > 0) return; this.t = 0.1; const j = this.j, J = j.J, f = this.f, el = this.el, S = j.armes, a = S?.etat?.a, E = S?.etat, feu = !!a && a.mode !== 'melee' && a.mode !== 'lancer', lib = this.libre();
-    const etat = j.sceneActive ? 'scene' : j.photo?.ouvert ? 'photo' : !lib || J.entite.mort || j.camGarage ? 'rien' : J.pied ? 'pied' : 'route'; if (etat !== this.etat) { if (etat === 'rien' || etat === 'scene' || (this.etat && this.etat !== etat)) this.lache(); this.etat = etat; el.dataset.etat = etat; this.fond.dataset.etat = etat; }
+    const etat = j.sceneActive ? 'scene' : j.photo?.ouvert ? 'photo' : !lib || J.entite.mort || j.sante?.phase || j.camGarage ? 'rien' : J.pied ? 'pied' : 'route'; if (etat !== this.etat) { if (etat === 'rien' || etat === 'scene' || (this.etat && this.etat !== etat)) this.lache(); this.etat = etat; el.dataset.etat = etat; this.fond.dataset.etat = etat; }
     const met = (n, v) => { v = !!v; if (f[n] !== v) { f[n] = v; el.classList.toggle(n, v); } }; const voit = !J.pied && feu && (a.genre === 'pistolet' || a.voiture);
     met('feu', J.pied ? feu : voit); met('nu', !a || a.cle === 'poing'); met('jet', a?.mode === 'lancer'); met('vide', feu && E && !E.recharge && E.chargeur < a.chargeur && S.sac.reserve(a.mun) > 0); if (this.T.vise && !(J.pied ? feu || a?.mode === 'lancer' : voit)) { this.T.vise = false; el.classList.remove('visee'); }
     met('guet', j.loi?.n > 0 && J.pied); met('grenades', J.pied && feu && ['grenade', 'cocktail', 'fumigene'].some((c) => S.sac.nombre?.(c) > 0)); const c = j.personnages?.courant?.competence; met('doue', c && (c === 'debaroule' ? !J.pied : true) && j.reglages?.histoire !== false); met('groupe', (j.personnages?.ouverts?.length || 0) > 1 && !j.partie.m && !(j.loi?.n > 0));

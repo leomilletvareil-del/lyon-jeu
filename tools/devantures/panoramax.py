@@ -5,8 +5,20 @@ Politesse : 4 demandes à la fois au plus, jamais deux fois la même tuile, cach
 import os, sys, json, math, time, struct, threading, urllib.request, urllib.error, collections
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
-RAW = '/home/claude/raw/'; EQ = RAW + 'eq_devantures/'; PA = EQ + 'pano/'; API = 'https://panoramax.ign.fr/api/'; STO = 'https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/derivates/'; UA = {'User-Agent': 'lyon-jeu/1.0 (outil hors ligne)'}; OX, OY = 1842511.1137, 5174721.0176
-PLACES = threading.BoundedSemaphore(4); BOITE = (4.7680, 45.7050, 4.9010, 45.8110)
+RAW = os.environ.get('LYON_RAW', '/home/claude/raw/'); EQ = RAW + 'eq_devantures/'; PA = EQ + 'pano/'; API = 'https://panoramax.ign.fr/api/'; STO = 'https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/derivates/'; UA = {'User-Agent': 'lyon-jeu/1.0 (outil hors ligne)'}; OX, OY = 1842511.1137, 5174721.0176
+class Places:
+    """au plus N téléchargements à la fois, tous processus confondus (4 ici, 3 par machine de la ferme : LYON_TELE)"""
+    def __init__(s, n): s.n = n; s.l = threading.local()
+    def __enter__(s):
+        import fcntl
+        while True:
+            for k in range(s.n):
+                f = open(f'/tmp/lyon-tele-{k}', 'w')
+                try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); s.l.f = f; return s
+                except OSError: f.close()
+            time.sleep(.03)
+    def __exit__(s, *a): s.l.f.close()
+PLACES = Places(int(os.environ.get('LYON_TELE', '4'))); BOITE = (4.7680, 45.7050, 4.9010, 45.8110)
 def prend(url, essais=5, delai=60):
     """octets d'une adresse ; None si elle n'existe pas ; attend et recommence si le serveur souffle"""
     for k in range(essais):

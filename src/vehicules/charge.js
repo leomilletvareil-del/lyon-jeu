@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { chargeGLBTampon } from '../core/glb.js';
 import { mesurePieces } from './debris.js';
 import { prepareCoque } from './parties.js';
+import { PIECES } from './trame.js';
 import FICHES from './fiches.js';
 const v = new THREE.Vector3(), nm = new THREE.Matrix3();
 /** maillage compressé -> tableaux prêts à ranger dans une Reserve ; positions en mètres */
@@ -20,6 +21,8 @@ function lampes(m) {
 }
 const souffle = () => new Promise((ok) => setTimeout(ok, 0)); // rend la main entre deux maillages : un modèle qui arrive en route ne doit pas faire sauter d'image
 const lit = async (buf, garde) => { const g = await chargeGLBTampon(buf), o = {}, l = []; g.scene.traverse((m) => { if (m.isMesh && (!garde || garde(m.name))) l.push(m); }); for (const m of l) { await souffle(); o[m.name] = tableaux(m); } return o; };
+/** le même maillage sans une pièce : le disque flou du rotor ne doit pas faire d'ombre */
+const sansPiece = (m, nom) => { const p = PIECES.indexOf(nom), I = m.index, k = []; for (let i = 0; i < I.length; i += 3) if (m.aCanal[I[i] * 4 + 2] !== p) k.push(I[i], I[i + 1], I[i + 2]); return { ...m, index: new Uint32Array(k) }; };
 export class Chargeur {
   static fiche(n) { return FICHES[n]; }
   /** corps, vitres : réserves communes de la flotte */
@@ -33,7 +36,7 @@ export class Chargeur {
   /** demande un modèle ; le même appel deux fois rend la même promesse */
   demande(nom, priorite = 0) {
     let m = this.M.get(nom); if (m) return m.p; const fiche = FICHES[nom]; if (!fiche) return Promise.reject(new Error('véhicule inconnu : ' + nom)); m = { nom, fiche, pret: false }; this.M.set(nom, m);
-    m.p = this.telecharge(nom, priorite).then(async (b) => { m.buf = b; const o = await lit(b, (k) => !k.startsWith('H')); m.lampes = lampes(o.L0); m.L0 = this.corps.ajoute(o.L0); m.L1 = this.corps.ajoute(o.L1); m.L2 = this.corps.ajoute(o.L2); if (o.L0_v) m.V0 = this.vitres.ajoute(o.L0_v); m.coque = prepareCoque({ P: o.L2.position, F: o.L2.index, C: o.L2.aCanal }); m.pieces = mesurePieces(o.L0); m.rayon = Math.hypot(fiche.longueur, fiche.hauteur) / 2 + .3; m.pret = true; return m; }).catch((e) => { this.M.delete(nom); console.warn('[vehicules]', e.message); throw e; });
+    m.p = this.telecharge(nom, priorite).then(async (b) => { m.buf = b; const o = await lit(b, (k) => !k.startsWith('H')); m.lampes = lampes(o.L0); m.L0 = this.corps.ajoute(o.L0); m.L1 = this.corps.ajoute(o.L1); m.L2 = this.corps.ajoute(o.L2); if (fiche.helico) m.O = this.corps.ajoute(sansPiece(o.L1, 'mobile4')); if (o.L0_v) m.V0 = this.vitres.ajoute(o.L0_v); m.coque = prepareCoque({ P: o.L2.position, F: o.L2.index, C: o.L2.aCanal }); m.pieces = mesurePieces(o.L0); m.rayon = Math.hypot(fiche.longueur, fiche.hauteur) / 2 + .3; m.pret = true; return m; }).catch((e) => { this.M.delete(nom); console.warn('[vehicules]', e.message); throw e; });
     return m.p;
   }
   /** modèle détaillé, pour le joueur : { H, H_v } (ou null s'il n'existe pas) ; on garde les quatre derniers */

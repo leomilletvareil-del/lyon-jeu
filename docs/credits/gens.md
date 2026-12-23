@@ -2,7 +2,7 @@
 
 | Ressource | Auteur | Licence | Adresse |
 |---|---|---|---|
-| 33 avatars, tous adultes, de la bibliothèque Rocketbox (maillages, squelettes, mimiques, textures) | Microsoft, Copyright (c) 2020 ; art d'origine : équipe Rocketbox | MIT | https://github.com/microsoft/Microsoft-Rocketbox |
+| 43 avatars, tous adultes (dont trois repris d'autres corps et vieillis, et un gilet repris de `Police_Male_06`), de la bibliothèque Rocketbox (maillages, squelettes, mimiques, textures) | Microsoft, Copyright (c) 2020 ; art d'origine : équipe Rocketbox | MIT | https://github.com/microsoft/Microsoft-Rocketbox |
 | 78 clips d'animation (marche, course, attente, discussion, assis, réactions…) de la même bibliothèque | Microsoft, Copyright (c) 2020 | MIT | https://github.com/microsoft/Microsoft-Rocketbox (Assets/Animations) |
 | Conversion des avatars en .glb | CodePawl | MIT | https://huggingface.co/datasets/codepawl/rocketbox-avatars-glb |
 | Captures de marches et de courses : extraits CMU convertis en .glb | Carnegie Mellon University Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), financée par la NSF, EIA-0196217 | usage libre, y compris commercial (revente des données brutes exclue) | http://mocap.cs.cmu.edu ; https://huggingface.co/datasets/codepawl/cmu-mocap-glb |
@@ -18,4 +18,4 @@ Le texte de la licence MIT accompagne les fichiers : `public/assets/gens/LICENCE
 
 Fait maison, par calcul (aucune source extérieure) : manteaux, doudounes, parkas, écharpes, bonnets, sacs, téléphone, parapluie, tablier et leurs textures (`tools/gens/habits.py`, `tools/gens/etoffes.py`).
 
-Modifications des avatars : inscriptions et logos effacés, arme de service retirée de l'uniforme, jambes nues transformées en collants, tissus rendus teintables, carnations corrigées.
+Modifications des avatars : inscriptions, drapeaux et logos effacés, uniforme de police reteint et recomposé (gilet, brassard, bandes), arme de service retirée, jambes nues transformées en collants, tissus rendus teintables, carnations corrigées.

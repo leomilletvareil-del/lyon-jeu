@@ -1,4 +1,6 @@
 // Les deux matières des façades : MUR (tout ce qui est opaque, du lointain au proche) et VITRE (reflets, intérieurs, nuit).
+import { TEINTE_F } from './teinte.js';
+import { NBAT } from './atelier.js';
 import * as THREE from 'three';
 import { DR } from './maille.js';
 import { MOTIFS } from './ferronnerie.js';
@@ -7,12 +9,13 @@ export const GRANDE = 200;
 const PARS_V = /* glsl */`
 attribute vec2 aUv; attribute vec2 aPh; attribute vec4 aMat; attribute vec4 aTe; attribute vec2 aBat;
 uniform sampler2D uEtat; uniform sampler2D uFiche;
-varying vec2 vUvm; flat varying vec4 vMur; varying vec2 vPh; flat varying vec4 vMat; varying float vOcc; varying vec4 vTe; flat varying vec4 vBat; flat varying vec2 vFon; varying vec3 vMonde;
+varying vec2 vUvm; flat varying vec4 vMur; flat varying vec4 vVrai; varying vec2 vPh; flat varying vec4 vMat; varying float vOcc; varying vec4 vTe; flat varying vec4 vBat; flat varying vec2 vFon; varying vec3 vMonde;
 `;
 // uEtat : r = f1, g = f2 ; le palier 1 occupe la trame [0, f1[, le palier 2 [f1, f2[, le lointain [f2, 1]. vBat : x = palier, z = hasard, w = immeuble
 const BAT_V = /* glsl */`
 { int ib = int(aBat.x + .5); vec4 et = texelFetch(uEtat, ivec2(ib & 127, ib >> 7), 0); float pal = floor(aBat.y / 16384.); vFon = pal < .5 ? vec2(et.g, et.b * 1.01) : pal < 1.5 ? vec2(0., et.r * 1.01) : vec2(et.r, et.g * 1.01); vBat = vec4(pal, pal, fract(aBat.y / 16384.), aBat.x); }
-{ int ib = int(aBat.x + .5); vec4 fi = texelFetch(uFiche, ivec2(ib & 127, ib >> 7), 0); vMur = vec4(pow(fi.rgb, vec3(2.2)), fi.a * .5); }
+{ int ib = int(aBat.x + .5); vec4 fi = texelFetch(uFiche, ivec2(ib & 127, ib >> 7), 0); vMur = vec4(pow(fi.rgb, vec3(2.2)), fi.a * .5);
+  vec4 fv = texelFetch(uFiche, ivec2(ib & 127, (ib >> 7) + ${NBAT / 128}), 0); vVrai = vec4(1.); if (fv.a > .5) { vec3 W = vec3(.25, .65, .10), a = pow(fv.rgb, vec3(2.2)), b = vMur.rgb; vVrai = vec4(clamp(a / max(dot(a, W), .01) / max(b / max(dot(b, W), .01), vec3(.05)), vec3(.4), vec3(2.6)), 2.); } }
 vUvm = aUv / 200.; vPh = aPh; vMat = aMat; vOcc = aMat.w / 255.; vTe = vec4(pow(aTe.rgb, vec3(2.2)), aTe.a);
 `;
 const CACHE_V = /* glsl */`
@@ -20,11 +23,13 @@ if (vFon.y - vFon.x < .012) gl_Position = vec4(0., 0., 2., -1.);
 `;
 const COMMUN_F = /* glsl */`
 precision highp sampler2DArray;
-flat varying vec4 vMur;
+flat varying vec4 vMur; flat varying vec4 vVrai;
 varying vec2 vUvm; varying vec2 vPh; flat varying vec4 vMat; varying float vOcc; varying vec4 vTe; flat varying vec4 vBat; flat varying vec2 vFon; varying vec3 vMonde;
 uniform float uNuit; uniform float uPart; uniform float uT; uniform sampler2DArray uGrille; uniform float uGl[${MOTIFS.length}];
-// vrai blanc cassé d'un enduit : une photo aérienne au soleil l'éclaircit trop. Plus il est clair, plus on le ramène ; un peu plus de couleur
-vec3 enduit(vec3 c) { float l = dot(c, vec3(.25, .65, .10)); return max(mix(vec3(l), c, 1.24), vec3(0.)) * (.90 - .20 * smoothstep(.25, .80, l)); }
+// vrai blanc cassé d'un enduit : une photo aérienne au soleil l'éclaircit trop. Plus il est clair, plus on le ramène. Mesuré sur de vraies photos de rue : pierre au soleil, saturation 0,13 à 0,14
+${TEINTE_F}
+/** couleur d'un mur : corrigée du jaune des photos ou, si la vraie est connue (relevé de rue : tv de l'immeuble, co de sa tuile), ramenée exactement à elle */
+vec3 murale(vec3 c) { if (vVrai.a < 1.5) return enduit(c); const vec3 W = vec3(.25, .65, .10); float l = dot(c, W); vec3 q = c * vVrai.rgb; return q * (l / max(dot(q, W), 1e-4)) * (.90 - .20 * smoothstep(.25, .80, l)); }
 float hach(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float hach1(float p) { p = fract(p * .1031); p *= p + 33.33; p *= p + p; return fract(p); }
 float tram(vec2 p) { return fract(52.9829189 * fract(dot(floor(p), vec2(.06711056, .00583715)))); }
@@ -83,11 +88,11 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
     float men = croiseeP(p, wh, vMat.x, ca); int vb = int(vMat.y + .5), vo = vb & 7, ga = vb >> 3 & 7, ri = vb >> 6; vec2 lg = logis(); float al = hach1(lg.y + 11.);
     float voile = ri == 1 ? .8 : ri == 2 ? smoothstep(wh.x * .27, wh.x * .33, abs(p.x - wh.x * .5)) : ri == 3 && al > .35 ? 1. - smoothstep(wh.y * .5, wh.y * .55, p.y) : 0.;
     vec2 pp = p + vu * 2.6; float fond = hach(floor(pp / vec2(1.1, 1.9)) + lg.y) * step(abs(pp.y - 1.1), 1.5);                                                 // le mur du fond de la pièce, 2,60 m derrière
-    vec3 vit = mix(vec3(.010, .012, .015) + vec3(.050, .044, .036) * fond * (1. - clamp(f.x * 3., 0., 1.)), vec3(.17, .165, .15), voile * .6), C = mix(enduit(vMur.rgb) * .96, mix(vit, vTe.rgb, men), dans); float verre = dans * (1. - men);
+    vec3 vit = mix(vec3(.010, .012, .015) + vec3(.050, .044, .036) * fond * (1. - clamp(f.x * 3., 0., 1.)), vec3(.17, .165, .15), voile * .6), C = mix(murale(vMur.rgb) * .96, mix(vit, vTe.rgb, men), dans); float verre = dans * (1. - men);
     vec2 pv = p0 + dv * .3; float vf = vTe.a, ferme = vo > 0 ? smoothstep(-f.y, f.y, pv.y - wh.y * (1. - vf)) * step(.09, vf) : 0.; if (vo == 3) ferme = max(ferme, smoothstep(wh.y - .33, wh.y - .33 + f.y + .02, pv.y));
     float lam = mix(.72 + .28 * sin(pv.y * 6.2832 / .055), .72, smoothstep(.01, .03, f.y)); vec3 cv = vec3(.42, .40, .35) * (.6 + .8 * hach1(vBat.w * 1.7)); C = mix(C, cv * lam, ferme); gDir = mix(gDir, q3.x * q3.y, ferme); gOcc = mix(gOcc, vOcc * .86, ferme); verre *= 1. - ferme;
     if (ga > 0) { float g = fer(p0, float(ga), .62) * .9; C = mix(C, vec3(.018), g); gDir = mix(gDir, 1., g); verre *= 1. - g; }
-    diffuseColor.rgb = C; gRug = mix(.75, .07, verre); gSpec = mix(.035, .12, verre); gTilt = verre;
+    diffuseColor.rgb = C; gRug = mix(.75, .07, verre); gSpec = mix(.035, .055, verre); gTilt = verre;
     float al2; vec3 la = lampeDe(lg.x, lg.y, al2); gEmi = la * al2 * verre * uNuit * mix(.42, .62, voile) * (.55 + .45 * smoothstep(0., wh.y, p.y));
   } else if ((dr & ${DR.LUMIERE}) != 0) {                                     // ampoules des guirlandes
     diffuseColor.rgb = vTe.rgb * .5; gRug = .3; float cl = .8 + .2 * sin(uT * 1.7 + vMonde.x * 3.); gEmi = vTe.rgb * 7. * cl * smoothstep(.05, .5, uNuit);
@@ -131,7 +136,7 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
     #endif
     }
     if ((dr & ${DR.TOIT}) != 0) { float lt = dot(base, vec3(.25, .65, .10)); base = max(mix(vec3(lt), base, 1.25), vec3(0.)) * (.92 - .22 * smoothstep(.12, .55, lt)); }     // terre cuite : plus dense que sur la photo surexposée
-    if ((dr & ${DR.TOIT}) == 0 && co < 8) base = fresque ? base * .85 : enduit(base);
+    if ((dr & ${DR.TOIT}) == 0 && co < 8) base = fresque ? base * .85 : murale(base);
     float fo = cc.w;                                                         // force du grain
   #ifndef SIMPLE
     float pres = vBat.y > .5 ? 1. - smoothstep(1.2, 5., vViewPosition.z) : 0.; if (co < 2) fo *= mix(.36, 1., pres);     // un enduit lyonnais est lisse dès qu'on recule de quelques pas
@@ -224,7 +229,7 @@ vec3 piece(vec2 p, vec2 wh, vec3 r, float a, out float lum) {
 `).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(.045, .55, max(gMen, gTrou));')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  if (gMen < .5) { vec3 tv = normalize((viewMatrix * vec4(T0, 0.)).xyz), bv = normalize((viewMatrix * vec4(B0, 0.)).xyz); normal = normalize(normal + tv * gInc.x + bv * gInc.y); }')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += gEmi;')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.specularColorBlended = mix(vec3(.10), vec3(.04), gMen) * (1. - gTrou); material.specularColor = material.specularColorBlended;')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.specularColorBlended = mix(vec3(.07), vec3(.04), gMen) * (1. - gTrou); material.specularColor = material.specularColorBlended;')
       .replace('#include <lights_fragment_end>', /* glsl */`
 #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
   if (gMen + gTrou < .5 && abs(gN0.y) < .5) {                                          // la façade d'en face se reflète : en bas des rues étroites on ne voit pas que du ciel
@@ -255,10 +260,10 @@ function lointaine(u) {
 #ifdef USE_BATCHING
   pMonde = batchingMatrix * pMonde;
 #endif
-  vMonde = (modelMatrix * pMonde).xyz; vTe = vec4(pow(aTe.rgb, vec3(2.2)), aTe.a * 25.5); vTt = vec4(pow(aTt.rgb, vec3(2.2)), aTt.a * 255.); int ca = int(aPied.z + .5); float ap = texelFetch(uSect, ivec2(ca & 63, ca >> 6), 0).r; vPi = vec3(aPied.x * .1, aPied.y, ap); if (ap > .99) gl_Position = vec4(0., 0., 2., -1.);`);
+  vMonde = (modelMatrix * pMonde).xyz; vTe = vec4(pow(aTe.rgb, vec3(2.2)), aTe.a * 25.5 + 100. * aPied.w); vTt = vec4(pow(aTt.rgb, vec3(2.2)), aTt.a * 255.); int ca = int(aPied.z + .5); float ap = texelFetch(uSect, ivec2(ca & 63, ca >> 6), 0).r; vPi = vec3(aPied.x * .1, aPied.y, ap); if (ap > .99) gl_Position = vec4(0., 0., 2., -1.);`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 flat varying vec4 vTe; flat varying vec4 vTt; flat varying vec3 vPi; varying vec3 vMonde; uniform float uNuit; uniform float uPart; uniform float uTrame; uniform vec3 uSoleil; vec3 gEmi = vec3(0.); float gOcc = 1., gRug = .9, gJour = 1.;
-vec3 enduit(vec3 c) { float l = dot(c, vec3(.25, .65, .10)); return max(mix(vec3(l), c, 1.24), vec3(0.)) * (.90 - .20 * smoothstep(.25, .80, l)); }
+${TEINTE_F}
 float ha1(float p) { p = fract(p * .1031); p *= p + 33.33; p *= p + p; return fract(p); }
 float ha2(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float tramH(vec2 p) { return fract(52.9829189 * fract(dot(floor(p), vec2(.06711056, .00583715)))); }
@@ -267,14 +272,14 @@ float integ(float x, float a, float b) { return floor(x) * (b - a) + clamp(fract
 float rep(float x, float a, float b, float f) { f = max(f, 1e-4); return (integ(x + f * .5, a, b) - integ(x - f * .5, a, b)) / f; }`)
       .replace('#include <map_fragment>', `#include <map_fragment>
   if (vPi.z > .004 && fract(tramH(gl_FragCoord.xy) + uTrame) < vPi.z) discard;
-  { vec3 Ng = normalize(cross(dFdx(vMonde), dFdy(vMonde))); Ng *= sign(dot(Ng, cameraPosition - vMonde)); int dr = int(vTt.a + .5), mt = dr & 7, sty = dr >> 5; bool vide = (dr & 8) != 0, rideau = (dr & 16) != 0; float al = ha1(vPi.y * .37 + 3.), h = vMonde.y - vPi.x;
+  { vec3 Ng = normalize(cross(dFdx(vMonde), dFdy(vMonde))); Ng *= sign(dot(Ng, cameraPosition - vMonde)); int dr = int(vTt.a + .5), mt = dr & 7, sty = dr >> 5; bool vide = (dr & 8) != 0, rideau = (dr & 16) != 0; float al = ha1(vPi.y * .37 + 3.), h = vMonde.y - vPi.x, ea = mod(vTe.a, 100.); vec3 cm = vTe.a > 50. ? vTe.rgb * (.90 - .20 * smoothstep(.25, .80, dot(vTe.rgb, vec3(.25, .65, .10)))) : enduit(vTe.rgb);
     if (Ng.y > .30) {                                                            // toit : teinte de l'immeuble, nuancée par pans et par rangs
       vec2 q = vMonde.xz; float n = ha2(floor(q / 2.3)) * .5 + ha2(floor(q / 7.1) + 9.) * .5, f = clamp(length(fwidth(q)) / 7., 0., 1.); diffuseColor.rgb = vTt.rgb * (1. + (n - .5) * .34 * (1. - f)) * (.92 + .16 * ha1(floor(Ng.x * 9.) + floor(Ng.z * 9.) * 7. + al * 31.)); gRug = mt == 3 ? .45 : mt == 2 ? .55 : .88;
     } else {
-      vec2 T = normalize(vec2(-Ng.z, Ng.x) + 1e-5); float x = dot(vMonde.xz, T), et = max(vTe.a, 2.4), pas = sty >= 5 ? 3.1 : sty == 3 ? 2.4 : 2.7; vec2 fw = vec2(fwidth(x) / pas, fwidth(h) / et); float hy = (h - .9 - et * .25) / et, vx = x / pas + al * 7.;
+      vec2 T = normalize(vec2(-Ng.z, Ng.x) + 1e-5); float x = dot(vMonde.xz, T), et = max(ea, 2.4), pas = sty >= 5 ? 3.1 : sty == 3 ? 2.4 : 2.7; vec2 fw = vec2(fwidth(x) / pas, fwidth(h) / et); float hy = (h - .9 - et * .25) / et, vx = x / pas + al * 7.;
       float lar = sty >= 5 ? .52 : .40, cx = rep(vx, .5 - lar * .5, .5 + lar * .5, fw.x), cy = rep(hy, .24, sty == 3 ? .92 : .84, fw.y), v = cx * cy * step(.5, h / et);
       if (rideau) { v = rep(vx * 2., .05, .95, fw.x * 2.) * rep(hy, .10, .97, fw.y); gRug = .22; }
-      if (vide) v = 0.; vec3 mur = enduit(vTe.rgb) * mix(1., .90 + .16 * ha1(floor(hy) + al * 91.), .5 * (1. - clamp(fw.y, 0., 1.))); float cor = sty >= 5 ? 0. : 1. - rep(hy, .04, .96, fw.y); mur *= 1. + .10 * cor;
+      if (vide) v = 0.; vec3 mur = cm * mix(1., .90 + .16 * ha1(floor(hy) + al * 91.), .5 * (1. - clamp(fw.y, 0., 1.))); float cor = sty >= 5 ? 0. : 1. - rep(hy, .04, .96, fw.y); mur *= 1. + .10 * cor;
       diffuseColor.rgb = mix(mur, rideau ? vec3(.045, .06, .07) : vec3(.030, .034, .040), v * .88); gOcc = mix(sty >= 5 ? .72 : .50, 1., smoothstep(0., 15., h)); if (!rideau) gRug = mix(.9, .35, v);
       // l'immeuble d'en face cache le soleil bas : le pied des murs reste à l'ombre
       vec3 S = uSoleil; float face = dot(normalize(vec2(S.x, S.z) + 1e-5), vec2(Ng.x, Ng.z)); float H = 13. + 7. * ha2(floor(vMonde.xz / 23.)), D = 14. / max(face, .15); gJour = smoothstep(-2., 2., h - (H - D * S.y / max(length(S.xz), .05)));

@@ -1,0 +1,5 @@
+// Tous les essais sans image, l'un après l'autre, avec un résumé : node tools/sims/tout.mjs [sauvegarde,missions,recit,police,pas,rayon,bousculade,circulation]
+import { spawnSync } from 'node:child_process'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const ici = path.dirname(fileURLToPath(import.meta.url)), l = (process.argv[2] || 'sauvegarde,missions,recit,police,pas').split(','), A = { bousculade: ['4', '240'], circulation: ['40'] }, bilan = [];
+for (const n of l) { const t = Date.now(), r = spawnSync(process.execPath, [path.join(ici, n + '.mjs'), ...(A[n] || [])], { encoding: 'utf8', maxBuffer: 64e6, timeout: 1.2e6 }), s = Math.round((Date.now() - t) / 1000); console.log(`=== ${n}, ${s} s, ${r.status === 0 ? 'OK' : 'ÉCHEC'}\n` + (r.stdout + r.stderr).split('\n').filter((x) => !/version de secours/.test(x)).slice(-70).join('\n')); bilan.push(`${r.status === 0 ? 'ok   ' : 'ÉCHEC'} ${n} (${s} s)`); }
+console.log('\n' + bilan.join('\n')); process.exit(bilan.some((b) => b.startsWith('ÉCHEC')) ? 1 : 0);

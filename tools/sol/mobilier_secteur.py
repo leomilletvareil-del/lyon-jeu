@@ -2,12 +2,12 @@
 usage : mobilier_secteur.py I_J …  -> public/ville/sol/m_I_J.pk
   meta json {types: [noms], n, feux: [[id, x, z, cap]], panneaux: [[code, x, z, cap, h, l]], plaques: [[nom, x, z, cap, dy]]} ; inst uint16 (n, 4) : x, z en cm depuis le coin nord-ouest, cap (65536 = un tour), type | variante << 8 | sur un pont << 15"""
 import sys, os, pickle, math, json, time, zlib, collections
-import lieux
+import lieux, ortho5
 import numpy as np, cv2, shapely
 from shapely.geometry import Polygon, Point, LineString, box
 from shapely.strtree import STRtree
 from scipy.spatial import cKDTree
-from plan import EQ, SRC, X0, Z0, C, Source, polys, lignes, U, nombre, dehors, est_pont, rayons, Patrimoine
+from plan import seg, EQ, SRC, X0, Z0, C, Source, polys, lignes, U, nombre, dehors, est_pont, rayons, Patrimoine
 RAC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, RAC + '/tools/ville'); import paquet
 H = lambda *a: zlib.crc32(repr(a).encode()) / 2**32
 cap = lambda d: float(math.atan2(d[0], d[1]))
@@ -18,8 +18,13 @@ def reseau():
         d = paquet.lit(f).get('reseau')
         if d: return d if isinstance(d, dict) else json.loads(bytes(d))
     return json.load(open(RAC + '/public/ville/reseau.json'))
+def debout(x, z, g):
+    """objet bas encore là sur la photo de 2023 ? Au soleil, son ombre touche son pied ; à l'ombre ou sous un arbre, on croit le plan"""
+    im = ortho5.vue(x - 1.5, z - 1.5, x + 1.5, z + 1.5, .05, False).astype(np.float32); L = cv2.GaussianBlur(im.mean(2), (0, 0), 1.2); Y, X = np.mgrid[:60, :60]; d = np.hypot(X - 29.5, Y - 29.5) * .05; a = d > g / 2 + .3; f = float(np.median(L[a])); v = im[a].mean(0)
+    if L.max() < 5 or f < 92 or v[1] > 1.12 * v[2] or np.percentile(L[a], 90) > 1.7 * max(np.percentile(L[a], 10), 1): return True
+    k = np.arange(24) * math.pi / 12; r = g / 2 + .16; q = L[np.round(29.5 + r * np.sin(k) / .05).astype(int), np.round(29.5 + r * np.cos(k) / .05).astype(int)]; return bool(q.min() < .72 * f or abs(float(L[d < g * .3].mean()) - f) > .16 * f)
 def secteur(I, J):
-    t0 = time.time(); S = Source(I, J); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); R, B = P['R'], P['B']; x0, z0 = X0 + I * C, Z0 + J * C; shapely.prepare(R); shapely.prepare(B); INST, FEUX, PAN, PLA = [], [], [], []; n = collections.Counter(); V = P['voies']; Tv = STRtree([LineString(v['P']) for v in V]) if V else None; Bs = np.array([LineString(c) for l in lignes(shapely.segmentize(B.boundary, 60)) for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 10)) if len(c) > 1], object); Tb = STRtree(Bs) if len(Bs) else None; Rl = np.array([LineString(c) for l in lignes(shapely.segmentize(R.boundary, 40)) for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 10)) if len(c) > 1], object); Tr = STRtree(Rl) if len(Rl) else None; D = U([g for *_, g in P['ponts']]) if P['ponts'] else Polygon(); shapely.prepare(D); pose_ = collections.defaultdict(list); SO = ['plan']; COMPTE = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))   # type -> source -> [relevés, posés]
+    t0 = time.time(); S = Source(I, J); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); R, B = P['R'], P['B']; x0, z0 = X0 + I * C, Z0 + J * C; shapely.prepare(R); shapely.prepare(B); INST, FEUX, PAN, PLA = [], [], [], []; n = collections.Counter(); V = P['voies']; Tv = STRtree([LineString(v['P']) for v in V]) if V else None; Bs = np.array([LineString(c) for l in lignes(seg(B.boundary, 60)) for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 10)) if len(c) > 1], object); Tb = STRtree(Bs) if len(Bs) else None; Rl = np.array([LineString(c) for l in lignes(seg(R.boundary, 40)) for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 10)) if len(c) > 1], object); Tr = STRtree(Rl) if len(Rl) else None; D = U([g for *_, g in P['ponts']]) if P['ponts'] else Polygon(); shapely.prepare(D); pose_ = collections.defaultdict(list); SO = ['plan']; COMPTE = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))   # type -> source -> [relevés, posés]
     EXC = lieux.exclus(); shapely.prepare(EXC)
     def ici(x, z): return x0 <= x < x0 + C and z0 <= z < z0 + C
     def pres(nom, x, z, d): return any((x - a) ** 2 + (z - b) ** 2 < d * d for a, b in pose_[nom])
@@ -162,7 +167,12 @@ def secteur(I, J):
         b = bord(*m, 3.)
         if b is None or not -.4 < b[2] < 2.6: continue
         if any(np.hypot(*(m - np.array(c))) < .5 for c in lam): continue
-        x, z = (b[0][0] - b[1][0] * .25, b[0][1] - b[1][1] * .25) if b[2] < .15 else m; pose('potelet' if e.max() < .24 else 'borne_pierre' if e.max() > .33 else 'borne_fonte', x, z, 0, ecart=.45)
+        (_, _), (l, w), an = cv2.minAreaRect((q - m).astype(np.float32)); g = math.sqrt(max(l * w, 0)); carre = Polygon(q).area > .93 * l * w > 0
+        if g < .3 and shapely.contains_xy(R, *m): continue                  # clous d'un passage piéton, à plat sur la chaussée
+        x, z = (b[0][0] - b[1][0] * .25, b[0][1] - b[1][1] * .25) if b[2] < .15 else m; an = -math.radians(an)
+        if g >= .33 and not debout(*m, g): continue                         # borne levée au plan mais absente de la photo de 2023
+        if carre: pose('borne_cube' if g > .5 else 'borne_carree' if g > .24 else 'potelet', x, z, an, ecart=.45)
+        else: pose('potelet' if g < .24 else 'borne_ronde' if g > .33 else 'borne_fonte', x, z, 0, ecart=.45)
     for p, k, g, A in S.osm:
         if k != 'P' and p.get('amenity') != 'toilets' or not dehors(p): continue
         c = g.centroid; x, z = c.x, c.y; a = p.get('amenity'); SO[0] = 'osm'

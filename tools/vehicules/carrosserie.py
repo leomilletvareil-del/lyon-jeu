@@ -110,7 +110,7 @@ class Auto:
         s.met(P+np.asarray(c, float), F, mat, feu, piece, seul=seul, option=option, couleur=couleur)
     # ---- tri de départ : passages de roue et dessous
     def _trie(s):
-        p, C = s.p, s.C; F = p.zone('peau'); c = p.P[F].mean(1); d = np.abs(C.d_arche(c[:, 1], c[:, 2])); nr = p.N[F].mean(1); zc = np.where(c[:, 2] > 0, C.av, C.ar); m = (d < .022) & (c[:, 0] < C.flanc(c[:, 1], c[:, 2])-.004) & ((c[:, 1]-C.R)*nr[:, 1]+(c[:, 2]-zc)*nr[:, 2] < 0); p.Z['peau'] = F[~m]; p.Z['arche'] = F[m]
+        p, C = s.p, s.C; F = p.zone('peau'); c = p.P[F].mean(1); d = np.abs(C.d_arche(c[:, 1], c[:, 2])); nr = p.N[F].mean(1); zc = np.where(c[:, 2] > 0, C.av, C.ar); m = (d < .022) & (c[:, 0] < C.flanc(c[:, 1], c[:, 2])-.004) & ((c[:, 1]-C.R)*nr[:, 1]+(c[:, 2]-zc)*nr[:, 2] < 0); m |= (C.d_arche(c[:, 1], c[:, 2]) < -.015) & (c[:, 0] < C.flanc(c[:, 1], c[:, 2])-.06); p.Z['peau'] = F[~m]; p.Z['arche'] = F[m]
         p.coupe('arche', lambda P: P[:, 0]-(C.flanc(P[:, 1], P[:, 2])-.024), 'dessous', 'peau'); p.coupe('peau', lambda P: np.maximum(P[:, 1]-(C.B(P[:, 2])+.012), P[:, 0]-(C.flanc(P[:, 1]*0+.3, P[:, 2])-.10)), 'dessous'); F = p.zone('dessous'); u, i = np.unique(F, return_inverse=True); q, g = allege(p.P[u], i.reshape(-1, 3), .06); s.met(q, g, 'dessous', angle=50); p.Z['dessous'] = F[:0]
     # ---- vitrages
     def pare_brise(s, pts, r=.05, serig=.035, zmin=.1, sens=1, mat='verre', nom='pb', piece='caisse', haut_noir=0.0, jonc=None, vitre=None):
@@ -145,12 +145,12 @@ class Auto:
         for n in noms: s.paroi(n, f, l/2, prof_c or prof, 'noir')
         s.paroi(nom, f, -l/2, prof, 'noir', piece or nom); return f
     def porte(s, nom, pts, r=.03, **k): f0 = Trace(pts, r); return s.ouvrant(nom, lambda P: np.maximum(f0(P[:, 2], P[:, 1]), .35-P[:, 0]), **k)
-    def capot(s, pts, r=.06, zmin=.5, **k):
-        """pts : demi-contour (x, z) vu de dessus, de l'avant vers le pare-brise."""
-        q = np.array(pts, float); f0 = Trace(np.vstack([q, q[::-1]*[-1, 1]]), r); return s.ouvrant('capot', lambda P: np.maximum(f0(P[:, 0], P[:, 2]), zmin-P[:, 2]), **k)
+    def capot(s, pts, r=.06, zmin=.5, ymin=.45, **k):
+        """pts : demi-contour (x, z) vu de dessus, de l'avant vers le pare-brise ; ymin : rien en dessous (le bouclier garde sa lèvre)."""
+        q = np.array(pts, float); f0 = Trace(np.vstack([q, q[::-1]*[-1, 1]]), r); return s.ouvrant('capot', lambda P: np.maximum.reduce([f0(P[:, 0], P[:, 2]), zmin-P[:, 2], ymin-P[:, 1]]), **k)
     def bout_f(s, sens, pts, r=.02, lim=.9, sym=False, dmax=.13):
         """Fonction de découpe dans le repère (abscisse, hauteur) de la face avant ou arrière. dmax : éloignement permis du contour (évite de mordre sur le capot)."""
-        q = np.array(pts, float); f0 = Trace(np.vstack([q, q[::-1]*[-1, 1]]) if sym else q, r); K = s.AV if sens > 0 else s.AR
+        q = np.array(pts, float); q[:, 0] = q[:, 0] if sym else np.where(q[:, 0] <= 1e-9, -.10, q[:, 0]); f0 = Trace(np.vstack([q, q[::-1]*[-1, 1]]) if sym else q, r); K = s.AV if sens > 0 else s.AR
         def f(P):
             m = P[:, 2]*sens > lim-.05; o = np.full(len(P), .5); u, d = K(P[m], True); o[m] = np.maximum.reduce([f0(u, P[m, 1]), lim-P[m, 2]*sens, d-dmax]); return o
         f.contour = f0; return f
@@ -172,7 +172,7 @@ class Auto:
         s.paroi(nom, f, -l/2, prof, fond, piece); s.zone(nom, fond, piece=piece, prof=prof, vide=False); s.zone(nom, verre, feu, piece, prof=verre_prof, verre=True, option=('opt_av*' if sens > 0 else 'opt_ar*') if vitre is None else vitre, uv=lambda P: np.stack([np.maximum(-f(P), 0)+.0006, 0*P[:, 0]], 1)); return lambda q, e=.012: s.bout(sens, np.array(q, float)[:, 0], np.array(q, float)[:, 1], e)
     def lame(s, sens, q, e, r, mat='led', feu='jour', piece='caisse', n=6, aplati=1.0, borne=True):
         """Ligne lumineuse : q = points (abscisse, hauteur), e = retrait sous la glace, r = rayon."""
-        L = lisse_courbe(np.c_[np.array(q, float), np.zeros(len(q))], 5)[:, :2]; L = redecoupe(L, pas=.02); L[:, 1] = np.minimum(L[:, 1], s.rupture(sens, L[:, 0])-.012) if feu != 'rien' and borne else L[:, 1]; s.tube(s.bout(sens, L[:, 0], L[:, 1], e), r, mat, feu, piece, n)
+        q = np.array(q, float); q[0, 0] = 0 if q[0, 0] <= .055 else q[0, 0]; L = lisse_courbe(np.c_[q, np.zeros(len(q))], 5)[:, :2]; L = redecoupe(L, pas=.02); L[:, 1] = np.minimum(L[:, 1], s.rupture(sens, L[:, 0])-.012) if feu != 'rien' and borne else L[:, 1]; s.tube(s.bout(sens, L[:, 0], L[:, 1], e), r, mat, feu, piece, n)
     def projecteur(s, u, y, e, r, feu='croisement', sens=1, piece='caisse', anneau='alu', mat='led'):
         """Module rond : couronne, lentille bombée, tourné vers l'avant."""
         p = s.bout(sens, u, y, e)[0]; ax = lambda P: np.stack([P[:, 1], P[:, 2], P[:, 0]*sens], 1)
@@ -261,8 +261,11 @@ def echappement(s, u, y=None, r=.035, double=False, aplati=1.0, mat='chrome', dz
     """Sorties d'échappement sous le bouclier arrière."""
     z = s.C.zr+dz; y = y or s.C.B(s.C.zr+.2)[0]+.03
     for du in ((-.045, .045) if double else (0,)): P, F = revolution([(-.12, r*.9), (0, r), (.006, r*.97), (.004, r*.86), (-.10, r*.82), (-.10, .001)], 22); s.met(np.stack([P[:, 1]*1.25/aplati**.5, P[:, 2]*aplati, -P[:, 0]], 1)+[u+du, y, z], F, np.where(P[F].mean(1)[:, 0] < -.09, 'noir', mat), piece='pc_ar', angle=35, inverse=True)
+def filet(s, morceaux, y, e, r, mat, n=6):
+    """Baguette de flanc, coupée aux portes : morceaux = [(z avant, z arrière, pièce), …] ; e : saillie devant la tôle (m)."""
+    for a, b, pi in morceaux: s.tube(s.cote(np.linspace(a, b, max(4, int(abs(a-b)/.08)+2)), y, -e), r, mat, piece=pi, n=n)
 def pastilles(s, sens, u, y, l=.14, h=.022, mat='rouge', piece='pc_ar', feu='rien'): L = s.bout(sens, np.linspace(u-l/2, u+l/2, 7), y, -.0005); s.tube(L, h/2.4, mat, feu, piece, 6)
-Auto.embleme, Auto.plaque, Auto.equipe, Auto.echappement, Auto.pastilles = embleme, plaque, equipe, echappement, pastilles; Auto.emb_capot = False; Auto.y_pb0, Auto.y_pb1 = .96, 1.38
+Auto.embleme, Auto.plaque, Auto.equipe, Auto.echappement, Auto.pastilles, Auto.filet = embleme, plaque, equipe, echappement, pastilles, filet; Auto.emb_capot = False; Auto.y_pb0, Auto.y_pb1 = .96, 1.38
 # ---------- dessous du capot, coffre, habitacle, articulations
 def compartiment(s, detail=3, arriere=False, y0=.24, hybride=False):
     """Moteur, batterie, bocaux et durites : visibles quand le capot s'ouvre ou s'arrache."""

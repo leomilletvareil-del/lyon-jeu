@@ -4,7 +4,7 @@ from outils import *
 
 # ===================================================================== Fourvière
 def fourviere(m):
-    m.taille = 4096; m.dens_mur = 27; m.cell = 1024; m.cible = 214; m.nuit = dict(bas=(1.0, .74, .42), haut=(.42, .6, 1.0), force=1.25)
+    m.tri = (34000, 5200); m.taille = 4096; m.dens_mur = 27; m.cell = 1024; m.cible = 214; m.nuit = dict(bas=(1.0, .74, .42), haut=(.42, .6, 1.0), force=1.25)
     s = m.s
     for t in ('16_BT_8.jpg', '16_BT_10.jpg'): m.retire(s.T == [i for i, p in enumerate(IMGS) if p.endswith(t)][0])      # statues photographiées sur panneaux
     f = m.facade(275, -789, -487, y=145); g = sorted([q for q in m.F if abs(q.az - 275) < 3 and abs(q.L - 18.1) < .6], key=lambda q: q.y1)[0]; S0 = m.facade(185, -759, -472, L=49.2); N0 = m.facade(6, -761, -495, L=47.8)

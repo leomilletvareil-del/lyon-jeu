@@ -24,6 +24,16 @@ def lignes(g):
     if g is None or g.is_empty: return []
     if g.geom_type in ('LineString', 'LinearRing'): return [LineString(g.coords)]
     return [q for x in getattr(g, 'geoms', []) for q in lignes(x)]
+def seg(g, d):
+    """shapely.segmentize sans casse : deux points confondus (arrondi au millimètre, coupe au bord d'une tuile) font lever GEOS ; les morceaux de longueur nulle sont écartés, le reste est découpé"""
+    if g is None or g.is_empty or g.length == 0: return g
+    try: return shapely.segmentize(g, d)
+    except shapely.errors.GEOSException: pass
+    if hasattr(g, 'geoms'): return shapely.geometrycollections([q for q in (seg(x, d) for x in g.geoms) if q.length > 0])
+    q = shapely.remove_repeated_points(g, 1e-6)
+    if q.geom_type == 'Polygon': q = Polygon(q.exterior, [r for r in q.interiors if r.length > .01 and len(r.coords) > 3])
+    try: return shapely.segmentize(q, d) if q.length > 0 else g
+    except (shapely.errors.GEOSException, ValueError): return g
 def U(L, g=GR): L = [x for x in L if x is not None and not x.is_empty]; return shapely.union_all(L, grid_size=g) if L else Polygon()
 def surface(p, A):
     """anneaux d'une entité surfacique -> géométrie"""
@@ -43,7 +53,7 @@ class Source:
         d = np.load(SRC + 'pcrs' + f + '.npz'); s.L = {}; s.P = {}
         for k in d.files:
             if k.endswith('_c'):
-                n = k[:-2]; c, o, a = d[k], d[n + '_o'], d[n + '_a']; s.L[n] = [(c[o[i]:o[i + 1]].astype(float), int(a[i])) for i in range(len(a))]
+                n = k[:-2]; c, o, a = d[k], d[n + '_o'], d[n + '_a']; s.L[n] = [q for q in ((c[o[i]:o[i + 1]].astype(float), int(a[i])) for i in range(len(a))) if len(q[0]) < 2 or np.ptp(q[0][:, :2], 0).max() > .0015]      # un trait d'un millimètre n'est rien, et fait échouer GEOS une fois arrondi
             elif k in ('leve', 'arbre', 'affp', 'habp'): s.P[k] = (d[k].astype(float), d[k + '_a'])
         s.reseaux = [str(r) for r in d['reseaux']]
         s.of = {c: [(p, k, (Point(A[0][0]) if k == 'P' else shapely.multilinestrings([LineString(a) for a in A if len(a) > 1]) if k == 'L' else surface(p, A)), A) for p, k, A in l] for c, l in pickle.load(open(SRC + 'couches' + f + '.pkl', 'rb')).items()}
@@ -264,7 +274,7 @@ def pietonnes(S, B):
     for p, k, g, A in S.osm:
         if k != 'L' or p.get('highway') not in ('pedestrian', 'living_street') or not dehors(p) or est_pont(p) or p.get('area') == 'yes' or len(A[0]) < 2: continue
         if p['highway'] == 'living_street': continue
-        P = np.asarray(shapely.segmentize(LineString(A[0]), 3.0).coords)[:, :2]; t = tangentes(P, None); N = np.stack([-t[:, 1], t[:, 0]], 1); lim = 3.5 if any(q in p.get('name', '') for q in ('Quai', 'Berge')) else 9.; w = nombre(p.get('width'))
+        P = np.asarray(seg(LineString(A[0]), 3.0).coords)[:, :2]; t = tangentes(P, None); N = np.stack([-t[:, 1], t[:, 0]], 1); lim = 3.5 if any(q in p.get('name', '') for q in ('Quai', 'Berge')) else 9.; w = nombre(p.get('width'))
         L = np.array(lignes(B.boundary), object); r = []
         for sg in (1, -1): d = np.minimum(rayons(P, N * sg, L, S.TB, lim), lim) + .3; d = np.minimum(d, w / 2 + 1.5) if w and w > 3 else d; r.append(P + N * sg * d[:, None])
         q = shapely.polygons(np.stack([r[0][:-1], r[0][1:], r[1][1:], r[1][:-1], r[0][:-1]], 1)); q = [x if x.is_valid else x.convex_hull for x in q]; m = osm_surf(p, OSM_PIED, None)
@@ -436,7 +446,7 @@ def hauteur_bordure(S, R):
     """hauteurs de bordure mesurées : points (x, z, h), altitude d'un point levé côté trottoir moins celle du plus proche côté rue"""
     P = S.leve
     if not len(P) or R.is_empty: return np.zeros((0, 3))
-    pt = shapely.points(P[:, :2]); Rm = np.array([g for q in polys(R) for r in [q.exterior, *q.interiors] for g in lignes(shapely.segmentize(LineString(r.coords), 40))], object); d = np.full(len(P), 9.); i, dd = STRtree(Rm).query_nearest(pt, max_distance=.7, return_distance=True, all_matches=False); d[i[0]] = dd
+    pt = shapely.points(P[:, :2]); Rm = np.array([g for q in polys(R) for r in [q.exterior, *q.interiors] for g in lignes(seg(LineString(r.coords), 40))], object); d = np.full(len(P), 9.); i, dd = STRtree(Rm).query_nearest(pt, max_distance=.7, return_distance=True, all_matches=False); d[i[0]] = dd
     k = d < .7; P, d, pt = P[k], d[k], pt[k]
     if len(P) < 20: return np.zeros((0, 3))
     shapely.prepare(R); s = np.where(shapely.contains(R, pt), -d, d); e, r = s > .1, s <= .03

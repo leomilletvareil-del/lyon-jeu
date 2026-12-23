@@ -1,7 +1,8 @@
 // Les lieux où l'on entre. Mode d'emploi : docs/equipes/interieurs.md.   jeu.systemes.get('interieurs') = jeu.interieurs
 import { planSimple } from './plans.js';
 import { creerSalle, repere } from './salle.js';
-import { dessinSimple } from './secours.js';
+import { dessinSimple, graineDe, portail } from './secours.js';
+import { chargePaquet } from '../core/paquet.js';
 import { ULIEU } from './dessin.js';
 import { Peuple } from './peuple.js';
 const PROFOND = -40;                                              // les pièces simples sont posées loin sous la ville, mêmes x et z
@@ -30,9 +31,11 @@ export async function creer(jeu) {
     const e = lieuE(c); if (!e) return null; if (!affiche || e.dessin) return e; if (e.attend) return e.attend;
     return (e.attend = (async () => {
       if (index[e.cle]) try { const { dessinReel } = await import('./reel.js'); e.dessin = await dessinReel(ctx, e, index[e.cle]); } catch (x) { console.error('[interieurs]', e.cle, x.stack || x); e.reelKo = true; delete index[e.cle]; const p = etat.get(e.cle); e.plan = planSimple(e.l); e.F = repere({ x: e.l.x, y: e.seuil + PROFOND, z: e.l.z, cap: e.l.cap }); e.salle = creerSalle(e.cle, e.plan, e.F, () => J.y); void p; }
-      if (!e.dessin) e.dessin = dessinSimple(ctx, e.plan, e.salle, e.F, e.cle.length * 977 + e.cle.charCodeAt(0)); const g = e.dessin.groupe; g.position.set(e.F.x, e.F.y, e.F.z); g.rotation.y = e.F.cap === undefined ? e.l.cap : e.F.capPorte; g.updateMatrixWorld(true); g.visible = false; R.scene.add(g); e.attend = null; e.vu = jeu.temps; return e;
+      if (!e.dessin) { const lum = await rangee(e); e.dessin = dessinSimple(ctx, e.plan, e.salle, e.F, graineDe(e.cle), lum); } const g = e.dessin.groupe; g.position.set(e.F.x, e.F.y, e.F.z); g.rotation.y = e.F.cap === undefined ? e.l.cap : e.F.capPorte; g.updateMatrixWorld(true); g.visible = false; R.scene.add(g); e.attend = null; e.vu = jeu.temps; return e;
     })());
   };
+  /** lumière calculée d'avance (tools/interieurs/lumieres.mjs) ; sans elle, ou si elle tarde, la pièce calcule la sienne */
+  const rangee = (e) => Promise.race([chargePaquet(`${base}assets/interieurs/lum/${e.cle}.pk`, ctx.flux || null, { x: e.l.x, z: e.l.z, priorite: 2, garde: false }).then(async (pk) => { const meta = await pk.json('meta'); return { meta, l: (await Promise.all(meta.n.map((_, j) => pk.bin('l' + j)))).map((b) => new Uint8Array(b)) }; }).catch(() => null), new Promise((ok) => setTimeout(ok, 4000, null))]);
   const montre = (e, oui) => { if (e?.dessin) e.dessin.groupe.visible = oui; };
   const libere = (e) => { if (!e.dessin || e.cle === courant) return; R.scene.remove(e.dessin.groupe); e.dessin.dispose?.(); e.dessin = null; };
   // ---------- lumière
@@ -73,12 +76,12 @@ export async function creer(jeu) {
   const peuple = new Peuple(jeu, { pt, lieuE, alarme });
   // ---------- invites : portes et services
   const porte = { texte: '', d: 0, action: () => {} }, sortie = { texte: '', d: 0, action: () => {} };
-  const verrous = new Map(), gonds = { texte: '', d: 0, action: () => {} };
+  const portails = new Map(), verrous = new Map(), gonds = { texte: '', d: 0, action: () => {} };
   const fins = [jeu.invites.ajoute((J) => { // portes intérieures : on les pousse, sauf si l'histoire les tient fermées
     if (!courant || !J.pied) return null; const e = etat.get(courant), [X, Y] = e.F.local(J.x, J.z), Z = J.y - e.F.y; let b = null, bd = 1.25; for (const q of e.salle.blocs) { if (q.ote || !/^porte_(?!coffre)/.test(q.nom) || q.z0 > Z + 1.2 || q.z1 < Z + .5) continue; const u = (X - q.cx) * q.c + (Y - q.cy) * q.s, v = -(X - q.cx) * q.s + (Y - q.cy) * q.c, d = Math.hypot(Math.max(0, Math.abs(u) - q.hx), Math.max(0, Math.abs(v) - q.hy)); if (d < bd) { bd = d; b = q; } }
     if (!b) return null; const v = verrous.get(courant + ':' + b.nom); gonds.d = bd; gonds.texte = v || 'Ouvrir la porte'; gonds.action = () => (v ? jeu.ui.toast(v) : I.anime(courant, b.nom, 'ouvre')); return gonds;
   }), jeu.invites.ajoute((J) => {
-    if (!J.pied || courant || W.salle) return null; let b = null, bd = 1.9; for (const l of L) { if (Math.abs(l.x - J.x) > 2.4 || Math.abs(l.z - J.z) > 2.4) continue; const d = Math.hypot(l.x + Math.sin(l.cap) * .7 - J.x, l.z + Math.cos(l.cap) * .7 - J.z); if (d < bd && Math.abs(lieuE(l.cle).seuil - J.y) < 2.6) { bd = d; b = l; } }
+    if (!J.pied || courant || W.salle) return null; let b = null, bd = 1.9; for (const l of L) { if (l.cache || Math.abs(l.x - J.x) > 2.4 || Math.abs(l.z - J.z) > 2.4) continue; const d = Math.hypot(l.x + Math.sin(l.cap) * .7 - J.x, l.z + Math.cos(l.cap) * .7 - J.z); if (d < bd && Math.abs(lieuE(l.cle).seuil - J.y) < 2.6) { bd = d; b = l; } }
     if (!b) for (const l of L) for (const s of l.sorties || []) { const d = Math.hypot(s.x - J.x, s.z - J.z); if (d < bd) { bd = d; b = l; b.parB = true; } } if (!b) return null; const ferme = fermes.get(b.cle); porte.d = bd; porte.texte = ferme ? ferme : `${ENTRE[b.genre] || 'Entrer'} : ${b.nom}`; porte.priorite = b.genre === 'traboule' ? 1 : 0; const parB = b.parB; delete b.parB; porte.action = () => { if (ferme) { jeu.ui.toast(ferme); return; } entre(b.cle, { par: parB ? 'porte_b' : 'porte' }); }; return porte;
   }), jeu.invites.ajoute((J) => {
     if (!courant || !J.pied || jeu.partie?.sansSortie) return null; const e = etat.get(courant), [X, Y] = e.F.local(J.x, J.z), Z = J.y - e.F.y; for (const nom of ['porte', 'porte_b', 'sortie_secours']) { const p = e.plan.points[nom]; if (!p || Math.abs(p[2] - Z) > 1.5) continue; const d = Math.hypot(p[0] - X, p[1] - Y); if (d < 1.15) { sortie.d = d + .2; sortie.texte = nom === 'porte' ? 'Sortir' : nom === 'porte_b' ? 'Sortir de l’autre côté' : 'Sortie de secours'; sortie.action = () => sort({ par: nom }); return sortie; } } return null;
@@ -103,10 +106,10 @@ export async function creer(jeu) {
     monde: (c, p) => lieuE(c).F.monde(p[0], p[1], p[2]), cadrages: (c) => { const e = lieuE(c); if (!e) return null; if (e.plan.cadrages) return e.plan.cadrages; const s = e.plan.sols[0], h = Math.min(1.7, e.plan.H * .55); return { 0: { de: [s[1] - .5, s[2] + .6, s[4] + h], vers: [s[0] + 1, s[3] - 1, s[4] + 1], fov: 72 }, 1: { de: [s[0] + .5, s[3] - .5, s[4] + h], vers: [s[1] - 1, s[2] + 1, s[4] + .9], fov: 72 } }; },
     maj(dt) {
       peuple.maj(dt, courant && etat.get(courant)); if (courant) etat.get(courant).dessin?.maj?.(dt, (nom) => chute(etat.get(courant), nom)); if ((t -= dt) > 0) return; t = .5; if (courant) { const e = etat.get(courant); if (affiche && (!jeu.R.dedans || e.dessin?.regle)) allume(e, .5); if (!e.salle.dans(J.x, J.z, J.y) && !enCours && !jeu.libre) { const v = pt(courant, 'dedans'); if (Math.hypot(J.x - v.x, J.z - v.z) > 60) { range(); bus.emet('quitte', { interieur: e.cle, genre: e.l.genre, par: 'tp' }); } else place(v); } return; }
-      for (const l of L) { const d = Math.hypot(l.x - J.x, l.z - J.z), e = etat.get(l.cle); if (d < 55 && index[l.cle] && !e?.dessin && !e?.attend) { prepare(l.cle); break; } if (d > 140 && e?.dessin && jeu.temps - (e.vu || 0) > 20) libere(e); }
+      for (const l of L) { const d = Math.hypot(l.x - J.x, l.z - J.z), e = etat.get(l.cle); if (l.porte && affiche) { if (d < 190 && !portails.has(l.cle)) { const m = portail(ctx, l.porte); m.position.set(l.x, W.h(l.x + Math.sin(l.cap) * .4, l.z + Math.cos(l.cap) * .4), l.z); m.rotation.y = l.cap; R.scene.add(m); portails.set(l.cle, m); } else if (d > 260 && portails.has(l.cle)) { const m = portails.get(l.cle); R.scene.remove(m); m.geometry.dispose(); portails.delete(l.cle); } } if (d < (index[l.cle] ? 55 : 32) && !l.cache && affiche && !e?.dessin && !e?.attend) { prepare(l.cle); break; } if (d > 140 && e?.dessin && jeu.temps - (e.vu || 0) > 20) libere(e); }
     },
     sauve: () => ({ courant, fermes: [...fermes] }), charge(o) { for (const [c, x] of o.fermes || []) fermes.set(c, x); if (o.courant && par.has(o.courant)) bus.on('pret', () => entre(o.courant, { fondu: false })); },
-    dispose() { for (const f of fins) f(); for (const f of F) f(); if (courant) range(); for (const e of etat.values()) libere(e); },
+    dispose() { for (const f of fins) f(); for (const f of F) f(); if (courant) range(); for (const e of etat.values()) libere(e); for (const m of portails.values()) { R.scene.remove(m); m.geometry.dispose(); } },
   };
   jeu.interieurs = I; return I;
 }

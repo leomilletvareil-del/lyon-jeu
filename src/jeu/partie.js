@@ -9,6 +9,7 @@ const VOULUS = ['Place Bellecour', 'Place des Terreaux', 'Place des Jacobins', '
 const muet = new Proxy({}, { get: () => () => {} });
 const t4 = [0, 0, 0, 0];
 
+const SAUTS = [40, 26, 17, 11, 7, 4, 2];
 export class Partie {
   constructor({ W, J, police, circulation, save, ecrit = () => {}, ui = muet, son = null, ui3d = null, monte = {} }) {
     Object.assign(this, { W, J, police, circulation, save, ecrit, ui, son, ui3d, monte }); this.jeu = null; this.m = null; this.reprise = null; this.cible = null; this.route = null; this.gps = W.gps; this.repere = null; this.tRoute = 0; this.tOffre = 40; this.offre = null; this.vMax = null; this.repos = 0; this.tDer = 0; this.repStyle = 0; this.pres = new Map(); this.tLieu = 0; this.garageVu = null; this.vehicule = null; this.boostGagne = 0; this.stats = save.stats || (save.stats = { km: 0, pied: 0, temps: 0, chocs: 0 });
@@ -30,10 +31,10 @@ export class Partie {
   accroche(x, z, pied = false) {
     const f = pied ? (e) => e.t >= 3 && !e.b : (e) => this.bonE(e), q = this.W.reseau.proche(x, z, 90, f) || this.W.reseau.proche(x, z, 400, f); if (!q) return { x, z, cap: 0 }; const e = q.e, s = borne(q.s, Math.min(6, e.len / 2), Math.max(e.len - 6, e.len / 2)); pointSur(e.pts, e.cum, s, t4); return { x: t4[0], z: t4[1], cap: Math.atan2(t4[2], t4[3]), rue: e.name };
   }
-  /** debout sur le trottoir, près d'une adresse, tourné vers la rue : réveil à l'hôpital, sortie du poste */
+  /** debout sur le trottoir, près d'une adresse, le regard dans l'axe de la rue : réveil à l'hôpital, sortie du poste */
   trottoir(x, z) {
     const W = this.W, f = (e) => e.t >= 3 && e.t <= 9 && !e.b && e.len > 8, q = W.reseau.proche(x, z, 90, f) || W.reseau.proche(x, z, 400, f); if (!q) return { x, z, cap: 0 }; pointSur(q.e.pts, q.e.cum, borne(q.s, Math.min(4, q.e.len / 2), Math.max(q.e.len - 4, q.e.len / 2)), t4); const [a, b, dx, dz] = t4, cote = (x - a) * dz - (z - b) * dx < 0 ? -1 : 1;
-    for (const s of [cote, -cote]) for (const m of [1.5, 0.9, 2.4]) { const l = (q.e.width / 2 + m) * s, u = a + dz * l, v = b - dx * l; if (!W.batimentA(u, v) && !W.surEau(u, v) && W.murs.rayon(a, b, u, v) >= 1) return { x: u, z: v, cap: Math.atan2(-dz * s, dx * s), rue: q.e.name }; } return { x: a, z: b, cap: Math.atan2(dx, dz), rue: q.e.name };
+    for (const s of [cote, -cote]) for (const m of [1.5, 0.9, 2.4]) { const l = (q.e.width / 2 + m) * s, u = a + dz * l, v = b - dx * l; if (!W.batimentA(u, v) && !W.surEau(u, v) && W.murs.rayon(a, b, u, v) >= 1) { const vue = (k) => W.murs.rayon(u, v, u + dx * k * 40, v + dz * k * 40) + 3 * W.murs.rayon(u, v, u - dx * k * 7, v - dz * k * 7), k = vue(1) >= vue(-1) ? 1 : -1; return { x: u, z: v, cap: Math.atan2(dx * k, dz * k), rue: q.e.name }; } } return { x: a, z: b, cap: Math.atan2(dx, dz), rue: q.e.name };
   }
   /** trottoir devant une adresse : { x, z, ok } */
   devant(x, z) { const q = this.W.reseau.proche(x, z, 30, (e) => e.t >= 3 && !e.b); if (!q) return { x, z, ok: false }; pointSur(q.e.pts, q.e.cum, q.s, t4); let dx = x - t4[0], dz = z - t4[1]; const d = Math.hypot(dx, dz) || 1; dx /= d; dz /= d; const l = this.W.murs.rayon(t4[0], t4[1], t4[0] + dx * d, t4[1] + dz * d) * d; const r = Math.max(0, Math.min(l - 0.9, d)); return { x: t4[0] + dx * r, z: t4[1] + dz * r, ok: d < 28 }; }
@@ -51,11 +52,18 @@ export class Partie {
   // ---------- objectif et GPS
   but(pt, o = {}) { this.cible = pt; this.optBut = o; this.route = null; this.tRoute = 0; this.modeGps = null; this.ui3d?.balise(pt, o); if (!pt) this.gps.a = false; }
   marque(x, z) { if (x === null) { this.repere = null; this.ui.repere?.(null); if (!this.m) this.but(null); return; } this.repere = { x, z }; this.ui.repere?.(this.repere); if (!this.cible) { this.tRoute = 0; this.modeGps = null; } }
+  /** à pied, on coupe : les cent vingt premiers mètres perdent leurs coudes partout où la ligne droite est libre (ni mur, ni eau, ni marche plus haute qu'un escalier) */
+  raccourcis(r) {
+    const p = r.pts, n = p.length / 2, W = this.W, o = [p[0], p[1]]; let i = 0, fait = 0, len = 0;
+    const libre = (a, b) => { const x = p[a * 2], z = p[a * 2 + 1], dx = p[b * 2] - x, dz = p[b * 2 + 1] - z, L = Math.hypot(dx, dz); if (L > 90 || W.murs.rayon(x, z, x + dx, z + dz) < 1) return false; let y = W.h(x, z); for (let s = 2; s < L; s += 2) { const u = x + (dx * s) / L, v = z + (dz * s) / L, h = W.h(u, v); if (Math.abs(h - y) > 1.2 || W.surEau(u, v)) return false; y = h; } return true; };
+    while (i < n - 1) { let j = i + 1; if (fait < 120) for (const k of SAUTS) if (i + k < n + 6 && libre(i, Math.min(n - 1, i + k))) { j = Math.min(n - 1, i + k); break; } fait += Math.hypot(p[j * 2] - p[i * 2], p[j * 2 + 1] - p[i * 2 + 1]); o.push(p[j * 2], p[j * 2 + 1]); i = j; }
+    for (let k = 2; k < o.length; k += 2) len += Math.hypot(o[k] - o[k - 2], o[k + 1] - o[k - 1]); return { ...r, pts: o, len, virages: [] };
+  }
   /** la cible ou le repère suivi par le GPS */
   suitRoute(dt) {
     const c = this.cible || this.repere, J = this.J; if (!c) { this.route = null; return; } this.tRoute -= dt; const mode = J.pied && Math.hypot(c.x - J.x, c.z - J.z) < 900 ? 'pied' : 'voiture';
     if (this.modeGps !== mode || this.bx !== c.x || this.bz !== c.z) { this.modeGps = mode; this.bx = c.x; this.bz = c.z; this.tRoute = 0; this.g = null; if (mode === 'pied') { const g = this.W.gpsPied; if (g && g.vise(c.x, c.z, 'pied') && g.route(J.x, J.z)) this.g = g; } if (!this.g) { this.g = this.gps; this.gps.vise(c.x, c.z, mode); } }
-    if (this.tRoute <= 0) { this.tRoute = 0.5; if (this.g === this.gps && (this.gps.tx !== c.x || this.gps.tz !== c.z || !this.gps.a)) this.gps.vise(c.x, c.z, mode); const r = this.g.route(J.x, J.z, J.pied ? null : J.cap, 2.5); if (this.g.pendante) this.tRoute = 0; /* longue distance : la suite à la prochaine image */ else this.route = r; }
+    if (this.tRoute <= 0) { this.tRoute = 0.5; if (this.g === this.gps && (this.gps.tx !== c.x || this.gps.tz !== c.z || !this.gps.a)) this.gps.vise(c.x, c.z, mode); const r = this.g.route(J.x, J.z, J.pied ? null : J.cap, 2.5); if (this.g.pendante) this.tRoute = 0; /* longue distance : la suite à la prochaine image */ else this.route = r && mode === 'pied' ? this.raccourcis(r) : r; }
     if (!this.cible && this.repere && Math.hypot(c.x - this.J.x, c.z - this.J.z) < 18) { this.marque(null); this.ui.toast('Tu es arrivé à ton repère.'); }
   }
 
@@ -82,7 +90,7 @@ export class Partie {
   termine(r) {
     const m = this.m; if (!m) return; if (r?.recommence) { this.m = null; m.range(false); this.lance(m.def.id, m.arg0, { journal: [], point: null }); return; }
     this.m = null; m.range(!!r?.ok); this.but(null); this.ui3d?.passager(null); this.fige(0); this.tOffre = 55; if (m.fuite && (!r || !r.ok)) { this.police.calme(); } this.ui.mission(null); this.jeu?.bus.emet('mission', { id: m.def.id, etat: !r ? 'abandon' : r.ok ? 'reussite' : 'echec', gain: r?.gain || 0 }); if (!r) return; const s = this.save;
-    if (r.ok) { const g = r.gain || 0; s.money += g; s.runs++; s.done[m.type] = (s.done[m.type] || 0) + 1; if (m.def.id !== m.type) s.done[m.def.id] = (s.done[m.def.id] || 0) + 1; this.ecrit(); if (g) { this.ui.argent(s.money, g); this.jeu?.bus.emet('argent', { delta: g, total: s.money, raison: m.def.titre }); } this.ui.banniere('Mission réussie', r.texte || m.def.titre, g); this.son?.('reussite'); return; }
+    if (r.ok) { const g = r.gain || 0; s.money += g; s.runs++; s.done[m.type] = (s.done[m.type] || 0) + 1; if (m.def.id !== m.type) s.done[m.def.id] = (s.done[m.def.id] || 0) + 1; this.ecrit(); if (g) { this.ui.argent(s.money, g); this.jeu?.bus.emet('argent', { delta: g, total: s.money, raison: m.def.titre }); } if (r.banniere !== false) { this.ui.banniere('Mission réussie', r.texte || m.def.titre, g); this.son?.('reussite'); } return; }
     this.dernier = m.def.id; this.ui.banniere('Mission échouée', r.texte, null); this.son?.('echec'); if (r.definitif || !(m.dernierPoint || ['histoire', 'annexe'].includes(m.def.genre))) return; const p = m.dernierPoint, id = m.def.id; this.relance = { id, arg: m.arg0, p, t: 3.2 };
   }
   /** propose de reprendre après un échec, une fois le joueur de nouveau debout */

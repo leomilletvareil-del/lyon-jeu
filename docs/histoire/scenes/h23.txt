@@ -1,0 +1,96 @@
+@ h23 « Tenir la porte » — Dimanche 29 novembre, 1 h 30. De la chambre au passage Thiaffait. Zef, Fine, Monsieur Léon.
+
+== leon | Il entre par l'autre porte, la casquette de travers, une main sur les côtes. Il ne regarde pas les patères. Il les connaît.
+1 leon : Monsieur Joseph. Mademoiselle Joséphine. Excusez l'heure.
+2 fine (elle ne baisse pas son arme) : Vous êtes le seul à connaître l'adresse.
+3 leon : Oui, mademoiselle. Ce soir, nous sommes treize.
+4 leon : Ils sont douze derrière vous. J'ai compté les pas. C'est le régisseur qui a donné la liste.
+5 zef : Aimé ?
+6 fine : …Le triangle.
+7 leon : Il pleurait. Ça ne change pas le courrier.
+8 fine : J'ai cru que c'était vous.
+9 leon (remet sa casquette droite) : On soupçonne toujours le facteur. C'est lui qui a la lettre à la main.
+10 zef : On sort par où ?
+11 leon : Par où je suis entré. Trois portes. Une porte, ça ne se ferme pas à clé sur des gens pareils. Ça se tient.
+
+== un [route] | Première porte. Zef tient. De l'autre côté, on cogne, sans colère, comme on travaille.
+12 crepi (derrière la porte, calme) : Ça tient.
+13 leon (il range les trois écharpes dans sa sacoche) : Rouge, grise, jaune. Dans l'ordre.
+14 fine : Vous saviez, pour la troisième.
+15 leon : Je ne dis rien, mademoiselle. Je transmets.
+16 zef (l'épaule contre le bois) : On pourrait transmettre plus vite ?
+17 leon : J'ai fait trente ans d'escaliers sans rampe. On va y arriver.
+
+== lache_un | Elle est à l'autre porte.
+18 fine : Zef ! Maintenant !
+
+== deux_tiens [route] | Deuxième porte. Zef tient encore. Fine tire par l'entrebâillement.
+19 leon : Votre père disait : une porte, ça se ferme comme on borde quelqu'un.
+20 zef : Il bordait fort ?
+21 leon : Il bordait trois fois.
+22 fine (recharge) : Encore quatre. Trois.
+
+== deux_couvre [route] | Deuxième porte. Fine tient. Zef couvre.
+23 fine : Je tiens. Je préfère que ce soit toi qui fasses du bruit.
+24 leon (à Fine, l'épaule à côté de la sienne) : Vous poussez avec le bras, mademoiselle. Poussez avec les pieds. C'est comme les recommandés.
+
+== couloir [route] | Le long couloir. Zef ouvre, Léon au milieu, Fine derrière. On marche vite. Il ne peut plus courir.
+25 leon : Le 54, ils ont eu un garçon. La dame du 12 bis est partie chez sa sœur. J'aurais dû faire suivre.
+26 zef : Vous nous raconterez ça chez ma mère.
+27 leon : Avec plaisir, monsieur Joseph.
+28 leon (il s'est arrêté pour souffler ; il regarde sa main) : Ce n'est rien. C'est de la peinture.
+29 fine (elle a vu) : …Oui.
+
+== trois [route] | Dernière porte. Le pêne est cassé. Zef pousse. Le bois plie.
+30 zef : Elle ferme pas !
+31 leon : Elle n'a jamais fermé. C'est un modèle de 1911. Il faut quelqu'un.
+32 crepi (tout près, de l'autre côté) : Ça tient plus.
+
+== main | La main de Léon se pose sur celle de Zef, à plat, sur le bois.
+33 leon : Allez. J'y tiens.
+34 zef : Non.
+35 leon (il lui met sa casquette dans les mains) : Vous êtes en retard depuis trente-trois ans, monsieur Joseph. Pour une fois, soyez à l'heure.
+36 fine (dans l'escalier, la sacoche contre elle) : Zef.
+
+== lache [variantes] | Il ne lâche pas.
+37 leon : Lâchez, mon petit.
+38 leon : J'ai fini ma tournée. Pas vous.
+39 leon : Elle ne va pas se tenir toute seule.
+40 fine : Zef. S'il te plaît.
+
+== derriere | En haut de l'escalier, une trappe, fermée. On entend mal. Une voix, essoufflée, presque gaie.
+41 leon (à travers le bois) : La troisième… elle a jamais voulu ouvrir sa lettre…
+42 fine : Elle ?
+43 zef (il cogne) : LÉON ! OUVREZ !
+44 leon : Personne l'a poussé, mon petit. Personne.
+45 fine (un coup sourd, puis un autre ; puis plus rien, pas même les pas) : …Zef. Arrête.
+
+== marche | Un escalier, une cave, une cour. Il fait encore nuit. Ils sont dehors, et ils ne savent pas comment.
+46 zef : Qu'est-ce qu'il a dit ?
+47 fine : « Elle. »
+48 zef : Elle quoi ?
+49 fine : …Rien. Marche.
+
+== casquette | Passage Thiaffait, cinq heures. Sur la rampe, une casquette. Un homme arrive, à pied, en poussant son vélo. Puis un autre. Ils ont tous une sacoche.
+50 mado (en tablier, les bras croisés sur le froid) : Je lui ai dit pendant trente ans de s'asseoir.
+51 passant~Un facteur (il a gardé sa casquette à la main) : Il m'a appris le quartier. Il disait : les noms changent. Les gens, non.
+52 passante~Une factrice : Il m'a dit de ne jamais courir après un chien.
+53 mado : …Entrez. Y a du café. Entrez tous.
+
+== sacoche | Tout le monde est entré. Restent Zef, Fine, la rampe, et la sacoche de Léon.
+54 fine : Elle est pleine.
+55 zef : De quoi ?
+56 fine (des enveloppes, des dizaines, jaunies ; une seule écriture sur les étiquettes) : « Inconnu à l'adresse. À représenter. »
+57 zef : Depuis quand ?
+58 fine : 1986, celle-ci.
+59 zef (il prend la bandoulière, la passe sur son épaule, règle la boucle) : On est juste en retard.
+
+== echec_porte [variantes] | Le bois a cédé d'un coup.
+60 leon : Ce n'est rien, monsieur Joseph. J'en ai vu céder de plus belles.
+61 fine : La porte, Zef ! La porte…
+
+== echec_leon | Il s'est assis par terre, le dos au mur, comme on attend un bus.
+62 leon : Je m'assieds. Juste un étage.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+63 basile : Le secrétaire ne dresse pas de procès-verbal.

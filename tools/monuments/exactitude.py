@@ -4,6 +4,7 @@ import sys, os, json, pickle, numpy as np
 ICI = os.path.dirname(os.path.abspath(__file__)); JEU = os.path.abspath(os.path.join(ICI, '../..')); sys.path.insert(0, ICI); sys.path.insert(0, os.path.join(JEU, 'tools/laser'))
 from maquette import triangule, charge
 from liste import *
+import redresse
 from dalles import fenetre, RIEN
 
 
@@ -21,7 +22,7 @@ def hauteurs(T, x0, z0, n, pas=.5):
 
 
 def mesure(cle):
-    v = {**BATIMENTS, **OBJETS}[cle]; T = [r[0] for s in charge(REM + v[1] + '.pkl') if s['t'] != 'G' for r in [triangule([np.asarray(q, float) - (0, 168, 0) for q in s['rings']])] if r is not None]; T = np.concatenate(T); lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0)
+    v = {**BATIMENTS, **OBJETS}[cle]; T = [r[0] for s in charge(REM + v[1] + '.pkl') if s['t'] != 'G' for r in [triangule([np.asarray(q, float) - (0, 168, 0) for q in s['rings']])] if r is not None]; T = np.concatenate(T); f = redresse.TOUT.get(cle); T = f(T.reshape(-1, 3)).reshape(-1, 3, 3) if f else T; lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0)
     x0, z0 = int(np.floor(lo[0] / 4) * 4) - 4, int(np.floor(lo[2] / 4) * 4) - 4; cote = int(np.ceil((max(hi[0] - x0, hi[2] - z0) + 4) / 4) * 4); L = fenetre(x0, z0, cote, ('bati',))
     if L is None: return None
     B = L['bati'].astype(float); B[B < -32000] = np.nan; B = B * ECH; n = cote * 2 + 1; H = hauteurs(T, x0, z0, n); m = H > lo[1] + 2.5; best = None

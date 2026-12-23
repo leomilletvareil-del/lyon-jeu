@@ -89,12 +89,13 @@ float hauteurV( vec2 q ) { return texture( lyVouteT, lyVouteUv( q ) ).x; }
 vec4 rueV( vec3 p, vec3 r ) {
   if ( lyVouteP.w < .5 || r.y > .95 ) return vec4( 0. ); float h = max( length( r.xz ), .04 ), s = r.y / h, t = 1.5, dt = 1.25, a = 0., th = 0.; vec2 d = r.xz / h; float y0 = lySolY;
   for ( int i = 0; i < 12; i ++ ) { t += dt; float y = p.y + s * t; if ( y > y0 + 48. || y < y0 - 1. ) break; float H = hauteurV( p.xz + d * t ), k = smoothstep( -.5, 1.1, H - y ) * step( y0 + 3.2, H ); if ( k > a ) { a = k; if ( k > .5 ) { th = t; break; } } dt *= 1.25; }
-  if ( a < .02 ) return vec4( 0. ); if ( th > 0. ) { float lo = th - dt, hi = th; for ( int i = 0; i < 4; i ++ ) { float m = ( lo + hi ) * .5; if ( hauteurV( p.xz + d * m ) > p.y + s * m ) hi = m; else lo = m; } th = hi; a = 1.; } else th = t;
+  if ( a < .02 ) return vec4( 0. ); if ( th > 0. ) { float lo = th - dt, hi = th; for ( int i = 0; i < 6; i ++ ) { float m = ( lo + hi ) * .5; if ( hauteurV( p.xz + d * m ) > p.y + s * m ) hi = m; else lo = m; } th = hi; a = 1.; } else th = t;
   vec2 q = p.xz + d * th; float y = p.y + s * th - y0; vec2 g = vec2( hauteurV( q + vec2( 1.3, 0. ) ) - hauteurV( q - vec2( 1.3, 0. ) ), hauteurV( q + vec2( 0., 1.3 ) ) - hauteurV( q - vec2( 0., 1.3 ) ) ), n = dot( g, g ) > .5 ? -normalize( g ) : -d;
   float u = dot( q, vec2( -n.y, n.x ) ); vec2 b = floor( q / 14. ); vec4 br = texture( lyBruit, b * .137 + .21 ); vec3 mur = mix( vec3( .92, .97, 1.03 ), vec3( 1.14, 1., .80 ), br.g ) * ( .62 + .75 * br.r );
-  vec2 e = vec2( u / 2.9, y / 3.35 ), f = abs( fract( e ) - .5 ), w = clamp( fwidth( e ) * 1.2, .015, .4 ); if ( w.x > .39 ) w = vec2( .4 ); float fe = ( 1. - smoothstep( .17 - w.x, .17 + w.x, f.x ) ) * ( 1. - smoothstep( .31 - w.y, .31 + w.y, f.y ) ) * step( 3.7, y );
+  vec2 e = vec2( u / 2.9, y / 3.35 ), de = fwidth( e ), f = abs( fract( e ) - .5 ), w = clamp( de * 1.2, .015, .4 ); float net = 1. - smoothstep( .16, .42, max( de.x, de.y ) ); // fenêtres plus fines qu'un point : on n'en garde que la moyenne
+  float fe = mix( .21, ( 1. - smoothstep( .17 - w.x, .17 + w.x, f.x ) ) * ( 1. - smoothstep( .31 - w.y, .31 + w.y, f.y ) ), net ) * step( 3.7, y );
   vec3 so = normalize( vec3( lySoleilDir.x, .001, lySoleilDir.z ) ), c = ( lyRebond * 1.05 + lyRebondDir * 1.9 * max( 0., dot( n, so.xz ) ) ) * mur * ( 1. - .72 * fe ); if ( y < 3.7 ) c *= .5;
-  float al = texture( lyBruit, floor( e ) * .0713 + b * .31 ).b; c += lyTemps.y * vec3( 1., .70, .36 ) * ( fe * step( .56, al ) * .42 + ( y < 3. ? step( .45, br.b ) * .55 * step( .16, f.x ) : 0. ) ); return vec4( c, a );
+  float al = texture( lyBruit, floor( e ) * .0713 + b * .31 ).b; c += lyTemps.y * vec3( 1., .70, .36 ) * ( fe * mix( .44, step( .56, al ), net ) * .42 + ( y < 3. ? step( .45, br.b ) * .55 * step( .16, f.x ) : 0. ) ); return vec4( c, a );
 }
 `;
 export const FRAGMENT = (rue) => defs + LECTURE + /* glsl */`

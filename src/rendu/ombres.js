@@ -61,7 +61,7 @@ export function creerOmbres(renderer, niveau, U, inverse) {
   const pourLaVille = (scene) => { const rend = []; for (const g of scene.children) if (g.name !== 'ciel') g.traverseVisible((o) => { if (!o.isMesh) return; if (o.parent?.name === 'sol lointain') { if (!o.castShadow) { o.castShadow = true; o.matrixWorld.elements[13] -= 4; rend.push(() => { o.castShadow = false; o.matrixWorld.elements[13] += 4; }); } } else if (o.castShadow && !o.frustumCulled && (o.isBatchedMesh || o.isInstancedMesh)) { const b = o.geometry; if (!b.boundingSphere) b.computeBoundingSphere(); if (b.boundingSphere.radius < 7 && !/monument|immeuble|facade/.test(o.name)) { o.castShadow = false; rend.push(() => { o.castShadow = true; }); } } }); return () => { for (const f of rend) f(); }; };
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.render = (lumieres, scene, camera) => {
-    if (O.actif && O.force > .01) for (const k of O.liste) { O.marque?.(k.ville ? 'ombres ville' : 'ombres'); const fin = k.ville ? pourLaVille(scene) : null; atlas.scissor.set(k.vp.x * cote, k.vp.y * cote, cote, cote); dessine([k.lum], scene, camera); fin?.(); }
+    if (O.actif && O.force > .01 && O.liste.length) { const L = O.liste; O.liste = []; for (const k of L) { O.marque?.(k.ville ? 'ombres ville' : 'ombres'); const fin = k.ville ? pourLaVille(scene) : null; atlas.scissor.set(k.vp.x * cote, k.vp.y * cote, cote, cote); dessine([k.lum], scene, camera); fin?.(); } }   // une seule fois par image : la passe des particules rappelle cette fonction et les redessinerait à vide
     if (O.actif) O.marque?.('scène');
     dessine(lumieres, scene, camera);
   };

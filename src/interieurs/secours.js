@@ -1,6 +1,6 @@
 // Pièce simple d'un lieu pas encore fabriqué : murs, sols, meubles et rayons garnis tirés du plan, lumière calculée au chargement (lampes avec ombres, recoins assombris).
 import * as THREE from 'three';
-import { eclairePar } from './dessin.js';
+import { eclairePar, auDehors } from './dessin.js';
 import { DECORS } from './decors.js';
 const c3 = (h) => new THREE.Color(h), D = Math.PI / 180;
 /** matière du plan -> [couche de la bibliothèque, teinte sRGB] */
@@ -11,6 +11,11 @@ const M = {
 };
 const MOBILE = /^(porte_|grille)/;
 const PRODUITS = [0xc8372d, 0xe8a72f, 0x2f6e8a, 0xf2ead8, 0x4f8a4a, 0x7a3e86, 0xe06a3c, 0x23303a, 0xd9c9a4, 0xb8b4a8], HABITS = [0x2b3442, 0x7a2d2a, 0xc9b58f, 0x46594a, 0x1d1d20, 0xb9b6ae, 0x86603c, 0x5a6f8c];
+/** noms des couches de la bibliothèque, dans l'ordre de LUMIÈRE (repris du moteur quand il est là) */
+export const NOMS = 'pierre_doree pierre_grise enduit enduit_vieux beton brique moellon tuile_canal tuile_plate ardoise zinc toit_bitume bois bois_peint metal metal_peint fonte asphalte asphalte_use trottoir dalle_granit pave pave_vieux bordure gore_rouge herbe terre gravier tissu plastique marbre quai pierre_doree_assise pierre_grise_assise'.split(' ');
+export const graineDe = (cle) => cle.length * 977 + cle.charCodeAt(0);
+/** empreinte des formes : la lumière calculée d'avance ne sert que si rien n'a bougé depuis */
+export function empreinte(G) { let h = 2166136261; for (const g of G) { h = Math.imul(h ^ g.P.length, 16777619); for (let i = 0; i < g.P.length; i += 7) h = Math.imul(h ^ Math.round(g.P[i] * 8 + .37), 16777619); } return h >>> 0; }
 function hasard(g) { let s = g >>> 0; return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 /** maillage dans le repère du lieu : { P, N, U, C, A, I } */
 export function maille(plan, noms, graine = 1) {
@@ -61,7 +66,7 @@ export function maille(plan, noms, graine = 1) {
   if (plan.decor && DECORS[plan.decor]) { // grand décor : formes libres, et morceaux qui peuvent bouger
     const quatre = (a, b, c, d, m, teinte = null) => { const [couche, tc] = M[m] || M.platre, e = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], f = [d[0] - a[0], d[1] - a[1], d[2] - a[2]]; let n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; const l = Math.hypot(...n) || 1, k = Math.max(0, noms.indexOf(couche)), b0 = P.length / 3, le = Math.hypot(...e), lf = Math.hypot(...f); n = n.map((v) => v / l); col.copy(c3(teinte ?? tc)); for (const [q, u, v] of [[a, 0, 0], [b, le, 0], [c, le, lf], [d, 0, lf]]) { P.push(...q); N.push(...n); U.push(u + a[1] * .7, v + a[2] * .5); C.push(col.r, col.g, col.b); A.push(k); } I.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3); };
     const poutre = (p, q, e, m, teinte) => { const d = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], l = Math.hypot(...d), h = Math.abs(d[2]) > .95 * l ? [1, 0, 0] : [0, 0, 1]; let a = [d[1] * h[2] - d[2] * h[1], d[2] * h[0] - d[0] * h[2], d[0] * h[1] - d[1] * h[0]]; const la = Math.hypot(...a); a = a.map((v) => v / la * e); let b = [a[1] * d[2] - a[2] * d[1], a[2] * d[0] - a[0] * d[2], a[0] * d[1] - a[1] * d[0]]; b = b.map((v) => v / l); const K = (o, s, t) => [o[0] + a[0] * s + b[0] * t, o[1] + a[1] * s + b[1] * t, o[2] + a[2] * s + b[2] * t], S = [[-1, -1], [1, -1], [1, 1], [-1, 1]]; for (let i = 0; i < 4; i++) { const [s, t] = S[i], [u, v] = S[(i + 1) % 4]; quatre(K(p, s, t), K(q, s, t), K(q, u, v), K(p, u, v), m, teinte); } };
-    const lueur = (o, a, b) => { const b0 = P.length / 3; quad(o, a, b, 'email', 9, 0xffffff); for (let i = b0; i < P.length / 3; i++) A[i] = -1; };
+    const lueur = (o, a, b, douce = false) => { const b0 = P.length / 3; quad(o, a, b, 'email', 9, 0xffffff); for (let i = b0; i < P.length / 3; i++) A[i] = douce ? -2 : -1; }; // lampe, ou fenêtre éclairée
     DECORS[plan.decor]({ quad, boite, poutre, quatre, lueur, mobile, r }, plan);
   }
   return { ...paquet(), mobiles };
@@ -71,7 +76,7 @@ export function cuisson(g, plan, salle, F) {
   const n = g.P.length / 3, L = new Uint8Array(n * 3), am = plan.ambiance, co = am.couleur, k0 = am.lumiere, dirs = []; for (let i = 0; i < 9; i++) { const u = (i + .5) / 9, a = i * 2.39996, r = Math.sqrt(u); dirs.push([r * Math.cos(a), r * Math.sin(a), Math.sqrt(1 - u)]); }
   const la = plan.lampes.map(([x, y, z, f = 3, p = 7, c = null]) => ({ x, y, z, f, p2: p * p, c: c || co })), o = { x: 0, y: 0, z: 0 }, d = { x: 0, y: 0, z: 0 }, vers = (X, Y, Z) => { d.x = X * F.rx - Y * F.nx; d.y = Z; d.z = X * F.rz - Y * F.nz; }, memo = new Map();
   for (let i = 0; i < n; i++) {
-    const X = g.P[i * 3], Y = g.P[i * 3 + 1], Z = g.P[i * 3 + 2], nx = g.N[i * 3], ny = g.N[i * 3 + 1], nz = g.N[i * 3 + 2]; if (g.A[i] < 0) { L[i * 3] = L[i * 3 + 1] = L[i * 3 + 2] = 255; continue; } const cle = Math.round(X * 20) + ',' + Math.round(Y * 20) + ',' + Math.round(Z * 20) + ',' + Math.round(nx * 3) + Math.round(ny * 3) + Math.round(nz * 3); let e = memo.get(cle);
+    const X = g.P[i * 3], Y = g.P[i * 3 + 1], Z = g.P[i * 3 + 2], nx = g.N[i * 3], ny = g.N[i * 3 + 1], nz = g.N[i * 3 + 2]; if (g.A[i] < 0) { L[i * 3] = L[i * 3 + 1] = L[i * 3 + 2] = g.A[i] < -1 ? 253 : 255; continue; } const cle = Math.round(X * 20) + ',' + Math.round(Y * 20) + ',' + Math.round(Z * 20) + ',' + Math.round(nx * 3) + Math.round(ny * 3) + Math.round(nz * 3); let e = memo.get(cle);
     if (!e) {
       const p = F.monde(X + nx * .06, Y + ny * .06, Z + nz * .06); o.x = p.x; o.y = p.y; o.z = p.z; const h = Math.abs(nz) > .9 ? [1, 0, 0] : [0, 0, 1]; let tx = h[1] * nz - h[2] * ny, ty = h[2] * nx - h[0] * nz, tz = h[0] * ny - h[1] * nx; const l = Math.hypot(tx, ty, tz); tx /= l; ty /= l; tz /= l; const bx = ny * tz - nz * ty, by = nz * tx - nx * tz, bz = nx * ty - ny * tx; let ao = 0;
       for (const q of dirs) { vers(tx * q[0] + bx * q[1] + nx * q[2], ty * q[0] + by * q[1] + ny * q[2], tz * q[0] + bz * q[1] + nz * q[2]); const t = salle.rayon(o, d, 2.2); ao += t ? Math.min(1, t.t / 2.2) : 1; } ao /= dirs.length;
@@ -79,7 +84,7 @@ export function cuisson(g, plan, salle, F) {
       for (const q of la) { const ex = q.x - X, ey = q.y - Y, ez = q.z - Z, d2 = ex * ex + ey * ey + ez * ez; if (d2 > q.p2) continue; const dl = Math.sqrt(d2), cs = (ex * nx + ey * ny + ez * nz) / dl; if (cs <= 0) continue; const f0 = 1 - d2 / q.p2, f = (q.f * .16 * cs * f0 * f0) / (d2 * .35 + .5); if (f < .004) continue; vers(ex / dl, ey / dl, ez / dl); const t = salle.rayon(o, d, dl - .12); if (t) continue; e[0] += q.c[0] * f; e[1] += q.c[1] * f; e[2] += q.c[2] * f; }
       memo.set(cle, e);
     }
-    for (let k = 0; k < 3; k++) L[i * 3 + k] = Math.min(255, Math.sqrt(e[k] / 4) * 255 + .5);
+    for (let k = 0; k < 3; k++) L[i * 3 + k] = Math.min(250, Math.sqrt(e[k] / 4) * 255 + .5);
   } return L;
 }
 /** repère du lieu (x droite, y fond, z haut) -> repère three du groupe (x droite, y haut, -z fond) */
@@ -98,14 +103,18 @@ class Pan {
     if (this.t < 0 || this.t >= Math.PI / 2) return false; this.v += 1.5 * 9.81 / this.h * Math.sin(this.t) * dt; this.t = Math.min(Math.PI / 2, this.t + this.v * dt); const k = Math.min(1, Math.max(0, (this.t - .62) / .9)); this.pied.rotation.z = -this.sens * this.t; this.joint.rotation.z = this.sens * k * k * (3 - 2 * k) * 3.02; if (this.t >= Math.PI / 2) { this.ok?.(); return true; } return false;
   }
 }
+/** portail d'un lieu sans immeuble, vu de la rue (l.porte = 'tole' | 'service') */
+export function portail(ctx, quoi) { const g = maille({ H: 3, sols: [], plafonds: [], murs: [], blocs: [], lampes: [], portes: [], decor: 'portail_' + quoi }, ctx.mat.noms, 5), geo = geometrie(g, new Uint8Array(g.P.length)), m = new THREE.Mesh(geo, auDehors(ctx)); m.name = 'portail ' + quoi; m.castShadow = m.receiveShadow = true; return m; }
 /** vantail : pivote sur ses gonds */
 class Battant {
   constructor(m, g, L, mat) { const [x, y] = m.battant; this.pied = new THREE.Group(); this.pied.position.set(x, 0, -y); const a = new THREE.Mesh(geometrie(g, L), mat); a.position.set(-x, 0, y); this.pied.add(a); this.geos = [a.geometry]; this.t = this.but = 0; }
   va(but) { this.but = but; if (this.t === but) return null; return (this.fin = new Promise((ok) => (this.ok = ok))); }
   maj(dt) { if (this.t === this.but) return false; const d = this.but - this.t, p = dt * 2.1; this.t = Math.abs(d) <= p ? this.but : this.t + Math.sign(d) * p; this.pied.rotation.y = this.t; if (this.t === this.but) this.ok?.(); return false; }
 }
-export function dessinSimple(ctx, plan, salle, F, graine) {
-  const g = maille(plan, ctx.mat.noms, graine), mat = eclairePar(ctx, 'bibliotheque'), gr = new THREE.Group(), geos = [geometrie(g, cuisson(g, plan, salle, F))], me = new THREE.Mesh(geos[0], mat); me.name = 'piece simple'; me.castShadow = false; me.receiveShadow = false; gr.add(me); let tri = g.I.length / 3; const mobiles = new Map();
-  for (const m of g.mobiles) { const p = new (m.battant ? Battant : Pan)(m, m.g, cuisson(m.g, plan, salle, F), mat); mobiles.set(m.nom, p); gr.add(p.pied); geos.push(...p.geos); tri += m.g.I.length / 3; }
-  return { groupe: gr, triangles: tri, mobiles, anime(nom, geste) { const p = mobiles.get(nom); return !p ? null : p.tombe ? (geste === 'tombe' ? p.tombe() : null) : p.va(geste === 'ferme' ? 0 : /arrache|casse/.test(geste) ? 2.5 : 1.75); }, maj: mobiles.size ? (dt, chute) => { for (const [nom, p] of mobiles) if (p.maj(dt)) chute?.(nom, p); } : null, dispose() { for (const q of geos) q.dispose(); } };
+/** lumière rangée par tools/interieurs/lumieres.mjs : { meta: { h, n }, l: [octets par morceau] } */
+const range = (lum, G) => { if (!lum || lum.meta.h !== empreinte(G)) return null; return lum.l.map((D, j) => { const n = G[j].P.length / 3, L = new Uint8Array(n * 3); for (let e = 0; e < 3; e++) { let v = 0; for (let i = 0; i < n; i++) L[i * 3 + e] = v = (v + D[e * n + i]) & 255; } return L; }); };
+export function dessinSimple(ctx, plan, salle, F, graine, lum = null) {
+  const g = maille(plan, ctx.mat.noms, graine), pret = range(lum, [g, ...g.mobiles.map((m) => m.g)]), mat = eclairePar(ctx, 'bibliotheque'), gr = new THREE.Group(), geos = [geometrie(g, pret?.[0] || cuisson(g, plan, salle, F))], me = new THREE.Mesh(geos[0], mat); me.name = 'piece simple'; me.castShadow = false; me.receiveShadow = false; gr.add(me); let tri = g.I.length / 3; const mobiles = new Map();
+  for (const [j, m] of g.mobiles.entries()) { const p = new (m.battant ? Battant : Pan)(m, m.g, pret?.[j + 1] || cuisson(m.g, plan, salle, F), mat); mobiles.set(m.nom, p); gr.add(p.pied); geos.push(...p.geos); tri += m.g.I.length / 3; }
+  return { groupe: gr, triangles: tri, mobiles, lumiere: pret ? 'rangée' : 'calculée', anime(nom, geste) { const p = mobiles.get(nom); return !p ? null : p.tombe ? (geste === 'tombe' ? p.tombe() : null) : p.va(geste === 'ferme' ? 0 : /arrache|casse/.test(geste) ? 2.5 : 1.75); }, maj: mobiles.size ? (dt, chute) => { for (const [nom, p] of mobiles) if (p.maj(dt)) chute?.(nom, p); } : null, dispose() { for (const q of geos) q.dispose(); } };
 }

@@ -12,7 +12,7 @@ vec4 livreeV( int l, int motif, vec3 c2, vec3 p, vec3 n, vec3 g, float gr ) {
   if ( l == 0 ) return r;
   if ( l == 1 ) { vec3 bleu = vec3( .006, .03, .30 ), rouge = vec3( .42, .008, .012 ); float ye = g.y > 1.9 ? .40 : .435; r = vec4( bleu, step( ye, h ) * step( h, ye + .065 ) * cote ); r = mix( r, vec4( rouge, 1. ), step( ye - .028, h ) * step( h, ye - .012 ) * cote );
     float t = g.z * .21; r = mix( r, vec4( bleu, 1. ), motV( vec4( 0., .5 + .0625, .5, .0625 ), vec2( ( u + t * .62 ) / t, ( p.y - g.y * ( ye - .135 ) ) / ( t * .20 ) ) ) * cote );
-    if ( n.y > .6 && p.z > g.z * .20 ) r = mix( r, vec4( bleu, 1. ), motV( vec4( 0., .5 + .0625, .5, .0625 ), vec2( ( -p.x + .40 ) / .80, 1. - ( p.z - g.z * .28 ) / .20 ) ) ); return r; }
+    if ( n.y > .6 && p.z > g.z * .20 ) r = mix( r, vec4( bleu, 1. ), motV( vec4( 0., .5 + .0625, .5, .0625 ), vec2( ( p.x + .40 ) / .80, 1. - ( p.z - g.z * .28 ) / .20 ) ) ); return r; }
   if ( l == 4 ) { float y = p.y - g.y * .42; r = vec4( vec3( .02, .10, .30 ), step( y, .10 * sin( u * 1.2 ) + .05 ) * step( .10 * sin( u * 1.2 ) - .04, y ) * cote ); return r; }
   if ( l == 5 ) { vec3 ja = vec3( .72, .80, .02 ), bl = vec3( .01, .06, .42 ); float b = smoothstep( .355, .36, h ) * smoothstep( .455, .45, h ); r = vec4( mix( ja, bl, step( .5, fract( ( u + h * g.y * .8 ) * 1.6 ) ) ), b * cote ); if ( n.z < -.6 ) r = vec4( mix( ja, vec3( .62, .05, .01 ), step( .5, fract( ( abs( p.x ) + p.y ) * 3.2 ) ) ), smoothstep( .16, .17, h ) * smoothstep( .40, .39, h ) );
     float t = g.z * .34; r = mix( r, vec4( bl, 1. ), motV( ${rect('ambulance')}, vec2( ( u + t * .28 ) / t, ( p.y - g.y * .70 ) / ( t * .175 ) ) ) * cote ); return r; }

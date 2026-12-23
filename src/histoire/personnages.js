@@ -22,8 +22,8 @@ export const PERSONNAGES = {
     relations: { mado: 'épouse', helene: 'épouse aussi', colette: 'la première', zef: 'fils', fine: 'fille', jo: 'fille', leon: 'ami de toujours', valfleury: 'ami d’enfance' } }),
 
   // ---------- la famille
-  mado: P('Mado', 'Madeleine Passot, née Berthet', 62, 'patronne de bouchon', '#c4675a', 'female-adult-02', V('f', 62, -2, 1.05, 'rauque, forte, chaude, rire de fumeuse qui a arrêté'), { jouable: 'h25', lieu: 'bouchon', habits: { couleurs: { haut: 0x7a3a34, bas: 0x2b2d33 } }, relations: { zef: 'fils', lucien: 'mari', helene: 'l’autre, puis l’amie' } }),
-  helene: P('Hélène', 'Hélène de Saint-Rambert, dite Passot', 64, 'professeure de piano', '#8f86a8', 'business-female-02', V('f', 64, 1, 0.94, 'claire, haute, ciselée, vieille bourgeoisie, imparfait du subjonctif'), { jouable: 'h25', lieu: 'helene', habits: { manteau: 1, echarpe: 1, couleurs: { manteau: 0x34343c, echarpe: 0x8d8c92, haut: 0x4a3a4e, bas: 0x1d1d22 } }, relations: { fine: 'fille', lucien: 'croyait l’avoir épousé', mado: 'l’autre, puis l’amie' } }),
+  mado: P('Mado', 'Madeleine Passot, née Berthet', 62, 'patronne de bouchon', '#c4675a', 'female-adult-02', V('f', 62, -2, 1.05, 'rauque, forte, chaude, rire de fumeuse qui a arrêté'), { ideal: 'female-agee-02', jouable: 'h25', lieu: 'bouchon', habits: { couleurs: { haut: 0x7a3a34, bas: 0x2b2d33 } }, relations: { zef: 'fils', lucien: 'mari', helene: 'l’autre, puis l’amie' } }),
+  helene: P('Hélène', 'Hélène de Saint-Rambert, dite Passot', 64, 'professeure de piano', '#8f86a8', 'business-female-02', V('f', 64, 1, 0.94, 'claire, haute, ciselée, vieille bourgeoisie, imparfait du subjonctif'), { ideal: 'female-agee-03', jouable: 'h25', lieu: 'helene', habits: { manteau: 1, echarpe: 1, couleurs: { manteau: 0x34343c, echarpe: 0x8d8c92, haut: 0x4a3a4e, bas: 0x1d1d22 } }, relations: { fine: 'fille', lucien: 'croyait l’avoir épousé', mado: 'l’autre, puis l’amie' } }),
   leon: P('Monsieur Léon', 'Léon Fayolle', 74, 'facteur retraité', '#7b86a0', 'business-male-07', V('h', 74, 1, 0.9, 'mince, polie, un peu cassée, vouvoie'), { ideal: 'security-male-01', lieu: 'leon', habits: { sac: 1, manteau: 1, couleurs: { manteau: 0x2f3a4c, haut: 0x4d5a6e, bas: 0x23262d } }, relations: { lucien: 'meilleur ami', jo: 'sait tout d’elle' } }),
   colette: P('Colette', 'Colette Vallon (1961-2007)', 46, 'projectionniste', '#d9b451', 'female-adult-05', V('f', 38, 0, 1, 'rire dans le noir'), { ideal: 'female-party-02', lieu: 'lanterne', habits: { echarpe: 1, couleurs: { echarpe: 0xd0a63c } }, relations: { lucien: 'la première', jo: 'fille' } }),
 
@@ -31,7 +31,7 @@ export const PERSONNAGES = {
   aime: P('Aimé', 'Aimé Vignal', 58, 'régisseur de théâtre', '#9a8c98', 'male-adult-13', V('h', 58, 0, 0.92, 'chuchotée de coulisse, précise, superstitieuse'), { ideal: 'business-male-04', lieu: 'ficelle', habits: { couleurs: { manteau: 0x17181a, bas: 0x17181a } }, relations: { valfleury: 'lui doit son théâtre' } }),
   paulo: P('Paulo', 'Paul Teyssier', 56, 'garagiste', '#6f9a86', 'male-adult-05', V('h', 56, -1, 0.95, 'grasse, hésitante, phrases jamais finies'), { ideal: 'wood-male-01', lieu: 'garage_paulo', habits: { couleurs: { haut: 0x35506b, bas: 0x2c3440 } }, relations: { zef: 'ami' } }),
   ondine: P('Ondine', 'Ondine Perrussel', 27, 'conceptrice d’applications, repentie', '#8fb8b0', 'female-adult-08', V('f', 27, 0, 0.93, 'plate, épuisée, ironie sans intonation'), { ideal: 'female-adult-12', lieu: 'lac', habits: { sacados: 1, couleurs: { manteau: 0x33363d } }, relations: { come: 'ancien patron' } }),
-  grenaille: P('La Mère Grenaille', 'Marguerite Grenaille', 71, 'quincaillière, armurière, cuisinière', '#c98f5a', 'female-adult-09', V('f', 71, -1, 1.04, 'gouailleuse, gourmande, roule les mots en bouche'), { lieu: 'grenaille', habits: { couleurs: { haut: 0x7b6a58, bas: 0x2a2b2e } }, relations: { mado: 'école de cuisine' } }),
+  grenaille: P('La Mère Grenaille', 'Marguerite Grenaille', 71, 'quincaillière, armurière, cuisinière', '#c98f5a', 'female-adult-09', V('f', 71, -1, 1.04, 'gouailleuse, gourmande, roule les mots en bouche'), { ideal: 'female-agee-09', lieu: 'grenaille', habits: { couleurs: { haut: 0x7b6a58, bas: 0x2a2b2e } }, relations: { mado: 'école de cuisine' } }),
   pinchard: P('Maître Pinchard', 'Sauveur Pinchard', 46, 'avocat', '#a06fb0', 'business-male-05', V('h', 46, 0, 1.12, 'plaideur, grand débit, tout est facturé'), { lieu: 'palais', habits: { sac: 1, couleurs: { haut: 0x5b2f6b } } }),
   grandclement: P('Maître Grandclément', 'Edmée Grandclément', 68, 'notaire', '#a8a29a', 'female-adult-13', V('f', 68, 0, 0.9, 'sèche, exacte, subordonnées en cascade'), { lieu: 'notaire', habits: { manteau: 1, longueur: 0.3, couleurs: { manteau: 0x3a3b42 } }, relations: { lucien: 'client de trente ans' } }),
   karim: P('Karim', 'Karim, « Allô la Colline »', 41, 'central des taxis', '#7d97b8', 'male-adult-12', V('h', 41, -1, 0.95, 'radio, velours, bulletins amoureux'), { lieu: 'central', habits: { couleurs: { haut: 0x3a4a5e } }, relations: { zef: 'ne l’a jamais vu' } }),
@@ -50,7 +50,7 @@ export const PERSONNAGES = {
   basile: P('Basile', 'Basile Mermet', 24, 'secrétaire de séance, voleur', '#8fae7c', 'male-adult-06', V('h', 24, 1, 1.08, 'essoufflée, sifflante, contrite'), { camp: 'mutuelle', lieu: 'voraces', habits: { sacados: 1, couleurs: { manteau: 0x33507a } }, relations: { fine: 'terreur et admiration' } }),
   ludivine: P('Ludivine', 'Ludivine, la trésorière', 50, 'trésorière', '#9b7a5a', 'female-adult-04', V('f', 50, -1, 1.1, 'sèche, additionne en parlant'), { camp: 'mutuelle', lieu: 'voraces' }),
   claudius: P('Le Grand Claudius', 'Claudius, dit le Grand', 71, 'géologue amateur', '#8a8f80', 'business-male-07', V('h', 71, -2, 0.82, 'lente, minérale'), { camp: 'mutuelle', lieu: 'gros_caillou', habits: { echarpe: 1 } }),
-  ferlay: P('Madame Ferlay', 'Yvonne Ferlay', 66, 'retraitée', '#b08f7a', 'female-adult-02', V('f', 66, 0, 1.12, 'pressée, pratique'), { camp: 'mutuelle', lieu: 'chardonnet', habits: { manteau: 1 } }),
+  ferlay: P('Madame Ferlay', 'Yvonne Ferlay', 66, 'retraitée', '#b08f7a', 'female-adult-02', V('f', 66, 0, 1.12, 'pressée, pratique'), { ideal: 'female-agee-02', camp: 'mutuelle', lieu: 'chardonnet', habits: { manteau: 1 } }),
 
   // ---------- les Mariniers
   gaston: P('Gaston Ravat', 'Gaston Ravat', 68, 'patron de La Revanche', '#4f8f9a', 'business-male-07', V('h', 68, -3, 0.96, 'tonnerre, fleuve, bon vivant'), { camp: 'mariniers', lieu: 'peniche', habits: { bonnet: 0, manteau: 1, couleurs: { manteau: 0xc9a227, haut: 0x24384f, bas: 0x20242c } }, relations: { loire: 'fille', isere: 'fille', durance: 'fille' } }),
@@ -64,8 +64,8 @@ export const PERSONNAGES = {
   loic: P('Loïc', 'Loïc Pépin', 22, 'stagiaire', '#b5cfa0', 'male-adult-02', V('h', 22, 2, 1.12, 'timide, pressée, bonne volonté'), { camp: 'bienveillance', ideal: 'male-adult-16', lieu: 'tour', habits: { sacados: 1, couleurs: { haut: 0xd8d6cf } } }),
 
   // ---------- l'homme du haut et les siens
-  valfleury: P('Anthelme Valfleury', 'Anthelme Valfleury', 69, 'promoteur, mécène', '#d6c08a', 'male-adult-05', V('h', 69, -1, 0.86, 'ronde, gourmande, lente, savoure les voyelles'), { camp: 'ravaleurs', lieu: 'hangar', habits: { manteau: 1, echarpe: 1, longueur: 0.6, couleurs: { manteau: 0x6e5a44, echarpe: 0xe2dccb } }, relations: { lucien: 'ami d’enfance', leon: 'fils de sa concierge' } }),
-  crepi: P('Le Crépi', 'Blaise Corneloup, dit le Crépi', 44, 'façadier cordiste', '#cfcfca', 'male-adult-12', V('h', 44, -3, 0.85, 'sourde, rare'), { camp: 'ravaleurs', ideal: 'construction-male-02', lieu: 'hangar', habits: { couleurs: { haut: 0xe8e6e0, bas: 0xe8e6e0 } } }),
+  valfleury: P('Anthelme Valfleury', 'Anthelme Valfleury', 69, 'promoteur, mécène', '#d6c08a', 'male-adult-05', V('h', 69, -1, 0.86, 'ronde, gourmande, lente, savoure les voyelles'), { camp: 'ravaleurs', lieu: 'carriere', habits: { manteau: 1, echarpe: 1, longueur: 0.6, couleurs: { manteau: 0x6e5a44, echarpe: 0xe2dccb } }, relations: { lucien: 'ami d’enfance', leon: 'fils de sa concierge' } }),
+  crepi: P('Le Crépi', 'Blaise Corneloup, dit le Crépi', 44, 'façadier cordiste', '#cfcfca', 'male-adult-12', V('h', 44, -3, 0.85, 'sourde, rare'), { camp: 'ravaleurs', ideal: 'construction-male-02', lieu: 'carriere', habits: { couleurs: { haut: 0xe8e6e0, bas: 0xe8e6e0 } } }),
   clappier: P('Florimond Clappier', 'Florimond Clappier', 48, 'adjoint aux Perspectives', '#c4b27a', 'business-male-02', V('h', 48, 0, 1.02, 'tribune, inaugure même en parlant'), { ideal: 'business-male-03', lieu: 'terreaux' }),
 
   // ---------- la Sûreté
@@ -111,3 +111,12 @@ export const ROUE = ['zef', 'fine', 'jo'];
 export function gensDuJeu(corps = () => false) {
   const o = {}; for (const k in PERSONNAGES) { const p = PERSONNAGES[k]; o[k] = { nom: p.nom, couleur: p.couleur, avatar: p.ideal && corps(p.ideal) ? p.ideal : p.avatar, habits: p.habits, voix: k, camp: p.camp === 'joueur' ? 'joueur' : p.camp }; } return o;
 }
+
+/** les gens d'un clan ne s'habillent pas chez le même tailleur : même famille de couleurs, jamais deux fois la même veste */
+const VESTIAIRE = {
+  mutualiste: { manteau: [0x33507a, 0x2b4468, 0x4a6183, 0x55646e, 0x3f4a3a, 0x6b4a34, 0x787d84], haut: [0x2f3b4e, 0x7a2d2a, 0x8a8478, 0x3c4a3f, 0xb9b2a2], bas: [0x3a3d42, 0x2b3442, 0x4a4238], k: { bonnet: 0.4, echarpe: 0.25, sacados: 0.2, manteau: 0.55 } },
+  marinier: { manteau: [0xc9a227, 0xd0ac3a, 0x24384f, 0x2d4a55, 0xb8901f], haut: [0x24384f, 0x39434c, 0x7c7463], bas: [0x20242c, 0x2f3a44], k: { bonnet: 0.55, echarpe: 0.1, manteau: 0.8 } },
+  portegant: { manteau: [0xb08d57, 0xa07c48, 0x2a2a2e, 0x4a4034, 0x7a6448], haut: [0x24242a, 0x3a3238], echarpe: [0x5b3a62, 0x6a2430, 0x2c3a4c], bas: [0x24242a, 0x1c1c20], k: { echarpe: 0.6, manteau: 1 } },
+  collaborateur: { haut: [0xd8d6cf, 0xc3cfc6, 0xaebfb4, 0x9fb0a8, 0xe6e4dc], bas: [0x2a2c31, 0x4a5458, 0x8b8f90], divers: [0x79c2a0], k: { sacados: 0.35 } },
+};
+export function varie(cle, habits, r = Math.random) { const V = VESTIAIRE[cle]; if (!V) return habits; const o = { ...habits, motif: Math.floor(r() * 6), couleurs: { ...habits?.couleurs } }; for (const p in V) if (p !== 'k') o.couleurs[p] = V[p][Math.floor(r() * V[p].length)]; for (const p in V.k) o[p] = r() < V.k[p] ? 1 : 0; return o; }

@@ -18,7 +18,7 @@ import { Stand } from './stand.js';
 import { large } from './icones.js';
 
 const SOIN = '<path d="M10 17h30a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3zM19 17v-4a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4M25 23v12M19 29h12" style="fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/>';
-const V = () => new THREE.Vector3(), b = V(), dv = V(), ej = V(), dr = V(), ha = V(), m4 = new THREE.Matrix4(), M = { t: 0, x: 0, y: 0, z: 0, nx: 0, ny: 1, nz: 0, matiere: '', quoi: '', objet: null }, d1 = { x: 0, y: 0, z: 0 }, borne = (v, a, c) => (v < a ? a : v > c ? c : v), REC = {};
+const V = () => new THREE.Vector3(), b = V(), dv = V(), ej = V(), dr = V(), ha = V(), m4 = new THREE.Matrix4(), M = { t: 0, x: 0, y: 0, z: 0, nx: 0, ny: 1, nz: 0, matiere: '', quoi: '', objet: null }, d1 = { x: 0, y: 0, z: 0 }, d2 = { x: 0, y: 0, z: 0 }, o2 = { x: 0, y: 0, z: 0 }, M2 = {}, borne = (v, a, c) => (v < a ? a : v > c ? c : v), REC = {};
 const FEU = (a) => !!a && a.mode !== 'melee' && a.mode !== 'lancer';
 
 /** rend la main tout de suite : les modèles (0,8 Mo) arrivent pendant que la partie commence ; `await jeu.armes.prete` pour les attendre */
@@ -75,6 +75,8 @@ export class Armes {
   /** au volant, une arme longue cède la place à un pistolet ; elle revient en main en descendant */
   enVoiture() { const c = this.courante; this.avantVoiture = null; if (!this.auVolant(c)) { const l = this.sac.liste().filter((k) => k !== 'poing' && this.auVolant(k)), k = l.includes(this.precedente) ? this.precedente : l.find((k) => ARMES[k].genre === 'pm') || l[0]; this.avantVoiture = c; this.prend(k || 'poing', true); } this.range(); }
   horsVoiture() { const c = this.avantVoiture; this.avantVoiture = null; if (c && this.sac.a(c) && this.sac.utile(c)) this.prend(c, true); }
+  /** les modèles des armes que l'on possède arrivent d'avance, un par un : aucune attente en ouvrant la roue */
+  precharge() { if (!this.arsenal || (this.nPre = (this.nPre || 0) + 1) % 40) return; for (const c of this.sac.liste()) if (c !== 'poing' && this.arsenal.existe(c) && !this.arsenal.cache.has(c) && !(this.rates?.get(c) > 2)) { this.arsenal.charge(c).catch((e) => { (this.rates ||= new Map()).set(c, (this.rates.get(c) || 0) + 1); console.warn('[armes]', c, e.message); }); return; } }
   async montreArme(cle, f) {
     if (!this.arsenal) return; if (this.vue) { this.arsenal.libere(this.vue); this.vue = null; } this.vueCle = cle; if (cle === 'poing' || !this.arsenal.existe(cle)) return; const o = { accessoires: Object.values(f?.acc || {}), teinte: f?.teinte, usure: f?.usure ?? 0.45, reste: this.etat.chargeur }; const m = await this.arsenal.montre(cle, o).catch((e) => { console.warn('[armes]', cle, e.message); return null; }); if (!m) return; if (this.vueCle !== cle) { this.arsenal.libere(m); return; } this.vue = m; m.groupe.matrixAutoUpdate = false; m.groupe.visible = false; this.ctx.scene.add(m.groupe); if (cle === 'bouteille' && m.pieces.tesson) m.pieces.tesson.o.visible = !!f?.cassee; if (m.pieces.fond && cle === 'bouteille') m.pieces.fond.o.visible = !f?.cassee;
   }
@@ -98,6 +100,7 @@ export class Armes {
     this.roueTenue = !!this.jeu.entrees?.k?.roue; // au doigt, la roue reste ouverte jusqu'au choix
     this.roue = this.jeu.ui.roue({ titre: 'Armes', cases, courant: this.courante, choix: (c) => (c === 'soin' ? this.soigne() : this.prend(c)), fini: () => { this.roue = null; } }) || null;
   }
+  /** une fenêtre d'armurier s'ouvre : la roue se range */ fermeRoue() { const r = this.roue; if (!r) return; this.roue = null; this.roueTenue = false; r.ferme?.(); }
   /** roue ouverte : le stick droit montre une case ; relâcher la touche (Tab, LB) la prend. La fenêtre avale l'événement de relâchement, on lit donc l'état des touches */
   majRoue() {
     const r = this.roue, En = this.jeu.entrees; if (!r || !En?.k) return; const pad = En.dernier === 'manette', g = En.g; if (pad && g && Math.hypot(g.rx, g.ry) > 0.4) r.vise?.(g.rx * 14, g.ry * 14);
@@ -123,7 +126,7 @@ export class Armes {
 
   // ---------- image par image
   maj(dt) {
-    this.t += dt; for (let i = this.retards.length - 1; i >= 0; i--) if (this.t >= this.retards[i].t) { const q = this.retards.splice(i, 1)[0]; q.f(); } this.majRoue(); const jeu = this.jeu, J = jeu.J, En = jeu.entrees, E = this.etat, a = E.a, vivant = !J.entite.mort && !jeu.figeUi, c = (vivant && !this.pilote && En?.combat?.()) || this.pilote?.(dt) || RIEN; if (this.leve > 0) this.leve -= dt; for (const e of this.etats.values()) e.maj(dt); for (const q of this.porteurs.values()) q.etat.maj(dt); this.majRecharge(dt);
+    this.t += dt; for (let i = this.retards.length - 1; i >= 0; i--) if (this.t >= this.retards[i].t) { const q = this.retards.splice(i, 1)[0]; q.f(); } this.majRoue(); this.precharge(); const jeu = this.jeu, J = jeu.J, En = jeu.entrees, E = this.etat, a = E.a, vivant = !J.entite.mort && !jeu.figeUi, c = (vivant && !this.pilote && En?.combat?.()) || this.pilote?.(dt) || RIEN; if (this.leve > 0) this.leve -= dt; for (const e of this.etats.values()) e.maj(dt); for (const q of this.porteurs.values()) q.etat.maj(dt); this.majRecharge(dt);
     const surPied = J.pied && !jeu.marcheur?.occupe, voit = !surPied && J.vehicule && FEU(a) && (a.genre === 'pistolet' || a.voiture); if (this.rangee && surPied) this.range(false); this.visee.maj(dt, c, surPied, voit); const tir = c.tire && !this.roue && (surPied || voit); this.veutTirer = tir; this.majSoin(dt, tir);
     if (FEU(a)) { if (tir && this.leve <= 0) { const neuf = !this.tenait; if (E.recharge?.coup && E.chargeur > 0 && neuf) E.recharge = null; if (E.chargeur <= 0 && neuf && !E.recharge) { if (!this.recharge()) this.son.joue('vide', null); } else { let n = 0; while ((a.mode === 'auto' || neuf || this.tampon || E.t > (60 / a.cadence) * 1.3 + 0.04) && E.peut() && n++ < 4) { /* coup par coup : garder appuyé tire aussi, un peu moins vite qu'en tapant */ this.tampon = false; this.tireJoueur(voit); if (a.mode !== 'auto') break; } if (neuf && !n && E.attente < 0.12 && E.chargeur > 0) this.tampon = true; } } else if (!tir) this.tampon = false; }
     else if (a.mode === 'lancer' && surPied) this.majLancer(dt, tir); else if (a.mode === 'melee' && surPied) { if (tir && !this.tenait) this.coupJoueur(); } this.tenait = tir; if (this.melee) { this.melee.t -= dt; if (this.melee.t <= 0) { const q = this.melee; this.melee = null; this.meleeDe(q.de, q.arme); } }
@@ -132,14 +135,19 @@ export class Armes {
   }
   /** direction du tir du joueur : de la bouche vers ce que montre le viseur */
   tireJoueur(voit) {
-    const jeu = this.jeu, J = jeu.J, E = this.etat, a = E.a, vi = this.visee, p = vi.point; const o = this.bouche(b, voit), l = Math.hypot(p.x - o.x, p.y - o.y, p.z - o.z); if (l < 0.7) { d1.x = vi.dx; d1.y = vi.dy; d1.z = vi.dz; } else { d1.x = (p.x - o.x) / l; d1.y = (p.y - o.y) / l; d1.z = (p.z - o.z) / l; }
+    const jeu = this.jeu, J = jeu.J, E = this.etat, a = E.a, vi = this.visee, p = vi.point; const o = this.bouche(b, voit), mur = voit ? null : this.canonBouche(o, J.x, J.y + (this.corps?.accVoulu > 0 ? 0.95 : 1.35), J.z), l = Math.hypot(p.x - o.x, p.y - o.y, p.z - o.z); if (mur) Object.assign(d1, mur); else if (l < 0.7) { d1.x = vi.dx; d1.y = vi.dy; d1.z = vi.dz; } else { d1.x = (p.x - o.x) / l; d1.y = (p.y - o.y) / l; d1.z = (p.z - o.z) / l; }
     const cone = E.cone({ vise: vi.k, v: J.v, accroupi: this.corps?.accVoulu > 0, air: this.corps?.enAir }), r = E.tir(REC); this.stats.tirs++; this.sac.chargeur(a.cle, E.chargeur); const dernier = E.chargeur === 0; this.vue?.tir({ dernier: dernier && a.mode !== 'pompe', pompe: a.mode === 'pompe' || a.mode === 'verrou' ? 0.2 : 0 }); if (this.vue) this.vue.reste = E.chargeur;
     this.feu(a, o, d1, cone, { de: J.entite, joueur: true, sauf: voit ? [J.vehicule?.entite] : [], voiture: voit, vx: J.vx, vz: J.vz }); vi.recul(r, a); const C = this.corps; if (C?.recule && !voit) C.recule(1); this.affichage.tir(); jeu.entrees?.vibre?.(borne(a.degats * (a.plombs ? 3 : 1) / 90, 0.12, 1), 0.3, 70); jeu.cam?.secoue?.(voit ? 0.08 : 0);
-    if ((a.mode === 'pompe' || a.mode === 'verrou') && !dernier) this.effets.plus(a.mode === 'pompe' ? 0.36 : 0.52, () => { if (this.vue) { const e = this.vue.point('ejection', ej), [q, h] = this.axes(this.vue.groupe.matrixWorld); this.effets.douille(a.mode === 'pompe' ? 'cartouche' : 'douille_fusil', e, q, h, this.vue.axe(dv), J.vx, J.vz); } this.son.joue(a.mode === 'pompe' ? 'pompe' : 'verrou', null, 0, 0, { arme: a }); });
+    if ((a.mode === 'pompe' || a.mode === 'verrou') && !dernier) this.effets.plus(a.mode === 'pompe' ? 0.36 : 0.52, () => { if (this.vue) { const e = this.vue.point('ejection', ej), [q, h] = this.axes(this.vue.groupe.matrixWorld); this.effets.douille(a.mode === 'pompe' ? 'cartouche' : 'douille_fusil', e, q, h, this.vue.axe(dv), J.vx, J.vz, this.corps?.vue === 'yeux'); } this.son.joue(a.mode === 'pompe' ? 'pompe' : 'verrou', null, 0, 0, { arme: a }); });
   }
   /** plus tard, à l'heure du jeu (marche aussi sans image) */
   apres(s, f) { this.retards.push({ t: this.t + s, f }); }
   axes(m) { dr.setFromMatrixColumn(m, 0).normalize().negate(); ha.setFromMatrixColumn(m, 1).normalize(); return [dr, ha]; }
+  /** Canon enfoncé dans un mur (tireur collé à une façade) : le coup part de ce côté-ci et finit dans ce mur, il ne ressort pas derrière. o est ramené devant le mur ; rend la direction, ou null si la voie est libre */
+  canonBouche(o, x, y, z) {
+    const u = o.x - x, v = o.y - y, w = o.z - z, l = Math.hypot(u, v, w); if (l < 0.12) return null; o2.x = x; o2.y = y; o2.z = z; d2.x = u / l; d2.y = v / l; d2.z = w / l; const m = this.W.rayon(o2, d2, l, M2); if (!m || m.matiere === 'verre' || m.quoi === 'sol') return null;
+    const t = Math.max(0, m.t - 0.04); o.x = x + d2.x * t; o.y = y + d2.y * t; o.z = z + d2.z * t; return d2;
+  }
   /** bouche du canon du joueur, dans le monde */
   bouche(out, voit) {
     const J = this.jeu.J; if (!voit && this.vue?.groupe.visible) return this.vue.point('bouche', out); if (voit) { const v = J.vehicule, s = Math.sin(v.cap), c = Math.cos(v.cap), co = this.visee.dx * c - this.visee.dz * s > 0 ? 1 : -1, w = co * (v.l / 2 + 0.25); return out.set(v.x + c * w + s * 0.25, v.y + 1.12, v.z - s * w + c * 0.25); } const C = this.corps, h = (C?.accVoulu > 0 ? 0.98 : 1.42); return out.set(J.x + this.visee.dx * 0.55 - this.visee.dz * 0.18, J.y + h, J.z + this.visee.dz * 0.55 + this.visee.dx * 0.18);
@@ -153,7 +161,7 @@ export class Armes {
       for (let i = 0; i < N; i++) { const [u, w] = N > 1 ? plomb(i, N, alea) : [alea(), alea()]; devie(d, cone, u, w, dir); const f = balle(c, o, dir, a, { de, sauf, sur, type: a.type || 'balle' }); if (this.image && a.type !== 'impulsion' && (N === 1 || i % 3 === 0)) this.effets.trait(bx + dir.x * 0.5, by + dir.y * 0.5, bz + dir.z * 0.5, f.x, f.y, f.z, a); if (i === 0) { this.siffle(bx, by, bz, f, de); } }
       if (joueur && this._n) this.affichage.touche(this._tete, this._mort); this._mort = false;
     }
-    if (this.image && !silence) { const m = vue || (joueur ? this.vue : null), k = m?.groupe.visible ? m : null; let e = null, q = null, h = null; if (k) { e = k.point('ejection', ej); [q, h] = this.axes(k.groupe.matrixWorld); } o.x = bx; this.effets.bouche(a, { x: bx, y: by, z: bz }, d, { ejection: e, droite: q, haut: h, vx, vz }); }
+    if (this.image && !silence) { const m = vue || (joueur ? this.vue : null), k = m?.groupe.visible ? m : null; let e = null, q = null, h = null; if (k) { e = k.point('ejection', ej); [q, h] = this.axes(k.groupe.matrixWorld); } o.x = bx; this.effets.bouche(a, { x: bx, y: by, z: bz }, d, { ejection: e, droite: q, haut: h, vx, vz, yeux: joueur && this.corps?.vue === 'yeux' }); }
     this.son.tir(a, bx, by, bz, joueur); void jeu;
   }
   /** balle passée tout près d'une oreille : sifflement, et l'intelligence baisse la tête */
@@ -192,6 +200,7 @@ export class Armes {
     const p = this.porteur(a), E = p.etat, A = E.a; if (!E.peut()) { if (E.chargeur <= 0 && !E.recharge) a.recharge?.(); return false; } let o, dir = d1; if (p.vue?.groupe.visible) { o = p.vue.point('bouche', b); p.vue.axe(dv); dir.x = dv.x; dir.y = dv.y; dir.z = dv.z; } else if (a.attache) { a.attache('mainD', m4); const e = m4.elements; dir.x = e[8]; dir.y = e[9]; dir.z = e[10]; o = b.set(e[12] + e[8] * 0.3, e[13] + e[9] * 0.3 + 0.06, e[14] + e[10] * 0.3); }
     if (!o || dir.x * dir.x + dir.y * dir.y + dir.z * dir.z < 0.5) { /* pose pas calculée (trop loin pour être dessiné) */ const s = Math.sin(a.cap), c = Math.cos(a.cap); o = b.set(a.x + s * 0.5, (a.y || 0) + 1.42, a.z + c * 0.5); dir.x = s; dir.y = 0; dir.z = c; }
     const T = a.viseC || a.cible; if (T) { const t = T.entite || T, y = t.L ? t.y + 0.85 : t.h !== undefined ? t.y + t.h * 0.68 : t.y ?? (a.y || 0) + 1.3, x = t.x - o.x, z = t.z - o.z, h = y - o.y, l = Math.hypot(x, h, z) || 1; if (!a.attache || (x * dir.x + h * dir.y + z * dir.z) / l > 0.8) { dir.x = x / l; dir.y = h / l; dir.z = z / l; } }
+    { const mur = this.canonBouche(o, a.x, (a.y || 0) + (a.posture === 'accroupi' || a.posture === 'couvert' ? 0.95 : 1.35), a.z); if (mur) Object.assign(dir, mur); }
     const cone = E.cone({ vise: 1, v: a.v || 0, accroupi: a.posture === 'accroupi' || a.posture === 'couvert' }) + (a.erreur ?? 0.03); E.tir(REC); p.vue?.tir({ dernier: E.chargeur === 0 && A.mode !== 'pompe', pompe: A.mode === 'pompe' || A.mode === 'verrou' ? 0.2 : 0 }); a.recule?.(1); const camp = a.entite?.camp; this.feu(A, o, dir, cone, { de: a.entite, sauf: camp ? this.combat.memeCamp(a, 26) : [], vue: p.vue }); return true;
   }
   async rechargeDe(a) { const p = this.porteur(a), E = p.etat, A = E.a; if (E.recharge) return false; const d = A.parCoup ? 0.6 + A.recharge * Math.min(4, A.chargeur) : E.chargeur ? A.recharge : A.rechargeVide || A.recharge; E.recharge = { d }; p.vue?.recharge(d, { vide: !E.chargeur }); this.son.joue('recharge', a.x, (a.y || 0) + 1.3, a.z, { arme: A, duree: d }); this.bus.emet('recharge', { de: a.entite, arme: A.cle, duree: d }); const fini = () => { E.recharge = null; E.chargeur = A.chargeur; }; if (a.gesteRecharge) { const ok = await a.gesteRecharge(d); fini(); return ok; } E.fin = this.t + d; await new Promise((ok) => this.apres(d, ok)); fini(); return true; }

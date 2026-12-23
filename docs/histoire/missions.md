@@ -21,7 +21,7 @@ Chaque mission porte un numéro (`h00` à `h34` dans le code), un titre, un bila
 | 10 | La première porte | ZF | Exploration souterraine à deux, au son | Rue Burdeau → Terreaux | sam. 14, 2 h, brouillard |
 | 11 | **Le 69** | ZF | **Grand coup n° 1** : la banque | Rue de la Bourse | sam. 14 - dim. 15 |
 | 12 | Le mâchon | ZF | Table, plan de table, assassinat, toits | Chez Mado | jeu. 19, 9 h |
-| 13 | Demi-deuil | ZF | Déjeuner, visite, puis tir depuis la voiture | Vaise, quai Arloing | ven. 20, 12 h 30 |
+| 13 | Demi-deuil | ZF | Déjeuner, visite, puis tir depuis la voiture | Homme de la Roche, quais de Saône | ven. 20, 12 h 30 |
 | 14 | Coup de cœur | ZF | Sabotage comique, choix moral | Plateau | sam. 21, 10 h |
 | 15 | **Le Gros Caillou** | ZF | **Grand coup n° 2** : voler un rocher | Croix-Rousse → Rhône | dim. 22 - lun. 23 |
 | 16 | Joutes | Z | Joute nautique, poursuite en zodiac | Confluence, Saône | mar. 24, 14 h |
@@ -36,7 +36,7 @@ Chaque mission porte un numéro (`h00` à `h34` dans le code), un titre, un bila
 | 25 | Les veuves | Mado, Hélène | Évasion montée par deux dames | Palais de justice, quais | mar. 1ᵉʳ déc., 7 h 30, brouillard |
 | 26 | Filature | F | Filature à pied et en métro, révélation | Sûreté → Monplaisir | mar. 1ᵉʳ, 17 h |
 | 27 | Quatre manteaux | ZFJ | Quatre larcins éclair, enquête | Quatre quartiers | mer. 2 |
-| 28 | Façadisme | ZF | Fusillade dans une rue de décor qui tombe | Vaise | jeu. 3, 23 h |
+| 28 | Façadisme | ZF | Fusillade dans une rue de décor qui tombe | carrière de Pierre-Scize | jeu. 3, 23 h |
 | 29 | La Nappe | ZFJ | Négociation, puis bataille avec des alliés | Île Barbe | ven. 4, 6 h, brume |
 | 30 | Signer ici | ZFJ | Duel de mots, message caché | Étude, appartement témoin | sam. 5, 10 h |
 | 31 | Opération escargot | Z | Embouteillage organisé, tunnel | Fourvière, tunnels | lun. 7, 17 h 30 |
@@ -200,7 +200,7 @@ Où était-il mercredi à dix-neuf heures trente ? **On joue ce que Zef raconte.
 # ACTE II — « TAN »
 
 ## 13 — « Demi-deuil »
-**Zef et Fine.** Donneur : Anthelme Valfleury. Ven. 20, 12 h 30, soleil pâle. Hangar de Vaise [hangar].
+**Zef et Fine.** Donneur : Anthelme Valfleury. Ven. 20, 12 h 30, soleil pâle. Une ancienne carrière dans le rocher, place de l’Homme de la Roche [carriere].
 1. Derrière une porte de tôle, une rue entière : vingt-trois façades, volets, géraniums. Personne n'habite là. « J'ai tout gardé. Sauf l'arrière. »
 2. Il cuisine. Poularde demi-deuil. On glisse la truffe sous la peau, à trois, en parlant de Lucien.
 3. L'offre : il paie la Caution. Tout. En échange, une signature, « quelques caves sans valeur ». Un délai de réflexion, bien sûr. Et un service.
@@ -340,7 +340,7 @@ Des pas. Une seule personne connaissait l'adresse.
 **Nouveau** : Jo, le Regard, jeu des différences. **Gain** : la preuve, et pas encore l'original. **Après** : la cible.
 
 ## 28 — « Façadisme »
-**Zef et Fine.** Jeu. 3, 23 h. Le hangar [hangar].
+**Zef et Fine.** Jeu. 3, 23 h. La carrière [carriere].
 1. Entrer dans la rue qui n'existe pas. Les fenêtres s'allument une à une, il y a un homme en blanc derrière chacune.
 2. **Fusillade entre deux rangs de façades tenues par des étais.** Tout tire, tout penche. On coupe un câble, une rue entière se couche comme un jeu de cartes. **Dominos.**
 3. Au bout, une petite façade peinte : *Théâtre de la Ficelle*. Aimé, assis devant, en tenue de scène. « Il a tenu parole. Il me l'a gardée. »

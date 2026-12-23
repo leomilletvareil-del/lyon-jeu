@@ -19,4 +19,7 @@ if __name__ == '__main__':
             r = poses(I, J, [rue] if rue else None, float(a[a.index('--duree') + 1]) if '--duree' in a else 1e9)
         if quoi in ('accorde', 'tout'):
             import pickle; from accorde import accorde, EQ
-            D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); Q = accorde(I, J, D); p = f'{EQ}poses/a_{I}_{J}.pkl'; pickle.dump(Q, open(p + '.tmp', 'wb')); os.replace(p + '.tmp', p); print((I, J), len(Q), 'panoramas accordés', round(time.time() - t), 's', flush=True)
+            D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); b = [float(v) for v in a[a.index('--boite') + 1].split(',')] if '--boite' in a else None; D = {i: d for i, d in D.items() if 'pose' in d and (not b or b[0] < d['pose'][0] < b[1] and b[2] < d['pose'][2] < b[3])}; Q = accorde(I, J, D); p = f'{EQ}poses/a_{I}_{J}.pkl'; pickle.dump(Q, open(p + '.tmp', 'wb')); os.replace(p + '.tmp', p); print((I, J), len(Q), 'panoramas accordés', round(time.time() - t), 's', flush=True)
+        if quoi in ('robes', 'tout'):
+            from robes import robes
+            r = robes(I, J, [rue] if rue else None, '--sd' not in a, a[a.index('--facades') + 1].split('+') if '--facades' in a else None); print((I, J), len(r), 'façades photographiées', round(time.time() - t), 's', flush=True)

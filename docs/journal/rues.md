@@ -34,3 +34,24 @@
 **Commandes** : `nohup setsid tools/sol/atelier.sh fond &` et `… court &` (files `raw/eq_rues/liste_fond`, `liste_court` ; `raw/eq_rues/VILLE` = options de `ville_entiere.py` ; arrêt : `raw/eq_rues/STOP`). Suivi : `tail raw/eq_rues/log/atelier.log`, état des secteurs dans `raw/eq_rues/etat.json`.
 
 **Pas encore vu** : aucune image du nouveau moteur (file des images longue). **Prochain pas** : regarder 2_3, corriger, puis `tuiles mobilier arbres pietons` sur les 30 secteurs, prévenir LASER pour `t` et `k`, bascule.
+
+## 23 décembre, 17 h
+**État** : toute la ville (234 secteurs) est partie sur la ferme à 16 h 56 (`sol/ville-164721`). Neuf secteurs du centre sont faits dans la nouvelle version. Rien n'est basculé.
+
+| Fait depuis 15 h 15 | Où |
+|---|---|
+| ferme du sol : kit serré (190 Mo pour la ville), réserve, un seul envoi à la fois ; panne du premier essai corrigée (murs de moins d'un millimètre) | `tools/ferme/sol.sh`, `sol_kit.py`, `sol_lot.py`, `plan.seg` |
+| moteur : un seul lot par matière pour toutes les tuiles ; 69 appels de dessin aux Jacobins, tout compris, au lieu de 144 | `src/sol/lots.js`, `ville.js`, `src/mobilier/ville.js` |
+| haies posées en exemplaires : 2 s de calcul et 25 Mo de moins par secteur boisé | `src/vegetation/ville.js` |
+| cartes de teinte et fond lointain calculés dans l'ouvrier ; secteurs montés par petits morceaux | `ouvrier_v2.js`, `decode_v2.js` |
+| bornes et potelets d'après leur taille au plan, ceux qui ne sont plus sur la photo de 2023 sont retirés ; clous des passages écartés | `mobilier_secteur.py`, `modeles.py` |
+| pavés de granit sciés aux teintes mêlées, dalles teintées une à une, rangs en travers de la rue | `matieres.py` |
+| bassins fermés (parois et contremarches), dalles des places posées dans le sens lu sur la photo | `tuiles.py` |
+
+**Mesurer sans navigateur** : `node tools/sol/moteur.mjs` (appels de dessin et triangles par vue) et `--trajet " x0,z0,x1,z1,m/s"` (fuites, arrêts). Vues aux places exactes des vraies photos de `shots/compare/` : `lab/rues.js`, vues `v_<nom>`.
+
+**Pas encore dans l'envoi de la ville** : la reconnaissance des trottoirs en pierre claire (`tuiles.pierre`, version 8). À refaire pour le centre ensuite.
+
+**Bloque la bascule** : les couches `t` et `k` du relief publié (dossier de LASER). Outil prêt et essayé sur une copie, `tools/sol/tk_relief.py` ; accord demandé au chef.
+
+**Au retour de la ferme** : `python3 tools/ferme/sol_range.py <dossier>` si `sol.sh` a été coupé (résultats sur la branche `resultats/sol-ville-164721`), puis essai `rues=2`, puis `bascule_0_0.json`.

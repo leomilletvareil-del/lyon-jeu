@@ -40,3 +40,29 @@ cd tools/vehicules && python3 deuxroues.py moto   # aperçu /tmp/eqv/moto.jpg en
 - Un tube dont deux points se confondent donnait des NaN et rendait embree cent fois plus lent : `tube()` les retire maintenant.
 - `PIECES` a 20 noms : les quatre derniers (`battant_g`, `battant_d`, `mobile4`, `mobile5`) sont rangés au bout de la ligne (`texelPiece`).
 - Un deux-roues penche tout entier : sa matrice vient de `joueur.caisse`, pas de `joueur.groupe`.
+
+## 23 décembre, 16 h 30 : première version jouable
+### Fait
+- **Voitures invisibles (ombres et conducteurs seuls) : corrigé.** `registre.js` : quand plus de 170 lignes changeaient d'un coup (ville peuplée) et qu'un second pas du jeu passait avant l'image, l'envoi complet de la texture des identités était remplacé par un envoi partiel ; les lignes perdues avaient toutes leurs pièces « absentes ». Un envoi complet reste maintenant dû tant que la carte ne l'a pas reçu (`onUpdate`). Vérifié dans le vrai jeu, niveaux haut et léger (`shots/voitures_ferme/bellecour.jpg`, `bellecour_legere.jpg`), et par `node tools/vehicules/essai_dessin.mjs` (16 983 valeurs perdues avec l'ancien code, 0 avec le nouveau).
+- **Rien sans carrosserie** : doublure du même genre tant qu'un modèle n'est pas chargé, sinon rien (ni ombre, ni feux) ; `flotte.dessine(id)` ; la rue ne tire que des modèles chargés et demande les autres un par un.
+- **Exception qui pouvait geler le jeu** : `velo_libre`, `velo_course`, `scooter_gt` n'ont pas de posture chez MOUVEMENT. Garde dans `tire` ; correction proposée à JEU (demandes.md, 16 h 02). Remettre `postures: true` ensuite.
+- **Fabrication sur la ferme GitHub** (`tools/vehicules/ferme.mjs`) : 10 à 25 s par voiture, photos comprises en 2 à 3 minutes, sans charger notre serveur.
+- Berline, SUV, break, citadine, compacte refaits par l'atelier : portes, capot, coffre, vitres une à une, moteur, tôle froissée. Camion, benne et vedette : fiches perdues (deux fabrications en même temps écrivaient `fiches.js`), revenues.
+- Contours symétriques : un point en double faisait une encoche en V au milieu des calandres, capots et hayons. Le capot n'emporte plus la paroi des passages de roue.
+- Halos et tache des phares n'avaient **jamais** rien affiché (alpha nul dans un mélange additif) : `premultipliedAlpha`, intensités recalées. Reflet des façades sans moiré. POLICE et girouette à l'endroit. Pas d'ombre de contact sur l'eau ; ombre plus franche au niveau léger, qui n'a pas d'occlusion.
+### Pièges
+- Ne jamais lancer deux `compresse.mjs` en même temps (`fiches.js` est réécrit en entier) : passer par la ferme et `ferme.mjs --installe`.
+- `gh run download <numéro> -D <dossier>` rend les images dès que les machines ont fini, sans attendre l'étape de rangement.
+
+### État du parc (16 h 55, 17,5 Mo sur 25)
+- **Refaits par l'atelier, casse complète** : compacte, berline, break, suv, citadine, limousine, gt, bolide, populaire, cabriolet, pickup, suv_grand, utilitaire, fourgon_secours, intervention, camion, benne, bus, trolleybus (deux caisses), moto, moto_sport, moto_trail, scooter, scooter_gt, trottinette, velo, velo_libre, velo_course, zodiac, vedette, barque, aviron, peniche, peniche_fete, helico, montgolfiere.
+- **Ancienne génération** (ni portes, ni vitres séparées) : `ancienne`, `sportive`. À redessiner.
+- **Dessiné, à regarder en image avant d'installer** : `echelle` (modèle du catalogue : `pompiers_echelle`).
+- **Pas commencé** : camionnette de marché, tram, métro, funiculaire, train ; tuning ; passagers assis à toutes les places.
+### Faiblesses connues
+- Petits détails (capteurs, catadioptres) mangés par la simplification du modèle détaillé : augmenter `cible_h` ou baisser l'erreur des petites pièces dans `compresse.mjs`.
+- Bus et trolleybus un peu cubiques ; diffuseur du bolide trop gros ; bande noire du SUV entre capot et aile un peu large.
+- Reflet de la rue sur les capots : approché (carte des hauteurs), taches claires possibles quand un mur ocre est tout près.
+- Une retouche de `essais.js` a fait écarter `systeme.js` du jeu entre 16 h 24 et 16 h 44 sans message visible : `essai_dessin.mjs` commence maintenant par assembler le module entier.
+### Suite
+1. `ancienne` et `sportive` refaites ; photo de nuit d'une poursuite (gyrophares). 2. Rails (`rails.py`, module `rails` déjà prévu dans `fabrique.py`). 3. Tuning (données et pièces). 4. Passagers.

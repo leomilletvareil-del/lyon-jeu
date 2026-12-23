@@ -8,6 +8,7 @@ import { souches, habilleToits } from './toits.js';
 import { releves } from './releves.js';
 import { habite } from './decor.js';
 import { coupe, tranches, modeRideau, phRideau, relief, balcon, terrasse } from './modernes.js';
+import { eglise } from './eglise.js';
 /** onglets : façades sur rue voisines qui partagent une arête */
 export function onglets(b, f) {
   const o = [0, 0], fin = (g) => [[g.o[0], g.o[1]], [g.o[0] + g.d[0] * g.L, g.o[1] + g.d[1] * g.L]], A = fin(f);
@@ -45,8 +46,10 @@ export function immeuble(b, idx, niv, opt) {
     // muret sous le sol
     mur(); for (const [A, B] of pieds(f)) { const s = f.s, L = f.L || 1, ya = Math.min(A[1], s[0] + (s[1] - s[0]) * A[0] / L) - 2.5, yb = Math.min(B[1], s[0] + (s[1] - s[0]) * B[0] / L) - 2.5; m.ao = oc(A[1]); const ua = allonge(f, A[0]), ub = allonge(f, B[0]); D.quad([ua, ya, 0], [ub, yb, 0], [ub, B[1], 0], [ua, A[1], 0]); }
     if (f._x[2]) { mur(); m.photo = 255; m.pw = 0; m.ao = .9; retours(new Dessin(m, q), f); }
+    if (f.att) { eglise(D, f, oc, niv); m.photo = 255; m.pw = 0; m.ao = 1; return; }                 // église sans modèle : façade d'attente
     if (f.mp) { mur(); m.drap = 0; pan(cp, []); return; }                                          // fresque : rien par-dessus
-    const rd = rue ? f.rd : null, yr = rd ? rd.y : -1e9, haut = rd ? coupe(cp, yr, true) : cp;
+    const rd = rue && f.rd && !(opt.boutiques && !b.gen && f.s && f.rd.y - Math.max(f.s[0], f.s[1]) < .3) ? f.rd : null, yr = rd ? rd.y : -1e9,   // terrain plus haut que le rez-de-chaussée (pentes, rochers) : les boutiques n'y dessinent rien, le mur va jusqu'en bas
+      haut = rd ? coupe(cp, yr, true) : cp;
     // ouvertures retenues : entières dans le contour et sans chevauchement
     const re = reglagesOuverture(b, f, g), O = []; let n = 0;
     for (const o of f.ou) { const R = re(o, n++); R.n = n - 1; if (R.w < .25 || R.h < .3) continue; R.u = Math.max(.06, R.u); if (R.u + R.w > f.L - .06) R.w = f.L - .06 - R.u; if (R.w < .25) continue; R.log2 = g >>> 5; R.f = R.a > .04 ? R.a * R.w / 2 : 0; if (R.w > 2.3 && (R.volet === 2 || R.volet === 3)) R.volet = 0; R.battant = (g >>> 8) % 3 === 0;
@@ -118,11 +121,23 @@ export function immeuble(b, idx, niv, opt) {
   if (niv < 3) habilleToits(m, b, plans, g, niv, oeil); m.photo = 255; m.pw = 0; m.ao = 1; souches(m, b, plans, g, niv === 3 ? 0 : niv); releves(m, b, plans, g, niv === 3 ? 0 : niv);
   return { mur: m.emballe(), vitre: V.emballe(), tri: (m.k + m.j + V.k) / 3, vitres: new Uint32Array(VI) };
 }
+/** niche derrière une devanture : [profondeur, retrait des joues à gauche, à droite], la plus profonde (1,20 m au plus) qui reste dans l'immeuble */
+export function niche(b, f) {
+  const on = onglets(b, f), V = b.f.filter((g) => g !== f && g.c !== 2); let r = null;
+  for (const P of [1.2, .8, .5, .3, .12]) { const [i0, i1] = on.map((q) => Math.min(f.L * .48, P * (q.g ? Math.max(.01, q.m) : 1))), n = Math.max(1, Math.ceil((f.L - i0 - i1) / 1.5)); r = [P, i0, i1]; let ok = true;
+    for (let k = 0; k <= n && ok; k++) { const u = i0 + (f.L - i0 - i1) * k / n, x = f.o[0] + f.d[0] * u + f.d[1] * P, z = f.o[1] + f.d[1] * u - f.d[0] * P; for (const g of V) { const X = x - g.o[0], Z = z - g.o[1], v = X * g.d[0] + Z * g.d[1], w = Z * g.d[0] - X * g.d[1]; if (v > 0 && v < g.L && w > .005 && w < P + .05) { ok = false; break; } } } if (ok) break; }
+  return r;
+}
 const R0 = (O) => O.length > 0;
 /** rez-de-chaussée : laissé à l'équipe boutiques si elle est là ; sinon devantures simples mais crédibles */
 function rez(D, V, b, f, cp, yr, niv, { mur, taille, oc, g, opt, pan, n1 }) {
   const m = D.m, s = f.s || [f._b.v0, f._b.v0], sol = (u) => s[0] + (s[1] - s[0]) * u / f.L, bas = coupe(cp, yr, false); if (bas.length < 3) return;
-  if (opt.boutiques && !b.gen && !b.mo) { mur(); m.pw = 0; m.te = [60, 56, 50]; m.ao = .35; const e = -1.2, y0 = Math.min(...s) - .5; D.quad([0, y0, e], [f.L, y0, e], [f.L, yr, e], [0, yr, e]); D.quad([0, yr, e], [f.L, yr, e], [f.L, yr, 0], [0, yr, 0]); return; }   // fond sombre : jamais de trou, même si une devanture tarde
+  if (opt.boutiques && !b.gen && !b.mo) {
+    // la devanture est aux boutiques ; derrière elle, une niche de la couleur du mur, dans l'ombre : jamais de trou, et jamais rien qui traverse une façade voisine (c'était la bande noire à 1,20 m des angles)
+    const y0 = Math.min(...s) - .5, [P, i0, i1] = niche(b, f), F = (a, b, ao) => { m.ao = ao; D.quad([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], yr, b[1]], [a[0], yr, a[1]]); };
+    mur(coucheBas(b, g)); m.pw = 0; F([i0, -P], [f.L - i1, -P], .20); F([0, 0], [i0, -P], .32); F([f.L - i1, -P], [f.L, 0], .32); m.ao = .20; D.quad([i0, yr, -P], [f.L - i1, yr, -P], [f.L, yr, 0], [0, yr, 0]);
+    const a = oc(yr) * .92; F([-Math.min(.3, f._x[0]), -.025], [.10, -.025], a); F([f.L - .10, -.025], [f.L + Math.min(.3, f._x[1]), -.025], a); return;   // les deux bouts, où les lots ne vont jamais
+  }
   const r = tirage(g ^ 0x33), DEV = [[44, 58, 52], [58, 40, 36], [36, 44, 58], [66, 62, 56], [30, 30, 32], [96, 88, 74], [70, 26, 30], [112, 108, 98]], O = [];
   for (const l of f.rd.lots) {
     const u0 = Math.max(.15, l.u0), u1 = Math.min(f.L - .15, l.u1), w = u1 - u0, y = Math.max(sol(u0), sol(u1)) + .02, H = yr - y; if (w < .9 || H < 2) continue; let R = null; const c = (u0 + u1) / 2;

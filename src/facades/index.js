@@ -15,7 +15,7 @@ import { Vie } from './vie.js';
 import { COUCHES } from './maille.js';
 import { VERSION } from './version.js';
 /** relief et contraste de chaque matière (1 = comme les matériaux communs) */
-const FORCE = { enduit: .42, enduit_vieux: .55, beton: .7, pierre_grise_assise: .5, pierre_doree_assise: .7, moellon: .8, pierre: .8 };
+const FORCE = { enduit: .42, enduit_vieux: .55, beton: .7, pierre_grise_assise: .34, pierre_doree_assise: .42, moellon: .7, pierre: .6 };
 //  r1, r2 : portée du volume complet et du volume simplifié ; loin : portée du lointain ; lo, px : couches d'images ; fen : au-delà, la photo remplace les fenêtres dessinées ; grain : taille apparente (radians) sous laquelle l'horizon oublie un immeuble
 const REGLAGES = {
   haute: { r1: 38, r2: 118, loin: 1250, fen: 620, page: 2048, detail: 1024, lo: 72, px: 24, simple: 0, aniso: 8, ouvriers: 2, grain: .0018 },
@@ -33,14 +33,14 @@ export async function creer(ctx) {
   const sans = { ids: new Set(), cles: new Set() }; if (ctx.monuments !== false) try { const [e, m] = await Promise.all([json('ville/monuments/emprises.json'), json('ville/monuments/monuments.json')]); sans.cles = new Set(m.map((q) => q.cle)); sans.ids = new Set(e.filter((q) => sans.cles.has(q.cle)).flatMap((q) => q.ids_batiments || [])); } catch { /* pas de monuments */ }
   const atelier = new Atelier(() => (ctx.ouvrier ? ctx.ouvrier('src/facades/ouvrier.js') : new Worker('/__w/src/facades/ouvrier.js', { type: 'module' })), Q.ouvriers, Q.simple ? 1 : 2);
   // --- textures : état des immeubles (r, g : paliers proches ; b : apparition du lointain), des secteurs (r : horizon effacé), photos, détail des matières
-  const octets = (l, h) => { const t = new THREE.DataTexture(new Uint8Array(l * h * 4), l, h, THREE.RGBAFormat); t.needsUpdate = true; return t; }, etat = octets(128, NBAT / 128), etatS = octets(64, 64), fiche = octets(128, NBAT / 128);
+  const octets = (l, h) => { const t = new THREE.DataTexture(new Uint8Array(l * h * 4), l, h, THREE.RGBAFormat); t.needsUpdate = true; return t; }, etat = octets(128, NBAT / 128), etatS = octets(64, 64), fiche = octets(128, NBAT / 64);
   const atlas = new Atlas(r, Q.page, Q.lo + Q.px); atlas.tex.anisotropy = Q.aniso;
   const jour = new Date(), noel = ctx.noel ?? ((jour.getMonth() === 11 && jour.getDate() > 5) || (jour.getMonth() === 0 && jour.getDate() < 8));
   for (const q of await atelier.tous('regle', { cote: 2048, fmt: atlas.fmt, boutiques: ctx.boutiques === true, noel, leger: !!Q.simple })) if (q.version !== VERSION) console.error(`façades : la page (${VERSION}) et l'ouvrier (${q.version}) ne sont pas de la même version : recharger, ou reprendre la photo`);   // publication pendant un chargement
   const buf = await flux.telecharge(base + (Q.detail <= 256 ? 'assets/facades/detail_leger.pk' : 'assets/facades/detail.pk'), { priorite: 6 }), D = await atelier.fais(0, 'detail', { buf, cote: Q.detail }, { passe: [buf] });
   const dt = new THREE.DataArrayTexture(D.tout, Q.detail, Q.detail, D.meta.couches.length); D.tout = null; dt.format = THREE.RGBAFormat; dt.wrapS = dt.wrapT = THREE.RepeatWrapping; dt.minFilter = THREE.LinearMipmapLinearFilter; dt.magFilter = THREE.LinearFilter; dt.generateMipmaps = true; dt.anisotropy = Q.aniso; dt.needsUpdate = true; dt.onUpdate = () => { dt.source.data.data = null; };
   if (D.meta.couches.some((c, i) => c.nom !== COUCHES[i])) console.error('façades : detail.pk ne correspond pas au code');
-  const M = fabrique(ctx, { etat, etatS, fiche }, atlas.tex, { tex: dt, motifs: D.motifs, cou: D.meta.couches.map((c) => new THREE.Vector4(1 / c.t, c.r, c.me, FORCE[c.nom] ?? 1)), chr: D.meta.couches.map((c) => new THREE.Vector3(...c.ch)) }, { simple: Q.simple, biais: 0 });
+  const M = fabrique(ctx, { etat, etatS, fiche }, atlas.tex, { tex: dt, motifs: D.motifs, cou: D.meta.couches.map((c) => new THREE.Vector4(1 / c.t, c.r, c.me, FORCE[c.nom] ?? 1)), chr: D.meta.couches.map((c) => new THREE.Vector3(...(/pierre|enduit|moellon|beton/.test(c.nom) ? c.ch.map((v) => 1 + (v - 1) * .5) : c.ch))) }, { simple: Q.simple, biais: 0 });
   // --- ce que tout le module partage
   const X = {
     ctx, Q, gr, M, atlas, atelier, flux, index, dossier, sans, etat, etatS, col: new Collisions(), cam: new THREE.Vector3(1e9, 0, 0), allure: new THREE.Vector3(), horloge: 0, vite: false, sale: false, saleS: false, st: { fenetres: 0, triLoin: 0, immeubles: 0, secteurs: 0 },
@@ -56,7 +56,7 @@ export async function creer(ctx) {
     /** état d'un immeuble lu par les shaders : f1, f2 = paliers proches, a = apparition */
     ecrit(i, f1, f2, a) { const E = etat.image.data, k = i * 4; E[k] = f1 * 255; E[k + 1] = f2 * 255; E[k + 2] = a * 255; X.sale = true; },
     /** teinte du mur et profondeur des tableaux, lues par les fenêtres lointaines */
-    ecritFiche(i, te, prof) { const F = fiche.image.data, k = i * 4; F[k] = te[0]; F[k + 1] = te[1]; F[k + 2] = te[2]; F[k + 3] = Math.min(255, prof * 510); X.saleF = true; },
+    ecritFiche(i, te, prof, tv) { const F = fiche.image.data, k = i * 4, v = (i + NBAT) * 4; F.set([te[0], te[1], te[2], Math.min(255, prof * 510)], k); F.set(tv ? [tv[0], tv[1], tv[2], 255] : [0, 0, 0, 0], v); X.saleF = true; },   // tv : couleur vraie du mur, relevée dans la rue
     ecritSecteur(I, J, a) { const k = ((J + 16) * 64 + I + 16) * 4; if (I < -16 || J < -16 || I > 47 || J > 47) return; etatS.image.data[k] = a * 255; X.saleS = true; },
   };
   const secteurs = (X.secteurs = new Secteurs(X)), proches = (X.proches = new Proches(X)), horizon = (X.horizon = new Horizon(X)), vie = (X.vie = new Vie(X));

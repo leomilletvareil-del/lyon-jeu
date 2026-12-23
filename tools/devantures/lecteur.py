@@ -6,9 +6,9 @@ O = os.environ.get('LYON_RESEAUX', '/home/claude/raw/eq_devantures/outils/'); FI
 @functools.lru_cache(maxsize=4)
 def reseau(p):
     import onnxruntime as ort
-    s = ort.SessionOptions(); s.intra_op_num_threads = FILS; s.inter_op_num_threads = 1; s.enable_cpu_mem_arena = False; return ort.InferenceSession(p, s, providers=['CPUExecutionProvider'])
+    s = ort.SessionOptions(); s.intra_op_num_threads = FILS; s.inter_op_num_threads = 1; s.enable_cpu_mem_arena = False; s.log_severity_level = 3; ort.set_default_logger_severity(3); return ort.InferenceSession(p, s, providers=['CPUExecutionProvider'])
 def premier(*L): return next(p for p in L if os.path.exists(p))
-GENES = {0: 'passant', 1: 'vélo', 2: 'voiture', 3: 'moto', 5: 'bus', 7: 'camion', 15: 'chat', 16: 'chien', 24: 'sac', 25: 'parapluie', 26: 'sac', 28: 'valise', 36: 'planche'}
+GENES = {0: 'passant', 1: 'vélo', 2: 'voiture', 3: 'moto', 5: 'bus', 7: 'camion', 15: 'chat', 16: 'chien', 24: 'sac', 25: 'parapluie', 26: 'sac', 28: 'valise', 36: 'planche', 9: 'feu', 10: 'borne', 11: 'panneau', 12: 'parcmètre', 13: 'banc', 56: 'chaise', 58: 'plante', 60: 'table'}
 def _yolo(im, seuil):
     n = reseau(O + 'yolox_s.onnx'); h, w = im.shape[:2]; k = min(640 / h, 640 / w); z = np.full((640, 640, 3), 114, np.uint8); q = cv2.resize(im, (int(w * k), int(h * k)), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_LINEAR); z[:q.shape[0], :q.shape[1]] = q
     y = n.run(None, {n.get_inputs()[0].name: z.transpose(2, 0, 1)[None].astype(np.float32)})[0][0]; g, st = [], []

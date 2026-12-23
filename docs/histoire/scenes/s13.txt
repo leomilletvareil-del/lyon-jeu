@@ -1,0 +1,55 @@
+@ s13 « Contenu » — Zef et Ben, vidéaste. Cinq cascades dans l'ordre que l'on veut, quatre minutes, une seule prise. Ben est malade en voiture dès qu'il ne conduit pas.
+
+== rendezvous | Place Colbert. Ben, vingt-six ans, une perche, trois téléphones, une casquette à son nom.
+1 ben (à son téléphone) : Salut les gones ! BenDérape, épisode quarante et un ! On est avec… Tu veux qu'on dise ton nom ?
+2 zef : Non.
+3 ben : On est avec NON !
+4 ben : Cinq cascades, quatre minutes, une seule prise. Je coupe pas, j'ai pas le logiciel.
+5 zef : T'as mangé, ce matin ?
+6 ben : Un bol de céréales.
+7 zef : Quand ?
+8 ben : …Pourquoi ?
+
+== escalier [variantes] | Un escalier, dans le sens de la descente.
+9 ben : L'ESCALIER ! On a fait L'ESCALIER ! Ma tante habite LÀ !
+10 ben : Cent douze marches ! J'en ai senti cent onze !
+== derape [variantes] | Un long dérapage.
+11 ben : Ça sent le pneu ! Dites-le en commentaire : ÇA SENT LE PNEU !
+12 ben : De profil ! On arrive de PROFIL !
+== frole [variantes] | Cinq voitures frôlées.
+13 ben : On a perdu un rétro ! On en avait combien ?
+14 ben : Bonjour monsieur ! Pardon monsieur ! Il a ma casquette !
+== vite [variantes] | Quatre-vingt-dix à l'heure en ville.
+15 ben : Quatre-vingt-dix ! Je vois mes ancêtres ! Y sont déçus !
+16 ben : Je sens plus mes joues ! Elles sont derrière !
+== recule [variantes] | Soixante mètres en marche arrière.
+17 ben : On remonte le TEMPS, les gones !
+18 ben : Là, normalement, on est dimanche dernier !
+
+== malaise [variantes] | Il est soudain très calme.
+19 ben : Je vais me concentrer sur un point.
+20 ben : Y a deux points.
+21 ben : Les céréales demandent la parole.
+22 ben : C'est normal, si j'entends la mer ?
+
+== relance [variantes] | Il n'arrive rien. C'est le pire, pour une vidéo.
+23 ben : Là, on perd des gens.
+24 ben : Faut qu'il se passe un truc. N'importe quoi. Klaxonne quelqu'un.
+25 ben : On vient de perdre ma cousine.
+
+== echec_malaise [variantes] | C'est trop tard.
+26 ben (très digne) : Coupez.
+27 zef : Ouvre la vitre, Ben. LA VITRE !
+== echec_temps [variantes] | Les quatre minutes sont passées.
+28 ben : Batterie morte. On a surtout filmé mon genou.
+
+== fin | À l'arrêt. Ben sort, s'assoit par terre, reste assis.
+29 ben : Onze mille vues !
+30 zef : Déjà ?
+31 ben (il rapproche l'écran) : …Onze.
+32 zef : Onze quoi ?
+33 ben : Dont ma mère. Deux fois.
+34 ben (il lui tend une enveloppe) : Le sponsor paie au mot « pneu ». Merci, Non.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+35 basile : Cinq infractions, filmées par leur auteur. Le secrétaire s'est abonné.

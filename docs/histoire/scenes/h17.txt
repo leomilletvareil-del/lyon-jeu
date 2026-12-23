@@ -1,0 +1,178 @@
+@ h17 « Pianissimo » — Mercredi 25 novembre, 20 h. L'Opéra, par la petite porte. Fine, seule ; Aimé, dans l'oreillette.
+
+== entree | Rue Joseph-Serlin. Une porte de fer, une veilleuse. Fine, une oreillette sous les cheveux.
+1 aime (dans l'oreillette, à voix basse, heureux) : Quarante ans que j'entre par cette porte. Dites-lui bonsoir.
+2 fine : À la porte ?
+3 aime : Elle est susceptible.
+4 fine (un temps, à la porte) : Bonsoir.
+
+== but | Un couloir de linoléum. Au bout, la scène, de dos. On entend l'orchestre comme on entend la mer.
+5 aime : Loge cinq. L'adjoint Clappier signe ce soir une concession. Il y a un dossier au vestiaire. Et un micro dans votre poche.
+6 fine : On le met où ?
+7 aime : Sous l'accoudoir. C'est là que les gens se tiennent quand ils mentent.
+8 fine : C'est quoi, ce soir ?
+9 aime : Une femme attend un homme pendant trois heures.
+10 fine : Il vient ?
+11 aime : Il envoie un baryton.
+
+== regle | Au bord du plateau. Deux mille personnes de l'autre côté de la lumière.
+12 aime : Une seule règle. On marche quand l'orchestre joue fort. Quand il joue doucement, on entendrait tomber une épingle.
+13 fine : Je connais. C'est comme ça qu'on rentrait chez ma mère.
+
+== cors [variantes] | L'orchestre va jouer fort. Aimé compte.
+14 aime : Les cors dans trois… deux… Allez !
+15 aime : Timbales. Courez, mais avec élégance.
+16 aime : Tutti ! C'est à vous.
+17 aime : Elle ouvre la lettre. Trente mesures de colère. Filez.
+18 aime : Les trombones. On pourrait déménager un piano.
+19 aime : Le chœur se fâche. Profitez-en.
+
+== flute [variantes] | L'orchestre s'éteint. Plus un geste.
+20 aime : Stop ! Solo de flûte !
+21 aime : Plus rien. Il la regarde dormir.
+22 aime : Pianissimo. Respirez par le nez.
+23 aime : Un silence. Écrit par le compositeur. Cruel, celui-là.
+24 aime : Ne bougez plus. Elle pardonne.
+25 aime : Harpe seule. La garce.
+
+== bruit [variantes] | Elle a bougé dans le silence. Un rang entier a tourné la tête.
+26 aime : On vous entend du deuxième balcon.
+27 aime (le souffle coupé) : Le chef a levé un sourcil. Un seul. Il en a deux.
+28 aime : Ce plancher a trente ans. Il n'a pas encore appris à se taire.
+
+== echec_silence [variantes] | Un pas de trop. Deux mille têtes se tournent, d'un seul mouvement.
+29 aime : Voilà. Vous avez fait salle comble.
+30 aime : On vous applaudit, mademoiselle. C'est très mauvais signe.
+
+== pompier | Le pompier de service, debout entre deux portants, un mouchoir à la main.
+31 aime : Le pompier. Il a vu la pièce trente et une fois. Il pleure toujours au même endroit.
+32 fine (dans un souffle) : Où ?
+33 aime : Attendez les trombones.
+
+== pleure [variantes] | Il se détourne pour se moucher.
+34 passant~Le pompier de service : C'est rien. C'est la fumée.
+35 passant~Le pompier de service (à lui-même) : Il viendra pas, va. Il vient jamais.
+36 passant~Le pompier de service : Une femme pareille.
+
+== echec_pompier [variantes] | Il a baissé son mouchoir.
+37 passant~Le pompier de service : Sans casque, c'est non, madame. Même à l'Opéra. Surtout à l'Opéra.
+
+== charge | Le monte-charge. Une plaque d'émail.
+38 fine (lit la plaque) : « Décors, huit cents kilos. Personnes, non. »
+39 aime : Ce soir, vous êtes un décor.
+
+== corde | La passerelle des cintres. Vingt-deux mètres. En bas, le plateau est grand comme un mouchoir.
+40 fine : Aimé. Il y a des trous dans le plancher.
+41 aime : C'est un caillebotis. C'est pour laisser passer la lumière.
+42 fine : Elle passe très bien.
+43 fine : Et l'on se tient à quoi ? À la co…
+44 aime (un cri chuchoté) : NON !
+45 fine : …À la ficelle.
+46 aime : Merci.
+
+== vide [variantes] | Elle avance. Le vide tire dessous.
+47 fine : Au premier étage, j'étais bien.
+48 fine : Un pied. L'autre pied. C'est le même pied.
+49 fine : Ne regarde pas. …J'ai regardé.
+50 aime : Regardez le mur d'en face. Il n'a jamais fait tomber personne.
+51 aime : Respirez. Elle, en bas, elle respire bien, et elle meurt dans vingt minutes.
+52 fine : Je cambriole au rez-de-chaussée. C'est un choix. C'était un choix.
+
+== echec_vide [variantes] | Ses mains se sont ouvertes toutes seules.
+53 fine : Mes mains ne veulent plus. Elles ont raison.
+54 aime : Il y a un filet, mademoiselle ! …Il est à l'inventaire.
+
+== soprano | Au milieu de la passerelle. Tout en bas, la soprano renverse la tête pour sa grande note, et voit Fine.
+55 passante~La soprano (chante, sans perdre une mesure) : …et je vois… je vois une ombre… dans les cieux !
+56 fine (figée) : Elle m'a vue.
+57 aime : Elle vous a mise dans l'air. Et ça rime. Quelle professionnelle.
+
+== vestiaire | Loge cinq. Derrière le velours, un vestiaire. Deux manteaux.
+58 fine (passe la main sur le premier) : Polyester. Un ruban dans la poche. C'est l'adjoint.
+59 fine (respire le second) : Laine. Beurre. Truffe.
+60 fine : Aimé. L'adjoint n'est pas venu seul.
+
+== dossier | Une chemise de carton, un ruban, un tampon encore frais.
+61 fine (lit) : « Concession des passages, caves et galeries, existants ou à découvrir. »
+62 fine : Quatre-vingt-dix-neuf ans.
+
+== cloison | L'oreille contre la cloison. De l'autre côté, deux hommes qui s'ennuient à l'opéra.
+63 clappier : Ce n'est pas un couloir, mon cher Anthelme. C'est une perspective qui s'assume.
+64 valfleury : C'est surtout un couloir. Dix-neuf euros le jour. La nuit, on verra.
+65 clappier : Et les héritiers ?
+66 valfleury : Ils signeront. J'ai fait une poularde.
+67 clappier : Et la commission de sécurité ?
+68 valfleury : J'ai fait deux poulardes.
+69 clappier : Mais ces portes, comment savez-vous lesquelles s'ouvrent ?
+70 valfleury : On me le dit.
+71 clappier : Quelqu'un de sûr ?
+72 valfleury (un temps, presque triste) : Quelqu'un qui veut sauver quelque chose. Il n'y a pas plus sûr.
+
+== triangle | Dans l'oreillette, plus rien. Puis un souffle.
+73 fine : Aimé ? Vous avez entendu ?
+74 aime (une seconde trop tard) : Mal. Le triangle couvrait.
+75 fine : Il n'y a pas de triangle.
+76 aime : …Il y en avait un à la création.
+77 fine : Passons.
+
+== micro | Les deux hommes sont allés serrer des mains. La loge est vide, et tiède.
+78 fine (sous l'accoudoir) : Voilà. On entendra tout.
+79 aime : Oui.
+
+== sortie | Dernier accord. La salle se lève. Des pas dans l'escalier.
+80 aime : Deux messieurs à l'entrée des artistes. Ils n'ont pas l'air d'artistes.
+81 fine : Une autre sortie ?
+82 aime : Une. Elle fait douze mètres de large et elle donne sur deux mille personnes.
+
+== saluts | Les saluts. Quelqu'un lui a mis un bouquet dans les bras, quelqu'un d'autre l'a poussée. La lumière.
+83 passante~La soprano (lui prend la main, sans cesser de sourire à la salle) : L'ombre. Vous marchez lourd, pour une ombre.
+84 fine (sourit à deux mille personnes) : Qu'est-ce qu'on fait ?
+85 passante~La soprano : On plie. Et on prend l'air de n'avoir rien volé.
+86 clappier (debout dans la loge cinq, radieux) : Mais c'est notre marraine ! La marraine du banc ! Bravo !
+87 valfleury (il applaudit, plus longtemps que les autres) : Brava.
+88 fine (parmi deux mille, elle l'a entendu, lui) : Un quart de ton trop haut.
+
+== fleurs | Dans Gisèle, rue Joseph-Serlin. Le bouquet sur les genoux, le dossier dessous.
+89 zef : T'as des fleurs.
+90 fine : J'ai salué.
+91 zef (il attend la suite ; elle ne vient pas) : Et ?
+92 fine : Valfleury achète le chemin de papa. Clappier signe. Nous aussi, paraît-il.
+93 zef : Valfleury ? Il nous a fait une poularde.
+94 fine : Il en a fait deux.
+
+== mal_entendu [route] | Il conduit. Il cherche une autre explication à chaque feu.
+95 zef : T'as mal entendu.
+96 fine : Je n'entends jamais mal, Joseph. J'aimerais bien.
+97 zef : Il a pleuré, à l'enterrement. Des vraies.
+98 fine : Elles étaient justes. C'est ce qui m'ennuie.
+99 zef (un feu plus loin) : Y a peut-être deux Valfleury.
+100 fine : Dans cette famille, c'est papa qui faisait ça.
+101 fine (elle a ouvert le dossier sur ses genoux) : Il y a une liste. Quarante et une lignes. Toutes les portes.
+102 zef : Comment y sait ?
+103 fine : Trois cases cochées. La cave de Burdeau. La banque. Le Caillou.
+104 zef : C'est les nôtres.
+105 fine : Dans l'ordre.
+106 zef : Qui sait l'ordre ?
+107 fine : Toi. Moi. Ceux qu'on a payés.
+108 zef : On a payé tout le monde.
+109 fine : Pas Monsieur Léon. Il n'a jamais voulu d'argent.
+110 zef (un feu passe au vert ; il ne démarre pas) : …Dis pas ça.
+111 fine : Je ne dis rien. Je compte.
+
+== arrivee | Devant l'atelier, moteur arrêté. Le bouquet n'a pas bougé.
+112 zef : Tu les gardes, les fleurs ?
+113 fine : Je n'ai pas chanté. Je ne suis pas tombée, c'est tout.
+114 zef : C'est ce que je fais tous les jours. Personne m'envoie des fleurs.
+115 fine (elle en pose une sur le tableau de bord, et descend) : Voilà.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+116 basile : Représentation : deux mille témoins, aucun n'a rien vu. Rappels : quatre. Pompier : en larmes.
+
+== apres_valfleury [sms:valfleury] | Dans la nuit, à Fine.
+117 valfleury : Vous saluez comme votre père : trop vite, et vers la sortie. A. V.
+
+== apres_aime [tel:aime] | Plus tard. Il ne laisse pas à Fine le temps de répondre.
+118 aime : C'est Aimé. Vous avez très bien marché, ce soir. …Fermez votre porte à clé. Voilà. Bonne nuit.
+
+== annonce [sms:aime] | La veille, aux deux.
+119 aime : Demain, vingt heures, la petite porte de l'Opéra. Mademoiselle Fine, en noir. Monsieur Zef, dans la voiture. Surtout dans la voiture.

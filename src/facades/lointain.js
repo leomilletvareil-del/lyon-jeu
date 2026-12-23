@@ -29,14 +29,16 @@ export function raccords(immeubles) {
   const facades = [], de = new Map(); for (const b of immeubles) for (const f of b.f) { facades.push(f); de.set(f, b); }
   const H = new Map(), cl = (x, z) => Math.round(x * 2) * 100003 + Math.round(z * 2), E = [];
   for (const f of facades) { f._x = [.006, .006]; if (!f.p || f.p.length < 3) continue; const b = f._b || (f._b = bornes(f.p)); for (const k of [0, 1]) { const e = { f, k, x: f.o[0] + f.d[0] * f.L * k, z: f.o[1] + f.d[1] * f.L * k, v0: b.v0, v1: b.v1 }; E.push(e); for (const i of [-.5, 0, .5]) for (const j of [-.5, 0, .5]) { const c = cl(e.x + i, e.z + j); let l = H.get(c); if (!l) H.set(c, l = []); l.push(e); } } }
-  const seuls = []; for (const e of E) {
+  const seuls = [], decales = []; for (const e of E) {
     let best = null, m = .32; for (const q of H.get(cl(e.x, e.z)) || []) { if (q.f === e.f || Math.min(q.v1, e.v1) - Math.max(q.v0, e.v0) < .6) continue; const d = Math.hypot(q.x - e.x, q.z - e.z) + (q.k === e.k ? .1 : 0); if (d < m) { m = d; best = q; } }
     if (!best) { e.f._x[e.k] = .02; seuls.push(e); continue; }
     const a = e.f.d, b = best.f.d, c = a[0] * b[1] - a[1] * b[0], dx = best.x - e.x, dz = best.z - e.z, sg = e.k ? 1 : -1; let s = Math.abs(c) > .2 ? (dx * b[1] - dz * b[0]) / c : (dx * a[0] + dz * a[1]) * .5; s *= sg;
-    e.f._x[e.k] = Math.max(-.04, Math.min(.35, s)) + (Math.abs(c) > .2 ? .001 : .006);
+    e.f._x[e.k] = Math.max(-.04, Math.min(.35, s)) + (Math.abs(c) > .2 ? .001 : .006); if (Math.abs(c) <= .2 && Math.abs(dx * a[1] - dz * a[0]) > .03) decales.push([e, best]);
   }
+  // deux murs qui se suivent sans être tout à fait dans le même plan (3 à 30 cm) : la petite marche entre eux
+  E.forEach((e, i) => { e.i = i; }); const faits = new Set(); for (const [e, q] of decales) { const cle = Math.min(e.i, q.i) + '/' + Math.max(e.i, q.i); if (faits.has(cle)) continue; faits.add(cle); const [a0, a1] = bout(e.f, e.k), [b0, b1] = bout(q.f, q.k), y0 = Math.max(a0, b0), y1 = Math.min(a1, b1), l = q.f._x[q.k] * (q.k ? 1 : -1); if (y1 - y0 > .5) (e.f._x[2] ||= []).push([e.k, q.x + q.f.d[0] * l, q.z + q.f.d[1] * l, y0, y1]); }
   // bouts qui ne touchent rien : l'autre bout le plus proche, à hauteur commune
-  if (!seuls.length) return; const G = new Map(), gr = (x, z) => Math.floor(x / 2) * 100003 + Math.floor(z / 2), faits = new Set(); E.forEach((e, i) => { e.i = i; const [a, b] = bout(e.f, e.k); e.b0 = a; e.b1 = b; const c = gr(e.x, e.z); let l = G.get(c); if (!l) G.set(c, (l = [])); l.push(e); });
+  if (!seuls.length) return; const G = new Map(), gr = (x, z) => Math.floor(x / 2) * 100003 + Math.floor(z / 2); E.forEach((e) => { const [a, b] = bout(e.f, e.k); e.b0 = a; e.b1 = b; const c = gr(e.x, e.z); let l = G.get(c); if (!l) G.set(c, (l = [])); l.push(e); });
   for (const e of seuls) {
     if (e.b1 - e.b0 < 1.2) continue; let best = null, m = 2; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const q of G.get(gr(e.x + i * 2, e.z + j * 2)) || []) { if (q.f === e.f || Math.min(q.b1, e.b1) - Math.max(q.b0, e.b0) < 1.2) continue; const d = Math.hypot(q.x - e.x, q.z - e.z); if (d < m && d > .05 && (d < .8 || de.get(q.f) === de.get(e.f))) { m = d; best = q; } }
     if (!best) continue; const cle = Math.min(e.i, best.i) + '/' + Math.max(e.i, best.i); if (faits.has(cle)) continue; faits.add(cle); (e.f._x[2] ||= []).push([e.k, best.x, best.z, Math.max(e.b0, best.b0), Math.min(e.b1, best.b1)]);
@@ -45,7 +47,7 @@ export function raccords(immeubles) {
 /** bas et haut d'un bout de façade */
 function bout(f, k) { let a = 1e9, b = -1e9; for (const [u, y] of f.p) if (k ? u > f.L - .15 : u < .15) { if (y < a) a = y; if (y > b) b = y; } return [a, b]; }
 /** murs de retour, vus des deux côtés */
-export function retours(D, f) { for (const [k, x, z, y0, y1] of f._x[2] || []) { const q = D.q, dx = x - q.ox, dz = z - q.oz, u = dx * q.dx + dz * q.dz, e = dx * q.nx + dz * q.nz, a = k ? f.L : 0; D.quad([a, y0, 0], [u, y0, e], [u, y1, e], [a, y1, 0]); D.quad([u, y0, e], [a, y0, 0], [a, y1, 0], [u, y1, e]); } }
+export function retours(D, f) { for (const [k, x, z, y0, y1] of f._x[2] || []) { const q = D.q, dx = x - q.ox, dz = z - q.oz, u = dx * q.dx + dz * q.dz, e = dx * q.nx + dz * q.nz, a = k ? f.L + f._x[1] : -f._x[0]; D.quad([a, y0, 0], [u, y0, e], [u, y1, e], [a, y1, 0]); D.quad([u, y0, e], [a, y0, 0], [a, y1, 0], [u, y1, e]); } }
 /** u d'un point du contour, bouts prolongés */
 export const allonge = (f, u) => (u < .03 ? u - f._x[0] : u > f.L - .03 ? u + f._x[1] : u);
 /** tuiles : [[nom, immeubles, rang du premier], …] ; idx0 : premier numéro du secteur ; lo : couche de chaque image lointaine */
@@ -69,12 +71,12 @@ export function lointain(tuiles, idx0, lo, cote, sans = { ids: new Set(), cles: 
         for (let i = 0; i < tri.length; i += 3) m.t(i0 + tri[i], i0 + tri[i + 1], i0 + tri[i + 2]);
       }
       if (b.gen && f.li) { const D = new Dessin(m, q); for (const l of f.li) if (l[0] === 'balcon') balconLoin(D, b, l, oc); m.te = b.te; m.couche = coucheMur(b, f, g); }
-      const P = pieds(f); so.facade(bats.length, b.f.indexOf(f), q, f.L, bo, f.p, f.mr ? 19 : m.couche, P.length > 0, (f.ou || []).map((o) => [o[1], o[2], o[3], o[4]]), (f.li || []).flatMap(([t, y, a, z, sa, h]) => (t === 'balcon' ? [[1, y + .12, a, z, sa]] : t === 'corniche' ? [[2, y + h, a, z, sa]] : t === 'bandeau' ? [[3, y + h, a, z, sa]] : [])));
+      const P = pieds(f); so.facade(bats.length, b.f.indexOf(f), f.att ? { ...q, ox: q.ox + q.nx * f.att.avance, oz: q.oz + q.nz * f.att.avance } : q, f.L, bo, f.p, f.mr ? 19 : m.couche, P.length > 0, (f.ou || []).map((o) => [o[1], o[2], o[3], o[4]]), (f.li || []).flatMap(([t, y, a, z, sa, h]) => (t === 'balcon' ? [[1, y + .12, a, z, sa]] : t === 'corniche' ? [[2, y + h, a, z, sa]] : t === 'bandeau' ? [[3, y + h, a, z, sa]] : [])));
       for (const [A, B] of P) {                          // muret sous le sol + collision
         const s = f.s, L = f.L || 1, ya = Math.min(A[1], s[0] + (s[1] - s[0]) * A[0] / L) - 2.5, yb = Math.min(B[1], s[0] + (s[1] - s[0]) * B[0] / L) - 2.5;
         const ua = allonge(f, A[0]), ub = allonge(f, B[0]), a = pose(ua, ya), c = pose(ub, yb), d = pose(ub, B[1]), e = pose(ua, A[1]); m.t(a, c, d); m.t(a, d, e);
       }
-      if (f._x[2]) { m.photo = 255; m.pw = 0; m.ao = .9; retours(new Dessin(m, q), f); }
+      if (f._x[2] && (!leger || f.c === 0)) { m.photo = 255; m.pw = 0; m.ao = .9; retours(new Dessin(m, q), f); }
       if (f.c === 0 && !(b.an > 1955 && plat(b))) {      // avant-toit : la ligne d'ombre en haut des façades se voit de très loin
         m.photo = 255; m.pw = 0; m.ao = .95; const T = f.p, S = aire2(T) < 0 ? -1 : 1, sm = m.te, cm = m.couche;
         for (let i = 0; i < T.length; i++) { let A = T[i], B = T[(i + 1) % T.length]; if (S < 0) { const t = A; A = B; B = t; } const l = A[0] - B[0]; if (l < 1.6 || A[1] < bo.v1 - .4 || B[1] < bo.v1 - .4 || Math.abs(A[1] - B[1]) > .12 * l) continue;
@@ -115,7 +117,7 @@ export function lointain(tuiles, idx0, lo, cote, sans = { ids: new Set(), cles: 
     m.drap = 0; m.photo = 255; m.pw = 0;
     if (!leger) { traitsLoin(m, b, plans); if (b.gen) chassisLoin(m, b, plans, g); } souches(m, b, plans, g, leger ? -1 : 0); releves(m, b, plans, g, 0);
     if (cache) { m.n = n0; m.k = k0; m.j = j0; }
-    bats.push({ x: b.f.map((f) => f._x), cache, id: b.id, idx: id, cle, bb: [x0, y0, z0, x1, y1, z1], sol: b.y0, pages: [...pages], st: b.st, adr: b.adr, te: b.te, prof: style(b).tab });
+    bats.push({ x: b.f.map((f) => f._x), cache, id: b.id, idx: id, cle, bb: [x0, y0, z0, x1, y1, z1], sol: b.y0, pages: [...pages], st: b.st, adr: b.adr, te: b.te, tv: b.tv || (b.co ? b.te : null), prof: style(b).tab });
   }
   return { geo: m.emballe(), bats, solides: so.emballe(), stats: { ...dehors, tri: (m.k + m.j) / 3, som: m.n } };
 }

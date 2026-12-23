@@ -3,7 +3,7 @@
 //   await a.va(x, z, { allure: 'trot' });  a.regarde(p);  a.vise(p);  a.tire();  a.posture = 'couvert';  a.retire();
 // Un acteur est un Corps (corps.js) avec des ordres. Sa cible, a.entite, est inscrite dans jeu.entites ; les coups passent par entites.frappe.
 import * as THREE from 'three';
-import { Corps, ecart, borne } from './corps.js';
+import { Corps, ecart, borne, lisse } from './corps.js';
 import { Chemins } from './chemin.js';
 import { Actions, COUPS } from './actions.js';
 import { Civil } from './civils.js';
@@ -21,7 +21,9 @@ export class Acteurs {
   constructor(jeu, G) { this.jeu = jeu; this.G = G; this.liste = []; this.chemins = new Chemins(jeu); this.n = 0; this.ms = 0; this.gestes = GESTES; }
   /** Crée un personnage. avatar : identifiant (voir info.avatars), rôle ('police', 'assaut', 'secours', 'pompier'…), 'homme', 'femme' ou rien (au hasard). null si la foule est pleine. */
   cree(o = {}) {
-    const F = this.G.figures; if (!F.libres.length) { const f = this.G.foule, p = f?.gens?.slice().sort((a, b) => (b.d || 0) - (a.d || 0))[0]; if (p) f.ote(p); } if (!F.libres.length) return null; const a = new Acteur(this, { ...o, avatar: this.avatar(o.avatar) }); if (a.vide) return null; this.liste.push(a); this.jeu.bus?.emet('acteur', { a, etat: 'cree' }); return a;
+    const F = this.G.figures; if (!F.libres.length) { const f = this.G.foule, p = f?.gens?.slice().sort((a, b) => (b.d || 0) - (a.d || 0))[0]; if (p) f.ote(p); } if (!F.libres.length) return null; const a = new Acteur(this, { ...o, avatar: this.avatar(o.avatar) }); if (a.vide) return null; this.liste.push(a); this.jeu.bus?.emet('acteur', { a, etat: 'cree' });
+    // un policier créé contre sa voiture en descend au lieu d'apparaître ; pour les autres : { depuis: véhicule }
+    const v = o.depuis || (o.camp === 'police' && this.jeu.vehicules?.pres?.(a.x, a.z, 3.4)?.find((q) => (q.police || q.genre === 'assaut' || /police/.test(q.modele || '')) && !q.deux && Math.abs(q.v || 0) < 2)); if (v) a.surgit(v); return a;
   }
   /** un passant de la foule devient un acteur : même silhouette, même endroit, même cible ; il garde la pose où il est surpris */
   adopte(p, o = {}) {
@@ -30,7 +32,7 @@ export class Acteurs {
   /** pas trop de corps ni de civils sortis de la foule : les plus anciens hors champ s'en vont */
   elague() { const c = this.jeu.camera?.position; if (!c) return; for (const [si, max] of [[(a) => a.mort && !a.garde, 14], [(a) => a.civil && !a.mort, 16]]) { const l = this.liste.filter(si); if (l.length <= max) continue; l.sort((a, b) => (a.fig.vu ? 1e4 : 0) - Math.hypot(a.x - c.x, a.z - c.z) - ((b.fig.vu ? 1e4 : 0) - Math.hypot(b.x - c.x, b.z - c.z))); for (const a of l.slice(0, l.length - max)) if (!a.fig.vu || Math.hypot(a.x - c.x, a.z - c.z) > 45) this.retire(a); } }
   avatar(v) {
-    const L = this.G.info.avatars; if (typeof v === 'number') return v; if (typeof v === 'string') { const l = v.split(/\s+/), q = l[(Math.random() * l.length) | 0]; let i = L.findIndex((a) => a.id === q); if (i >= 0) return i; const r = L.map((a, i) => i).filter((i) => L[i].role === q); if (r.length) return r[(Math.random() * r.length) | 0]; if (q === 'homme' || q === 'femme') { const s = L.map((a, i) => i).filter((i) => !L[i].role && L[i].sexe === (q === 'homme' ? 'h' : 'f')); return s[(Math.random() * s.length) | 0]; } console.warn(`[gens] avatar inconnu : ${v}`); }
+    const L = this.G.info.avatars; if (typeof v === 'number') return v; if (typeof v === 'string') { const l = v.split(/\s+/), q = l[(Math.random() * l.length) | 0]; let i = L.findIndex((a) => a.id === q); if (i >= 0) return i; const r = L.map((a, i) => i).filter((i) => L[i].role === q || (q === 'police' && L[i].role === 'agent' && Math.random() < 0.6)); /* une patrouille sur trois est une agente */ if (r.length) return r[(Math.random() * r.length) | 0]; if (q === 'homme' || q === 'femme') { const s = L.map((a, i) => i).filter((i) => !L[i].role && L[i].sexe === (q === 'homme' ? 'h' : 'f')); return s[(Math.random() * s.length) | 0]; } console.warn(`[gens] avatar inconnu : ${v}`); }
     const f = this.G.foule; return f?.adultes ? f.avatar() : L.findIndex((a) => !a.role);
   }
   pres(x, z, r, si = null) { return this.liste.filter((a) => Math.hypot(a.x - x, a.z - z) < r && (!si || si(a))); }
@@ -122,13 +124,23 @@ export class Acteur extends Corps {
   }
   suitVehicule() { const v = this.vehicule, o = this.ov; o.position.set(v.x, v.y || 0, v.z); o.rotation.set(-(v.tang || 0), v.cap, v.roul || 0); this.sv.braquage = v.braq || 0; this.x = v.x; this.y = v.y || 0; this.z = v.z; this.cap = v.cap; }
   quitteVehicule() { const v = this.vehicule; if (!v) return; this.entite.auVolant = false; if (v.conducteur === this) v.conducteur = null; const i = v.passagers?.indexOf(this) ?? -1; if (i >= 0) v.passagers.splice(i, 1); this.A.G.conducteurs.libere(this.fig); this.vehicule = null; this.e.ik = this.jambes; this.e.poings = this.armeNom ? [0.8, 0.95] : null; this.e.lacet = this.e.tangage = 0; this.e.racine = null; }
-  async descend() { const v = this.vehicule; if (!v) return false; const p = this.portiere(v, this.placeV), q = this.A.chemins.pose(p.x, p.z) || p; this.quitteVehicule(); this.place(q.x, q.z, v.cap + p.cote * 1.2); this.e.joue('souffle', { fondu: 0.5 }); await this.attend(0.3); return true; }
+  async descend() { const v = this.vehicule; if (!v) return false; const p = this.portiere(v, this.placeV), q = this.A.chemins.pose(p.x, p.z) || p; await this.extrait({ vers: q, cap: p.cote * 1.2 }); return !this.mort; }
+  /** Du siège au trottoir, sans saut. vers : { x, z } ; duree en secondes ; cap : relatif à celui de la voiture ; tire : arraché, buste en avant, un pas de travers. Promesse tenue dehors. */
+  extrait({ vers = null, duree = 0.8, cap = 0, tire = false, jette = null } = {}) {
+    const v = this.vehicule, h = this.hv; if (!v || !h) return Promise.resolve(false); const b = h.siege(), P = vers || this.portiere(v, this.placeV), dx = P.x - v.x, dz = P.z - v.z, y1 = this.sol(P.x, P.z, b.y + 0.7);
+    this.quitteVehicule(); this.x = b.x; this.y = b.y; this.z = b.z; this.cap = b.cap; this.D.fill(0); for (const q of this.P) q.vu = q.pose = false; this.auSol = false; this.fig.visible = true; this.e.ik = h.ik; h.poids = 1; this.e.joue(tire ? 'attente2' : 'souffle', { fondu: duree * 0.9 }); const x0 = b.x - v.x, z0 = b.z - v.z, c0 = ecart(b.cap, v.cap);
+    return new Promise((ok) => { this.actions.lance('sort', (dt) => { const q = Math.min(1, this.actions.t / duree), k = tire ? q * q * (2 - q) : lisse(q), kz = tire ? k * k : k, s = Math.sin(v.cap), c = Math.cos(v.cap), ax = x0 * c - z0 * s, az = x0 * s + z0 * c, bx = dx * c - dz * s, bz = dx * s + dz * c, lx = ax + (bx - ax) * k, lz = az + (bz - az) * kz, X = v.x + lx * c + lz * s, Z = v.z + lz * c - lx * s; this.vx = (X - this.x) / dt; this.vz = (Z - this.z) / dt; this.x = X; this.z = Z; this.y = b.y + (y1 - b.y) * k; this.cap = v.cap + c0 + ecart(cap, c0) * k; h.poids = 1 - Math.min(1, k * 1.3); if (tire) this.incl = [0.75 * Math.sin(Math.PI * Math.min(1, q * 0.72)), 0]; if (q >= 1 && jette) { this.tombe(jette); return false; } /* la chute part de cette pose-là */ return q < 1; }); const fin = () => { this.e.raccorde(0.07); this.e.ik = this.jambes; this.incl = null; this.auSol = undefined; for (const p of this.P) p.vu = false; ok(true); }; this.actions.quandFini = fin; });
+  }
+  /** Sort du véhicule contre lequel il vient d'être créé ; les ordres donnés entre-temps attendent qu'il soit debout. */
+  surgit(v) { const X = { x: this.x, z: this.z }, cap = this.cap, s = Math.sin(v.cap), c = Math.cos(v.cap), dx = this.x - v.x, dz = this.z - v.z, g = dx * c - dz * s >= 0, av = dx * s + dz * c > -0.7, C = v.conducteur, L = v.passagers ? [...v.passagers] : undefined; try { this.arriveVehicule(v, av ? (g ? 'conducteur' : 'passager') : g ? 'arG' : 'arD'); v.conducteur = C; v.passagers = L; this.extrait({ vers: X, duree: 0.75, cap: ecart(cap, v.cap) + (g ? 0.5 : -0.5) }); } catch { this.place(X.x, X.z, cap); v.conducteur = C; } }
   /** Appelé par JEU quand le joueur s'en prend au conducteur : il reste au volant jusqu'à ce que la main l'attrape (Marcheur.arrache). */
   ejecte_() { this.aEjecter = 9; this.A.victime = this; this.fig.visible = false; return this; }
   /** attend sur son siège d'être arraché */
   otage(dt) { const m = this.jeu.marcheur?.r, v = this.jeu.vehicules?.joueur; this.aEjecter -= dt; if (!this.vehicule) { if (m?.mode === 'entre' && v) { try { this.arriveVehicule(v, 'conducteur'); this.fig.visible = true; } catch (e) { this.aEjecter = 0; } } else if (this.aEjecter < 8.6) this.aEjecter = 0; } else if (m?.mode !== 'entre') this.aEjecter = 0; if (this.aEjecter > 0) return; this.aEjecter = 0; if (this.A.victime === this) this.A.victime = null; this.fig.visible = true; if (this.vehicule) this.ejecte({ recul: 1.2 }); else this.tombe({ vx: 0.6, vz: 0.6, vy: 0.2, tonus: 0.6, duree: 0.6 }); }
   /** Tiré hors du véhicule : tombe sur le côté (recul : vers l'arrière), puis se relève. */
   ejecte({ force = 2.4, recul = 0 } = {}) { const v = this.vehicule; if (!v) return false; this.aEjecter = 0; if (this.A.victime === this) this.A.victime = null; const p = this.portiere(v, this.placeV), s = Math.sin(v.cap), c = Math.cos(v.cap); this.quitteVehicule(); this.place(p.x - s * 0.15 * recul, p.z - c * 0.15 * recul, v.cap + p.cote * 1.2, v.y); this.fig.visible = true; this.A.G.figures.calcule(this.fig); this.tombe({ vx: (v.vx || 0) + c * p.cote * force - s * recul, vz: (v.vz || 0) - s * p.cote * force - c * recul, vy: 0.6, tonus: 0.6, duree: 0.7 }); this.dis('tombe'); return true; }
+  /** Le joueur le tire par le col : il sort en trébuchant vers l'arrière de la voiture, puis tombe de son élan (Marcheur.arrache). */
+  async arrache(duree = 0.5) { const v = this.vehicule; if (!v || this.mort) return false; const p = this.portiere(v, this.placeV), s = Math.sin(v.cap), c = Math.cos(v.cap), k = p.cote, X = v.l / 2 + 0.62, Z = -0.95; this.aEjecter = 0; if (this.A.victime === this) this.A.victime = null; await this.extrait({ vers: { x: v.x + c * k * X + s * Z, z: v.z - s * k * X + c * Z }, duree, cap: k * 2.15, tire: true, jette: { vx: c * k * 1.5 - s * 2.0, vz: -s * k * 1.5 - c * 2.0, vy: 0.2, tonus: 0.5, duree: 0.7 } }); if (!this.mort) this.dis('tombe'); return true; }
   // ---------- coups, chute, mort
   encaisse(coup) {
     this.dernier = coup; if (this.vehicule) return; const f = coup.force ?? 1.5, p = coup.x !== undefined ? this.partieProche(coup.x, coup.y, coup.z) : { partie: coup.partie || 'torse', cote: '', os: 3 }; const t = coup.type;

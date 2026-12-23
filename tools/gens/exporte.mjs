@@ -3,7 +3,7 @@
 import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer'; import fs from 'node:fs';
 await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
 const D = '/home/claude/raw/eq_gens/'; fs.mkdirSync(D + 'brut', { recursive: true });
-const ids = process.argv.slice(2).length ? process.argv.slice(2) : fs.readFileSync(new URL('./choisis.txt', import.meta.url), 'utf8').trim().split('\n');
+const ids = process.argv.slice(2).length ? process.argv.slice(2) : [...fs.readFileSync(new URL('./choisis.txt', import.meta.url), 'utf8').trim().split('\n').filter((i) => !/agee/.test(i)), 'police-male-06' /* son gilet */];
 const MORPHES = /AK_(\d+_)?(MouthSmile(Left|Right)|EyeBlink(Left|Right)|JawOpen|BrowInnerUp|BrowOuterUp(Left|Right)|CheekSquint(Left|Right)|EyeSquint(Left|Right))$/i;
 for (const id of ids) {
   const d = await io.read(D + 'avatars/' + id + '.glb'), r = d.getRoot(), skin = r.listSkins()[0], joints = skin.listJoints(), ib = skin.getInverseBindMatrices();

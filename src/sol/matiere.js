@@ -39,7 +39,11 @@ export async function creerMatiereSol(ctx) {
     s.uniforms.uSolA = { value: A.texture }; if (B) s.uniforms.uSolB = { value: B.texture }; s.uniforms.uCarte = { value: carte }; s.uniforms.uFeuil = { value: feuil }; s.uniforms.uLitiere = { value: litiere }; s.uniforms.uSaison = uSaison;
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${PRE(T)}attribute vec4 aSol, aTeinte; flat varying int vMat; flat varying vec2 vDir; varying vec2 vSu; varying vec4 vTei;`)
       .replace('#include <begin_vertex>', /* glsl */`#include <begin_vertex>
-        { vMat = int( aSol.x + .5 ); float an = aSol.y * .01308997; vDir = vec2( cos( an ), sin( an ) ); vec2 n = vec2( - vDir.y, vDir.x ), o = modelMatrix[ 3 ].xz, l = position.xz; float P = SOL_A[ vMat ].x * 8.;
+        { vMat = int( aSol.x + .5 ); float an = aSol.y * .01308997; vDir = vec2( cos( an ), sin( an ) ); vec2 n = vec2( - vDir.y, vDir.x ), l = position.xz, o = modelMatrix[ 3 ].xz;
+        #ifdef USE_BATCHING
+          o += batchingMatrix[ 3 ].xz;
+        #endif
+          float P = SOL_A[ vMat ].x * 8.;
           vSu = vec2( dot( l, vDir ), dot( l, n ) ) + mod( vec2( dot( o, vDir ), dot( o, n ) ), P ); vTei = aTeinte; }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${PRE(T)}flat varying int vMat; flat varying vec2 vDir; varying vec2 vSu; varying vec4 vTei; uniform mediump sampler2DArray uSolA${LEGER ? '' : ', uSolB'}; uniform sampler2D uCarte, uFeuil, uLitiere; uniform float uSaison;
         vec4 solTire( vec2 i, uint k ) { uvec3 v = uvec3( ivec3( ivec2( i ), int( k ) ) ) * 1664525u + 1013904223u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; v ^= v >> 16u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; return vec4( v & 65535u, ( v.x >> 16u ) & 65535u ) / 65535.; }`)
@@ -73,6 +77,6 @@ export async function creerMatiereSol(ctx) {
           normal = normalize( ( viewMatrix * vec4( Tw * nt.x + Bw * nt.y + Nw * nt.z, 0. ) ).xyz ); vec3 dn = fwidth( normal ); roughnessFactor = min( 1., sqrt( roughnessFactor * roughnessFactor + min( dot( dn, dn ) * .18, .12 ) ) );
         }`);
   };
-  m.customProgramCacheKey = () => 'sol-v2-' + niveau; ctx.mat.prepare(m, { sol: true });
+  m.customProgramCacheKey = () => 'sol-v3-' + niveau; ctx.mat.prepare(m, { sol: true });
   return { materiau: m, noms, poseCarte, saison(k) { uSaison.value = k; }, dispose() { A.dispose(); B?.dispose(); carte.dispose(); feuil.dispose(); litiere?.dispose(); m.dispose(); } };
 }

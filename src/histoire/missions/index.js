@@ -16,19 +16,24 @@ import h12 from './h12.js';
 import h13 from './h13.js';
 import h14 from './h14.js';
 import { h15 } from './h15.js';
+import h16 from './h16.js';
+import h17 from './h17.js';
+import h22 from './h22.js';
+import h23 from './h23.js';
+import s13 from './s13.js';
 import s22 from './s22.js';
 import s24 from './s24.js';
 import { c1, c6 } from './contrats.js';
 
-export const LISTE = [h00, h01, h02, h03, h04, h05, h06, h07, h08, h09, h10, ...h11, h12, h13, h14, ...h15];
+export const LISTE = [h00, h01, h02, h03, h04, h05, h06, h07, h08, h09, h10, ...h11, h12, h13, h14, ...h15, h16, h17, h22, h23];
 /** les originaux et les proches : missions secondaires, indépendantes de l'ordre du récit */
-export const ANNEXES = [s22, s24, c1, c6];
+export const ANNEXES = [s13, s22, s24, c1, c6];
 /** les départs sont des noms de lieux (« bouchon », « bourse@auto ») : résolus ici, une fois les vraies portes connues */
 export const place = (d) => { if (typeof d !== 'string') return d; const [c, m] = d.split('@'), L = LIEUX[c]; return !L ? null : m === 'auto' && L.auto ? L.auto : [L.x, L.z, L.cap]; };
 export const missions = () => [...LISTE, ...ANNEXES].map((d) => ({ ...d, depart: place(d.depart) }));
 /** missions qui s'enchaînent d'elles-mêmes : même nuit, même souffle */
-export const ENCHAINE = { h00: 'h01', h01: 'h02', h02: 'h03' };
+export const ENCHAINE = { h00: 'h01', h01: 'h02', h02: 'h03', h22: 'h23' };
 /** ce qui arrive au téléphone après une mission pour annoncer la suivante : { faite: [[fichier, bloc, secondes]] } */
-export const ANNONCES = { h04: [['h05', 'convocation', 60]], h12: [['h13', 'invitation', 70]], h14: [['h15a', 'annonce', 80]] };
+export const ANNONCES = { h04: [['h05', 'convocation', 60]], h12: [['h13', 'invitation', 70]], h14: [['h15a', 'annonce', 80]], h15d: [['h16', 'annonce', 150]], h16: [['h17', 'annonce', 260]], h17: [['h22', 'annonce', 240]] };
 /** jour de la semaine de chaque mission (0 = lundi) : l'horloge du jeu l'affiche */
-export const JOURS = { h00: 1, h01: 4, h02: 4, h03: 4, h04: 6, h05: 0, h06: 1, h07: 2, h08: 3, h09: 4, h10: 5, h11a: 5, h11b: 5, h11c: 5, h11d: 6, h12: 3, h13: 4, h14: 5, h15a: 6, h15b: 6, h15d: 0, s24: 6 };
+export const JOURS = { h00: 1, h01: 4, h02: 4, h03: 4, h04: 6, h05: 0, h06: 1, h07: 2, h08: 3, h09: 4, h10: 5, h11a: 5, h11b: 5, h11c: 5, h11d: 6, h12: 3, h13: 4, h14: 5, h15a: 6, h15b: 6, h15d: 0, h16: 1, h17: 2, h22: 5, h23: 6, s24: 6 };

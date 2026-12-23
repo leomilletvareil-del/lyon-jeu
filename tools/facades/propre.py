@@ -10,22 +10,26 @@ LUM = np.array([.12, .60, .28], np.float32)                      # poids de clar
 # ---------- couleur vraie du mur
 # repères (log R/V et log B/V linéaires en fonction du log de V) mesurés sur 2 000 façades : voile bleu des ombres profondes, blanchiment au soleil. calibre.py les refait par quartier.
 CAL = dict(ombre=dict(rg=(.010, -.093, -.009), bg=(-.031, .112, .029), L=46.), soleil=dict(rg=(.017, -.119, -.025), bg=(-.041, .144, .052), L=90.))
-MOY = (.19, -.31, 76.5)                                          # le mur lyonnais moyen : beige clair (rapports linéaires R/V et B/V, clarté L)
-MOYS = dict(art_deco=(.15, -.25, 77.5), moderne=(.10, -.19, 78.5), contemporain=(.09, -.17, 78.))      # après 1915 on peint plus blanc et plus gris
+MOY = (.15, -.14, 76.5)                                          # le mur lyonnais moyen, mesuré depuis la rue (rue.py, 880 façades de la Presqu'île, chaussée prise pour neutre) : beige clair, deux fois moins jaune qu'on ne le croit d'avion
+MOYS = dict(art_deco=(.15, -.14, 77.5), moderne=(.12, -.13, 78.5), contemporain=(.12, -.125, 78.))
 # écarts mesurés -> écarts vrais : même répartition à l'ombre et au soleil ; un mur n'est presque jamais verdâtre ni mauve, souvent rose ou ocre
-RG = dict(ombre=((-.6, -.2, -.09, 0, .11, .34, .9), (-.075, -.06, -.03, 0, .07, .29, .62)), soleil=((-.4, -.146, -.03, 0, .04, .18, .42, 1.), (-.075, -.06, -.02, 0, .065, .29, .50, .72)))
-BG = dict(ombre=((-.7, -.23, -.08, 0, .09, .18, .6), (-.46, -.22, -.05, 0, .03, .05, .07)), soleil=((-.8, -.42, -.16, -.037, 0, .03, .11, .5), (-.75, -.52, -.26, -.05, 0, .025, .05, .07)))
+RG = dict(ombre=((-.6, -.2, -.09, 0, .11, .34, .9), (-.06, -.045, -.02, 0, .04, .19, .50)), soleil=((-.4, -.146, -.03, 0, .04, .18, .42, 1.), (-.06, -.045, -.012, 0, .03, .16, .38, .62)))
+BG = dict(ombre=((-.7, -.23, -.08, 0, .09, .18, .6), (-.34, -.13, -.03, 0, .02, .035, .05)), soleil=((-.8, -.42, -.16, -.037, 0, .03, .11, .5), (-.55, -.34, -.12, -.025, 0, .015, .035, .05)))
 CL = dict(ombre=((-30, 0, 25), (-6, 0, 6)), soleil=((-45, -16, 0, 6), (-9, -4.5, 0, 6)))
 def ecarts(T, lum):
     """écarts de la couleur brute T (BVR sRGB 0-255) au mur moyen pris sous la même lumière : (log R/V, log B/V, clarté L)"""
+    if lum == 'rue': l = np.power(np.maximum(np.float32(T), 1.5) / 255, 2.2); return math.log(float(l[2] / l[1])) - MOY[0], math.log(float(l[0] / l[1])) - MOY[1], 0.      # vue de la rue, déjà ramenée au neutre
     k = CAL[lum]; l = np.power(np.maximum(np.float32(T), 1.5) / 255, 2.2); v = math.log(float(l[1])); p = (1, v, v * v); L = cv2.cvtColor(np.float32([[np.clip(T, 0, 255) / 255.]]), cv2.COLOR_BGR2LAB)[0, 0, 0]
     return math.log(float(l[2] / l[1])) - sum(a * b for a, b in zip(k['rg'], p)), math.log(float(l[0] / l[1])) - sum(a * b for a, b in zip(k['bg'], p)), float(L) - k['L']
 def teinte_vraie(T, lum, decal=(0., 0., 0.), st=None):
     """couleur du mur sans la lumière du vol ; decal = écarts habituels du quartier et de l'orientation (couleurs.py)"""
-    r, b, l = ecarts(T, lum); m = MOYS.get(st, MOY); r, b = float(np.interp(r - decal[0], *RG[lum])), float(np.interp(b - decal[1], *BG[lum]))
+    r, b, l = ecarts(T, lum); m = MOYS.get(st, MOY)
+    if lum == 'rue': return depuis(m[2] - 32 * max(0., r - .09) - 4 * max(0., -b - .12), MOY[0] + r, MOY[1] + b)
+    r, b = float(np.interp(r - decal[0], *RG[lum])), float(np.interp(b - decal[1], *BG[lum]))
     return depuis(m[2] + float(np.interp(l - decal[2], *CL[lum])) - 32 * max(0., r - .09) - 4 * max(0., -b - .12), m[0] + r, m[1] + b)      # un enduit rouge ou ocre est plus sombre qu'un enduit crème
 def neutre(T, lum, Tv, decal=(0., 0., 0.)):
     """pour ce qui n'est pas le mur (vitres, volets, portes) : (couleur brute, couleur vraie) d'un gris moyen sous la même lumière ; le mur peut être rouge, le volet gris reste gris"""
+    if lum == 'rue': g = lambda t: np.full(3, 255 * float(np.power(np.float32(t) / 255, 2.2) @ np.float32([.0722, .7152, .2126])) ** (1 / 2.2), np.float32); return g(T), g(Tv)
     k = CAL[lum]; l = np.power(np.maximum(np.float32(T), 1.5) / 255, 2.2); v = math.log(float(l[1])); p = (1, v, v * v); a = np.float32([math.exp(sum(x * y for x, y in zip(k['bg'], p)) + decal[1]), 1, math.exp(sum(x * y for x, y in zip(k['rg'], p)) + decal[0])])
     Y = np.float32([.0722, .7152, .2126]); lv = np.power(np.float32(Tv) / 255, 2.2); a = a * float(l @ Y) / float(a @ Y); c = np.float32([math.exp(MOY[1]), 1, math.exp(MOY[0])]); c = c * float(lv @ Y) / float(c @ Y); g = lambda t: 255 * np.power(np.clip(t, 1e-5, 1), 1 / 2.2); return g(a), g(c)
 def depuis(L, r, b):
@@ -168,7 +172,7 @@ def pose(M, T, Z=None, Tb=None, lum='ombre', st=None, yc=0):
             t = teinte_vraie(np.clip(np.float32(Tb) * np.exp(z), 1, 255), lum, st=st); l = np.power(np.float32(t) / 255, 2.2); Y = float(l @ np.float32([.0722, .7152, .2126])); C[m] = l * (((L0 * math.exp(.733 * float(z @ LUM)) + 16) / 116) ** 3 / max(Y, 1e-4))
         B = C
     L = B * np.power(M, 2.2)
-    if yc: y = L[:yc] @ np.float32([.0722, .7152, .2126]); L[:yc] = y[..., None] * np.float32([1.07, 1.0, .95])
+    if yc: y = L[:yc] @ np.float32([.0722, .7152, .2126]); L[:yc] = y[..., None] * .58 * np.float32([1.03, 1.0, .97])       # zinc ou ardoise : gris moyen, à peine froid
     m = L.max(2, keepdims=True); k = np.where(m > .75, (.75 + .25 * (1 - np.exp(-(m - .75) / .25))) / np.maximum(m, 1e-3), 1); return 255 * np.power(np.clip(L * k, 0, 1), 1 / 2.2)
 
 # ---------- assemblage pour une façade lue
@@ -186,5 +190,6 @@ def masques_mur(f, a, p, d, r, ppm):
     bad = r['bad']; cl = (cv2.resize((p[3] + p[8] + p[12] + p[4] + 1.3 * p[7]).astype(np.float32), (w, h)) > .42) & ~bad; cl = cv2.dilate(cl.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
     # raccords : limite d'ombre, limite de la partie cachée : la photo y ment
     g = int(.36 * ppm) | 1; N = np.ones((g, g), np.uint8); s = (a['omb'] > .5).astype(np.uint8); rac = cv2.dilate(s, N) != cv2.erode(s, N) if a['genre'] == 'mixte' else np.zeros((h, w), bool)
+    if 'rue' in a: g = int(.25 * ppm) | 1; N = np.ones((g, g), np.uint8); s = a['rue'].astype(np.uint8); rac |= cv2.dilate(s, N) != cv2.erode(s, N)      # couture entre la photo d'avion et la vue de la rue
     if bad.any(): g = int(.3 * ppm) | 1; N = np.ones((g, g), np.uint8); b = bad.astype(np.uint8); rac |= cv2.dilate(b, N) != cv2.erode(b, N)
     det = r['con'] & (o_ == 0) & ~cl & ~rac & ~r['vide']; det[r['lim']:] = False; return det & (matiere(p, h, w) | bad), det

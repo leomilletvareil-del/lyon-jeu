@@ -1,6 +1,6 @@
 # Ferme de façades : lit les photos des maquettes de la Métropole sur les machines gratuites de GitHub (4 cœurs chacune). Lancé par tools/ferme/facades.sh, jamais à la main.
 #   plan   : lots (une machine chacun) et arrondissements, d'après tools/ferme/commande_facades.json
-#   photos : chaque arrondissement est téléchargé une seule fois, trois à la fois pour ménager le serveur de la Métropole, puis partagé entre les lots
+#   photos : chaque arrondissement est téléchargé une seule fois, cinq à la fois pour ménager le serveur de la Métropole, puis partagé entre les lots
 #   lot    : assemble les immeubles, lit les façades, écrit s_I_J.pk et p_I_J.pk
 #   range  : tout ce qui est arrivé part sur la branche resultats/facades-<nom>, même si un lot a échoué
 name: facades
@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 5
       matrix:
         a: ${{ fromJSON(needs.plan.outputs.photos) }}
     steps:
@@ -79,7 +79,7 @@ jobs:
     timeout-minutes: 150
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: 10
       matrix:
         n: ${{ fromJSON(needs.plan.outputs.lots) }}
     steps:

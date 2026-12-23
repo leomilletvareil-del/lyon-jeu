@@ -41,9 +41,21 @@ def tuile_facades(I, J):
     p = f'{tu.FAC}s_{I}_{J}.pk'
     if not os.path.exists(p): return {}
     return {f"{b['id']}/{k}": f for t in tu.lit(p)[0].values() for b in t['im'] for k, f in enumerate(b['f'])}
+def fenetres_seules(I, J):
+    """la référence sans les photos : bords des vraies fenêtres, corniches et bandeaux des paquets de façades (2 s par secteur ; suffit quand tout le quartier est accordé ensemble)"""
+    out = {}; TU = tuile_facades(I, J)
+    for b in fiche(I, J):
+        for f in b['fa']:
+            cle = f"{b['id']}/{f['k']}"; e = TU.get(cle)
+            if e is None or e.get('syn') or e.get('mr') or f['L'] < 2.2: continue
+            W = _fenetres(e, max(f['s']))
+            if len(W) < 24: continue
+            A = np.array(W, float); u, y = A[:, 0], A[:, 1]; out[cle] = dict(P=np.float32(np.c_[f['o'][0] + f['d'][0] * u, y, f['o'][1] + f['d'][1] * u]), c=np.int8(A[:, 2]), w=np.float32(A[:, 3]), g=np.int16(A[:, 4]), sol=max(f['s']))
+    return out
 def reference(I, J):
     """{ 'id/k': { P: (n, 3) points du monde, c: classe, w: poids, im: photo redressée (JPEG), v: masque (PNG), y0, y1 } } ; gardé dans eq_devantures/ref/"""
     p, src = f'{REF}s_{I}_{J}.pkl', f'{RAW}ville/s_{I}_{J}.pkl'
+    if FERME: return pickle.load(open(p, 'rb')) if os.path.exists(p) else {}
     if os.path.exists(p) and os.path.getmtime(p) > os.path.getmtime(src): return pickle.load(open(p, 'rb'))
     import base; from lumiere import apprete; from photos import assure
     if not os.path.exists(f'{RAW}ville/blocs/H_{I // 4}_{J // 4}.npy'): base.prepare(I, J)
@@ -73,6 +85,13 @@ def contours(im, sig):
     out = []
     for s in sig: q = [cv2.GaussianBlur(G, (0, 0), s)[:, 24:-24] for G in E]; out.append(np.stack([(G - G[250:620].mean()) / (G[250:620].std() + 1e-6) for G in q]).astype(np.float32))
     return out
+def contours_vite(g, sig=1.5):
+    """contours signés à mi-définition (4, 512, 1024), pour chercher une position à 20 cm près"""
+    z = np.log(cv2.resize(g, (1024, 512), interpolation=cv2.INTER_AREA).astype(np.float32) + 12); z = cv2.copyMakeBorder(z, 0, 0, 24, 24, cv2.BORDER_WRAP); E = []
+    for dx, dy in ((1, 0), (0, 1)):
+        S = cv2.Sobel(z, cv2.CV_32F, dx, dy, ksize=3); N = cv2.boxFilter(np.abs(S), -1, (41, 41)) + .04
+        for sg in (-1, 1): E.append(np.minimum(.6 * np.maximum(sg * S, 0) * 2 / N + .4 * np.abs(S) / N, 5.))
+    q = [cv2.GaussianBlur(G, (0, 0), sig)[:, 24:-24] for G in E]; return np.stack([(G - G[125:310].mean()) / (G[125:310].std() + 1e-6) for G in q]).astype(np.float32)
 def aplomb(im):
     """tangage et roulis de l'appareil, d'après les verticales de la rue : une droite verticale est vue dans un plan qui contient le zénith. (Certains appareils sont montés penchés de 10 à 15°.) -> (tangage, roulis, part des contours d'accord)"""
     z = cv2.GaussianBlur(cv2.cvtColor(cv2.resize(im, (1024, 512), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 1.); z = np.log(z + 12); z = cv2.copyMakeBorder(z, 0, 0, 4, 4, cv2.BORDER_WRAP); gx, gy = cv2.Scharr(z, cv2.CV_32F, 1, 0)[:, 4:-4], cv2.Scharr(z, cv2.CV_32F, 0, 1)[:, 4:-4]

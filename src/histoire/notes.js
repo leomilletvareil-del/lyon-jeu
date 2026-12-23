@@ -3,6 +3,8 @@
 let ac = null, sortie = null, volume = 0.7;
 const pret = () => { if (typeof window === 'undefined') return null; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; if (!ac) try { ac = new AC(); sortie = ac.createGain(); const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 7200; sortie.connect(f).connect(ac.destination); } catch { return null; } if (ac.state === 'suspended') ac.resume?.().catch(() => {}); sortie.gain.value = volume; return ac; };
 export const regleVolume = (v) => { volume = v; };
+/** le contexte et la sortie communs, ou null sans navigateur (orchestre.js) */
+export const studio = () => { const A = pret(); return A ? { A, sortie } : null; };
 /** mi, sol dièse, si : le thème. On n'entend que les deux premières jusqu'à la mission 26. */
 export const THEME = [659.26, 830.61, 987.77];
 

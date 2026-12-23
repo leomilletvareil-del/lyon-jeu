@@ -1,5 +1,5 @@
 // L'horizon, côté ouvrier : tous les immeubles de la ville en volumes très simples, par carrés de 2 x 2 secteurs, les plus gros d'abord dans chaque carré. Format du fichier : docs/equipes/facades-3d.md.
-//   Un sommet = 24 octets : position (i16 x 4, décimètres autour du centre du carré), aTe (mur sRGB, hauteur d'étage en dm), aTt (toit sRGB, matière | 8 sans fenêtres | 16 murs-rideaux | style << 5), aPied (pied dm, hasard, case du secteur, 0)
+//   Un sommet = 24 octets : position (i16 x 4, décimètres autour du centre du carré), aTe (mur sRGB, hauteur d'étage en dm), aTt (toit sRGB, matière | 8 sans fenêtres | 16 murs-rideaux | style << 5), aPied (pied dm, hasard, case du secteur, 1 = couleur étalonnée)
 const COTE = 5120, X0 = -12800, Z0 = -21760;                                   // décimètres
 /** crans de taille (m) : `crans[k]` = nombre d'indices des immeubles plus gros que CRANS[k] ; la page ne dessine que ce qui dépasse quelques pixels */
 export const CRANS = Array.from({ length: 24 }, (_, k) => 4 * 1.2 ** k);
@@ -19,7 +19,7 @@ export async function horizon(pk, { monuments = true, leger = false } = {}) {
   for (const [c, b, v0, t0, m0, ox, oz, case_, i] of B) {
     let h = -1e9; for (let k = v0; k < v0 + b.v; k++) h = Math.max(h, so[k * 3 + 1]); let bh = 1e9; for (let k = v0; k < v0 + b.v; k++) bh = Math.min(bh, so[k * 3 + 1]);
     const et = b.niv ? Math.max(24, Math.min(60, Math.round((bh - b.y0 - 10) / b.niv))) : 32, drap = (b.mat & 7) | (b.st & 8 ? 8 : 0) | (b.st & 16 ? 16 : 0) | Math.min(7, b.st & 7) << 5, al = (Math.imul(i + 1, 2654435761) >>> 17) & 32767, base = c.n;
-    const s = (x, y, z) => { const q = c.n++ * 4; c.P[q] = x; c.P[q + 1] = y; c.P[q + 2] = z; for (let k = 0; k < 3; k++) { c.T[q + k] = im.getUint8(b.te + k); c.U[q + k] = im.getUint8(b.tt + k); } c.T[q + 3] = et; c.U[q + 3] = drap; c.D[q] = b.y0; c.D[q + 1] = al; c.D[q + 2] = case_; if (y > c.y1) c.y1 = y; };
+    const s = (x, y, z) => { const q = c.n++ * 4; c.P[q] = x; c.P[q + 1] = y; c.P[q + 2] = z; for (let k = 0; k < 3; k++) { c.T[q + k] = im.getUint8(b.te + k); c.U[q + k] = im.getUint8(b.tt + k); } c.T[q + 3] = et; c.U[q + 3] = drap; c.D[q] = b.y0; c.D[q + 1] = al; c.D[q + 2] = case_; c.D[q + 3] = b.dr & 2 ? 1 : 0; if (y > c.y1) c.y1 = y; };
     for (let k = v0; k < v0 + b.v; k++) s(so[k * 3] + ox - c.cx, so[k * 3 + 1], so[k * 3 + 2] + oz - c.cz); if (b.y0 < c.y0) c.y0 = b.y0;
     for (let k = t0 * 3; k < (t0 + b.t) * 3; k++) c.I[c.k++] = base + tr[k];
     bas.fill(-1, 0, b.v); const pied = (a) => { if (bas[a] < 0) { const k = v0 + a; bas[a] = c.n; s(so[k * 3] + ox - c.cx, b.y0, so[k * 3 + 2] + oz - c.cz); } return bas[a]; };

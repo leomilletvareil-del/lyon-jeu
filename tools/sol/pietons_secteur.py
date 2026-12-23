@@ -6,7 +6,7 @@ import sys, os, pickle, math, collections, time
 import numpy as np, cv2, shapely
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.strtree import STRtree
-from plan import EQ, X0, Z0, C, Source, polys, lignes, nombre, dehors, est_pont
+from plan import seg, EQ, X0, Z0, C, Source, polys, lignes, nombre, dehors, est_pont
 RAC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, RAC + '/tools/ville'); import paquet
 TYPES = ['trottoir', 'pietonne', 'passage', 'place', 'escalier']; PAS = .5; MG = 30
 def masque(g, x0, z0, n):
@@ -47,7 +47,7 @@ def secteur(I, J):
             if g.length < .4 or not g.intersects(car): continue
             q = g.intersection(car); q = max(lignes(q), key=lambda l: l.length, default=None)
             if q is None or q.length < .3: continue
-            y = np.asarray(q.simplify(.12).coords); s = np.asarray(shapely.segmentize(q, 3).coords); j, k = ix(s); la = nombre(p.get('width')) or (3.2 if ty == 'passage' else 2 * float(np.median(np.minimum(db[j, k], np.where(mc[j, k] > 0, .4, dc[j, k]))))); la = min(max(la, .8), {'trottoir': 5, 'pietonne': 9, 'passage': 4, 'escalier': 6}[ty])
+            y = np.asarray(q.simplify(.12).coords); s = np.asarray(seg(q, 3).coords); j, k = ix(s); la = nombre(p.get('width')) or (3.2 if ty == 'passage' else 2 * float(np.median(np.minimum(db[j, k], np.where(mc[j, k] > 0, .4, dc[j, k]))))); la = min(max(la, .8), {'trottoir': 5, 'pietonne': 9, 'passage': 4, 'escalier': 6}[ty])
             coupe = lambda e, o, ko: noeud(ko if np.hypot(*(e - o)) < .02 else ('b', round(float(e[0]), 1), round(float(e[1]), 1)), e); e = [coupe(y[0], x[0], ka), coupe(y[-1], x[-1], kb), TYPES.index(ty), int(round(la * 10)), y]
             if ty == 'passage' and p.get('crossing') in ('traffic_signals', 'controlled') and len(feux): d = np.hypot(*(feux - y.mean(0)).T); e.append(int(d.min() < 16))
             E.append(e)

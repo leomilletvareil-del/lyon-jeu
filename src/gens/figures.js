@@ -44,7 +44,7 @@ void sommetG(){
 #endif
   p = vec3(float(a.x & 65535u), float(a.x >> 16u), float(a.y & 65535u)) / 65535.0 * 2.8 - vec3(1.4, 0.3, 1.4);
 #ifdef PRES
-  if ((fl & 7u) == 2u) { vec3 r = normalize(p - vec3(0.0, 1.57, 0.015)); n = normalize(mix(dot(n, r) < 0.0 ? -n : n, r, 0.55)); } // mèches : éclairées comme le volume de la chevelure, jamais par l'envers
+  if ((fl & 7u) == 2u && ((fl >> 11u) & 1u) == 0u) { vec3 r = normalize(p - vec3(0.0, 1.57, 0.015)); n = normalize(mix(dot(n, r) < 0.0 ? -n : n, r, 0.55)); } // mèches : éclairées comme le volume de la chevelure, jamais par l'envers
 #endif
   uint sg = (fl >> 3u) & 15u, xt = iCoul.w >> 24u; vec4 vis = texelFetch(uPoses, ivec2(168, ligne), 0); // sourire, sourcils, hauteur du bassin
 #ifdef PRES
@@ -161,11 +161,11 @@ export class Figures {
   }
   /** Demande le modèle fin d'un avatar ; renvoie une promesse tenue quand il est affichable. */
   demande(av, garde = false) {
-    const e = this.etatAv[av]; if (e.place) { e.place.vu = this.im; if (garde) e.place.garde = true; return e.charge; } if (e.charge) return e.charge;
+    const e = this.etatAv[av]; if (e.place) { e.place.vu = this.im; if (garde) e.place.garde = true; return e.charge; } if (e.charge) return e.charge; if (e.rate > this.im) return null;
     const S = this.places, vieux = (q) => !q.garde && q.pret && q.vu < this.im - 20; let p = garde && (S[0].av < 0 || vieux(S[0])) ? S[0] : null; if (!p) for (const q of S) if (!q.plein && (q.av < 0 || (vieux(q) && (!p || q.vu < p.vu)))) { p = q; if (q.av < 0) break; } if (!p) return null; // le premier emplacement, plus fin, reste au joueur
     if (p.av >= 0) { this.etatAv[p.av].place = null; this.etatAv[p.av].charge = null; } p.av = av; p.pret = false; p.vu = this.im; p.garde = garde; e.place = p; p.mesh.visible = false;
     e.charge = (async () => { const id = this.info.avatars[av].id, pq = await chargePaquet(this.ctx.base + 'assets/gens/pres_' + this.info.avatars[av].pres + '.pk'); const j = await pq.json(id + '.json'), v = colonnes(await pq.bin(id + '.v'), 0, j.v, 8); p.maille.image.data.set(v); p.maille.needsUpdate = true;
-      p.mesh.geometry.setIndex(new THREE.BufferAttribute(indices(await pq.bin(id + '.i'), 0, j.t * 3), 1)); p.seg = j.seg; await this.couches(p.col, [[id + '.corps', 0], [id + '.tete', 1]], this.N.taille, pq); await this.couches(p.nor, [[id + '.corps_n', 0], [id + '.tete_n', 1], [id + '.cheveux', 2]], p.tn, pq); p.pret = true; p.mesh.visible = true; return true; })(); return e.charge;
+      p.mesh.geometry.setIndex(new THREE.BufferAttribute(indices(await pq.bin(id + '.i'), 0, j.t * 3), 1)); p.seg = j.seg; await this.couches(p.col, [[id + '.corps', 0], [id + '.tete', 1]], this.N.taille, pq); await this.couches(p.nor, [[id + '.corps_n', 0], [id + '.tete_n', 1], [id + '.cheveux', 2]], p.tn, pq); p.pret = true; p.mesh.visible = true; return true; })().catch(() => { p.av = -1; p.pret = false; e.place = e.charge = null; e.rate = this.im + 240; return false; }); return e.charge; // réseau coupé : on garde le modèle moyen et on réessaie plus tard
   }
   /** Sur téléphone, les pages lointaines d'un modèle n'arrivent qu'à sa première apparition. Rend le modèle à montrer (un proche parent si tout est pris). */
   loge(av) {

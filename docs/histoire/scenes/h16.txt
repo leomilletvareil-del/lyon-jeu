@@ -1,0 +1,134 @@
+@ h16 « Joutes » — Mardi 24 novembre, 14 h, vent du nord. La Saône, sous Saint-Georges, à côté de *La Revanche*. Zef.
+
+== berge | Le bas-port. Trois cents personnes en ciré, du vin chaud, une chaise vide avec une casquette de marinier dessus. Deux barques.
+1 loire (l'aînée ; elle a tout son temps) : Papa est mort sans dire laquelle.
+2 isere : Il ne l'a pas écrit non plus. J'ai retourné les comptes. Et le matelas.
+3 durance : Il m'a rien dit à moi. Donc c'est moi.
+4 loire : On verra.
+5 isere : Non.
+6 zef (il regarde la chaise) : Et ça se règle comment ?
+7 loire : Sur l'eau. Chacune son champion. On a pensé à toi.
+8 zef : J'ai coulé un bateau à votre famille.
+9 durance : Justement. Tu sais comment ça finit.
+
+== offre | Trois sœurs, trois façons de demander.
+10 loire : Avec moi, on attend que ça passe. Y a moins d'enterrements.
+11 isere : Avec moi, c'est quinze pour cent du fret. Virement le 5.
+12 durance : Moi je demande rien. Ça m'étonnerait que tu comprennes.
+
+== loire_choisie | Zef a choisi Loire.
+13 loire (elle a déjà sorti le plastron) : J'avais dit qu'on verrait.
+14 durance : Tu prends la sieste, quoi.
+
+== isere_choisie | Zef a choisi Isère.
+15 isere (elle note) : Bien. Signez là. Et là. C'est pour l'assurance.
+16 durance : Au moins, avec elle, on saura combien tu valais.
+
+== durance_choisie | Zef a choisi Durance.
+17 durance (rien, puis elle serre la sangle du plastron, trop fort) : Tu tombes, je te repêche pas.
+18 loire (à Isère) : Je te dois vingt euros.
+
+== regle | Le juge de lice. Quatre-vingt-un ans, un porte-voix, aucun besoin du porte-voix.
+19 passant~Le juge de lice : Trois passes ! On vise la croix ! Pas la tête, pas le ventre, pas la famille !
+20 passant~Le juge de lice : Celui qui tombe a tort. C'est comme au tribunal, en plus humide.
+21 zef : Et l'autre, en face, c'est qui ?
+22 basile (son carnet sous le ciré, il est venu pour le procès-verbal) : On l'appelle l'Écluse.
+23 zef : Pourquoi ?
+24 basile : Il s'ouvre jamais.
+
+== rame [variantes] | Les barques se lancent.
+25 passant~Le rameur de tête : HO ! HISSE ! Et tiens-toi droit, le livreur !
+26 passant~Le rameur de tête : Plus vite ! Y a du vent, y a du monde, y a ta mère !
+27 passant~Le rameur de tête : Baisse ta lance ! Tu vas faucher un clocher !
+28 zef : C'est normal, que ça bouge ?
+29 zef : D'habitude, j'ai un volant.
+
+== touche_eux [variantes] | L'Écluse a vacillé. Trois cents cirés font « oh ».
+30 passant~Le juge de lice : TOUCHÉ ! Il a bougé un orteil ! Je l'ai vu !
+31 passant~Le rameur de tête : Il a cligné ! En trente ans, il avait jamais cligné !
+
+== touche_moi [variantes] | Zef a tout pris dans le plastron. Il est encore debout, plus ou moins.
+32 zef (plus d'air) : …Ça va. J'ai une autre côte.
+33 passant~Le rameur de tête : Debout ! Tant que t'es pas mouillé, t'as raison !
+34 zef : On m'a déjà klaxonné moins fort.
+
+== rien [variantes] | Les lances ont glissé. Personne n'est tombé.
+35 passant~Le juge de lice : PASSE NULLE ! Remettez-moi ça, et avec des sentiments !
+
+== plouf_lui | L'Écluse tombe. Tout droit, sans un mot, comme un arbre. La vague monte jusqu'aux souliers du premier rang.
+36 passant~Le juge de lice (très doucement, pour la première fois de sa vie) : …Il s'est ouvert.
+37 loire : On a vu.
+
+== echec_plouf [variantes] | Zef est à l'eau. Elle est à neuf degrés.
+38 passant~Le juge de lice : IL A TORT !
+39 basile (il écrit) : Le champion s'est retiré. Verticalement.
+40 durance (du quai, une gaffe à la main) : J'ai dit que je te repêcherais pas. Attrape.
+
+== amarres | Personne n'applaudit longtemps. Un bruit de hache. Deux amarres coupées, un moteur, puis trois.
+41 isere : Non.
+42 loire : On était pourtant d'accord.
+43 zef : Ils font quoi ?
+44 durance (elle est déjà dans le zodiac) : Ils contestent.
+
+== course_loire [route] | Zodiac, à contre-courant. Loire est assise à l'avant, le dos à la route, un thermos entre les genoux.
+45 loire : Y a une pile de pont.
+46 zef : Où ?
+47 loire : Y avait.
+48 loire (elle jette l'ancre par-dessus bord ; derrière, quelque chose casse) : Ça allait nous freiner, de toute façon.
+49 loire : Tu conduis comme papa. Il est mort dans son lit, tu me diras. Enfin, à table.
+
+== course_isere [route] | Zodiac, à contre-courant. Isère, à l'avant, chiffre ce qui casse.
+50 isere : Pare-battage, quarante euros. Pagaie, trente. Ne touchez pas la peinture.
+51 zef : Ils nous tirent dessus !
+52 isere : Ils tirent sur du matériel amorti.
+53 isere (elle vide un jerrican sur l'eau, calmement) : Voilà. Eux, non.
+54 isere : Vous êtes à deux nœuds du tarif de nuit.
+
+== course_durance [route] | Zodiac, à contre-courant. Durance, debout, un pistolet de détresse dans chaque main.
+55 durance : Gauche ! Ta gauche ! Tu as toujours confondu !
+56 zef : Je conduis des voitures !
+57 durance : Tu les coules aussi ?
+58 durance (elle tire ; une fusée rouge, un moteur qui tousse) : Ça, c'était pour *L'Ablette*.
+59 zef : Qui c'est, l'Ablette ?
+60 durance : MON BATEAU, ZEF !
+
+== ponts [variantes] | Un pont passe au-dessus d'eux, trop bas, trop vite.
+61 zef : Baisse la tête !
+62 zef : Il était plus haut, d'en haut.
+63 zef : C'est limité à combien, sous un pont ?
+
+== ponton_loire | Le quai Saint-Antoine. Le moteur s'arrête. Ils dégoulinent.
+64 loire : Bon. C'est vu.
+65 zef : Et maintenant ?
+66 loire (elle lui tend le gobelet du thermos ; elle sourit, c'est la première fois) : Maintenant, on verra.
+
+== ponton_isere | Le quai Saint-Antoine. Le moteur s'arrête. Ils dégoulinent.
+67 isere : Quinze pour cent. Moins le jerrican.
+68 zef : T'as pas eu peur ?
+69 isere : Si. Je l'ai mis en frais généraux.
+
+== ponton_durance | Le quai Saint-Antoine. Le moteur s'arrête. Ils dégoulinent.
+70 durance (elle essore sa manche sur les pieds de Zef) : Tu tombes mieux qu'avant.
+71 zef : Je suis pas tombé.
+72 durance : C'est ce que je dis.
+
+== casquette | La casquette de Gaston est posée sur le banc du zodiac. Elle a fait toute la course. Personne ne sait qui l'a mise là.
+73 zef : Il aurait dit quoi ?
+74 loire : Qu'on a oublié de manger.
+75 isere : Que ça coûte cher en essence.
+76 durance (elle la met ; elle est trop grande) : Rien. Il aurait rien dit.
+
+== mouton [tel:mouton] | Plus tard. La capitaine a laissé un numéro. Zef rappelle.
+77 mouton : Sûreté, brigadier Mouton.
+78 zef : La capitaine Vallon m'a dit de rappeler.
+79 mouton : Elle est pas là. C'est mardi.
+80 zef : Et ?
+81 mouton : Le mardi, elle est jamais là.
+82 zef : Elle fait quoi, le mardi ?
+83 mouton (on entend un crayon) : J'ai noté la question.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+84 basile : Trois passes, un vainqueur, un procès-verbal illisible pour cause d'humidité.
+
+== annonce [sms:loire] | Le matin même.
+85 loire : Mardi, 14 h, à la péniche. Viens en vieux habits. Loire R.

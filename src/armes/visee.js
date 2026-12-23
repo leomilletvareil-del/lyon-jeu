@@ -21,6 +21,8 @@ export class Visee {
   vise(cam, pied, dt) {
     const S = this.S, J = S.jeu.J, p = cam.position; this.tv -= dt; o.x = p.x; o.y = p.y; o.z = p.z; d.x = this.dx; d.y = this.dy; d.z = this.dz; const saute = Math.max(0, (J.x - p.x) * d.x + (J.y + 1.4 - p.y) * d.y + (J.z - p.z) * d.z) * 0.9; o.x += d.x * saute; o.y += d.y * saute; o.z += d.z * saute;
     const m = S.W.rayon(o, d, 350, M), t = m ? m.t : 350, q = S.entites.rayon(o, d, t, { sauf: pied ? J.entite : [J.entite, J.vehicule?.entite] }); const D = q ? q.t : t; this.cible = q ? q.e : null; this.dist = D + saute; this.point.x = o.x + d.x * D; this.point.y = o.y + d.y * D; this.point.z = o.z + d.z * D;
+    // canon contre un mur : de l'épaule au point visé, quelque chose arrête la balle à bout portant
+    if ((this.tb = (this.tb || 0) - dt) <= 0) { this.tb = 0.1; let non = false; if (pied && this.dist > 2.2 && S.etat.a.mode !== 'melee' && S.etat.a.mode !== 'lancer') { const C = S.corps; o.x = J.x; o.y = J.y + (C?.accVoulu > 0 ? 0.95 : 1.4); o.z = J.z; const x = this.point.x - o.x, y = this.point.y - o.y, z = this.point.z - o.z, l = Math.hypot(x, y, z) || 1; d.x = x / l; d.y = y / l; d.z = z / l; const m2 = S.W.rayon(o, d, Math.min(l, 1.1), M); non = !!m2 && m2.quoi !== 'sol' && m2.matiere !== 'verre'; } this.bouchee = non; }
   }
   recul(r, a) { const C = this.S.corps, k = this.voiture ? 0.3 : 1, f = this.k > 0.5 ? 0.8 : 1; if (!C || this.voiture) return; const h = r.haut * k * f, c = r.cote * k * f; C.camTan += h; C.camCap -= c; this.dette.h += h * a.recul.retour; this.dette.c -= c * a.recul.retour; }
   /** freine le regard sur une cible et le tire doucement vers elle ; jamais à travers un mur */

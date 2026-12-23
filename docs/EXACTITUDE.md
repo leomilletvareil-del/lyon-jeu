@@ -14,8 +14,9 @@ Elle vaut pour **toutes les équipes** et passe avant la fantaisie : un Lyonnais
 ## Tableau (à remplir par chaque équipe, une ligne par type d'élément)
 | Équipe | Élément | Source | Vrai / déduit / inventé | Mesure |
 |---|---|---|---|---|
-| CHEF | Commerces nommés des 6 premiers secteurs du centre | OpenStreetMap | vrai (nom, métier, position) | 1 673 sur 1 830 posés à moins de 25 m (91 %) |
-| CHEF | Dessin des devantures | photos aériennes 2018, style par métier | déduit | à remplacer par les photos de rue |
+| DEVANTURES | Commerces nommés : nom, métier, horaires, place | OpenStreetMap (23 décembre 2026), SIRENE, points d'intérêt | vrai ; sûreté marquée (`conf`), jamais de nom inventé | 6 secteurs du centre : 1 945 commerces sur 1 994 dans leur local (98 %, contre 88 % avant), 0 paire de voisins inversée sur 846 ; 44 absents (galeries, cours, immeubles hors maquette) |
+| DEVANTURES | Largeur des locaux, enseigne, couleurs des devantures | photos de rue Panoramax 2022-2026, redressées sur la façade | vrai là où la photo existe (`ph` = mois de la photo) ; ailleurs style déduit | premier essai rue Victor-Hugo : 12 enseignes sur 13 lues au bon endroit, 5 cm entre prises ; Vieux Lyon piéton presque sans photo |
+| DEVANTURES | Kiosques, marchés, boutiques des galeries | OpenStreetMap, Ville de Lyon | vrai (jours compris) | 32 kiosques, 65 marchés, 7 galeries |
 | FAÇADES-PHOTO | Immeubles : volumes, étages, fenêtres, balcons, couleurs des murs | maquettes et photos aériennes 2018 de la Métropole | vrai là où la photo montre le mur ; parties cachées déduites des étages visibles (clé `q` = part vraiment vue) ; murs invisibles composés d'après une façade voisine (`syn: 1`) | à remplir quand le centre est fini |
 | FAÇADES-PHOTO | Portes d'allée et numéros | numéros de voirie de la Métropole, seuils du plan à 10 cm | vrai (position à 0,5 m près) | 443 numéros et 392 seuils dans le seul secteur 2_3 |
 | FAÇADES-PHOTO | Murs peints | OpenStreetMap et photos 2018 | vrai (la photo elle-même) | 112 fresques nommées à Lyon |
@@ -24,6 +25,8 @@ Elle vaut pour **toutes les équipes** et passe avant la fantaisie : un Lyonnais
 | FAÇADES-3D | Façades des secteurs que la photo n'a pas encore atteints | volume, année, étages et couleur réels ; percements composés selon le style | déduit, remplacé dès que la photo arrive | voir `gen: 1` |
 | FAÇADES-3D | Communes voisines à l'horizon (Villeurbanne, Caluire…) | emprises BDNB, hauteurs BD TOPO | emprise et hauteur vraies, toit et couleur déduits | environ 11 100 immeubles |
 | FAÇADES-3D | Menuiseries, ferronneries, volets quand la photo ne les montre pas ; linge, plantes, rideaux, silhouettes, guirlandes de décembre | style lyonnais de l'époque de l'immeuble | inventé | aucun élément nominatif |
+| FAÇADES-3D | Couleur des murs | photo aérienne de 2018, corrigée du jaune du soleil d'après 16 vraies vues de rue (Métropole, Licence Ouverte) | déduit : juste en moyenne, pas encore immeuble par immeuble | saturation médiane 12,4 -> 7,8, vrai 6,9 ; les rez-de-chaussée des boutiques restent à reprendre |
+| FAÇADES-3D | Façade de l'église Saint-Polycarpe (départ du jeu) | panorama de rue d'avril 2023 redressé, hauteurs de la maquette | ordre, portail, horloge et corniche vrais ; sculptures absentes, perron de 5 marches au lieu de 8, mur avancé de 1,3 m | en attendant le modèle de MONUMENTS |
 | BOUTIQUES | Nom, métier, place des commerces de rue | lots de FAÇADES-PHOTO (OpenStreetMap), puis registre DEVANTURES | vrai | un lieu inventé ne peut plus couvrir un commerce nommé (garde-fou dans `ouvrier.js`) |
 | BOUTIQUES | Horaires, rideau, lumière | OpenStreetMap (`opening_hours`) ; heures habituelles du métier à défaut | vrai / déduit | 9 105 commerces de Lyon avec horaires relevés, 1 % illisibles |
 | BOUTIQUES | Forme, couleurs, store, vitrine | style de l'immeuble et métier, couleur de la photo de 2018 ; relevé `dv` dès qu'il existe | déduit | mesures lues, pas encore livrées |
@@ -32,6 +35,12 @@ Elle vaut pour **toutes les équipes** et passe avant la fantaisie : un Lyonnais
 | LUMIÈRE | Montagnes à l'horizon | sommets d'OpenStreetMap, Terre ronde et réfraction | vrai pour les sommets, déduit entre deux sommets | Mont Blanc à 158,2 km, azimut 86,35°, 1,01° au-dessus de l'horizon |
 | LUMIÈRE | Lampadaires vus de loin, la nuit | mobilier du jeu (RUES) au centre, OpenStreetMap ailleurs | vrai là où ils sont relevés ; supposés tous les 30 m dans les rues sans relevé | 18 918 lampadaires relevés dans la zone |
 | LUMIÈRE | Circulation lointaine, la nuit | rues et sens de circulation d'OpenStreetMap | inventé (véhicules), vrai (axes et sens) | décor, au-delà de 450 m |
+| MONUMENTS | Monuments du centre : volumes, place, hauteurs | maquettes officielles 2018 de la Métropole, contrôlées puis corrigées au laser 2023 (`tools/monuments/exactitude.py`) | vrai | 16 monuments, 236 000 cases de 50 cm : écart médian de hauteur 26 cm ; décalage au sol de 25 cm au plus pour 14 sur 16. Fautes des maquettes corrigées : verrière de l’Opéra 3,40 m trop basse, clocher de la Charité écrasé d’un quart, toits de l’Hôtel de Ville 1 m trop hauts, tour métallique décalée de 1,50 m |
+| MONUMENTS | Façades des monuments : couleurs, décors, inscriptions | photos des mêmes maquettes (2018) | vrai (la photo) ; relief des baies, corniches et colonnes déduit de la photo ; ombres incrustées retirées | non mesuré |
+| MONUMENTS | Ponts et passerelles du centre | maquettes 2018, tablier calé sur le sol du jeu (`pontAt`) | vrai (arches, piles, mâts, parapets) ; dessin des garde-corps déduit | 16 ouvrages en place ; ponts de la Guillotière et de l’Université en fabrication |
+| MONUMENTS | Statues, vitraux, portes | place et taille : maquettes ; formes modelées, vitraux et rosaces dessinés dans l’esprit | déduit (statues, portes), inventé (scènes des vitraux) | aucune œuvre protégée recopiée |
+| MONUMENTS | Louis XIV, place Bellecour | piédestal : maquette 2018 ; cavalier : relevé 3D libre d’une autre statue équestre du roi | piédestal vrai, cavalier déduit | à remplacer si un relevé libre de l’original existe |
+| MONUMENTS | Éclairage de nuit | teintes connues (Fourvière blanche et bleue, cathédrale dorée) | déduit | à comparer à des photos de nuit |
 
 ## Images et signes
 - Une photo de rue sous licence ouverte peut servir de texture telle quelle. On ne redessine jamais un logo : sans photo utilisable, le nom s'écrit en lettres simples.

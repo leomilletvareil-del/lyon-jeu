@@ -1,9 +1,10 @@
 """Prépare sur notre serveur ce qu'il faut aux machines gratuites de GitHub pour fabriquer le sol, les arbres, le mobilier et le réseau à pied (voir sol.sh).
   python3 tools/ferme/sol_kit.py <nom> [tout | reste | I_J I_J …]      tout : les 234 secteurs ; reste : ceux qui n'ont pas encore de sol ou dont le relief a changé
+  python3 tools/ferme/sol_kit.py --reserve [tout | …]                  serre les paquets d'avance, sans toucher au kit ni à la commande (l'envoi suivant ne prend plus que quelques secondes)
 -> tools/ferme/commande_sol.json              lots de secteurs voisins (une machine chacun)
    /home/claude/raw/eq_rues/ferme/kit/*.xz     un paquet de sources par lot (OpenStreetMap, plan au 10 cm, couches de la Métropole, bâti, relief, arbres au laser) : données ouvertes seulement
 Sur la machine : sol_lot.py. Rien n'y est secret : le dépôt est public."""
-import sys, os, json, glob, lzma, pickle, hashlib, time
+import sys, os, json, glob, lzma, pickle, hashlib, time, fcntl
 import numpy as np
 RAC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); RAW = '/home/claude/raw/'; EQ = RAW + 'eq_rues/'; SRC = EQ + 'src/'; KIT = EQ + 'ferme/kit/'; PAR_LOT = 12
 # ---------- nombres serrés : millimètres entiers, différences successives, octets rangés par poids ----------
@@ -67,25 +68,31 @@ def lots(S):
             L.remove(l); c = np.mean(l, 0); min(L, key=lambda m: np.hypot(*(np.mean(m, 0) - c)) + (len(m) + len(l) > PAR_LOT + 5) * 99).extend(l)
     return L
 if __name__ == '__main__':
-    nom = sys.argv[1] if len(sys.argv) > 1 else 'essai'; q = sys.argv[2:] or ['tout']; tous = [tuple(s[:2]) for s in json.load(open(SRC + 'secteurs.json'))]; sys.path.insert(0, RAC + '/tools/sol')
+    AVANCE = '--reserve' in sys.argv; A = [a for a in sys.argv[1:] if a != '--reserve']; nom = 'reserve' if AVANCE else A.pop(0) if A else 'essai'; q = A or ['tout']; tous = [tuple(s[:2]) for s in json.load(open(SRC + 'secteurs.json'))]; sys.path.insert(0, RAC + '/tools/sol')
     if q == ['tout']: S = tous
     elif q == ['reste']: import ville_entiere as v; e = v.lis(); D = RAC + '/public/ville/sol/'; S = [s for s in tous if not os.path.exists(f'{D}t_{s[0]}_{s[1]}.pk') or not os.path.exists(f'{D}m_{s[0]}_{s[1]}.pk')]
     else: S = [tuple(map(int, s.split('_'))) for s in q]
-    os.makedirs(KIT, exist_ok=True); [os.remove(f) for f in glob.glob(KIT + '*')]; t = time.time(); L = lots(S); from plan import _tabliers; _tabliers(); 
-    if not os.path.exists(EQ + 'murs_centre.pkl') and os.path.exists(EQ + 'classes.pkl'): pickle.dump({'murs': pickle.load(open(EQ + 'classes.pkl', 'rb'))['murs']}, open(EQ + 'murs_centre.pkl', 'wb'), protocol=5)
-    C = [f for f in (SRC + 'secteurs.json', EQ + 'murs_centre.pkl', EQ + 'tabliers.pkl', RAW + 'laser/arbres/especes.json') if os.path.exists(f)]
-    import ville_entiere as V; json.dump({f'{a}_{b}': V.relief(a, b) for a, b in S}, open(EQ + 'empreintes.json', 'w')); C.append(EQ + 'empreintes.json')
-    with lzma.open(KIT + 'commun.xz', 'wb', preset=6) as z: pickle.dump({f: open(f, 'rb').read() for f in C}, z, protocol=5)
-    RES = EQ + 'ferme/reserve/'; os.makedirs(RES, exist_ok=True); garde = set()                                       # paquets déjà serrés, repris si leurs sources n'ont pas changé
+    RES = EQ + 'ferme/reserve/'; os.makedirs(RES, exist_ok=True); os.makedirs(KIT, exist_ok=True); t = time.time(); L = lots(S); from plan import _tabliers; _tabliers()
+    if not AVANCE:                                                          # ce que tous les lots partagent, et la place nette
+        [os.remove(f) for f in glob.glob(KIT + '*')]
+        if not os.path.exists(EQ + 'murs_centre.pkl') and os.path.exists(EQ + 'classes.pkl'): pickle.dump({'murs': pickle.load(open(EQ + 'classes.pkl', 'rb'))['murs']}, open(EQ + 'murs_centre.pkl', 'wb'), protocol=5)
+        C = [f for f in (SRC + 'secteurs.json', EQ + 'murs_centre.pkl', EQ + 'tabliers.pkl', RAW + 'laser/arbres/especes.json') if os.path.exists(f)]
+        import ville_entiere as V; json.dump({f'{a}_{b}': V.relief(a, b) for a, b in S}, open(EQ + 'empreintes.json', 'w')); C.append(EQ + 'empreintes.json')
+        with lzma.open(KIT + 'commun.xz', 'wb', preset=6) as z: pickle.dump({f: open(f, 'rb').read() for f in C}, z, protocol=5)
+    garde = set()                                                           # paquets déjà serrés, repris si leurs sources n'ont pas changé ; un verrou par paquet : deux envois à la fois se partagent le travail
     for n, l in enumerate(L):
         F = sorted({f for s in l for f in fichiers(*s)}); cle = hashlib.md5(repr([(f, os.path.getsize(f), int(os.path.getmtime(f))) for f in F]).encode()).hexdigest()[:16]; r = f'{RES}{cle}.xz'; garde.add(r)
-        if not os.path.exists(r):
-            with lzma.open(r + '.tmp', 'wb', preset=2) as z:
-                for f in F:
-                    g, d = lis(f)
-                    if '/laser/relief/' in f: d = {k: (np.round(a, 2) if a.dtype.kind == 'f' else a) for k, a in d.items() if k in ('h', 'p', 'eau')}      # au centimètre
-                    pickle.dump((f, g, serre(d)), z, protocol=5)
-            os.replace(r + '.tmp', r)
-        os.link(r, f'{KIT}lot_{n}.xz'); print('lot', n, len(l), 'secteurs', ' '.join(f'{a}_{b}' for a, b in l), round(os.path.getsize(r) / 1e6, 1), 'Mo', round(time.time() - t), 's', flush=True)
+        with open(EQ + 'ferme/verrou', 'w') as v:
+            fcntl.flock(v, fcntl.LOCK_EX)
+            if not os.path.exists(r):
+                with lzma.open(r + '.tmp', 'wb', preset=2) as z:
+                    for f in F:
+                        g, d = lis(f)
+                        if '/laser/relief/' in f: d = {k: (np.round(a, 2) if a.dtype.kind == 'f' else a) for k, a in d.items() if k in ('h', 'p', 'eau')}      # au centimètre
+                        pickle.dump((f, g, serre(d)), z, protocol=5)
+                os.replace(r + '.tmp', r)
+        if not AVANCE: k = f'{KIT}lot_{n}.xz'; os.path.exists(k) and os.remove(k); os.link(r, k)
+        print('lot', n, len(l), 'secteurs', ' '.join(f'{a}_{b}' for a, b in l), round(os.path.getsize(r) / 1e6, 1), 'Mo', round(time.time() - t), 's', flush=True)
+    if AVANCE: print('réserve prête :', len(L), 'lots', round(sum(map(os.path.getsize, garde)) / 1e6, 1), 'Mo'); sys.exit()
     [os.remove(f) for f in glob.glob(RES + '*') if f not in garde and time.time() - os.path.getmtime(f) > 7200]
     json.dump(dict(nom=nom, lots=[dict(n=n, secteurs=[f'{a}_{b}' for a, b in l]) for n, l in enumerate(L)]), open(RAC + '/tools/ferme/commande_sol.json', 'w'), indent=1); print(len(L), 'lots', len(S), 'secteurs, kit', round(sum(os.path.getsize(f) for f in glob.glob(KIT + '*')) / 1e6, 1), 'Mo')

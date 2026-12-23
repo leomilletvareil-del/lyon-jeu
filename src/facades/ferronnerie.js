@@ -22,19 +22,20 @@ export const MOTIFS = [null,
   { w: .62, traits: [T([[.02, .05], [.02, .97]], .018), T([[.10, .05], [.10, .74], [.52, .74], [.52, .05]], .013), T([[.17, .05], [.17, .62], [.45, .62], [.45, .05]], .013), T([[.24, .05], [.24, .50], [.38, .50], [.38, .05]], .013), T(arc(.31, .74, .12, 0, 180, 7, .12), .012), T([[.31, .50], [.31, .74]], .012), T([[.60, .05], [.60, .97]], .012)], ronds: [[.31, .62, .035]], lisses: [[.045, .024], [.86, .020]] },
   { w: .5, traits: [], ronds: [], lisses: [[.045, .03]], plein: true },
   { w: .5, traits: [], ronds: [], lisses: [[.52, .018]] },
-  { w: .5, traits: [], ronds: feuilles(), lisses: [], feuillage: true },
+  { w: .5, traits: [[.06, .10, .55], [.17, .15, .82], [.27, .24, .95], [.36, .40, .74], [.45, .42, .5]].map(([a, b, h]) => T([[a, 0], [(a + b) / 2 + .01, h * .5], [b, h]], .005)), ronds: [], feuilles: feuilles(), lisses: [], feuillage: true },
   ...LAMBREQUINS.map((l) => ({ w: l.w, traits: [], ronds: [], lisses: [], decoupe: l })),
 ];
 /** rang du premier lambrequin dans les motifs */
 export const LAMBREQUIN = 9;
-/** touffe de feuilles, plus serrée en bas */
-function feuilles() { const o = []; let h = 7; const r = () => ((h = (h * 16807) % 2147483647) / 2147483647); for (let i = 0; i < 74; i++) { const y = r() ** 1.35 * .92 + .02; o.push([r() * .5, y, .020 + .024 * r() * (1.1 - y * .6)]); } return o; }
+/** petites feuilles pointues, plus serrées en bas : [x, y, longueur en m, angle, largeur / longueur] */
+function feuilles() { const o = []; let h = 7; const r = () => ((h = (h * 16807) % 2147483647) / 2147483647); for (let i = 0; i < 190; i++) { const y = r() ** 1.4 * .90 + .02; o.push([r() * .5, y, .030 + .030 * r() * (1.2 - y * .6), Math.PI / 2 + (r() - .5) * 2.9, .34 + .16 * r()]); } return o; }
 /** motifs en tableau de textures N x N : r = distance signée au bord du fer (128 = bord, 8 par millimètre environ), g = fer (sert de part couverte une fois réduit) */
 export function champsMotifs(N = 256) {
   const S = 2, W = N * S, out = new Uint8Array(N * N * 2 * MOTIFS.length), c = new OffscreenCanvas(W, W), g = c.getContext('2d', { willReadFrequently: true });
   MOTIFS.forEach((m, k) => {
     if (!m) return; const X = (x) => x / m.w * W, Y = (y) => (1 - y) * W; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, W); g.strokeStyle = g.fillStyle = '#fff'; g.lineCap = g.lineJoin = 'round'; const e = Math.sqrt(m.w);                 // largeur et hauteur n'ont pas la même échelle : trait moyen
     if (!m.plein) for (const d of [-m.w, 0, m.w]) { for (const t of m.traits) { g.save(); g.beginPath(); t.p.forEach(([x, y], i) => (i ? g.lineTo(X(x + d), Y(y)) : g.moveTo(X(x + d), Y(y)))); g.setTransform(W / m.w, 0, 0, W, 0, 0); g.lineWidth = t.e * 1.15; g.stroke(); g.restore(); } for (const [x, y, r] of m.ronds) { g.beginPath(); g.ellipse(X(x + d), Y(y), r / m.w * W, r * W, 0, 0, 7); g.fill(); } }
+    for (const [x, y, l, a, la] of m.feuilles || []) for (const d of [-m.w, 0, m.w]) { const k = W / m.w, p = X(x + d), q = Y(y), c = Math.cos(a) * l * k, s = -Math.sin(a) * l * k, u = -s * la, v = c * la; g.beginPath(); g.moveTo(p, q); g.quadraticCurveTo(p + c * .45 + u, q + s * .45 + v, p + c, q + s); g.quadraticCurveTo(p + c * .45 - u, q + s * .45 - v, p, q); g.fill(); }
     for (const [y, ep] of m.lisses) g.fillRect(0, Y(y) - ep * W / 2, W, ep * W); if (!m.feuillage && !m.decoupe) g.fillRect(0, 0, W, W * .02);
     if (m.decoupe) { const l = m.decoupe, trace = (p) => { p.forEach(([x, y], i) => (i ? g.lineTo(x * W, y * W * .96) : g.moveTo(x * W, y * W * .96))); g.closePath(); }; g.beginPath(); trace([[0, 0], ...l.bas, [1, 0]]); g.fill(); g.fillStyle = '#000'; for (const t of l.trous) { g.beginPath(); trace(t); g.fill(); } g.fillStyle = '#fff'; }
     const s = g.getImageData(0, 0, W, W).data, B = new Uint8Array(W * W); for (let i = 0; i < B.length; i++) B[i] = s[i * 4] > 127 ? 1 : 0;

@@ -3,7 +3,7 @@
 import sys
 from synthese import *
 from paquet import ecrit; from atlas import range_
-from couleurs import releve, etalon, recale
+from couleurs import releve, etalon, recale, de_la_rue
 from locaux import verrou, numerote, corrige_locaux
 from PIL import Image; import io
 from shapely.geometry import Polygon as Poly
@@ -77,7 +77,7 @@ def exporte(I, J, prov=False):
     Bs = [b for b in Bs if b['id'] in R_]; mon = {}
     m = R + '/public/ville/monuments/emprises.json'
     if os.path.exists(m): mon = {i: x['cle'] for x in json.load(open(m)) for i in x.get('ids_batiments', [])}
-    p = f'{RAW}laser/toits/{I}_{J}.json'; Lz = json.load(open(p)) if os.path.exists(p) else {}; D = donneurs(R_, Bs); releve(I, J, Bs, R_); Et = etalon(I, J)
+    p = f'{RAW}laser/toits/{I}_{J}.json'; Lz = json.load(open(p)) if os.path.exists(p) else {}; D = donneurs(R_, Bs); p = f'{EQ}rue/{I}_{J}.pkl'; Dr = pickle.load(open(p, 'rb')) if os.path.exists(p) else {}; releve(I, J, Bs, R_); Et = etalon(I, J)
     if not prov: garde_modeles(D)
     if len(D) < 40: D += modeles({t[0]['id'] for t in D})                 # secteur pauvre : façades modèles gardées des autres quartiers
     bilan = {}; lo, px, tuiles = [], [], {}; loin = 1.
@@ -87,7 +87,7 @@ def exporte(I, J, prov=False):
         im = []
         for b in T:
             if b['id'] not in R_: continue
-            Q = R_[b['id']]; Cb = recale(b, Q['F'], Et); Ts = teinte_sure(b, Q['F'], Cb); Tf = harmonise(b, Q['F'], Cb); o = dict(id=b['id'], adr=b['adr'], an=b['an'], niv=b['niv'], st=b['style'], us=b['usage'], vo=b['volets'], y0=r2(b['y0']), h=r2(b['h']), te=[205, 190, 165], tt=Q['tt'], f=[], t=[])
+            Q = R_[b['id']]; Cb, Mr = de_la_rue(b, Q['F'], recale(b, Q['F'], Et), Dr); Ts = teinte_sure(b, Q['F'], Cb); Tf = [Mr.get(k, t) for k, t in enumerate(harmonise(b, Q['F'], Cb))]; Ts = Ts if Ts is not None or not Mr else next(iter(Mr.values())); o = dict(id=b['id'], adr=b['adr'], an=b['an'], niv=b['niv'], st=b['style'], us=b['usage'], vo=b['volets'], y0=r2(b['y0']), h=r2(b['h']), te=[205, 190, 165], tt=Q['tt'], f=[], t=[])
             if b['id'] in mon: o['mo'] = mon[b['id']]
             for f, r, tf in zip(b['facades'], Q['F'], Tf):
                 H = f['v1'] - f['v0']; A = f['L'] * H
@@ -120,7 +120,7 @@ def exporte(I, J, prov=False):
     nc = 0
     for v in tuiles.values(): numerote(v); nc += corrige_locaux(I, J, v)          # identifiants stables, puis vrais commerces du registre (équipe DEVANTURES)
     with verrou(I, J):
-        b_ = poids(f'{SORTIE}p_{I}_{J}.pk', ip); a_ = poids(f'{SORTIE}s_{I}_{J}.pk', {**{k: (dict(v=1, im=v), 'json.gz') for k, v in tuiles.items()}, **il})
+        b_ = poids(f'{SORTIE}p_{I}_{J}.pk', ip); a_ = poids(f'{SORTIE}s_{I}_{J}.pk', {**{k: (dict(v=1, co=1, im=v), 'json.gz') for k, v in tuiles.items()}, **il})
     tot = sum(v for (c, _), v in bilan.items() if c == 'rue') or 1
     print((I, J), len(R_), 'immeubles', len(il), 'pages loin', len(ip), 'pages proches', round(a_, 2), round(b_, 2), 'Mo', 'rue :', {e: f'{v / tot:.0%}' for (c, e), v in sorted(bilan.items()) if c == 'rue'}, flush=True); return True
 if __name__ == '__main__':

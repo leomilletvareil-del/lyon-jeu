@@ -30,3 +30,11 @@
 - **h10** joue maintenant dans la vraie `galerie` de INTÉRIEURS.
 - Portes : tout suit `docs/equipes/interieurs.md` (déménagements de 10 h 45 compris).
 - Reste : regarder les scènes à l'image (cadrages), régler la jauge « secousses » de h01, puis l'acte 2.
+
+## 23 décembre, 16 h 45 : prologue et acte 1 joués de bout en bout dans le vrai jeu
+- Ferme GitHub, vrai navigateur, qualité haute, pilote automatique : **h00, h01, h02, h03, h04, h05, h06, h07, h08, h09, h11a, h11c, h11d, h12 réussies**, sans erreur. Sous Node en plus : h10, h11b, h13, h14, h15a à d, s13, s22, s24, c6. h10 au navigateur : arrêtée par le son des moteurs (JEU prévenu).
+- **Caméra** : `src/histoire/cadre.js` cherche, plan par plan, une place d'où l'on voit vraiment celui qui parle (murs, plafonds, meubles, voitures garées, dos des figurants) ; `joue.mjs --cadres` note tous les plans : 833 plans, 14 gênés, tous expliqués.
+- **Scènes** : les gens s'écartent s'ils se chevauchent, les parapluies sont vraiment tenus, les gens d'un clan ne portent plus tous la même veste, la caméra coupe au lieu de glisser quand on change de lieu.
+- **Poursuites** (`talonne`) : le fuyard ne peut plus rester coincé contre un banc ou contre le joueur.
+- **Nouvelle mission** : h17 « Pianissimo » (l'Opéra, 119 répliques) : on marche quand l'orchestre joue fort, on se fige quand il se tait ; musique fabriquée par `src/histoire/orchestre.js`. Les trois lieux demandés à INTÉRIEURS sont là (carrière, chambre du milieu, Opéra).
+- Reste : revoir h10 au navigateur, contrôler h13 à h17 à l'image, puis h22, h23, h28 (lieux prêts) et les missions hors du centre dès que la ville entière est ouverte.

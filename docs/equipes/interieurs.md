@@ -23,9 +23,13 @@ I.ferme(cle, 'Fermé pour inventaire');  I.ouvre(cle)      // porte verrouillée
 I.lumiere(cle, false);  I.alarme(cle, true)         // courant coupé (éclairage de secours) ; sirène et gyrophare
 I.objet(cle, 'porte_coffre')                        // Object3D animé (porte de coffre, grille, rideau, tableau, collier…) ou null
 await I.anime(cle, 'porte_coffre', 'ouvre' | 'ferme' | 'arrache' | 'casse')
+await I.anime('carriere', 'facade_1', 'tombe')      // facade_1 à facade_6 : la façade bascule d'un bloc (2,5 s), casse en deux contre celle d'en face ; rendu au moment du choc ; évènement `chute { interieur, nom, x, y, z }`
+I.verrouille('galerie', 'porte_fer', 'Il manque une clé')   // porte intérieure tenue fermée ; I.verrouille(cle, nom, null) la libère. Sans cela, le joueur ouvre lui-même (E) toute porte `porte_…`
 ```
 - Événements : `entre { interieur: cle, genre, par }`, `quitte { interieur: cle, genre, par }`, `alarme { interieur, active }`.
 - Verbe de mission `yield* m.interieur(cle)` : guide jusqu'à la porte, puis attend que le joueur soit dedans.
+- Portes intérieures qui bougent dans les pièces simples : `galerie` : `porte_fer` ; `chambre` : `porte_a`, `porte_b`, `porte_c`, `porte_d` ; `banque` : `porte_coffre`. Une baie qui donne sur le vide a toujours une porte dessinée.
+- `chambre` n'a pas de porte en ville (`cache`) : on n'y entre que par `I.entre('chambre', { par: 'entree_a' | 'entree_b' | 'escalier' })`.
 - Un lieu pas encore fabriqué a une pièce simple aux bonnes dimensions, avec **tous ses points** : on peut écrire et essayer une mission tout de suite (`pret: false`).
 - Autres clés acceptées (demandées par HISTOIRE) : `canut_zef` = `planque`, `bouchon` = `bouchon_mado`, `surete` = `commissariat`, `armurerie` = `quincaillerie`, `superette` = `superette_pentes`. Il manque un point ou un lieu : une ligne dans `demandes.md`, on l'ajoute le jour même.
 - `porte` (le seuil) et `dedans` (1,5 m après le seuil) existent partout ; `derriere` est le point de rue où mène `sortie_secours`.
@@ -118,7 +122,7 @@ Ordre de fabrication : planque, supérette, armurerie, vêtements, garage, bouch
 |---|---|---|---|---|
 | `barbier` | Coupe-Gorge | 28 rue Tupin, 2e | 197, -572 | Barbier à l'ancienne : fauteuils chromés, carrelage noir et blanc, rasoir droit. |
 | `salon_raymonde` | Salon Raymonde | 44 rue Denfert-Rochereau, 4e | -500, -2076 | Coiffeuse du plateau depuis quarante ans : casques à bigoudis et confidences. |
-| `meche_courte` | Mèche Courte | 128 avenue du Maréchal-de-Saxe, 3e | 1107, 107 | Salon jeune de la rive gauche, couleurs vives, musique trop forte. |
+| `meche_courte` | Mèche Courte | 134 avenue du Maréchal-de-Saxe, 3e | 1115, 169 | Salon jeune de la rive gauche, couleurs vives, musique trop forte. |
 
 **Tatoueur** (genre `tatoueur`). Points : `table`, `employe`, `catalogue`, `miroir`, `attente_1`, `caisse`, `arriere`.
 
@@ -184,7 +188,7 @@ Ordre de fabrication : planque, supérette, armurerie, vêtements, garage, bouch
 
 | Clé | Nom | Adresse | Porte (x, z) | Pour l’écrire |
 |---|---|---|---|---|
-| `hopital` | Hôpital Saint-Côme | 3 place de l'Hôpital, 2e | 301, -153 | Urgences et quelques chambres, à côté de l'ancien Hôtel-Dieu. On s'y réveille. Jamais la cible d'une mission violente. |
+| `hopital` | Hôpital Saint-Côme | 23 rue Childebert, 2e | 363, -283 | Urgences et quelques chambres, à côté de l'ancien Hôtel-Dieu. On s'y réveille. Jamais la cible d'une mission violente. |
 
 **Commissariat** (genre `commissariat`). Points : `accueil`, `attente`, `bureau_1`, `bureau_2`, `bureau_commissaire`, `interrogatoire`, `cellule`, `lit_cellule`, `vestiaire`, `salle_des_preuves`, `ratelier`, `securite`, `sortie_secours`, `couvert_1`, `couvert_2`, `couvert_3`, `couvert_4`.
 
@@ -224,6 +228,24 @@ Ordre de fabrication : planque, supérette, armurerie, vêtements, garage, bouch
 |---|---|---|---|---|
 | `galerie` | La galerie des Pentes | 28 rue Burdeau, 1er (sous-sol) ; sorties : place des Terreaux (110, -1085) | -4, -1388 | Sous les Pentes, de la cave de la rue Burdeau à la place des Terreaux : soixante mètres de voûte de pierre, deux grilles au plafond, une salle à champignons, une porte de fer, une échelle. |
 
+**Décor** (genre `decor`). Points : `entree`, `fond`.
+
+| Clé | Nom | Adresse | Porte (x, z) | Pour l’écrire |
+|---|---|---|---|---|
+| `carriere` | La carrière | place de l’Homme de la Roche, quai Pierre-Scize, 5e (sous-sol) | -879, -972 | Dans le rocher de l'Homme de la Roche, derrière une porte de tôle verte : une salle taillée dans la pierre, et au milieu une rue entière qui n'existe pas, vingt-trois façades debout tenues par des étais. Points de ce lieu : `entree`, `table`, `chaise_1`, `chaise_2`, `chaise_3`, `fourneau`, `porte_cochere`, `plaque`, `etai_1`, `etai_2`, `etai_3`, `etai_4`, `couvert_1`, `couvert_2`, `couvert_3`, `couvert_4`, `couvert_5`, `couvert_6`, `passerelle`, `fond`. |
+
+**Galerie souterraine** (genre `souterrain`). Points : `entree`, `grille_1`, `grille_2`, `champi`, `table_1`, `table_2`, `porte_fer`, `vanne`, `echelle`.
+
+| Clé | Nom | Adresse | Porte (x, z) | Pour l’écrire |
+|---|---|---|---|---|
+| `chambre` | La chambre du milieu | sous la Presqu’île, 2e (sous terre) | 62, -588 | Une cave ronde sous la Presqu'île, balayée, habitée ; deux portes opposées, deux couloirs de vingt-cinq mètres. Points de ce lieu : `entree_a`, `entree_b`, `lit`, `rechaud`, `radio`, `projecteur`, `etagere`, `pateres`, `pantoufles`, `table`, `porte_a`, `porte_b`, `couloir_a`, `couloir_b`, `porte_c`, `porte_d`, `escalier`. |
+
+**Coulisses** (genre `spectacle`). Points : `coulisses_1`, `coulisses_2`, `coulisses_3`, `coulisses_4`.
+
+| Clé | Nom | Adresse | Porte (x, z) | Pour l’écrire |
+|---|---|---|---|---|
+| `opera` | L’Opéra, entrée des artistes | rue Joseph-Serlin, 1er | 312, -1096 | Les coulisses, le plateau et sa cage de vingt-six mètres, la passerelle des cintres, la salle, la loge 5 et son vestiaire. Points de ce lieu : `entree_artistes`, `coulisses_1`, `coulisses_2`, `coulisses_3`, `coulisses_4`, `monte_charge`, `foyer`, `cour`, `passerelle_1`, `passerelle_2`, `passerelle_3`, `loge_5`, `vestiaire`, `cloison`, `saluts`. |
+
 **Station de métro** (genre `metro`). Points : `entree_1`, `entree_2`, `portillons`, `guichet`, `distributeur`, `escalier`, `quai_a`, `quai_b`, `banc_a`, `banc_b`, `tunnel_a`, `tunnel_b`, `local_technique`, `couvert_1`, `couvert_2`, `couvert_3`, `couvert_4`.
 
 | Clé | Nom | Adresse | Porte (x, z) | Pour l’écrire |
@@ -244,3 +266,9 @@ Ordre de fabrication : planque, supérette, armurerie, vêtements, garage, bouch
 |---|---|---|---|---|
 | `discotheque` | La Vorgine | bas-port du quai Victor-Augagneur, 3e | 632, -150 | Péniche de 38 m amarrée au bas-port de la rive gauche du Rhône : bar et carré sur le pont, piste dans la cale. |
 <!-- fin lieux -->
+
+## Pièces simples : ce qu'il faut savoir pour les retoucher
+- Plans : `src/interieurs/plans.js` (une fonction par genre, ou par lieu : `carriere`, `chambre`, `opera`). Grands décors libres : `src/interieurs/decors.js` (`plan.decor`). Dessin et lumière de secours : `src/interieurs/secours.js`.
+- Contrôle : `node tools/interieurs/verifie.mjs [clés]` (points posés, atteignables), `node tools/interieurs/essai.mjs [clés]` (entrer et sortir partout, jeu sans image), `node tools/interieurs/voir.mjs carriere 0,1,2` (aperçu en 10 s sans navigateur ; compte les trous).
+- **Après toute retouche d'un plan** : `tools/verrou.sh node tools/interieurs/lumieres.mjs --manque` refait la lumière rangée (`public/assets/interieurs/lum/<cle>.pk`, 5 à 60 ko : ombres douces, trois rebonds). Si on l'oublie, rien ne casse : la pièce calcule une lumière plus pauvre en ouvrant la porte, et l'attente revient.
+

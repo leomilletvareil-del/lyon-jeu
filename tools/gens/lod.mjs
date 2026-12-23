@@ -10,7 +10,7 @@ for (const id of ids) {
   const P = new Float32Array(ab, 0, j.n * 3), A = new Float32Array(ab, j.n * 12, j.n * 5); let o = j.n * 32;
   const sorties = [[], []];
   for (const g of j.groupes) {
-    const I = new Uint32Array(ab, o, g.m * 3); o += g.m * 12; const c = CIBLE[g.page + '/' + g.opt] ?? CIBLE[g.page]; let prec = I;
+    const I = new Uint32Array(ab, o, g.m * 3); o += g.m * 12; const c = j.raide && g.page === 2 ? [560, 130] : CIBLE[g.page + '/' + g.opt] ?? CIBLE[g.page]; let prec = I;
     for (const k of [0, 1]) {
       const cible = Math.min(g.m, c[k]) * 3; if (!cible) continue;
       let [r] = Q.simplifyWithAttributes(prec, P, 3, A, 5, [0.35, 0.35, 0.35, 0.8, 0.8], null, cible, 0.25, []);

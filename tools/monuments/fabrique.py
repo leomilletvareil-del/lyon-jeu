@@ -30,7 +30,7 @@ def sommets(m, r, monde=None, ao=True):
     if len(v):                                                                    # une fenêtre = un seul tirage : pièces d'un seul tenant
         from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
         i, inv = soude(r.P[v].reshape(-1, 3), 5e-3); t = inv.reshape(-1, 3); _, lab = connected_components(coo_matrix((np.ones(2 * len(t)), (np.r_[t[:, 0], t[:, 1]], np.r_[t[:, 1], t[:, 2]])), shape=(len(i),) * 2), directed=False)
-        lab = lab[t[:, 0]]; c = r.centres()[v]; nb = np.bincount(lab); ce = np.stack([np.bincount(lab, c[:, k]) for k in range(3)], 1) / np.maximum(nb, 1)[:, None]; h = np.sin(np.round(ce * 4) @ np.array([12.9898, 78.233, 37.719])) * 43758.5453; lu[v] = (1 + (h - np.floor(h)) * 254).astype(int)[lab]
+        lab = lab[t[:, 0]]; mil = r.centres()[v]; nb = np.bincount(lab); ce = np.stack([np.bincount(lab, mil[:, q]) for q in range(3)], 1) / np.maximum(nb, 1)[:, None]; h = np.sin(np.round(ce * 4) @ np.array([12.9898, 78.233, 37.719])) * 43758.5453; lu[v] = (1 + (h - np.floor(h)) * 254).astype(int)[lab]
     info = np.stack([np.zeros(len(r)), r.M, lu.clip(0, 255), r.O], 1).astype('u1')
     return dict(POSITION=r.P.reshape(-1, 3).astype('f4'), NORMAL=n.reshape(-1, 3).astype('f4'), TEXCOORD_0=r.V.reshape(-1, 2).astype('f4'),
                 COLOR_0=np.c_[(c.reshape(-1, 3).clip(0, 1) * 255 + .5), np.full(len(r) * 3, 255)].astype('u1'), _INFO=np.repeat(info, 3, 0))
@@ -38,15 +38,15 @@ def sommets(m, r, monde=None, ao=True):
 
 def indexe(at, k=None):
     """soude les coins identiques -> attributs, indices"""
-    if k is not None: at = {a: v[np.repeat(k, 3)] for a, v in at.items()}
+    if k is not None: k = np.nonzero(k)[0] if np.asarray(k).dtype == bool else np.asarray(k); c = (k[:, None] * 3 + np.arange(3)).reshape(-1); at = {a: v[c] for a, v in at.items()}      # k : numéros de triangles (ou masque) -> leurs trois coins
     cle = np.c_[np.round(at['POSITION'] * 500).astype(np.int32), np.round(at['NORMAL'] * 60).astype(np.int32), np.round(at['TEXCOORD_0'] * 8192).astype(np.int32), at['COLOR_0'] // 6, at['_INFO']].astype(np.int32)
     v = np.ascontiguousarray(cle).view(np.dtype((np.void, cle.dtype.itemsize * cle.shape[1])))
     _, i, inv = np.unique(v, return_index=True, return_inverse=True)
     return {a: x[i] for a, x in at.items()}, inv.reshape(-1)
 
 
-def allege(at, idx, n, nom, err=None):
-    f = f'/tmp/mon_{nom}'; brut.ecrit(f + '.e', at, idx); subprocess.run(['node', os.path.join(ICI, 'allege_niveaux.mjs'), f + '.e', f + '.s', str(n), *([str(err)] if err else [])], check=True, stdout=subprocess.DEVNULL); r = brut.lit(f + '.s'); os.remove(f + '.e'); os.remove(f + '.s'); return r
+def allege(at, idx, n, nom, err=None, niv=None):
+    f = f'/tmp/mon_{nom}'; brut.ecrit(f + '.e', at, idx); subprocess.run(['node', os.path.join(ICI, 'allege_niveaux.mjs'), f + '.e', f + '.s', str(n), str(err or 0), *([str(niv)] if niv else [])], check=True, stdout=subprocess.DEVNULL); r = brut.lit(f + '.s'); os.remove(f + '.e'); os.remove(f + '.s'); return r
 
 
 def niveau(s, n):
@@ -57,7 +57,7 @@ def collisions(m, s):
     """volume simple pour les tirs, la marche et l'escalade : gros œuvre du niveau lointain, 3 500 triangles au plus. m.solides : pièces ajoutées à la main (colonnes…)"""
     k = ((s.L >= 2) & (s.K <= 2) & (s.aires() > .02)) | ((s.L == 1) & (s.K == 0) & (s.normales()[:, 1] > .9) & (s.aires() > .2)); q = s.prend(k); X = [q] + [x for x in getattr(m, 'solides', [])]; q = joint(X); P = np.round(q.P.reshape(-1, 3) * 50).astype(np.int64); _, i, inv = np.unique(P, axis=0, return_index=True, return_inverse=True); V = q.P.reshape(-1, 3)[i].astype('f4'); idx = inv.reshape(-1, 3); ok = (idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2]) & (idx[:, 0] != idx[:, 2]); idx, M = idx[ok], q.M[ok]
     if len(idx) > 3500:
-        n = np.zeros((len(V), 3), 'f4'); n[:, 1] = 1; at, idx2 = allege(dict(POSITION=V, NORMAL=n, TEXCOORD_0=np.zeros((len(V), 2), 'f4')), idx.reshape(-1).astype('u4'), 3500, m.cle + '_c'); V2, idx2 = at['POSITION'], idx2.reshape(-1, 3)
+        n = np.zeros((len(V), 3), 'f4'); n[:, 1] = 1; at, idx2 = allege(dict(POSITION=V, NORMAL=n, TEXCOORD_0=np.zeros((len(V), 2), 'f4')), idx.reshape(-1).astype('u4'), 3500, m.cle + '_c', None, .15); V2, idx2 = at['POSITION'], idx2.reshape(-1, 3)
         from scipy.spatial import cKDTree
         M = M[cKDTree(V[idx].mean(1)).query(V2[idx2].mean(1))[1]]; V, idx = V2, idx2
     return dict(V=V, I=idx.astype('u4'), M=M.astype('u1'))
@@ -86,14 +86,17 @@ def fabrique(cle):
     for g in (0, 1):                                                             # gros œuvre puis pièces fines : deux maillages, le second sans ombre au loin
         k = np.nonzero(pr.G == g)[0]
         if len(k): a, idx = indexe(ap, k); nt[g] = len(idx) // 3; a, idx = allege(a, idx, 0, cle, getattr(m, 'err', (.008, .010))[g]); nt[g + 2] = len(idx) // 3; prims.append(dict(nom=['gros', 'fin'][g], prims=[dict(attrs=a, idx=idx, mat=0)]))
+    for q in prims:
+        I = q['prims'][0]['idx'].reshape(-1, 3); plat = ((I[:, 0] == I[:, 1]) | (I[:, 1] == I[:, 2]) | (I[:, 0] == I[:, 2])).mean()
+        if plat > .02: raise RuntimeError(f'{cle} : {plat:.0%} de triangles sans surface dans « {q["nom"]} »')
     tmp = f'/tmp/mon_{cle}.glb'; glb.ecrit(tmp, prims, [atlas.webp(img, m.__dict__.get('qualite', 80))], mats)
     subprocess.run(['node', os.path.join(ICI, 'compresse.mjs'), tmp, tmp + '.c.glb', '16'], check=True, stdout=subprocess.DEVNULL); os.remove(tmp); import shutil; shutil.copy(tmp + '.c.glb', DEST + cle + '.glb.part'); os.replace(DEST + cle + '.glb.part', DEST + cle + '.glb'); os.remove(tmp + '.c.glb')
-    jalon('près'); nm, nl = (9000, 1400) if genre != 'pont' else (7000, 900); am = allege(*indexe(sommets(m, mo)), nm, cle); al = allege(*indexe(sommets(m, lo)), nl, cle); ac = collisions(m, s); lo_, hi_ = s.boite()
+    jalon('près'); nm, nl = getattr(m, 'tri', (14000, 1800) if genre != 'pont' else (9000, 1000)); am = allege(*indexe(sommets(m, mo)), nm, cle, None, .10); al = allege(*indexe(sommets(m, lo)), nl, cle, None, .6); ac = collisions(m, s); lo_, hi_ = s.boite()
     np.savez(ETAPES + cle + '.part.npz', **{'m_' + k: v for k, v in am[0].items()}, m_idx=am[1], **{'l_' + k: v for k, v in al[0].items()}, l_idx=al[1], **{'c_' + k: v for k, v in ac.items()}, img=cv2.resize(img, (512, 512), interpolation=cv2.INTER_AREA), lo=lo_, hi=hi_,
              nuit=np.array([*m.nuit['bas'], *m.nuit['haut'], m.nuit['force']]), format=2)
     os.replace(ETAPES + cle + '.part.npz', ETAPES + cle + '.npz'); jalon('moyen, loin, volumes')
     apercu_final(cle, s, img); jalon('aperçu'); print('  calcul (s) :', ', '.join(f'{b[0]} {b[1] - a[1]:.1f}' for a, b in zip(J[:-1], J[1:])), f'| en tout {J[-1][1] - J[0][1]:.0f} s de calcul', flush=True)
-    print(f'{cle}: près {nt[0]}+{nt[1]} -> {nt[2]}+{nt[3]} tri, moyen {len(mo)}, loin {len(lo)}, {os.path.getsize(DEST + cle + ".glb") / 1024:.0f} Ko, {time.time() - t0:.0f} s', flush=True)
+    print(f'{cle}: près {nt[0]}+{nt[1]} -> {nt[2]}+{nt[3]} tri, moyen {len(mo)} -> {len(am[1]) // 3}, loin {len(lo)} -> {len(al[1]) // 3}, {os.path.getsize(DEST + cle + ".glb") / 1024:.0f} Ko, {time.time() - t0:.0f} s', flush=True)
 
 
 def vues_auto(s):
@@ -125,7 +128,8 @@ def lot(duree, liste='/home/claude/raw/eq_monuments/a_faire.txt'):
         with open('/tmp/mon_equipe', 'a') as v:
             try: fcntl.flock(v, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError: return print('photo de l’équipe en cours : place rendue', flush=True)
-            c = L[0]; r = subprocess.run([sys.executable, os.path.abspath(__file__), c])
+            c = L[0]; e = ETAPES + c + '.npz'; deja = os.path.exists('/tmp/v/refaire') and os.path.exists(e) and os.path.getmtime(e) > os.path.getmtime('/tmp/v/refaire')      # déjà refait par un.sh
+            r = subprocess.run(['true'] if deja else [sys.executable, os.path.abspath(__file__), c])
         if r.returncode: print(c, 'ÉCHEC', r.returncode, flush=True)
         M = lit(); M.remove(c) if c in M else None; open(liste + '.t', 'w').write('\n'.join(M) + ('\n' if M else '')); os.replace(liste + '.t', liste)
 
@@ -138,5 +142,6 @@ def libere():
 if __name__ == '__main__':
     if '--lot' in sys.argv: lot(float(sys.argv[sys.argv.index('--lot') + 1]))
     else:
-        for c in (sys.argv[1:] or [k[0] for k in TOUT]):
+        d = '/tmp/v/dabord'; urgent = open(d).read().split() if os.path.exists(d) else []; os.remove(d) if urgent else None      # clés urgentes, faites avant la demande en cours
+        for c in (urgent + sys.argv[1:] or [k[0] for k in TOUT]):
             fabrique(c); libere(); import resource; print(f'  mémoire au plus haut : {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024:.0f} Mo', flush=True)

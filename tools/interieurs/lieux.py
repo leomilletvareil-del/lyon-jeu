@@ -64,7 +64,7 @@ L = [
  ('crampon', 'vetements', 'Crampon', 231, 'Avenue Jean Jaurès', 316.0, 2655.7, 0, 0, "Sport et plein air à Gerland : tenues de course, sacs, casques, parachutes."),
  ('barbier', 'coiffeur', 'Coupe-Gorge', 28, 'Rue Tupin', 197.3, -569.9, 0, 0, "Barbier à l'ancienne : fauteuils chromés, carrelage noir et blanc, rasoir droit."),
  ('salon_raymonde', 'coiffeur', 'Salon Raymonde', 44, 'Rue Denfert-Rochereau', -498.5, -2074.3, 0, 0, "Coiffeuse du plateau depuis quarante ans : casques à bigoudis et confidences."),
- ('meche_courte', 'coiffeur', 'Mèche Courte', 128, 'Avenue Maréchal de Saxe', 1103.7, 107.7, 0, 0, "Salon jeune de la rive gauche, couleurs vives, musique trop forte."),
+ ('meche_courte', 'coiffeur', 'Mèche Courte', 134, 'Avenue Maréchal de Saxe', 1115.0, 168.6, 0, 0, "Salon jeune de la rive gauche, couleurs vives, musique trop forte."),
  ('tatoueur_soie', 'tatoueur', 'Aiguille & Soie', 9, 'Rue des Capucins', 48.0, -1267.2, 0, 0, "Tatoueuse installée dans un ancien magasin de soie ; motifs de tissage."),
  ('tatoueur_encre', 'tatoueur', "L'Encre Noire", 20, 'Rue de Marseille', 712.9, 499.5, 0, 0, "Studio de la Guillotière : lettrages, vieille école, sans rendez-vous."),
  ('garage_marguerite', 'garage', 'Garage Marguerite', 38, 'Rue de Crimée', -139.0, -1737.0, 0, 0, "Mécanique générale du plateau dans une halle de 1900 : deux voitures, un pont, une cabine de peinture."),
@@ -85,7 +85,7 @@ L = [
  ('banque', 'banque', 'Banque Aubépin', 8, 'Rue de la Bourse', 350.7, -832.6, 0, 0, "Au fond d'une cour de la rue de la Bourse, grand hall de 1890, verrière, guichets de noyer ; salle des coffres au sous-sol, mitoyenne d'une cave."),
  ('casino', 'casino', 'Casino Belle-Rive', 2, 'Quai Général Sarrail', 706.2, -1072.0, 0, 0, "Face au Rhône : salle de jeu à colonnes, salon privé, coffre au sous-sol. Jetons de jeu seulement."),
  ('musee', 'musee', 'Fondation Malivert', 38, 'Rue Sala', -39.1, 309.5, 0, 0, "Collection privée près d'Ainay : soieries, peintures, un collier exposé sous verrière."),
- ('hopital', 'hopital', 'Hôpital Saint-Côme', 3, "Place de l'Hopital", 300.0, -151.9, 0, 0, "Urgences et quelques chambres, à côté de l'ancien Hôtel-Dieu. On s'y réveille. Jamais la cible d'une mission violente."),
+ ('hopital', 'hopital', 'Hôpital Saint-Côme', 23, 'Rue Childebert', 363.1, -281.4, 0, 0, "Urgences et quelques chambres, à côté de l'ancien Hôtel-Dieu. On s'y réveille. Jamais la cible d'une mission violente."),
  ('commissariat', 'commissariat', 'Commissariat de la rue Jarente', 17, 'Rue Jarente', -260.1, 413.8, 0, 0, "Accueil, bureaux, cellule au fond, salle des preuves."),
  ('entrepot_bechevelin', 'entrepot', 'Imprimerie Chavassieux', 45, 'Rue Béchevelin', 756.0, 649.0, 0, 0, "Ancienne imprimerie de la Guillotière sous une charpente métallique : rotatives à l'arrêt, bureau vitré en mezzanine."),
  ('entrepot_confluence', 'entrepot', 'Halle Seguin', 28, 'Rue Smith', -543.0, 1338.0, 0, 0, "Halle de fret de la Confluence, promise à la démolition."),
@@ -114,8 +114,11 @@ PROPRES = {'carriere': P('entree table chaise_1 chaise_2 chaise_3 fourneau porte
     'chambre': P('entree_a entree_b lit rechaud radio projecteur etagere pateres pantoufles table porte_a porte_b couloir_a couloir_b porte_c porte_d escalier'),
     'opera': P('entree_artistes coulisses_1 coulisses_2 coulisses_3 coulisses_4 monte_charge foyer cour passerelle_1 passerelle_2 passerelle_3 loge_5 vestiaire cloison saluts')}
 # portes sans façade d'immeuble relevée : x, z, cap, adresse, arrondissement ; cache = on n'y entre que par l'histoire ; porte = ce qu'on voit dehors
-FIXES = {'carriere': dict(x=-880.8, z=-975.8, cap=-2.74, adresse='place de l’Homme de la Roche, quai Pierre-Scize', arr='5e', porte='tole'),
+FIXES = {'carriere': dict(x=-879.0, z=-971.6, cap=-2.74, adresse='place de l’Homme de la Roche, quai Pierre-Scize', arr='5e', porte='tole'),
+    'opera': dict(x=312.0, z=-1096.1, cap=.195, adresse='rue Joseph-Serlin', arr='1er', porte='service'),
     'chambre': dict(x=62.0, z=-588.0, cap=0., adresse='sous la Presqu’île', arr='2e', cache=1)}
+# porte exacte d'un local relevé vide par DEVANTURES (public/ville/devantures/vides.json) : x, z, cap
+EXACTS = {'hopital': (363.2, -282.6, -.024), 'meche_courte': (1115.0, 168.65, 2.635)}   # ramenée au nu du mur (vides.json donne le point 1,2 m devant)
 PLUS = {'bouchon_mado': P('table_6 table_7 table_8 cadre chambre_froide telephone'), 'quincaillerie': P('tiroirs echelle escalier stand cible_1 cible_2 cible_3'), 'armurerie_beraud': P('escalier stand cible_1 cible_2 cible_3'), 'commissariat': P('miroir chaise_suspect chaise_policier')}
 ALIAS = {'canut_zef': 'planque', 'bouchon': 'bouchon_mado', 'surete': 'commissariat', 'armurerie': 'quincaillerie', 'superette': 'superette_pentes'}
 # traboules : autres sorties (relevé OpenStreetMap), dans l'ordre porte_b, porte_c
@@ -136,7 +139,7 @@ DEVANTURES = {'planque': PORTE, 'appart_haussmann': PORTE, 'loft': PORTE, 'derni
     'bouchon_mado': D(8.6, 'bouchon', g='app', col='8E1F1E', po=17), 'bouchon_zelie': D(6.6, 'bouchon', g='arc', col='4E1A20', po=10), 'bouchon_fernande': D(4.7, 'bouchon', g='app', col='24392B', po=7), 'bouchon_pot_fele': D(6.4, 'bouchon', g='feu', col='7E5A3A', po=13),
     'bar_navettes': D(6.4, 'bar', g='app', col='1C2B42', po=13), 'bar_pied_marin': D(5.4, 'bar', g='arc', col='233A56', po=7), 'bar_franc_jeu': D(7.4, 'bar', g='feu', col='7A1C1C', po=5), 'bar_velours': D(4.2, 'nuit', g='feu', col='4E1A20', po=19, **{'or': 1}),
     'bijouterie_valmorel': D(6.6, 'bijoutier', g='feu', col='17181A', po=2, **{'or': 1}), 'bijouterie_aurelien': D(4.4, 'bijoutier', g='app', col='1C2B42', po=1, **{'or': 1}), 'banque': D(3.1, t='cochere', po=2, titre='BANQUE AUBÉPIN'), 'casino': D(9., 'nuit', g='mod', col='4E1A20', po=11, titre='CASINO BELLE-RIVE', soir=1), 'musee': D(3., t='cochere', po=1, titre='FONDATION MALIVERT'),
-    'hopital': D(6., 'sante', g='mod', col='EDEAE0', po=4, titre='Urgences · Saint-Côme', soir=1), 'commissariat': D(6.4, 'public', g='mod', col='1C2B42', po=4, titre='POLICE', soir=1), 'entrepot_bechevelin': D(3.6, t='garage', col='5C6A64', po=5, titre='IMPRIMERIE CHAVASSIEUX'), 'entrepot_confluence': D(4.2, t='garage', col='5C6A64', po=5, titre='HALLE 3'), 'entrepot_port': D(4.2, t='garage', col='B9B6AC', po=6, titre='QUAI 7'), 'entrepot_vaise': D(4., t='garage', col='6E3A30', po=5, titre='SOIERIES MIRANDON'),
+    'hopital': D(10.4, 'sante', g='mod', col='EDEAE0', po=4, titre='Urgences · Saint-Côme', soir=1), 'commissariat': D(6.4, 'public', g='mod', col='1C2B42', po=4, titre='POLICE', soir=1), 'entrepot_bechevelin': D(3.6, t='garage', col='5C6A64', po=5, titre='IMPRIMERIE CHAVASSIEUX'), 'entrepot_confluence': D(4.2, t='garage', col='5C6A64', po=5, titre='HALLE 3'), 'entrepot_port': D(4.2, t='garage', col='B9B6AC', po=6, titre='QUAI 7'), 'entrepot_vaise': D(4., t='garage', col='6E3A30', po=5, titre='SOIERIES MIRANDON'),
     'salle_sport': D(8., 'sport', g='mod', col='202224', po=20, soir=1), **{k: D(1.7, t='porte', traboule=1) for k in ('traboule_longue', 'traboule_saint_antoine', 'traboule_gouverneur', 'cour_voraces', 'traboule_thiaffait', 'traboule_tolozan')}}
 def charge(n): return pickle.load(open(S + n, 'rb'))
 def sobre(t): return re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', (t or '').lower()).encode('ascii', 'ignore').decode())
@@ -177,6 +180,7 @@ def main():
         if genre == 'discotheque': o.update(adresse='bas-port du quai Victor-Augagneur', arr='3e', x=x, z=z, cap=round(math.pi / 2, 3)); out.append(o); continue
         r = recale(x, z, im, bat, voie); d = math.hypot(a[0][1] - r[1], a[0][2] - r[2]) if a else -1
         o.update(adresse=f'{num} {joli(voie)}', arr=arrondissement(a[0][3] if a else ''), x=round(r[1], 2), z=round(r[2], 2), cap=round(math.atan2(r[3][0], r[3][1]), 3), immeuble=r[5], larg=round(r[4], 1)); out.append(o)
+        if cle in EXACTS: o.update(zip(('x', 'z', 'cap'), EXACTS[cle]))
         if cle in DEVANTURES: o['devanture'] = DEVANTURES[cle]; o['num'] = str(num)
         if cle in SORTIES: o['sorties'] = [dict(x=q[0], z=q[1], rue=q[2]) for q in SORTIES[cle]]
         print(f"{cle:24s} {num} {voie:32s} porte ({r[1]:.1f}, {r[2]:.1f}) à {d:5.1f} m de l'adresse, {r[0]:4.1f} m du repère, façade {r[4]:.1f} m, {r[5]} {r[6]} niv {r[7]} {r[8] or ''}")

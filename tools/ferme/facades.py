@@ -52,6 +52,16 @@ def releve(s):
     tr, ex, co, vi = outils(); I, J = s; import pickle; B = [b for b in lit_secteur(I, J) if os.path.exists(f"{tr.F_}s_{I}_{J}/{b['id']}.pkl")]
     try: co.releve(I, J, B, {b['id']: pickle.load(open(f"{tr.F_}s_{I}_{J}/{b['id']}.pkl", 'rb')) for b in B})
     except Exception: traceback.print_exc()
+def couleurs_rue(s):
+    """vraies couleurs des façades du secteur, relevées dans les panoramas de la Métropole (rue.py)"""
+    tr, *_ = outils(); I, J = s; t = time.time()
+    try:
+        import pickle, rue; from relief import Sol; S = Sol(); F = []
+        for b in lit_secteur(I, J):
+            p = f"{tr.F_}s_{I}_{J}/{b['id']}.pkl"
+            if os.path.exists(p): F += [dict(r['e'], cle=f"{b['id']}/{j}") for j, (f, r) in enumerate(zip(b['facades'], pickle.load(open(p, 'rb'))['F'])) if f['cl'] == 'rue']
+        D = rue.mesure(F, lambda x, z: S.h(x, z)[0]); os.makedirs(rue.RUE, exist_ok=True); pickle.dump(D, open(f'{rue.RUE}{I}_{J}.pkl', 'wb')); return I, J, len(F), len(D), round(time.time() - t)
+    except Exception: traceback.print_exc(); return I, J, 0, 0, round(time.time() - t)
 def exporte(s):
     tr, ex, co, vi = outils(); I, J = s; c = time.process_time()
     try: ok = ex.exporte(I, J, prov=True)                      # un immeuble illisible n'arrête pas le secteur
@@ -67,12 +77,12 @@ def lot(n):
     with ProcessPoolExecutor(N) as P:
         nb = dict(zip(S, P.map(compte, S))); T = [(I, J, a, min(a + 24, nb[I, J])) for I, J in S for a in range(0, nb[I, J], 24)]; cpu = collections.Counter(); ra = collections.Counter(); fait = 0; dernier = time.time()
         for I, J, k, r, c in P.map(morceau, T): cpu[I, J] += c; ra[I, J] += r; fait += k; (time.time() - dernier > 30) and dit(fait, '/', sum(nb.values()), 'immeubles') ; dernier = time.time() if time.time() - dernier > 30 else dernier
-        dit('lecture finie,', round(sum(cpu.values())), 's de processeur'); list(P.map(releve, S)); E = {}
+        dit('lecture finie,', round(sum(cpu.values())), 's de processeur'); list(P.map(releve, S)); E = {}; V = list(P.map(couleurs_rue, S)); dit('couleurs relevées dans la rue :', sum(v[3] for v in V), 'façades sur', sum(v[2] for v in V), [v[:2] for v in V if not v[3]] or '')
         for I, J, ok, c in P.map(exporte, S):
             if not ok: dit('ÉCHEC', (I, J)); continue
             k = f'{I}_{J}'; cpu[I, J] += c; mo = []
             for q in 'sp': f = f'{R}/public/ville/facades/{q}_{k}.pk'; mo.append(round(os.path.getsize(f) / 1e6, 2)); shutil.copy(f, so)
-            E[k] = dict(v=C['version'], n=nb[I, J], c=round(cpu[I, J], 1), mo=mo, h=time.strftime('%d %H:%M'), rates=ra[I, J]); f = f'{EQ}calib/{k}.npy'; os.path.exists(f) and shutil.copy(f, f'{so}calib_{k}.npy')
+            E[k] = dict(v=C['version'], n=nb[I, J], c=round(cpu[I, J], 1), mo=mo, h=time.strftime('%d %H:%M'), rates=ra[I, J]); f = f'{EQ}calib/{k}.npy'; os.path.exists(f) and shutil.copy(f, f'{so}calib_{k}.npy'); f = f'{EQ}rue/{k}.pkl'; os.path.exists(f) and shutil.copy(f, f'{so}rue_{k}.pkl')
             with open(f'{RAW}ville/s_{k}.pkl', 'rb') as a, lzma.open(f'{so}im_{k}.pkl.xz', 'wb', preset=2) as b: shutil.copyfileobj(a, b)
     json.dump(E, open(f'{so}etat_{n}.json', 'w')); dit(len(E), 'secteurs sur', len(S), 'en', round((time.time() - T0) / 60, 1), 'min')
 def compte(s): return len(lit_secteur(*s))
@@ -84,4 +94,4 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'photos': photos(int(a[1]))
     elif a[0] == 'chauffe': chauffe(int(a[1]), int(a[2]))
-    else: os.environ['FERME'] = '1'; lot(int(a[1]))
+    else: os.environ.update(FERME='1', LYON_TELE='2'); lot(int(a[1]))

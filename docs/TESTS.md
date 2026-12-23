@@ -11,6 +11,9 @@ node tools/sims/police.mjs                    # témoins, arrestations, signalem
 node tools/sims/recit.mjs                     # chaque verbe de mission, reprise après un échec
 node tools/sims/rayon.mjs                     # W.rayon comparé à un calcul lent, coût
 node tools/sims/bousculade.mjs [graine] [s]   # jeu au hasard : cherche les plantages
+node tools/sims/arrestations.mjs [40]         # la police trouve-t-elle un joueur immobile, en quarante lieux ?
+node tools/sims/pas.mjs [cle,cle…]            # les lieux de l'histoire, joints à pied avec la vraie collision
+node tools/sims/tout.mjs [police,recit…]      # plusieurs essais à la suite, avec un résumé (huit secondes sur la ferme)
 node tools/sims/sauvegarde.mjs                # joue, sauve, relance, compare (argent, armes, heure, place…)
 node tools/histoire/joue.mjs [h00 h01] [--vrai]   # missions de l'histoire (équipe HISTOIRE)
 ```
@@ -23,6 +26,8 @@ node tools/smoke.mjs                          # accueil, démarrage, première i
 node tools/smoke.mjs --sim missions|marche|interface|trousse [--mobile] [--q moyenne]
 node tools/smoke.mjs --joue h00,h01 [--vrai]  # l'histoire dans le navigateur, avec les images des scènes
 node tools/smoke.mjs --mobile --iphone --memoire --q legere    # grand iPhone simulé, mémoire vidéo par fichier (/tmp/lyon-memoire.txt)
+node tools/smoke.mjs --mobile --iphone --webkit --q legere     # dans le moteur de Safari (iPhone, iPad, Mac) ; sur la ferme, il s'installe tout seul
+node tools/smoke.mjs --compresse              # avec le code compressé, comme la version publiée
 node tools/smoke.mjs --etapes '[{"js":"__game.tp(90,-1060,3)","avance":2,"photo":"terreaux"}]'
 node tools/photo.mjs lab/jeu.js bellecour,saint_jean --t 1600x900    # le jeu assemblé, sans interface
 ```

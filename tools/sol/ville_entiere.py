@@ -5,7 +5,7 @@ Arrêt propre : créer /home/claude/raw/eq_rues/STOP."""
 import sys, os, json, time, subprocess, hashlib, shutil
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(os.path.dirname(ICI)); EQ = '/home/claude/raw/eq_rues/'; sys.path.insert(0, ICI); import ortho5
 ETAT = os.environ.get('LYON_ETAT') or EQ + 'etat.json'; FERME = bool(os.environ.get('LYON_FERME'))                        # FERME : machine de GitHub (tools/ferme/sol_lot.py), plusieurs copies à la fois, rien à effacer ni à sommer
-V = dict(plan=4, peinture=5, tk=1, tuiles=5, mobilier=1, arbres=1, pietons=1)                        # versions des étapes
+V = dict(plan=4, peinture=6, tk=1, tuiles=8, mobilier=2, arbres=1, pietons=1)                        # versions des étapes
 DEP = dict(plan=(), peinture=('plan',), tk=('plan',), tuiles=('plan', 'peinture', 'tk', 'relief'), mobilier=('plan', 'relief'), arbres=('plan', 'relief'), pietons=('plan', 'peinture'))
 SCRIPT = dict(plan='plan.py', peinture='peinture.py', tk='trottoir_secteur.py', tuiles='tuiles.py', mobilier='mobilier_secteur.py', arbres='arbres_secteur.py', pietons='pietons_secteur.py')
 PHOTO = {'plan', 'peinture', 'tuiles', 'arbres'}
@@ -76,7 +76,7 @@ if __name__ == '__main__':
             if os.path.exists(EQ + 'liste_fond') and os.path.getsize(EQ + 'liste_fond') > 1: print('une commande attend dans liste_fond : pause', flush=True); sys.exit()
             faites, ok = groupe(g, I, J); e = lis()
             for k, t, cpu in faites: marque(e, I, J, k); e[n].get('echec', {}).pop(k, None); print(f'{n} {k} {t:.0f} s, processeur {cpu} s', flush=True)
-            if not ok: k = g[len(faites)]; q = e.setdefault(n, {}).setdefault('echec', {}); q[k] = q.get(k, 0) + 1; print(f'ÉCHEC {k} {n}', open(f'{EQ}log/{k}_{n}.log').read()[-300:].replace('\n', ' | '), flush=True)
+            if not ok: k = g[len(faites)]; q = e.setdefault(n, {}).setdefault('echec', {}); q[k] = q.get(k, 0) + 1; print(f'ÉCHEC {k} {n}', open(f'{EQ}log/{k}_{n}.log').read()[-1800:].replace('\n', ' | '), flush=True)
             ecris(e)
         if ok: faits += 1
         if ok and not FERME: subprocess.run([sys.executable, RAC + '/tools/index_ville.py'], stdout=subprocess.DEVNULL); ortho5.libere(I, J, {q for q in tous if not a_faire(e, *q)}, tous)

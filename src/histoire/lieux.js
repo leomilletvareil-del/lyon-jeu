@@ -5,7 +5,7 @@ const L = (nom, rue, pied, auto = null, o = {}) => ({ nom, rue, x: pied[0], z: p
 /** portes des intérieurs de l'histoire (secours si l'équipe INTÉRIEURS n'est pas là) : [x, z, cap vers la rue] */
 export const PORTES_INTERIEURS = {
   bouchon: [74.91, -1338.26, 0.234], canut_zef: [287.78, -1807.45, 1.013], canut_zelie: [311.28, -1940, 1.569], atelier_fine: [-510.43, -117.54, -1.694], hotel_aubepin: [-410.05, 449.1, 2.704], ficelle: [-309.75, -852.07, -1.493], notaire: [-305.65, 451.18, -2.031], quincaillerie: [300.33, -1230.48, -1.365],
-  surete: [-260.75, 415.31, -0.406], garage_marguerite: [-138.98, -1736.63, -3.096], banque: [350.45, -832.6, 1.558], cour_voraces: [161.7, -1595.32, -2.776], cave: [-380.01, -805.12, -1.525], galerie: [-3.83, -1388.15, -2.944], carriere: [-880.8, -975.8, -2.74],
+  surete: [-260.75, 415.31, -0.406], garage_marguerite: [-138.98, -1736.63, -3.096], banque: [350.45, -832.6, 1.558], cour_voraces: [161.7, -1595.32, -2.776], cave: [-380.01, -805.12, -1.525], galerie: [-3.83, -1388.15, -2.944], carriere: [-879, -971.6, -2.74], opera: [312, -1096.1, 0.195], chambre: [62, -588, 0],
 };
 /** un lieu dont le point à pied est le trottoir devant la porte d'un intérieur, face à la porte */
 const I = (nom, rue, interieur, auto) => { const [x, z, c] = PORTES_INTERIEURS[interieur]; return L(nom, rue, [x + Math.sin(c) * 2.3, z + Math.cos(c) * 2.3, c > 0 ? c - Math.PI : c + Math.PI], auto, { interieur }); };
@@ -38,6 +38,7 @@ export const LIEUX = {
   carriere: I('La carrière', 'Quai Pierre-Scize', 'carriere', [-886.4, -987.5, 1.95]),
 
   // ---------- Presqu'île
+  opera: I('L’Opéra, entrée des artistes', 'Rue Joseph-Serlin', 'opera', [291.6, -1086.2, 2.1]),
   opera_cote: L('Derrière l’Opéra', 'Rue Joseph-Serlin', [300, -1089, 2.1], [291.6, -1086.2, 2.1]),
   terreaux: L('Place des Terreaux', 'Place des Terreaux', [150, -1075, 1.5], [114.4, -1059.9, 1.6]),
   plaque_terreaux: L('La plaque des Terreaux', 'Place des Terreaux', [110, -1085, 1.5], [114.4, -1059.9, 1.6]),
@@ -45,7 +46,7 @@ export const LIEUX = {
   bourse_service: L('L’entrée de service de la banque', 'Rue Neuve', [338, -844.6, 0.1], [357.9, -839.5, 3.1]),
   cave_neuve: L('La cave de la rue Neuve', 'Rue Neuve', [330, -843.5, 3.1], [357.9, -839.5, 3.1]),
   chantier: L('Le chantier des Cordeliers', 'Place des Cordeliers', [330, -652, 0.4], [331.2, -640.5, 1.6]),
-  quai_antoine: L('Au bord de l’eau, quai Saint-Antoine', 'Quai Saint-Antoine', [-34, -498, -1.6], [-27.2, -496.7, 3.1]),
+  quai_antoine: L('Au bord de l’eau, quai Saint-Antoine', 'Quai Saint-Antoine', [-70.5, -498, -1.6], [-27.2, -496.7, 3.1]),
   marche: L('Le marché Saint-Antoine', 'Quai Saint-Antoine', [-52, -430, 0]),
   pecherie: L('Quai de la Pêcherie', 'Quai de la Pêcherie', [-62, -800, -1.6], [-54.6, -804.1, 3.1]),
   celestins: L('Place des Célestins', 'Place des Célestins', [-10, -185, -1.8], [-2.9, -192, 2.7]),
@@ -59,7 +60,7 @@ export const LIEUX = {
   pont_bonaparte: L('Pont Bonaparte', 'Pont Bonaparte', [-240, -163, -1.9], null, { pont: true }),
 
   // ---------- Vieux Lyon, Fourvière
-  saint_just: L('Le parvis de Saint-Just', 'Rue des Farges', [-913, 183, 2.2], [-921.5, 166.4, 2.2]),
+  saint_just: L('Le parvis de Saint-Just', 'Rue des Farges', [-922.5, 186.5, -2.57], [-921.5, 166.4, 2.2]),
   trois_maries: L('Place de la Baleine', 'Rue Saint-Jean', [-352, -520, 3.1]),
   longue_a: L('La Longue Traboule, côté rue Saint-Jean', 'Rue Saint-Jean', [-366.8, -462.4, -1.6]),
   longue_b: L('La Longue Traboule, côté rue du Bœuf', 'Rue du Bœuf', [-444, -488, -1.6]),
@@ -74,6 +75,7 @@ export const LIEUX = {
   peniche: L('La Revanche', 'Quai Maréchal-Joffre', [-560, 560, -1.2], [-557, 561.1, 0.6]),
   fourriere: L('La fourrière', 'Quai Fulchiron', [-740, 620, 0.6], [-747.3, 615.2, 0.6]),
   saint_jean: L('Place Saint-Jean', 'Place Saint-Jean', [-425, -345, 1.5]),
+  quai_romain: L('La porte du quai Romain-Rolland', 'Quai Romain-Rolland', [-254.6, -690, -1.6], [-248.1, -690.3, -3.1]),
   palais: L('Le palais de justice', 'Quai Romain-Rolland', [-266.5, -395, 1.5], [-269.6, -395.4, 2.9]),
 
   // ---------- plus loin : acte II et suivants (coordonnées du répertoire, à confirmer quand les secteurs seront ouverts)
@@ -92,8 +94,8 @@ export const LIEUX = {
 };
 for (const k in LIEUX) LIEUX[k].cle = k;
 
-/** intérieurs demandés à l'équipe INTÉRIEURS, pas encore livrés : l'histoire se joue devant la porte en attendant */
-export const DEMANDES = new Set(['carriere']);
+/** intérieurs demandés à l'équipe INTÉRIEURS, pas encore livrés : l'histoire se joue devant la porte en attendant (vide : tout est là) */
+export const DEMANDES = new Set([]);
 
 /** points d'intérieur dont l'histoire se sert, lieu par lieu (contrôlés par verifie.mjs contre lieux.json) */
 export const INTERIEURS = {
@@ -104,6 +106,8 @@ export const INTERIEURS = {
   ficelle: ['guichet', 'rang_1', 'rang_2', 'rang_3', 'scene', 'castelet', 'coulisses', 'regie', 'loge', 'cintres', 'trappe', 'sortie_secours'],
   notaire: ['attente_1', 'attente_2', 'attente_3', 'secretaire', 'bureau', 'chaise_1', 'chaise_2', 'chaise_3', 'dossiers', 'coffre', 'fenetre'],
   carriere: ['entree', 'table', 'chaise_1', 'chaise_2', 'chaise_3', 'fourneau', 'porte_cochere', 'plaque', 'etai_1', 'etai_2', 'etai_3', 'etai_4', 'couvert_1', 'couvert_2', 'couvert_3', 'couvert_4', 'couvert_5', 'couvert_6', 'passerelle', 'fond'],
+  opera: ['entree_artistes', 'coulisses_1', 'coulisses_2', 'coulisses_3', 'coulisses_4', 'monte_charge', 'foyer', 'cour', 'passerelle_1', 'passerelle_2', 'passerelle_3', 'loge_5', 'vestiaire', 'cloison', 'saluts'],
+  chambre: ['entree_a', 'entree_b', 'lit', 'rechaud', 'radio', 'projecteur', 'etagere', 'pateres', 'pantoufles', 'table', 'porte_a', 'porte_b', 'couloir_a', 'couloir_b', 'porte_c', 'porte_d', 'escalier'],
   galerie: ['entree', 'grille_1', 'grille_2', 'champi', 'table_1', 'table_2', 'porte_fer', 'vanne', 'echelle'],
   quincaillerie: ['comptoir', 'employe', 'munitions', 'tiroirs', 'escalier', 'stand', 'cible_1', 'cible_2', 'cible_3', 'couvert_1', 'couvert_2'],
   surete: ['accueil', 'interrogatoire', 'chaise_suspect', 'chaise_policier', 'miroir', 'cellule', 'salle_des_preuves'],

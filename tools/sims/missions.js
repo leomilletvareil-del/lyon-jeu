@@ -21,7 +21,7 @@
   };
   let loin = 0; for (const d of P.dests) { W.gps.vise(d.x, d.z); if (!W.gps.route(J.x, J.z)) loin++; } out.lieuxInjoignables = loin + '/' + P.dests.length; if (loin) echecs.push('lieux injoignables');
   for (const m of P.missions) { const L = m.lieu; if (L && (W.batimentA(L.x, L.z) || !W.dedans(L.x, L.z))) echecs.push('départ dans un mur : ' + m.id); }
-  const choix = globalThis.__seules; for (const m of P.missions) if (choix ? choix.includes(m.id) : m.genre !== 'histoire') await joue(m.id);      // les missions de l'histoire demandent un joueur : on les nomme pour les essayer
+  const choix = globalThis.__seules; for (const m of P.missions) if (choix ? choix.includes(m.id) : m.genre !== 'histoire' && !/^[hsc]\d/.test(m.id)) await joue(m.id);      // les missions de l'histoire demandent un joueur : on les nomme pour les essayer
   // dégâts, garage
   P.hp = 100; P.repos = 0; if (J.pied) await g.tp(J.x, J.z, 0); P.maj(1 / 30, { impact: 14 }); out.degatsChoc14 = Math.round(100 - P.hp); P.save.money = 2000; P.hp = 40; out.garage = { reparation: P.coutReparation(), repare: P.repare(), achat: P.achete('sportive'), voiture: J.modele, argent: P.save.money }; if (J.modele !== 'sportive') echecs.push('achat de la sportive'); P.achete('berline');
   out.echecs = echecs; return out;

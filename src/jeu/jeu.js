@@ -34,7 +34,7 @@ import { muette } from './interface/muette.js';
 import { pointSur } from './outils.js';
 export { NOMS_AMBIANCES } from './temps.js';
 
-const NIV = { haute: { trafic: 60, garees: 150, foule: 1 }, moyenne: { trafic: 34, garees: 80, foule: 0.6 }, legere: { trafic: 16, garees: 34, foule: 0.3 }, mobile: { trafic: 13, garees: 28, foule: 0.24 } };
+const NIV = { haute: { trafic: 60, garees: 230, rayon: 165, foule: 1.25 }, moyenne: { trafic: 34, garees: 150, rayon: 145, foule: 1.35 }, legere: { trafic: 16, garees: 85, rayon: 115, foule: 1.4 }, mobile: { trafic: 13, garees: 60, rayon: 95, foule: 1.3 }, economie: { trafic: 9, garees: 28, rayon: 70, foule: 0.8 } }; // voitures au plus, voitures garées au plus et jusqu'où (m), part de l'effectif de passants du niveau
 const ORDRE = ['sol', 'eau', 'facades', 'boutiques', 'monuments', 'vegetation', 'mobilier', 'vehicules', 'gens'];
 const t4 = [0, 0, 0, 0], v3 = new THREE.Vector3();
 /** fait avancer chargements et fabrications quand la boucle ne tourne pas : démarrage, pause, essais */
@@ -49,10 +49,10 @@ function depart(W, save, prologue) {
   const q = W.surRue(20, -118); pointSur(q.e.pts, q.e.cum, q.e.len / 2, t4); return { x: t4[0], z: t4[1], cap: Math.atan2(t4[2], t4[3]) };
 }
 
-export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save = { money: 0, runs: 0 }, ecrit = () => {}, etape = () => {}, choix = {}, reglages = {}, limite, assemble = null, ville = false, mobile = false, prologue = false }) {
-  const Q = mobile ? NIV.mobile : NIV[niveau] || NIV.haute, { scene, camera } = R, mesure = new Mesure(R), bus = new Bus(), entites = new Entites(bus), flux = new Flux();
+export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save = { money: 0, runs: 0 }, ecrit = () => {}, etape = () => {}, choix = {}, reglages = {}, limite, assemble = null, ville = false, mobile = false, economie = false, prologue = false }) {
+  const Q = mobile ? (economie ? NIV.economie : NIV.mobile) : NIV[niveau] || NIV.haute, { scene, camera } = R, mesure = new Mesure(R), bus = new Bus(), entites = new Entites(bus), flux = new Flux();
   const J = { x: 0, y: 0, z: 0, cap: 0, v: 0, vx: 0, vz: 0, pied: false, glisse: 0, ayl: 0, modele: save.car || 'berline', casse: 1, L: 4.5, l: 1.8, joueur: true, rapport: 1, regime: 0, boost: 1, vf: 0, heurte: false, entite: null };
-  const jeu = { bus, entites, flux, R, J, mesure, scene, camera, niveau, mobile, THREE, save, reglages, choix, ui: muette(), son: null, entrees: null, pause: false, pret: false, temps: 0, tImage: -1e9, vitesse: 1, heure: 14, jour: save.jour || 1, ambiance: 'apresmidi', cycle: true, libre: null, photo: null, cameraPrise: null, pharesVoulus: -1, chocPolice: 0, instantane: false, ev: null, /** 0 = lundi */ get jourSemaine() { return (this.jour + 1) % 7; } };
+  const jeu = { bus, entites, flux, R, J, mesure, scene, camera, niveau, mobile, economie: mobile && economie, THREE, save, reglages, choix, ui: muette(), son: null, entrees: null, pause: false, pret: false, temps: 0, tImage: -1e9, vitesse: 1, heure: 14, jour: save.jour || 1, ambiance: 'apresmidi', cycle: true, libre: null, photo: null, cameraPrise: null, pharesVoulus: -1, chocPolice: 0, instantane: false, ev: null, /** 0 = lundi */ get jourSemaine() { return (this.jour + 1) % 7; } };
   const arretePompe = pompe(jeu); etape('Plan de la ville', 0.03); const index = (jeu.index = await chargeIndex(base));
   const W = (jeu.W = await creerMonde({ base, etape, flux, index, ville }));
   const ctx = (jeu.ctx = { THREE, R, renderer: R.renderer, scene, camera, mat: R.mat, niveau, mobile, monde: W, base, ouvrier, boutiques: false, bus, flux, index, jeu });
@@ -64,12 +64,12 @@ export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save =
   W.modules = M; etape('Mise en route de la circulation', 0.88); void W.gpsPied;
 
   // ---------- véhicules, joueur
-  const parc = (jeu.parc = creerParc(M.vehicules)), garees = (jeu.garees = new Stationnement({ W, parc, max: Q.garees })), circulation = (jeu.circulation = new Circulation({ W, parc, nombre: Q.trafic })), pilotes = (jeu.pilotes = new Pilotes({ W, parc })); circulation.premier = true;
+  const parc = (jeu.parc = creerParc(M.vehicules)), garees = (jeu.garees = new Stationnement({ W, parc, max: Q.garees, rayon: Q.rayon })), circulation = (jeu.circulation = new Circulation({ W, parc, nombre: Q.trafic })), pilotes = (jeu.pilotes = new Pilotes({ W, parc })); circulation.premier = true; await garees.prepare({ index, flux, base }).catch((e) => console.error('[jeu] stationnement', e.stack || e));
   const vehicules = (jeu.vehicules = new Vehicules(jeu, { circulation, garees, pilotes })), cam = (jeu.cam = new Camera(camera, W)), reperes = (jeu.reperes = new Reperes(ctx));
-  const figes = new Set(); jeu.bloque = (c = 'jeu') => figes.add(c); jeu.debloque = (c = 'jeu') => figes.delete(c); Object.defineProperty(jeu, 'figeUi', { get: () => figes.size > 0, set: (v) => (v ? figes.add('jeu') : figes.delete('jeu')) });
+  const figes = new Set(); jeu.bloque = (c = 'jeu') => figes.add(c); jeu.debloque = (c = 'jeu') => figes.delete(c); jeu.verrous = () => [...figes]; Object.defineProperty(jeu, 'figeUi', { get: () => figes.size > 0, set: (v) => (v ? figes.add('jeu') : figes.delete('jeu')) });
   const invites = (jeu.invites = new Invites(jeu)), joueur = (jeu.joueur = await creerJoueur(jeu, part)), { marcheur, V } = joueur, occupants = (jeu.occupants = new Occupants(M.gens, parc, niveau));
   const loi = (jeu.loi = new Loi(jeu)), police = (jeu.police = loi.police), civils = (jeu.civils = new Civils(jeu)), renverse = (jeu.renverse = new Renverse(jeu)); jeu.armeVisible = () => !!jeu.systemes.get('armes')?.armeVisible?.();
-  pilotes.pousse = joueur.pousse; pilotes.autour = (x, z, r, out) => vehicules.pres(x, z, r, null, out); pilotes.heurt = (v, t) => { if (t.a === vehicules.joueur) { cam.secoue(t.force * 0.05); jeu.son?.('choc', Math.min(1, t.force / 14)); V.vx += Math.sin(v.cap) * t.force * 0.12; V.vz += Math.cos(v.cap) * t.force * 0.12; } };
+  pilotes.pousse = joueur.pousse; pilotes.autour = (x, z, r, out) => vehicules.pres(x, z, r, null, out); pilotes.vu = (x, z) => { const c = camera.position, dx = x - c.x, dz = z - c.z, d = Math.hypot(dx, dz), m = camera.matrixWorld.elements; return d < 150 && (d < 14 || (-m[8] * dx - m[10] * dz) / d > 0.35) && W.voit(c.x, c.z, x, z); }; /* le joueur voit-il cet endroit ? */ pilotes.heurt = (v, t) => { if (t.a === vehicules.joueur) { cam.secoue(t.force * 0.05); jeu.son?.('choc', Math.min(1, t.force / 14)); V.vx += Math.sin(v.cap) * t.force * 0.12; V.vz += Math.cos(v.cap) * t.force * 0.12; } };
 
   // ---------- temps qu'il fait
   const temps = (jeu.horloge = new Temps(jeu)); jeu.regleAmbiance = (nom, s) => temps.regle(nom, s); jeu.regleHeure = (h, s) => temps.regleHeure(h, s); Object.defineProperty(jeu, 'tCycle', { get: () => temps.t, set: (v) => (temps.t = v) });
@@ -137,7 +137,7 @@ export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save =
     jeu.tImage = performance.now(); if (tRalenti > 0 && jeu.vitesse !== 1 && (tRalenti -= brut) <= 0) jeu.vitesse = 1; dt *= jeu.vitesse; jeu.temps += dt; ev.impact = 0; ev.eau = ev.arrete = false; ev.touche = null; ev.photo = jeu.photoPrise || null; jeu.photoPrise = null;
     mesure.debut('commandes'); const En = jeu.entrees; En?.litManette(); const reg = En ? En.regard(brut) : reg0; mesure.fin();
     mesure.debut('physique'); joueur.physique(dt, jeu.pilote ? jeu.pilote(dt) : En && !jeu.figeUi ? En.conduite() : null, ev); joueur.avance(dt, reg); joueur.traces(dt); entites.maj(); mesure.fin();
-    autour(dt, ev); obstacles.maj(dt); mesure.debut('missions'); invites.maj(dt); partie.maj(dt, ev); jeu.dialogues.maj(dt); jeu.objets.maj(dt); bilan.maj(dt); reperes.maj(dt, J, R.ambiance.nuit); mesure.fin();
+    autour(dt, ev); obstacles.maj(dt); mesure.debut('missions'); invites.maj(dt); partie.maj(dt, ev); jeu.dialogues.maj(dt); jeu.objets.maj(dt); bilan.maj(dt); reperes.cache = !!(jeu.sceneActive || jeu.photo?.ouvert); reperes.maj(dt, J, R.ambiance.nuit); mesure.fin();
     if (jeu.acteurs?.secours) jeu.acteurs.maj(dt); jeu.combats.maj(dt); systemes.maj(dt); temps.maj(dt); mesure.debut('camera'); placeCamera(dt, brut, reg); mesure.fin();
     if (foule) foule(dt); else if (M.gens.secours) M.gens.foule.regle({ joueur: J, menace: !J.pied ? { x: J.x, y: J.y, z: J.z, vx: J.vx, vz: J.vz, v: J.v } : null });
     mesure.debut('conducteurs'); occupants.maj(dt, circulation.cars, camera, pilotes.l); mesure.fin();

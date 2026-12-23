@@ -7,24 +7,28 @@ const DOUILLE = { pistolet: 'douille', gros_pistolet: 'douille', pm: 'douille', 
 export function creerEffets(jeu) {
   const R = jeu.R, P = R?.particules, D = R?.decalques, W = jeu.W, bus = jeu.bus, muet = !P?.emet; const traits = R?.scene && !muet ? new Traits(R) : null, retards = [];
   if (muet) return { bouche: rien, impact: rien, corps: rien, trait: rien, explosion: rien, maj: rien, plus: rien, vide: rien, etincelle: rien, dispose: rien, muet: true };
+  // langues de feu dressées dans le sens de leur montée, cœur jaune, et un pied plus rond : bien plus vrai que des bouffées seules (comparées dans lab/armes_tir.js, vues « feux »)
+  P.recette?.('flammes', { base: 'feu', planche: 'feu', n: 2, vie: [.45, .95], vitesse: [.9, 2.1], taille0: [.40, .68], taille1: [.10, .20], cone: .17, etale: .40, monte: 3.8, frein: .9, turb: 1.5, vrot: 0, axe: 1, etire: .37, emission: [70, 12], chute: 1.2, additif: .80 });
+  P.recette?.('flamme_yeux', { base: 'feu', planche: 'feu', n: 3, vie: [.035, .06], vitesse: [.5, 1.4], taille0: [.035, .055], taille1: [.07, .11], cone: .5, etale: .02, monte: .4, frein: 3, turb: .5, vrot: 1, axe: 0, emission: [34, 10], chute: 1, additif: .85, doux: .02, nez: .02 });
+  P.recette?.('flammes_pied', { base: 'feu', planche: 'feu', n: 2, vie: [.5, 1.0], vitesse: [.3, .9], taille0: [.45, .7], taille1: [.25, .4], cone: .5, etale: .42, monte: 2.4, frein: 1.2, turb: 1.4, vrot: .4, emission: [36, 6], chute: 1.4, additif: .7 });
   const vue = () => R.camera.position, loin = (x, y, z) => { const c = vue(); return Math.hypot(c.x - x, c.y - y, c.z - z); };
   const plus = (t, f) => retards.push({ t, f });
   let nImpact = 0, tFrame = 0;
   const F = {
     plus,
     /** départ du coup : b = bouche {x,y,z}, d = direction, e = fenêtre d'éjection, cote = vecteur vers la droite de l'arme */
-    bouche(a, b, d, { ejection = null, droite = null, haut = null, vx = 0, vz = 0 } = {}) {
+    bouche(a, b, d, { ejection = null, droite = null, haut = null, vx = 0, vz = 0, yeux = false } = {}) {
       const dist = loin(b.x, b.y, b.z); if (dist > 220) return; const E = a.eclair || {}, k = E.intensite || 3, sourd = a.sourd, o = { x: b.x, y: b.y, z: b.z, nx: d.x, ny: d.y, nz: d.z, vx, vz }, t = Math.min(1.5, 0.55 + k * 0.10), nuit = R.ambiance.nuit;
       if (a.type === 'impulsion') { R.eclair({ x: b.x, y: b.y, z: b.z, couleur: E.couleur, rayon: 5, intensite: 1.1, duree: 0.12, vacille: 0.6 }); P.emet('etincelles', { ...o, n: 0.4, force: 0.4, taille: 0.6, couleur: 0x9fd0ff }); return; }
-      if (!sourd) { P.emet('flamme_bouche', { ...o, taille: t }); if (dist < 60) P.emet('eclat_bouche', { ...o, taille: t }); R.eclair({ x: b.x + d.x * 0.25, y: b.y + d.y * 0.25 + 0.03, z: b.z + d.z * 0.25, couleur: E.couleur, rayon: (E.rayon || 8) * 0.8, intensite: k * (0.32 - 0.26 * nuit), duree: 0.055 }); } // de nuit l'image est posée bien plus clair : un vingtième suffit
-      if (dist < 45) P.emet('fumee_bouche', { ...o, taille: t * (sourd ? 0.6 : 0.9), n: a.genre === 'pompe' ? 2 : 1 });
-      const n = DOUILLE[a.cle]; if (n && ejection && droite && dist < 30 && a.mode !== 'pompe' && a.mode !== 'verrou') F.douille(n, ejection, droite, haut, d, vx, vz);
+      if (!sourd) { if (yeux) { const f = { ...o, x: b.x + d.x * 0.06, y: b.y + d.y * 0.06, z: b.z + d.z * 0.06 }; P.emet('eclat_bouche', { ...f, taille: t * 0.36 }); P.emet('flamme_yeux', { ...f, y: f.y + 0.012, taille: t }); } /* dans l'axe du canon, une flamme de profil serait dessinée de travers */ else { P.emet('flamme_bouche', { ...o, taille: t }); if (dist < 60) P.emet('eclat_bouche', { ...o, taille: t }); } R.eclair({ x: b.x + d.x * 0.25, y: b.y + d.y * 0.25 + 0.03, z: b.z + d.z * 0.25, couleur: E.couleur, rayon: (E.rayon || 8) * 0.8, intensite: k * (0.32 - 0.26 * nuit), duree: 0.055 }); } // de nuit l'image est posée bien plus clair : un vingtième suffit
+      if (dist < 45) P.emet('fumee_bouche', { ...o, taille: t * (sourd ? 0.6 : 0.9) * (yeux ? 0.6 : 1), n: (a.genre === 'pompe' ? 2 : 1) * (yeux ? 0.6 : 1), opacite: yeux ? 0.5 : 1 });
+      const n = DOUILLE[a.cle]; if (n && ejection && droite && dist < 30 && a.mode !== 'pompe' && a.mode !== 'verrou') F.douille(n, ejection, droite, haut, d, vx, vz, yeux);
     },
-    douille(n, e, dr, ha, d, vx = 0, vz = 0) { const h = ha || { x: 0, y: 1, z: 0 }, k = 0.75; let x = dr.x * k + h.x * 0.6 - d.x * 0.15, y = dr.y * k + h.y * 0.6 + 0.12, z = dr.z * k + h.z * 0.6 - d.z * 0.15; const l = Math.hypot(x, y, z); P.emet(n, { x: e.x, y: e.y, z: e.z, nx: x / l, ny: y / l, nz: z / l, vx, vz }); },
+    douille(n, e, dr, ha, d, vx = 0, vz = 0, yeux = false) { const h = ha || { x: 0, y: 1, z: 0 }, k = 0.75; let x = dr.x * k + h.x * 0.36 - d.x * 0.22, y = dr.y * k + h.y * 0.36 + 0.06, z = dr.z * k + h.z * 0.36 - d.z * 0.22; /* basse et vers l'arrière : elle ne passe pas devant le viseur */ const l = Math.hypot(x, y, z); P.emet(n, { x: e.x + (yeux ? d.x * 0.12 + dr.x * 0.05 : 0), y: e.y, z: e.z + (yeux ? d.z * 0.12 + dr.z * 0.05 : 0), nx: x / l, ny: y / l, nz: z / l, vx, vz, taille: yeux ? 0.7 : 1, force: yeux ? 1.7 : 1 }); }, // tout près de l'œil, une douille à sa taille cacherait la rue
     /** balle dans le décor */
     impact(m, force = 1, f = null, ras = false, calibre = 1) {
-      const dist = loin(m.x, m.y, m.z); if (dist > 160) return; if (nImpact++ > 14) return; f ||= matiere(m.matiere); const o = { x: m.x, y: m.y, z: m.z, nx: m.nx, ny: m.ny, nz: m.nz, force: (0.5 + 0.5 * force) * (0.8 + 0.2 * calibre), calibre: calibre * (0.7 + 0.3 * force) };
-      R.impact(f.effet, o); if (dist < 40 && /^(pierre|beton|enduit|brique)$/.test(f.effet)) plus(0.03, () => P.emet('poussiere_' + (f.effet === 'beton' ? 'beton' : f.effet), { ...o, taille: 0.7 * calibre, n: 0.6, opacite: 0.6 }));
+      const dist = loin(m.x, m.y, m.z); if (dist > 160) return; if (nImpact++ > 14) return; f ||= matiere(m.matiere); const plomb = calibre < 0.75, o = { x: m.x, y: m.y, z: m.z, nx: m.nx, ny: m.ny, nz: m.nz, force: (0.5 + 0.5 * force) * (0.8 + 0.2 * calibre), calibre: calibre * (0.7 + 0.3 * force), n: plomb ? 0.24 : 0.6, taille: plomb ? 0.6 : 0.78 }; /* la poussière ne doit pas cacher le mur */
+      R.impact(f.effet, o); if (dist < 40 && !plomb && Math.random() < 0.5 && /^(pierre|beton|enduit|brique)$/.test(f.effet)) plus(0.03, () => P.emet('poussiere_' + (f.effet === 'beton' ? 'beton' : f.effet), { ...o, taille: 0.6 * calibre, n: 0.35, opacite: 0.5 }));
       if (ras) P.emet('etincelles', { ...o, n: 0.7, force: 1.4 });
     },
     etincelle(o) { P.emet('etincelles', o); },

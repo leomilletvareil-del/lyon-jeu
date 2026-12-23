@@ -17,6 +17,7 @@ const CONSEILS = {
   velo: () => 'Le vélo-cargo est à toi. Il passe partout, il n’impressionne personne.',
   portes: (t) => `Un trousseau, quarante et une clés. Les petites portes de la ville s’ouvrent (${t('action')}).`,
   porte: () => 'Une porte de plus sur le trousseau.',
+  joute: (t, q) => `${q === 'tactile' ? 'Le manche, gauche et droite' : `${t('gauche')} et ${t('droite')}`} : l’équilibre. ${q === 'tactile' ? 'Haut et bas' : `${t('haut')} et ${t('bas')}`} : la lance. ${t('action')}, tenu juste avant le choc : encaisser.`,
 };
 
 export function creer(jeu, D) {

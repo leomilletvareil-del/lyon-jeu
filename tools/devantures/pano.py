@@ -3,7 +3,7 @@ Monde du jeu : x est, y haut, z sud. Pose = (x, y, z, cap, tangage, roulis) en m
 import os, math, shutil, functools, time
 import numpy as np, cv2, numba as nb
 from panoramax import prend, STO, PA
-SD, HD = PA + 'sd/', PA + 'hd/'; LIBRE = 6.2e9; CACHE = 3.5e9; LS, HS = 2048, 1024
+SD, HD = PA + 'sd/', PA + 'hd/'; LIBRE = float(os.environ.get('LYON_LIBRE', 6.2e9)); CACHE = 3.5e9; LS, HS = 2048, 1024
 def chemin(s): s = s.decode() if isinstance(s, bytes) else s; return f'{s[:2]}/{s[2:4]}/{s[4:6]}/{s[6:8]}/{s[8:12]}-{s[12:16]}-{s[16:20]}-{s[20:]}'
 def place():
     """garde le cache sous sa borne et le disque au large : les images les plus anciennes s'en vont"""

@@ -3,8 +3,9 @@
 import * as THREE from 'three';
 import { chargePaquet } from '../core/paquet.js';
 import { TX0, TZ0, TUILE } from '../core/const.js';
+import { maille as monteMaille } from './decode_v2.js';
 const NT = 128, DT = 32, NB = 16, DB = 8, CB = 2048, PORTEE = { haute: 2400, moyenne: 1200, legere: 0 };
-export async function creerLoin(ctx, racine) {
+export async function creerLoin(ctx, racine, ordre = (m, ici) => Promise.resolve(ici())) {
   const base = (ctx.base || '') + 'ville/sol/', flux = ctx.flux || null, a = (A, B) => (ctx.index ? ctx.index.a('sol/loin', A, B) : false), G = new THREE.Group(); G.name = 'sol lointain'; racine.add(G);
   const carte = (n) => { const d = new Uint8Array(n * n), t = new THREE.DataTexture(d, n, n, THREE.RedFormat); t.needsUpdate = true; return { d, t, n }; }, mt = carte(NT), mb = carte(NB), blocs = new Map(), R = PORTEE[ctx.niveau] ?? 2400;
   const matiere = (map, global) => {
@@ -18,10 +19,9 @@ export async function creerLoin(ctx, racine) {
     m.customProgramCacheKey = () => 'sol-loin' + (global ? 'g' : ''); return ctx.mat.prepare(m);
   };
   async function maille(pk, global) {
-    const q = await pk.json('meta'), p = new Uint16Array(await pk.bin('p')), b = await pk.bin('i'), ix = q.n < 65536 ? new Uint16Array(b) : new Uint32Array(b), P = new Float32Array(q.n * 3), U = new Float32Array(q.n * 2);
-    for (let i = 0; i < q.n; i++) { const u = p[i * 3] / 65535, v = p[i * 3 + 1] / 65535; P[i * 3] = u * q.cx; P[i * 3 + 1] = p[i * 3 + 2] * q.ys + q.y0; P[i * 3 + 2] = v * q.cz; U[i * 2] = u; U[i * 2 + 1] = v; }
+    const q = await pk.json('meta'), m = { genre: 'loin', q, p: await pk.bin('p'), i: await pk.bin('i') }, { P, U, N, ix, y } = await ordre(m, () => monteMaille(m));
     const t = new THREE.Texture(await pk.image('photo')); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true;
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.BufferAttribute(U, 2)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeVertexNormals(); const o = new THREE.Mesh(g, matiere(t, global)); o.position.set(q.x0, global ? -1.2 : -0.35, q.z0); o.receiveShadow = true; o.updateMatrix(); o.matrixAutoUpdate = false; o.updateMatrixWorld(true); G.add(o); return o;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.BufferAttribute(U, 2)); g.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.boundingBox = new THREE.Box3(new THREE.Vector3(0, y[0], 0), new THREE.Vector3(q.cx, y[1], q.cz)); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere()); const o = new THREE.Mesh(g, matiere(t, global)); o.position.set(q.x0, global ? -1.2 : -0.35, q.z0); o.receiveShadow = true; o.updateMatrix(); o.matrixAutoUpdate = false; o.updateMatrixWorld(true); G.add(o); return o;
   }
   const jette = (o) => { G.remove(o); o.geometry.dispose(); o.material.map.dispose(); o.material.dispose(); }, note = (A, B, v) => { const i = A + DB, j = B + DB; if (i >= 0 && j >= 0 && i < NB && j < NB) { mb.d[j * NB + i] = v; mb.t.needsUpdate = true; } };
   let fond = null; try { fond = await maille(await chargePaquet(base + 'loin.pk', flux, { garde: false }), true); } catch (e) { console.warn('[sol] fond lointain :', e.message); }

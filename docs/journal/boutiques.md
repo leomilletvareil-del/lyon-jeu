@@ -20,3 +20,20 @@ Lu : REPRISE, CONTRAT, CONTRAT2, VISION, IMMEUBLES, toutes les docs d'équipe ut
 - En attente : première photo du vrai jeu (file longue), pièces de vitrine en fond (`pieces.log`).
 ### Ensuite
 1. Regarder shots/boutiques/j1, corriger. 2. Chaîne de cuisson des vrais intérieurs (tools/interieurs/), planque d'abord.
+
+## 23 décembre, 16 h 40
+Reprise à 15 h 47 après l'arrêt du serveur (11 h 35 à 15 h 08). Images : ferme GitHub (`tools/ferme/images.sh`), page légère locale `lab/boutiques.js`.
+### Fait
+- **Porte cochère noire de la première image** : dans `nuanceurs.js`, un `//` au milieu d'une ligne avalait `pEmi = …` : l'intérieur de toutes les vitrines était noir depuis 11 h 15. Corrigé. Portes ouvertes : vrai passage en géométrie (`entrees.js`, `passage`), profondeur mesurée jusqu'à la façade arrière (`B.derriere`), code `DEDANS` (le jour y entre, la lanterne la nuit).
+- **Vitrines** (`pieces.py`, `vitrines.pk`, `lisPiece`) : chaque pièce est coupée en deux calques (objets proches avec profondeur sans perte et silhouette ; fond rebouché). Plus de traînées ni de fragments, même en onze pas : c'était le défaut vu dans Safari. De jour, le fond est dix fois plus sombre que la rue, les cinquante premiers centimètres restent lisibles, reflet renforcé ; la nuit, l'inverse.
+- Plus aucun texte sans vrai nom (`BUREAUX`), vitrines inconnues neutres (`inc`), plaques seulement relevées (`pl`, `co`), carotte (`tab`). Bannes sur presque tous les cafés et restaurants (une hauteur mal calculée les supprimait). Rideaux levés pendant la pause de l'après-midi.
+- **Pièces simples** : lumière calculée d'avance (`lumieres.mjs`, 68 fichiers, 1,3 Mo), portes dessinées dans toutes les baies, vantaux qui s'ouvrent, personnel à l'hôpital et au commissariat.
+- **Acte 2** : `carriere` (rue de 23 façades, six qui tombent), `chambre`, `opera` ; portail de tôle verte sur le quai.
+- `hopital` et `meche_courte` déménagés dans de vrais locaux vides (`vides.json`). `tools/interieurs/portes.mjs` : chaque lieu trouve-t-il sa façade (14 attendent les secteurs pas encore faits).
+### En cours
+Essai Safari, huit rues de comparaison, douze intérieurs (ferme, envoyés à 16 h 36).
+### Ensuite
+Vrais intérieurs cuits (planque, Chez Mado, supérette, atelier de Fine, quincaillerie : scènes écrites, `tools/interieurs/*.py`), pièces de vitrine manquantes (16 métiers).
+### Pièges
+- Jamais de `//` au milieu d'une longue ligne de nuanceur. Toujours une photo dans Chrome après une retouche de `nuanceurs.js` (`grep -c "ERROR\|not valid"` sur le journal).
+- `vides.json` donne un point 1,2 m devant la façade.

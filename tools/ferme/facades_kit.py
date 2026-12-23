@@ -40,6 +40,7 @@ def kit():
     b = io.BytesIO(); np.savez(b, seuil_c=np.concatenate(c), seuil_o=np.array(o)); archive('seuils', [], extra=[('eq_rues/pcrs/a0.npz', b.getvalue())])
     archive('laser', sorted(glob.glob(RAW + 'laser/neufs/*.pkl') + glob.glob(RAW + 'laser/neufs/*.json') + glob.glob(RAW + 'laser/toits/*.json')))
     archive('lecture', [EQ + 'modeles/cmp3.onnx', EQ + 'modeles_facades.pkl'] + sorted(f for f in glob.glob(EQ + 'calib/*.npy') if 'tmp' not in f))
+    archive('panos', [EQ + 'panos.npz'])                      # index allégé des vues de rue de la Métropole (vraies couleurs, rue.py)
     return photos()
 def commande(nom, choix):
     """regroupe les blocs en lots : un petit bloc rejoint un voisin ; un lot = une machine"""

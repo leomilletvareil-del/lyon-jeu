@@ -7,5 +7,5 @@ const L = JSON.parse(process.env.LOT), node = (a) => { console.log('lot :', a.jo
 mkdirSync('sortie', { recursive: true }); let code;
 if (L.fumee) { code = node(['tools/smoke.mjs', ...L.fumee, ...(L.etapes ? ['--etapes', JSON.stringify(L.etapes)] : [])]); garde('shots/smoke'); if (existsSync('/tmp/lyon-memoire.txt')) cpSync('/tmp/lyon-memoire.txt', 'sortie/memoire.txt'); }
 else if (L.outil && /^tools\/[\w./-]+\.mjs$/.test(L.outil) && !L.outil.includes('..')) { code = node([L.outil, ...(L.args || [])]); if (L.garde && !/\.\.|^\//.test(L.garde)) garde(L.garde); }
-else { const a = ['tools/photo.mjs', L.page || 'lab/jeu.js']; if (L.vues) a.push(L.vues); a.push('--t', L.t || '1280x720', '--n', String(L.n || 3), '--out', 'sortie', '--attente', '900'); for (const k of ['q', 'p', 'js', 'amb']) if (L[k]) a.push('--' + k, L[k]); code = node(a); }
+else { const a = ['tools/photo.mjs', L.page || 'lab/jeu.js']; if (L.vues) a.push(L.vues); a.push('--t', L.t || '960x540', '--n', String(L.n || 2), '--out', 'sortie', '--attente', '900'); for (const k of ['q', 'p', 'js', 'amb']) if (L[k]) a.push('--' + k, L[k]); code = node(a); }
 process.exit(code);

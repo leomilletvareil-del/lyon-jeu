@@ -24,6 +24,8 @@ A.vitres.touche({ x, y, z, nx, nz, objet?: { L, H, x, y, z } }, force);   // ét
 A.combat.engage(acteur, cible, { sait, poste: { x, z, r }, profil: 'police'|'assaut'|'garde'|'clan' }); A.combat.arrete(acteur);
 A.boutique.ouvre({ titre }); A.boutique.etabli(cle?); A.boutique.coffre(vehicule); A.boutique.epreuves; A.boutique.note(cle, points);
 ```
+- Feu : recettes de particules `flammes` et `flammes_pied` (langues dressées, cœur jaune) : `R.particules.source('flammes', { x, y, z, debit: 26, taille: 1, emission })`, `emission` 0,8 la nuit, 1,6 le jour ; trois sources pour une voiture.
+- Son : si `jeu.sonO` (objet Son du jeu) existe, les tirs passent par son mixage (`fx`), sinon par un contexte à part.
 - Une explosion : `jeu.bus.emet('explosion', { x, y, z, rayon, force, de })`. Souffle, dégâts, vitres, voitures poussées, feu, image, son : tout en découle. Rayon 7 = grenade, 9 = voiture ou roquette.
 - Événements émis : `tir {de, arme, x,y,z, dx,dy,dz, bruit, sourd}` · `recharge {de, arme, duree, vide}` · `arme {cle}` · `lance {de, arme}` · `vitre {x,y,z, L,H, nx,nz}` · `fele {x,y,z}` · `feu {x,y,z, rayon, de}` · `cri {de, texte, quoi, x, z}` · `reddition {qui, a}`.
 - Reçus : `impact` (d'une autre équipe : dessiné), `mort`, `degats`, `arrete` (armes confisquées), `monte`, `touche`.
@@ -37,11 +39,11 @@ A.boutique.ouvre({ titre }); A.boutique.etabli(cle?); A.boutique.coffre(vehicule
 | `balistique.js`, `matieres.js` | balles (dispersion, chute, traversées, ricochets), matières du décor ; calcul pur |
 | `projectiles.js`, `feu.js`, `vitres.js` | grenades et roquettes, souffle, feu, vitres brisées (éclats animés par la carte graphique) |
 | `combat.js`, `couverts.js` | intelligence : sens, mémoire, abris (murs, voitures, poteaux), jetons de tir, contournement, grenade, moral, reddition |
-| `sac.js`, `visee.js`, `affichage.js`, `boutique.js` | inventaire, visée et recul, viseur et munitions, écrans de vente |
+| `sac.js`, `visee.js`, `affichage.js`, `boutique.js` | inventaire, visée et recul (croix grise quand le canon est contre un mur), viseur, munitions, arcs rouges vers celui qui vous touche, écrans de vente |
 | `stand.js`, `scenes.js` | cinq épreuves du stand de tir ; scènes préparées pour les photos (jamais chargées en jeu) |
 | `modele.js`, `matiere.js` | modèles et pièces mobiles, seize matières dans un seul programme |
 | `effets/` | choix et doses des effets de LUMIÈRE (`R.particules`, `R.decalques`, `R.eclair`), traits de balles |
-| `son.js` | synthèse provisoire ; se tait dès que `jeu.son.armes` ou `jeu.systemes.get('son').armes` existe |
+| `son.js`, `synthese.js`, `ouvrier.js` | synthèse provisoire, fabriquée dans un ouvrier pour ne jamais faire d'à-coup ; se tait dès que `jeu.son.armes` ou `jeu.systemes.get('son').armes` existe |
 
 ## Fabriquer les modèles
 Une fonction par arme dans `tools/armes/modeles.py` (Blender sans écran, outils dans `forge.py`).
@@ -57,6 +59,11 @@ Explosion et flammes : simulation de fluide maison, `tools/armes/simule.py` (lon
 
 ## Essais (sans navigateur, moins d'une minute)
 ```bash
+tools/armes/essais/ferme.sh tout                 # le plus simple : dix-sept scènes, écrans au clavier et au doigt, tous les essais, dans le vrai jeu, sur la ferme GitHub -> shots/ferme_armes/ (5 à 15 min)
+tools/armes/essais/ferme.sh ecrans+riposte       # une partie : scenes, ecrans, doigt, riposte, calculs, ou des noms de vues (tools/armes/essais/vues.json)
+node tools/armes/essais/serie.mjs                # tous les essais sans image, trois à la fois (ici : derrière tools/verrou.sh)
+node tools/armes/essais/silhouette.mjs carte     # ce qu'une balle voit du corps du joueur, de huit côtés
+node tools/armes/essais/mur.mjs                  # tireur collé à un mur : la balle ne ressort pas derrière
 node tools/armes/essais/balles.mjs && node tools/armes/essais/projectiles.mjs && node tools/armes/essais/sac.mjs     # calculs purs, 1 s
 node tools/armes/essais/combat.mjs [1..6]              # intelligence dans une rue simulée (partie 2 : quatorze fusillades)
 node tools/armes/essais/jeu.mjs ; node tools/armes/essais/route.mjs       # vrai jeu, vrais corps : tir, clan contre police, voiture, coffre, mort

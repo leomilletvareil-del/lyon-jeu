@@ -29,7 +29,20 @@ def drapeaux(i, b):
         s = pg == p; c = lab(im[px[s, 1], px[s, 0], :3]); d = np.hypot(c[:, 1] - ref[1], c[:, 2] - ref[2]); ok = (d < 13) & (np.abs(c[:, 0] - ref[0]) < 75); ok &= (corps[px[s, 1], px[s, 0], 3] < 100) if p == 0 else True; peau[s] = ok
     mains = np.isin(b['B'][:, 0], [k for k, o in enumerate(OS) if 'Hand' in o or 'Finger' in o]) & (pg == 0); peau[mains] = 1
     ox, oy = cfg.get('oeil', (.262, .932)); oeil = (pg == 1) & (np.hypot(b['uv'][:, 0] - ox, b['uv'][:, 1] - oy) < .068); peau[oeil] = 0
-    return pg, zone, peau, oeil.astype(int)
+    return pg, zone, peau, oeil.astype(int) + 2 * ((pg == 2) & bool(cfg.get('gilet')))                          # bit 11 : page 2 « raide » (gilet, ceinture), ni cheveux ni transparence
+
+def lit_etape(i):
+    """Avatar assemblé ; les manches de chemise sont cachées sous celles du manteau (elles ressortaient au pli du coude)."""
+    b = dict(np.load(BRUT + f'etape/{i}.npz')); cfg = GARDE_ROBE[i]
+    if not cfg.get('manteau'): return b
+    R = {k: np.array(v) for k, v in json.load(open(BRUT + f'etape/{i}.json'))['repos'].items()}; P, B, pg = b['P'], b['B'][:, 0], b['page']; corps = (pg == 0) & (b['opt'] == 0); man = np.isin(pg, (4, 5, 6)); cov = np.zeros(len(P), bool)
+    for c in 'LR':
+        a = R[c + ' Forearm'][:3, 3]; d = R[c + ' Hand'][:3, 3] - a; t = (P - a) @ d / (d @ d); f = OS.index(c + ' Forearm'); m = man & np.isin(B, (f, OS.index(c + ' Hand')))
+        if m.sum() < 20: continue
+        fin = np.percentile(t[m], 97); cov |= corps & (B == OS.index(c + ' UpperArm')); cov |= corps & (B == f) & (t < fin - .13)
+    if cfg.get('manteau_toujours'): b['tri'] = b['tri'][~cov[b['tri']].all(1)]
+    else: b['cache'] = b['cache'].copy(); b['cache'][cov] |= 1
+    b['couvert'] = cov if cfg.get('manteau_toujours') else np.zeros(len(P), bool); return b
 
 def segments(tri, b):
     """Range les triangles par segment : 0 toujours, 1 caché sous le manteau, 2 caché sous le bonnet, 3.. options 1..7."""
@@ -53,7 +66,7 @@ def doigts_poses(b, R, sexe):
     P[s] = out[s]; N[s] = on[s] / (np.linalg.norm(on[s], axis=1, keepdims=True) + 1e-9); return P, N
 
 def proche(i):
-    b = dict(np.load(BRUT + f'etape/{i}.npz')); fl = drapeaux(i, b); tri, seg, sg = segments(b['tri'], b); tri, src, sv = separe(tri, sg, len(b['P'])); d_ = drap(fl, src, sv); P, N, uv = b['P'][src], b['N'][src], b['uv'][src]; n = len(P); A = np.zeros((n, 8), np.uint32); x = u16(P, np.array([-1.4, -.3, -1.4]), np.array([1.4, 2.5, 1.4])); t = u16(uv, -.25, 1.75); o = octa(N, 16)
+    b = lit_etape(i); fl = drapeaux(i, b); tri, seg, sg = segments(b['tri'], b); tri, src, sv = separe(tri, sg, len(b['P'])); d_ = drap(fl, src, sv); P, N, uv = b['P'][src], b['N'][src], b['uv'][src]; n = len(P); A = np.zeros((n, 8), np.uint32); x = u16(P, np.array([-1.4, -.3, -1.4]), np.array([1.4, 2.5, 1.4])); t = u16(uv, -.25, 1.75); o = octa(N, 16)
     A[:, 0] = x[:, 0] | x[:, 1] << 16; A[:, 1] = x[:, 2] | d_ << 16; A[:, 2] = t[:, 0] | t[:, 1] << 16; A[:, 3] = o[:, 0] | o[:, 1] << 16; w = np.round(b['W'][src] * 255).astype(int); w[:, 0] += 255 - w.sum(1); B = b['B'][src].astype(np.uint32); w = w.astype(np.uint32)
     A[:, 4] = B[:, 0] | B[:, 1] << 8 | B[:, 2] << 16 | B[:, 3] << 24; A[:, 5] = w[:, 0] | w[:, 1] << 8 | w[:, 2] << 16 | w[:, 3] << 24
     m = b['mim'][src]; d = np.clip(np.round(m / .016 * 511), -511, 511).astype(int) + 512; A[:, 6] = d[:, 0] | d[:, 1] << 10 | d[:, 2] << 20; A[:, 7] = d[:, 3] | d[:, 4] << 10 | d[:, 5] << 20      # mimiques : sourire, sourcils
@@ -68,7 +81,7 @@ def loin(i, b, fl, sexe, R):
     A[:, 0] = x[:, 0] | x[:, 1] << 16; A[:, 1] = x[:, 2] | o[:, 0] << 16 | o[:, 1] << 24; A[:, 2] = t[:, 0] | t[:, 1] << 16; A[:, 3] = B[:, 0].astype(np.uint32) | B[:, 1].astype(np.uint32) << 5 | w0 << 10
     out = []
     for k in (1, 2):
-        tri = np.fromfile(BRUT + f'etape/{i}.lod{k}.bin', '<u4').reshape(-1, 3).astype(int); tri, seg, sg = segments(tri, b); tri, src, sv = separe(tri, sg, len(A)); V = A[src].copy(); V[:, 3] |= drap(fl, src, sv) << 16; out.append((V, tri, seg))
+        tri = np.fromfile(BRUT + f'etape/{i}.lod{k}.bin', '<u4').reshape(-1, 3).astype(int); tri = tri[~b['couvert'][tri].all(1)] if 'couvert' in b else tri; tri, seg, sg = segments(tri, b); tri, src, sv = separe(tri, sg, len(A)); V = A[src].copy(); V[:, 3] |= drap(fl, src, sv) << 16; out.append((V, tri, seg))
     return out
 
 ecarts = lambda T: np.diff(T.ravel().astype('<u2'), prepend=np.uint16(0)).astype('<u2').view(np.uint8).reshape(-1, 2).T.tobytes()      # indices : différences, octets séparés

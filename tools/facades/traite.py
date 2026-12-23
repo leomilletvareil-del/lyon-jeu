@@ -5,8 +5,9 @@ from refait import *
 from segmente import lis, cle, utile, probas, comprime, finesse, central, garde
 from toits import toiture, souches
 from propre import carte, pose, masques_mur, mesure_teinte, teinte_vraie, neutre, CAL
+from rue import marie
 warnings.filterwarnings('ignore', category=RuntimeWarning)
-VERSION = 8
+VERSION = 10
 def signature(b):
     """tout ce qui, dans un immeuble, décide de ses images : murs, photos, commerces, portes, étages (un immeuble inchangé n'est pas refait quand son bloc est réassemblé)"""
     return hashlib.md5(repr([[(f['cl'], r2(f['L']), r2(f['v0']), r2(f['v1']), len(f['poly']), [r2(v) for v in f['o']], [round(v) for v in f['sol'] or ()], len(f['src']), [(q.get('nom'), q.get('cat'), q.get('u')) for q in f['boutiques']], f.get('nums'), f.get('seuils'), f.get('peint'), f.get('rue')) for f in b['facades']], b['an'], b['niv'], b['style'], len(b['toits'])]).encode()).hexdigest()[:12]
@@ -94,7 +95,8 @@ def portes_vraies(f, b, lots, L, hr, vu=False):
         def gene(c):
             u, w, k, m = c; a, z = u - w / 2, u + w / 2
             if a < -.05 or z > L + .05 or any(min(z, q[0] + q[1] / 2) - max(a, q[0] - q[1] / 2) > -.3 for q in P): return 99.
-            return m + 1.4 * sum(a - .15 < x < z + .15 for x in com) + (1.3 * sum(l['u0'] + .6 < a and z < l['u1'] - .6 for l in bout) if vu else 0)
+            abime = sum((3. if max(a - .25 - l['u0'], l['u1'] - z - .25) < 1.6 else .3) for l in bout if min(l['u1'], z) - max(l['u0'], a) > .05)      # une boutique réduite à rien, ou seulement rognée
+            return m + abime + 1.4 * sum(a - .15 < x < z + .15 for x in com) + (1.3 * sum(l['u0'] + .6 < a and z < l['u1'] - .6 for l in bout) if vu else 0)
         u, w, k, _ = min(C, key=gene)
         if k is not None: pose_(k, num)
         else: P.append([u, w, None, num])
@@ -262,10 +264,11 @@ def facade(b, f, P, sans_px=False):
     """-> dict(e=description, px=octets, lo=octets, T=teinte, etat='bon'|'partiel'|'illisible'|'mur', n=mur vraiment vu en m²)"""
     e = base(f, b); H = f['v1'] - f['v0']; r_ = dict(e=e, px=None, lo=None, T=None, etat='illisible', vu=0., n=0.); rue = f['cl'] == 'rue'
     ppm = PPM if rue and (grande(f.get('rue')) or central(f) and f['L'] < 22) else 12 if rue else 8 if f['cl'] == 'cour' else 5
-    if not f['src'] or H < .5: return r_
+    if H < .5 or not f['src'] and not rue: return r_
     a = apprete(f, ppm, not rue)
+    if rue and H > 3.2 and f['L'] > 1.8 and not peinture(f): a = marie(f, b, next(i for i, g in enumerate(b['facades']) if g is f), a, ppm) or a      # ce que l'avion ne voit pas, la rue le montre
     if a is None or a['res'] < 5.2 or a['cos'] < .2: return r_
-    vis = ~a['cache']; r_['res'] = a['res']; q = cle(f); c0 = n0 = None
+    vis = ~a['cache']; r_['res'] = a['res']; q = cle(f) + (('rue',) if 'rue' in a or 'seul' in a else ()); c0 = n0 = None
     if q in P: p = probas(P[q])
     elif utile(f) and not peinture(f) and vis.mean() >= .12 and (rue or vis.sum() > 22 * ppm * ppm and vis.mean() > .3 and ouverture(f) > .33):      # au fond d'une cour étroite, fenêtres composées plutôt que lues : on ne les voit que d'avion   # lecture par le réseau, sur l'image à la lumière normalisée
         c0, _ = corrige(a['g'], a['m'], a['cache'], a['omb'], a['genre']); n0 = norme(c0, vis); n0[~vis] = 128; p = segmente_vu(n0, vis, ppm, finesse(f)); P[q] = comprime(p) if central(f) else None; P['neuf'] = 1
@@ -297,9 +300,11 @@ def facade(b, f, P, sans_px=False):
     n = n0; d = lit(f, b, n, vis, p, ppm); d['ppm'] = ppm; r = refait(f, b, a, p, d, ppm); mur, det = masques_mur(f, a, p, d, r, ppm)
     M, Z, Zo = carte(r['im'], mur, det, ppm, d.get('comble', 0), ~r['bad'], chroma); T, lum, nm = mesure_teinte(a['g'], mur & ~r['bad'] & Z, a['omb'], ppm)
     if T is None: T, lum, nm = mesure_teinte(a['g'], vis & (matiere_mur(p, vis, ppm) | (r['T'] is None)), a['omb'], ppm)
+    if 'seul' in a: lum = 'rue'; r_['seul'] = 1
     r_['vu'] = r['vu']; r_['n'] = nm / ppm ** 2; r_['lum'] = lum; r_['Tb'] = T; reste = f['v1'] - (d['rd'] or f['v0']); attendu = rue and reste > 4 and f['L'] > 4
     if T is not None and T.max() < 25 and len([o for o in d['ou'] if o['vu']]) < 4: T = None; r_['Tb'] = None                     # noir : on ne voit rien
-    if T is None or r['vu'] < (.28 if reste > 8 else .16) or (attendu and r['vu'] < .45 and len(d['ou']) < 2): r_['T'] = None if T is None or r['vu'] < .05 else albedo(T, lum, b['style']); return r_
+    vues = [o for o in d['ou'] if o['vu']]; assez = r['vu'] > .13 and len(vues) >= 4 and len({o['c'] for o in vues}) >= (2 if f['L'] < 7 else 3)      # un ou deux étages bien lus suffisent : mieux vaut les vraies travées que celles d'un voisin
+    if T is None or r['vu'] < (.28 if reste > 8 else .16) and not assez or (attendu and r['vu'] < .45 and len(d['ou']) < 2): r_['T'] = None if T is None or r['vu'] < .05 else albedo(T, lum, b['style']); return r_
     Tv = albedo(T, lum, b['style']); mur_ = pose(M, Tv, Zo, T, lum, b['style'], d.get('comble', 0)); Ti = couleur(r['im'], mur & Z); Ti = Ti if Ti is not None else r['T'] if r['T'] is not None else T; Ti, Tn = neutre(Ti, lum, Tv); im = teinte_image(r['im'], Ti, Tn)
     # couleurs des volets : remesurées sur l'image finale
     for o in d['ou']:

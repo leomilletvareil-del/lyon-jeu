@@ -1,7 +1,7 @@
 // Fabrique de géométrie des rez-de-chaussée. Repère d'une façade : u vers la droite (vu de la rue), y vers le haut, w vers la rue.
 // Sommet : position (3 f32), normale (4 i8), aUv (2 f32), aCol (4 u8 : teinte sRVB + occlusion), aInf (4 u8 : matière, hauteur au-dessus du sol / 2 cm, code, réglage).
 export const T = { VERRE: 0, LETTRE: 1, RELIEF: 2, HALO: 3, NEON: 4, LUEUR: 5, DECAL: 6, OMBRE: 7 };             // genres du lot « transparent »
-export const CODE = { LAMPE: 1, CROIX: 2, NUIT: 3, LETTRE: 4, FEUILLE: 5, ENSEIGNE: 6, AUNOIR: 7, TISSU: 8, REFEND: 9, PHOTO: 10 };   // codes du lot « opaque » (aInf.z)
+export const CODE = { LAMPE: 1, CROIX: 2, NUIT: 3, LETTRE: 4, FEUILLE: 5, ENSEIGNE: 6, AUNOIR: 7, TISSU: 8, REFEND: 9, PHOTO: 10, DEDANS: 11 };   // codes du lot « opaque » (aInf.z)
 export const FILM = { CASSE: 8, OUVERT: 9 };                                                                       // carreau brisé, baie sans vitre (aInf.w du lot « vitrine »)
 export const ETATS = { l: 32, h: 4096, banc: 2048 };                                                               // texture d'état : une ligne par immeuble (vitrines à partir de `banc`), une colonne par boutique ; R = rideau relevé, V = lampes, B = case du bandeau photographié + 1
 export const DECO = 64;                                                                                          // aInf.x >= 64 : couche (x - 64) de nos images

@@ -26,7 +26,7 @@ male-adult-13
 male-adult-18
 business-male-07
 female-adult-13
-police-male-03
+police-male-01
 police-male-02
 medical-male-02
 medical-female-03
@@ -38,3 +38,6 @@ wood-male-01
 construction-male-02
 male-adult-08
 business-male-03
+female-agee-02
+female-agee-09
+female-agee-03

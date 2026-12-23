@@ -33,6 +33,15 @@ export class Anims {
     for (const s of Object.values(this.sq)) s.ratio = s.haut / this.sq[s.type].haut;
   }
   clip(nom, sq) { const c = this.clips[nom]; if (!c) throw new Error('animation inconnue : ' + nom); return c[sq.type]; }
+  /** Avancée du corps au fil d'un cycle (moyenne 1) : à chaque image, celle qui laisse le pied posé immobile. Calculée une fois par clip ; null si le clip ne se déplace pas. */
+  profil(c, sq) {
+    if (c.profil !== undefined) return c.profil; if (!c.boucle || !(c.vitesse > 0.4) || c.n < 8) return (c.profil = null); const s = this.sq[sq.type], n = c.n, X = [13, 21], y = new Float32Array(n * 2), z = new Float32Array(n * 2), bas = [9, 9], V = new Float32Array(n), W = new Float32Array(n);
+    for (let i = 0; i < n; i++) { lit(c, i / c.fps, 22, this.nb, Q1, T1); for (let k = 0; k < 4; k++) GQ[k] = Q1[k]; GP[0] = T1[0]; GP[1] = T1[1]; GP[2] = T1[2]; for (const b of [10, 11, 12, 13, 18, 19, 20, 21]) suite(b, this.parents[b], s.l); X.forEach((b, j) => { y[i * 2 + j] = GP[b * 3 + 1]; z[i * 2 + j] = GP[b * 3 + 2]; bas[j] = Math.min(bas[j], GP[b * 3 + 1]); }); }
+    for (let i = 0; i < n; i++) { const a = ((i + n - 1) % n) * 2, b = ((i + 1) % n) * 2; let v = 0, w = 0; for (let j = 0; j < 2; j++) { const h = (y[i * 2 + j] - bas[j]) / 0.009, p = Math.exp(-h * h); v += p * (z[a + j] - z[b + j]) * c.fps / 2; w += p; } V[i] = w > 0.02 ? v / w : c.vitesse; W[i] = Math.min(1, w); }
+    const P = new Float32Array(n); let m = 0; for (let i = 0; i < n; i++) { let v = 0, w = 0; for (let k = -2; k <= 2; k++) { const j = (i + k + n) % n, p = [6, 4, 1][Math.abs(k)] * (0.05 + W[j]); v += p * V[j]; w += p; } P[i] = Math.min(1.7, Math.max(0.45, v / w / c.vitesse)); m += P[i]; } m /= n; for (let i = 0; i < n; i++) P[i] /= m;
+    const glisse = (k) => { let g = 0; for (let j = 0; j < 2; j++) { let r = 0, mi = 0, ma = -1; for (let i = 0; i < 2 * n; i++) { r += c.vitesse / c.fps * (1 + (P[i % n] - 1) * k); const Z = r + z[(i % n) * 2 + j]; if (y[(i % n) * 2 + j] < bas[j] + 0.013) { if (ma < mi) mi = ma = Z; else { mi = Math.min(mi, Z); ma = Math.max(ma, Z); } } else { if (ma >= mi) g += ma - mi; mi = 0; ma = -1; } } } return g; }; // on garde la part de correction qui glisse le moins
+    let mk = 0, mg = glisse(0) * 0.97; for (const k of [0.3, 0.5, 0.75, 1]) { const g = glisse(k); if (g < mg) { mg = g; mk = k; } } if (!mk) return (c.profil = null); for (let i = 0; i < n; i++) P[i] = 1 + (P[i] - 1) * mk; return (c.profil = P);
+  }
 }
 function tourneInv(q, o, v, out, k) { const x = -q[o], y = -q[o + 1], z = -q[o + 2], w = q[o + 3]; const tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]); out[k] = v[0] + w * tx + y * tz - z * ty; out[k + 1] = v[1] + w * ty + z * tx - x * tz; out[k + 2] = v[2] + w * tz + x * ty - y * tx; }
 

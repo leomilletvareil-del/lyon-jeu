@@ -1,0 +1,6 @@
+// Chaque lieu à devanture trouve-t-il sa façade et sa place dans les immeubles du jeu ?   node tools/interieurs/portes.mjs
+import { readFileSync, existsSync } from 'node:fs'; import { F, tuiles, charge } from '../boutiques/essai.mjs';
+const d = JSON.parse(readFileSync(new URL('../../public/assets/interieurs/lieux.json', import.meta.url))), L = d.lieux.filter((l) => l.devanture), S = new Set(), pose = new Map(); for (const l of L) for (const [a, b] of [[0, 0], [20, 0], [-20, 0], [0, 20], [0, -20]]) S.add(`${Math.floor((l.x + a + 1280) / 512)}_${Math.floor((l.z + b + 2176) / 512)}`);
+for (const s of S) if (existsSync(new URL(`../../public/ville/facades/s_${s}.pk`, import.meta.url))) await charge(s); else console.log('pas de façades pour', s);
+for (const b of tuiles.values()) if (b.lieux.length) { const [r] = await F.immeuble({ id: b.id, det: 1 }); for (const l of b.lieux) { const p = r?.portes.find((q) => q.ent === l.cle); pose.set(l.cle, [b.id, p ? Math.hypot(p.x - l.x, p.z - l.z) : -1]); } }
+for (const l of L) { const p = pose.get(l.cle), t = l.devanture.t; if (!p) console.log(l.cle.padEnd(24), 'aucune façade du jeu à cet endroit', l.x, l.z, l.adresse); else if (!t && (p[1] < 0 || p[1] > 5)) console.log(l.cle.padEnd(24), 'porte dessinée à', p[1].toFixed(1), 'm', p[0]); } console.log(L.length, 'lieux à devanture,', pose.size, 'posés');

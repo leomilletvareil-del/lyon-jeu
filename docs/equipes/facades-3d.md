@@ -41,9 +41,11 @@ Tout cela ne connaît que les secteurs chargés (1 à 1,5 km autour de la camér
 
 ## Façades
 - `proche.js`, `pieces.js`, `ferronnerie.js`, `styles.js`, `toits.js` : le kit lyonnais. `modernes.js` : murs-rideaux, balcons récents, brise-soleil, toits-terrasses équipés. `percements.js` : compose les façades des immeubles sans photo. `decor.js` : jardinières, plantes, linge, climatiseurs, paraboles, guirlandes du 6 décembre au 7 janvier.
-- `releves.js` : lucarnes (`lu`), édicules (`ed`) et gaines mesurés au laser. `lointain.js`, `raccords` : bouts de façades prolongés jusqu'au voisin, petits murs de retour (avant-corps, façades décalées) absents des données.
+- `releves.js` : lucarnes (`lu`), édicules (`ed`) et gaines mesurés au laser. `lointain.js`, `raccords` : bouts de façades prolongés jusqu'au voisin, petits murs de retour (avant-corps, façades décalées de 3 cm à 2 m) absents des données.
 - `matieres.js` : trois matières. `facades_mur` = couleur de la photo × grain, normale, rugosité ; `facades_vitre` = pièce en fausse perspective, rideaux, reflets, lampes, silhouettes derrière les voilages, télévisions, carreaux cassés ; `facades_horizon`. Toutes passent par `mat.prepare`.
-- **Boutiques.** Avec `ctx.boutiques === true` : rien entre le sol et `rd.y` (juste un fond sombre en retrait), sauf dans les secteurs `v_` où les rez-de-chaussée sont faits ici.
+- **Couleur des murs : `teinte.js`**, la même formule pour les étages, le lointain, l'horizon et les rez-de-chaussée. Les photos de 2018, prises au soleil, jaunissent tout : un mur pâle perd à peu près la moitié de sa couleur, un ocre ou un rouge franc garde la sienne. **Un seul réglage, `JAUNE`** (0 = photo telle quelle, 0,47 = réglage actuel, plus haut = plus gris). `enduit([r, v, b])` en JavaScript (sRGB 0..255), `TEINTE_F` pour un shader. Mesuré sur les 16 vues de `tools/ferme/compare.py`.
+- **Boutiques.** Avec `ctx.boutiques === true` : rien entre le sol et `rd.y`, sinon un fond de la couleur du mur, dans l'ombre, et les deux bouts de la façade fermés ; sauf dans les secteurs `v_` où les rez-de-chaussée sont faits ici.
+- **Églises sans modèle : `eglise.js`.** Façade d'attente relevée sur un panorama de rue, à la place de fenêtres de logement inventées. Pour l'instant : Saint-Polycarpe (rue René-Leynaud, là où commence le jeu). Une ligne par façade dans `LISTE` ; à retirer quand MONUMENTS livre le modèle.
 - Ombres : les pièces fines et les fenêtres sont en fin d'index et n'en portent pas ; la plus grande cascade ne dessine que le lointain.
 
 ## Commandes
@@ -62,6 +64,8 @@ node tools/photo.mjs lab/facades.js [vues] [--q moyenne] [--amb nuit] [--p "floi
 ## Ce que les données peuvent ajouter (tout est facultatif)
 - Façade `m` : matière du mur parmi `enduit, enduit_vieux, pierre, pierre_doree_assise, pierre_grise_assise, moellon, beton, brique`. Sinon : choisie selon le style.
 - Façade `mr: { y0, y1, et, tr, al }` : mur-rideau entre y0 et y1 (hauteur d'étage, largeur d'un panneau, hauteur de l'allège pleine), à la place des ouvertures.
+- Tuile `co: 1` (`{ v: 1, co: 1, im: […] }`) : couleurs déjà étalonnées sur les panoramas de rue par FAÇADES-PHOTO ; `teinte.js` n'y touche plus.
+- Immeuble `tv: [r, v, b]` : couleur vraie du mur, relevée dans la rue. La photo est recolorée pour l'atteindre et `teinte.js` ne la corrige plus ; `te` reste la moyenne de la photo.
 - `li` balcon, 7e champ : `'plein' | 'verre' | 'barreaux'`.
 - Immeuble `ch` : souches `[[x, z, dx, dz, longueur, largeur, y bas, y haut], …]` (le haut comprend les mitrons). Sinon : souches plausibles sur les faîtages, toujours les mêmes. `lu` lucarnes et `ed` édicules, même forme. `lz: 1` : toit mesuré au laser, on n'y invente plus rien.
 - Immeuble `mo` sans modèle chargé : dessiné ici en entier, rez-de-chaussée compris.
@@ -73,7 +77,7 @@ Un seul fichier, `public/ville/facades/horizon.pk` : **tous** les immeubles de L
 | Nom dans le paquet | Contenu |
 |---|---|
 | `meta` (json) | `{ v: 1, n: nombre d'immeubles, secteurs: [[I, J, premier immeuble, nombre], …] }`, secteurs du centre vers les bords ; un immeuble appartient au secteur de son centre |
-| `im` (bin.gz) | 16 octets par immeuble : `u8 nV, nT, nM` (sommets, triangles de toit, murs), `u8 st` (0 renaissance, 1 classique, 2 haussmann, 3 canut, 4 art_deco, 5 moderne, 6 contemporain ; +8 = sans fenêtres : hangar, église, garage ; +16 = murs-rideaux, tour de bureaux), `u8 r, g, b` du mur (sRGB, comme `te`), `u8 niv` (niveaux, rez-de-chaussée compris), `u8 r, g, b` du toit (comme `tt`), `u8` matière du toit (0 tuile_canal, 1 tuile_plate, 2 ardoise, 3 zinc, 4 toit_bitume), `i16 y0` (pied des murs en décimètres : sol le plus bas autour, moins 1 m), `u16` drapeaux (1 = remplacé par un monument) |
+| `im` (bin.gz) | 16 octets par immeuble : `u8 nV, nT, nM` (sommets, triangles de toit, murs), `u8 st` (0 renaissance, 1 classique, 2 haussmann, 3 canut, 4 art_deco, 5 moderne, 6 contemporain ; +8 = sans fenêtres : hangar, église, garage ; +16 = murs-rideaux, tour de bureaux), `u8 r, g, b` du mur (sRGB, comme `te`), `u8 niv` (niveaux, rez-de-chaussée compris), `u8 r, g, b` du toit (comme `tt`), `u8` matière du toit (0 tuile_canal, 1 tuile_plate, 2 ardoise, 3 zinc, 4 toit_bitume), `i16 y0` (pied des murs en décimètres : sol le plus bas autour, moins 1 m), `u16` drapeaux (1 = remplacé par un monument, 2 = couleur étalonnée sur la rue) |
 | `so` (bin.gz) | `i16 x, y, z` par sommet, en **décimètres** ; x et z comptés depuis le coin nord-ouest du secteur (`origineSecteur`), y = altitude du jeu |
 | `tr` (bin.gz) | `u8 a, b, c` par triangle de toit : numéros des sommets **dans l'immeuble** (255 au plus), sens direct vu du dessus |
 | `mu` (bin.gz) | `u8 a, b` par mur : l'arête du haut, de gauche à droite pour qui regarde le mur de dehors ; le mur descend tout droit jusqu'à `y0` |

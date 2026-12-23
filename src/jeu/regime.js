@@ -15,7 +15,7 @@ export async function allege(R, { cote = 2048, sauf = /uEns|uLet/ } = {}) {
   for (const [src, { l, qui }] of images(R)) {
     const i = src.data, w = i.naturalWidth || i.width, h = i.naturalHeight || i.height, T = [...l]; if (Math.max(w, h) < cote || [...qui].some((q) => sauf.test(q)) || T.some((t) => envoyee(R, t))) continue;
     const html = !(i instanceof ImageBitmap), flip = html && T[0].flipY; if (T.some((t) => t.flipY !== T[0].flipY || t.premultiplyAlpha !== T[0].premultiplyAlpha)) continue;
-    try { const b = await createImageBitmap(i, { resizeWidth: Math.max(1, w >> 1), resizeHeight: Math.max(1, h >> 1), resizeQuality: 'high', colorSpaceConversion: 'none', premultiplyAlpha: html && T[0].premultiplyAlpha ? 'premultiply' : 'none', ...(flip ? { imageOrientation: 'flipY' } : {}) }); src.data = b; src.needsUpdate = true; for (const t of T) { if (flip) t.flipY = false; t.needsUpdate = true; } i.close?.(); gagne += w * h * 4; } catch (e) { console.warn('[régime]', [...qui][0], e.message); }
+    try { const b = await createImageBitmap(i, { resizeWidth: Math.max(1, w >> 1), resizeHeight: Math.max(1, h >> 1), resizeQuality: 'high', colorSpaceConversion: 'none', premultiplyAlpha: html && T[0].premultiplyAlpha ? 'premultiply' : 'none', ...(flip ? { imageOrientation: 'flipY' } : {}) }); if (b.width > (w >> 1) + 1) { b.close(); continue; } src.data = b; src.needsUpdate = true; for (const t of T) { if (flip) t.flipY = false; t.needsUpdate = true; } i.close?.(); gagne += w * h * 4; } catch (e) { console.warn('[régime]', [...qui][0], e.message); }
   } return gagne;
 }
 /** une image envoyée à la carte graphique n'a plus à rester en mémoire vive ; mini : octets en dessous desquels on ne s'en occupe pas */

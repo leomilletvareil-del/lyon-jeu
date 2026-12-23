@@ -65,7 +65,7 @@ export async function creerMonde({ base = '', etape = () => {}, flux = null, ind
     dedans: ville ? (x, z, marge = 0) => { const S = W.secteurs; return S.dedans(x, z) && (marge <= 0 || (S.dedans(x - marge, z) && S.dedans(x + marge, z) && S.dedans(x, z - marge) && S.dedans(x, z + marge))); } : (x, z, marge = 0) => x > ZONE.x0 + marge && x < ZONE.x1 - marge && z > ZONE.z0 + marge && z < ZONE.z1 - marge,
     /** hauteur de roulement, à partir d'une hauteur connue (sous un pont : le quai) */
     h(x, z, y) {
-      const S = W.salle; if (S && S.dans(x, z, y)) return S.h(x, z, y);
+      const S = W.salle; if (S && (S.dans(x, z, y) || (y !== undefined && Math.abs(y - S.repere.y) < 9 && Math.abs(relief.solAt(x, z) - y) > 9))) return S.h(x, z, y); /* juste derrière la porte d'une pièce : son niveau, pas celui de la rue */
       let r0 = y; if (y === undefined) { r0 = relief.solAt(x, z); r0 = r0 < YEAU + 0.45 ? Infinity : r0 - 0.3; } const h = relief.hAt(x, z, r0 + 0.9), k = /* sans hauteur connue : le sol, ou le pont au-dessus de l'eau */ W.casesRampes.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)); if (!k) return h;
       for (const r of k) { const u = (x - r.x) * r.dx + (z - r.z) * r.dz, v = Math.abs((x - r.x) * -r.dz + (z - r.z) * r.dx); if (u >= 0 && u <= r.L && v <= r.l) { const q = r.h0 + (r.h1 - r.h0) * (u / r.L); if (y === undefined || Math.abs(q - y) < 2.4) return q; } } return h;
     },

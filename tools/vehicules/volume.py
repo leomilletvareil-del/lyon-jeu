@@ -62,7 +62,7 @@ def _poly(u, v, Q, o):
         o[q] = s*np.sqrt(d)
 def _rentre(Q, r):
     """Polygone rentré de r (décalage des côtés vers l'intérieur)."""
-    Q = np.array(Q, float); a = Q; b = np.roll(Q, -1, 0); aire = (a[:, 0]*b[:, 1]-b[:, 0]*a[:, 1]).sum(); d = b-a; d /= np.maximum(np.linalg.norm(d, axis=1), 1e-12)[:, None]; n = np.stack([-d[:, 1], d[:, 0]], 1)*(1 if aire > 0 else -1); p = (a+n*r); o = []
+    Q = np.array(Q, float); Q = Q[np.linalg.norm(Q-np.roll(Q, 1, 0), axis=1) > 1e-6]; a = Q; b = np.roll(Q, -1, 0); aire = (a[:, 0]*b[:, 1]-b[:, 0]*a[:, 1]).sum(); d = b-a; d /= np.maximum(np.linalg.norm(d, axis=1), 1e-12)[:, None]; n = np.stack([-d[:, 1], d[:, 0]], 1)*(1 if aire > 0 else -1); p = (a+n*r); o = []
     for i in range(len(Q)):
         p1, d1, p2, d2 = p[i-1], d[i-1], p[i], d[i]; c = d1[0]*d2[1]-d1[1]*d2[0]
         o.append(p2 if abs(c) < 1e-6 else p1+d1*(((p2-p1)[0]*d2[1]-(p2-p1)[1]*d2[0])/c))

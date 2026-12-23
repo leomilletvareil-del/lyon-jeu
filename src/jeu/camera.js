@@ -28,7 +28,7 @@ export class Camera {
     const W = this.W, sp = Math.abs(E.vf), cam = this.cam, S = this.saut, der = Math.atan2(E.vl, Math.max(4, sp));       // la caméra regarde un peu vers où va la voiture, pas où elle pointe
     const capV = E.cap + (sp > 5 ? borne(der, -0.7, 0.7) * 0.55 : 0) + (E.arriere ? Math.PI : 0);
     this.lacet = S ? capV : amortiAngle(this.lacet, capV, 2.6 + sp * 0.09, dt);
-    const g = this.lacet + this.regX, base = (proche ? 2.3 : 3.55) + E.L / 2 + (E.L > 4.8 ? 0.6 : 0), dist0 = base + borne(sp * 0.03, 0, 1.4) + borne(E.axl * 0.05, -0.35, 0.45); this.recul = S ? dist0 : amorti(this.recul, dist0, 3.5, dt);
+    const g = this.lacet + this.regX, base = (proche ? 2.3 : 3.55) + E.L / 2 + (E.L > 4.8 ? 0.6 : 0) + (cam.zoom < 0.95 ? (1 - cam.zoom) * 5 : 0) /* écran tenu droit */, dist0 = base + borne(sp * 0.03, 0, 1.4) + borne(E.axl * 0.05, -0.35, 0.45); this.recul = S ? dist0 : amorti(this.recul, dist0, 3.5, dt);
     const el = 0.185 + (proche ? -0.03 : 0) + this.regY * 0.75 - borne(E.tang * 0.5, -0.12, 0.12), dist = this.recul, haut = (proche ? 1.12 : 1.25) + (E.h - 1.4) * 0.7, s = Math.sin(g), k = Math.cos(g), ce = Math.cos(el);
     // les murs repoussent la caméra : trois rayons pour prévoir, l'avance est rapide, le recul est lent
     const px = E.x, pz = E.z, lx = k * 0.55, lz = -s * 0.55, L = dist * ce + 0.35; let t = W.murs.rayon(px, pz, px - s * L, pz - k * L); t = Math.min(t, W.murs.rayon(px, pz, px - s * L + lx, pz - k * L + lz), W.murs.rayon(px, pz, px - s * L - lx, pz - k * L - lz)); t = Math.max(0.24, t * 0.94);

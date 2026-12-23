@@ -211,7 +211,7 @@ Il a donné à ses trois filles des noms de rivières :
 
 **Anthelme Valfleury, 69 ans.** Promoteur, mécène, table ouverte. Barbe blanche, manteau de belle coupe, mains de cuisinier. Prononce l'éloge funèbre de Lucien et fait pleurer tout le monde, lui compris, sincèrement. Il aime cette ville comme on aime un tableau : il voudrait que personne ne s'y appuie.
 
-Sa méthode, c'est le **façadisme** : on garde la façade, on vide le reste. « C'est vrai des immeubles. C'est vrai des gens. » Dans un hangar de Vaise, il a remonté toutes les façades qu'il a sauvées en jetant ce qu'il y avait derrière : vingt-trois, debout, face à face, tenues par des étais. **La rue qui n'existe pas.**
+Sa méthode, c'est le **façadisme** : on garde la façade, on vide le reste. « C'est vrai des immeubles. C'est vrai des gens. » Dans une ancienne carrière creusée sous Fourvière, derrière une porte de tôle verte de la place de l’Homme de la Roche, il a remonté toutes les façades qu'il a sauvées en jetant ce qu'il y avait derrière : vingt-trois, debout, face à face, tenues par des étais. **La rue qui n'existe pas.**
 
 Il cuisine pour ceux qu'il va ruiner. Pour les enfants de Lucien, ce sera une poularde demi-deuil.
 

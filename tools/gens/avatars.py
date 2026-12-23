@@ -32,9 +32,9 @@ def assemble(ident):
         if p['mat'] in {**COIN, **cfg.get('coin', {})}: x, y, l, h = {**COIN, **cfg.get('coin', {})}[p['mat']]; uv = np.clip(uv, 0, 1) * [l, h] + [x, y]
         Ps.append(P); Ns.append(p['N']); UV.append(uv); Ws.append(W); Tr.append(p['tri'] + n0); pg.append(np.full(len(P), page)); Mi.append(mim); n0 += len(P)
     P, N, UV, W, tri, page, mim = map(np.concatenate, (Ps, Ns, UV, Ws, Tr, pg, Mi))
-    B, w4 = haut4(W); base = dict(P=P, N=N, uv=UV, tri=tri, B=B, W=w4, page=page, opt=np.zeros(len(P), int), cache=np.zeros(len(P), int), mim=mim)
+    B, w4 = haut4(W); info_prims = (prims, vers); base = dict(P=P, N=N, uv=UV, tri=tri, B=B, W=w4, page=page, opt=np.zeros(len(P), int), cache=np.zeros(len(P), int), mim=mim)
     info = dict(id=ident, sexe=sx, paupiere=float(amp), repos={o: R[o] for o in OS})
-    return base, W, R, cfg, info
+    info['_prims'] = info_prims; return base, W, R, cfg, info
 
 def ajoute(base, piece):
     n = len(base['P']); m = len(piece['P']); f = lambda v: np.full(m, v) if np.isscalar(v) else v
@@ -42,7 +42,12 @@ def ajoute(base, piece):
     base['mim'] = np.concatenate([base['mim'], np.zeros((m, 6))]); base['page'] = np.concatenate([base['page'], f(piece['page'])]); base['opt'] = np.concatenate([base['opt'], f(piece['opt'])]); base['cache'] = np.concatenate([base['cache'], f(piece.get('cache', 0))]); base['tri'] = np.concatenate([base['tri'], piece['tri'] + n])
 
 def fait(ident):
-    t = time.time(); base, W, R, cfg, info = assemble(ident); nb = len(base['tri']); bodyV = base['page'] == 0; P0, tri0 = base['P'].copy(), base['tri'].copy()
+    t = time.time(); base, W, R, cfg, info = assemble(ident); prims, vers = info.pop('_prims')
+    if cfg.get('gilet'):                                                 # uniforme de police : gilet et ceinture, page 2 « raide »
+        import uniforme
+        for q in (uniforme.gilet(ident, base, R, **(cfg['gilet'] if isinstance(cfg['gilet'], dict) else {})), uniforme.ceinture(prims, vers) if cfg.get('ceinture') else None):
+            if q: n0 = len(base['P']); ajoute(base, q); W = np.concatenate([W, np.zeros((len(q['P']), W.shape[1]))]); [np.add.at(W, (np.arange(n0, len(W)), q['B'][:, e]), q['W'][:, e]) for e in range(q['B'].shape[1])]
+    nb = len(base['tri']); bodyV = base['page'] == 0; P0, tri0 = base['P'].copy(), base['tri'].copy()
     genre = cfg.get('manteau'); champ = None
     if genre:
         num = np.cumsum(bodyV) - 1; c, champ = habits.manteau(genre, P0[bodyV], num[tri0[bodyV[tri0].all(1)]], W[bodyV], R)

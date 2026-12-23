@@ -19,7 +19,7 @@ export class Horizon {
   ajoute(m) {
     const { o } = this, b = new THREE.BufferGeometry(), a = (n, A, t, norm) => b.setAttribute(n, new THREE.BufferAttribute(A, t, norm)); a('position', m.P, 4, false); a('aTe', m.T, 4, true); a('aTt', m.U, 4, true); a('aPied', m.D, 4, false); b.setIndex(new THREE.BufferAttribute(m.I, 1));
     const y = (m.y0 + m.y1) * 5, h = (m.y1 - m.y0) * 5, r = (DEMI + BORD) * 10; b.boundingBox = new THREE.Box3(new THREE.Vector3(-r, m.y0 * 10, -r), new THREE.Vector3(r, m.y1 * 10, r)); b.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, y, 0), Math.hypot(r, r, h));
-    const g = o.addGeometry(b), i = o.addInstance(g); o.setMatrixAt(i, new THREE.Matrix4().makeScale(.1, .1, .1).setPosition(...m.o)); this.L.push({ g: o._geometryInfo[g], n: m.I.length, crans: m.crans, x: m.o[0], z: m.o[2] });
+    const g = o.addGeometry(b), i = o.addInstance(g); o.setMatrixAt(i, new THREE.Matrix4().makeScale(.1, .1, .1).setPosition(...m.o)); b.dispose(); this.L.push({ g: o._geometryInfo[g], n: m.I.length, crans: m.crans, x: m.o[0], z: m.o[2] });
   }
   /** un immeuble qui ne fait plus que quelques pixels n'est pas dessiné : dans chaque carré les plus gros sont en tête. Dans la rue on voit peu l'horizon : on est plus sévère. */
   regle() {

@@ -14,6 +14,7 @@ Bible : `docs/histoire/bible.md`. Carte des missions : `docs/histoire/missions.m
 | `jeu.histoire.messagerie()`, `appli(cle)`, `astuce()` | le message non lu de Zef ; applications `bajafle`, `debaroule`, `pigeonnier`, `fourchette`, `zou`, `serenite` ; phrase d'écran de chargement |
 | `jeu.histoire.apres(fichier, bloc, s)` | message ou appel livré quand tout est calme |
 | `jeu.histoire.rue` | petites choses qui arrivent dans la rue, hors mission (douze événements, `src/histoire/rue.js`) : `essai('mime')`, `actif`, `courant` ; événement `rue { id, etat: 'debut' \| 'fin', ok }` ; `reglages.rue === false` les coupe |
+| `jeu.histoire.portes` | les quarante et une portes de la Grande Traboule (`src/histoire/portes.js`) : une fois le trousseau trouvé, « Essayer la clé n », puis « Prendre le passage » vers n'importe quelle porte ouverte. `ouvertes`, `connues()`, `place(n)`, `ouvre(n)` ; événement `porte { n, total }` |
 | `jeu.histoire.antenne`, `disque(station)` | ce que disent les radios au volant (`antenne { actif, station, bloc, qui, cle }`, puis `parle`), bulletins sur ce que le joueur vient de faire ; `disque('Saône FM')` -> `{ artiste, titre }` |
 | `jeu.histoire.monument(o)` | le Gros Caillou sur son socle (187, −1868) : `{}`, `{ faux, nez }`, `{ sans: true }` |
 | `jeu.histoire.apprend(cle)` | conseil de commande, une seule fois par partie, écrit pour ce que le joueur tient en main (`competences.js`, `CONSEILS`) |
@@ -36,8 +37,12 @@ Règle des trois notes (mi, sol dièse, si) : on n'en entend que deux avant la m
 - Lumière : `h.scene` pose la nuit, et dans les pièces, une lampe douce à côté de la caméra et une plus froide derrière ceux qui parlent (`projecteurs`) ; `{ lumiere: 0 }` pour s'en passer.
 - Trajet : `h.trajet` se conduit en entier ; une fois la conversation finie, une invite « Passer le trajet » apparaît (sauf `passe: false`). `coupe` n'agit que dans le prologue et dans les essais.
 
+- Caméra : `h.scene` donne un cadre (`face`, `epaule`, `duo`, `profil`, `large`, `dessus`), `src/histoire/cadre.js` choisit la place dégagée la plus proche de l'idéal. `h.cabine(v)` : pare-brise. `h.facade` : fenêtre vue de la rue. `h.vue(de, vers, fov)` : caméra posée à la main, y absolu (pièces à étages).
+- Missions secondaires et contrats : `ANNEXES` dans `missions/index.js` (`s13`, `s22`, `s24` ; `c1`, `c6` se refont à volonté, `missions/contrats.js`).
+
 ## Outils
-- `node tools/histoire/joue.mjs --rue` : les événements de rue, un par un, avec Zef puis Fine. `node tools/histoire/joue.mjs h00 --vue=21,44` : contrôle d'essai.js avant une photo.
+- `node tools/histoire/joue.mjs h09 --cadres` : note tous les cadrages (0 = visage dégagé ; plus de 0,6 = quelque chose devant).
+- `node tools/histoire/joue.mjs --portes` : ouvre et essaie les quarante et une portes. `--rue` : les événements de rue, un par un, avec Zef puis Fine. `node tools/histoire/joue.mjs h00 --vue=21,44` : contrôle d'essai.js avant une photo.
 - Images dans le vrai jeu, sur la ferme : `tools/ferme/images.sh histoire shots/histoire/ferme '[{"fumee":["--joue","h00"]}]'` ; à une réplique précise, une vue de `lab/jeu.js` avec `{ essai: ['histoire', 'h00', 21] }`.
 - `tools/histoire/compile.mjs` : scènes -> JSON pour SON, `pack.js` et `ambiance.js` pour le jeu. Signale parenthèses, répliques trop longues, numéros répétés.
 - `tools/histoire/verifie.mjs` : vrais verbes, faux monde. Lieux, points d'intérieur, règle 4 d'EXACTITUDE, répliques jamais dites, blocages, reprise à chaque point de passage, durées, variété.

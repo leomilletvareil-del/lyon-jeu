@@ -1,18 +1,125 @@
 [
- {"nom": "prepare", "js": "const j = __game.jeu, S = j.armes; j.loi.muet = true; j.cycle = false; await j.tp(276, -470, 3.12, { pied: true }); for (const k of ['pistolet', 'pompe', 'precision', 'batte']) S.donne(k); S.donne('grenade', { munitions: 4 }); S.donne('assaut', { munitions: 120, prend: true }); S.sac.trousses = 2; j.save.money = 4200; __game.avance(1.2); return [S.courante, !!S.vue, document.body.className]"},
- {"tape": [470, 120]},
- {"avance": 0.3, "photo": "doigt_repos"},
- {"tape": "#tactile [data-t=vise]"},
- {"avance": 0.6, "photo": "doigt_vise"},
- {"nom": "visée au doigt", "js": "return [__game.jeu.armes.visee.k.toFixed(2), __game.En.tact.vise, document.querySelector('#tactile').className]"},
- {"nom": "tir au doigt", "js": "const b = document.querySelector('#tactile [data-t=tire]').getBoundingClientRect(); window.__tir = [b.left + b.width / 2, b.top + b.height / 2]; const S = __game.jeu.armes, n = S.stats.tirs; const E = (t) => document.querySelector('#tactile [data-t=tire]').dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'touch', bubbles: true, clientX: __tir[0], clientY: __tir[1] })); E('pointerdown'); __game.avance(0.4); const r = [S.stats.tirs - n, S.etat.chargeur]; __game.dessine(); return r"},
- {"photo": "doigt_tir"},
- {"nom": "lève", "js": "const E = (t) => document.querySelector('#tactile [data-t=tire]').dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'touch', bubbles: true, clientX: __tir[0], clientY: __tir[1] })); E('pointerup'); __game.avance(0.3); return __game.En.tact.tire"},
- {"tape": "#tactile [data-t=recharge]"},
- {"avance": 0.9, "photo": "doigt_recharge"},
- {"nom": "rechargé", "js": "__game.avance(2.5); return __game.jeu.armes.etat.chargeur"},
- {"tape": "#tactile [data-t=vise]"},
- {"tape": "#tactile [data-t=roue]"},
- {"attend": 400, "photo": "doigt_roue"},
- {"nom": "roue ouverte", "js": "return [!!__game.jeu.armes.roue, [...document.querySelectorAll('.roue *')].length]"}
+ {
+  "nom": "prepare",
+  "js": "const j = __game.jeu, S = j.armes; j.loi.muet = true; j.cycle = false; await j.tp(276, -470, 3.12, { pied: true }); for (const k of ['pistolet', 'pompe', 'precision', 'batte']) S.donne(k); S.donne('grenade', { munitions: 4 }); S.donne('assaut', { munitions: 120, prend: true }); S.sac.trousses = 2; j.partie.save.money = 4200; j.ui.argent?.(4200, 0); __game.avance(1.2); for (let i = 0; i < 40 && !S.vue; i++) await new Promise((r) => setTimeout(r, 100)); return [S.courante, !!S.vue, document.body.className]"
+ },
+ {
+  "tape": [
+   470,
+   120
+  ]
+ },
+ {
+  "avance": 0.3,
+  "photo": "doigt_repos"
+ },
+ {
+  "tape": "#tactile [data-t=vise]"
+ },
+ {
+  "avance": 0.6,
+  "photo": "doigt_vise"
+ },
+ {
+  "nom": "visée au doigt",
+  "js": "return [__game.jeu.armes.visee.k.toFixed(2), __game.En.tact.vise, [...document.querySelectorAll('#tactile button')].filter((b) => b.offsetWidth).map((b) => b.dataset.t + ' ' + Math.round(b.getBoundingClientRect().left + b.offsetWidth / 2) + ',' + Math.round(b.getBoundingClientRect().top + b.offsetHeight / 2)).join(' ; ')]"
+ },
+ {
+  "nom": "doigt posé sur Tirer",
+  "doigts": [
+   {
+    "id": 1,
+    "x": 813,
+    "y": 329
+   }
+  ],
+  "avance": 0.4,
+  "photo": "doigt_tir"
+ },
+ {
+  "nom": "tirs",
+  "js": "return [__game.En.tact.tire, __game.jeu.armes.stats.tirs, __game.jeu.armes.etat.chargeur]"
+ },
+ {
+  "nom": "glisse en tirant",
+  "js": "window.__c0 = __game.jeu.marcheur.r.camCap; return 0",
+  "glisse": [
+   {
+    "id": 1,
+    "x": 850,
+    "y": 320
+   }
+  ],
+  "avance": 0.2
+ },
+ {
+  "nom": "le regard a tourné",
+  "js": "return (__game.jeu.marcheur.r.camCap - __c0).toFixed(3)",
+  "leve": 1
+ },
+ {
+  "nom": "doigt levé",
+  "js": "__game.avance(0.3); return __game.En.tact.tire"
+ },
+ {
+  "tape": "#tactile [data-t=recharge]"
+ },
+ {
+  "avance": 0.9,
+  "photo": "doigt_recharge"
+ },
+ {
+  "nom": "rechargé",
+  "js": "__game.avance(2.5); return __game.jeu.armes.etat.chargeur"
+ },
+ {
+  "tape": "#tactile [data-t=vise]"
+ },
+ {
+  "tape": "#tactile [data-t=lance]"
+ },
+ {
+  "avance": 0.5,
+  "photo": "doigt_grenade"
+ },
+ {
+  "avance": 3.2,
+  "photo": "doigt_explosion"
+ },
+ {
+  "nom": "grenades",
+  "js": "return __game.jeu.armes.sac.nombre('grenade')"
+ },
+ {
+  "tape": "#tactile [data-t=roue]"
+ },
+ {
+  "attend": 400,
+  "photo": "doigt_roue"
+ },
+ {
+  "nom": "case du pistolet",
+  "js": "const g = [...document.querySelectorAll('.roue [data-i]')][1].getBoundingClientRect(); return [!!__game.jeu.armes.roue, Math.round(g.left + g.width / 2), Math.round(g.top + g.height / 2)]"
+ },
+ {
+  "tape": ".roue [data-i=\"1\"]"
+ },
+ {
+  "avance": 0.6,
+  "photo": "doigt_pistolet"
+ },
+ {
+  "nom": "pris",
+  "js": "return [__game.jeu.armes.courante, !!__game.jeu.armes.roue]"
+ },
+ {
+  "nom": "armurerie",
+  "js": "window.__b = __game.jeu.armes.boutique.ouvre({ titre: 'Quincaillerie Grenaille', sous: 'Neuf rue du Griffon' }); return !!__b",
+  "attend": 400,
+  "photo": "doigt_boutique"
+ },
+ {
+  "nom": "ferme",
+  "js": "__b.ferme(); return 1"
+ }
 ]

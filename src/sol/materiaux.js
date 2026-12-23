@@ -9,14 +9,14 @@ export function materiauxSol(ctx) {
     const m = new THREE.MeshStandardMaterial({ name: 'peinture', color: 0xdedcd4, vertexColors: true, roughness: 0.62, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     m.onBeforeCompile = (s) => {
       s.uniforms.uBruit = { value: bruit };
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vSolW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSolW = (modelMatrix * vec4(position, 1.0)).xz;');
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vSolW;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_BATCHING\nvSolW = (modelMatrix * batchingMatrix * vec4(position, 1.0)).xz;\n#else\nvSolW = (modelMatrix * vec4(position, 1.0)).xz;\n#endif');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vSolW; uniform sampler2D uBruit;')
         .replace('#include <color_fragment>', `#include <color_fragment>
           { float a = texture2D(uBruit, vSolW * 0.045).r, b = texture2D(uBruit, vSolW * 0.21 + 0.3).g, c = texture2D(uBruit, vSolW * 1.7).b, d = texture2D(uBruit, vSolW * 0.012).a;
             float use = smoothstep(0.30, 0.62, a * 0.45 + b * 0.3 + c * 0.45 - 0.12 + d * 0.12);
             diffuseColor.a *= mix(0.9, 0.18, use * 0.75); diffuseColor.rgb *= 0.86 + 0.14 * b; }`);
     };
-    m.customProgramCacheKey = () => 'sol-peinture'; return ctx.mat.prepare(m, { sol: true });
+    m.customProgramCacheKey = () => 'sol-peinture2'; return ctx.mat.prepare(m, { sol: true });
   }
   function grille() {
     const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d'); g.clearRect(0, 0, 128, 128); g.fillStyle = '#23282a';

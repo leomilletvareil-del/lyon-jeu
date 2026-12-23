@@ -18,7 +18,7 @@ export class Forces {
   // ---------- naissance
   /** une voiture arrive par une rue hors de vue ; la première unité surgit tout près, les suivantes de plus loin */
   envoie(genre = 'patrouille') {
-    const j = this.jeu, W = j.W, D = this.loi.dernier, cam = j.camera.position; if (!this.gps) this.gps = new Gps(W.reseau); if (this.gps.tx !== D.x || this.gps.tz !== D.z) this.gps.vise(D.x, D.z); let bon = null, vus = 0; const vite = this.pres > 130;
+    const j = this.jeu, W = j.W, D = this.loi.dernier, cam = j.camera.position; if (!this.gps) this.gps = new Gps(W.reseau); if (this.gps.tx !== D.x || this.gps.tz !== D.z) this.gps.vise(D.x, D.z, 'voiture', false); let bon = null, vus = 0; const vite = this.pres > 130;
     for (let k = 0; k < 30 && vus < 5; k++) {
       const a = Math.random() * 6.283, d = vite ? 65 + Math.random() * 85 : 110 + Math.random() * 120, q = W.reseau.proche(D.x + Math.sin(a) * d, D.z + Math.cos(a) * d, 40, (e) => e.t <= 5 && e.len > 20); if (!q) continue; pointSur(q.e.pts, q.e.cum, q.s, t4); const x = t4[0], z = t4[1];
       if (!W.dedans(x, z, 10) || W.voit(cam.x, cam.z, x, z) || Math.hypot(x - j.J.x, z - j.J.z) < 55 || this.autos.some((c) => Math.hypot(c.x - x, c.z - z) < 12) || j.vehicules.proche(x, z, 6)) continue; const r = this.gps.route(x, z); if (!r || r.len > 750) continue; vus++;

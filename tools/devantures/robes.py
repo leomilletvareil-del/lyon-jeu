@@ -28,7 +28,7 @@ def vues(f, D, P, maxi=7):
         if not d or 'pose' not in d or not fiable(d): continue
         p = d['pose']; dx, dz = p[0] - f['o'][0], p[2] - f['o'][1]; w = dx * f['n'][0] + dz * f['n'][1]; uc = dx * f['d'][0] + dz * f['d'][1]; q = min(max(uc, 0), f['L'])
         if not 2.2 < w < 26 or abs(uc - q) > .7 * w: continue
-        lg = min(f['L'], uc + 1.5 * w) - max(0, uc - 1.5 * w); r = (16 if d['dens'] < 20 else 22.75) * 57.3 / math.hypot(w, uc - q); out.append(dict(i=i, id=P['id'][i].decode(), pose=p, w=w, uc=uc, couvre=lg / f['L'], res=r, t=d['t'], dens=d['dens'], err=d['err'] or .1, seq=d['seq']))
+        lg = min(f['L'], uc + 1.5 * w) - max(0, uc - 1.5 * w); r = (16 if d['dens'] < 20 else 22.75) * 57.3 / math.hypot(w, uc - q); out.append(dict(i=i, id=P['id'][i].decode(), pose=p, w=w, uc=uc, couvre=lg / f['L'], res=r, t=d['t'], dens=d['dens'], err=min(d['acc'] or .1, d['fen'] or .1), seq=d['seq']))
     if not out: return []
     t1 = max(v['t'] for v in out)
     for v in out: v['note'] = min(v['res'], 120) / 120 * .8 + .7 * v['couvre'] + 1.2 * math.exp(-(t1 - v['t']) / 31556952 / .8) - 3 * v['err']
@@ -36,7 +36,7 @@ def vues(f, D, P, maxi=7):
     for v in out:
         if len(mis) < maxi and all(math.hypot(v['pose'][0] - m['pose'][0], v['pose'][2] - m['pose'][2]) > 1. for m in mis): mis.append(v)
     return mis
-def fiable(d): return bonne(d) or d['note'] > .66 and (d['err'] is None or d['err'] < .16)
+def fiable(d): return d.get('acc') is not None and d['acc'] < .12 and d['na'] >= 40 or d['dens'] > 20 and d.get('fen') is not None and d['fen'] < .09 and d['nf'] >= 8      # un panorama isolé peut se tromper d'une fenêtre, sauf ceux de la Métropole, bien placés
 def bandes(f, V, F, emps, y0, y1, ppm=PB, w=0.):
     """une bande par vue : images (n, h, l, 3), validité (n, h, l)"""
     G, M = [], []; l, h = int(round((f['L'] + .8) * ppm)), int(round((y1 - y0) * ppm)); us = -.4 + (np.arange(l) + .5) / ppm
@@ -44,8 +44,29 @@ def bandes(f, V, F, emps, y0, y1, ppm=PB, w=0.):
         q = sd_et_masque(v['id'])
         if q is None: G.append(None); M.append(None); continue
         mx, my = pano.cartes(f, v['pose'], -.4, f['L'] + .4, y0, y1, ppm, w); g = cv2.remap(q[0], mx[:h, :l], my[:h, :l], cv2.INTER_CUBIC, borderMode=cv2.BORDER_WRAP); m = cv2.remap(q[1], mx[:h, :l], my[:h, :l], cv2.INTER_NEAREST, borderMode=cv2.BORDER_WRAP); ok = (m < 128) & (np.abs(us - v['uc']) < 1.75 * v['w'])[None]
-        ok &= ~devant(f, v, F, emps, us)[None]; G.append(g); M.append(ok)
+        ok &= ~devant(f, v, F, emps, us)[None]; ok &= ~troncs(f, v, us, y1 - (np.arange(h) + .5) / ppm); G.append(g); M.append(ok)
     k = [j for j in range(len(V)) if G[j] is not None and M[j].mean() > .12]; return [V[j] for j in k], [G[j] for j in k], [M[j] for j in k]
+@functools.lru_cache(maxsize=1)
+def arbres():
+    """arbres de la Métropole : x, z, rayon du tronc, hauteur du fût, hauteur totale, rayon de la couronne"""
+    p = EQ + 'arbres.npz'; A = np.load(p)['a'] if os.path.exists(p) else np.zeros((0, 6), np.float32); return A, cKDTree(A[:, :2]) if len(A) else None
+def troncs(f, v, us, ys):
+    """ce que cachent les arbres relevés entre l'appareil et le mur (couronne d'avril à octobre seulement)"""
+    A, t = arbres(); out = np.zeros((len(ys), len(us)), bool)
+    if t is None: return out
+    p, w, uc = v['pose'], v['w'], v['uc']; s = max(f['s']); feuilles = 3 < time.gmtime(v['t']).tm_mon < 11
+    for i in t.query_ball_point((p[0], p[2]), 26):
+        x, z, r, hf, ht, rc = A[i]; dx, dz = x - f['o'][0], z - f['o'][1]; wt = dx * f['n'][0] + dz * f['n'][1]; ut = dx * f['d'][0] + dz * f['d'][1]
+        if not .15 < wt < w - .6: continue
+        k = w / (w - wt); u = uc + (ut - uc) * k; y = p[1] + (s + hf - p[1]) * k; out |= (np.abs(us - u) < (r + .22) * k)[None] & (ys < y + .3)[:, None]
+        if feuilles: y0 = p[1] + (s + hf - .4 - p[1]) * k; out |= (np.abs(us - u) < rc * .9 * k)[None] & (ys > y0)[:, None]
+    return out
+def intrus_par_accord(G, M, med, n):
+    """poteaux, feux, passants manqués : une prise contredite au même endroit par deux autres qui, elles, sont d'accord -> masques corrigés"""
+    if len(G) < 3: return M
+    E = [cv2.GaussianBlur(np.abs(g.astype(np.float32) - med).max(2), (0, 0), 3) for g in G]; ok = [(e < 20) & m for e, m in zip(E, M)]; nb = np.sum(ok, 0); out = []
+    for e, m, o in zip(E, M, ok): x = ((e > 44) & m & (nb - o >= 2)).astype(np.uint8); x = cv2.morphologyEx(x, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); out.append(m & ~(cv2.dilate(x, np.ones((7, 7), np.uint8)) > 0))
+    return out
 def devant(f, v, F, emps, us):
     """colonnes cachées par un autre immeuble"""
     out = np.zeros(len(us), bool)
@@ -93,7 +114,8 @@ def regards(f, V, G, M, med, n, ppm=PB):
     C = np.array(C); k = len(V); T = np.zeros((k, l), np.int16); S = C[:, 0].copy(); dif = np.ones((k, k, l)) * 1.
     for i in range(k):
         for j in range(i): q = fl(np.abs(G[i][a:b].astype(np.float32) - G[j][a:b]).mean((0, 2))); dif[i, j] = dif[j, i] = np.where((M[i] & M[j])[a:b].mean(0) > .5, q / 9., 4.)
-    for x in range(1, l): Z = S[None] + 3. + 6. * dif[:, :, x]; Z[np.arange(k), np.arange(k)] = S; T[:, x] = Z.argmin(1); S = C[:, x] + Z.min(1)
+    e = fl(_grad(med)[a:int(.66 * h)].mean(0)); e = np.clip(e / (np.median(e) + 1e-3), .35, 4.)      # on ne change jamais de prise au milieu d'un mot : la couture va là où le mur est uni
+    for x in range(1, l): Z = S[None] + 3. * e[x] + 6. * dif[:, :, x] * e[x]; Z[np.arange(k), np.arange(k)] = S; T[:, x] = Z.argmin(1); S = C[:, x] + Z.min(1)
     out = np.empty(l, np.int16); j = int(S.argmin())
     for x in range(l - 1, -1, -1): out[x] = j; j = T[j, x]
     return np.where(np.stack(M).any(0)[a:b].mean(0) < .3, -1, out)
@@ -117,12 +139,39 @@ def assemble(f, V, G, M, dec, gain, qui, y0, y1, ppm=64, hd=True):
             if q.sum() < 30: continue
             al = cv2.GaussianBlur(q.astype(np.float32), (0, 0), 3)[..., None]; al = np.where(q[..., None], np.maximum(al, .5), 0 * al); out = np.clip(out * (1 - al) + cv2.resize(G[j], (l, h), interpolation=cv2.INTER_CUBIC) * al, 0, 255).astype(np.uint8); bouche |= q
     return out, vu | bouche, bouche, n
-def robe(f, D, P, F, emps, hd=True, ppm=64):
+def gris(v, sol):
+    """couleur du sol de la rue (enrobé, dalles) dans ce panorama : à peu près grise en vrai, elle donne la teinte de la lumière -> (b, v, r) ou None"""
+    im, m = sd_et_masque(v['id']); a, d = [q.ravel() for q in np.meshgrid(np.arange(0, 360, 6.), (2.6, 3.4, 4.4, 5.6, 7.))]; p = v['pose']; u, l = pano.projette(np.c_[p[0] + d * np.sin(np.radians(a)), np.full(len(a), sol), p[2] - d * np.cos(np.radians(a))], p); u, l = u.astype(int) % im.shape[1], np.clip(l.astype(int), 0, im.shape[0] - 1); c = cv2.blur(im, (5, 5))[l, u].astype(np.float32); c = c[m[l, u] == 0]; k = (c.max(1) - c.min(1)) / (c.max(1) + 1) < .3; c = c[k & (c.mean(1) > 14) & (c.max(1) < 248)]; return np.median(c, 0).tolist() if len(c) > 40 else None
+def robe(f, D, P, F, emps, hd=True, ppm=int(os.environ.get('LYON_PPM', '80'))):
     """rez-de-chaussée d'une façade -> { date, y0, y1, ppm, net (image), vu, bouche, vues, qui } ou None"""
     V = vues(f, D, P)
     if not V: return None
     s = max(f['s']); y0, y1 = min(f['s']) - .3, s + 6.4; V, G, M = bandes(f, V, F, emps, y0, y1)
     if not V: return None
-    ref = max(range(len(V)), key=lambda k: V[k]['note'] * M[k].mean()); G, M, dec = ajuste(G, M, ref); k = [j for j in range(len(V)) if M[j].any()]; V, G, M, dec, ref = [V[j] for j in k], [G[j] for j in k], [M[j] for j in k], [dec[j] for j in k], k.index(ref); G, gain = egalise(G, M, ref); med, n = fond(G, M, ref); qui = regards(f, V, G, M, med, n); net, vu, bou, nt = assemble(f, V, G, M, dec, gain, qui, y0, y1, ppm, hd)
+    ref = max(range(len(V)), key=lambda k: V[k]['note'] * M[k].mean()); G, M, dec = ajuste(G, M, ref); k = [j for j in range(len(V)) if M[j].any()]; V, G, M, dec, ref = [V[j] for j in k], [G[j] for j in k], [M[j] for j in k], [dec[j] for j in k], k.index(ref); G, gain = egalise(G, M, ref); med, n = fond(G, M, ref); M = intrus_par_accord(G, M, med, n); qui = regards(f, V, G, M, med, n); net, vu, bou, nt = assemble(f, V, G, M, dec, gain, qui, y0, y1, ppm, hd)
     if (qui >= 0).mean() < .15: return None
-    pris = sorted(set(int(q) for q in qui if q >= 0)); return dict(date=max(V[j]['t'] for j in pris), y0=y0, y1=y1, ppm=ppm, net=net, vu=vu, bouche=bou, med=med, n=n, qui=qui, vues=[dict(id=v['id'], t=v['t'], uc=float(v['uc']), w=float(v['w']), pose=v['pose']) for v in V], tuiles=nt, ecart=[round(float(np.abs(d[:, :2]).mean() / PB), 3) for d in dec])
+    pris = sorted(set(int(q) for q in qui if q >= 0)); return dict(date=max(V[j]['t'] for j in pris), y0=y0, y1=y1, ppm=ppm, net=net, vu=vu, bouche=bou, med=med, n=n, qui=qui, vues=[dict(id=v['id'], t=v['t'], uc=float(v['uc']), w=float(v['w']), pose=v['pose']) for v in V], tuiles=nt, gris=gris(V[ref], min(f['s'])), ecart=[round(float(np.abs(d[:, :2]).mean() / PB), 3) for d in dec])
+# ---------- un secteur
+O_ = {}
+def _robe(cle):
+    from enseignes import lire
+    f, D, P, F, emps, hd = O_['f'][cle], O_['D'], O_['P'], O_['F'], O_['emps'], O_['hd']
+    try: r = robe(f, D, P, F, emps, hd)
+    except Exception as e: return cle, dict(rate=f'{type(e).__name__} : {e}')
+    if r is None: return cle, None
+    lire(r, f); g = cv2.resize(r['seg'].argmax(0).astype(np.uint8), r['net'].shape[1::-1], interpolation=cv2.INTER_NEAREST); m = (g == 2) & r['vu'] & ~r['bouche'] & (r['y1'] - (np.arange(g.shape[0]) + .5) / r['ppm'] > max(f['s']) + 3.9)[:, None]; r['mur'] = (np.median(r['net'][m], 0).tolist(), int(m.sum())) if m.sum() > 2000 else None; return cle, emballe(r)
+def emballe(r):
+    """fiche légère : images en WebP et PNG"""
+    q = {k: r[k] for k in ('date', 'y0', 'y1', 'ppm', 'textes', 'vues', 'tuiles', 'ecart', 'mur', 'gris')}; q['net'] = cv2.imencode('.webp', r['net'], [cv2.IMWRITE_WEBP_QUALITY, 76])[1].tobytes(); q['med'] = cv2.imencode('.webp', cv2.resize(r['med'], None, fx=.6, fy=.6, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 62])[1].tobytes(); q['n'] = cv2.imencode('.png', np.minimum(cv2.resize(r['n'].astype(np.uint8), None, fx=.15, fy=.15, interpolation=cv2.INTER_NEAREST), 9))[1].tobytes(); v = cv2.resize((r['vu'].astype(np.uint8) + r['bouche']) * 100, None, fx=.25, fy=.25, interpolation=cv2.INTER_NEAREST); q['vu'] = cv2.imencode('.png', v)[1].tobytes(); q['ouv'] = {k: np.float16(x) for k, x in r['ouv'].items()}; q['seg'] = cv2.imencode('.png', r['seg'].argmax(0).astype(np.uint8))[1].tobytes(); return q
+def deballe(q):
+    r = dict(q); r['net'] = cv2.imdecode(np.frombuffer(q['net'], np.uint8), 1); v = cv2.resize(cv2.imdecode(np.frombuffer(q['vu'], np.uint8), 0), r['net'].shape[1::-1], interpolation=cv2.INTER_NEAREST); r['vu'], r['bouche'] = v > 50, v > 150; r['ouv'] = {k: np.float32(x) for k, x in q['ouv'].items()}; r['seg'] = cv2.imdecode(np.frombuffer(q['seg'], np.uint8), 0); return r
+def robes(I, J, rue=None, hd=True, cles=None):
+    from ensemble import carte, COEURS
+    t0 = time.time(); os.makedirs(EQ + 'robes', exist_ok=True); p = f'{EQ}robes/r_{I}_{J}.pkl'; R0 = pickle.load(open(p, 'rb')) if os.path.exists(p) else {}; D = pickle.load(open(f'{EQ}poses/a_{I}_{J}.pkl', 'rb')); vises, _, M = choisit(I, J, rue); F, REFS, A, emps = M; L = [c for c in vises if not cles or c in cles]; O_.update(f=vises, D=D, P=index(), F=F, emps=emps, hd=hd); lot = max(4, COEURS * 10); n = 0
+    L.sort(key=lambda c: (vises[c]['o'][0] // 40, vises[c]['o'][1]))      # façades voisines à la suite : les mêmes panoramas servent
+    for k in range(0, len(L), lot):
+        for c, r in carte(_robe, L[k:k + lot], 1):
+            if r is not None and 'rate' in r: print('  ', c, r['rate'], flush=True)
+            elif r is not None: R0[c] = r; n += 1
+        pickle.dump(R0, open(p + '.tmp', 'wb'), protocol=4); os.replace(p + '.tmp', p); print(min(k + lot, len(L)), '/', len(L), 'façades,', n, 'photographiées', round(time.time() - t0), 's', flush=True)
+    return R0

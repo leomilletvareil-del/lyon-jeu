@@ -27,7 +27,7 @@ export default {
     yield* h.agit(O.clarisse, 'Prendre l’enveloppe', { ligne: 'Va voir la jeune femme au grand sourire', r: 2.6 }); yield* h.scene('opera', { plans: { 0: { cadre: 'duo', sur: O.clarisse, avec: h.moi() }, 10: { cadre: 'face', sur: h.moi(), avec: O.clarisse, h: 1.2 } } });
 
     // troisième : les Mariniers
-    const gaston = h.acteur('gaston', h.pres('quai_antoine', 1.4, 0)); yield* h.trajet('quai_antoine', 'Troisième enveloppe : quai Saint-Antoine', { coupe: 18, titre: '21 h 40', heure: 21.66 }); yield* h.agit(gaston, 'Prendre l’enveloppe', { ligne: 'Rejoins Gaston Ravat au bord de l’eau', r: 2.8 }); yield* h.scene('gaston', { plans: { 0: { cadre: 'large', sur: gaston, avec: h.moi(), dist: 6 }, 5: { cadre: 'duo', sur: h.moi(), avec: gaston, dist: 2.6 } } }); yield* h.point('gaston');
+    const gaston = h.acteur('gaston', h.pres('quai_antoine', 1.4, 0)); yield* h.trajet('quai_antoine', 'Troisième enveloppe : quai Saint-Antoine', { coupe: 18, titre: '21 h 40', heure: 21.66 }); yield* h.agit(gaston, 'Prendre l’enveloppe', { ligne: 'Rejoins Gaston Ravat au bord de l’eau', r: 2.8 }); const Q = h.pt('quai_antoine'); yield* h.scene('gaston', { plans: { 0: { camera: { de: [Q.x + 7.4, 1.9, Q.z + 4.2], a: [Q.x + 5.8, 1.75, Q.z + 2.8], vers: [Q.x - 2, 1.55, Q.z - 0.6], fov: 38 } }, 5: { cadre: 'duo', sur: h.moi(), avec: gaston, dist: 2.6 } } }); yield* h.point('gaston');
 
     // quatrième : les Soyeux, sous un parapluie
     const edmond = h.acteur('edmond', h.pres('gourju', 1.5, 0)); yield* h.roule('gourju', 'Quatrième enveloppe : place Antonin-Gourju'); yield* h.agit(edmond, 'Prendre l’enveloppe', { ligne: 'Rejoins l’homme au parapluie', r: 2.8 }); yield* h.scene('edmond');
@@ -47,7 +47,7 @@ export default {
     // on descend avec lui
     m.musique('deux_notes'); m.jeu.bus.emet('siffle', { qui: 'lucien', notes: 2, x: B.x, z: B.z }); m.ligne = 'Rentre'; if (!m.rapide) { const x0 = m.P.J.x, z0 = m.P.J.z; m.P.but(h.pt('bas_chazeaux'), { pied: true, libre: true }); let t = 0; while (t < 14 && Math.hypot(m.P.J.x - x0, m.P.J.z - z0) < 17) { t += m.dt; yield; } m.P.but(null); m.jeu.bus.emet('eclairage', { actif: false, raison: '22 h 45' }); yield* m.attend(1.1); }
     m.musique(null); yield* h.ellipse('LYON ENTRE DEUX COLLINES', { fn: () => { m.jeu.bus.emet('titre', {}); } }); yield* h.ellipse('Trois jours plus tard', { lieu: 'garage_paulo', heure: 9.66, ambiance: 'pluie', qui: 'zef' });
-    return { gain: 0, texte: 'Il ne garde jamais rien.' };
+    return { gain: 0, banniere: false, texte: 'Il ne garde jamais rien.' };
   },
 };
 const xz = (p) => [p.x, p.z];

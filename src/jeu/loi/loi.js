@@ -53,8 +53,8 @@ export class Loi {
   get discret() { return !this.vu && this.ressemble() < 0.3; }
 
   // ---------- réservé aux missions et aux essais
-  etoiles(n) { n = borne(n, 0, 5); if (!n) return this.calme(); const av = this.n; this.n = n; this.chaleur = SEUILS[n - 1] + 0.01; this.etat = 'poursuite'; this.tPerdu = -13; this.vu = false; const J = this.jeu.J; this.dernier.x = J.x; this.dernier.z = J.z; this.note(); this.jeu.bus.emet('etoiles', { n, avant: av, raison: '' }); this.quand.etoiles?.(n, ''); }
-  calme(seme = false) { const av = this.n; this.n = 0; this.chaleur = 0; this.etat = 'calme'; this.vu = false; this.tPerdu = 0; this.tArret = 0; this.signalement = { tenue: null, vehicule: null, plaque: null, connu: false }; this.temoins.vide(); this.forces.rentre(); if (av) { this.jeu.bus.emet('etoiles', { n: 0, avant: av, raison: seme ? 'seme' : '' }); this.quand.etoiles?.(0, ''); } }
+  etoiles(n) { n = borne(n, 0, 5); if (!n) return this.calme(); const av = this.n; this.n = n; this.chaleur = SEUILS[n - 1] + 0.01; this.etat = 'poursuite'; this.tPerdu = -13; this.tAttente = 0; this.vu = false; const J = this.jeu.J; this.dernier.x = J.x; this.dernier.z = J.z; this.note(); this.jeu.bus.emet('etoiles', { n, avant: av, raison: '' }); this.quand.etoiles?.(n, ''); }
+  calme(seme = false) { const av = this.n; this.n = 0; this.chaleur = 0; this.etat = 'calme'; this.vu = false; this.tPerdu = 0; this.tAttente = 0; this.tArret = 0; this.signalement = { tenue: null, vehicule: null, plaque: null, connu: false }; this.temoins.vide(); this.forces.rentre(); if (av) { this.jeu.bus.emet('etoiles', { n: 0, avant: av, raison: seme ? 'seme' : '' }); this.quand.etoiles?.(0, ''); } }
   get dureeRecherche() { return RECHERCHE[this.n] * (this.discret ? 0.45 : 1); }
   /** la police tire-t-elle ? */
   get letal() { return !this.jeu.seRend && (this.n >= 3 || (this.n === 2 && (this.jeu.temps - (this.recents.tir ?? -99) < 20 || !!this.jeu.armeVisible?.()))); }

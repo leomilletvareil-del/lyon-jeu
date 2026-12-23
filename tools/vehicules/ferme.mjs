@@ -11,7 +11,7 @@ if (a[0] === '--installe') {
 } else {
   if (!process.env.CI) { console.log('Cet outil fabrique sur la ferme ; ici : tools/vehicules/tout.sh'); process.exit(2); }
   const v = a.indexOf('--vues'), vues = v >= 0 ? a[v + 1].split(',') : ['avant', 'arriere', 'portes'], noms = a.filter((x, i) => v < 0 || (i !== v && i !== v + 1)); mkdirSync(RET, { recursive: true });
-  fait('bash', ['-c', 'sudo mkdir -p /home/claude/raw/eq_vehicules/atelier && sudo chown -R "$(id -un)" /home/claude && python3 -m venv /tmp/py && /tmp/py/bin/pip install -q numpy==2.5.3 numba==0.68.1 scipy==1.18.1 scikit-image==0.26.0 embreex==4.4.0.post1 trimesh==5.2.6 pillow fonttools shapely']);
+  fait('bash', ['-c', 'sudo mkdir -p /home/claude/raw/eq_vehicules/atelier && sudo chown -R "$(id -un)" /home/claude && python3 -m venv /tmp/py && /tmp/py/bin/pip install -q numpy==2.5.3 numba==0.68.1 scipy==1.18.1 scikit-image==0.26.0 embreex==4.4.0.post1 fast-simplification==0.2.0 pillow==13.0.0']);
   for (const n of noms) { fait('/tmp/py/bin/python3', ['-W', 'ignore', 'tools/vehicules/fabrique.py', n]); fait(process.execPath, ['tools/vehicules/compresse.mjs', n]); copyFileSync(DOS + n + '.glb', `${RET}/${n}.glb`); writeFileSync(`${RET}/fiche_${n}.json`, JSON.stringify(lit()[n])); }
   if (vues[0]) for (const n of noms) try { fait(process.execPath, ['tools/photo.mjs', 'lab/voitures.js', vues.map((q) => (q.includes(':') ? q.slice(1) : `${n}_${q}`)).join(','), '--p', 'm=' + n, '--t', '960x540', '--n', '3', '--out', RET, '--attente', '600']); } catch (e) { console.log('photos :', e.message); }
 }

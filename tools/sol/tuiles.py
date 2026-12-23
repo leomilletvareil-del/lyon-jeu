@@ -1,13 +1,13 @@
 """Maille le sol d'un secteur d'après plan.py et peinture.py : 16 tuiles de 128 m, deux niveaux de détail, posées sur le relief publié.
 usage : tuiles.py I_J …   -> public/ville/sol/t_I_J.pk      (format : docs/equipes/rues.md)"""
-import relief1m as R1
+import relief1m as R1, ortho5
 import sys, os, pickle, math, time, collections, json, zlib, functools
 import numpy as np, cv2, shapely, pythoncdt as cdt
 from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 from shapely.geometry import Polygon, MultiPolygon, LineString, Point, box
 from shapely.strtree import STRtree
-from plan import EQ, SRC, X0, Z0, C, polys, lignes, U, MATS, DEF, large
+from plan import EQ, SRC, X0, Z0, C, polys, lignes, U, MATS, DEF, large, seg
 from maillage import bil, Tampon, chaines, normales2, drape, pose, quant, cale, ordre, plans, plansi, morton
 RAC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, RAC + '/tools/ville'); import paquet
 EAU_Y = -6.0; IM = {m: i for i, m in enumerate(MATS)}; MOTIF = {IM[m] for m in ('dalles', 'pave', 'mosaique', 'pave_vieux', 'bois', 'bordure')}
@@ -52,7 +52,7 @@ def murs(P, T):
         if haut is None: return None
         n = max(2, int(np.hypot(*(b - a)) * 3)); q = a + (b - a) * np.linspace(.1, .9, n)[:, None]; i = np.clip(((q[:, 0] - (X0 + P['I'] * C)) * 2).astype(int), 0, 1023); j = np.clip(((q[:, 1] - (Z0 + P['J'] * C)) * 2).astype(int), 0, 1023); return float(np.percentile(haut[j, i], 60)) / 10
     for q in faces:
-        c = np.asarray(shapely.segmentize(q.exterior, 1.5).coords)[:, :2]; a, b = c[:-1], c[1:]; t = b - a; l = np.hypot(*t.T); k = l > .3
+        c = np.asarray(seg(q.exterior, 1.5).coords)[:, :2]; a, b = c[:-1], c[1:]; t = b - a; l = np.hypot(*t.T); k = l > .3
         if k.sum() < 2: continue
         t = t[k] / l[k][:, None]; m = (a + b)[k] / 2; n = np.stack([t[:, 1], -t[:, 0]], 1); s = 1 if Polygon(q.exterior).exterior.is_ccw else -1; o = m + n * s * 1.9; y = T.h1(o[:, 0], o[:, 1])
         if np.percentile(y, 88) - np.percentile(y, 12) > .42: bandes.append(q)
@@ -60,7 +60,7 @@ def murs(P, T):
             r = np.asarray(q.minimum_rotated_rectangle.exterior.coords)[:4]; e = np.hypot(*(np.roll(r, -1, 0) - r).T); i = int(np.argmax(e[:2])); p0, p1 = (r[i] + r[(i + 3) % 4]) / 2, (r[(i + 1) % 4] + r[(i + 2) % 4]) / 2
             seuls.append((q, None, min(e[0], e[1]), mesure(p0, p1), 0))
     for a, t in P['murs']:
-        c = np.asarray(shapely.segmentize(LineString(a[:, :2]), 5.).coords)[:, :2]
+        c = np.asarray(seg(LineString(a[:, :2]), 5.).coords)[:, :2]
         for p, q in zip(c[:-1], c[1:]):
             if np.hypot(*(q - p)) < .25: continue
             m = Point((p + q) / 2)
@@ -80,7 +80,7 @@ def murs(P, T):
 def lignes_tuile(cl, T, simpl):
     big = T.buffer(2, join_style=2).bounds; L = [q for q in (shapely.clip_by_rect(g.boundary, *big) for _, _, _, g in cl) if not q.is_empty]; u = shapely.union_all(L, grid_size=.01) if L else LineString()
     if simpl and not u.is_empty: u = shapely.union_all([q for q in shapely.simplify(shapely.get_parts(shapely.line_merge(u)), simpl) if q.length > simpl * 2], grid_size=.01)
-    b = shapely.segmentize(LineString(T.exterior.coords), 4. if not simpl else 16.); u = shapely.union_all([shapely.clip_by_rect(u, *T.bounds), b], grid_size=.01); return shapely.segmentize(u, 5. if not simpl else 24.)
+    b = seg(LineString(T.exterior.coords), 4. if not simpl else 16.); u = shapely.union_all([shapely.clip_by_rect(u, *T.bounds), b], grid_size=.01); return seg(u, 5. if not simpl else 24.)
 def points_aretes(u):
     P, E, n = [], [], 0
     for q in lignes(u): c = np.array(q.coords)[:, :2]; k = len(c); P.append(c); E.append(np.stack([np.arange(n, n + k - 1), np.arange(n + 1, n + k)], 1)); n += k
@@ -147,6 +147,13 @@ def assemble(T, t, niv, V, ctx):
             c = np.array(c); p = P[c]; y = np.where(ch[c] & ~ht[c], zr[c], zh[c]); f = qe[(qe[:, 0] == c[0]) & (qe[:, 1] == c[1])][0, 2]; L = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; A, D = X(p, EAU_Y - 1.6), X(p, y); uv = lambda v: np.stack([L, v], 1); nn = normales2(P, c); sg = np.sign(np.dot(nn[0], P[tri[f]].mean(0) - p[0])) or 1; nv = np.cross(A[1:] - A[:-1], D[1:] - A[:-1]).sum(0); g = (A[:-1], A[1:], D[1:], D[:-1], uv(A[:, 1])[:-1], uv(A[:, 1])[1:], uv(D[:, 1])[1:], uv(D[:, 1])[:-1])
             if nv @ np.array([-nn[0, 0] * sg, 0, -nn[0, 1] * sg]) < 0: g = (g[1], g[0], g[3], g[2], g[5], g[4], g[7], g[6])
             V.quad('quai', *g, .92)
+    # bassins : parois entre le bord et le fond
+    bs = np.array([q[0] == 'bassin' for q in cl])
+    if bs.any():
+        b1, b2 = bs[cls[q[e1]]], bs[cls[q[e2]]]; x, y = b1 & ~b2, b2 & ~b1; be = np.concatenate([np.c_[e[e1[x]], q[e1[x]], q[e2[x]]], np.c_[e[e2[y]], q[e2[y]], q[e1[y]]]])
+        if len(be):
+            i, j = be[:, 0], be[:, 1]; kb, kn = kind[be[:, 2]], kind[be[:, 3]]; bi, bj = Z[i, kb] - CREUX - .02, Z[j, kb] - CREUX - .02; hi_, hj_ = np.maximum(Z[i, kn], Z[i, kb]), np.maximum(Z[j, kn], Z[j, kb]); L_ = np.hypot(*(P[j] - P[i]).T); o_ = np.zeros(len(be)); A, B, C2, D = (np.stack([P[v, 0], y_, P[v, 1]], 1) for v, y_ in ((i, bi), (j, bj), (j, hj_), (i, hi_))); u_ = (np.c_[o_, o_], np.c_[L_, o_], np.c_[L_, hj_ - bj], np.c_[o_, hi_ - bi])
+            V.quad('bordure', A, B, C2, D, *u_, .8); V.quad('bordure', B, A, D, C2, u_[1], u_[0], u_[3], u_[2], .8)
     # murs de soutènement : faces inclinées entre le haut et le bas
     w = np.where(kind == 2)[0]
     if len(w):
@@ -182,8 +189,8 @@ def dressees(P, T, seuls, x0, z0, niv, V, ctx):
             n = len(c); tri = ec.triangulate_float64(c[:, :2], np.array([n], np.uint32)).reshape(-1, 3)
             if not len(tri): continue
             e = np.roll(c[:, :2], -1, 0) - c[:, :2]; k = int(np.argmax(np.hypot(*e.T))); t = e[k] / max(np.hypot(*e[k]), 1e-6); uv = np.stack([c[:, :2] @ t, c[:, :2] @ [-t[1], t[0]]], 1); p = c[:, [0, 2, 1]]; q = p[tri]; nv = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])[:, 1]; tri[nv < 0] = tri[nv < 0][:, [0, 2, 1]]; te = .97 + .06 * (H_(round(m[0], 1)) - .5); V.tri('bordure', p[tri], uv[tri], te)
-            haut = {i for i, *_ in ar}; ce = np.array([c[:, 0].mean(), c[:, 1].mean()])
-            for i, y0, y1, h0, h1 in ar:                                     # contremarche, tournée vers le giron du bas ; nez usé, plus clair
+            haut = {i for i, *_ in ar}; ce = np.array([c[:, 0].mean(), c[:, 1].mean()]); fd = min([h_ - CREUX - .02 for g_, h_ in T.bas if g_.intersects(box(*c[:, :2].min(0), *c[:, :2].max(0)))], default=99.)      # fond du bassin touché : la contremarche descend jusque-là
+            for i, y0, y1, h0, h1 in ((i_, min(p_, fd), min(q_, fd), *r_) for i_, p_, q_, *r_ in ar):                                     # contremarche, tournée vers le giron du bas ; nez usé, plus clair
                 a, b = c[i, :2], c[(i + 1) % n, :2]; L = np.hypot(*(b - a)); nn = np.array([b[1] - a[1], a[0] - b[0]]) / max(L, 1e-6); nn = nn if nn @ (ce - (a + b) / 2) > 0 else -nn; f = [[a[0], y0 - .02, a[1]], [b[0], y1 - .02, b[1]], [b[0], h1, b[1]], [a[0], h0, a[1]]]; u = [[0, 0], [L, 0], [L, h1 - y1], [0, h0 - y0]]
                 if np.cross(np.subtract(f[1], f[0]), np.subtract(f[3], f[0])) @ [nn[0], 0, nn[1]] < 0: f = [f[1], f[0], f[3], f[2]]; u = [u[1], u[0], u[3], u[2]]
                 V.quad('bordure', *f, *u, .80)
@@ -191,7 +198,7 @@ def dressees(P, T, seuls, x0, z0, niv, V, ctx):
             for i in range(n):                                               # joue : ferme le giron jusque sous le sol
                 a, b = i, (i + 1) % n
                 if i in haut or ctx['joints'].get((round(c[a, 0] + c[b, 0], 1), round(c[a, 1] + c[b, 1], 1)), 0) > 1: continue
-                ya, yb = min(y[a], c[a, 2]) - .35, min(y[b], c[b, 2]) - .35; L = np.hypot(*(c[b, :2] - c[a, :2]))
+                ya, yb = min(y[a], c[a, 2], fd) - .35, min(y[b], c[b, 2], fd) - .35; L = np.hypot(*(c[b, :2] - c[a, :2]))
                 if L < .02: continue
                 if y[a] > c[a, 2] + .015 or y[b] > c[b, 2] + .015:              # giron plus bas que le sol voisin : la paroi se voit de l'intérieur
                     ni = np.array([c[b, 1] - c[a, 1], c[a, 0] - c[b, 0]]) / L; ni = ni if ni @ (ce - (c[a, :2] + c[b, :2]) / 2) > 0 else -ni; f = [[c[a, 0], c[a, 2] - .02, c[a, 1]], [c[b, 0], c[b, 2] - .02, c[b, 1]], [c[b, 0], max(y[b], c[b, 2]), c[b, 1]], [c[a, 0], max(y[a], c[a, 2]), c[a, 1]]]; u = [[0, 0], [L, 0], [L, f[2][1] - f[1][1]], [0, f[3][1] - f[0][1]]]
@@ -220,14 +227,16 @@ def dressees(P, T, seuls, x0, z0, niv, V, ctx):
         if niv == 0: V.boite('bordure', a, b, ep + .08, (y[0] + h, y[1] + h), (y[0] + h + .07, y[1] + h + .07), 1, True)
     for a, b, h in ctx['cl_seg']:
         if ici(*((a + b) / 2)):
-            y = sol(np.array([a, b]))
+            y = sol(np.array([a, b])); sg = LineString([a, b])
+            if ctx['soutien'] is not None and len(ctx['soutien'].query(sg, 'dwithin', .6)) and not len(ctx['marches'].query(sg, 'dwithin', .8)):      # en crête d'un mur de soutènement : posé sur le niveau du haut
+                c_ = np.arange(8) * math.pi / 4; y = np.array([T.h1(p_[0] + 1.3 * np.cos(c_), p_[1] + 1.3 * np.sin(c_)).max() for p_ in (a, b)]) + T.k(np.array([a[0], b[0]]), np.array([a[1], b[1]]))
             if niv == 0: ctx['obst'].append((*a, *b, float(y.mean()) + h, .06, 1))
             grille(V, a, b, y[0], y[1], h, niv, 'grille', .045)
 def clotures(P):
     """lignes de clôture et de garde-corps du plan, par segments : (a, b, hauteur)"""
     o = []; Bb = STRtree(np.array(lignes(P['B'].boundary), object)); R = P['R']; Rb = STRtree(polys(R)) if not R.is_empty else None; esc = STRtree(P['marches']) if P['marches'] else None
     for c in P['clotures']:
-        g = shapely.simplify(LineString(c[:, :2]), .05); q = np.asarray(shapely.segmentize(g, 3.).coords)[:, :2]
+        g = shapely.simplify(LineString(c[:, :2]), .05); q = np.asarray(seg(g, 3.).coords)[:, :2]
         if g.length < .8: continue
         for a, b in zip(q[:-1], q[1:]):
             m = Point((a + b) / 2)
@@ -235,6 +244,25 @@ def clotures(P):
             pub = Rb is not None and len(Rb.query(m, 'dwithin', 9)); o.append((a, b, 1.0 if pub or esc is not None and len(esc.query(m, 'dwithin', 4)) else 1.5))
     return o
 # ---------- nappe : sommets du sol ----------
+def pose_photo(q):
+    """sens de pose des dalles d'une place, lu sur la photo de 2023 (direction des joints, au soleil) ; à défaut, plus grande direction du contour. Angle en degrés, perpendiculaire aux rangs"""
+    b = q.bounds; ins = q.buffer(-1.5); z4 = z2 = 0j; n = 0.; k = 0; pas = max(8., math.sqrt(q.area / 9)); shapely.prepare(ins)
+    for x, z in ((x, z) for x in np.arange(b[0] + pas / 2, b[2], pas) for z in np.arange(b[1] + pas / 2, b[3], pas)):
+        if k >= 14: break
+        if not shapely.contains_xy(ins, x, z): continue
+        im = ortho5.vue(x - 5, z - 5, x + 5, z + 5, .05, False).astype(np.float32).mean(2); med = float(np.median(im))
+        if med < 92: continue
+        m = np.zeros(im.shape, np.uint8)
+        for p in polys(shapely.clip_by_rect(ins, x - 5, z - 5, x + 5, z + 5)): cv2.fillPoly(m, [np.round((np.asarray(p.exterior.coords)[:, :2] - [x - 5, z - 5]) / .05).astype(np.int32)], 1)
+        sol = cv2.erode(((np.abs(im - med) < .22 * med) & (m > 0)).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+        if sol.mean() < .25: continue
+        h = np.clip(cv2.GaussianBlur(im, (0, 0), .8) - cv2.GaussianBlur(im, (0, 0), 4), -9, 9); gx, gy = cv2.Sobel(h, cv2.CV_32F, 1, 0), cv2.Sobel(h, cv2.CV_32F, 0, 1); e = (gx * gx + gy * gy) * sol; t = np.arctan2(gy, gx); z4 += (e * np.exp(4j * t)).sum(); z2 += (e * np.exp(2j * t)).sum(); n += float(e.sum()); k += 1
+    if k > 1 and abs(z4) > .10 * n:
+        a, g = np.angle(z4) / 4, np.angle(z2) / 2; return math.degrees((a + (math.pi / 2 if abs((a - g + math.pi / 2) % math.pi - math.pi / 2) > math.pi / 4 else 0)) % math.pi)
+    e = np.diff(np.asarray(q.exterior.coords)[:, :2], axis=0); return math.degrees((np.angle((np.hypot(*e.T) * np.exp(2j * np.arctan2(e[:, 1], e[:, 0]))).sum()) / 2) % math.pi)
+def poses(P):
+    L = [q for c, m, t, g in P['classes'] if c in ('place', 'place2') and IM.get(m, 0) in MOTIF for q in polys(g) if q.area >= 90]; return (STRtree(L), np.array([int(round(pose_photo(q) / 180 * 240)) % 240 for q in L])) if L else None
+CREUX = .35                                                               # le fond d'un bassin est sous son bord
 def orientation(P):
     """angle de pose des pavés : arêtes propres pour les petites faces, axe de la voie la plus proche ailleurs"""
     A = [LineString([a, b]) for v in P['voies'] for a, b in zip(v['P'][:-1], v['P'][1:])]
@@ -251,9 +279,11 @@ def nappe(t, Z, ch, ht, niv, ctx):
             if mc[i] in MOTIF and q[0] in ('bande', 'bordure', 'place', 'pieton') and len(q[3].geoms) == 1 and q[3].area < 90:
                 e = np.diff(np.asarray(q[3].geoms[0].exterior.coords)[:, :2], axis=0); l = np.hypot(*e.T); a = np.arctan2(e[:, 1], e[:, 0]) * 2; v = (l * np.exp(1j * a)).sum(); ac[i] = int(round((np.angle(v) / 2 % np.pi) / np.pi * 60)) % 60 * 4
     an = np.maximum(ac[c_], 0); f = np.isin(mc[c_], list(MOTIF)) & (ac[c_] < 0)
+    if niv == 0 and f.any() and ctx['poses'] is not None:                    # places : un seul sens de pose, celui de la photo
+        w_ = np.where(f)[0]; i, j = ctx['poses'][0].query(shapely.points(P[T_[f]].mean(1)), predicate='intersects'); an[w_[i]] = ctx['poses'][1][j]; f[w_[i]] = False
     if niv == 0 and f.any() and ctx['axes'][0] is not None: q = ctx['axes'][0].nearest(shapely.points(P[T_[f]].mean(1))); an[f] = np.round((ctx['axes'][1][q] % np.pi) / np.pi * 60).astype(int) % 60 * 4
     dy = bas[c_]; cle = T_ + len(P) * (k_[:, None] + 2 * (dy[:, None] + 2 * (an[:, None] + 256 * (mc[c_][:, None] + 32 * tc[c_][:, None].astype(np.int64))))); u, inv = np.unique(cle, return_inverse=True); inv = inv.reshape(-1, 3); iv = u % len(P); r = u // len(P); kv = r % 2; dv = (r // 2) % 2; av = (r // 4) % 256; mv = (r // 1024) % 32; tv = r // 32768
-    pos = np.stack([P[iv, 0], Z[iv, kv] - dv * .35, P[iv, 1]], 1); nr = np.cross(pos[inv[:, 1]] - pos[inv[:, 0]], pos[inv[:, 2]] - pos[inv[:, 0]]); N2 = np.zeros((len(P) * 2, 3)); [np.add.at(N2, T_[:, k] + len(P) * k_, nr) for k in range(3)]; N = N2[iv + len(P) * kv]; N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; N[N[:, 1] < .2] = [0, 1, 0]
+    pos = np.stack([P[iv, 0], Z[iv, kv] - dv * CREUX, P[iv, 1]], 1); nr = np.cross(pos[inv[:, 1]] - pos[inv[:, 0]], pos[inv[:, 2]] - pos[inv[:, 0]]); N2 = np.zeros((len(P) * 2, 3)); [np.add.at(N2, T_[:, k] + len(P) * k_, nr) for k in range(3)]; N = N2[iv + len(P) * kv]; N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; N[N[:, 1] < .2] = [0, 1, 0]
     om = np.full(len(iv), 1.); om[(kv == 0) & ch[iv] & ht[iv]] = .93
     if ctx['bati'] is not None: i, d = ctx['bati'].query_nearest(shapely.points(P[iv]), max_distance=.35, return_distance=True, all_matches=False); om[i[0]] = .84
     hz = np.stack([Z[T_[:, k], k_] for k in range(3)], 1); return dict(pos=pos, N=N, om=om, an=av, mat=mv, tei=tv, tri=inv, P=P[T_], hz=hz, route=k_ == 0, dur=~dy)
@@ -449,6 +479,31 @@ def eaux(P):
             if q.area < 3: continue
             q = shapely.simplify(q, .15 if c == 'eau' else .03); r = lambda c_: [[round(float(a), 2), round(float(b), 2)] for a, b in c_.coords[:-1]]; o.append(dict(type='bassin' if c == 'bassin' else 'saone' if q.representative_point().x < 100 and q.representative_point().y > -1500 or q.representative_point().x < -400 else 'rhone', contour=r(q.exterior), trous=[r(i) for i in q.interiors if Polygon(i).area > 2]))
     return o
+def joints(q, nmax=10):
+    """force des joints d'un dallage sur la photo (0 : enrobé lisse ; plus de 0,25 : dalles ou pavés nets), None si la surface est à l'ombre"""
+    b = q.bounds; ins = q.buffer(-.6); z4 = 0j; n = 0.; k = 0
+    if ins.is_empty: return None
+    L = [p.representative_point() for p in polys(shapely.intersection(ins, shapely.union_all([box(x, z, x + 6, z + 6) for x in np.arange(b[0], b[2], 12) for z in np.arange(b[1], b[3], 12)]))) if p.area > 4]
+    for p in L[::max(1, len(L) // nmax)][:nmax + 4]:
+        im = ortho5.vue(p.x - 2.5, p.y - 2.5, p.x + 2.5, p.y + 2.5, .05, False).astype(np.float32).mean(2); m = np.zeros(im.shape, np.uint8)
+        for w in polys(shapely.clip_by_rect(ins, p.x - 2.5, p.y - 2.5, p.x + 2.5, p.y + 2.5)): cv2.fillPoly(m, [np.round((np.asarray(w.exterior.coords)[:, :2] - [p.x - 2.5, p.y - 2.5]) / .05).astype(np.int32)], 1)
+        if m.sum() < 700: continue
+        med = float(np.median(im[m > 0])); so = cv2.erode(((np.abs(im - med) < .2 * med) & (m > 0)).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        if med < 92 or so.sum() < 600: continue
+        h = np.clip(cv2.GaussianBlur(im, (0, 0), .8) - cv2.GaussianBlur(im, (0, 0), 4), -9, 9); gx, gy = cv2.Sobel(h, cv2.CV_32F, 1, 0), cv2.Sobel(h, cv2.CV_32F, 0, 1); e = (gx * gx + gy * gy) * so; z4 += (e * np.exp(4j * np.arctan2(gy, gx))).sum(); n += float(e.sum()); k += 1
+    return abs(z4) / n if k > 1 and n else None
+def pierre(P):
+    """trottoirs et places donnés pour de l'asphalte mais clairs sur la photo : des dalles s'ils ont des joints, sinon une pierre ou un béton lisse"""
+    o, a, nb = [], 0., 0; pal = P['palette']
+    for c, m, t, g in P['classes']:
+        L = float(np.dot(pal[t], (.21, .72, .07)))
+        if c not in ('trottoir', 'pieton', 'place') or m != 'asphalte' or L < .25: o.append((c, m, t, g)); continue
+        d, r_ = [], []
+        for q in polys(g): j = joints(q) if q.area > 40 else None; ok = j is not None and j > (.12 if L > .275 else .35); (d if ok else r_).append(q)
+        if d: o.append((c, 'dalles', t, MultiPolygon(d))); a += sum(q.area for q in d); nb += len(d)
+        if r_: o.append((c, 'beton' if L > .275 else m, t, MultiPolygon(r_)))
+    P['classes'] = o
+    if nb: print('  dallages reconnus', nb, round(a), 'm2', flush=True)
 def soigne(P, T):
     """girons dont l'altitude ne colle pas au sol (escalier de passerelle au-dessus du quai, ligne mal levée) : ils redeviennent du sol ; teintes des bassins et des ponts ; fond des bassins à plat"""
     bons, esc, faux = [], [], []; a = np.arange(8) * math.pi / 4; dx = np.concatenate([[0], .7 * np.cos(a), 1.5 * np.cos(a)]); dz = np.concatenate([[0], .7 * np.sin(a), 1.5 * np.sin(a)]); M_ = P['marches']; tm = STRtree(M_) if M_ else None
@@ -469,20 +524,20 @@ def soigne(P, T):
     for i, (c, m, t, g) in enumerate(P['classes']):
         if c == 'bassin':
             P['classes'][i] = (c, 'beton', k, g)
-            for q in polys(g): b = np.asarray(shapely.segmentize(q.exterior, 1.).coords)[:, :2]; T.bas.append((q.buffer(.05), float(np.percentile(T.h1(b[:, 0], b[:, 1]), 30))))
+            for q in polys(g): b = np.asarray(seg(q.exterior, 1.).coords)[:, :2]; T.bas.append((q.buffer(.05), float(np.percentile(T.h1(b[:, 0], b[:, 1]), 30))))
     for i, (c, m, t, g) in enumerate(P['ponts']):
         if t == 0: pal.append(DEF.get(m, DEF['asphalte'])); P['ponts'][i] = (c, m, len(pal) - 1, g)
     if faux: print('  girons rendus au sol', len(faux), 'sur', len(faux) + len(bons), flush=True)
 def secteur(I, J):
-    t0 = time.time(); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); T = Terrain(I, J, P); soigne(P, T); bandes, seuls = murs(P, T); trous = U(P['marches']); bandes = bandes.difference(trous); cl = [('mur', 'mur', 0, bandes)] if not bandes.is_empty else []
+    t0 = time.time(); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); T = Terrain(I, J, P); pierre(P); soigne(P, T); bandes, seuls = murs(P, T); trous = U(P['marches']); bandes = bandes.difference(trous); cl = [('mur', 'mur', 0, bandes)] if not bandes.is_empty else []
     if not trous.is_empty: cl.append(('trou', 'trou', 0, trous))
     for c, m, t, g in P['classes']:                                          # les murets isolés restent sur le sol : ils y reprennent la matière voisine
         if c == 'mur': c, m, t = 'cour', 'beton', next((k for k, p in enumerate(P['palette']) if k and abs(p[0] - DEF['beton'][0]) < .06), 1)
         q = g.difference(bandes) if not bandes.is_empty and g.intersects(bandes) else g; q = MultiPolygon(polys(q)); cl += [(c, m, t, q)] if not q.is_empty else []
-    clL = [q if q[0] != 'trou' else ('marches', 'bordure', 0, q[3]) for q in cl]; E = [q for c, m, t, g in cl if c == 'eau' for q in polys(shapely.segmentize(g, 60))]; joints = collections.Counter()
+    clL = [q if q[0] != 'trou' else ('marches', 'bordure', 0, q[3]) for q in cl]; E = [q for c, m, t, g in cl if c == 'eau' for q in polys(seg(g, 60))]; joints = collections.Counter()
     for c, ar in P['escaliers']:
         for a, b in zip(c, np.roll(c, -1, 0)): joints[(round(a[0] + b[0], 1), round(a[1] + b[1], 1))] += 1
-    Bl = lignes(shapely.segmentize(P['B'].boundary, 60)); seg = clotures(P); ctx = dict(eau=STRtree(E) if E else None, marches=STRtree(P['marches']), clot=STRtree([LineString([a, b]) for a, b, h in seg]), cl_seg=seg, bati=STRtree(np.array([LineString(c) for l in Bl for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 12)) if len(c) > 1], object)) if Bl else None, joints=joints, axes=orientation(P), obst=[]); M, n = marques(P, T); it, meta, tot = {}, {}, np.zeros(2); print('  prêt', round(time.time() - t0, 1), 's', dict(n), 'murs isolés', len(seuls), 'clôtures', len(seg), flush=True)
+    Bl = lignes(seg(P['B'].boundary, 60)); clo = clotures(P); ctx = dict(eau=STRtree(E) if E else None, marches=STRtree(P['marches']), clot=STRtree([LineString([a, b]) for a, b, h in clo]), cl_seg=clo, bati=STRtree(np.array([LineString(c) for l in Bl for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 12)) if len(c) > 1], object)) if Bl else None, joints=joints, axes=orientation(P), poses=poses(P), obst=[], soutien=STRtree(polys(bandes)) if not bandes.is_empty else None); M, n = marques(P, T); it, meta, tot = {}, {}, np.zeros(2); print('  prêt', round(time.time() - t0, 1), 's', dict(n), 'murs isolés', len(seuls), 'clôtures', len(clo), flush=True)
     for i in range(I * 4, I * 4 + 4):
         for j in range(J * 4, J * 4 + 4):
             for niv in (0, 1):
