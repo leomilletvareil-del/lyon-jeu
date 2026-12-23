@@ -1,0 +1,41 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:25:12 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/mapper/cow-root  145G   64G   82G  44% /
++ E=bruits
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'transformers<5'
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "b2", "etape": "bruits", "faire": "bruits.ferme:trie", "minutes": 36, "sons": ["amb_marche", "amb_vent", "amb_bistrot", "tonnerre", "pas_beton", "pas_feuilles", "porte_coulisse", "vaisselle", "horloge", "tole_tombe", "crevaison", "voiture_interieur", "tram", "pigeons_envol", "daim", "rire_femme", "explosion", "piano_note"]}
+amb_marche 19 écoutés ; 0.277 Pessoas A Falar Antes Do Teatro 14-03- (pedrovb, CC0, 12.17 s) | 0.247 Fenway Ambience 1.m4a (Douglas711, CC0, 25.33 s) | 0.247 foodmarket_1.aif (Heigh-hoo, CC0, 10.66 s) | 0.234 Japan_Tokyo_Shinjuku_Street_Promoter_Y (RutgerMuller, CC0, 25.51 s)
+amb_vent 39 écoutés ; 0.406 RustlingLeaves01.wav (nickyg11p, CC0, 8.89 s) | 0.367 Autumn leaves falling on forest floor, (Mjeno, CC0, 19.46 s) | 0.354 Wind in Stanford Trees.wav (RoofDog, CC0, 8.24 s) | 0.341 Tree Rustle 3.aif (le_abbaye_Noirlac, CC-BY 3.0, 21.39 s)
+amb_bistrot 23 écoutés ; 0.382 Asian Restaurant. wav (gusgus26, CC0, 26.91 s) | 0.359 restaurant.wav (cognito perceptu, CC0, 18.83 s) | 0.334 Sizzle Stir Fry.wav (bsumusictech, CC0, 20.95 s) | 0.299 kst walla 90 siroko.wav (Tomlija, CC-BY 3.0, 28.38 s)
+tonnerre 45 écoutés ; 0.521 Distant Thunder isolated.wav (dr19, CC0, 16.55 s) | 0.52 2016-10-06 Thunder Crack.wav (kingsrow, CC0, 27.91 s) | 0.51 Thunder big (wav) (s-light, CC0, 16.0 s) | 0.509 Thunder big (s-light, CC0, 16.0 s)
+pas_beton 43 écoutés ; 0.448 FOOTSTEPS_005.wav (rollingmill, CC0, 29.43 s) | 0.433 Footsteps On Sidewalk.wav (danhelbling, CC0, 4.77 s) | 0.391 walking_footsteps_flat_shoes_tile_floo (daboy291, CC0, 8.07 s) | 0.387 Walking on dust.wav (JanIsAGuy, CC0, 7.36 s)
+pas_feuilles 45 écoutés ; 0.404 Footsteps_Forest_4.wav (KieranKeegan, CC0, 1.07 s) | 0.38 footsteps over dry leaves .WAV (jesusXXX, CC0, 6.82 s) | 0.371 Footsteps; sloshing_1-2.aif (domrodrig, CC0, 9.01 s) | 0.37 forestwalk.wav (j1987, CC0, 2.75 s)
+porte_coulisse 45 écoutés ; 0.553 autoslidingdoors.aiff (klangfabrik, CC0, 26.17 s) | 0.549 Office sliding door (giddster, CC-BY 3.0, 11.52 s) | 0.538 door heavy sliding open close hotel ba (kyles, CC0, 5.59 s) | 0.511 autoslidingdoors02.aiff (klangfabrik, CC0, 19.19 s)
+vaisselle 44 écoutés ; 0.39 Stacking_Plates.wav (ken788, CC0, 7.29 s) | 0.372 Plates 1 (Aiwha, CC-BY 3.0, 4.21 s) | 0.368 Washing Dishes.wav (Vampirella17, CC0, 22.19 s) | 0.362 Stacking Plates In Kitchen Cupboard.wa (Glitchedtones, CC0, 7.1 s)
+horloge 40 écoutés ; 0.577 Small Ticking Clock (Kodack, CC0, 14.03 s) | 0.561 clock.wav (Anthousai, CC0, 15.47 s) | 0.542 PLASTICCLOCKTICK01A.wav (klangfabrik, CC0, 19.98 s) | 0.538 Ticking_Clock.mp3 (sjnewton, CC0, 7.07 s)
+tole_tombe 44 écoutés ; 0.351 Metal Shed Door Close 1 (Yoyodaman234, CC0, 4.5 s) | 0.285 Spring Loaded Metal Door Creak Open Cl (leonelmail, CC0, 9.53 s) | 0.273 Dropping coins on the floor (davidkyoku, CC0, 3.84 s) | 0.239 Door close far distance.wav (MootMcnoodles, CC0, 3.93 s)
+crevaison 45 écoutés ; 0.23 Bike Tire Slow Triple Stop.wav (RoofDog, CC0, 10.58 s) | 0.215 NYE Short Burst.wav (LOVEBURD, CC0, 5.32 s) | 0.212 Bike Tire Short Stop.wav (RoofDog, CC0, 1.97 s) | 0.194 WaHi Airbrakes blast.mp3 (chripei, CC0, 4.59 s)
+voiture_interieur 31 écoutés ; 0.327 Car drive by 07.WAV (luminadii, CC-BY 3.0, 6.53 s) | 0.311 Car drive by 01.WAV (luminadii, CC-BY 3.0, 16.34 s) | 0.275 cobblestoneroad 1 car 02 140807_01.wav (klankbeeld, CC-BY 3.0, 29.93 s) | 0.27 Driving Next to Loud Car.aif (jc144940, CC0, 24.87 s)
+tram 41 écoutés ; 0.526 Squeaking tram arriving.wav (dersinnsspace, CC0, 27.22 s) | 0.493 Squeaking tram departing.wav (dersinnsspace, CC0, 21.25 s) | 0.464 train_passing.wav (AP., CC0, 20.0 s) | 0.432 City ​​traffic plus tramway.wav (cosmo235, CC-BY 3.0, 30.0 s)
+pigeons_envol 43 écoutés ; 0.451 20061030.pigeon.wings.ms.00.flac (dobroide, CC-BY 3.0, 1.97 s) | 0.45 Birds in Cage Wings (Rudmer_Rotteveel, CC0, 11.51 s) | 0.44 porto_pigeon_fly_away_30.wav (mhusinsky, CC-BY 3.0, 3.56 s) | 0.437 antwerpen duiven vleugels.wav (NickPeeters, CC0, 26.29 s)
+daim 43 écoutés ; 0.384 KäuzchenElte(Cut).wav (eltenjohn, CC0, 8.47 s) | 0.329 Lions two.mp3 (Bidone, CC0, 17.92 s) | 0.275 Tawny Owl (echoed).wav (nigelcoop, CC0, 17.01 s)
+rire_femme 45 écoutés ; 0.287 Evil pompous bitchy laughter (montblanccandies, CC-BY 3.0, 10.57 s) | 0.275 Female_laugh_04.wav (fmaudio, CC-BY 3.0, 6.1 s) | 0.265 minkielaugh8.wav (Reitanna, CC0, 1.17 s) | 0.254 young girls giggling and laughing.wav (tuhinpaul, CC0, 15.96 s)
+explosion 45 écoutés ; 0.525 Explosion (frolickingdp1, CC0, 6.03 s) | 0.486 Huge Explosion Part 3 - Long Crash (benjaminharveydesign, CC0, 11.72 s) | 0.445 Nearby explosion with debris.wav (juskiddink, CC-BY 3.0, 4.06 s) | 0.396 Huge Explosion Part 2 - Impact (benjaminharveydesign, CC0, 12.0 s)
+piano_note 45 écoutés ; 0.407 74 - D5.aif (beskhu, CC0, 9.96 s) | 0.385 low piano note.mp3 (sonsdebarcelona, CC-BY 3.0, 4.36 s) | 0.379 85 - C#6.aif (beskhu, CC0, 5.14 s) | 0.343 piano_string_hit_short 3 (Daphne_in_Wonderland, CC0, 2.07 s)
+fini en 234 s
+Wed Dec 23 21:29:45 UTC 2026
