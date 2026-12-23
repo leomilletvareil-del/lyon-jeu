@@ -1,0 +1,28 @@
+[    0s] lot 4 ['0,1'] 8 secteurs 2203 immeubles, 4 cœurs
+[    4s] kit en place
+[   15s] bloc (0, 1) 3342 immeubles dont 29 neufs, 18 disparus
+[   15s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[   66s] façades {'cour': 16505, 'rue': 15000, 'pignon': 6945}
+[   69s] 2079 commerces 3154 numéros 3377 seuils placés
+[   70s] bloc (0, 1) 2203 immeubles 16 secteurs dont 16 nouveaux ou changés
+[   74s] blocs assemblés
+[   74s] photos : 2203 fichiers 
+[  103s] outils compilés
+[  422s] vues de rue : 1697 façades mal vues d’avion, 648 servies, 1410 panoramas, 1235 sûrs
+[  519s] 24 / 709 immeubles
+[  662s] 57 / 709 immeubles
+[  722s] 258 / 709 immeubles
+[  860s] 377 / 709 immeubles
+[  892s] 617 / 709 immeubles
+[  926s] 653 / 709 immeubles
+[  952s] lecture finie, 1352 s de processeur
+[  952s] couleurs relevées dans la rue : 0 façades sur 0 
+(0, 6) 33 immeubles 1 pages loin 3 pages proches 0.29 0.12 Mo rue : {'bon': '87%', 'illisible': '0%', 'mur': '1%', 'partiel': '9%', 'synthèse': '2%'}
+(1, 7) 106 immeubles 1 pages loin 3 pages proches 0.59 0.2 Mo rue : {'bon': '86%', 'illisible': '1%', 'mur': '2%', 'partiel': '9%', 'synthèse': '3%'}
+(0, 7) 42 immeubles 2 pages loin 4 pages proches 0.55 0.25 Mo rue : {'bon': '80%', 'illisible': '0%', 'mur': '1%', 'partiel': '16%', 'synthèse': '2%'}
+(1, 6) 111 immeubles 2 pages loin 4 pages proches 0.75 0.29 Mo rue : {'bon': '80%', 'illisible': '0%', 'mur': '1%', 'partiel': '14%', 'synthèse': '5%'}
+(2, 6) 65 immeubles 1 pages loin 3 pages proches 0.33 0.17 Mo rue : {'bon': '86%', 'illisible': '0%', 'mur': '1%', 'partiel': '8%', 'synthèse': '5%'}
+(2, 7) 20 immeubles 1 pages loin 3 pages proches 0.3 0.14 Mo rue : {'bon': '86%', 'illisible': '0%', 'mur': '0%', 'partiel': '9%', 'synthèse': '5%'}
+(3, 7) 80 immeubles 1 pages loin 4 pages proches 0.52 0.22 Mo rue : {'bon': '82%', 'illisible': '0%', 'mur': '0%', 'partiel': '14%', 'peint': '0%', 'synthèse': '3%'}
+(3, 6) 252 immeubles 2 pages loin 7 pages proches 1.09 0.57 Mo rue : {'bon': '83%', 'illisible': '1%', 'mur': '1%', 'partiel': '11%', 'synthèse': '4%'}
+[  975s] 8 secteurs sur 8 en 16.3 min

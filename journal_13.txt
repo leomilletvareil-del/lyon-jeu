@@ -1,0 +1,32 @@
+[    0s] lot 13 ['0,-2', '-1,-2'] 11 secteurs 631 immeubles, 4 cœurs
+[    3s] kit en place
+[    1s] bloc (-1, -2) 213 immeubles dont 169 neufs, 0 disparus
+[    1s] bloc (0, -2) 805 immeubles dont 134 neufs, 0 disparus
+[    1s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[    1s] façades {'cour': 89, 'rue': 45, 'pignon': 21}
+[    1s] 0 commerces 2 numéros 0 seuils placés
+[    1s] bloc (-1, -2) 4 immeubles 2 secteurs dont 2 nouveaux ou changés
+[    2s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[    7s] façades {'cour': 4742, 'rue': 3436, 'pignon': 1035}
+[    7s] 44 commerces 452 numéros 217 seuils placés
+[    7s] bloc (0, -2) 761 immeubles 12 secteurs dont 12 nouveaux ou changés
+[   11s] blocs assemblés
+[   11s] photos : 631 fichiers 
+[   14s] outils compilés
+[  137s] vues de rue : 1046 façades mal vues d’avion, 456 servies, 812 panoramas, 565 sûrs
+[  169s] 146 / 701 immeubles
+[  202s] 560 / 701 immeubles
+[  205s] lecture finie, 166 s de processeur
+[  205s] couleurs relevées dans la rue : 0 façades sur 0 
+(-1, -5) 3 immeubles 1 pages loin 1 pages proches 0.01 0.0 Mo rue : {'bon': '87%', 'mur': '0%', 'synthèse': '12%'}
+(0, -6) 22 immeubles 1 pages loin 1 pages proches 0.07 0.02 Mo rue : {'bon': '89%', 'illisible': '0%', 'mur': '0%', 'partiel': '6%', 'synthèse': '4%'}
+(1, -7) 10 immeubles 1 pages loin 1 pages proches 0.02 0.0 Mo rue : {'bon': '93%', 'mur': '1%', 'partiel': '3%', 'synthèse': '3%'}
+(0, -5) 73 immeubles 1 pages loin 1 pages proches 0.24 0.06 Mo rue : {'bon': '90%', 'illisible': '1%', 'mur': '0%', 'partiel': '5%', 'synthèse': '4%'}
+(1, -5) 86 immeubles 1 pages loin 2 pages proches 0.29 0.07 Mo rue : {'bon': '83%', 'illisible': '1%', 'mur': '1%', 'partiel': '9%', 'synthèse': '5%'}
+(2, -7) 16 immeubles 1 pages loin 1 pages proches 0.02 0.0 Mo rue : {'bon': '91%', 'illisible': '0%', 'partiel': '3%', 'synthèse': '5%'}
+(1, -6) 133 immeubles 1 pages loin 2 pages proches 0.35 0.08 Mo rue : {'bon': '80%', 'illisible': '1%', 'mur': '1%', 'partiel': '11%', 'synthèse': '7%'}
+(3, -6) 31 immeubles 1 pages loin 1 pages proches 0.06 0.01 Mo rue : {'bon': '82%', 'illisible': '0%', 'mur': '2%', 'partiel': '5%', 'synthèse': '11%'}
+(3, -7) 58 immeubles 1 pages loin 1 pages proches 0.06 0.01 Mo rue : {'bon': '77%', 'illisible': '0%', 'mur': '0%', 'partiel': '12%', 'synthèse': '10%'}
+(2, -5) 113 immeubles 1 pages loin 2 pages proches 0.27 0.07 Mo rue : {'bon': '72%', 'illisible': '0%', 'mur': '0%', 'partiel': '15%', 'synthèse': '13%'}
+(2, -6) 156 immeubles 1 pages loin 2 pages proches 0.36 0.09 Mo rue : {'bon': '76%', 'illisible': '0%', 'mur': '1%', 'partiel': '15%', 'synthèse': '7%'}
+[  209s] 11 secteurs sur 11 en 3.5 min
