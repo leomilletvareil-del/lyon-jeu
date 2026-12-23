@@ -1,0 +1,40 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 20:58:55 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=bruits
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'transformers<5'
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "b8", "etape": "bruits", "faire": "bruits.ferme:trie", "minutes": 36, "sons": ["amb_fontaine", "amb_metro", "cloche_grave", "klaxon_camion", "pas_escalier", "portiere", "verre_casse", "stylo", "choc_tole", "plouf", "moteur_scooter", "helicoptere", "funiculaire", "chien", "souffle", "rafale", "talkie"]}
+amb_fontaine 37 écoutés ; 0.417 fuente.calle.wav (dobroide, CC-BY 3.0, 20.85 s) | 0.388 fountain (martats, CC0, 28.8 s) | 0.387 City Fountain 2 (ultradust, CC-BY 3.0, 21.45 s) | 0.383 Water_fountain_v1_CsG.wav (csaszi, CC-BY 3.0, 26.46 s)
+amb_metro 28 écoutés ; 0.466 Metro_station_161021_0324.wav (AlexanderChe, CC0, 23.4 s) | 0.457 NYC Subway - Last stop Hudson Yards -  (polymorpheva, CC0, 28.81 s) | 0.433 Metro_station_161021_0301.wav (AlexanderChe, CC0, 19.82 s) | 0.429 Subway Platform Noise with Train Pulli (synthetic-oz, CC-BY 3.0, 18.75 s)
+cloche_grave 44 écoutés ; 0.455 Bell_5_times.wav (suonidigenova, CC0, 17.45 s) | 0.431 mourezebellsHPF1.wav (AGC66, CC0, 15.31 s) | 0.428 Church Bell sound.wav (Thejack288, CC0, 25.13 s) | 0.426 ChurchBellKonstanz.wav (edsward, CC0, 19.93 s)
+klaxon_camion 45 écoutés ; 0.414 car horn.aif (LOVEBURD, CC0, 6.24 s) | 0.354 assholewithtrainhorn.wav (NoiseCollector, CC-BY 3.0, 6.1 s) | 0.344 Car Horn Honk.wav (bigmanjoe, CC0, 3.2 s) | 0.34 Boat Horn (limetoe, CC0, 4.15 s)
+pas_escalier 44 écoutés ; 0.48 Stairs footsteps (peasoperro, CC-BY 3.0, 9.71 s) | 0.47 Footsteps Metallic Muffled Louder.wav (RutgerMuller, CC0, 5.66 s) | 0.469 spesna_chuze_po_schodech_cinzovniho_do (13FPanska_Kamm_Oliver, CC0, 24.77 s) | 0.437 Indoor stairway footsteps (mario81, CC0, 4.12 s)
+portiere 45 écoutés ; 0.482 Car door open and close.wav (happy_boozer, CC0, 8.81 s) | 0.45 CarDoorOpenClose4.wav (phenoxy, CC-BY 3.0, 3.54 s) | 0.434 car door shut.aif (Tomlija, CC-BY 3.0, 1.22 s) | 0.427 Car door open & close from inside (simonjeffery13, CC0, 6.36 s)
+verre_casse 45 écoutés ; 0.601 Breaking glass (jsbarrett, CC0, 3.34 s) | 0.53 breaking_glass.wav (Mystikuum, CC0, 6.63 s) | 0.493 Glas_Window_Drop_Slices_On_Floor_01.cl (TheSoundcatcher, CC-BY 3.0, 1.84 s) | 0.491 IMPACT_GLASS_BIG_WINDOW_PANE_SMASH_HAM (samueljustice00, CC0, 8.58 s)
+stylo 45 écoutés ; 0.561 handwriting.wav (blukotek, CC0, 28.12 s) | 0.55 Writing with pencil- energetic (fthgurdy, CC0, 23.74 s) | 0.544 writing_pen.aif (rui_aires, CC0, 11.63 s) | 0.533 writing_on_notepad_offscreen_with_pen. (daboy291, CC0, 7.84 s)
+choc_tole 45 écoutés ; 0.443 CarStartSkidCrash.wav (musicmasta1, CC0, 18.94 s) | 0.402 Car Crash_EXT.wav (PauliusI, CC0, 9.96 s) | 0.375 Car Breaking Skid 01.wav (Iberian_Runa, CC-BY 3.0, 2.71 s) | 0.372 CrashingMetalAndGlass.wav (Sclolex, CC0, 5.0 s)
+plouf 45 écoutés ; 0.537 jump-into-water.flac (yurkobb, CC0, 4.69 s) | 0.499 jump-into-water-02.flac (yurkobb, CC0, 7.73 s) | 0.448 water splash (audiosmedia, CC0, 4.42 s) | 0.391 Water splash 1.wav (Adam_N, CC0, 1.9 s)
+moteur_scooter 44 écoutés ; 0.466 moped passing.wav (extrafonia, CC-BY 3.0, 13.4 s) | 0.462 motorcycle arriving at crossways wet s (hintringer, CC0, 27.2 s) | 0.419 aprilia.wav (monotraum, CC0, 20.98 s) | 0.406 Three cylinder motorcycle flyby (richwise, CC0, 24.65 s)
+helicoptere 43 écoutés ; 0.529 helicopter.L.wav (nhaudio, CC-BY 3.0, 29.18 s) | 0.509 helicopter1.wav (dwareing, CC0, 21.93 s) | 0.475 Helicopter Flyover (doctor567, CC0, 14.74 s) | 0.474 Cobra_Helicopter_Flyover_Ext.wav (Cell31_Sound_Productions, CC-BY 3.0, 24.9 s)
+funiculaire 35 écoutés ; 0.442 HANDCAR.wav (alexbird, CC-BY 3.0, 28.0 s) | 0.399 Train on Railway Loop (RensvdMeijs, CC0, 5.75 s) | 0.352 car_train_station_200510.mp3 (miastodzwiekow, CC-BY 3.0, 22.73 s) | 0.345 railway train passing 3.wav (icmusic, CC-BY 3.0, 23.63 s)
+chien 44 écoutés ; 0.432 dogs_barking.wav (ivolipa, CC0, 19.37 s) | 0.426 one bark of a poodle dog (fabiopx, CC0, 2.64 s) | 0.408 Dog_Bark.wav (ivolipa, CC0, 2.74 s) | 0.389 DogBarks01.wav (nickyg11p, CC0, 17.89 s)
+souffle 44 écoutés ; 0.423 Contained breathing (xavimuse, CC0, 9.86 s) | 0.422 Sudden breathing (xavimuse, CC0, 1.66 s) | 0.418 Heavy_Breathing_3.wav (meroleroman7, CC-BY 3.0, 3.73 s) | 0.415 Heavy Breathing.wav (ceberation, CC-BY 3.0, 5.0 s)
+rafale 42 écoutés ; 0.555 m240h_machine_gun_burst_1.flac (qubodup, CC0, 0.88 s) | 0.552 Machine Gun Shooting (deleted_user_7146007, CC0, 6.79 s) | 0.544 30. cal burst.mp3 (Hamp999, CC0, 5.28 s) | 0.533 machine_gun_burst_1.flac (qubodup, CC0, 0.75 s)
+talkie 45 écoutés ; 0.36 voice_male_radio_get_the_guy_in_the_fi (qubodup, CC0, 0.81 s) | 0.355 voice_male_radio_get_the_guy_in_the_fi (qubodup, CC0, 0.91 s) | 0.321 lasd suv police scare kids.wav (ERH, CC-BY 3.0, 5.6 s) | 0.315 no one wants.wav (ERH, CC-BY 3.0, 2.12 s)
+fini en 359 s
+Wed Dec 23 21:08:04 UTC 2026
