@@ -1,0 +1,76 @@
+(1, 2) 176 façades à commerces, 288 panoramas utiles, 288 à recaler
+209 / 288 88 s
+288 / 288 129 s
+288 panoramas, 59 du relevé de la Métropole ; 213 recalés à moins de 11 cm ; 60 douteux ; {'pas de mur connu autour': 14, 'pas assez de murs connus autour': 1} 129 s
+  poses 129 s
+  liaisons : 1214 paires, 27216 points ; 0 panoramas repris d’après leurs voisins 15 s
+  liaisons : 1216 paires, 28299 points ; 131 panoramas repris d’après leurs voisins 29 s
+  glissement le long de la rue, séquence 1 : [-0.5, -0.75, -0.25, -0.25, -0.5, -0.25, -1.5, -1.75, -2.0, -2.25, -2.25] gain 0.262
+  glissement le long de la rue, séquence 2 : [0.0, -0.25, -0.25, 0.75, 0.0, -0.5, -0.5, -2.0, 0.5, -0.25, -0.75] gain 0.156
+  glissement le long de la rue, séquence 4 : [0.75, 0.5, 0.0, -0.75, -0.5, 2.0, 0.25, 0.0, 0.0] gain 0.24
+  glissement le long de la rue, séquence 5 : [-0.25, -0.25] gain 0.056
+  glissement le long de la rue, séquence 6 : [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.0, 0.0, 0.5, 0.5, 0.5, 0.25, 0.25, 0.25, 0.25] gain 0.071
+  glissement le long de la rue, séquence 8 : [-3.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 0.5, -4.5, -4.5] gain 0.305
+  glissement le long de la rue, séquence 10 : [-0.25, 0.0, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.75, -0.5, -0.25, 0.25, 0.75] gain 0.251
+  glissement le long de la rue, séquence 11 : [-1.0, -0.75, -0.75, -0.5, 0.0, 3.25, -1.25, -1.25, -1.25, -0.5, -0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.25] gain 0.154
+  glissement le long de la rue, séquence 13 : [-0.75, -0.75, -0.75, -0.75] gain 0.251
+  glissement le long de la rue, séquence 14 : [1.25] gain 0.334
+  glissement le long de la rue, séquence 15 : [0.25, 0.5, 0.5, 0.5, 1.0, 0.25, 0.5, 2.5, -0.25, -0.25, -0.25, 0.25, 0.25, -1.25, -1.25, -0.25, 0.0, 0.0, -2.0] gain 0.206
+  glissement le long de la rue, séquence 16 : [0.5, 0.25, 0.25, -0.5, -0.5, -0.5, -0.25, -0.5, -0.75, -0.5, -1.0, -0.5, -0.25, 0.0, 0.0, 0.0, 0.75] gain 0.096
+  glissement le long de la rue, séquence 17 : [0.75, 1.0, 1.0, 1.5, -0.75, -0.75, -1.25, -1.25, -1.25, -0.75, -0.75, 0.25, 0.25, 0.5, 0.0, -3.0] gain 0.112
+  glissement le long de la rue, séquence 18 : [0.5, 0.75, 1.0, 1.0, 1.0, 1.25, -1.25, -0.75, -1.25, -1.25, -0.25, 0.5, -0.5, -1.5, 0.75] gain 0.169
+  glissement le long de la rue, séquence 19 : [2.75] gain 0.091
+   34 s
+  accord entre prises 0.065 m ; vraies fenêtres 0.052 m, tenues à part 0.056 m ( 1113 ) ; relevé de la Métropole déplacé de [0.75, 1.45] m 46 s
+  hauteurs d’appareil {91: 2.56, 487: 2.31, 520: 2.02, 800: 2.55, 937: 2.31, 1045: 2.15, 1190: 2.46, 1474: 2.38, 1479: 1.98, 1658: 2.51, 1789: 2.33, 1918: 1.87, 1982: 2.58, 2216: 2.4, 2334: 2.23, 2733: 1.86, 2955: 1.76, 3161: 1.76, 3184: 1.77, 3307: 2.42}
+  accord 175 s
+[0;93m2026-12-23 16:42:14.735522662 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:42:14.745008471 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:42:14.749745058 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:42:14.751251997 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+   69385AB19/3 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,660,3)
+   69385AB20/3 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,512,3)
+   69385AB21/6 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,660,3)
+   69385AC2/2 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,512,3)
+   69385AC6/1 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,660,3)
+   69385AC5/6 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,512,3)
+   69385AC3/4 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,660,3)
+   69385AC8/2 ValueError : could not broadcast input array from shape (660,660,3) into shape (660,512,3)
+   69385AC9/3 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,660,3)
+   69385AC12/2 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,660,3)
+   69385AC13/2 ValueError : could not broadcast input array from shape (660,660,3) into shape (660,512,3)
+   69385AC14/2 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,660,3)
+   69385AC23/1 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,512,3)
+   69385AC24/1 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,660,3)
+   69385AC24/0 ValueError : could not broadcast input array from shape (660,660,3) into shape (660,512,3)
+40 / 176 façades, 17 photographiées 62 s
+[0;93m2026-12-23 16:43:16.461798433 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:43:16.461798473 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:43:16.461798499 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:43:16.461798463 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+   69385AC26/1 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,512,3)
+   69385AC36/4 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,512,3)
+   69385AC37/2 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,512,3)
+   69385AC38/1 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,660,3)
+   69385AC39/3 ValueError : could not broadcast input array from shape (660,660,3) into shape (660,512,3)
+80 / 176 façades, 32 photographiées 115 s
+[0;93m2026-12-23 16:44:09.224210478 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:44:09.230768998 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:44:09.242716354 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:44:09.242990133 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+   69385AC43/5 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,660,3)
+   69385AC44/3 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,660,3)
+   69385AC45/0 ValueError : could not broadcast input array from shape (660,660,3) into shape (512,512,3)
+   69385AC46/1 ValueError : could not broadcast input array from shape (660,660,3) into shape (660,512,3)
+120 / 176 façades, 39 photographiées 132 s
+[0;93m2026-12-23 16:44:26.730016107 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:44:26.732675006 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:44:26.734868685 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:44:26.736603459 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+160 / 176 façades, 51 photographiées 163 s
+[0;93m2026-12-23 16:44:57.434587543 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:44:57.434587589 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:44:57.436725454 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:44:57.436725975 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+176 / 176 façades, 62 photographiées 187 s
+(1, 2) 62 façades photographiées, 2.9 Mo, 362 s ; photos gardées 147M
