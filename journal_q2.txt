@@ -1,0 +1,81 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 20:56:03 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/mapper/cow-root  145G   56G   90G  39% /
++ E=qwen
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos transformers==4.57.3 accelerate==1.12.0 onnxruntime sox
++ uv pip install --system -q --no-deps qwen-tts==0.1.1
++ sudo apt-get install -y -qq sox
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "q2", "etape": "qwen", "faire": "voix.prod:casting", "moteur": "qwen", "B": 4, "minutes": 45, "voix": ["zef", "bebert", "hortense", "claudius", "colette", "dede", "anselme", "passant.5", "passante.5", "marinier.0", "collaborateur.0", "auditeur.0"]}
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+zef~qwen50 4.834 {'duree': np.float64(11.85), 'per': 0.0, 'mos': 4.5, 'f0': 147.1, 'f0_etendue': 10.9, 'voise': 0.5, 'trou': 0.93} Bon, je t'explique. J'ai une camionnette qui tire à gauche, un pneu crevé, et ma mère qui 
+zef~qwen51 5.14 {'duree': np.float64(10.65), 'per': 0.0, 'mos': 4.6, 'f0': 124.3, 'f0_etendue': 11.2, 'voise': 0.43, 'trou': 0.46} Bon, je t'explique. J'ai une camionnette qui tire à gauche, un pneu crevé, et ma mère qui 
+zef~qwen52 4.984 {'duree': np.float64(10.34), 'per': 0.01, 'mos': 4.59, 'f0': 104.2, 'f0_etendue': 7.4, 'voise': 0.47, 'trou': 0.76} Bon, je t'explique. J'ai une camionnette qui tire à gauche, un pneu crevé, et ma mère qui 
+zef~qwen53 5.03 {'duree': np.float64(9.96), 'per': 0.01, 'mos': 4.54, 'f0': 111.4, 'f0_etendue': 14.9, 'voise': 0.49, 'trou': 0.49} Bon, je t'explique. J'ai une camionnette qui tire à gauche, un pneu crevé, et ma mère qui 
+bebert~qwen50 1.009 {'duree': np.float64(10.65), 'per': 0.072, 'mos': 4.25, 'f0': 328.3, 'f0_etendue': 8.4, 'voise': 0.68, 'trou': 0.53} Camarades, je dépose une motion contre les motions déposées après 22h et je demande qu'on 
+bebert~qwen51 1.934 {'duree': np.float64(9.24), 'per': 0.072, 'mos': 4.33, 'f0': 265.5, 'f0_etendue': 10.3, 'voise': 0.51, 'trou': 0.85} Camarades, je dépose une motion contre les motions déposées après 22h, et je demande qu'on
+bebert~qwen52 1.627 {'duree': np.float64(8.39), 'per': 0.072, 'mos': 3.97, 'f0': 251.3, 'f0_etendue': 6.4, 'voise': 0.59, 'trou': 0.29} Camarades, je dépose une motion contre les motions déposées après 22h et je demande qu'on 
+bebert~qwen53 2.571 {'duree': np.float64(8.76), 'per': 0.072, 'mos': 4.45, 'f0': 231.8, 'f0_etendue': 10.1, 'voise': 0.65, 'trou': 0.36} Camarades, je dépose une motion contre les motions déposées après 22h et je demande qu'on 
+hortense~qwen50 4.834 {'duree': np.float64(11.66), 'per': 0.0, 'mos': 4.51, 'f0': 205.9, 'f0_etendue': 6.5, 'voise': 0.47, 'trou': 1.01} Approchez, mon petit. Je ne parle jamais fort, il faut venir jusqu'à moi. Mon grand-père d
+hortense~qwen51 3.985 {'duree': np.float64(14.56), 'per': 0.0, 'mos': 4.41, 'f0': 162.8, 'f0_etendue': 4.8, 'voise': 0.4, 'trou': 1.63} Approchez, mon petit. Je ne parle jamais fort, il faut venir jusqu'à moi. Mon grand-père d
+hortense~qwen52 4.048 {'duree': np.float64(12.79), 'per': 0.074, 'mos': 4.22, 'f0': 176.1, 'f0_etendue': 3.3, 'voise': 0.44, 'trou': 0.79} Approchez, mon petit. Je ne parle jamais fort. It will venir jusqu'à moi. Mon grandpère di
+hortense~qwen53 3.754 {'duree': np.float64(15.33), 'per': 0.0, 'mos': 3.65, 'f0': 160.3, 'f0_etendue': 7.3, 'voise': 0.44, 'trou': 0.89} Approchez, mon petit. Je ne parle jamais fort. Il faut venir jusqu'à moi. Mon grand-père d
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+claudius~qwen50 5.074 {'duree': np.float64(10.73), 'per': 0.0, 'mos': 4.72, 'f0': 84.8, 'f0_etendue': 6.7, 'voise': 0.5, 'trou': 0.98} Une pierre ne ment pas. Elle attend. Celle-ci a voyagé cent quarante mille ans sur le dos 
+claudius~qwen51 4.78 {'duree': np.float64(14.59), 'per': 0.0, 'mos': 4.54, 'f0': 84.9, 'f0_etendue': 8.7, 'voise': 0.47, 'trou': 1.37} Une pierre ne ment pas. Elle attend. Celle-ci a voyagé 140 000 ans sur le dos d'un glacier
+claudius~qwen52 5.024 {'duree': np.float64(11.42), 'per': 0.0, 'mos': 4.67, 'f0': 71.5, 'f0_etendue': 5.9, 'voise': 0.45, 'trou': 0.8} Une pierre ne ment pas. Elle attend. Celle-ci a voyagé cent quarante mille ans sur le dos 
+claudius~qwen53 5.076 {'duree': np.float64(12.72), 'per': 0.0, 'mos': 4.65, 'f0': 97.6, 'f0_etendue': 7.9, 'voise': 0.54, 'trou': 0.98} Une pierre ne ment pas. Elle attend. Celle-ci a voyagé cent quarante mille ans sur le dos 
+colette~qwen50 4.422 {'duree': np.float64(10.15), 'per': 0.026, 'mos': 4.03, 'f0': 207.6, 'f0_etendue': 8.7, 'voise': 0.4, 'trou': 0.87} Ça commence. Regarde, regarde bien le coin de l'écran. Voilà. Tu l'as vu, la petite tâche 
+colette~qwen51 2.815 {'duree': np.float64(10.71), 'per': 0.0, 'mos': 4.04, 'f0': 365.6, 'f0_etendue': 10.4, 'voise': 0.46, 'trou': 0.75} Shut the commands. Voila! Do you have the petite touch? It's my person will say.
+colette~qwen52 3.83 {'duree': np.float64(10.34), 'per': 0.064, 'mos': 4.05, 'f0': 258.2, 'f0_etendue': 11.9, 'voise': 0.41, 'trou': 0.82} Chh, ça commence ! Regarde, regarde bien le coin de l'écran. Voilà ! Tu l'as vu, la petite
+colette~qwen53 4.141 {'duree': np.float64(9.17), 'per': 0.013, 'mos': 3.93, 'f0': 246.5, 'f0_etendue': 9.0, 'voise': 0.5, 'trou': 0.33} Chou ! Ça commence. Regarde, regarde bien le coin de l'écran. Voilà ! Tu l'as vu, la petit
+dede~qwen50 0.983 {'duree': np.float64(15.11), 'per': 0.013, 'mos': 4.35, 'f0': 373.8, 'f0_etendue': 7.3, 'voise': 0.71, 'trou': 0.88} J'ai plus de voix, j'ai plus de genoux, j'ai plus de femmes, mais j'ai mon écharpe. Car en
+dede~qwen51 2.752 {'duree': np.float64(10.84), 'per': 0.0, 'mos': 4.23, 'f0': 237.8, 'f0_etendue': 9.9, 'voise': 0.54, 'trou': 0.73} J'ai plus de voix, she's plus de genou, she's plus de femme, mais j'ai mon écharpe! Car en
+dede~qwen52 1.484 {'duree': np.float64(9.25), 'per': 0.013, 'mos': 4.36, 'f0': 323.9, 'f0_etendue': 6.4, 'voise': 0.64, 'trou': 0.66} J'ai plus de voix, j'ai plus de genoux, j'ai plus de femme, mais j'ai mon écharpe. 40 ans 
+dede~qwen53 2.713 {'duree': np.float64(12.43), 'per': 0.0, 'mos': 4.06, 'f0': 223.0, 'f0_etendue': 7.1, 'voise': 0.32, 'trou': 0.76} J'ai plus de voix, j'ai plus de genoux, j'ai plus de femme, mais j'ai mon écharpe. 40 ans 
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+anselme~qwen50 4.931 {'duree': np.float64(17.14), 'per': 0.0, 'mos': 4.61, 'f0': 79.5, 'f0_etendue': 6.8, 'voise': 0.48, 'trou': 1.02} Il est tard, où il est tôt? La ville est en bas. Elle respire. Je vais laisser passer une 
+anselme~qwen51 4.624 {'duree': np.float64(16.01), 'per': 0.0, 'mos': 4.48, 'f0': 67.1, 'f0_etendue': 5.0, 'voise': 0.3, 'trou': 1.16} Il est tard ou il est tôt. La ville est en bas, elle respire. Je vais laisser passer une c
+anselme~qwen52 4.996 {'duree': np.float64(14.76), 'per': 0.0, 'mos': 4.57, 'f0': 79.7, 'f0_etendue': 8.2, 'voise': 0.46, 'trou': 1.01} Il est tard ou il est tôt. La ville est en bas, elle respire. Je vais laisser passer une c
+anselme~qwen53 4.777 {'duree': np.float64(12.13), 'per': 0.023, 'mos': 4.52, 'f0': 91.5, 'f0_etendue': 6.3, 'voise': 0.47, 'trou': 0.91} It's tard. Ou il est tôt. La ville est en bas. Elle respire. Je vais laisser passer une cl
+passant.5~qwen50 4.093 {'duree': np.float64(8.01), 'per': 0.107, 'mos': 4.72, 'f0': 80.6, 'f0_etendue': 8.9, 'voise': 0.59, 'trou': 0.8} Ah si, c'est bon, on est large. Le métro est dans deux minutes. Au pire, on marche. Au pir
+passant.5~qwen51 3.848 {'duree': np.float64(10.25), 'per': 0.0, 'mos': 4.61, 'f0': 67.5, 'f0_etendue': 10.3, 'voise': 0.43, 'trou': 0.63} Vas-y, c'est bon, on est large. Le métro, il est dans deux minutes. Au pire, on marche. Au
+passant.5~qwen52 5.11 {'duree': np.float64(7.5), 'per': 0.0, 'mos': 4.57, 'f0': 107.9, 'f0_etendue': 12.1, 'voise': 0.54, 'trou': 0.86} Vas-y, c'est bon. On est large. Le métro, il est dans deux minutes. Au pire, on marche. Au
+passant.5~qwen53 5.032 {'duree': np.float64(7.27), 'per': 0.0, 'mos': 4.54, 'f0': 115.1, 'f0_etendue': 8.2, 'voise': 0.74, 'trou': 0.17} Vas-y, c'est bon, on est large. Le métro, il est dans deux minutes. Au pire, on marche. Au
+passante.5~qwen50 5.016 {'duree': np.float64(8.56), 'per': 0.0, 'mos': 4.63, 'f0': 249.9, 'f0_etendue': 12.4, 'voise': 0.48, 'trou': 0.76} Genre, I te jure, il m'a répondu un pouce. Un pouce? J'ai créé two paragraphs, and he un p
+passante.5~qwen51 5.02 {'duree': np.float64(9.57), 'per': 0.014, 'mos': 4.55, 'f0': 238.9, 'f0_etendue': 9.8, 'voise': 0.58, 'trou': 0.39} Jean j'te jure, hein, un pouce. Un pouce. J'ai read three paragraphs and we've hyper calm.
+passante.5~qwen52 4.194 {'duree': np.float64(8.95), 'per': 0.027, 'mos': 4.28, 'f0': 273.0, 'f0_etendue': 12.6, 'voise': 0.44, 'trou': 0.67} J'en te jure, il m'a répondu un pouce. Un pouce ! J'ai écrit trois paragraphes, et lui, un
+passante.5~qwen53 4.781 {'duree': np.float64(9.53), 'per': 0.0, 'mos': 4.28, 'f0': 242.5, 'f0_etendue': 10.4, 'voise': 0.46, 'trou': 0.42} Genre, je te jure, il m'a répondu un pouce. Un pouce. J'ai écrit trois paragraphes, et lui
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+marinier.0~qwen50 1.173 {'duree': np.float64(6.6), 'per': 0.0, 'mos': 4.27, 'f0': 320.7, 'f0_etendue': 8.2, 'voise': 0.7, 'trou': 0.31} Tire sur la mare, pas celle-là l'autre ! Le fleuve attend pas, mon gars ! Le fleuve a jama
+marinier.0~qwen51 1.931 {'duree': np.float64(6.42), 'per': 0.016, 'mos': 4.2, 'f0': 251.5, 'f0_etendue': 7.9, 'voise': 0.63, 'trou': 0.56} Tire sur la mare ! Pas celle-là l'autre ! Le fleuve attend pas, mon gars ! Le fleuve n'a j
+marinier.0~qwen52 1.025 {'duree': np.float64(5.73), 'per': 0.0, 'mos': 4.53, 'f0': 356.4, 'f0_etendue': 8.1, 'voise': 0.76, 'trou': 0.21} Tire sur la mare ! Pas celle-là l'autre ! Le fleuve attend pas, mon gars ! Le fleuve a jam
+marinier.0~qwen53 0.571 {'duree': np.float64(6.87), 'per': 0.016, 'mos': 4.38, 'f0': 371.5, 'f0_etendue': 7.0, 'voise': 0.74, 'trou': 0.24} Tire sur la mare ! Pas celle la nôtre ! Le fleuve attend pas, mon gars ! Le fleuve a jamai
+collaborateur.0~qwen50 4.94 {'duree': np.float64(8.49), 'per': 0.0, 'mos': 4.4, 'f0': 156.9, 'f0_etendue': 10.3, 'voise': 0.48, 'trou': 0.63} Super question! Vraiment. Je la note. On va la faire vivre ensemble, cette question. Et on
+collaborateur.0~qwen51 4.854 {'duree': np.float64(8.44), 'per': 0.0, 'mos': 4.56, 'f0': 118.9, 'f0_etendue': 4.9, 'voise': 0.41, 'trou': 0.82} Super question. Vraiment. Je la note. On va la faire vivre ensemble, cette question. Et on
+collaborateur.0~qwen52 5.02 {'duree': np.float64(7.13), 'per': 0.0, 'mos': 4.48, 'f0': 147.3, 'f0_etendue': 10.9, 'voise': 0.5, 'trou': 0.57} Super question! Vraiment, je la note. On va la faire vivre ensemble, cette question, et on
+collaborateur.0~qwen53 5.02 {'duree': np.float64(8.96), 'per': 0.0, 'mos': 4.48, 'f0': 111.8, 'f0_etendue': 10.4, 'voise': 0.44, 'trou': 0.64} Super question, vraiment. Je la note, on va la faire vivre ensemble, cette question, et on
+auditeur.0~qwen50 4.8 {'duree': np.float64(9.05), 'per': 0.012, 'mos': 4.32, 'f0': 144.5, 'f0_etendue': 14.4, 'voise': 0.55, 'trou': 0.73} Oui, bonsoir, je vous appelle parce que j'ai une question. Je suis en train de la chercher
+auditeur.0~qwen51 3.938 {'duree': np.float64(6.3), 'per': 0.0, 'mos': 4.19, 'f0': 178.5, 'f0_etendue': 12.4, 'voise': 0.47, 'trou': 0.39} Oui, bonsoir. Je vous appelle parce que j'ai une question. Enfin, c'est pas une question. 
+auditeur.0~qwen52 3.509 {'duree': np.float64(8.5), 'per': 0.0, 'mos': 4.29, 'f0': 199.7, 'f0_etendue': 7.3, 'voise': 0.69, 'trou': 0.34} Oui, bonsoir, je vous appelle parce que j'ai une question. Enfin, c'est pas une question, 
+auditeur.0~qwen53 4.361 {'duree': np.float64(6.1), 'per': 0.0, 'mos': 4.26, 'f0': 162.7, 'f0_etendue': 11.8, 'voise': 0.62, 'trou': 0.38} Oui, bonsoir, je vous appelle parce que j'ai une question. Enfin, c'est pas une question. 
+fini en 1296 s
+Wed Dec 23 21:18:18 UTC 2026
