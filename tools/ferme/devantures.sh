@@ -1,0 +1,35 @@
+#!/bin/bash
+# Vraies devantures de Lyon lues sur les photos de rue Panoramax, par les machines gratuites de GitHub.
+#   tools/ferme/devantures.sh prepare [centre | tout | 2,4 2,3 …]    kit (façades, fenêtres, commerces attendus, positions des panoramas, réseaux : 60 Mo) et commande
+#   tools/ferme/devantures.sh envoie [nom]                           envoie outils + kit sur la branche devantures/<nom>-<heure> ; rend la main aussitôt et écrit ce nom
+#   tools/ferme/devantures.sh recolte <nom-heure> [minutes]          range chaque lot dès son retour dans raw/eq_devantures/robes (600 min au plus) ; relançable
+#   tools/ferme/devantures.sh essai 2,4                              les trois à la suite, sur un secteur
+# L'envoi est un commit sans parent, fait dans un dépôt jetable de /tmp : notre dépôt ne grossit pas et rien n'y bouge.
+set -e; cd "$(dirname "$0")/../.."; RAW=/home/claude/raw/eq_devantures; KIT=$RAW/ferme/kit; REC=$RAW/ferme/recu
+prepare() { tools/verrou.sh python3 tools/devantures/ferme_kit.py "${NOM:-ville}" "${@:-centre}"; }
+envoie() {
+  local N="${1:-ville}-$(date +%H%M%S)" U D T C; U=$(git remote get-url origin); [ -f tools/ferme/commande_devantures.json ] || { echo "d'abord : tools/ferme/devantures.sh prepare"; exit 2; }
+  D=$(mktemp -d /tmp/ferme-dev-XXXX); export GIT_DIR="$D/depot" GIT_WORK_TREE="$PWD"; git init -q
+  git add -f -- .github/workflows/devantures.yml tools/devantures tools/ferme
+  git ls-files | grep -E '\.(tmp|t|neuf|pyc|nbc|nbi)$|~$|__pycache__' | xargs -r git rm -q -f --cached >&2
+  git update-index --add --cacheinfo "100644,$(git hash-object -w "$KIT/kit.tar.gz"),kit/kit.tar.gz"
+  T=$(git write-tree); C=$(git -c user.name=Claude -c user.email=noreply@anthropic.com commit-tree "$T" -m "devantures : $N")
+  git push -q "$U" "$C:refs/heads/devantures/$N" >&2; mkdir -p $RAW/ferme/envois; cp tools/ferme/commande_devantures.json "$RAW/ferme/envois/$N.json"; unset GIT_DIR GIT_WORK_TREE; rm -rf "$D"; echo "$N"
+}
+recolte() {                                                       # range chaque lot dès qu'il est revenu ; rend la main quand tous sont là
+  local N="$1" U D k b l n; U=$(git remote get-url origin); n=$(python3 -c "import json,sys; print(len(json.load(open('$RAW/ferme/envois/$N.json'))['lots']))"); mkdir -p "$REC/$N" $RAW/robes $RAW/poses
+  for k in $(seq 1 $(( ${2:-600} * 2 ))); do
+    for b in $(git ls-remote --heads "$U" "refs/heads/resultats/devantures-$N-l*" 2>/dev/null | sed 's#.*refs/heads/##'); do
+      l=${b##*-l}; [ -e "$REC/$N/recu_$l" ] && continue; D=$(mktemp -d /tmp/ferme-dev-XXXX); git init -q --bare "$D"
+      if git -C "$D" fetch -q --depth 1 "$U" "refs/heads/$b:refs/heads/r"; then git -C "$D" archive r | tar -x -C "$REC/$N"; : > "$REC/$N/recu_$l"; for f in "$REC/$N"/r_*.pkl; do [ -e "$f" ] && mv -f "$f" $RAW/robes/; done; for f in "$REC/$N"/a_*.pkl; do [ -e "$f" ] && mv -f "$f" $RAW/poses/; done; echo "$(date +%H:%M) lot $l reçu : $(tail -n 1 "$REC/$N/journal_$l.txt" 2>/dev/null)"; git push -q "$U" --delete "$b" 2>/dev/null || true; fi; rm -rf "$D"
+    done
+    [ "$(ls "$REC/$N"/recu_* 2>/dev/null | wc -l)" -ge "$n" ] && { git push -q "$U" --delete "devantures/$N" 2>/dev/null || true; echo "$N : tout est là"; return 0; }; sleep 30
+  done; echo "$N : il manque des lots"; return 1
+}
+case "$1" in
+  prepare) shift; prepare "$@";;
+  envoie) envoie "$2";;
+  recolte) recolte "$2" "$3";;
+  essai) shift; NOM=essai prepare "$@"; N=$(envoie essai); echo "envoyé : devantures/$N"; recolte "$N" 200;;
+  *) sed -n 2,8p "$0"; exit 2;;
+esac
