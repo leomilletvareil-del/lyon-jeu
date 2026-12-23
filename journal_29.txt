@@ -1,0 +1,24 @@
+(3, 1) 70 façades à commerces, 415 panoramas utiles, 415 à recaler
+350 / 415 149 s
+415 / 415 182 s
+415 panoramas, 260 du relevé de la Métropole ; 294 recalés à moins de 11 cm ; 114 douteux ; {'pas assez de murs connus autour': 7} 182 s
+  poses 182 s
+  liaisons : 648 paires, 16207 points ; 0 panoramas repris d’après leurs voisins 16 s
+  liaisons : 637 paires, 16009 points ; 77 panoramas repris d’après leurs voisins 31 s
+  glissement le long de la rue, séquence 1 : [1.25, 1.25, -0.5, -0.5, 0.25, 0.25, -0.5, -2.5, -2.25, -2.25, -0.5, -0.75, -0.25] gain 0.074 ; 9 votes du relevé, écart 0.5 m
+  glissement le long de la rue, séquence 3 : [-0.75, -0.75, -0.5, -0.5, -0.25, 0.0, 0.0] gain 0.115 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 4 : [-1.75, -1.75, -1.5, -1.5, -1.5, -1.5, -1.75, -1.75, -1.75, -1.75, -1.75] gain 0.221 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 5 : [2.75, 2.75, 2.5, 2.25, 2.25, 2.25, 2.25, 2.25, 2.0, 1.75, 1.5, 1.5] gain 0.121 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 6 : [0.5, 0.25, 0.0, 0.0, 0.25, 0.25, 0.25, 0.25] gain 0.05 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 7 : [-1.0, -1.0, -1.0, -1.0, -0.25, -0.25, -0.5, -0.5, -0.5, -0.5] gain 0.096 ; 10 votes du relevé, écart 1.0 m
+  glissement le long de la rue, séquence 9 : [1.5, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.25, -2.25, -2.25, -2.25] gain 0.106 ; 0 votes du relevé, écart 0.0 m
+   48 s
+  liaisons : 700 paires, 18234 points ; 77 panoramas repris d’après leurs voisins 62 s
+  accord entre prises 0.114 m ; vraies fenêtres 0.042 m, tenues à part 0.055 m ( 495 ) ; relevé de la Métropole déplacé de [0.48, 0.62] m 76 s
+  hauteurs d’appareil {645: 2.1, 1022: 2.39, 1226: 2.11, 1414: 2.14, 1458: 2.45, 1534: 2.17, 1918: 2.18, 2058: 1.93, 2553: 2.05, 3079: 2.14}
+  accord 258 s
+40 / 70 façades, 25 photographiées 135 s
+70 / 70 façades, 41 photographiées 223 s
+  enseignes :  0 façades décalées de 0 m, refaites
+  photos (3, 1) {'échecs': 0, 'intrus effacés': 18, 'façades mal calées': 11, 'façades recalées': 9, 'mesurées': 34, 'boutiques': 34, 'refusées : autre enseigne': 3, 'refusées : photo ancienne sans enseigne lue': 26, 'refusées : floue': 0, 'façades': 41, 'noms lus': 7, 'refusées : enseigne coupée': 2, 'livrées': 1, 'refusées : la rue derrière': 2} 1 pages, 0.02 Mo 26 s
+(3, 1) 41 façades photographiées, 2.5 Mo, 507 s ; photos gardées 170M
