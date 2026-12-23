@@ -1,0 +1,91 @@
+     2 s kit déballé 12 secteurs
+   576 s photo aérienne 276 sur 276
+   576 s réseau des véhicules True
+  1020 s INCOMPLET 11_6 ['t', 'm', 'v', 'p']
+  1020 s fini 11 secteurs sur 12
+10_7 plan 61 s, processeur 59 s
+10_7 peinture 80 s, processeur 78 s
+10_7 tk 0 s, processeur 0 s
+10_7 tuiles 32 s, processeur 31 s
+10_7 mobilier 1 s, processeur 1 s
+10_7 arbres 0 s, processeur 0 s
+10_7 pietons 0 s, processeur 1 s
+ÉCHEC plan 11_6 fos, F, dur = chaussees(S, B, V, il, pk); ph = Photo(S); K, mar, ml = classe(S, B, V, R, ref, fos, F, dur, ph) |                                                                                                                                                                                                                                                                                                  ~~~~~~~~~^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 207, in chaussees |     F, dur = faces(S, B, V, ilots, []); a = part(F, E); aire = shapely.area(F); Co = Contours(F); lm, _ = Co.sur(np.array(S.lig('limite'), object)); mm, _ = Co.sur(np.array(S.lig('mur', None, .4), object)); arb = arbres_connus(S); Ta = cKDTree(arb) if len(arb) else None |              ~~~~~^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 163, in faces |     dur = [LineString(np.asarray(shapely.simplify(g, .012).coords)) for g in dur if g.intersects(W)]; dur += raccorde(dur, B) |                                                                                                              ~~~~~~~~^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 155, in raccorde |     r = LineString([a + t * .01, a + t * dmax]); H = [L[int(j)] for j in T.query(r, 'intersects')]; x = [shapely.intersection(r, h) for h in H] + [shapely.intersection(r, Bb)]; pa = Point(a); x = [(pa.distance(q), q) for q in x if not q.is_empty] |                                                                                                                                                                                                                                            ^^^^^^^^^^ | AttributeError: 'NoneType' object has no attribute 'is_empty' | 
+12_4 plan 41 s, processeur 40 s
+12_4 peinture 67 s, processeur 63 s
+12_4 tk 0 s, processeur 0 s
+12_4 tuiles 17 s, processeur 17 s
+12_4 mobilier 0 s, processeur 0 s
+12_4 arbres 0 s, processeur 0 s
+12_4 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 2 reste 232 308 s
+
+10_8 plan 57 s, processeur 56 s
+10_8 peinture 78 s, processeur 76 s
+10_8 tk 0 s, processeur 0 s
+10_8 tuiles 38 s, processeur 36 s
+10_8 mobilier 1 s, processeur 1 s
+10_8 arbres 0 s, processeur 0 s
+10_8 pietons 1 s, processeur 1 s
+11_7 plan 66 s, processeur 63 s
+11_7 peinture 72 s, processeur 76 s
+11_7 tk 0 s, processeur 0 s
+11_7 tuiles 22 s, processeur 22 s
+11_7 mobilier 1 s, processeur 1 s
+11_7 arbres 0 s, processeur 0 s
+11_7 pietons 0 s, processeur 0 s
+12_5 plan 47 s, processeur 46 s
+12_5 peinture 42 s, processeur 55 s
+12_5 tk 0 s, processeur 0 s
+12_5 tuiles 14 s, processeur 14 s
+12_5 mobilier 1 s, processeur 1 s
+12_5 arbres 0 s, processeur 0 s
+12_5 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 444 s
+
+10_9 plan 76 s, processeur 70 s
+10_9 peinture 71 s, processeur 75 s
+10_9 tk 0 s, processeur 0 s
+10_9 tuiles 37 s, processeur 36 s
+10_9 mobilier 2 s, processeur 2 s
+10_9 arbres 0 s, processeur 0 s
+10_9 pietons 1 s, processeur 1 s
+11_8 plan 47 s, processeur 45 s
+11_8 peinture 71 s, processeur 71 s
+11_8 tk 0 s, processeur 0 s
+11_8 tuiles 22 s, processeur 22 s
+11_8 mobilier 0 s, processeur 0 s
+11_8 arbres 0 s, processeur 0 s
+11_8 pietons 0 s, processeur 0 s
+12_6 plan 28 s, processeur 28 s
+12_6 peinture 44 s, processeur 55 s
+12_6 tk 0 s, processeur 0 s
+12_6 tuiles 15 s, processeur 15 s
+12_6 mobilier 0 s, processeur 0 s
+12_6 arbres 0 s, processeur 0 s
+12_6 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 419 s
+
+10_10 plan 69 s, processeur 66 s
+10_10 peinture 77 s, processeur 78 s
+10_10 tk 0 s, processeur 0 s
+10_10 tuiles 37 s, processeur 36 s
+10_10 mobilier 2 s, processeur 2 s
+10_10 arbres 0 s, processeur 0 s
+10_10 pietons 1 s, processeur 1 s
+11_9 plan 56 s, processeur 52 s
+11_9 peinture 64 s, processeur 66 s
+11_9 tk 0 s, processeur 0 s
+11_9 tuiles 22 s, processeur 22 s
+11_9 mobilier 1 s, processeur 1 s
+11_9 arbres 0 s, processeur 0 s
+11_9 pietons 0 s, processeur 0 s
+12_7 plan 40 s, processeur 40 s
+12_7 peinture 42 s, processeur 56 s
+12_7 tk 0 s, processeur 0 s
+12_7 tuiles 12 s, processeur 12 s
+12_7 mobilier 0 s, processeur 0 s
+12_7 arbres 0 s, processeur 0 s
+12_7 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 427 s
+

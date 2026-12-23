@@ -1,0 +1,91 @@
+     1 s kit déballé 12 secteurs
+  1515 s photo aérienne 260 sur 260
+  1515 s réseau des véhicules True
+  1826 s INCOMPLET -2_-3 ['t', 'm', 'v', 'p']
+  1826 s fini 11 secteurs sur 12
+-5_-3 plan 36 s, processeur 36 s
+-5_-3 peinture 55 s, processeur 56 s
+-5_-3 tk 0 s, processeur 0 s
+-5_-3 tuiles 19 s, processeur 18 s
+-5_-3 mobilier 0 s, processeur 0 s
+-5_-3 arbres 0 s, processeur 0 s
+-5_-3 pietons 0 s, processeur 0 s
+-4_-1 plan 38 s, processeur 37 s
+-4_-1 peinture 55 s, processeur 55 s
+-4_-1 tk 0 s, processeur 0 s
+-4_-1 tuiles 18 s, processeur 17 s
+-4_-1 mobilier 1 s, processeur 1 s
+-4_-1 arbres 0 s, processeur 0 s
+-4_-1 pietons 0 s, processeur 0 s
+-3_0 plan 36 s, processeur 36 s
+-3_0 peinture 32 s, processeur 42 s
+-3_0 tk 0 s, processeur 0 s
+-3_0 tuiles 14 s, processeur 13 s
+-3_0 mobilier 1 s, processeur 1 s
+-3_0 arbres 0 s, processeur 0 s
+-3_0 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 307 s
+
+-5_-2 plan 35 s, processeur 35 s
+-5_-2 peinture 54 s, processeur 54 s
+-5_-2 tk 0 s, processeur 0 s
+-5_-2 tuiles 18 s, processeur 18 s
+-5_-2 mobilier 0 s, processeur 0 s
+-5_-2 arbres 0 s, processeur 0 s
+-5_-2 pietons 0 s, processeur 0 s
+-3_-3 plan 35 s, processeur 35 s
+-3_-3 peinture 57 s, processeur 56 s
+-3_-3 tk 0 s, processeur 0 s
+-3_-3 tuiles 17 s, processeur 17 s
+-3_-3 mobilier 0 s, processeur 0 s
+-3_-3 arbres 0 s, processeur 0 s
+-3_-3 pietons 0 s, processeur 0 s
+ÉCHEC plan -2_-3 o(S); K, mar, ml = classe(S, B, V, R, ref, fos, F, dur, ph) |                                                                                                                                                                                                                                                                                                  ~~~~~~~~~^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 207, in chaussees |     F, dur = faces(S, B, V, ilots, []); a = part(F, E); aire = shapely.area(F); Co = Contours(F); lm, _ = Co.sur(np.array(S.lig('limite'), object)); mm, _ = Co.sur(np.array(S.lig('mur', None, .4), object)); arb = arbres_connus(S); Ta = cKDTree(arb) if len(arb) else None |                                             ~~~~^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 181, in part |     shapely.prepare(P); d = shapely.contains_properly(P[j], Fa[i]); a = np.zeros(len(i)); a[d] = shapely.area(Fa[i][d]); n = ~d; a[n] = shapely.area(shapely.intersection(Fa[i][n], P[j][n])); np.add.at(o, i, a) |                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^ |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/decorators.py", line 184, in wrapper |     result = func(*args, **kwargs) |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/set_operations.py", line 165, in intersection |     return lib.intersection(a, b, **kwargs) |            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^ | shapely.errors.GEOSException: TopologyException: side location conflict at -1917.01 -3745.3000000000002. This can occur if the input geometry is invalid. | 
+secteurs finis dans cette tranche 2 reste 232 222 s
+
+-4_-3 plan 42 s, processeur 40 s
+-4_-3 peinture 54 s, processeur 55 s
+-4_-3 tk 0 s, processeur 0 s
+-4_-3 tuiles 18 s, processeur 18 s
+-4_-3 mobilier 1 s, processeur 1 s
+-4_-3 arbres 0 s, processeur 0 s
+-4_-3 pietons 0 s, processeur 0 s
+-3_-2 plan 38 s, processeur 36 s
+-3_-2 peinture 48 s, processeur 50 s
+-3_-2 tk 0 s, processeur 0 s
+-3_-2 tuiles 18 s, processeur 18 s
+-3_-2 mobilier 1 s, processeur 1 s
+-3_-2 arbres 0 s, processeur 0 s
+-3_-2 pietons 0 s, processeur 0 s
+-2_-2 plan 35 s, processeur 35 s
+-2_-2 peinture 39 s, processeur 49 s
+-2_-2 tk 0 s, processeur 0 s
+-2_-2 tuiles 14 s, processeur 14 s
+-2_-2 mobilier 0 s, processeur 0 s
+-2_-2 arbres 0 s, processeur 0 s
+-2_-2 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 311 s
+
+-4_-2 plan 37 s, processeur 36 s
+-4_-2 peinture 54 s, processeur 53 s
+-4_-2 tk 0 s, processeur 0 s
+-4_-2 tuiles 20 s, processeur 19 s
+-4_-2 mobilier 1 s, processeur 1 s
+-4_-2 arbres 0 s, processeur 0 s
+-4_-2 pietons 0 s, processeur 0 s
+-3_-1 plan 38 s, processeur 37 s
+-3_-1 peinture 53 s, processeur 52 s
+-3_-1 tk 0 s, processeur 0 s
+-3_-1 tuiles 17 s, processeur 17 s
+-3_-1 mobilier 0 s, processeur 0 s
+-3_-1 arbres 0 s, processeur 0 s
+-3_-1 pietons 0 s, processeur 0 s
+-2_-1 plan 22 s, processeur 22 s
+-2_-1 peinture 42 s, processeur 52 s
+-2_-1 tk 0 s, processeur 0 s
+-2_-1 tuiles 15 s, processeur 15 s
+-2_-1 mobilier 1 s, processeur 1 s
+-2_-1 arbres 0 s, processeur 0 s
+-2_-1 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 303 s
+

@@ -1,0 +1,94 @@
+     1 s kit déballé 12 secteurs
+   496 s photo aérienne 260 sur 260
+   496 s réseau des véhicules True
+   718 s INCOMPLET 3_10 ['t', 'm', 'v', 'p']
+   718 s fini 11 secteurs sur 12
+3_8 plan 30 s, processeur 28 s
+3_8 peinture 38 s, processeur 40 s
+3_8 tk 0 s, processeur 0 s
+3_8 tuiles 14 s, processeur 13 s
+3_8 mobilier 1 s, processeur 1 s
+3_8 arbres 0 s, processeur 1 s
+3_8 pietons 0 s, processeur 0 s
+4_9 plan 25 s, processeur 23 s
+4_9 peinture 27 s, processeur 29 s
+4_9 tk 0 s, processeur 0 s
+4_9 tuiles 10 s, processeur 10 s
+4_9 mobilier 0 s, processeur 0 s
+4_9 arbres 0 s, processeur 0 s
+4_9 pietons 0 s, processeur 0 s
+5_9 plan 27 s, processeur 24 s
+5_9 peinture 18 s, processeur 20 s
+5_9 tk 0 s, processeur 0 s
+5_9 tuiles 11 s, processeur 11 s
+5_9 mobilier 0 s, processeur 0 s
+5_9 arbres 0 s, processeur 0 s
+5_9 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 204 s
+
+3_9 plan 27 s, processeur 27 s
+3_9 peinture 36 s, processeur 35 s
+3_9 tk 0 s, processeur 0 s
+3_9 tuiles 13 s, processeur 13 s
+3_9 mobilier 1 s, processeur 1 s
+3_9 arbres 0 s, processeur 0 s
+3_9 pietons 0 s, processeur 0 s
+4_10 plan 27 s, processeur 24 s
+4_10 peinture 24 s, processeur 25 s
+4_10 tk 0 s, processeur 0 s
+4_10 tuiles 11 s, processeur 11 s
+4_10 mobilier 0 s, processeur 0 s
+4_10 arbres 0 s, processeur 0 s
+4_10 pietons 0 s, processeur 0 s
+5_10 plan 26 s, processeur 24 s
+5_10 peinture 24 s, processeur 27 s
+5_10 tk 0 s, processeur 0 s
+5_10 tuiles 11 s, processeur 11 s
+5_10 mobilier 0 s, processeur 0 s
+5_10 arbres 0 s, processeur 0 s
+5_10 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 203 s
+
+3_10 plan 29 s, processeur 28 s
+3_10 peinture 30 s, processeur 31 s
+3_10 tk 0 s, processeur 0 s
+ÉCHEC tuiles 3_10                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 519, in secteur |     r = fabrique(P, T, cl if niv == 0 else clL, P['ponts'], seuls, M, X0 + i * 128, Z0 + j * 128, niv, ctx) |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 298, in fabrique |     t = tuile(T, cl, x0, z0, niv); V = Tampon(); V.bo = [] |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 115, in tuile |     mp = img(U([g for c, m, t, g in cl if c in PUBLIC]), pas, ox, oz, n); g2 = np.arange(2, 128, 2.); gx, gz = [a.ravel() for a in np.meshgrid(x0 + g2, z0 + g2)]; a = ((gx - ox) / pas).astype(int); b = ((gz - oz) / pas).astype(int); y = zsol(gx, gz).reshape(63, 63) |              ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 37, in U |     def U(L, g=GR): L = [x for x in L if x is not None and not x.is_empty]; return shapely.union_all(L, grid_size=g) if L else Polygon() |                                                                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^ |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/decorators.py", line 184, in wrapper |     result = func(*args, **kwargs) |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/set_operations.py", line 543, in union_all |     return lib.unary_union_prec(collections, grid_size, **kwargs) |            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | shapely.errors.GEOSException: TopologyException: unable to assign free hole to a shell at 286.47000000000003 3331 | 
+4_11 plan 25 s, processeur 25 s
+4_11 peinture 30 s, processeur 29 s
+4_11 tk 0 s, processeur 0 s
+4_11 tuiles 14 s, processeur 13 s
+4_11 mobilier 0 s, processeur 0 s
+4_11 arbres 0 s, processeur 0 s
+4_11 pietons 0 s, processeur 0 s
+5_11 plan 22 s, processeur 22 s
+5_11 peinture 20 s, processeur 23 s
+5_11 tk 0 s, processeur 0 s
+5_11 tuiles 10 s, processeur 9 s
+5_11 mobilier 0 s, processeur 0 s
+5_11 arbres 0 s, processeur 0 s
+5_11 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 2 reste 232 187 s
+
+4_8 plan 24 s, processeur 23 s
+4_8 peinture 32 s, processeur 31 s
+4_8 tk 0 s, processeur 0 s
+4_8 tuiles 13 s, processeur 13 s
+4_8 mobilier 0 s, processeur 0 s
+4_8 arbres 0 s, processeur 0 s
+4_8 pietons 0 s, processeur 0 s
+5_8 plan 30 s, processeur 29 s
+5_8 peinture 36 s, processeur 38 s
+5_8 tk 0 s, processeur 0 s
+5_8 tuiles 14 s, processeur 14 s
+5_8 mobilier 0 s, processeur 0 s
+5_8 arbres 0 s, processeur 0 s
+5_8 pietons 0 s, processeur 0 s
+6_9 plan 38 s, processeur 33 s
+6_9 peinture 21 s, processeur 28 s
+6_9 tk 0 s, processeur 0 s
+6_9 tuiles 9 s, processeur 9 s
+6_9 mobilier 0 s, processeur 0 s
+6_9 arbres 0 s, processeur 0 s
+6_9 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 222 s
+

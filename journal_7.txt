@@ -1,0 +1,96 @@
+     4 s kit déballé 12 secteurs
+  1602 s photo aérienne 268 sur 268
+  1602 s réseau des véhicules True
+  2097 s fini 12 secteurs sur 12
+-1_2 plan 49 s, processeur 48 s
+-1_2 peinture 67 s, processeur 68 s
+-1_2 tk 0 s, processeur 0 s
+-1_2 tuiles 27 s, processeur 27 s
+-1_2 mobilier 1 s, processeur 1 s
+-1_2 arbres 24 s, processeur 23 s
+-1_2 pietons 0 s, processeur 0 s
+1_3 plan 63 s, processeur 58 s
+1_3 peinture 56 s, processeur 60 s
+1_3 tk 0 s, processeur 0 s
+1_3 tuiles 36 s, processeur 34 s
+1_3 mobilier 2 s, processeur 2 s
+1_3 arbres 12 s, processeur 12 s
+1_3 pietons 1 s, processeur 1 s
+2_3 plan 68 s, processeur 58 s
+2_3 peinture 60 s, processeur 69 s
+2_3 tk 0 s, processeur 0 s
+2_3 tuiles 18 s, processeur 17 s
+2_3 mobilier 4 s, processeur 4 s
+2_3 arbres 0 s, processeur 1 s
+2_3 pietons 1 s, processeur 1 s
+secteurs finis dans cette tranche 3 reste 231 493 s
+
+0_2 plan 46 s, processeur 45 s
+0_2 peinture 45 s, processeur 45 s
+0_2 tk 0 s, processeur 0 s
+0_2 tuiles 32 s, processeur 27 s
+0_2 mobilier 1 s, processeur 1 s
+0_2 arbres 15 s, processeur 14 s
+0_2 pietons 0 s, processeur 0 s
+1_4 plan 56 s, processeur 55 s
+1_4 peinture 53 s, processeur 58 s
+1_4 tk 1 s, processeur 0 s
+1_4 tuiles 35 s, processeur 28 s
+1_4 mobilier 4 s, processeur 3 s
+1_4 arbres 7 s, processeur 6 s
+1_4 pietons 1 s, processeur 1 s
+2_4 plan 58 s, processeur 57 s
+2_4 peinture 63 s, processeur 69 s
+2_4 tk 0 s, processeur 0 s
+2_4 tuiles 34 s, processeur 27 s
+2_4 mobilier 6 s, processeur 6 s
+2_4 arbres 1 s, processeur 1 s
+2_4 pietons 1 s, processeur 1 s
+secteurs finis dans cette tranche 3 reste 231 461 s
+
+0_3 plan 61 s, processeur 57 s
+0_3 peinture 59 s, processeur 62 s
+0_3 tk 0 s, processeur 0 s
+0_3 tuiles 46 s, processeur 45 s
+0_3 mobilier 2 s, processeur 1 s
+0_3 arbres 19 s, processeur 18 s
+0_3 pietons 0 s, processeur 0 s
+2_1 plan 76 s, processeur 64 s
+2_1 peinture 56 s, processeur 68 s
+2_1 tk 0 s, processeur 0 s
+2_1 tuiles 34 s, processeur 33 s
+2_1 mobilier 4 s, processeur 3 s
+2_1 arbres 3 s, processeur 3 s
+2_1 pietons 1 s, processeur 1 s
+3_2 plan 60 s, processeur 51 s
+3_2 peinture 48 s, processeur 56 s
+3_2 tk 0 s, processeur 0 s
+3_2 tuiles 20 s, processeur 20 s
+3_2 mobilier 2 s, processeur 2 s
+3_2 arbres 0 s, processeur 0 s
+3_2 pietons 0 s, processeur 1 s
+secteurs finis dans cette tranche 3 reste 231 495 s
+
+1_2 plan 59 s, processeur 55 s
+1_2 peinture 58 s, processeur 60 s
+1_2 tk 0 s, processeur 0 s
+1_2 tuiles 35 s, processeur 34 s
+1_2 mobilier 2 s, processeur 2 s
+1_2 arbres 4 s, processeur 4 s
+1_2 pietons 1 s, processeur 1 s
+2_2 plan 69 s, processeur 63 s
+2_2 peinture 69 s, processeur 70 s
+2_2 tk 0 s, processeur 0 s
+2_2 tuiles 26 s, processeur 26 s
+2_2 mobilier 4 s, processeur 4 s
+2_2 arbres 1 s, processeur 1 s
+2_2 pietons 1 s, processeur 1 s
+3_3 plan 57 s, processeur 52 s
+3_3 peinture 60 s, processeur 62 s
+3_3 tk 0 s, processeur 0 s
+3_3 tuiles 26 s, processeur 26 s
+3_3 mobilier 5 s, processeur 5 s
+3_3 arbres 1 s, processeur 1 s
+3_3 pietons 1 s, processeur 1 s
+secteurs finis dans cette tranche 3 reste 231 484 s
+

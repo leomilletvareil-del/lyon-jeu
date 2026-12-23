@@ -1,0 +1,84 @@
+     1 s kit déballé 12 secteurs
+   326 s photo aérienne 260 sur 260
+   326 s réseau des véhicules True
+   614 s INCOMPLET -5_2 ['t', 'm', 'v', 'p']
+   614 s INCOMPLET -4_2 ['t', 'm', 'v', 'p']
+   614 s INCOMPLET -4_3 ['t', 'm', 'v', 'p']
+   614 s fini 9 secteurs sur 12
+ÉCHEC plan -5_2 fos, F, dur = chaussees(S, B, V, il, pk); ph = Photo(S); K, mar, ml = classe(S, B, V, R, ref, fos, F, dur, ph) |                                                                                                                                                                                                                                                                                                  ~~~~~~~~~^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 207, in chaussees |     F, dur = faces(S, B, V, ilots, []); a = part(F, E); aire = shapely.area(F); Co = Contours(F); lm, _ = Co.sur(np.array(S.lig('limite'), object)); mm, _ = Co.sur(np.array(S.lig('mur', None, .4), object)); arb = arbres_connus(S); Ta = cKDTree(arb) if len(arb) else None |              ~~~~~^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 163, in faces |     dur = [LineString(np.asarray(shapely.simplify(g, .012).coords)) for g in dur if g.intersects(W)]; dur += raccorde(dur, B) |                                                                                                              ~~~~~~~~^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 155, in raccorde |     r = LineString([a + t * .01, a + t * dmax]); H = [L[int(j)] for j in T.query(r, 'intersects')]; x = [shapely.intersection(r, h) for h in H] + [shapely.intersection(r, Bb)]; pa = Point(a); x = [(pa.distance(q), q) for q in x if not q.is_empty] |                                                                                                                                                                                                                                            ^^^^^^^^^^ | AttributeError: 'NoneType' object has no attribute 'is_empty' | 
+ÉCHEC plan -4_2 fos, F, dur = chaussees(S, B, V, il, pk); ph = Photo(S); K, mar, ml = classe(S, B, V, R, ref, fos, F, dur, ph) |                                                                                                                                                                                                                                                                                                  ~~~~~~~~~^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 207, in chaussees |     F, dur = faces(S, B, V, ilots, []); a = part(F, E); aire = shapely.area(F); Co = Contours(F); lm, _ = Co.sur(np.array(S.lig('limite'), object)); mm, _ = Co.sur(np.array(S.lig('mur', None, .4), object)); arb = arbres_connus(S); Ta = cKDTree(arb) if len(arb) else None |              ~~~~~^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 163, in faces |     dur = [LineString(np.asarray(shapely.simplify(g, .012).coords)) for g in dur if g.intersects(W)]; dur += raccorde(dur, B) |                                                                                                              ~~~~~~~~^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 155, in raccorde |     r = LineString([a + t * .01, a + t * dmax]); H = [L[int(j)] for j in T.query(r, 'intersects')]; x = [shapely.intersection(r, h) for h in H] + [shapely.intersection(r, Bb)]; pa = Point(a); x = [(pa.distance(q), q) for q in x if not q.is_empty] |                                                                                                                                                                                                                                            ^^^^^^^^^^ | AttributeError: 'NoneType' object has no attribute 'is_empty' | 
+-3_3 plan 41 s, processeur 37 s
+-3_3 peinture 52 s, processeur 56 s
+-3_3 tk 0 s, processeur 0 s
+-3_3 tuiles 18 s, processeur 18 s
+-3_3 mobilier 1 s, processeur 1 s
+-3_3 arbres 0 s, processeur 0 s
+-3_3 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 1 reste 233 117 s
+
+-5_3 plan 35 s, processeur 34 s
+-5_3 peinture 53 s, processeur 54 s
+-5_3 tk 0 s, processeur 0 s
+-5_3 tuiles 18 s, processeur 18 s
+-5_3 mobilier 0 s, processeur 0 s
+-5_3 arbres 0 s, processeur 0 s
+-5_3 pietons 0 s, processeur 0 s
+-4_3 plan 24 s, processeur 24 s
+-4_3 peinture 34 s, processeur 42 s
+-4_3 tk 0 s, processeur 0 s
+ÉCHEC tuiles -4_3                                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 519, in secteur |     r = fabrique(P, T, cl if niv == 0 else clL, P['ponts'], seuls, M, X0 + i * 128, Z0 + j * 128, niv, ctx) |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 298, in fabrique |     t = tuile(T, cl, x0, z0, niv); V = Tampon(); V.bo = [] |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 115, in tuile |     mp = img(U([g for c, m, t, g in cl if c in PUBLIC]), pas, ox, oz, n); g2 = np.arange(2, 128, 2.); gx, gz = [a.ravel() for a in np.meshgrid(x0 + g2, z0 + g2)]; a = ((gx - ox) / pas).astype(int); b = ((gz - oz) / pas).astype(int); y = zsol(gx, gz).reshape(63, 63) |              ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 37, in U |     def U(L, g=GR): L = [x for x in L if x is not None and not x.is_empty]; return shapely.union_all(L, grid_size=g) if L else Polygon() |                                                                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^ |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/decorators.py", line 184, in wrapper |     result = func(*args, **kwargs) |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/set_operations.py", line 543, in union_all |     return lib.unary_union_prec(collections, grid_size, **kwargs) |            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | shapely.errors.GEOSException: TopologyException: unable to assign free hole to a shell at -2900.46 -259 | 
+-2_1 plan 27 s, processeur 27 s
+-2_1 peinture 36 s, processeur 44 s
+-2_1 tk 0 s, processeur 0 s
+-2_1 tuiles 14 s, processeur 14 s
+-2_1 mobilier 1 s, processeur 1 s
+-2_1 arbres 0 s, processeur 0 s
+-2_1 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 2 reste 232 255 s
+
+-4_0 plan 33 s, processeur 33 s
+-4_0 peinture 48 s, processeur 46 s
+-4_0 tk 0 s, processeur 0 s
+-4_0 tuiles 18 s, processeur 18 s
+-4_0 mobilier 0 s, processeur 0 s
+-4_0 arbres 0 s, processeur 0 s
+-4_0 pietons 0 s, processeur 0 s
+-3_1 plan 36 s, processeur 35 s
+-3_1 peinture 36 s, processeur 48 s
+-3_1 tk 0 s, processeur 0 s
+-3_1 tuiles 16 s, processeur 16 s
+-3_1 mobilier 1 s, processeur 1 s
+-3_1 arbres 0 s, processeur 0 s
+-3_1 pietons 0 s, processeur 0 s
+-2_2 plan 34 s, processeur 34 s
+-2_2 peinture 28 s, processeur 35 s
+-2_2 tk 0 s, processeur 0 s
+-2_2 tuiles 11 s, processeur 11 s
+-2_2 mobilier 1 s, processeur 1 s
+-2_2 arbres 22 s, processeur 22 s
+-2_2 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 288 s
+
+-4_1 plan 40 s, processeur 38 s
+-4_1 peinture 54 s, processeur 53 s
+-4_1 tk 0 s, processeur 0 s
+-4_1 tuiles 16 s, processeur 16 s
+-4_1 mobilier 0 s, processeur 0 s
+-4_1 arbres 0 s, processeur 0 s
+-4_1 pietons 0 s, processeur 0 s
+-3_2 plan 40 s, processeur 39 s
+-3_2 peinture 35 s, processeur 46 s
+-3_2 tk 0 s, processeur 0 s
+-3_2 tuiles 12 s, processeur 12 s
+-3_2 mobilier 0 s, processeur 0 s
+-3_2 arbres 0 s, processeur 0 s
+-3_2 pietons 0 s, processeur 0 s
+-2_3 plan 27 s, processeur 26 s
+-2_3 peinture 34 s, processeur 44 s
+-2_3 tk 0 s, processeur 0 s
+-2_3 tuiles 12 s, processeur 12 s
+-2_3 mobilier 0 s, processeur 0 s
+-2_3 arbres 0 s, processeur 0 s
+-2_3 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 275 s
+

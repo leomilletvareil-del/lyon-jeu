@@ -1,0 +1,89 @@
+     2 s kit déballé 12 secteurs
+  1694 s photo aérienne 268 sur 268
+  1694 s réseau des véhicules True
+  2153 s INCOMPLET -1_5 ['t', 'm', 'v', 'p']
+  2153 s INCOMPLET 0_6 ['t', 'm', 'v', 'p']
+  2153 s fini 10 secteurs sur 12
+-3_4 plan 59 s, processeur 57 s
+-3_4 peinture 73 s, processeur 73 s
+-3_4 tk 0 s, processeur 0 s
+-3_4 tuiles 29 s, processeur 28 s
+-3_4 mobilier 1 s, processeur 1 s
+-3_4 arbres 0 s, processeur 0 s
+-3_4 pietons 0 s, processeur 0 s
+-2_5 plan 65 s, processeur 57 s
+-2_5 peinture 62 s, processeur 70 s
+-2_5 tk 0 s, processeur 0 s
+-2_5 tuiles 20 s, processeur 20 s
+-2_5 mobilier 0 s, processeur 1 s
+-2_5 arbres 0 s, processeur 0 s
+-2_5 pietons 0 s, processeur 0 s
+-1_6 plan 27 s, processeur 27 s
+-1_6 peinture 33 s, processeur 45 s
+-1_6 tk 0 s, processeur 0 s
+-1_6 tuiles 17 s, processeur 17 s
+-1_6 mobilier 0 s, processeur 0 s
+-1_6 arbres 0 s, processeur 0 s
+-1_6 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 391 s
+
+-3_5 plan 75 s, processeur 67 s
+-3_5 peinture 70 s, processeur 76 s
+-3_5 tk 0 s, processeur 0 s
+-3_5 tuiles 28 s, processeur 28 s
+-3_5 mobilier 1 s, processeur 1 s
+-3_5 arbres 0 s, processeur 0 s
+-3_5 pietons 0 s, processeur 0 s
+-1_3 plan 66 s, processeur 54 s
+-1_3 peinture 55 s, processeur 65 s
+-1_3 tk 0 s, processeur 0 s
+-1_3 tuiles 30 s, processeur 30 s
+-1_3 mobilier 1 s, processeur 1 s
+-1_3 arbres 12 s, processeur 12 s
+-1_3 pietons 0 s, processeur 0 s
+0_4 plan 54 s, processeur 53 s
+0_4 peinture 33 s, processeur 49 s
+0_4 tk 0 s, processeur 0 s
+0_4 tuiles 21 s, processeur 21 s
+0_4 mobilier 1 s, processeur 1 s
+0_4 arbres 8 s, processeur 8 s
+0_4 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 459 s
+
+-3_6 plan 45 s, processeur 44 s
+-3_6 peinture 77 s, processeur 74 s
+-3_6 tk 0 s, processeur 0 s
+-3_6 tuiles 26 s, processeur 25 s
+-3_6 mobilier 0 s, processeur 0 s
+-3_6 arbres 0 s, processeur 0 s
+-3_6 pietons 0 s, processeur 0 s
+-1_4 plan 56 s, processeur 55 s
+-1_4 peinture 73 s, processeur 74 s
+-1_4 tk 0 s, processeur 0 s
+-1_4 tuiles 29 s, processeur 29 s
+-1_4 mobilier 2 s, processeur 2 s
+-1_4 arbres 12 s, processeur 11 s
+-1_4 pietons 0 s, processeur 0 s
+0_5 plan 44 s, processeur 44 s
+0_5 peinture 35 s, processeur 47 s
+0_5 tk 0 s, processeur 0 s
+0_5 tuiles 21 s, processeur 21 s
+0_5 mobilier 1 s, processeur 1 s
+0_5 arbres 10 s, processeur 10 s
+0_5 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 437 s
+
+-2_4 plan 68 s, processeur 62 s
+-2_4 peinture 60 s, processeur 64 s
+-2_4 tk 0 s, processeur 0 s
+-2_4 tuiles 26 s, processeur 26 s
+-2_4 mobilier 1 s, processeur 1 s
+-2_4 arbres 0 s, processeur 0 s
+-2_4 pietons 0 s, processeur 0 s
+ÉCHEC plan -1_5 fos, F, dur = chaussees(S, B, V, il, pk); ph = Photo(S); K, mar, ml = classe(S, B, V, R, ref, fos, F, dur, ph) |                                                                                                                                                                                                                                                                                                  ~~~~~~~~~^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 207, in chaussees |     F, dur = faces(S, B, V, ilots, []); a = part(F, E); aire = shapely.area(F); Co = Contours(F); lm, _ = Co.sur(np.array(S.lig('limite'), object)); mm, _ = Co.sur(np.array(S.lig('mur', None, .4), object)); arb = arbres_connus(S); Ta = cKDTree(arb) if len(arb) else None |              ~~~~~^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 163, in faces |     dur = [LineString(np.asarray(shapely.simplify(g, .012).coords)) for g in dur if g.intersects(W)]; dur += raccorde(dur, B) |                                                                                                              ~~~~~~~~^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 155, in raccorde |     r = LineString([a + t * .01, a + t * dmax]); H = [L[int(j)] for j in T.query(r, 'intersects')]; x = [shapely.intersection(r, h) for h in H] + [shapely.intersection(r, Bb)]; pa = Point(a); x = [(pa.distance(q), q) for q in x if not q.is_empty] |                                                                                                                                                                                                                                            ^^^^^^^^^^ | AttributeError: 'NoneType' object has no attribute 'is_empty' | 
+0_6 plan 46 s, processeur 45 s
+0_6 peinture 60 s, processeur 57 s
+0_6 tk 0 s, processeur 0 s
+ÉCHEC tuiles 0_6 res 641 | Traceback (most recent call last): |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/ville_entiere.py", line 40, in groupe |     fd = os.open(f'{EQ}log/{k}_{I}_{J}.log', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644); os.dup2(fd, 1); os.dup2(fd, 2); os.close(fd); t = time.time(); getattr(importlib.import_module(SCRIPT[k][:-3]), FONCTION[k])(I, J); sys.stdout.flush(); c1 = os.times() |                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 519, in secteur |     r = fabrique(P, T, cl if niv == 0 else clL, P['ponts'], seuls, M, X0 + i * 128, Z0 + j * 128, niv, ctx) |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 298, in fabrique |     t = tuile(T, cl, x0, z0, niv); V = Tampon(); V.bo = [] |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 95, in tuile |     B_ = box(x0, z0, x0 + 128, z0 + 128); cl = [(c, m, t, MultiPolygon(polys(shapely.clip_by_rect(g, x0 - 3, z0 - 3, x0 + 131, z0 + 131)))) for c, m, t, g in cl]; cl = [q for q in cl if not q[3].is_empty] |                                                                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/constructive.py", line 414, in clip_by_rect |     return lib.clip_by_rect( |            ~~~~~~~~~~~~~~~~^ |         geometry, |         ^^^^^^^^^ |     ...<4 lines>... |         **kwargs, |         ^^^^^^^^^ |     ) |     ^ | shapely.errors.GEOSException: IllegalArgumentException: Invalid number of points in LinearRing found 3 - must be 0 or >= 4 | 
+secteurs finis dans cette tranche 1 reste 233 271 s
+

@@ -1,0 +1,91 @@
+     3 s kit déballé 12 secteurs
+   400 s photo aérienne 260 sur 260
+   400 s réseau des véhicules True
+   834 s INCOMPLET 4_0 ['t', 'm', 'v', 'p']
+   834 s fini 11 secteurs sur 12
+2_-1 plan 55 s, processeur 54 s
+2_-1 peinture 74 s, processeur 76 s
+2_-1 tk 0 s, processeur 0 s
+2_-1 tuiles 25 s, processeur 25 s
+2_-1 mobilier 3 s, processeur 3 s
+2_-1 arbres 5 s, processeur 5 s
+2_-1 pietons 1 s, processeur 1 s
+3_1 plan 68 s, processeur 60 s
+3_1 peinture 52 s, processeur 57 s
+3_1 tk 0 s, processeur 0 s
+3_1 tuiles 34 s, processeur 33 s
+3_1 mobilier 2 s, processeur 2 s
+3_1 arbres 2 s, processeur 2 s
+3_1 pietons 1 s, processeur 1 s
+4_2 plan 36 s, processeur 35 s
+4_2 peinture 56 s, processeur 74 s
+4_2 tk 0 s, processeur 0 s
+4_2 tuiles 14 s, processeur 14 s
+4_2 mobilier 2 s, processeur 2 s
+4_2 arbres 1 s, processeur 1 s
+4_2 pietons 1 s, processeur 1 s
+secteurs finis dans cette tranche 3 reste 231 435 s
+
+2_0 plan 64 s, processeur 60 s
+2_0 peinture 74 s, processeur 77 s
+2_0 tk 0 s, processeur 0 s
+2_0 tuiles 28 s, processeur 27 s
+2_0 mobilier 4 s, processeur 4 s
+2_0 arbres 5 s, processeur 5 s
+2_0 pietons 1 s, processeur 1 s
+4_-1 plan 44 s, processeur 42 s
+4_-1 peinture 33 s, processeur 35 s
+4_-1 tk 0 s, processeur 0 s
+4_-1 tuiles 20 s, processeur 19 s
+4_-1 mobilier 1 s, processeur 1 s
+4_-1 arbres 8 s, processeur 7 s
+4_-1 pietons 0 s, processeur 0 s
+5_-1 plan 42 s, processeur 42 s
+5_-1 peinture 0 s, processeur 0 s
+5_-1 tk 0 s, processeur 0 s
+5_-1 tuiles 16 s, processeur 15 s
+5_-1 mobilier 0 s, processeur 0 s
+5_-1 arbres 0 s, processeur 0 s
+5_-1 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 346 s
+
+3_-1 plan 53 s, processeur 52 s
+3_-1 peinture 77 s, processeur 73 s
+3_-1 tk 0 s, processeur 0 s
+3_-1 tuiles 28 s, processeur 27 s
+3_-1 mobilier 2 s, processeur 1 s
+3_-1 arbres 13 s, processeur 13 s
+3_-1 pietons 0 s, processeur 1 s
+ÉCHEC plan 4_0 = os.times() |                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 523, in fabrique |     t = time.time(); S = Source(I, J); B = charge_bati(S); V = voies(S); il = largeurs(S, V, B); pk = U([g for p, k, g, A in S.osm if k == 'A' and p.get('amenity') == 'parking' and p.get('parking', 'surface') in ('surface', 'street_side', 'lane') and dehors(p)]); E, R, ref, fos, F, dur = chaussees(S, B, V, il, pk); ph = Photo(S); K, mar, ml = classe(S, B, V, R, ref, fos, F, dur, ph) |                                                                                                                                                                                                                                                                                                                                                          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 394, in classe |     q = f.difference(shapely.union_all(Rm[tou[k]])) if k in tou else f |                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^ |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/decorators.py", line 184, in wrapper |     result = func(*args, **kwargs) |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/set_operations.py", line 545, in union_all |     return lib.unary_union(collections, **kwargs) |            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^ | shapely.errors.GEOSException: TopologyException: unable to assign free hole to a shell at 942.50250000000005 -1968 | 
+5_0 plan 57 s, processeur 48 s
+5_0 peinture 22 s, processeur 26 s
+5_0 tk 0 s, processeur 1 s
+5_0 tuiles 23 s, processeur 23 s
+5_0 mobilier 1 s, processeur 1 s
+5_0 arbres 11 s, processeur 11 s
+5_0 pietons 1 s, processeur 0 s
+secteurs finis dans cette tranche 2 reste 232 333 s
+
+3_0 plan 54 s, processeur 53 s
+3_0 peinture 62 s, processeur 58 s
+3_0 tk 0 s, processeur 0 s
+3_0 tuiles 35 s, processeur 34 s
+3_0 mobilier 2 s, processeur 2 s
+3_0 arbres 5 s, processeur 5 s
+3_0 pietons 1 s, processeur 1 s
+4_1 plan 49 s, processeur 49 s
+4_1 peinture 89 s, processeur 94 s
+4_1 tk 0 s, processeur 0 s
+4_1 tuiles 23 s, processeur 22 s
+4_1 mobilier 3 s, processeur 3 s
+4_1 arbres 2 s, processeur 2 s
+4_1 pietons 1 s, processeur 1 s
+5_1 plan 30 s, processeur 30 s
+5_1 peinture 54 s, processeur 72 s
+5_1 tk 0 s, processeur 0 s
+5_1 tuiles 15 s, processeur 15 s
+5_1 mobilier 2 s, processeur 2 s
+5_1 arbres 1 s, processeur 1 s
+5_1 pietons 1 s, processeur 1 s
+secteurs finis dans cette tranche 3 reste 231 431 s
+

@@ -1,0 +1,87 @@
+     1 s kit déballé 12 secteurs
+  1468 s photo aérienne 260 sur 260
+  1468 s réseau des véhicules True
+  1628 s INCOMPLET 0_12 ['t', 'm', 'v', 'p']
+  1628 s INCOMPLET 1_10 ['t', 'm', 'v', 'p']
+  1628 s INCOMPLET 2_10 ['t', 'm', 'v', 'p']
+  1628 s fini 9 secteurs sur 12
+0_11 plan 22 s, processeur 21 s
+0_11 peinture 18 s, processeur 19 s
+0_11 tk 0 s, processeur 0 s
+0_11 tuiles 10 s, processeur 9 s
+0_11 mobilier 0 s, processeur 0 s
+0_11 arbres 0 s, processeur 0 s
+0_11 pietons 0 s, processeur 0 s
+1_12 plan 22 s, processeur 21 s
+1_12 peinture 1 s, processeur 1 s
+1_12 tk 0 s, processeur 0 s
+1_12 tuiles 8 s, processeur 8 s
+1_12 mobilier 0 s, processeur 0 s
+1_12 arbres 0 s, processeur 0 s
+1_12 pietons 0 s, processeur 0 s
+2_12 plan 20 s, processeur 19 s
+2_12 peinture 16 s, processeur 21 s
+2_12 tk 0 s, processeur 0 s
+2_12 tuiles 7 s, processeur 7 s
+2_12 mobilier 0 s, processeur 0 s
+2_12 arbres 0 s, processeur 0 s
+2_12 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 128 s
+
+ÉCHEC plan 0_12 Traceback (most recent call last): |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/ville_entiere.py", line 40, in groupe |     fd = os.open(f'{EQ}log/{k}_{I}_{J}.log', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644); os.dup2(fd, 1); os.dup2(fd, 2); os.close(fd); t = time.time(); getattr(importlib.import_module(SCRIPT[k][:-3]), FONCTION[k])(I, J); sys.stdout.flush(); c1 = os.times() |                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 523, in fabrique |     t = time.time(); S = Source(I, J); B = charge_bati(S); V = voies(S); il = largeurs(S, V, B); pk = U([g for p, k, g, A in S.osm if k == 'A' and p.get('amenity') == 'parking' and p.get('parking', 'surface') in ('surface', 'street_side', 'lane') and dehors(p)]); E, R, ref, fos, F, dur = chaussees(S, B, V, il, pk); ph = Photo(S); K, mar, ml = classe(S, B, V, R, ref, fos, F, dur, ph) |                                            ~~~~~~~~~~~^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 236, in charge_bati |     E = pickle.load(open(EQ + 'emprises.pkl', 'rb')); B = [g for g, h, y in E['l'] if h > 2.2 and g.area > 6 and g.intersects(S.W)] |                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^ | FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/raw/eq_rues/emprises.pkl' | 
+1_13 plan 21 s, processeur 21 s
+1_13 peinture 8 s, processeur 9 s
+1_13 tk 0 s, processeur 0 s
+1_13 tuiles 12 s, processeur 10 s
+1_13 mobilier 0 s, processeur 0 s
+1_13 arbres 0 s, processeur 0 s
+1_13 pietons 0 s, processeur 0 s
+2_13 plan 21 s, processeur 21 s
+2_13 peinture 16 s, processeur 20 s
+2_13 tk 0 s, processeur 0 s
+2_13 tuiles 10 s, processeur 9 s
+2_13 mobilier 0 s, processeur 0 s
+2_13 arbres 0 s, processeur 0 s
+2_13 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 2 reste 232 91 s
+
+1_10 plan 35 s, processeur 32 s
+1_10 peinture 24 s, processeur 29 s
+1_10 tk 0 s, processeur 0 s
+ÉCHEC tuiles 1_10                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 519, in secteur |     r = fabrique(P, T, cl if niv == 0 else clL, P['ponts'], seuls, M, X0 + i * 128, Z0 + j * 128, niv, ctx) |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 298, in fabrique |     t = tuile(T, cl, x0, z0, niv); V = Tampon(); V.bo = [] |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 115, in tuile |     mp = img(U([g for c, m, t, g in cl if c in PUBLIC]), pas, ox, oz, n); g2 = np.arange(2, 128, 2.); gx, gz = [a.ravel() for a in np.meshgrid(x0 + g2, z0 + g2)]; a = ((gx - ox) / pas).astype(int); b = ((gz - oz) / pas).astype(int); y = zsol(gx, gz).reshape(63, 63) |              ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 37, in U |     def U(L, g=GR): L = [x for x in L if x is not None and not x.is_empty]; return shapely.union_all(L, grid_size=g) if L else Polygon() |                                                                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^ |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/decorators.py", line 184, in wrapper |     result = func(*args, **kwargs) |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/set_operations.py", line 543, in union_all |     return lib.unary_union_prec(collections, grid_size, **kwargs) |            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | shapely.errors.GEOSException: TopologyException: unable to assign free hole to a shell at -416.99000000000001 3330.9400000000001 | 
+2_10 plan 32 s, processeur 31 s
+2_10 peinture 22 s, processeur 27 s
+2_10 tk 0 s, processeur 0 s
+ÉCHEC tuiles 2_10 es 1670 | Traceback (most recent call last): |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/ville_entiere.py", line 40, in groupe |     fd = os.open(f'{EQ}log/{k}_{I}_{J}.log', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644); os.dup2(fd, 1); os.dup2(fd, 2); os.close(fd); t = time.time(); getattr(importlib.import_module(SCRIPT[k][:-3]), FONCTION[k])(I, J); sys.stdout.flush(); c1 = os.times() |                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 519, in secteur |     r = fabrique(P, T, cl if niv == 0 else clL, P['ponts'], seuls, M, X0 + i * 128, Z0 + j * 128, niv, ctx) |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 298, in fabrique |     t = tuile(T, cl, x0, z0, niv); V = Tampon(); V.bo = [] |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/tuiles.py", line 95, in tuile |     B_ = box(x0, z0, x0 + 128, z0 + 128); cl = [(c, m, t, MultiPolygon(polys(shapely.clip_by_rect(g, x0 - 3, z0 - 3, x0 + 131, z0 + 131)))) for c, m, t, g in cl]; cl = [q for q in cl if not q[3].is_empty] |                                                                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/shapely/constructive.py", line 414, in clip_by_rect |     return lib.clip_by_rect( |            ~~~~~~~~~~~~~~~~^ |         geometry, |         ^^^^^^^^^ |     ...<4 lines>... |         **kwargs, |         ^^^^^^^^^ |     ) |     ^ | shapely.errors.GEOSException: IllegalArgumentException: Invalid number of points in LinearRing found 3 - must be 0 or >= 4 | 
+3_11 plan 13 s, processeur 13 s
+3_11 peinture 14 s, processeur 20 s
+3_11 tk 0 s, processeur 0 s
+3_11 tuiles 7 s, processeur 7 s
+3_11 mobilier 0 s, processeur 0 s
+3_11 arbres 0 s, processeur 0 s
+3_11 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 1 reste 233 160 s
+
+1_11 plan 24 s, processeur 24 s
+1_11 peinture 21 s, processeur 22 s
+1_11 tk 0 s, processeur 0 s
+1_11 tuiles 10 s, processeur 10 s
+1_11 mobilier 0 s, processeur 0 s
+1_11 arbres 0 s, processeur 0 s
+1_11 pietons 0 s, processeur 0 s
+2_11 plan 27 s, processeur 26 s
+2_11 peinture 22 s, processeur 26 s
+2_11 tk 0 s, processeur 0 s
+2_11 tuiles 10 s, processeur 10 s
+2_11 mobilier 0 s, processeur 0 s
+2_11 arbres 0 s, processeur 0 s
+2_11 pietons 0 s, processeur 0 s
+3_12 plan 14 s, processeur 14 s
+3_12 peinture 8 s, processeur 12 s
+3_12 tk 0 s, processeur 0 s
+3_12 tuiles 6 s, processeur 6 s
+3_12 mobilier 0 s, processeur 0 s
+3_12 arbres 0 s, processeur 0 s
+3_12 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 3 reste 231 146 s
+
