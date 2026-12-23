@@ -1,0 +1,1 @@
+{ "lots": [ { "n": "vox", "etape": "vox", "faire": "voix.banc:vox" }, { "n": "qwen", "etape": "qwen", "faire": "voix.banc:qwen" } ] }

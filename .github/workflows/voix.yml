@@ -1,0 +1,36 @@
+# Ferme des voix et des sons : synthèse vocale et musique par des modèles libres, sur les machines gratuites de GitHub (4 cœurs, sans carte graphique). Lancé par tools/son/ferme.sh, jamais à la main.
+#   plan : une machine par lot de tools/son/commande.json ({ n, etape, ... })
+#   lot  : tools/son/lot.sh installe ce qu'il faut pour l'étape, calcule, et renvoie aussitôt ses fichiers sur sa propre branche resultats/voix-<nom>-<n>
+name: voix
+on:
+  push:
+    branches: ['voix/**']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      lots: ${{ steps.p.outputs.lots }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/son, fetch-depth: 1 }
+      - id: p
+        run: echo "lots=$(jq -c '[.lots[].n]' tools/son/commande.json)" >> "$GITHUB_OUTPUT"
+  lot:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        n: ${{ fromJSON(needs.plan.outputs.lots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: calcul
+        env: { JETON: '${{ github.token }}', DEPOT: '${{ github.repository }}', N: '${{ matrix.n }}' }
+        run: bash tools/son/lot.sh "$N"
