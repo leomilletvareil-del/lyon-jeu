@@ -1,0 +1,64 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:30:13 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/mapper/cow-root  145G   56G   90G  39% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "v3", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 3, "minutes": 38, "voix": ["fine", "ferlay", "mouton", "hippolyte", "sidoine", "raymond", "passant.4", "passante.5", "marinier.1", "collaborateur.2", "auditrice.1"]}
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+fine~vox50 4.584 {'duree': np.float64(9.11), 'per': 0.0, 'mos': 4.2, 'f0': 187.0, 'f0_etendue': 6.4, 'voise': 0.53, 'trou': 0.26} Votre piano n'est pas désaccordé, madame. Il est vexé. Laissez-le tranquille une heure, ne
+fine~vox51 4.756 {'duree': np.float64(10.33), 'per': 0.0, 'mos': 4.66, 'f0': 184.1, 'f0_etendue': 3.3, 'voise': 0.48, 'trou': 1.07} Votre piano n'est pas désaccordé, madame. Il est vexé. Laissez-le tranquille une heure. Ne
+fine~vox52 4.316 {'duree': np.float64(10.53), 'per': 0.0, 'mos': 4.37, 'f0': 156.8, 'f0_etendue': 3.6, 'voise': 0.46, 'trou': 1.35} Votre piano n'est pas désaccordé, madame. Il est vexé. Laissez-le tranquille une heure, ne
+ferlay~vox50 4.166 {'duree': np.float64(6.34), 'per': 0.0, 'mos': 4.02, 'f0': 253.7, 'f0_etendue': 7.3, 'voise': 0.61, 'trou': 0.0} J'ai pas le temps, j'ai le chat, j'ai la machine qui tourne, et j'ai laissé ma porte ouver
+ferlay~vox51 3.472 {'duree': np.float64(5.14), 'per': 0.014, 'mos': 3.22, 'f0': 238.7, 'f0_etendue': 12.8, 'voise': 0.63, 'trou': 0.06} J'ai pas le temps, j'ai le chatte, j'ai la machine qui tourne et j'ai laissé ma porte ouve
+ferlay~vox52 4.776 {'duree': np.float64(5.89), 'per': 0.0, 'mos': 4.3, 'f0': 215.5, 'f0_etendue': 8.7, 'voise': 0.66, 'trou': 0.1} J'ai pas le temps, j'ai le chat, j'ai la machine qui tourne et j'ai laissé ma porte ouvert
+mouton~vox50 3.024 {'duree': np.float64(7.04), 'per': 0.037, 'mos': 3.8, 'f0': 164.2, 'f0_etendue': 12.4, 'voise': 0.75, 'trou': 0.22} Je dis rien, je mange. Mais si j'étais vous, je reprendrais au début. Parce que là, vous v
+mouton~vox51 3.428 {'duree': np.float64(8.08), 'per': 0.0, 'mos': 3.45, 'f0': 138.3, 'f0_etendue': 7.6, 'voise': 0.63, 'trou': 0.09} Moi je dis rien, je mange, mais si j'étais vous, je reprendrais au début parce que là vous
+mouton~vox52 4.46 {'duree': np.float64(8.16), 'per': 0.012, 'mos': 4.04, 'f0': 98.3, 'f0_etendue': 8.0, 'voise': 0.68, 'trou': 0.06} Moi je dis rien, je je mange, mais si j'étais vous, je reprendrais au début, parce que là 
+hippolyte~vox50 2.715 {'duree': np.float64(7.44), 'per': 0.135, 'mos': 2.85, 'f0': 219.4, 'f0_etendue': 13.7, 'voise': 0.55, 'trou': 0.0} La meuf la outruche, moi, Nina Fran, j'ai jamais bu d'eau sauf une fois, par accident, et 
+hippolyte~vox51 3.568 {'duree': np.float64(6.86), 'per': 0.094, 'mos': 3.75, 'f0': 232.1, 'f0_etendue': 6.1, 'voise': 0.68, 'trou': 0.01} Bah voilà autre chose, moi Guilla France j'ai jamais bu d'eau, sauf une fois par accident,
+hippolyte~vox52 3.555 {'duree': np.float64(6.78), 'per': 0.052, 'mos': 3.35, 'f0': 231.3, 'f0_etendue': 9.1, 'voise': 0.71, 'trou': 0.11} Ah bah voilà autre chose ! Moi Gnaffronde j'ai jamais bu d'eau, sauf une fois par accident
+sidoine~vox50 3.405 {'duree': np.float64(11.58), 'per': 0.0, 'mos': 4.3, 'f0': 187.1, 'f0_etendue': 8.2, 'voise': 0.43, 'trou': 0.87} Vous sentez là, ce courant d'air. On vous dira que c'est une porte mal fermée. On vous dir
+sidoine~vox51 3.421 {'duree': np.float64(10.81), 'per': 0.0, 'mos': 4.52, 'f0': 183.6, 'f0_etendue': 7.1, 'voise': 0.38, 'trou': 1.25} Vous sentez? Là, ce courant d'air. On vous dira que c'est une porte mal fermée. On vous di
+sidoine~vox52 2.359 {'duree': np.float64(8.38), 'per': 0.022, 'mos': 4.09, 'f0': 229.3, 'f0_etendue': 14.7, 'voise': 0.52, 'trou': 0.76} Vous vous sentez ? Là. Ce courant d'air. On vous dira que c'est une porte mal fermée. On v
+raymond~vox50 3.656 {'duree': np.float64(6.78), 'per': 0.061, 'mos': 3.86, 'f0': 124.8, 'f0_etendue': 5.7, 'voise': 0.64, 'trou': 0.28} Mes enfants, je l'ai acheté en 78 le même jour qu'un lapin. Le disque est resté, le lapin 
+raymond~vox51 3.704 {'duree': np.float64(8.48), 'per': 0.0, 'mos': 3.26, 'f0': 110.0, 'f0_etendue': 7.4, 'voise': 0.52, 'trou': 0.04} Ce disque, mes enfants, je l'ai acheté en 78, le même jour qu'un lapin. Le disque est rest
+raymond~vox52 3.231 {'duree': np.float64(8.72), 'per': 0.01, 'mos': 4.05, 'f0': 166.4, 'f0_etendue': 9.0, 'voise': 0.61, 'trou': 0.32} Ce disque, mes enfants, je l'ai acheté en 78 le même jour qu'un lapin. Le disque est resté
+passant.4~vox50 2.804 {'duree': np.float64(4.78), 'per': 0.013, 'mos': 2.77, 'f0': 145.0, 'f0_etendue': 8.7, 'voise': 0.73, 'trou': 0.15} Allez, on se dépêche, il en reste trois, bonjour à petite dame, non c'est pas frais, c'est
+passant.4~vox51 2.894 {'duree': np.float64(6.49), 'per': 0.0, 'mos': 3.9, 'f0': 202.6, 'f0_etendue': 13.3, 'voise': 0.57, 'trou': 0.3} Allez, on se dépêche, il en reste trois. Bonjour ma petite dame. Non, c'est pas frais, c'e
+passant.4~vox52 2.332 {'duree': np.float64(5.76), 'per': 0.053, 'mos': 3.33, 'f0': 187.1, 'f0_etendue': 8.5, 'voise': 0.73, 'trou': 0.04} Allez, on se repêche, il en reste trois. Bonjour, my petite dame. No, c'est pas frais, c'e
+passante.5~vox50 3.988 {'duree': np.float64(6.68), 'per': 0.068, 'mos': 4.65, 'f0': 298.1, 'f0_etendue': 8.4, 'voise': 0.53, 'trou': 0.41} Oh Georges, je te jure, il m'a répondu un pouce. Un pouce. J'ai écrit trois paragraphes et
+passante.5~vox51 4.162 {'duree': np.float64(6.25), 'per': 0.0, 'mos': 3.88, 'f0': 256.8, 'f0_etendue': 9.5, 'voise': 0.54, 'trou': 0.29} Genre je te jure, il m'a répondu un pouce. Un pouce. J'ai écrit trois paragraphes, et lui 
+passante.5~vox52 3.45 {'duree': np.float64(9.09), 'per': 0.0, 'mos': 2.91, 'f0': 212.6, 'f0_etendue': 13.5, 'voise': 0.52, 'trou': 0.0} Genre, je te jure, il m'a répondu un pouce. Un pouce ? J'ai écrit trois paragraphes. Et lu
+marinier.1~vox50 3.522 {'duree': np.float64(6.8), 'per': 0.02, 'mos': 3.34, 'f0': 91.4, 'f0_etendue': 4.7, 'voise': 0.38, 'trou': 0.0} J'ai vu passer des crues, des préfets et des touristes. Les crues, au moins, elles reparte
+marinier.1~vox51 2.673 {'duree': np.float64(6.55), 'per': 0.02, 'mos': 2.87, 'f0': 125.2, 'f0_etendue': 6.6, 'voise': 0.55, 'trou': 0.33} J'ai vu passer des crues, des préfets et des touristes. Les crues, au moins, elles reparte
+marinier.1~vox52 4.021 {'duree': np.float64(7.55), 'per': 0.059, 'mos': 4.19, 'f0': 108.9, 'f0_etendue': 6.4, 'voise': 0.39, 'trou': 1.33} Si j'ai vu passer des crues, des préfets et des touristes, les crues, au moins, elles repa
+collaborateur.2~vox50 5.126 {'duree': np.float64(6.09), 'per': 0.0, 'mos': 4.61, 'f0': 92.3, 'f0_etendue': 8.6, 'voise': 0.6, 'trou': 0.61} Je vais vous accompagner vers la sortie. C'est une expérience très fluide. La plupart des 
+collaborateur.2~vox51 4.643 {'duree': np.float64(5.48), 'per': 0.0, 'mos': 4.47, 'f0': 130.8, 'f0_etendue': 7.3, 'voise': 0.55, 'trou': 0.71} Je vais vous accompagner vers la sortie. C'est une expérience très fluide. La plupart des 
+collaborateur.2~vox52 4.848 {'duree': np.float64(5.7), 'per': 0.0, 'mos': 4.44, 'f0': 89.9, 'f0_etendue': 6.8, 'voise': 0.47, 'trou': 0.8} Je vais vous accompagner vers la sortie. C'est une expérience très fluide. La plupart des 
+auditrice.1~vox50 5.242 {'duree': np.float64(5.58), 'per': 0.0, 'mos': 4.72, 'f0': 198.9, 'f0_etendue': 8.7, 'voise': 0.67, 'trou': 0.21} Bonsoir, moi je suis en colère, mais je vais rester poli. Ça fait trois fois qu'on repeint
+auditrice.1~vox51 3.246 {'duree': np.float64(5.47), 'per': 0.0, 'mos': 3.54, 'f0': 280.1, 'f0_etendue': 9.2, 'voise': 0.73, 'trou': 0.1} Bonsoir, moi je suis en colère, mais je vais rester polie. Ça fait trois fois qu'on repein
+auditrice.1~vox52 2.013 {'duree': np.float64(5.5), 'per': 0.0, 'mos': 2.48, 'f0': 274.3, 'f0_etendue': 4.8, 'voise': 0.65, 'trou': 0.03} Bonsoir, moi je suis en colère, mais je vais rester polie. Ça fait trois fois qu'on repein
+fini en 1097 s
+Wed Dec 23 21:49:12 UTC 2026
