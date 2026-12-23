@@ -1,0 +1,65 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 22:53:15 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o013", "etape": "vox", "faire": "voix.prod:ouvrier"}
+4251 répliques restent, ce lot en prend 37
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-23 22:54:29.621149178 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 54
+h01_18_zef BON 4.657 {'prises': 3, 'duree': np.float64(3.4), 'per': 0.0, 'mos': 4.62, 'sim': 0.739, 'f0': 108.5, 's': 109.3} 
+h01_19_zef BON 3.368 {'prises': 3, 'duree': np.float64(3.67), 'per': 0.037, 'mos': 3.99, 'sim': 0.621, 'f0': 106.9, 's': 89.3} 
+h01_20_zef BON 3.182 {'prises': 3, 'duree': np.float64(2.57), 'per': 0.0, 'mos': 3.03, 'sim': 0.498, 'f0': 114.1, 's': 55.4} 
+h01_21_mado BON 2.233 {'prises': 3, 'duree': np.float64(1.63), 'per': 0.2, 'mos': 3.98, 'sim': 0.338, 'f0': 198.7, 's': 52.3} Two azo
+h01_22_zef BON 4.023 {'prises': 3, 'duree': np.float64(2.46), 'per': 0.0, 'mos': 3.97, 'sim': 0.609, 'f0': 131.4, 's': 54.3} 
+h01_23_mado BON 3.271 {'prises': 3, 'duree': np.float64(1.37), 'per': 0.0, 'mos': 2.98, 'sim': 0.526, 'f0': 279.5, 's': 54.3} 
+h01_24_zef BON 3.198 {'prises': 3, 'duree': np.float64(0.68), 'per': 0.0, 'mos': 3.61, 'sim': 0.324, 'f0': 107.5, 's': 37.8} 
+h01_25_mado BON 4.217 {'prises': 3, 'duree': np.float64(2.25), 'per': 0.0, 'mos': 4.07, 'sim': 0.672, 'f0': 278.2, 's': 68.7} 
+h01_26_karim BON 4.691 {'prises': 3, 'duree': np.float64(8.44), 'per': 0.0, 'mos': 4.48, 'sim': 0.785, 'f0': 138.4, 's': 221.7} 
+h01_27_karim BON 4.134 {'prises': 3, 'duree': np.float64(3.19), 'per': 0.0, 'mos': 3.93, 'sim': 0.802, 'f0': 98.8, 's': 81.1} 
+h01_28_mado BON 2.507 {'prises': 3, 'duree': np.float64(2.23), 'per': 0.1, 'mos': 3.15, 'sim': 0.575, 'f0': 217.7, 's': 55.7} Zeph, y'a des gens.
+h01_29_zef BON 4.054 {'prises': 3, 'duree': np.float64(1.2), 'per': 0.0, 'mos': 4.12, 'sim': 0.631, 'f0': 95.8, 's': 34.9} 
+h01_30_mado BON 3.572 {'prises': 3, 'duree': np.float64(7.99), 'per': 0.071, 'mos': 4.51, 'sim': 0.68, 'f0': 190.4, 's': 187.5} Non, il y a des gens, de l'autre côté de l'allée, que je connais pas, ils pleure
+h01_31_zef BON 3.597 {'prises': 3, 'duree': np.float64(1.06), 'per': 0.067, 'mos': 3.93, 'sim': 0.608, 'f0': 124.9, 's': 33.6} Ils se sont trompés de mort ?
+h01_32_mado BON 3.887 {'prises': 3, 'duree': np.float64(0.81), 'per': 0.0, 'mos': 4.57, 'sim': 0.45, 'f0': 276.1, 's': 33.7} 
+h01_33_zef BON 3.137 {'prises': 3, 'duree': np.float64(1.76), 'per': 0.0, 'mos': 2.99, 'sim': 0.451, 'f0': 121.3, 's': 50.6} 
+h01_113_grandclement BON 3.938 {'prises': 3, 'duree': np.float64(7.95), 'per': 0.0, 'mos': 3.94, 'sim': 0.698, 'f0': 159.3, 's': 210.2} 
+h01_114_zef BON 3.888 {'prises': 3, 'duree': np.float64(1.06), 'per': 0.0, 'mos': 4.38, 'sim': 0.445, 'f0': 196.1, 's': 30.3} 
+h01_115_grandclement BON 3.617 {'prises': 3, 'duree': np.float64(0.66), 'per': 0.0, 'mos': 3.84, 'sim': 0.457, 'f0': 199.1, 's': 20.9} 
+h01_116_fine BON 3.772 {'prises': 3, 'duree': np.float64(0.94), 'per': 0.0, 'mos': 4.15, 'sim': 0.6, 'f0': 201.7, 's': 40.5} 
+h01_117_grandclement BON 3.444 {'prises': 3, 'duree': np.float64(1.1), 'per': 0.0, 'mos': 3.14, 'sim': 0.61, 'f0': 162.9, 's': 37.6} 
+h01_118_grandclement BON 4.057 {'prises': 3, 'duree': np.float64(2.94), 'per': 0.0, 'mos': 4.33, 'sim': 0.616, 'f0': 203.2, 's': 70.0} 
+h01_119_zef BON 3.319 {'prises': 3, 'duree': np.float64(1.16), 'per': 0.0, 'mos': 3.65, 'sim': 0.369, 'f0': 187.4, 's': 33.7} 
+h01_120_grandclement BON 3.786 {'prises': 3, 'duree': np.float64(1.1), 'per': 0.0, 'mos': 4.04, 'sim': 0.579, 'f0': 148.6, 's': 33.6} 
+h01_121_zef BON 4.152 {'prises': 3, 'duree': np.float64(1.07), 'per': 0.0, 'mos': 4.4, 'sim': 0.635, 'f0': 136.7, 's': 33.5} 
+h05_13_zef BON 3.902 {'prises': 3, 'duree': np.float64(1.08), 'per': 0.0, 'mos': 4.03, 'sim': 0.539, 'f0': 170.7, 's': 32.1} 
+h05_14_bebert BON 3.612 {'prises': 6, 'duree': np.float64(1.68), 'per': 0.0, 'mos': 3.01, 'sim': 0.662, 'f0': 171.2, 's': 95.5} 
+h05_15_solene BON 4.405 {'prises': 3, 'duree': np.float64(2.44), 'per': 0.033, 'mos': 4.29, 'sim': 0.797, 'f0': 229.3, 's': 75.3} 
+h05_16_basile BON 4.172 {'prises': 3, 'duree': np.float64(1.78), 'per': 0.0, 'mos': 4.08, 'sim': 0.649, 'f0': 185.0, 's': 57.3} 
+temps écoulé
+temps moteur {'langue': 549, 'dit': 1159, 'vae': 115} audio 74 s
+fini en 2048 s
+Wed Dec 23 23:27:50 UTC 2026
