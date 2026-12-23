@@ -1,0 +1,62 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:47:34 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "v7", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 3, "minutes": 38, "voix": ["durance", "paulo", "leon", "colette", "gontran", "greffe", "passante.0", "agent.1", "mutualiste.0", "ravaleur.0"]}
+[0;93m2026-12-23 21:49:11.479294817 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+durance~vox50 3.411 {'duree': np.float64(6.96), 'per': 0.0, 'mos': 3.92, 'f0': 252.3, 'f0_etendue': 4.7, 'voise': 0.61, 'trou': 0.11} Tu m'as laissé sur un quai avec une coque percée et un bouquet de fleurs. J'ai jeté les fl
+durance~vox51 1.532 {'duree': np.float64(5.52), 'per': 0.048, 'mos': 2.92, 'f0': 296.3, 'f0_etendue': 6.4, 'voise': 0.7, 'trou': 0.01} On me laisse sur un quai avec une coque percée et un bouquet de fleurs. J'ai jeté les fleu
+durance~vox52 4.145 {'duree': np.float64(11.78), 'per': 0.0, 'mos': 3.94, 'f0': 212.2, 'f0_etendue': 5.6, 'voise': 0.63, 'trou': 0.09} Tu m'as laissé sur un quai avec une coque percée et un bouquet de fleurs. J'ai jeté les fl
+paulo~vox50 4.375 {'duree': np.float64(6.88), 'per': 0.025, 'mos': 3.96, 'f0': 122.4, 'f0_etendue': 13.2, 'voise': 0.63, 'trou': 0.04} Ah bah là c'est la non attends c'est pas la pompe c'est le Enfin tu vois ça se répare, fau
+paulo~vox51 3.585 {'duree': np.float64(8.54), 'per': 0.051, 'mos': 3.3, 'f0': 99.4, 'f0_etendue': 19.0, 'voise': 0.54, 'trou': 0.03} Ah bah là c'est la. Non attends. C'est pas la pompe, c'est le... Enfin, tu vois. Ça se rép
+paulo~vox52 3.84 {'duree': np.float64(6.32), 'per': 0.038, 'mos': 3.49, 'f0': 109.2, 'f0_etendue': 9.9, 'voise': 0.54, 'trou': 0.0} Ah là là c'est la Non attends c'est pas la pompe c'est le enfin tu vois ça se répare, faut
+leon~vox50 3.728 {'duree': np.float64(7.78), 'per': 0.0, 'mos': 4.33, 'f0': 205.0, 'f0_etendue': 5.7, 'voise': 0.74, 'trou': 0.03} Je vous demande pardon, je ne voudrais pas déranger, j'ai distribué le courrier dans cette
+leon~vox51 4.82 {'duree': np.float64(7.99), 'per': 0.0, 'mos': 4.4, 'f0': 152.2, 'f0_etendue': 7.0, 'voise': 0.64, 'trou': 0.7} Je vous demande pardon, je ne voudrais pas déranger. J'ai distribué le courrier dans cette
+leon~vox52 3.881 {'duree': np.float64(7.46), 'per': 0.0, 'mos': 4.2, 'f0': 190.0, 'f0_etendue': 5.6, 'voise': 0.75, 'trou': 0.05} Je vous demande pardon, je ne voudrais pas déranger, j'ai distribué le courrier dans cette
+colette~vox50 2.338 {'duree': np.float64(7.68), 'per': 0.026, 'mos': 2.89, 'f0': 294.2, 'f0_etendue': 8.6, 'voise': 0.67, 'trou': 0.04} Ça commence. Regarde, regarde bien le coin de l'écran. Voilà, tu l'as vu, la petite tâche,
+colette~vox51 3.876 {'duree': np.float64(7.24), 'per': 0.0, 'mos': 3.69, 'f0': 246.1, 'f0_etendue': 7.4, 'voise': 0.47, 'trou': 0.01} Chut, ça commence, regarde, regarde bien le coin de l'écran. Voilà, tu l'as vu la petite t
+colette~vox52 1.568 {'duree': np.float64(7.66), 'per': 0.077, 'mos': 3.32, 'f0': 379.5, 'f0_etendue': 10.1, 'voise': 0.54, 'trou': 0.37} Chot, ça commence ! Regarde bien le coin de l'écran. Voilà, tu l'as vu, la petite tâche. C
+gontran~vox50 4.507 {'duree': np.float64(6.4), 'per': 0.0, 'mos': 4.06, 'f0': 128.1, 'f0_etendue': 18.3, 'voise': 0.57, 'trou': 0.2} Vous le sentez là dans le cou ? C'est pas du vent, ça c'est un avertissement. Moi je rentr
+gontran~vox51 4.44 {'duree': np.float64(7.22), 'per': 0.0, 'mos': 3.9, 'f0': 111.4, 'f0_etendue': 14.6, 'voise': 0.47, 'trou': 0.43} Vous le sentez là dans le cou. C'est pas du vent, ça, c'est un avertissement. Moi je rentr
+gontran~vox52 4.349 {'duree': np.float64(6.41), 'per': 0.0, 'mos': 3.9, 'f0': 140.4, 'f0_etendue': 12.1, 'voise': 0.56, 'trou': 0.66} Vous le sentez là dans le coup, c'est pas du vent ça, c'est un avertissement. Moi je rentr
+greffe~vox50 3.883 {'duree': np.float64(7.71), 'per': 0.028, 'mos': 3.66, 'f0': 232.4, 'f0_etendue': 8.1, 'voise': 0.76, 'trou': 0.03} Il est 19h, une camionnette a traversé la place Bellecour sans s'arrêter, la place va bien
+greffe~vox51 4.296 {'duree': np.float64(7.46), 'per': 0.028, 'mos': 3.95, 'f0': 196.4, 'f0_etendue': 8.1, 'voise': 0.73, 'trou': 0.26} Il est 19h. Une camionnette a traversé la place Bellecour sans s'arrêter. La place va bien
+greffe~vox52 4.23 {'duree': np.float64(7.93), 'per': 0.028, 'mos': 3.98, 'f0': 207.6, 'f0_etendue': 6.5, 'voise': 0.72, 'trou': 0.07} Il est 19h, une camionnette a traversé la place Bellecour sans s'arrêter. La place va bien
+passante.0~vox50 3.564 {'duree': np.float64(4.58), 'per': 0.015, 'mos': 3.99, 'f0': 301.1, 'f0_etendue': 9.5, 'voise': 0.82, 'trou': 0.01} Attends, je te raconte ! Il arrive, il me regarde, il me dit bonjour, bonjour, tu te rends
+passante.0~vox51 3.541 {'duree': np.float64(4.46), 'per': 0.077, 'mos': 4.4, 'f0': 309.2, 'f0_etendue': 11.2, 'voise': 0.75, 'trou': 0.22} 14, je te raconte. Il arrive, il me regarde, il me dit bonjour, bonjour, tu te rends compt
+passante.0~vox52 3.606 {'duree': np.float64(6.07), 'per': 0.0, 'mos': 4.18, 'f0': 328.2, 'f0_etendue': 10.5, 'voise': 0.58, 'trou': 0.12} Attends, je te raconte. Il arrive, il me regarde et il me dit Bonjour. Bonjour, tu te rend
+agent.1~vox50 3.03 {'duree': np.float64(8.15), 'per': 0.0, 'mos': 4.21, 'f0': 176.5, 'f0_etendue': 8.3, 'voise': 0.42, 'trou': 1.14} Bon, on va pas y passer la nuit. Vos papiers, ceux du véhicule et l'explication que vous a
+agent.1~vox51 4.582 {'duree': np.float64(6.5), 'per': 0.0, 'mos': 4.44, 'f0': 131.0, 'f0_etendue': 10.1, 'voise': 0.51, 'trou': 0.54} Bon, on va pas y passer la nuit. Vos papiers, ceux du véhicule et l'explication que vous a
+agent.1~vox52 4.75 {'duree': np.float64(7.91), 'per': 0.0, 'mos': 4.39, 'f0': 117.0, 'f0_etendue': 6.0, 'voise': 0.41, 'trou': 0.05} Bon, on va pas y passer la nuit. Vos papiers, ceux du véhicule et l'explication que vous a
+mutualiste.0~vox50 4.232 {'duree': np.float64(5.74), 'per': 0.0, 'mos': 3.79, 'f0': 153.9, 'f0_etendue': 14.2, 'voise': 0.46, 'trou': 0.26} Je suis d'accord sur le fond, mais je conteste la forme. On n'a pas voté la forme. On avai
+mutualiste.0~vox51 4.8 {'duree': np.float64(5.33), 'per': 0.0, 'mos': 4.26, 'f0': 123.7, 'f0_etendue': 9.9, 'voise': 0.55, 'trou': 0.1} Je suis d'accord sur le fond, mais je conteste la forme. On n'a pas voté la forme. On avai
+mutualiste.0~vox52 3.646 {'duree': np.float64(4.35), 'per': 0.0, 'mos': 3.54, 'f0': 93.2, 'f0_etendue': 8.9, 'voise': 0.63, 'trou': 0.0} Je suis d'accord sur le fond, mais je conteste la forme, on n'a pas voté la forme, on avai
+ravaleur.0~vox50 3.101 {'duree': np.float64(3.74), 'per': 0.0, 'mos': 4.45, 'f0': 192.3, 'f0_etendue': 6.4, 'voise': 0.33, 'trou': 0.78} C'est fermé. Travaux. On repeint. Circuler.
+ravaleur.0~vox51 3.954 {'duree': np.float64(3.39), 'per': 0.04, 'mos': 3.83, 'f0': 107.7, 'f0_etendue': 5.4, 'voise': 0.41, 'trou': 0.14} C'est fermé, travaux, on repeint, circulesse.
+ravaleur.0~vox52 4.478 {'duree': np.float64(4.31), 'per': 0.0, 'mos': 4.26, 'f0': 128.1, 'f0_etendue': 6.8, 'voise': 0.35, 'trou': 0.79} C'est fermé. Travaux. On repeint. Circulait.
+fini en 1699 s
+Wed Dec 23 22:17:32 UTC 2026
