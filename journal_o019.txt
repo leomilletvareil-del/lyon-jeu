@@ -1,0 +1,63 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 23:18:41 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o019", "etape": "vox", "faire": "voix.prod:ouvrier"}
+3991 répliques restent, ce lot en prend 47
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-23 23:20:05.287460289 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 57
+h08_26_zef BON 2.814 {'prises': 3, 'duree': np.float64(0.73), 'per': 0.0, 'mos': 3.08, 'sim': 0.454, 'f0': 109.0, 's': 71.1} 
+h08_27_zef FAIBLE 3.095 {'prises': 6, 'duree': np.float64(0.96), 'per': 0.0, 'mos': 3.61, 'sim': 0.277, 'f0': 234.0, 's': 56.2} 
+h08_28_zelie BON 3.578 {'prises': 6, 'duree': np.float64(4.02), 'per': 0.048, 'mos': 4.39, 'sim': 0.496, 'f0': 353.5, 's': 251.4} 
+h08_29_zelie BON 4.395 {'prises': 3, 'duree': np.float64(3.31), 'per': 0.0, 'mos': 4.61, 'sim': 0.643, 'f0': 278.0, 's': 100.6} 
+h08_30_zelie BON 3.99 {'prises': 3, 'duree': np.float64(1.68), 'per': 0.0, 'mos': 3.93, 'sim': 0.604, 'f0': 301.0, 's': 62.9} 
+h08_31_zelie BON 3.704 {'prises': 3, 'duree': np.float64(1.35), 'per': 0.0, 'mos': 3.99, 'sim': 0.47, 'f0': 307.1, 's': 54.8} 
+h08_32_zelie BON 3.892 {'prises': 3, 'duree': np.float64(4.34), 'per': 0.029, 'mos': 4.21, 'sim': 0.707, 'f0': 410.7, 's': 95.5} 
+h08_33_zelie BON 4.001 {'prises': 3, 'duree': np.float64(3.04), 'per': 0.0, 'mos': 4.24, 'sim': 0.561, 'f0': 340.9, 's': 61.8} 
+h08_34_zef BON 4.041 {'prises': 3, 'duree': np.float64(2.16), 'per': 0.0, 'mos': 4.43, 'sim': 0.502, 'f0': 126.2, 's': 61.5} 
+h08_35_fine BON 3.272 {'prises': 3, 'duree': np.float64(2.47), 'per': 0.059, 'mos': 4.06, 'sim': 0.663, 'f0': 187.6, 's': 67.6} Fort Vière et la Croix Rousse.
+h08_36_zef BON 3.894 {'prises': 3, 'duree': np.float64(0.88), 'per': 0.0, 'mos': 4.21, 'sim': 0.49, 'f0': 121.9, 's': 34.2} 
+h08_37_zelie BON 4.114 {'prises': 3, 'duree': np.float64(2.99), 'per': 0.0, 'mos': 4.43, 'sim': 0.535, 'f0': 422.7, 's': 62.9} 
+h08_38_fine BON 3.819 {'prises': 3, 'duree': np.float64(6.66), 'per': 0.0, 'mos': 4.43, 'sim': 0.73, 'f0': 180.2, 's': 163.7} 
+h08_39_zef BON 3.822 {'prises': 3, 'duree': np.float64(1.72), 'per': 0.071, 'mos': 4.61, 'sim': 0.576, 'f0': 109.4, 's': 45.9} L'autre aussi. Il se touche pas.
+h08_40_zelie BON 4.051 {'prises': 3, 'duree': np.float64(4.43), 'per': 0.02, 'mos': 4.59, 'sim': 0.537, 'f0': 324.9, 's': 100.7} 
+h08_41_zef FAIBLE 2.573 {'prises': 6, 'duree': np.float64(0.35), 'per': 0.0, 'mos': 3.67, 'sim': 0.127, 'f0': 212.3, 's': 50.6} 
+h08_42_zelie BON 3.562 {'prises': 3, 'duree': np.float64(1.62), 'per': 0.0, 'mos': 4.13, 'sim': 0.405, 'f0': 299.9, 's': 42.2} 
+h08_43_fine BON 3.775 {'prises': 3, 'duree': np.float64(1.12), 'per': 0.0, 'mos': 4.27, 'sim': 0.587, 'f0': 186.1, 's': 34.5} 
+h08_44_leon BON 3.512 {'prises': 3, 'duree': np.float64(1.69), 'per': 0.0, 'mos': 3.49, 'sim': 0.583, 'f0': 97.8, 's': 72.8} 
+h08_45_zef BON 3.742 {'prises': 3, 'duree': np.float64(2.12), 'per': 0.0, 'mos': 3.79, 'sim': 0.526, 'f0': 166.0, 's': 58.1} 
+h08_46_fine BON 4.258 {'prises': 3, 'duree': np.float64(0.73), 'per': 0.0, 'mos': 4.34, 'sim': 0.623, 'f0': 212.2, 's': 36.8} 
+h08_47_zef BON 3.997 {'prises': 3, 'duree': np.float64(2.29), 'per': 0.0, 'mos': 3.97, 'sim': 0.597, 'f0': 137.9, 's': 50.4} 
+h08_48_fine BON 3.887 {'prises': 3, 'duree': np.float64(2.21), 'per': 0.059, 'mos': 4.08, 'sim': 0.778, 'f0': 187.3, 's': 49.0} Quel jour était-il chez vous ?
+h08_49_zef BON 3.868 {'prises': 3, 'duree': np.float64(3.1), 'per': 0.0, 'mos': 3.84, 'sim': 0.648, 'f0': 122.8, 's': 84.5} 
+h08_50_fine BON 4.167 {'prises': 3, 'duree': np.float64(2.84), 'per': 0.0, 'mos': 4.29, 'sim': 0.742, 'f0': 192.1, 's': 77.0} 
+h08_51_zef BON 3.742 {'prises': 3, 'duree': np.float64(4.75), 'per': 0.067, 'mos': 4.51, 'sim': 0.529, 'f0': 99.2, 's': 117.5} Le dimanche, ben voilà. Nous, il n'y avait jamais personne pour découper le poul
+h08_52_fine BON 3.874 {'prises': 3, 'duree': np.float64(1.13), 'per': 0.067, 'mos': 4.34, 'sim': 0.761, 'f0': 188.5, 's': 34.6} Il découpait très mal.
+temps écoulé
+temps moteur {'langue': 573, 'dit': 1196, 'vae': 97} audio 69 s
+fini en 2059 s
+Wed Dec 23 23:53:34 UTC 2026
