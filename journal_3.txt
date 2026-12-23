@@ -1,0 +1,3 @@
+(2, 5) 261 façades à commerces, 1383 panoramas utiles, 1383 à recaler
+372 / 1383 118 s
+693 / 1383 221 s
