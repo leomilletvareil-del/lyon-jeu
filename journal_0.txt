@@ -1,0 +1,16 @@
+[    0s] lot 0 ['0,0'] 1 secteurs 3947 immeubles, 4 cœurs
+[    3s] kit en place
+[    8s] bloc (0, 0) 5411 immeubles dont 18 neufs, 10 disparus
+[    8s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[   42s] façades {'cour': 25781, 'rue': 17767, 'pignon': 11772}
+[   44s] 3161 commerces 4648 numéros 8314 seuils placés
+[   45s] bloc (0, 0) 3953 immeubles 16 secteurs dont 16 nouveaux ou changés
+[   48s] blocs assemblés
+[   48s] photos : 3947 fichiers 
+[   54s] outils compilés
+[  259s] vues de rue : 838 façades mal vues d’avion, 326 servies, 473 panoramas, 465 sûrs
+[  308s] 144 / 378 immeubles
+[  328s] lecture finie, 241 s de processeur
+[  328s] couleurs relevées dans la rue : 0 façades sur 0 
+(2, 3) 378 immeubles 2 pages loin 8 pages proches 1.5 0.79 Mo rue : {'bon': '58%', 'illisible': '1%', 'mur': '1%', 'partiel': '27%', 'synthèse': '12%'}
+[  348s] 1 secteurs sur 1 en 5.8 min
