@@ -1,0 +1,182 @@
+{
+"hotel_de_ville": {
+"cases": 14447,
+"biais": 0.98,
+"sans_biais": 0.627,
+"mediane": 1.01,
+"a50cm": 0.141,
+"a1m": 0.492,
+"decalage": [
+-0.5,
+0.5
+]
+},
+"opera": {
+"cases": 8134,
+"biais": -3.33,
+"sans_biais": 0.793,
+"mediane": 3.34,
+"a50cm": 0.007,
+"a1m": 0.039,
+"decalage": [
+-1.5,
+-1.5
+]
+},
+"saint_nizier": {
+"cases": 9037,
+"biais": -0.15,
+"sans_biais": 0.666,
+"mediane": 0.18,
+"a50cm": 0.658,
+"a1m": 0.708,
+"decalage": [
+0.25,
+0.0
+]
+},
+"celestins": {
+"cases": 4972,
+"biais": -0.27,
+"sans_biais": 0.852,
+"mediane": 0.28,
+"a50cm": 0.759,
+"a1m": 0.918,
+"decalage": [
+0.25,
+0.0
+]
+},
+"palais_justice": {
+"cases": 19623,
+"biais": -0.18,
+"sans_biais": 0.811,
+"mediane": 0.22,
+"a50cm": 0.797,
+"a1m": 0.921,
+"decalage": [
+0.0,
+0.0
+]
+},
+"bourse": {
+"cases": 14771,
+"biais": -0.38,
+"sans_biais": 0.745,
+"mediane": 0.43,
+"a50cm": 0.552,
+"a1m": 0.865,
+"decalage": [
+0.25,
+0.0
+]
+},
+"fourviere": {
+"cases": 10915,
+"biais": -0.16,
+"sans_biais": 0.646,
+"mediane": 0.32,
+"a50cm": 0.692,
+"a1m": 0.782,
+"decalage": [
+0.0,
+-0.25
+]
+},
+"saint_jean": {
+"cases": 12186,
+"biais": 0.03,
+"sans_biais": 0.726,
+"mediane": 0.21,
+"a50cm": 0.727,
+"a1m": 0.777,
+"decalage": [
+0.0,
+0.0
+]
+},
+"hotel_dieu": {
+"cases": 71919,
+"biais": -0.32,
+"sans_biais": 0.653,
+"mediane": 0.38,
+"a50cm": 0.604,
+"a1m": 0.734,
+"decalage": [
+0.25,
+0.0
+]
+},
+"clocher_charite": {
+"cases": 186,
+"biais": -9.44,
+"sans_biais": 0.296,
+"mediane": 9.44,
+"a50cm": 0.0,
+"a1m": 0.0,
+"decalage": [
+-1.25,
+-0.5
+]
+},
+"tour_metallique": {
+"cases": 1463,
+"biais": -0.98,
+"sans_biais": 0.328,
+"mediane": 2.79,
+"a50cm": 0.019,
+"a1m": 0.271,
+"decalage": [
+-1.5,
+1.0
+]
+},
+"saint_bonaventure": {
+"cases": 10648,
+"biais": -0.39,
+"sans_biais": 0.895,
+"mediane": 0.4,
+"a50cm": 0.778,
+"a1m": 0.916,
+"decalage": [
+-0.25,
+0.0
+]
+},
+"saint_paul": {
+"cases": 6169,
+"biais": -0.17,
+"sans_biais": 0.803,
+"mediane": 0.23,
+"a50cm": 0.797,
+"a1m": 0.885,
+"decalage": [
+0.0,
+-0.25
+]
+},
+"saint_georges": {
+"cases": 3362,
+"biais": 0.07,
+"sans_biais": 0.793,
+"mediane": 0.24,
+"a50cm": 0.787,
+"a1m": 0.879,
+"decalage": [
+-0.25,
+-0.25
+]
+},
+"saint_bruno": {
+"cases": 8734,
+"biais": -0.27,
+"sans_biais": 0.693,
+"mediane": 0.33,
+"a50cm": 0.616,
+"a1m": 0.835,
+"decalage": [
+0.25,
+0.5
+]
+}
+}

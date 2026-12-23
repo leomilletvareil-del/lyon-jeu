@@ -73,7 +73,11 @@ export async function creer(jeu) {
   const peuple = new Peuple(jeu, { pt, lieuE, alarme });
   // ---------- invites : portes et services
   const porte = { texte: '', d: 0, action: () => {} }, sortie = { texte: '', d: 0, action: () => {} };
-  const fins = [jeu.invites.ajoute((J) => {
+  const verrous = new Map(), gonds = { texte: '', d: 0, action: () => {} };
+  const fins = [jeu.invites.ajoute((J) => { // portes intérieures : on les pousse, sauf si l'histoire les tient fermées
+    if (!courant || !J.pied) return null; const e = etat.get(courant), [X, Y] = e.F.local(J.x, J.z), Z = J.y - e.F.y; let b = null, bd = 1.25; for (const q of e.salle.blocs) { if (q.ote || !/^porte_(?!coffre)/.test(q.nom) || q.z0 > Z + 1.2 || q.z1 < Z + .5) continue; const u = (X - q.cx) * q.c + (Y - q.cy) * q.s, v = -(X - q.cx) * q.s + (Y - q.cy) * q.c, d = Math.hypot(Math.max(0, Math.abs(u) - q.hx), Math.max(0, Math.abs(v) - q.hy)); if (d < bd) { bd = d; b = q; } }
+    if (!b) return null; const v = verrous.get(courant + ':' + b.nom); gonds.d = bd; gonds.texte = v || 'Ouvrir la porte'; gonds.action = () => (v ? jeu.ui.toast(v) : I.anime(courant, b.nom, 'ouvre')); return gonds;
+  }), jeu.invites.ajoute((J) => {
     if (!J.pied || courant || W.salle) return null; let b = null, bd = 1.9; for (const l of L) { if (Math.abs(l.x - J.x) > 2.4 || Math.abs(l.z - J.z) > 2.4) continue; const d = Math.hypot(l.x + Math.sin(l.cap) * .7 - J.x, l.z + Math.cos(l.cap) * .7 - J.z); if (d < bd && Math.abs(lieuE(l.cle).seuil - J.y) < 2.6) { bd = d; b = l; } }
     if (!b) for (const l of L) for (const s of l.sorties || []) { const d = Math.hypot(s.x - J.x, s.z - J.z); if (d < bd) { bd = d; b = l; b.parB = true; } } if (!b) return null; const ferme = fermes.get(b.cle); porte.d = bd; porte.texte = ferme ? ferme : `${ENTRE[b.genre] || 'Entrer'} : ${b.nom}`; porte.priorite = b.genre === 'traboule' ? 1 : 0; const parB = b.parB; delete b.parB; porte.action = () => { if (ferme) { jeu.ui.toast(ferme); return; } entre(b.cle, { par: parB ? 'porte_b' : 'porte' }); }; return porte;
   }), jeu.invites.ajoute((J) => {
@@ -81,6 +85,8 @@ export async function creer(jeu) {
   }), jeu.invites.ajoute((J) => {
     if (!courant || !J.pied) return null; const e = etat.get(courant); let b = null, bd = 1.35; for (const s of services) { if (s.cle !== courant && s.cle !== e.l.genre) continue; const p = pt(courant, s.point); if (!p || Math.abs(p.y - J.y) > 1.5) continue; const d = Math.hypot(p.x - J.x, p.z - J.z); if (d < bd) { const i = s.f(e.l, p); if (i) { bd = d; b = { d, ...i }; } } } return b;
   })];
+  /** un pan de décor vient de s'abattre : bruit, poussière, secousse */
+  const chute = (e, nom) => { const b = e.plan.blocs.filter((q) => q[8] === nom); if (!b.length) return; const y0 = Math.min(...b.map((q) => q[2])), y1 = Math.max(...b.map((q) => q[3])), s = b[0][0] < 0 ? 1 : -1; for (let k = 0; k < 3; k++) { const p = e.F.monde(b[0][s > 0 ? 1 : 0] + s * (1.2 + k * 2), y0 + (y1 - y0) * (.2 + .3 * k), .3); R.particules?.emet?.('poussiere', { ...p, n: 2 }); if (!k) { bus.emet('chute', { interieur: e.cle, nom, ...p }); bus.emet('bruit', { x: p.x, z: p.z, rayon: 60, genre: 'chute' }); } } };
   let t = 0; const F = [bus.on('tir', (x) => peuple.tir(courant && etat.get(courant), x))];
   const I = {
     nom: 'interieurs', lieux: L, alias, lieu: (c) => par.get(vraie(c)) || null, genre: (g) => L.filter((l) => l.genre === g), get courant() { return courant; }, get stats() { const e = courant && etat.get(courant); return e ? { lieu: courant, triangles: e.dessin?.triangles, pret: e.l.pret } : null; },
@@ -88,13 +94,15 @@ export async function creer(jeu) {
     pres(nom, r = 1.5) { if (!courant) return false; const p = pt(courant, nom); return !!p && Math.hypot(p.x - J.x, p.z - J.z) < r && Math.abs(p.y - J.y) < 1.6; },
     service(c, point, f) { const s = { cle: par.has(vraie(c)) ? vraie(c) : c, point, f }; services.push(s); return { retire() { const i = services.indexOf(s); if (i >= 0) services.splice(i, 1); } }; },
     gens: (c) => peuple.gens(vraie(c)), peuple: (c, o) => peuple.regle(vraie(c), o, courant && etat.get(courant)), ferme(c, texte = 'Fermé') { c = vraie(c); if (c) fermes.set(c, texte); }, ouvre(c) { fermes.delete(vraie(c)); },
+    /** tient fermée une porte intérieure (texte montré), ou la libère (texte = null) */
+    verrouille(c, nom, texte = 'Fermé à clé') { const k = vraie(c) + ':' + nom; if (texte) verrous.set(k, texte); else verrous.delete(k); },
     lumiere(c, oui) { const e = lieuE(c); if (!e) return; e.courant = oui !== false; if (courant === e.cle) allume(e, .15); }, alarme,
     objet: (c, nom) => lieuE(c)?.dessin?.mobiles?.get(nom) || null,
-    async anime(c, nom, geste = 'ouvre') { const e = lieuE(c); if (!e) return false; const casse = /arrache|casse|ouvre/.test(geste); e.salle.ote(nom, casse); const m = e.dessin?.anime?.(nom, geste); if (m?.then) await m; return true; },
+    async anime(c, nom, geste = 'ouvre') { const e = lieuE(c); if (!e) return false; const casse = /arrache|casse|ouvre|tombe/.test(geste); e.salle.ote(nom, casse); const m = e.dessin?.anime?.(nom, geste); if (m?.then) await m; return true; },
     /** position monde d'un point du repère local du lieu, et cadrages de photo */
     monde: (c, p) => lieuE(c).F.monde(p[0], p[1], p[2]), cadrages: (c) => { const e = lieuE(c); if (!e) return null; if (e.plan.cadrages) return e.plan.cadrages; const s = e.plan.sols[0], h = Math.min(1.7, e.plan.H * .55); return { 0: { de: [s[1] - .5, s[2] + .6, s[4] + h], vers: [s[0] + 1, s[3] - 1, s[4] + 1], fov: 72 }, 1: { de: [s[0] + .5, s[3] - .5, s[4] + h], vers: [s[1] - 1, s[2] + 1, s[4] + .9], fov: 72 } }; },
     maj(dt) {
-      peuple.maj(dt, courant && etat.get(courant)); if ((t -= dt) > 0) return; t = .5; if (courant) { const e = etat.get(courant); if (affiche && (!jeu.R.dedans || e.dessin?.regle)) allume(e, .5); if (!e.salle.dans(J.x, J.z, J.y) && !enCours && !jeu.libre) { const v = pt(courant, 'dedans'); if (Math.hypot(J.x - v.x, J.z - v.z) > 60) { range(); bus.emet('quitte', { interieur: e.cle, genre: e.l.genre, par: 'tp' }); } else place(v); } return; }
+      peuple.maj(dt, courant && etat.get(courant)); if (courant) etat.get(courant).dessin?.maj?.(dt, (nom) => chute(etat.get(courant), nom)); if ((t -= dt) > 0) return; t = .5; if (courant) { const e = etat.get(courant); if (affiche && (!jeu.R.dedans || e.dessin?.regle)) allume(e, .5); if (!e.salle.dans(J.x, J.z, J.y) && !enCours && !jeu.libre) { const v = pt(courant, 'dedans'); if (Math.hypot(J.x - v.x, J.z - v.z) > 60) { range(); bus.emet('quitte', { interieur: e.cle, genre: e.l.genre, par: 'tp' }); } else place(v); } return; }
       for (const l of L) { const d = Math.hypot(l.x - J.x, l.z - J.z), e = etat.get(l.cle); if (d < 55 && index[l.cle] && !e?.dessin && !e?.attend) { prepare(l.cle); break; } if (d > 140 && e?.dessin && jeu.temps - (e.vu || 0) > 20) libere(e); }
     },
     sauve: () => ({ courant, fermes: [...fermes] }), charge(o) { for (const [c, x] of o.fermes || []) fermes.set(c, x); if (o.courant && par.has(o.courant)) bus.on('pret', () => entre(o.courant, { fondu: false })); },

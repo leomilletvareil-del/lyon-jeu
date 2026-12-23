@@ -1,0 +1,51 @@
+@ c6 « La tournée » — Contrat à répétition, après la banque. Refaire la tournée du père : quatre enveloppes, quatre portes, à pied, sans se presser. Les gens disent bonsoir.
+
+== depart_zef | Chez Mado. Quatre enveloppes sur le comptoir.
+1 mado : Tiens. C'est les petits commerçants. Y ont demandé si ça continuait.
+2 zef : Quoi, qui continue ?
+3 mado : Quelqu'un qui passe. À pied, sans courir. Lui, y courait jamais.
+4 zef : Je cours pas, moi.
+5 mado : Zef.
+
+== depart_fine | Chez Mado. Quatre enveloppes sur le comptoir.
+6 mado : Vous n'êtes pas obligée, mademoiselle.
+7 fine : Combien de portes ?
+8 mado : Quatre. À pied. Il disait qu'une enveloppe, ça se porte comme une soupe.
+
+== salut [variantes] | On croise quelqu'un, le soir.
+9 passante : Bonsoir. On savait qu'y aurait quelqu'un.
+10 passant : Tiens. Vous marchez comme lui. Pas de visage : de pas.
+11 passante : Y sifflait, l'autre. Vous sifflez pas ?
+12 passant : Bonsoir, monsieur Lucien… Ah. Pardon.
+13 passante : Vous voulez pas entrer cinq minutes ? Lui non plus, il entrait pas.
+14 passant : Il me devait trois euros. Laissez. C'est moi qui les lui devais.
+
+== porte [variantes] | Une voix, derrière la porte.
+15 passante~Derrière la porte : C'est qui ?
+16 passant~Derrière la porte : Glissez. Merci. Bien le bonsoir à votre père. …Oh, pardon.
+17 passante~Derrière la porte : Vous êtes en avance de quatre minutes. Il aurait attendu en bas.
+18 passant~Derrière la porte : Attendez ! J'ai quelque chose pour vous. C'est des noix.
+19 passante~Derrière la porte : Vous recomptez pas ? Non. C'est bien.
+
+== presse [variantes] | On court. Ça se remarque.
+20 passant : Y a le feu ?
+21 passante : Il est poursuivi, celui-là ?
+22 passant : L'autre, y courait jamais.
+
+== retour_zef | Chez Mado, plus tard. Elle pose une assiette.
+23 mado : T'as mis combien ?
+24 zef : Vingt-deux minutes.
+25 mado : Lui, y disait une heure.
+26 mado (elle essuie un verre déjà propre) : Y devait s'arrêter quelque part.
+
+== retour_fine | Chez Mado, plus tard. Elle pose une assiette.
+27 mado : Mangez.
+28 fine : Quelqu'un m'a donné des noix.
+29 mado (elle regarde les noix) : Madame Roussel. Dix-neuf ans qu'elle lui en donnait. Il aimait pas les noix. Il lui a jamais dit.
+30 fine (elle en ouvre une) : …Moi non plus.
+
+== echec_vu [variantes] | Tout le quartier s'est retourné.
+31 mado : Laisse. Tu y retourneras demain. En marchant.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+32 basile : Quatre enveloppes, quatre portes. Le quartier a dormi.

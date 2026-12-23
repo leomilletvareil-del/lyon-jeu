@@ -37,3 +37,7 @@ Lu : REPRISE, CONTRAT, CONTRAT2, VISION, équipes gens / véhicules / lumière /
 - **Armuriers : 16 vérifications** (`essais/armurerie.mjs`). Corrigé : seul un des quatre servait (« armurerie » est un surnom de la quincaillerie).
 - Les 22 armes et 5 accessoires ont tous un modèle dans le jeu (3,1 Mo) ; 14 sont encore sans masque cuit (`tout.sh`, en file).
 - Vues ajoutées au tour permanent : `arme_tir`, `arme_impacts`, `arme_fusillade`, `arme_tir_nuit`, `arme_vitrine`, `arme_explosion`, `arme_police`.
+### 23 décembre, 16 h (reprise à 15 h 15)
+- **Photos de contrôle dans une page légère** (`lab/armes_tir.js`, vraies armes, vrais corps, vrais effets, sans la ville : 1 minute) : flammes de jour excellentes, impacts par matière, vitre qui s'étoile puis s'effondre, fusillade de jour et de nuit, mains sur les six armes. Corrigé d'après elles : éclair de nuit trois fois plus faible, poussière d'explosion en double retirée, feu plus dense.
+- **Riposte** : dispersion revue (premier contact imprécis, puis réglage), tirs à l'aveugle seulement si la balle peut arriver près de la cible ; un joueur immobile à découvert à trois étoiles reçoit 9 points par seconde (12 s de vie en normal, 24 en doux, 6 en dur). `essais/silhouette.mjs` : le corps du joueur se touche partout (0,44 à 0,67 m², centré à 2 cm près).
+- **Ferme GitHub** : `tools/armes/essais/ferme.sh [scenes|ecrans|tout|vues]` envoie mes douze scènes et les écrans (viseur, roue, armurerie, établi, lunette) dans le vrai jeu -> `shots/ferme_armes/`.

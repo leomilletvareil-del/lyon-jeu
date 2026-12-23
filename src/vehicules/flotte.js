@@ -10,8 +10,8 @@ const SEUILS = { haute: [20, 58, 420, 75], moyenne: [12, 38, 300, 45], legere: [
 const _e = new THREE.Euler(0, 0, 0, 'YXZ'), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _m = new THREE.Matrix4(), _f = new THREE.Frustum(), _sp = new THREE.Sphere(), _t = new THREE.Matrix4();
 const hz = (g, k) => { const x = Math.sin(g * 1271.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 /** écrit la ligne fixe d'un véhicule : peinture, identité, gabarit, roues, articulations */
-export function ecritIdentite(reg, l, v) {
-  const f = v.fiche, d = MODELES[v.modele] || {}, T = FIXE; metsPeinture(reg, l, v); let bits = 0; for (const o of v.options) if (OPTIONS[o]) bits += 2 ** OPTIONS[o]; reg.met(l, T.IDENT, v.graine, d.livree || 0, bits, v.usure || 0);
+export function ecritIdentite(reg, l, v, d = MODELES[v.modele] || {}) {
+  const f = v.fiche, T = FIXE; metsPeinture(reg, l, v); let bits = 0; for (const o of v.options) if (OPTIONS[o]) bits += 2 ** OPTIONS[o]; reg.met(l, T.IDENT, v.graine, d.livree || 0, bits, v.usure || 0);
   const j = v.teinteJante; reg.met(l, T.ROUES, f.rouesW || .22, j ? j[0] : -1, j ? j[1] : 0, j ? j[2] : 0); reg.met(l, T.GABARIT, f.largeur, f.hauteur, f.longueur, 0); for (let i = 0; i < 8; i++) { const r = f.roues?.[i]; if (r) reg.met(l, T.ROUE + i, r[0], r[1], r[2], r[3] || f.rayonRoue); else reg.met(l, T.ROUE + i, 0, 0, 0, 0); }
   if (f.deuxRoues) reg.met(l, T.CASSE, 0, 0, 0, 1); if (f.pedalier) reg.met(l, T.ROUE + 6, ...f.pedalier); // « roue » 7 : manivelles, qui tournent avec le développement du vélo
   if (d.toit && f.toit) reg.met(l, T.ROUE + 7, f.toit[0], f.toit[1], f.toit[2], .33);
@@ -23,6 +23,12 @@ export function personnalise(modele, graine, fiche, o = {}) {
   const js = JANTES[d.jantes || 'voiture'] || [], jante = o.jante || (js.length && hz(graine, 3) < .45 ? js[Math.floor(hz(graine, 4) * js.length)] : fiche.style), v = hz(graine, 8);
   return { options: opt, jante, usure: o.usure ?? (d.age ? Math.max(0, hz(graine, 5) * d.age) : v > .93 ? (v - .93) * 6 : 0), salete: o.salete ?? .10 + .60 * hz(graine, 7) ** 2, teinteJante: o.teinteJante || (hz(graine, 9) < .14 ? [.015, .015, .017] : null) };
 }
+/** Ce qu'on dessine à la place d'un modèle pas encore chargé : le plus semblable des modèles présents (même genre, taille proche), à sa place et à sa couleur ; null s'il n'y en a pas, et alors on ne dessine rien du tout (ni ombre, ni feux). */
+export function doublure(charge, v) {
+  const d = MODELES[v.modele] || {}, fiche = charge.constructor.fiche, f = v.fiche; let nom = null, s = .45; if (!f) return null;
+  for (const [k, m] of Object.entries(MODELES)) { if (m.cache || m.livree || m.toit || !m.deuxRoues !== !d.deuxRoues || (m.physique || 'voiture') !== (d.physique || 'voiture') || !charge.pret(m.fichier)) continue; const g = fiche(m.fichier), e = Math.abs(Math.log(g.longueur / f.longueur)) + Math.abs(Math.log(g.hauteur / f.hauteur)); if (e < s) { s = e; nom = k; } }
+  if (!nom) return null; const g = fiche(MODELES[nom].fichier); return { ...personnalise(nom, v.graine, g), id: v.id, l: v.l, modele: nom, graine: v.graine, peinture: v.peinture, fiche: g, mod: charge.pret(MODELES[nom].fichier) };
+}
 export class Flotte {
   constructor(ctx, reg, charge, corps, vitres, mats, effets) {
     this.ctx = ctx; this.reg = reg; this.charge = charge; this.effets = effets; this.v = []; this.libres = []; this.nombre = 0; this.seuils = SEUILS[ctx.niveau] || SEUILS.haute; this.stats = { proches: 0, moyens: 0, lointains: 0, triangles: 0 }; const sc = ctx.scene;
@@ -31,9 +37,12 @@ export class Flotte {
   /** Ajoute un véhicule ; couleur : '#rrggbb' ou { couleur, finition, couleur2, motif }. opts : { graine, salete, options, jante, usure, casse } */
   ajoute(modele, couleur, opts = {}) {
     let d = MODELES[modele]; if (!d) { modele = 'compacte'; d = MODELES.compacte; } const id = this.libres.length ? this.libres.pop() : this.v.length, l = this.reg.prend(), graine = opts.graine ?? ((id * .61803 + .137 + (this.tirages = (this.tirages || 0) + .3819)) % 1), fiche = this.charge.constructor.fiche(d.fichier);
-    const v = (this.v[id] = { id, modele, l, fichier: d.fichier, fiche, graine, ...personnalise(modele, graine, fiche, opts), peinture: finition(teinteDe(d, couleur, graine)), mod: this.charge.pret(d.fichier), vu: false, x: 0, y: -999, z: 0, cap: 0, niv: 2, dist: 0, tan: 0, rou: 0, casse: opts.casse || null, M: new Float32Array(16), D: new Float32Array(16) });
-    if (!v.mod) this.charge.demande(d.fichier, opts.priorite || 0).then((m) => { if (this.v[id] === v) v.mod = m; }, () => {}); if (l >= 0) { ecritIdentite(this.reg, l, v); if (v.casse) { v.casse.lie(v, this.reg); } } v.D[2] = v.salete; this.nombre++; if (d.suite) v.traine = new Traine(this, modele, couleur, v); return id;
+    const v = (this.v[id] = { id, modele, l, fichier: d.fichier, fiche, graine, ...personnalise(modele, graine, fiche, opts), peinture: finition(teinteDe(d, couleur, graine)), mod: this.charge.pret(d.fichier), doublure: null, vu: false, x: 0, y: -999, z: 0, cap: 0, niv: 2, dist: 0, tan: 0, rou: 0, casse: opts.casse || null, M: new Float32Array(16), D: new Float32Array(16) });
+    if (l >= 0) { ecritIdentite(this.reg, l, v); if (v.casse) v.casse.lie(v, this.reg); }
+    if (!v.mod) { v.doublure = doublure(this.charge, v); if (v.doublure && l >= 0) ecritIdentite(this.reg, l, v.doublure, d); this.charge.demande(d.fichier, opts.priorite || 0).then((m) => { if (this.v[id] !== v) return; v.mod = m; if (v.doublure) { v.doublure = null; if (l >= 0) { ecritIdentite(this.reg, l, v); v.casse?.lie(v, this.reg); } } }, () => {}); } v.D[2] = v.salete; this.nombre++; if (d.suite) v.traine = new Traine(this, modele, couleur, v); return id;
   }
+  /** ce véhicule a-t-il une carrosserie à l'écran ? Tant que c'est non, personne ne doit s'asseoir dedans. */
+  dessine(id) { const v = this.v[id]; return !!v && v.l >= 0 && !!(v.mod || v.doublure); }
   /** casse d'un véhicule, créée au premier besoin */
   casse(id) { const v = this.v[id]; if (!v) return null; if (!v.casse) { v.casse = new Casse(v.fiche, v.modele); v.casse.lie(v, this.reg); } return v.casse; }
   pose(id, x, y, z, cap, o) {
@@ -53,18 +62,18 @@ export class Flotte {
     camera.updateMatrixWorld(); _f.setFromProjectionMatrix(_m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), camera.coordinateSystem, camera.reversedDepth); const e = camera.matrixWorld.elements, cx = e[12], cy = e[13], cz = e[14], [s0, s1, s2, so] = this.seuils, nuit = Math.max(meteo.nuit.value, meteo.pluie.value > .3 ? .4 : 0), auto = nuit > .3 ? 2 : 1, ef = this.effets, zoom = 50 / Math.max(12, camera.fov || 50), R = this.reg, P = this.P, bib = this.charge.roues; let n0 = 0, n1 = 0, n2 = 0;
     for (const p of P) p.debut(); this.V.debut(); this.O?.debut();
     for (const v of this.v) {
-      if (!v || !v.vu || !v.mod || v.l < 0) continue; const dx = v.x - cx, dy = v.y - cy, dz = v.z - cz, d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d > s2) continue; const m = v.mod, f = v.fiche, D = v.D, mort = v.casse?.mort; D[4] = mort ? 0 : v.pf === undefined ? (v.conduit ? auto : 0) : 1 + Math.min(2, +v.pf); if (v.casse) v.casse.maj(dt, v); if (f.helico) this.rotors(v, dt);
+      const b = v && (v.doublure || v); if (!v || !v.vu || !b.mod || v.l < 0) continue; const dx = v.x - cx, dy = v.y - cy, dz = v.z - cz, d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d > s2) continue; const m = b.mod, f = b.fiche, D = v.D, mort = v.casse?.mort; D[4] = mort ? 0 : v.pf === undefined ? (v.conduit ? auto : 0) : 1 + Math.min(2, +v.pf); if (v.casse) v.casse.maj(dt, v); if (f.helico) this.rotors(v, dt);
       R.M.set(v.M, v.l * 16); R.D.set(D, v.l * 16); if (this.O && d < so) this.O.met(d < 20 + f.longueur ? m.L1 : m.L2, v.l);
       _sp.center.set(v.x, v.y + f.hauteur / 2, v.z); _sp.radius = m.rayon; if (!_f.intersectsSphere(_sp)) continue; const q = d / zoom - f.longueur * .35, h = v.niv === 0 ? 1.12 : 1, h1 = v.niv <= 1 ? 1.1 : 1, n = q < s0 * h ? 0 : q < s1 * h1 ? 1 : 2; v.niv = n;
-      if (n === 0) { n0++; P[0].met(m.L0, v.l); if (f.style) this.roues(P[0], v, bib); this.toit(P[0], v); this.V.met(m.V0, v.l); } else if (n === 1) { n1++; P[1].met(m.L1, v.l); this.toit(P[1], v); } else { n2++; P[2].met(m.L2, v.l); }
+      if (n === 0) { n0++; P[0].met(m.L0, v.l); if (f.style) this.roues(P[0], b, bib); this.toit(P[0], v); this.V.met(m.V0, v.l); } else if (n === 1) { n1++; P[1].met(m.L1, v.l); this.toit(P[1], v); } else { n2++; P[2].met(m.L2, v.l); }
       if (d < 130) ef.poseOmbre(v.x, v.y, v.z, v.cap, f.longueur, f.largeur * (f.deuxRoues ? .8 : .93), v.tan, v.rou);
-      if (!mort && (D[4] > 1.5 && nuit > .2 || D[5] || D[7] > 1.5)) this.eclaire(v, d, nuit);
+      if (!mort && (D[4] > 1.5 && nuit > .2 || D[5] || D[7] > 1.5)) this.eclaire(v, d, nuit, m.lampes);
     }
     for (const x of this.debris) x.dessine(this, cx, cy, cz, dt); for (const p of P) p.fin(); this.V.fin(); this.O?.fin(); this.stats = { proches: n0, moyens: n1, lointains: n2, triangles: P[0].tri + P[1].tri + P[2].tri + this.V.tri };
   }
-  eclaire(v, d, nuit) {
-    const s = Math.sin(v.cap), c = Math.cos(v.cap), ef = this.effets, l = v.mod.lampes, D = v.D, k = v.casse?.feux || 0, h = (p, t, r, g, b, sens, f) => { const [x, y, z] = p; ef.poseHalo(v.x + c * x + s * z, v.y + y + z * v.tan, v.z - s * x + c * z, t, r, g, b, s * sens, c * sens, f); }, ok = (p, i) => !(k & (1 << (i + (p[0] > 0 ? 0 : 1)))); if (!l) return;
-    if (D[4] > 1.5 && nuit > .2) { if (d < 260) for (const p of l.av) if (ok(p, 0)) h(p, 1.5, 1, .94, .82, 1, 2.6 * nuit); if (d < 160) for (const p of l.ar) if (ok(p, 2)) h(p, .8, 1, .05, .02, -1, .7 * nuit); if (d < 90 && (k & 3) !== 3) ef.poseSol(v.x + s * l.zav, v.y + l.zav * v.tan, v.z + c * l.zav, v.cap, v.tan, v.rou, nuit); }
+  eclaire(v, d, nuit, l) {
+    const s = Math.sin(v.cap), c = Math.cos(v.cap), ef = this.effets, D = v.D, k = v.casse?.feux || 0, h = (p, t, r, g, b, sens, f) => { const [x, y, z] = p; ef.poseHalo(v.x + c * x + s * z, v.y + y + z * v.tan, v.z - s * x + c * z, t, r, g, b, s * sens, c * sens, f); }, ok = (p, i) => !(k & (1 << (i + (p[0] > 0 ? 0 : 1)))); if (!l) return;
+    if (D[4] > 1.5 && nuit > .2) { if (d < 260) for (const p of l.av) if (ok(p, 0)) h(p, 1.5, 1, .94, .82, 1, 2.6 * nuit); if (d < 160) for (const p of l.ar) if (ok(p, 2)) h(p, .8, 1, .05, .02, -1, .7 * nuit); if (d < 90 && (k & 3) !== 3 && !this.ctx.R?.phares?.proches.has(v.id)) ef.poseSol(v.x + s * l.zav, v.y + l.zav * v.tan, v.z + c * l.zav, v.cap, v.tan, v.rou, nuit); }
     if (D[5] && d < 160) for (const p of l.ar) if (ok(p, 2)) h(p, 1.0, 1, .04, .02, -1, .5 + 1.4 * nuit);
   }
   dispose() { for (const p of this.P) p.dispose(); this.V.dispose(); this.O?.dispose(); }

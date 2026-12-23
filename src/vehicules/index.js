@@ -12,20 +12,21 @@ import { Foyers } from './foyers.js';
 import { touche } from './parties.js';
 import { MODELES, PEINTURES, peintureAuHasard, tireVehicule, reglesConnus } from './catalogue.js';
 export { MODELES, PEINTURES, peintureAuHasard };
-const PREMIERS = ['compacte', 'citadine', 'berline', 'suv', 'utilitaire'];   // toujours là dès l'écran titre ; le reste arrive quand on le croise
+// toujours là dès l'écran titre, deux-roues compris ; le reste arrive un par un, à mesure que la rue en tire. MAX_MODELES : modèles gardés en mémoire pour la rue
+const PREMIERS = { legere: ['compacte', 'citadine', 'berline', 'utilitaire', 'scooter', 'velo'], haute: ['compacte', 'citadine', 'berline', 'suv', 'utilitaire', 'break', 'scooter', 'velo'] }, MAX_MODELES = { legere: 10, moyenne: 20 };
 export async function creer(ctx) {
-  reglesConnus((f) => !!FICHES[f]);
   const haute = ctx.niveau === 'haute' || ctx.niveau === undefined, legere = ctx.niveau === 'legere', reg = new Registre(), corps = new Reserve(180000, 620000), vitres = new Reserve(9000, 30000), charge = new Chargeur(ctx, corps, vitres);
+  let file = Promise.resolve(); const max = MAX_MODELES[ctx.niveau] || 99, voulus = new Set(); reglesConnus((f) => !!FICHES[f], (f) => !!charge.pret(f), (f) => { if (voulus.has(f) || charge.M.size >= max) return; voulus.add(f); file = file.then(() => charge.demande(f, 0)).catch(() => { voulus.delete(f); }); });
   const mats = { vernis: matiereCorps(ctx, reg, { simple: !haute, rue: haute }), simple: matiereCorps(ctx, reg, { simple: true, rue: haute }), loin: matiereCorps(ctx, reg, { simple: true, loin: true }), vitre: matiereVitre(ctx, reg, { rue: haute }), vitreJoueur: null, joueur: null }; mats.joueur = matiereCorps(ctx, reg, { simple: legere, rue: !legere, ecran: haute }); mats.vitreJoueur = legere ? mats.vitre : matiereVitre(ctx, reg, { rue: true });
-  await charge.communs(); await Promise.all(PREMIERS.filter((n) => FICHES[n]).map((n) => charge.demande(n, 2).catch(() => null)));
+  await charge.communs(); await Promise.all((PREMIERS[legere ? 'legere' : 'haute']).filter((n) => FICHES[n]).map((n) => charge.demande(n, 2).catch(() => null)));
   const effets = new Effets(ctx.scene), flotte = new Flotte(ctx, reg, charge, corps, vitres, mats, effets), debris = new Debris(flotte, ctx.monde, haute ? 18 : legere ? 4 : 10), foyers = new Foyers(ctx), joueurs = new Set(), modeles = {};
   // dimensions de tous les modèles, chargés ou non ; seules les voitures courantes sont énumérées
   for (const [k, m] of Object.entries(MODELES)) { const f = FICHES[m.fichier]; if (!f) continue; const { longueur, largeur, hauteur, empattement, voie, rayonRoue, roues, conducteur, passager, places, tri } = f; Object.defineProperty(modeles, k, { enumerable: ['courant', 'taxi', 'police', 'transport', 'deux_roues'].includes(m.usage) && !m.cache, value: { longueur, largeur, hauteur, empattement, voie, rayonRoue, roues, conducteur, passager, places, triangles: tri, jouable: !!m.jouable, titre: m.titre || k, deuxRoues: !!m.deuxRoues, usage: m.usage, physique: m.physique || 'voiture' } }); }
   const porteur = (x) => (typeof x === 'number' ? flotte.v[x] : x), pos = new THREE.Vector3();
   const V = {
-    modeles, charge, quand: null,
+    modeles, charge, registre: reg, quand: null,
     joueur(modele = 'compacte', couleur, o) { const j = new Joueur(ctx, flotte, mats, effets); j.charge(modele, couleur, o); joueurs.add(j); const fin = j.dispose.bind(j); j.dispose = () => { joueurs.delete(j); fin(); }; j.change = (m, c, q) => j.charge(m, c, q); return j; },
-    flotte: { ajoute: (m, c, o) => flotte.ajoute(m, c, o), pose: (id, x, y, z, cap, o) => flotte.pose(id, x, y, z, cap, o), retire: (id) => flotte.retire(id), get stats() { return flotte.stats; }, get nombre() { return flotte.nombre; } },
+    flotte: { ajoute: (m, c, o) => flotte.ajoute(m, c, o), pose: (id, x, y, z, cap, o) => flotte.pose(id, x, y, z, cap, o), retire: (id) => flotte.retire(id), /** a-t-il une carrosserie à l'écran ? sinon, ni conducteur ni passager */ dessine: (id) => flotte.dessine(id), get stats() { return flotte.stats; }, get nombre() { return flotte.nombre; } },
     /** état de casse d'un véhicule de la flotte (créé au premier appel) */ casse: (id) => (typeof id === 'number' ? flotte.casse(id) : id?.casse),
     /** ce qui rend ce véhicule unique : à redonner à joueur() ou à flotte.ajoute() */ identite(x) { const v = porteur(x); return v ? { graine: v.graine, options: [...v.options], jante: v.jante, usure: v.usure, salete: v.salete, teinteJante: v.teinteJante } : {}; },
     /** ce que touche un tir : voir parties.js */ parties(x, o, d, tmax = 1e3, occupants = null) { const v = porteur(x); if (!v?.mod?.pret) return null; let q = v; if (v.groupe) { const g = v.groupe; q = { x: g.position.x, y: g.position.y, z: g.position.z, cap: g.rotation.y, tan: -g.rotation.x - (v.fiche.deuxRoues ? v.caisse.rotation.x : 0), rou: g.rotation.z + (v.fiche.deuxRoues ? v.caisse.rotation.z : 0) }; } return touche(v.fiche, v.mod.coque, v.casse, q, o, d, tmax, occupants); },

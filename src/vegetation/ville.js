@@ -18,6 +18,7 @@ export async function creerVille(ctx) {
   const choisit = (f, h, r, u) => { const l = parFam[f] || parFam[3]; let b = l[0], bd = 1e9; for (const i of l) { const m = M[i], d = Math.abs(Math.log((r / h) / (m.r / m.h))) + 0.25 * Math.abs(Math.log(h / m.h)) + 0.18 * ((u * 7 + i * 3.7) % 1); if (d < bd) { bd = d; b = i; } } return b; };
   // ---------- matières ----------
   const LUEUR = /* glsl */`
+    reflectedLight.indirectSpecular *= .22; reflectedLight.directSpecular *= .35; // une feuille ne renvoie pas le ciel comme une vitre
     #if NUM_DIR_LIGHTS > 0
     { vec3 vw = normalize( vLyM - cameraPosition ); float dos = pow( clamp( dot( vw, lySoleilDir ), 0., 1. ), 4. ), env = clamp( .5 - .5 * dot( normalize( vNormal * mat3( viewMatrix ) ), lySoleilDir ), 0., 1. ); // le soleil traverse les feuilles
       reflectedLight.directDiffuse += directionalLights[ 0 ].color * lyJour * diffuseColor.rgb * vec3( 1.25, 1.35, .38 ) * ( .10 * env + .42 * dos ); }

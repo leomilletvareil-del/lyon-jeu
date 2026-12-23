@@ -16,5 +16,5 @@ export async function essai(jeu, id, n, { recit = {}, choix = [], max = 240, pas
     m.epreuveEssai?.(jeu, t); for (const a of m.acteurs) if (!['civil', 'joueur', 'police'].includes(a.camp) && !a.entite.invincible && !a.vehicule && !a.entite.mort && t - (a.tE || 0) > 0.6) { a.tE = t; jeu.entites.frappe(a.entite, { type: 'balle', degats: 40, partie: 'torse', de: J.entite, dx: 1, dy: 0, dz: 0, force: 1 }); }
     pas(); t += DT; if (i++ % 6 === 0) await att();
   }
-  fin(); Object.assign(ui, garde); jeu.cycle = cycle; if (vue) { for (let q = 0; q < 22; q++) { jeu.dialogues.t = Math.max(jeu.dialogues.t, 5); if (jeu.sceneActive) jeu.sceneActive.duree = 20; pas(); if (q % 5 === 0) await att(); } } return { ok: vue, ligne: P.m?.ligne || null, t };
+  fin(); Object.assign(ui, garde); jeu.cycle = cycle; if (vue) { try { await jeu.force?.(J); } catch { /* sans chargement */ } for (let q = 0; q < 22; q++) { jeu.dialogues.t = Math.max(jeu.dialogues.t, 5); if (jeu.sceneActive) jeu.sceneActive.duree = 20; pas(); if (q % 5 === 0) await att(); } } return { ok: vue, ligne: P.m?.ligne || null, t };
 }

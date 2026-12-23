@@ -14,7 +14,7 @@ const AGES = new Set(['business-male-07', 'female-adult-13']);              // p
 export class Foule {
   constructor(ctx, figures, graine = 7) {
     this.ctx = ctx; this.F = figures; this.gens = []; this.actif = false; this.densite = 1; this.r = alea(graine); this.max = EFFECTIF[ctx.niveau] || 60; this.portee = Math.min(figures.N.dLoin, 125); this.grille = new Map(); this.vehicules = []; this.menace = null; this.peutTraverser = () => true; this.im = 0; this.usage = figures.info.avatars.map(() => 0); this.pluie = 0; this.lots = []; this.ms = 0; this.entites = null; this.promeut = null; this.joueur = null; this.zone = null;
-    const L = figures.info.avatars.map((a, i) => ({ a, i })); for (const { a } of L) if (AGES.has(a.id)) a.age = 1; this.adultes = L.filter(({ a }) => !a.role).map((x) => x.i); this.role = Object.fromEntries(L.filter(({ a }) => a.role).map(({ a, i }) => [a.role, i]));
+    const L = figures.info.avatars.map((a, i) => ({ a, i })); for (const { a } of L) if (AGES.has(a.id)) a.age = 1; this.adultes = L.filter(({ a }) => !a.role).map((x) => x.i); if (figures.logis < L.length) { const n = Math.max(6, figures.logis - 10), H = ['h', 'f'].map((t) => this.adultes.filter((i) => figures.anims.sq[L[i].a.sexe].type === t)), P = []; for (let k = 0; P.length < n && k < 40; k++) for (const l of H) { const i = l[Math.floor((k + 0.5) * l.length / (n / 2))]; if (i !== undefined && P.length < n) P.push(i); } this.adultes = P; } /* téléphone : une douzaine de modèles suffit à la rue */ this.role = Object.fromEntries(L.filter(({ a }) => a.role).map(({ a, i }) => [a.role, i]));
   }
   /** graphe : { noeuds:[[x,z]…], aretes:[{a,b,points,largeur,type}] } ; attente : [{x,z,cap,type,y?}] ; densite 0..1.5 ;
    *  peutTraverser(arete) -> bool ; menace(x,z) -> null | {x,z,urgence} (direction où fuir) ; vehicules : tableau vivant [{x,z,cap,l,w,vx,vz}] */
@@ -50,7 +50,7 @@ export class Foule {
     return { motif, longueur, manteau: man, echarpe: man && r() < 0.42, bonnet: r() < 0.38, sacados: s < 0.24, sac: s >= 0.24 && s < 0.5, couleurs: c };
   }
   met(av, x, z, cap) {
-    const a = this.F.info.avatars[av], f = this.F.cree({ avatar: av, echelle: 0.945 + this.r() * 0.10, habits: this.tenue(av) }); if (!f) return null; this.usage[av]++;
+    const a = this.F.info.avatars[av], f = this.F.cree({ avatar: av, echelle: 0.945 + this.r() * 0.10, habits: this.tenue(av) }); if (!f) return null; this.usage[f.av]++;
     const p = { f, x, z, y: 0, cap, v: 0, but: 1.2, etat: 'marche', q: null, sens: 1, s: 0, lat: 0, dev: 0, groupe: null, t: 0, style: this.choix(MARCHES), alt: this.r() < 0.5, k: this.r(), fuite: null, humeur: 0, pg: (this.r() * 8) | 0 }; p.y = this.ctx.monde.hAt(x, z) || 0; const c = this.F.anims.clip(p.style, f.sq); p.but = c.vitesse * f.ech * f.sq.ratio * (0.96 + this.r() * 0.12) * (f.inf.age ? 0.8 : 1); this.gens.push(p); if (this.entites) p.entite = this.entites.ajoute(entitePassant(p, this.F, this)); this.place(p, 0); return p;
   }
   /** branche la foule au jeu : chaque passant devient une cible ; promeut(p) -> acteur */

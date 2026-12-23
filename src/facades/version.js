@@ -1,1 +1,1 @@
-export const VERSION = '1223-153431';   // écrit par publie.sh
+export const VERSION = '1223-155330';   // écrit par publie.sh

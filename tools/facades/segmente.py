@@ -16,5 +16,5 @@ def comprime(p): q = np.clip(p * 255 + .5, 0, 255).astype(np.uint8); return q.sh
 def central(f): return -1280 <= f['o'][0] < 1280 and -2176 <= f['o'][1] < 896
 def finesse(f):
     """pixels par mètre donnés au réseau : le centre au plus fin, ailleurs l'architecture est plus simple et plus grande"""
-    grand_ = f['L'] * (f['v1'] - f['v0']) > 320; return (21 if grand_ else 24) - (0 if central(f) else 3) if f['cl'] == 'rue' else 18 if central(f) else 16
+    grand_ = f['L'] * (f['v1'] - f['v0']) > 320; plein = central(f) or bool(os.environ.get('FERME')); return (21 if grand_ else 24) - (0 if plein else 3) if f['cl'] == 'rue' else 18 if plein else 16      # sur la ferme, tout au plus fin
 def garde(b, e): t = f'{D}{b["id"]}.tmp'; pickle.dump(e, open(t, 'wb'), protocol=4); os.replace(t, t[:-4] + '.pkl')

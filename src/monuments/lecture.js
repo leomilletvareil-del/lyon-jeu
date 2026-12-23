@@ -2,6 +2,7 @@
 //   litGLB(tampon) -> { mailles: [{ nom, attributs: { position: { t, n, norme } … }, indices, matrice: [sx, tx, ty, tz] }], image: Blob | null }
 //   reductions + bc1 : image -> niveaux compressés prêts pour la carte graphique
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { etc1 } from '../coeur/etc.js';
 const TYPES = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }, COMP = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
 const NOMS = { POSITION: 'position', NORMAL: 'normal', TEXCOORD_0: 'uv', COLOR_0: 'color', _INFO: '_info' };
 
@@ -23,11 +24,11 @@ export async function litGLB(buf) {
   return { mailles, image };
 }
 
-/** image (Blob) -> { cote, L: [niveaux] } ; bc1 = false : RGBA. cote : réduit l'image si elle est plus grande */
+/** image (Blob) -> { cote, L: [niveaux] } ; bc = 's3tc' (ou vrai) : BC1, 'etc' : ETC1, sinon RGBA. cote : réduit l'image si elle est plus grande */
 export async function litImage(blob, { max = 4096, bc = true, niveaux = 0 } = {}) {
   const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), N = Math.min(im.width, max), c = new OffscreenCanvas(N, N), g = c.getContext('2d', { willReadFrequently: true });
   g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, N, N); im.close(); let d = g.getImageData(0, 0, N, N).data, w = N; const L = [], fin = niveaux || Math.log2(N) - 1;
-  for (let k = 0; k < fin; k++) { L.push(bc ? bc1(d, w, w) : new Uint8Array(d.buffer.slice(0))); if (w <= 4) break; d = moitie(d, w); w >>= 1; }
+  for (let k = 0; k < fin; k++) { L.push(bc === 'etc' ? etc1(d, w, w) : bc ? bc1(d, w, w) : new Uint8Array(d.buffer.slice(0))); if (w <= 4) break; d = moitie(d, w); w >>= 1; }
   return { cote: N, L };
 }
 function moitie(d, w) { const W = w >> 1, o = new Uint8ClampedArray(W * W * 4); for (let y = 0, k = 0; y < W; y++) for (let x = 0; x < W; x++, k += 4) { const a = (2 * y * w + 2 * x) * 4, b = a + w * 4; o[k] = (d[a] + d[a + 4] + d[b] + d[b + 4] + 2) >> 2; o[k + 1] = (d[a + 1] + d[a + 5] + d[b + 1] + d[b + 5] + 2) >> 2; o[k + 2] = (d[a + 2] + d[a + 6] + d[b + 2] + d[b + 6] + 2) >> 2; o[k + 3] = 255; } return o; }

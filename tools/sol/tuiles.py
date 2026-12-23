@@ -69,7 +69,7 @@ def murs(P, T):
             y, n, _ = deniv(p, q)
             if abs(y[0] - y[1]) > .42: bandes.append(LineString([p, q]).buffer(.17, cap_style='square', join_style=2))
             else: seuls.append((p, q, .28, mesure(p, q), t))
-    f = EQ + 'classes.pkl'; ancien = []
+    f = EQ + 'murs_centre.pkl' if os.path.exists(EQ + 'murs_centre.pkl') else EQ + 'classes.pkl'; ancien = []
     if os.path.exists(f) and 0 <= P['I'] < 5 and 0 <= P['J'] < 6:                 # au centre : parois du modèle de terrain, là où le plan n'a rien
         g = shapely.clip_by_rect(pickle.load(open(f, 'rb'))['murs'], X0 + P['I'] * C - 12, Z0 + P['J'] * C - 12, X0 + P['I'] * C + C + 12, Z0 + P['J'] * C + C + 12); tb = STRtree(bandes) if bandes else None; esc = U(P['marches']).buffer(.6)
         for q in polys(g):
@@ -193,6 +193,10 @@ def dressees(P, T, seuls, x0, z0, niv, V, ctx):
                 if i in haut or ctx['joints'].get((round(c[a, 0] + c[b, 0], 1), round(c[a, 1] + c[b, 1], 1)), 0) > 1: continue
                 ya, yb = min(y[a], c[a, 2]) - .35, min(y[b], c[b, 2]) - .35; L = np.hypot(*(c[b, :2] - c[a, :2]))
                 if L < .02: continue
+                if y[a] > c[a, 2] + .015 or y[b] > c[b, 2] + .015:              # giron plus bas que le sol voisin : la paroi se voit de l'intérieur
+                    ni = np.array([c[b, 1] - c[a, 1], c[a, 0] - c[b, 0]]) / L; ni = ni if ni @ (ce - (c[a, :2] + c[b, :2]) / 2) > 0 else -ni; f = [[c[a, 0], c[a, 2] - .02, c[a, 1]], [c[b, 0], c[b, 2] - .02, c[b, 1]], [c[b, 0], max(y[b], c[b, 2]), c[b, 1]], [c[a, 0], max(y[a], c[a, 2]), c[a, 1]]]; u = [[0, 0], [L, 0], [L, f[2][1] - f[1][1]], [0, f[3][1] - f[0][1]]]
+                    if np.cross(np.subtract(f[1], f[0]), np.subtract(f[3], f[0])) @ [ni[0], 0, ni[1]] < 0: f = [f[1], f[0], f[3], f[2]]; u = [u[1], u[0], u[3], u[2]]
+                    V.quad('bordure', *f, *u, .8)
                 nn = np.array([c[b, 1] - c[a, 1], c[a, 0] - c[b, 0]]) / L; nn = nn if nn @ ((c[a, :2] + c[b, :2]) / 2 - ce) > 0 else -nn; f = [[c[a, 0], ya, c[a, 1]], [c[b, 0], yb, c[b, 1]], [c[b, 0], c[b, 2], c[b, 1]], [c[a, 0], c[a, 2], c[a, 1]]]; u = [[0, 0], [L, 0], [L, c[b, 2] - yb], [0, c[a, 2] - ya]]
                 if np.cross(np.subtract(f[1], f[0]), np.subtract(f[3], f[0])) @ [nn[0], 0, nn[1]] < 0: f = [f[1], f[0], f[3], f[2]]; u = [u[1], u[0], u[3], u[2]]
                 V.quad('bordure', *f, *u, .84)
@@ -455,6 +459,10 @@ def soigne(P, T):
         if seul: ok = abs(ym - hm) < .35                                      # un giron isolé doit être au ras du sol
         else: h = T.h1((c[:, :1] + dx).ravel(), (c[:, 1:2] + dz).ravel()); ok = h.min() - .4 < ym < h.max() + .4 and abs(ym - hm) < 1.3
         (bons.append(q), esc.append(e)) if ok else faux.append(q)
+    if esc:                                                                  # les volées gardent leurs hauteurs de marche ; l'ensemble est ramené en douceur au niveau du relief publié
+        m = np.array([[q.representative_point().x, q.representative_point().y] for q in bons]); y = np.array([np.median(e[0][:, 2]) for e in esc]); de = T.h1(m[:, 0], m[:, 1]) - y; k = cKDTree(m).query_ball_point(m, 9.); D_ = np.zeros(len(m))
+        for i, v in enumerate(k): v = np.array(v); w = np.exp(-((m[v] - m[i]) ** 2).sum(1) / 18.); D_[i] = (w * de[v]).sum() / w.sum()
+        esc = [(np.c_[c[:, :2], c[:, 2] + d], [(i, a_ + d, b_ + d, c_ + d, e_ + d) for i, a_, b_, c_, e_ in ar]) for (c, ar), d in zip(esc, D_)]
     P['marches'], P['escaliers'] = bons, esc; pal = P['palette']
     if faux: pal.append(DEF['dalles']); P['classes'].append(('place', 'dalles', len(pal) - 1, U(faux)))
     pal.append((.20, .27, .24)); k = len(pal) - 1; T.bas = []

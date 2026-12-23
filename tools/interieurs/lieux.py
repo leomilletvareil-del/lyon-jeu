@@ -30,6 +30,8 @@ GENRES = {
     'entrepot': ('Entrepôt', P('rideau quai bureau mezzanine caisse_1 caisse_2 caisse_3 caisse_4 tableau_electrique vehicule_1 vehicule_2 garde_1 garde_2 garde_3 garde_4 couvert_1 couvert_2 couvert_3 couvert_4 couvert_5 couvert_6 couvert_7 couvert_8 sortie_secours')),
     'traboule': ('Traboule', P('porte_a porte_b couloir_a couloir_b cour escalier galerie_1 galerie_2 boites_aux_lettres cachette couvert_1 couvert_2 couvert_3')),
     'cave': ('Cave', P('escalier tonneau_1 tonneau_2 etabli table coffre passage couvert_1 couvert_2 couvert_3')),
+    'decor': ('Décor', P('entree fond')),
+    'spectacle': ('Coulisses', P('coulisses_1 coulisses_2 coulisses_3 coulisses_4')),
     'souterrain': ('Galerie souterraine', P('entree grille_1 grille_2 champi table_1 table_2 porte_fer vanne echelle')),
     'metro': ('Station de métro', P('entree_1 entree_2 portillons guichet distributeur escalier quai_a quai_b banc_a banc_b tunnel_a tunnel_b local_technique couvert_1 couvert_2 couvert_3 couvert_4')),
     'sport': ('Salle de sport', P('accueil employe banc_1 banc_2 barre sac_de_frappe ring_a ring_b ring tapis_1 tapis_2 corde vestiaire sortie_secours')),
@@ -97,6 +99,9 @@ L = [
  ('traboule_tolozan', 'traboule', 'Passage Tolozan', 23, 'Rue Longue', 131.3, -849.0, 0, 0, "De la rue Longue à la rue du Plâtre : trois couloirs, deux cours, l'arrière des cuisines."),
  ('cave', 'cave', 'La cave des Arêtes', 17, 'Rue Juiverie', -378.3, -805.2, -1, 0, "Cave voûtée du Vieux Lyon ; derrière un mur, le départ d'une galerie oubliée."),
  ('galerie', 'souterrain', 'La galerie des Pentes', 28, 'Rue Burdeau', -4.0, -1389.0, -1, 0, "Sous les Pentes, de la cave de la rue Burdeau à la place des Terreaux : soixante mètres de voûte de pierre, deux grilles au plafond, une salle à champignons, une porte de fer, une échelle."),
+ ('carriere', 'decor', 'La carrière', None, 'Quai Pierre Scize', -880.8, -975.8, -1, 0, "Dans le rocher de l'Homme de la Roche, derrière une porte de tôle verte : une salle taillée dans la pierre, et au milieu une rue entière qui n'existe pas, vingt-trois façades debout tenues par des étais."),
+ ('chambre', 'souterrain', 'La chambre du milieu', None, 'Presqu’île', 62.0, -588.0, -2, 0, "Une cave ronde sous la Presqu'île, balayée, habitée ; deux portes opposées, deux couloirs de vingt-cinq mètres."),
+ ('opera', 'spectacle', 'L’Opéra, entrée des artistes', None, 'Rue Joseph Serlin', 300.0, -1089.0, 0, 0, "Les coulisses, le plateau et sa cage de vingt-six mètres, la passerelle des cintres, la salle, la loge 5 et son vestiaire."),
  ('metro_bellecour', 'metro', 'Bellecour', None, 'Bellecour', None, None, -1, 0, "Correspondance sous la place : salle des billets, deux quais, tunnel."),
  ('metro_vieux_lyon', 'metro', 'Vieux Lyon', None, 'Vieux Lyon', None, None, -1, 0, "Station profonde sous la colline, au pied de la cathédrale."),
  ('metro_croix_rousse', 'metro', 'Croix-Rousse', None, 'Croix-Rousse', None, None, -1, 0, "Station du plateau, ligne à crémaillère, quai en pente."),
@@ -104,6 +109,13 @@ L = [
  ('discotheque', 'discotheque', 'La Vorgine', None, 'Quai Victor Augagneur', 631.5, -150.0, 0, 0, "Péniche de 38 m amarrée au bas-port de la rive gauche du Rhône : bar et carré sur le pont, piste dans la cale."),
 ]
 # points en plus, propres à un lieu
+# points d'un lieu unique, à la place de ceux de son genre
+PROPRES = {'carriere': P('entree table chaise_1 chaise_2 chaise_3 fourneau porte_cochere plaque etai_1 etai_2 etai_3 etai_4 couvert_1 couvert_2 couvert_3 couvert_4 couvert_5 couvert_6 passerelle fond'),
+    'chambre': P('entree_a entree_b lit rechaud radio projecteur etagere pateres pantoufles table porte_a porte_b couloir_a couloir_b porte_c porte_d escalier'),
+    'opera': P('entree_artistes coulisses_1 coulisses_2 coulisses_3 coulisses_4 monte_charge foyer cour passerelle_1 passerelle_2 passerelle_3 loge_5 vestiaire cloison saluts')}
+# portes sans façade d'immeuble relevée : x, z, cap, adresse, arrondissement ; cache = on n'y entre que par l'histoire ; porte = ce qu'on voit dehors
+FIXES = {'carriere': dict(x=-880.8, z=-975.8, cap=-2.74, adresse='place de l’Homme de la Roche, quai Pierre-Scize', arr='5e', porte='tole'),
+    'chambre': dict(x=62.0, z=-588.0, cap=0., adresse='sous la Presqu’île', arr='2e', cache=1)}
 PLUS = {'bouchon_mado': P('table_6 table_7 table_8 cadre chambre_froide telephone'), 'quincaillerie': P('tiroirs echelle escalier stand cible_1 cible_2 cible_3'), 'armurerie_beraud': P('escalier stand cible_1 cible_2 cible_3'), 'commissariat': P('miroir chaise_suspect chaise_policier')}
 ALIAS = {'canut_zef': 'planque', 'bouchon': 'bouchon_mado', 'surete': 'commissariat', 'armurerie': 'quincaillerie', 'superette': 'superette_pentes'}
 # traboules : autres sorties (relevé OpenStreetMap), dans l'ordre porte_b, porte_c
@@ -154,7 +166,8 @@ def main():
     for f in json.load(open('/home/claude/raw/officiel/couches/entrees_metro.geojson'))['features']: c = f['geometry']['coordinates']; metro.setdefault(f['properties']['nom'], []).append([round(c[0] - OX, 1), round(-(c[1] - OZ), 1)])
     out = []
     for cle, genre, nom, num, voie, x, z, etage, vite, desc in L:
-        o = dict(cle=cle, genre=genre, nom=nom, etage=etage, desc=desc, points=GENRES[genre][1] + PLUS.get(cle, []))
+        o = dict(cle=cle, genre=genre, nom=nom, etage=etage, desc=desc, points=PROPRES.get(cle) or GENRES[genre][1] + PLUS.get(cle, []))
+        if cle in FIXES: o.update(FIXES[cle]); out.append(o); continue
         if genre == 'metro':
             e = next((v for k, v in metro.items() if k.lower().startswith(voie.lower())), []); o.update(adresse='Station ' + nom, entrees=e, x=e[0][0] if e else 0, z=e[0][1] if e else 0, cap=0); out.append(o)
             if not e: print('station inconnue', voie, [k for k in metro if voie[:5].lower() in k.lower()])

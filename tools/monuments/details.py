@@ -358,6 +358,8 @@ def hotel_de_ville(m):
     s = m.s; n = s.normales(); c = s.centres()
     m.escalier((n[:, 1] > .3) & (n[:, 1] < .97) & (c[:, 1] < 4) & (c[:, 0] < 165) & (s.aires() > .4))
     autres(m, fait, 24, seuil=.6, ferme=.35, simp=.1, amin=.8, w=-.28)
+    def baisse(P): P = P + np.array([-.25, 0, .25]); k = P[:, 1] > 12; P[k, 1] = 12 + (P[k, 1] - 12) * .934; return P        # laser 2023 : base juste, corniches et toits 1 m trop hauts dans la maquette
+    m.redresse.append(baisse)
 
 
 # ===================================================================== musée des Beaux-Arts
@@ -396,7 +398,7 @@ def opera(m):
     v = (c[:, 1] > 23.3) & (n[:, 1] > -.2) & (np.abs(c[:, 1] - 23.2) > .2); plat = (n[:, 1] > .97) & (c[:, 1] < 24.5); s.T[plat] = m.ech['zinc']; s.U[plat] = s.U[plat] % 40 + 4
     voute = v & (s.aires() > .5) & (np.abs(n @ f.n) < .5); s.M[voute & ~plat] = IDM['verre']
     pg = [q for q in m.F if abs(q.az - f.az) < 4 and q.y0 > 22.5 and q.L > 30][0]; pd = [q for q in m.F if abs(q.az - f.az + 180) % 360 < 4 and q.y0 > 22.5 and q.L > 30][0]
-    m.s.M[pg.idx] = IDM['verre']; m.s.M[pd.idx] = IDM['verre']; m.sculpte(pg, [R(pg.union.buffer(.1), .001, mat='verre')])
+    m.s.M[pg.idx] = IDM['verre']; m.s.M[pd.idx] = IDM['verre']; sg = m.sculpte(pg, [R(pg.union.buffer(.1), .001, mat='verre')])
     p = s.P[voute].reshape(-1, 3); x = p @ f.a; y = p[:, 1]; z = p @ f.n; o = np.argsort(x); b = np.linspace(x.min(), x.max(), 25); hau = np.array([y[(x > a - .8) & (x < a + .8)].max() if ((x > a - .8) & (x < a + .8)).any() else np.nan for a in b]); ok = ~np.isnan(hau); hau = np.interp(b, b[ok], hau[ok])
     r = (x.max() - x.min()) / 2; xc = (x.max() + x.min()) / 2; ym = y.max(); y0 = 23.2; t = np.linspace(.02, np.pi - .02, 33); H = ym - y0; k2 = np.cos(t)
     arcp = np.stack([xc + r * k2, y0 + H * np.sin(t) ** .92], 1)
@@ -419,6 +421,13 @@ def opera(m):
             if cs: travees(q, cs); fait.append(q)
         if q.y0 < 4 and q.y1 > 23 and q.L > 1:
             m.corniche(q, 0, q.L, 19.95, .95, .75, bouts=False); m.corniche(q, 0, q.L, 11.35, .5, .3, bandeau, bouts=False); m.corniche(q, 0, q.L, 10.0, .75, .5, bouts=False); m.corniche(q, 0, q.L, 22.95, .3, .2, bandeau, bouts=False)
+    # laser 2023 : la verrière est à sa forme exacte mais 3,40 m plus haut, et plus longue ; statues et corniches ne bougent pas
+    wa, wb = pd.centre @ f.n, pg.centre @ f.n; mur = max(q.centre @ -f.n for q in m.F if q.y0 < 4)
+    def leve(P):
+        w = P @ f.n; k = (P[:, 1] > 23.27) & (w < wb + .25); P = P.copy(); P[k, 1] += 3.4 * np.clip((P[k, 1] - 23.27) / .8, 0, 1); h = (P[:, 1] > 23.1) & (w < wb + .25) & (w > wa - .3); t = np.clip((w[h] - wa) / (wb - wa), 0, 1); P[h] += (t * .45 + (1 - t) * -min(mur + wa + .35, 2.2))[:, None] * f.n; return P
+    for q, S, k in ((pg, m.s, pg.idx), (pg, sg, np.arange(len(sg))), (pd, m.s, pd.idx)):        # photo des pignons étirée régulièrement sur leur nouvelle hauteur
+        g_, t_, A = q.reg[0]; x = q.plan(S.P[k]); v_ = x[..., 1]; x[..., 1] = 23.21 + (v_ + 3.4 * np.clip((v_ - 23.27) / .8, 0, 1) - 23.21) * .841; S.U[k] = np.concatenate([x, np.ones(x.shape[:2] + (1,))], -1) @ A
+    m.redresse.append(leve)
 
 
 # ===================================================================== théâtre des Célestins
@@ -804,6 +813,10 @@ def clocher_charite(m):
     for y, hh, e in ((14.4, .55, .35), (23.3, .6, .5)):
         k = (P[:, 1] > y - 8) & (P[:, 1] < y + .1)
         if k.sum() > 8: ceinture(m, P[k][:, [0, 2]], y, hh, e, tex='pierre', L=0)
+    # laser 2023 : la maquette est écrasée d'un quart ; chaque palier (corniche, dôme, lanterne, croix) retrouve sa hauteur mesurée
+    ym, yv = (-50, -2.3, 14.7, 23.7, 24.5, 26.6, 27.5, 30.5, 31.9, 34.8, 60), (-50, -2.3, 18.5, 31.0, 33.0, 35.0, 35.5, 39.9, 41.2, 45.6, 70.8)
+    def rend_hauteur(P): P = P.copy(); P[:, 1] = np.interp(P[:, 1], ym, yv); return P
+    m.redresse.append(rend_hauteur)
 
 
 def tour_metallique(m):
@@ -827,3 +840,4 @@ def tour_metallique(m):
     m.ajoute(joint(S), 'fer', 'acier', L=0); m.ajoute(joint(S2), 'fer', 'acier', L=0)
     m.uni('feu', (255, 60, 40), 0); m.ajoute(tour([(.35, 0), (.35, .7), (0, .9)], 8).bouge(t=(ce[0], 209.1, ce[1])), 'lumiere', 'feu')
     s.T[s.T < 0] = m.ech['acier']
+    m.redresse.append(lambda P: P + np.array([-1.2, 0, 1.4]))                          # laser 2023 : hauteur juste (209,4 m), axe déplacé d'un mètre et demi

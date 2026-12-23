@@ -20,6 +20,7 @@ class Monument:
         m.ajouts = []
         m.taille = 2048; m.dens_mur, m.dens_toit = 26, 9; m.cible = 205; m.k_eq = .5; m.cell = 512
         m.nuit = dict(bas=(1.0, .72, .42), haut=(1.0, .66, .36), force=1.0)     # couleurs de l'éclairage nocturne
+        m.redresse = []                                                        # corrections mesurées au laser 2023 : fonctions P (n,3) -> P appliquées à tout, une fois le dessin fini
         m._F = None; m.ech = {}; m.mur_auto = None; m.cours = False; m.annexe_mode = 'ordonnance'
 
     # --- bâtiments ordinaires liés mais absents de la maquette soignée ---
@@ -44,6 +45,14 @@ class Monument:
             if k.any():
                 r = q.prend(k); r.ty = q.ty[k]; r.fid = q.fid[k] + 100000; ty = np.concatenate([m.s.ty, r.ty]); fid = np.concatenate([m.s.fid, r.fid])
                 m.s = joint([m.s, r]); m.s.ty, m.s.fid = ty, fid; print('  annexe', b, len(r), 'triangles', round(r.aires().sum()), 'm²')
+
+    def corrige(m):
+        """applique les corrections de forme (exactitude.py, comparaison au laser) à la maquette et aux pièces ajoutées"""
+        L, m.redresse = m.redresse, []
+        for fn in L:
+            for s in (m.s, *m.ajouts):
+                if len(s): s.P = fn(s.P.reshape(-1, 3)).reshape(-1, 3, 3)
+        if L: m._F = None
 
     # --- façades ---
     @property
@@ -202,7 +211,7 @@ class Monument:
     def socle(m, tex=None):
         """prolonge les murs jusqu'au sol du jeu quand la maquette s'arrête au-dessus"""
         from shapely.geometry.polygon import orient
-        hs = relief()
+        m.corrige(); hs = relief()
         S = []
         for f in m.F:
             if f.L < .3: continue
@@ -222,7 +231,7 @@ class Monument:
 
     # --- assemblage ---
     def tout(m):
-        k = m.s.K < 9; b = m.s.prend(k); m.classe(b, m.s.ty[k]); r = joint([b, *m.ajouts])
+        m.corrige(); k = m.s.K < 9; b = m.s.prend(k); m.classe(b, m.s.ty[k]); r = joint([b, *m.ajouts])
         q = r.T < 0
         if q.any():
             if 'defaut' not in m.ech: m.uni('defaut', (196, 188, 172))

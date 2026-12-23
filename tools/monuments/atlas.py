@@ -8,7 +8,8 @@ def ramene(s):
     for t in np.unique(s.T):
         if t < 0: continue
         h, w = pixels(t).shape[:2]; k = s.T == t; u = s.U[k]; d = np.array([w, h], float)
-        lo = u.min(1); hi = u.max(1)
+        lo = u.min(1); hi = u.max(1); bord = (lo > -.04 * d).all(1) & (hi < 1.04 * d).all(1)      # léger débordement au bord de la photo : ramené sur le bord (sinon : morceau pris à l'autre bout, triangle noir)
+        u[bord] = u[bord].clip(0, d); s.U[k] = u; lo = u.min(1); hi = u.max(1)
         hors = (lo < -2).any(1) | (hi > d + 2).any(1)
         if not hors.any(): continue
         v = u[hors]; lo = lo[hors]; hi = hi[hors]

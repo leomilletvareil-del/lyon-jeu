@@ -5,8 +5,8 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'); N = int(s
 B = [float(v) for v in sys.argv[4].split(',')] if len(sys.argv) > 4 else [-1200, 1200, -2100, 820]
 d = json.load(open(R + '/public/ville/reseau.json')); E = []; noms = d['names']
 for e in d['e']:
-    p = [v / 10 for v in e[-1]]; P = list(zip(p[::2], p[1::2])); L = sum(math.dist(a, b) for a, b in zip(P, P[1:]))
-    if L > 30 and all(B[0] < x < B[1] and B[2] < z < B[3] for x, z in P): E.append((L, P, noms[e[4]] if isinstance(e[4], int) and 0 <= e[4] < len(noms) else '', e[2]))
+    p = [v / 10 for v in e[-1]]; P = [(a, -b) for a, b in zip(p[::2], p[1::2])]; L = sum(math.dist(a, b) for a, b in zip(P, P[1:]))
+    if L > 30 and all(B[0] < x < B[1] and B[2] < z < B[3] for x, z in P): E.append((L, P, noms[e[1]], e[0]))
 A = ['apresmidi', 'matin', 'heuredoree', 'apresmidi', 'nuit', 'matin', 'pluie', 'apresmidi']; V = {}
 for i, (L, P, nom, t) in enumerate(random.choices(E, weights=[e[0] for e in E], k=N)):
     s = random.uniform(.2, .8) * L; k = 0

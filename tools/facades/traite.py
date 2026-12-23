@@ -71,18 +71,33 @@ def lignes(f, b, d):
         if haut and max(haut) - min(haut) > .7 * f['L'] and not any(o['y0'] / k < .35 for o in ou): out.append(['corniche', r2(f['v1'] - .4), 0, r2(f['L']), .4, .4])
     return out
 
-def portes_vraies(f, b, lots, L, hr):
-    """portes d'allée au droit des numéros de rue, portes et passages au droit des seuils relevés à 10 cm ; les autres lots leur font place"""
-    se = []; P = []; pris = set()
+def portes_vraies(f, b, lots, L, hr, vu=False):
+    """portes d'allée numérotées, à leur place : entrée relevée (OpenStreetMap), seuil du plan à 10 cm, porte vue sur la photo. Le point « numéro » de la Métropole est au milieu de la façade trois fois sur quatre
+    (mesure de l'équipe DEVANTURES) : là, il ne vaut que confirmé ; sinon la porte va où elle gêne le moins (au bout de la façade, entre deux boutiques), comme dans les immeubles étroits de la Presqu'île."""
+    se = []; P = []; pris = set(); libres = []; E = [u for u, t in f['portes'] if t not in ('shop', 'exit', 'emergency', 'garage', 'service')]; large = b['style'] == 'haussmann' and L > 18 and hr > 3.8; lgd = lambda num: 3.0 if large and al(b['id'] + num) > .6 else 1.45
     for q in sorted(f.get('seuils', []), key=lambda q: q[:2]):
         if not se or q[0] - se[-1][0] > .35: se.append(list(q))      # le même seuil figure parfois dans deux relevés
+    def au_seuil(u, d): return min((k for k in range(len(se)) if k not in pris and abs(se[k][0] - u) < d and .7 < se[k][1] < 4.4), key=lambda k: abs(se[k][0] - u), default=None)
+    def pose_(k, num): pris.add(k); P.append([se[k][0], min(max(se[k][1], 1.1), 4.2), se[k][2], num])
     for u, num in sorted(f.get('nums', [])):
-        k = min((k for k in range(len(se)) if k not in pris), key=lambda k: abs(se[k][0] - u), default=None); k = k if k is not None and abs(se[k][0] - u) < max(1.6, se[k][1] / 2 + .6) else None
-        if any(abs(u - q[0]) < 1.1 for q in P):                     # 12 et 12 bis sur la même porte
-            q = min(P, key=lambda q: abs(u - q[0])); q[3] = q[3] or num; continue
-        if k is None: P.append([u, 3.0 if b['style'] == 'haussmann' and L > 18 and hr > 3.8 and al(b['id'] + num) > .6 else 1.45, None, num])
-        else: pris.add(k); P.append([se[k][0], min(max(se[k][1], 1.1), 4.2), se[k][2], num])
-    bout = [l for l in lots if l['t'] == 'boutique']
+        milieu = abs(u / L - .5) < .12
+        if not milieu and any(abs(u - q[0]) < 1.1 for q in P): q = min(P, key=lambda q: abs(u - q[0])); q[3] = q[3] or num; continue      # 12 et 12 bis sur la même porte
+        e = min((e for e in E if abs(e - u) < (L / 2 if milieu else 3) and not any(abs(e - q[0]) < 1.1 for q in P)), key=lambda e: abs(e - u), default=None); k = au_seuil(e, 1.2) if e is not None else au_seuil(u, .6 if milieu else 1.4)
+        if k is not None: pose_(k, num)
+        elif e is not None: P.append([e, lgd(num), None, num])
+        elif not milieu: P.append([u, lgd(num), None, num])
+        else: libres.append(num)
+    bout = [l for l in lots if l['t'] == 'boutique']; com = [q['u'] for q in f['boutiques']]
+    for num in libres:
+        lg = lgd(num); C = [((l['u0'] + l['u1']) / 2, l['u1'] - l['u0'], None, -1.6 if vu else -.2) for l in lots if l['t'] in ('porte', 'cochere') and l['u1'] - l['u0'] < 3.4]; C += [(se[k][0], min(max(se[k][1], 1.1), 4.2), k, -1.1) for k in range(len(se)) if k not in pris and .75 < se[k][1] < 3.4]
+        g = al(b['id'] + 'cote'); vaste = L > 13 or b['style'] == 'haussmann' and L > 11; C += [(.12 + lg / 2, lg, None, (.5 if vaste else 0) + .25 * g), (L - .12 - lg / 2, lg, None, (.5 if vaste else 0) + .25 * (1 - g)), (L / 2, lg, None, .1 if vaste else .55)] + [((u + v) / 2, lg, None, .35) for u, v in zip(sorted(com), sorted(com)[1:])]
+        def gene(c):
+            u, w, k, m = c; a, z = u - w / 2, u + w / 2
+            if a < -.05 or z > L + .05 or any(min(z, q[0] + q[1] / 2) - max(a, q[0] - q[1] / 2) > -.3 for q in P): return 99.
+            return m + 1.4 * sum(a - .15 < x < z + .15 for x in com) + (1.3 * sum(l['u0'] + .6 < a and z < l['u1'] - .6 for l in bout) if vu else 0)
+        u, w, k, _ = min(C, key=gene)
+        if k is not None: pose_(k, num)
+        else: P.append([u, w, None, num])
     for k, (u, w, y) in enumerate(se):                             # seuil sans numéro : porte de la boutique, sinon passage, garage ou porte de service
         if k in pris or any(abs(u - q[0]) < (w + q[1]) / 2 + .1 for q in P): continue
         l = next((l for l in bout if l['u0'] - .3 < u < l['u1'] + .3), None)
@@ -95,7 +110,7 @@ def portes_vraies(f, b, lots, L, hr):
         for l in lots:
             c = min(l['u1'], z) - max(l['u0'], a)
             if c <= .05: out.append(l); continue
-            if l['t'] in ('porte', 'cochere', 'garage') and l.get('num') is None and c > .3 * (l['u1'] - l['u0']): continue          # la même porte, vue sur la photo
+            if l['t'] in ('porte', 'cochere', 'garage') and l.get('num') is None and c > .3 * (l['u1'] - l['u0']): neuf.update({'te': l['te']} if l.get('te') else {}); continue          # la même porte, vue sur la photo
             g, d = dict(l, u1=r2(a - .25)), dict(l, u0=r2(z + .25)); m = 1.3 if l['t'] == 'boutique' else .8; q = [t for t in (g, d) if t['u1'] - t['u0'] > m]
             if len(q) == 2 and l['t'] == 'boutique': min(q, key=lambda t: t['u1'] - t['u0']).pop('nom', None)
             for t in q: t['pt'] = [v for v in t.get('pt', []) if v[0] >= t['u0'] - .2 and v[1] <= t['u1'] + .2]; t['pt'] or t.pop('pt')
@@ -159,7 +174,7 @@ def rez(f, b, d, p, vis, im, ppm, T=None):
         l = dict(u0=r2(s[0]), u1=r2(s[1]), t='boutique' if q is not None else s[2])
         if q is not None: l['_q'] = q; l.update({z_: q[z_] for z_ in ('nom', 'cat', 'cuisine', 'terrasse') if q.get(z_)})
         lots.append(l)
-    lots = portes_vraies(f, b, lots, L, hr)
+    lots = portes_vraies(f, b, lots, L, hr, vu)
     if not any(l['t'] in ('porte', 'cochere') for l in lots) and L > 4.5 and not any(g.get('nums') for g in b['facades']):      # immeuble sans numéro connu : une porte plausible
         ent_ = [e for e in f['portes'] if e[1] not in ('exit', 'emergency', 'service', 'garage')]; lib = [l for l in lots if '_q' not in l and l['t'] != 'mur'] or None; g = al(b['id'] + 'porte')
         if lib:

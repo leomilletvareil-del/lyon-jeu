@@ -18,7 +18,8 @@ function lampes(m) {
   const P = m.position, C = m.aCanal, S = {}; let zav = -9, zar = 9; for (let i = 0; i < m.n; i++) { const c = C[i * 4], x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; if (z > zav) zav = z; if (z < zar) zar = z; if (c !== 1 && c !== 3) continue; const k = c + (x > .12 ? 'g' : x < -.12 ? 'd' : 'c'), s = S[k] ||= [0, 0, 0, 0]; s[0] += x; s[1] += y; s[2] += z; s[3]++; }
   const f = (k) => S[k] && S[k].slice(0, 3).map((q) => q / S[k][3]); return { av: [f('1g'), f('1d'), f('1c')].filter(Boolean), ar: [f('3g'), f('3d'), f('3c')].filter(Boolean), zav, zar };
 }
-const lit = async (buf, garde) => { const g = await chargeGLBTampon(buf), o = {}; g.scene.traverse((m) => { if (m.isMesh && (!garde || garde(m.name))) o[m.name] = tableaux(m); }); return o; };
+const souffle = () => new Promise((ok) => setTimeout(ok, 0)); // rend la main entre deux maillages : un modèle qui arrive en route ne doit pas faire sauter d'image
+const lit = async (buf, garde) => { const g = await chargeGLBTampon(buf), o = {}, l = []; g.scene.traverse((m) => { if (m.isMesh && (!garde || garde(m.name))) l.push(m); }); for (const m of l) { await souffle(); o[m.name] = tableaux(m); } return o; };
 export class Chargeur {
   static fiche(n) { return FICHES[n]; }
   /** corps, vitres : réserves communes de la flotte */

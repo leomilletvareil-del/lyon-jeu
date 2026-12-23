@@ -4,7 +4,7 @@
   fond(…)                  image propre : médiane des prises d'accord, puis la prise la plus nette
   lecture(…)               vitrines, portes, montants, enseignes lues ; mesures par local
 Résultat par façade : { date, vues, unites: [{ u0, u1, t, te, textes, dv }], textes, propre (JPEG) } ; bandeaux en pleine définition (JPEG) à part."""
-import time, collections
+import time, collections, warnings
 from poses import *
 import lecteur
 PB = 40                                                           # px par mètre des bandes de travail (image SD : 25 à 60 px par mètre à cette distance)
@@ -72,16 +72,57 @@ def ajuste(G, M, ref, ppm=PB, cher=.45):
     return [o[0] for o in out], [o[1] for o in out], dec
 def egalise(G, M, ref):
     """même exposition que la bande de référence (gain par canal sur les pixels vus par les deux)"""
-    out = []
+    out, gain = [], []
     for k, g in enumerate(G):
         m = M[k] & M[ref]
-        if k == ref or m.sum() < 400: out.append(g); continue
-        r = np.array([(np.median(G[ref][..., c][m]) + 8) / (np.median(g[..., c][m]) + 8) for c in range(3)]); out.append(np.clip(g * np.clip(r, .5, 2.)[None, None], 0, 255).astype(np.uint8))
-    return out
+        if k == ref or m.sum() < 400: out.append(g); gain.append(np.ones(3)); continue
+        r = np.clip([(np.median(G[ref][..., c][m]) + 8) / (np.median(g[..., c][m]) + 8) for c in range(3)], .5, 2.); gain.append(r); out.append(np.clip(g * r[None, None], 0, 255).astype(np.uint8))
+    return out, gain
 def fond(G, M, ref):
-    """image propre et nombre de prises d'accord par pixel : médiane, puis, là où une prise nette est d'accord avec elle, cette prise"""
-    S = np.stack(G); V = np.stack(M); n = V.sum(0); Z = np.where(V[..., None], S, 0).astype(np.float32); Z[~V] = np.nan
-    with np.errstate(all='ignore'): med = np.nanmedian(Z, 0)
-    med = np.where(np.isfinite(med), med, 0); net = np.stack([cv2.GaussianBlur(np.abs(cv2.Laplacian(cv2.cvtColor(g, cv2.COLOR_BGR2GRAY).astype(np.float32), cv2.CV_32F)), (0, 0), 7) for g in G]); ec = np.stack([cv2.GaussianBlur(np.abs(g.astype(np.float32) - med).max(2), (0, 0), 4) for g in G]); q = net * np.exp(-(ec / 22) ** 2) * V; q[ref] *= 1.25; k = q.argmax(0); k = cv2.medianBlur(k.astype(np.uint8), 31) if len(G) > 1 else k.astype(np.uint8); out = np.zeros_like(G[0]); P = np.zeros(k.shape + (1,), np.float32); acc = np.zeros(k.shape + (3,), np.float32)
-    for j in range(len(G)): p = cv2.GaussianBlur((k == j).astype(np.float32), (0, 0), 5)[..., None] * (V[j][..., None] + 1e-4) * (ec[j][..., None] < 45); acc += p * G[j]; P += p
-    out = np.where(P > 1e-3, acc / np.maximum(P, 1e-3), med); return np.clip(out, 0, 255).astype(np.uint8), n, med.astype(np.uint8)
+    """image propre et nombre de prises d'accord par pixel : médiane des prises"""
+    S = np.stack(G); V = np.stack(M); n = V.sum(0)
+    if len(G) == 1: return G[0], n
+    Z = np.where(V[..., None], S, 0).astype(np.float32); Z[~V] = np.nan
+    with warnings.catch_warnings(): warnings.simplefilter('ignore'); med = np.nanmedian(Z, 0)
+    return np.where(np.isfinite(med), med, 0).astype(np.uint8), n
+def regards(f, V, G, M, med, n, ppm=PB):
+    """quelle prise pour quelle colonne : la plus nette, de face, récente et dégagée, en changeant le moins possible, et de préférence là où les deux prises se ressemblent -> rang par colonne (-1 : rien vu)"""
+    h, l = M[0].shape; a, b = int(.12 * h), int(.92 * h); us = -.4 + (np.arange(l) + .5) / ppm; t1 = max(v['t'] for v in V); C = []; fl = lambda x: cv2.blur(np.float32(x)[None], (2 * ppm // 3 | 1, 1))[0]
+    for v, g, m in zip(V, G, M):
+        val = m[a:b].mean(0); r = (16 if v['dens'] < 20 else 22.75) * 57.3 * v['w'] / ((us - v['uc']) ** 2 + v['w'] ** 2); d = np.where(m[a:b] & (n[a:b] > 2), np.abs(g[a:b].astype(np.float32) - med[a:b]).mean(2), 0).mean(0); C.append(3.2 * (1 - fl(val)) + 1.1 * (1 - np.minimum(r, 90) / 90) + .5 * (1 - math.exp(-(t1 - v['t']) / 31556952)) + np.minimum(fl(d) / 30, 1.) + 60. * (val < .3))
+    C = np.array(C); k = len(V); T = np.zeros((k, l), np.int16); S = C[:, 0].copy(); dif = np.ones((k, k, l)) * 1.
+    for i in range(k):
+        for j in range(i): q = fl(np.abs(G[i][a:b].astype(np.float32) - G[j][a:b]).mean((0, 2))); dif[i, j] = dif[j, i] = np.where((M[i] & M[j])[a:b].mean(0) > .5, q / 9., 4.)
+    for x in range(1, l): Z = S[None] + 3. + 6. * dif[:, :, x]; Z[np.arange(k), np.arange(k)] = S; T[:, x] = Z.argmin(1); S = C[:, x] + Z.min(1)
+    out = np.empty(l, np.int16); j = int(S.argmin())
+    for x in range(l - 1, -1, -1): out[x] = j; j = T[j, x]
+    return np.where(np.stack(M).any(0)[a:b].mean(0) < .3, -1, out)
+def assemble(f, V, G, M, dec, gain, qui, y0, y1, ppm=64, hd=True):
+    """la bande nette : chaque morceau vient d'une seule prise, en pleine définition ; les trous (passants) sont bouchés par les autres prises -> (image, vu)"""
+    l, h = int(round((f['L'] + .8) * ppm)), int(round((y1 - y0) * ppm)); out = np.zeros((h, l, 3), np.uint8); vu = np.zeros((h, l), bool); k = ppm / PB; bords = [0] + (np.nonzero(np.diff(qui))[0] + 1).tolist() + [len(qui)]; poses_ = np.zeros((h, l), np.float32); n = 0
+    for a, b in zip(bords[:-1], bords[1:]):
+        j = int(qui[a])
+        if j < 0: continue
+        a0, b0 = max(0, a - 6), min(len(qui), b + 6); u0, u1 = -.4 + a0 / PB, -.4 + b0 / PB; v = V[j]; X = np.arange(len(dec[j])) * (1.25 * PB) + 1.25 * PB; xs = (np.arange(int(round((u1 - u0) * ppm))) + .5) / k + a0; dx, dy = [np.interp(xs, X, dec[j][:, c]) / PB for c in (0, 1)]
+        z = None; m0, m1 = dx.min() - .05, dx.max() + .05; e0, e1 = -dy.max() - .05, -dy.min() + .05
+        if hd: z, q = pano.redresse_hd(v['id'], v['dens'], f, v['pose'], u0 + m0, u1 + m1, y0 + e0, y1 + e1, ppm); n += q
+        if z is None: z = pano.redresse_sd(sd_et_masque(v['id'])[0], f, v['pose'], u0 + m0, u1 + m1, y0 + e0, y1 + e1, ppm)
+        L_ = len(xs); mx = (np.arange(L_) + (dx - m0) * ppm).astype(np.float32); my = np.arange(h, dtype=np.float32)[:, None] + (((e1 + dy)) * ppm).astype(np.float32)[None]; z = cv2.remap(z, np.repeat(mx[None], h, 0), my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); z = np.clip(z * gain[j][None, None], 0, 255).astype(np.uint8); ma = cv2.resize(M[j][:, a0:b0].astype(np.uint8), (L_, h), interpolation=cv2.INTER_NEAREST) > 0; x0 = int(round(a0 * k)); L_ = min(L_, l - x0); al = np.minimum(np.minimum(np.arange(L_) + 1, np.arange(L_)[::-1] + 1) / (12. * k), 1.)[None]; z, ma = z[:, :L_], ma[:, :L_]
+        p0 = poses_[:, x0:x0 + L_]; q = np.where(ma, al, al * .001); t = q / np.maximum(q + p0, 1e-6); out[:, x0:x0 + L_] = np.clip(out[:, x0:x0 + L_] * (1 - t[..., None]) + z * t[..., None], 0, 255); poses_[:, x0:x0 + L_] = np.maximum(p0, q); vu[:, x0:x0 + L_] |= ma
+    trou = ~vu; bouche = np.zeros_like(trou)
+    if trou.any():                                             # passants : la meilleure autre prise, au même endroit
+        W = [(-m.mean(), j) for j, m in enumerate(M)]
+        for _, j in sorted(W):
+            m = cv2.resize(M[j].astype(np.uint8), (l, h), interpolation=cv2.INTER_NEAREST) > 0; q = trou & m & ~bouche
+            if q.sum() < 30: continue
+            al = cv2.GaussianBlur(q.astype(np.float32), (0, 0), 3)[..., None]; al = np.where(q[..., None], np.maximum(al, .5), 0 * al); out = np.clip(out * (1 - al) + cv2.resize(G[j], (l, h), interpolation=cv2.INTER_CUBIC) * al, 0, 255).astype(np.uint8); bouche |= q
+    return out, vu | bouche, bouche, n
+def robe(f, D, P, F, emps, hd=True, ppm=64):
+    """rez-de-chaussée d'une façade -> { date, y0, y1, ppm, net (image), vu, bouche, vues, qui } ou None"""
+    V = vues(f, D, P)
+    if not V: return None
+    s = max(f['s']); y0, y1 = min(f['s']) - .3, s + 6.4; V, G, M = bandes(f, V, F, emps, y0, y1)
+    if not V: return None
+    ref = max(range(len(V)), key=lambda k: V[k]['note'] * M[k].mean()); G, M, dec = ajuste(G, M, ref); k = [j for j in range(len(V)) if M[j].any()]; V, G, M, dec, ref = [V[j] for j in k], [G[j] for j in k], [M[j] for j in k], [dec[j] for j in k], k.index(ref); G, gain = egalise(G, M, ref); med, n = fond(G, M, ref); qui = regards(f, V, G, M, med, n); net, vu, bou, nt = assemble(f, V, G, M, dec, gain, qui, y0, y1, ppm, hd)
+    if (qui >= 0).mean() < .15: return None
+    pris = sorted(set(int(q) for q in qui if q >= 0)); return dict(date=max(V[j]['t'] for j in pris), y0=y0, y1=y1, ppm=ppm, net=net, vu=vu, bouche=bou, med=med, n=n, qui=qui, vues=[dict(id=v['id'], t=v['t'], uc=float(v['uc']), w=float(v['w']), pose=v['pose']) for v in V], tuiles=nt, ecart=[round(float(np.abs(d[:, :2]).mean() / PB), 3) for d in dec])

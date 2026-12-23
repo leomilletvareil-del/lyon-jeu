@@ -1,0 +1,18 @@
+[
+ {"nom": "prepare", "js": "const j = __game.jeu, S = j.armes; j.loi.muet = true; j.cycle = false; await j.tp(276, -470, 3.12, { pied: true }); for (const k of ['pistolet', 'pompe', 'precision', 'batte']) S.donne(k); S.donne('grenade', { munitions: 4 }); S.donne('assaut', { munitions: 120, prend: true }); S.sac.trousses = 2; j.save.money = 4200; __game.avance(1.2); return [S.courante, !!S.vue, document.body.className]"},
+ {"tape": [470, 120]},
+ {"avance": 0.3, "photo": "doigt_repos"},
+ {"tape": "#tactile [data-t=vise]"},
+ {"avance": 0.6, "photo": "doigt_vise"},
+ {"nom": "visée au doigt", "js": "return [__game.jeu.armes.visee.k.toFixed(2), __game.En.tact.vise, document.querySelector('#tactile').className]"},
+ {"nom": "tir au doigt", "js": "const b = document.querySelector('#tactile [data-t=tire]').getBoundingClientRect(); window.__tir = [b.left + b.width / 2, b.top + b.height / 2]; const S = __game.jeu.armes, n = S.stats.tirs; const E = (t) => document.querySelector('#tactile [data-t=tire]').dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'touch', bubbles: true, clientX: __tir[0], clientY: __tir[1] })); E('pointerdown'); __game.avance(0.4); const r = [S.stats.tirs - n, S.etat.chargeur]; __game.dessine(); return r"},
+ {"photo": "doigt_tir"},
+ {"nom": "lève", "js": "const E = (t) => document.querySelector('#tactile [data-t=tire]').dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'touch', bubbles: true, clientX: __tir[0], clientY: __tir[1] })); E('pointerup'); __game.avance(0.3); return __game.En.tact.tire"},
+ {"tape": "#tactile [data-t=recharge]"},
+ {"avance": 0.9, "photo": "doigt_recharge"},
+ {"nom": "rechargé", "js": "__game.avance(2.5); return __game.jeu.armes.etat.chargeur"},
+ {"tape": "#tactile [data-t=vise]"},
+ {"tape": "#tactile [data-t=roue]"},
+ {"attend": 400, "photo": "doigt_roue"},
+ {"nom": "roue ouverte", "js": "return [!!__game.jeu.armes.roue, [...document.querySelectorAll('.roue *')].length]"}
+]

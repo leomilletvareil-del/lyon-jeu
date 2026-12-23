@@ -17,12 +17,13 @@ const vec3 SOL_M[ SOL_N ] = vec3[ SOL_N ]( ${T.map((t) => `vec3( ${t.slice(4, 7)
 export async function creerMatiereSol(ctx) {
   const { R, niveau } = ctx, r = R.renderer, url = `${ctx.base || ''}assets/rues/sol_${niveau === 'haute' ? 'haute' : 'legere'}.pk`, pk = await chargePaquet(url, ctx.flux || null), meta = await pk.json('meta'), N = meta.cote, noms = meta.noms, T = noms.map((n) => meta.table[n]);
   const cible = (srgb) => { const c = new THREE.WebGLArrayRenderTarget(N, N, noms.length, { depthBuffer: false, type: THREE.UnsignedByteType, format: THREE.RGBAFormat, colorSpace: srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }), t = c.texture; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(r.capabilities.getMaxAnisotropy(), niveau === 'haute' ? 12 : 4); t.mipmapsAutoUpdate = false; return c; };
-  const A = cible(true), B = cible(false), u = { c: { value: null }, g: { value: null } }, k = (N / 2).toFixed(1), plan = (i) => `texture2D( g, vec2( ( clamp( vUv.x, .5 / ${k}, 1. - .5 / ${k} ) + ${i}. ) / 5., vUv.y ) ).r`;
+  const LEGER = niveau === 'legere';                                        // téléphone : pas de relief de matière, une seule réserve d'images (22 Mo au lieu de 45)
+  const A = cible(true), B = LEGER ? null : cible(false), u = { c: { value: null }, g: { value: null } }, k = (N / 2).toFixed(1), plan = (i) => `texture2D( g, vec2( ( clamp( vUv.x, .5 / ${k}, 1. - .5 / ${k} ) + ${i}. ) / 5., vUv.y ) ).r`;
   const qa = new Passe(`uniform sampler2D c, g; varying vec2 vUv; void main(){ gl_FragColor = vec4( texture2D( c, vUv ).rgb, ${plan(4)} ); }`, u), qb = new Passe(`uniform sampler2D c, g; varying vec2 vUv; void main(){ gl_FragColor = vec4( ${plan(0)}, ${plan(1)}, ${plan(2)}, ${plan(3)} ); }`, u);
   const tex = (b, srgb) => { const t = new THREE.Texture(b); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.needsUpdate = true; return t; };
-  await Promise.all(noms.map(async (n, i) => { const [c, g] = await Promise.all([pk.image(n + '.c'), pk.image(n + '.g')]), t = [tex(c, true), tex(g, false)], rt = r.getRenderTarget(); u.c.value = t[0]; u.g.value = t[1]; r.setRenderTarget(A, i); qa.rend(r); r.setRenderTarget(B, i); qb.rend(r); r.setRenderTarget(rt); for (const x of t) { x.dispose(); x.image.close?.(); } }));
+  await Promise.all(noms.map(async (n, i) => { const [c, g] = await Promise.all([pk.image(n + '.c'), pk.image(n + '.g')]), t = [tex(c, true), tex(g, false)], rt = r.getRenderTarget(); u.c.value = t[0]; u.g.value = t[1]; r.setRenderTarget(A, i); qa.rend(r); if (B) { r.setRenderTarget(B, i); qb.rend(r); } r.setRenderTarget(rt); for (const x of t) { x.dispose(); x.image.close?.(); } }));
   const litiere = await new THREE.TextureLoader().loadAsync(`${ctx.base || ''}assets/rues/litiere.webp`).catch(() => null); if (litiere) { litiere.colorSpace = THREE.SRGBColorSpace; litiere.generateMipmaps = true; litiere.minFilter = THREE.LinearMipmapLinearFilter; litiere.anisotropy = 4; litiere.flipY = false; }
-  { const gl = r.getContext(); for (const c of [A, B]) { r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(c.texture).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); } } qa.dispose(); qb.dispose(); oublie(url);
+  { const gl = r.getContext(); for (const c of [A, B]) if (c) { r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(c.texture).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); } } qa.dispose(); qb.dispose(); oublie(url);
   // ---------- carte de teinte et de creux ----------
   const vide = new Uint8Array(COTE * COTE * 4); for (let i = 0; i < vide.length; i += 4) { vide[i] = vide[i + 1] = vide[i + 2] = 128; }
   const carte = new THREE.DataTexture(vide, COTE, COTE, THREE.RGBAFormat); carte.wrapS = carte.wrapT = THREE.RepeatWrapping; carte.minFilter = carte.magFilter = THREE.LinearFilter; carte.generateMipmaps = false; carte.needsUpdate = true; r.initTexture(carte); carte.image.data = null; carte.image = { data: null, width: COTE, height: COTE }; carte.source.dataReady = false;
@@ -35,12 +36,12 @@ export async function creerMatiereSol(ctx) {
   const m = new THREE.MeshStandardMaterial({ name: 'sol', color: 0xffffff, roughness: 1, metalness: 0 }); const RELIEF = niveau === 'haute' ? 8 : 0;
   m.defaultAttributeValues = { ...m.defaultAttributeValues, aSol: [0, 0, 0, 0], aTeinte: [1, 1, 1, 1] };
   m.onBeforeCompile = (s) => {
-    s.uniforms.uSolA = { value: A.texture }; s.uniforms.uSolB = { value: B.texture }; s.uniforms.uCarte = { value: carte }; s.uniforms.uFeuil = { value: feuil }; s.uniforms.uLitiere = { value: litiere }; s.uniforms.uSaison = uSaison;
+    s.uniforms.uSolA = { value: A.texture }; if (B) s.uniforms.uSolB = { value: B.texture }; s.uniforms.uCarte = { value: carte }; s.uniforms.uFeuil = { value: feuil }; s.uniforms.uLitiere = { value: litiere }; s.uniforms.uSaison = uSaison;
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${PRE(T)}attribute vec4 aSol, aTeinte; flat varying int vMat; flat varying vec2 vDir; varying vec2 vSu; varying vec4 vTei;`)
       .replace('#include <begin_vertex>', /* glsl */`#include <begin_vertex>
         { vMat = int( aSol.x + .5 ); float an = aSol.y * .01308997; vDir = vec2( cos( an ), sin( an ) ); vec2 n = vec2( - vDir.y, vDir.x ), o = modelMatrix[ 3 ].xz, l = position.xz; float P = SOL_A[ vMat ].x * 8.;
           vSu = vec2( dot( l, vDir ), dot( l, n ) ) + mod( vec2( dot( o, vDir ), dot( o, n ) ), P ); vTei = aTeinte; }`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${PRE(T)}flat varying int vMat; flat varying vec2 vDir; varying vec2 vSu; varying vec4 vTei; uniform mediump sampler2DArray uSolA, uSolB; uniform sampler2D uCarte, uFeuil, uLitiere; uniform float uSaison;
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${PRE(T)}flat varying int vMat; flat varying vec2 vDir; varying vec2 vSu; varying vec4 vTei; uniform mediump sampler2DArray uSolA${LEGER ? '' : ', uSolB'}; uniform sampler2D uCarte, uFeuil, uLitiere; uniform float uSaison;
         vec4 solTire( vec2 i, uint k ) { uvec3 v = uvec3( ivec3( ivec2( i ), int( k ) ) ) * 1664525u + 1013904223u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; v ^= v >> 16u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; return vec4( v & 65535u, ( v.x >> 16u ) & 65535u ) / 65535.; }`)
       .replace('#include <map_fragment>', '').replace('#include <normal_fragment_maps>', /* glsl */`
         { // --- matière du sol ---
@@ -50,9 +51,9 @@ export async function creerMatiereSol(ctx) {
             for ( int i = 0; i < ${RELIEF}; i ++ ) { if ( q >= h ) break; h -= e; uv += pas; q0 = q; q = textureGrad( uSolA, vec3( uv, I ), dx, dy ).a; } float u = q - h, w = h + e - q0; uv -= pas * clamp( u / max( u + w, 1e-3 ), 0., 1. ); }` : ''}
           if ( P.z > .5 ) { // grain : deux morceaux décalés de la photo, fondus par un bruit lent, et une seconde échelle au loin
             float k = texture( lyBruit, uv * .061 ).r * 7., i = floor( k ), f = k - i; vec2 oa = sin( vec2( 3., 7. ) * i ) * 3.7, ob = sin( vec2( 3., 7. ) * ( i + 1. ) ) * 3.7; vec4 a2 = textureGrad( uSolA, vec3( uv + ob, I ), dx, dy ); a = textureGrad( uSolA, vec3( uv + oa, I ), dx, dy );
-            f = smoothstep( .2, .8, f + .35 * ( a2.a - a.a ) ); a = mix( a, a2, f ); b = mix( textureGrad( uSolB, vec3( uv + oa, I ), dx, dy ), textureGrad( uSolB, vec3( uv + ob, I ), dx, dy ), f );
+            f = smoothstep( .2, .8, f + .35 * ( a2.a - a.a ) ); a = mix( a, a2, f ); ${LEGER ? 'b = vec4( .5, .5, .88, 1. );' : 'b = mix( textureGrad( uSolB, vec3( uv + oa, I ), dx, dy ), textureGrad( uSolB, vec3( uv + ob, I ), dx, dy ), f );'}
             float l = smoothstep( 6., 40., D ); if ( l > 0. ) { vec3 g = textureGrad( uSolA, vec3( uv * .17 + .31, I ), dx * .17, dy * .17 ).rgb; a.rgb = mix( a.rgb, sqrt( max( a.rgb * g, 0. ) ), l * .6 ); }
-          } else { a = textureGrad( uSolA, vec3( uv, I ), dx, dy ); b = textureGrad( uSolB, vec3( uv, I ), dx, dy ); }
+          } else { a = textureGrad( uSolA, vec3( uv, I ), dx, dy ); b = ${LEGER ? 'vec4( .5, .5, .74, mix( .55, 1., a.a ) )' : 'textureGrad( uSolB, vec3( uv, I ), dx, dy )'}; }
           vec4 ec = texture( uCarte, vLyM.xz / ${COTE}. ); vec3 kr = exp2( ( ec.rgb * 255. - 128. ) / 127. ); vec4 g1 = texture( lyBruit, vLyM.xz * .037 ), g2 = texture( lyBruit, vLyM.xz * .0071 + .37 ); float mv = ( ( g1.r - .5 ) * .5 + ( g2.r - .5 ) * .5 ) * P.w;
           vec3 c = a.rgb / SOL_M[ vMat ]; float te = min( vTei.a * 1.0, 1. ); vec3 teinte = pow( vTei.rgb, vec3( 2.2 ) ); c *= teinte * kr * ( 1. + .30 * mv ) * te;
           if ( P.z < .5 ) { float j = smoothstep( .34, .12, a.a ), v = smoothstep( .50, .78, g1.g * .6 + g2.b * .4 ); c = mix( c, mix( vec3( .045, .040, .032 ), vec3( .040, .058, .018 ), v ), j * ( .25 + .45 * v ) ); } // terre et mousse dans les joints
@@ -65,7 +66,7 @@ export async function creerMatiereSol(ctx) {
                 float ar = h.y * 6.283, t = 1.02 + .55 * h.z; mat2 N = mat2( cos( ar ), - sin( ar ), sin( ar ), cos( ar ) ); vec2 g = N * ( fc + ( h.zw - .5 ) * .22 ) * t; if ( abs( g.x ) > .5 || abs( g.y ) > .5 ) continue;
                 vec2 ca = floor( vec2( h.w * 3.99, fract( h.w * 37. ) * 3.99 ) ); vec4 x = textureGrad( uLitiere, ( ca + .5 + g * .97 ) / 4., N * ( M * wx ) * e * t / 4., N * ( M * wy ) * e * t / 4. ); if ( x.a > .45 ) { cf = x.rgb * ( .70 + .75 * h.y ); tr = 1.; } }
               feu = mix( tr, min( q * .55, .75 ), l ); cf = tr > .5 ? mix( cf, mf, l ) : mf; } }` : ''}
-          if ( D < 9. && ( vMat == ${Math.max(0, noms.indexOf('asphalte'))} || vMat == ${Math.max(0, noms.indexOf('dalles'))} || vMat == ${Math.max(0, noms.indexOf('beton'))} ) ) { vec2 w = vLyM.xz * 3.1, ic = floor( w ); vec4 h = solTire( ic, 7u ); float d = length( w - ic - .15 - .7 * h.xy ) / 3.1; if ( h.z < .45 * g2.r + .1 ) c *= mix( 1., .58, smoothstep( .016 + .006 * h.w, .011, d ) ); } // vieilles gommes écrasées
+          if ( D < 9. && ( vMat == ${Math.max(0, noms.indexOf('asphalte'))} || vMat == ${Math.max(0, noms.indexOf('dalles'))} || vMat == ${Math.max(0, noms.indexOf('beton'))} ) ) { vec2 w = vLyM.xz * 3.1, ic = floor( w ); vec4 h = solTire( ic, 7u ); float d = length( w - ic - .06 - .88 * h.xy ) / 3.1, r = .007 + .010 * h.w * h.w; if ( h.z < .30 * smoothstep( .48, .72, g2.r * .6 + g1.b * .4 ) ) c *= mix( 1., .62, smoothstep( r + .004, r, d ) ); } // vieilles gommes écrasées
           c = mix( c, cf, feu ); a.a = mix( a.a, .8, feu ); b.b = mix( b.b, .78, feu ); b.rg = mix( b.rg, vec2( .5 ), feu * .7 ); b.a = mix( b.a, 1., feu );
           diffuseColor.rgb *= c; roughnessFactor = clamp( b.b + ( g1.g - .5 ) * .10 * P.w, .25, 1. ); lyOcc = mix( 1., b.a, .9 ); lyHaut = .5 + ( a.a - .5 ) * .5 + .85 - 3.4 * ec.a;
           vec3 Nw = normalize( normal * mat3( viewMatrix ) ), Tw = normalize( vec3( vDir.x, 0., vDir.y ) - Nw * dot( Nw, vec3( vDir.x, 0., vDir.y ) ) ), Bw = cross( Tw, Nw ); vec3 nt = vec3( b.rg * 2. - 1., 0. ); nt.xy *= smoothstep( 90., 25., D ) * .75 + .25; nt.z = sqrt( max( 1. - dot( nt.xy, nt.xy ), .05 ) );
@@ -73,5 +74,5 @@ export async function creerMatiereSol(ctx) {
         }`);
   };
   m.customProgramCacheKey = () => 'sol-v2-' + niveau; ctx.mat.prepare(m, { sol: true });
-  return { materiau: m, noms, poseCarte, saison(k) { uSaison.value = k; }, dispose() { A.dispose(); B.dispose(); carte.dispose(); feuil.dispose(); litiere?.dispose(); m.dispose(); } };
+  return { materiau: m, noms, poseCarte, saison(k) { uSaison.value = k; }, dispose() { A.dispose(); B?.dispose(); carte.dispose(); feuil.dispose(); litiere?.dispose(); m.dispose(); } };
 }

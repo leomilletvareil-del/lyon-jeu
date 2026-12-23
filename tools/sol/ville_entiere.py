@@ -5,7 +5,7 @@ Arrêt propre : créer /home/claude/raw/eq_rues/STOP."""
 import sys, os, json, time, subprocess, hashlib, shutil
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(os.path.dirname(ICI)); EQ = '/home/claude/raw/eq_rues/'; sys.path.insert(0, ICI); import ortho5
 ETAT = os.environ.get('LYON_ETAT') or EQ + 'etat.json'; FERME = bool(os.environ.get('LYON_FERME'))                        # FERME : machine de GitHub (tools/ferme/sol_lot.py), plusieurs copies à la fois, rien à effacer ni à sommer
-V = dict(plan=4, peinture=5, tk=1, tuiles=4, mobilier=1, arbres=1, pietons=1)                        # versions des étapes
+V = dict(plan=4, peinture=5, tk=1, tuiles=5, mobilier=1, arbres=1, pietons=1)                        # versions des étapes
 DEP = dict(plan=(), peinture=('plan',), tk=('plan',), tuiles=('plan', 'peinture', 'tk', 'relief'), mobilier=('plan', 'relief'), arbres=('plan', 'relief'), pietons=('plan', 'peinture'))
 SCRIPT = dict(plan='plan.py', peinture='peinture.py', tk='trottoir_secteur.py', tuiles='tuiles.py', mobilier='mobilier_secteur.py', arbres='arbres_secteur.py', pietons='pietons_secteur.py')
 PHOTO = {'plan', 'peinture', 'tuiles', 'arbres'}

@@ -74,13 +74,16 @@ export const lineaire = (h) => rvb(h).map(lin);
 /** peinture complète : couleur '#rrggbb' ou { couleur, finition: 'laque'|'metal'|'nacre'|'mat', couleur2, motif } */
 export function finition(p) { const o = typeof p === 'object' && p ? p : { couleur: p }; const c = o.couleur || '#8b8e92', f = { laque: 0, metal: 1, nacre: 2, mat: 3 }[o.finition]; return { hex: c, c: lineaire(c), fin: f ?? metallise(c), c2: o.couleur2 ? lineaire(o.couleur2) : [.01, .01, .011], motif: { aucun: 0, toit: 1, bandes: 2, bas: 3, flanc: 4 }[o.motif] ?? (o.couleur2 ? 1 : 0), couleur2: o.couleur2, nomMotif: o.motif }; }
 export function metsPeinture(reg, l, v) { const p = v.peinture; reg.met(l, 0, p.c[0], p.c[1], p.c[2], p.fin); reg.met(l, 1, p.c2[0], p.c2[1], p.c2[2], p.motif); }
-let connu = () => true;
-/** posé par index.js : ne tirer que des modèles déjà fabriqués */
-export const reglesConnus = (f) => { connu = f; };
+let connu = () => true, pret = () => true, demande = () => {};
+/** posé par index.js : (fichier) => fabriqué ? ; chargé ? ; à charger pour plus tard */
+export const reglesConnus = (f, p, d) => { connu = f; if (p) pret = p; if (d) demande = d; };
 const HORS = { roule: (m) => m.usage === 'courant', gare: (m) => m.usage === 'courant', deux_roues: (m) => m.usage === 'deux_roues' };
-/** Tire un véhicule au sort : usage 'roule' (dont 14 % de deux-roues), 'gare' ou 'deux_roues' ; r = nombre ou fonction de hasard 0..1, c = { route (classe de voie), quartier, heure }. */
+/** Tire un véhicule au sort : usage 'roule' (dont 14 % de deux-roues), 'gare' ou 'deux_roues' ; r = nombre ou fonction de hasard 0..1, c = { route (classe de voie), quartier, heure, postures }.
+ *  postures : à mettre à true quand le jeu sait asseoir quelqu'un d'après fiche.conducteur.posture. Sans cela, seulement un vélo et un scooter simples : les autres deux-roues faisaient lever une exception au moment d'asseoir leur conducteur. */
 export function tireVehicule(usage = 'roule', r = Math.random, c = {}) {
-  const h = typeof r === 'function' ? r : ((s) => () => { s = (s * 16807 + .5) % 1; return s; })(r), nuit = c.heure !== undefined && (c.heure > 22 || c.heure < 6), L = Object.entries(MODELES).filter(([, m]) => (HORS[usage] || HORS.roule)(m) && connu(m.fichier)).map(([k, m]) => [k, (m.poids || 1) * (m.quartier?.[c.quartier] ?? 1) * (nuit && m.nuit !== undefined ? m.nuit : 1)]);
+  const h = typeof r === 'function' ? r : ((s) => () => { s = (s * 16807 + .5) % 1; return s; })(r), nuit = c.heure !== undefined && (c.heure > 22 || c.heure < 6), L = Object.entries(MODELES).filter(([, m]) => (HORS[usage] || HORS.roule)(m) && connu(m.fichier)).filter(([k]) => usage !== 'deux_roues' || c.postures || k === 'velo' || k === 'scooter').map(([k, m]) => [k, (m.poids || 1) * (m.quartier?.[c.quartier] ?? 1) * (nuit && m.nuit !== undefined ? m.nuit : 1)]);
   if (usage === 'roule' && !c.sansDeuxRoues && h() < .14) return tireVehicule('deux_roues', h, c);
-  let x = h() * L.reduce((a, l) => a + l[1], 0), nom = L[0][0]; for (const [k, p] of L) { x -= p; if (x <= 0) { nom = k; break; } } const m = MODELES[nom]; return { modele: nom, couleur: m.teintes ? m.teintes[Math.floor(h() * m.teintes.length)] : m.couleur && h() < .7 ? m.couleur : peintureAuHasard(h())[0], options: undefined };
+  const pioche = (l) => { let x = h() * l.reduce((a, q) => a + q[1], 0); for (const [k, p] of l) { x -= p; if (x <= 0) return k; } return l[0][0]; };
+  // un modèle absent est demandé pour la suite, et la rue montre un de ceux qui sont là
+  let nom = pioche(L); if (!pret(MODELES[nom].fichier)) { demande(MODELES[nom].fichier); const P = L.filter(([k]) => pret(MODELES[k].fichier)); if (P.length) nom = pioche(P); } const m = MODELES[nom]; return { modele: nom, couleur: m.teintes ? m.teintes[Math.floor(h() * m.teintes.length)] : m.couleur && h() < .7 ? m.couleur : peintureAuHasard(h())[0], options: undefined };
 }

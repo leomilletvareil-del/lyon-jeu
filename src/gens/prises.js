@@ -11,7 +11,7 @@ const GENRES = {
   roquette: { haute: { epaule: [0, 0.10, 0.02] }, basse: { p: [-0.14, -0.16, 0.20], z: [0.25, 0.55, 0.80], y: [0, 0.85, -0.5], poids: 1, deux: true }, gauche: [0.02, 0.0, 0.26], mainG: { x: [-0.42, 0.42, 0.80], z: [-0.70, -0.70, 0.0] }, recul: { arriere: 2.2, monte: 0.6 }, rechargeT: 3.0 },
   lame: { haute: { p: [-0.12, -0.10, 0.36] }, basse: { p: [-0.20, -0.42, 0.12], z: [0, -0.4, 0.9], y: [0, 0.9, 0.4], poids: 0 }, gauche: null, recul: {}, rechargeT: 0 },
   batte: { haute: { p: [-0.10, 0.02, 0.26] }, basse: { p: [-0.20, -0.42, 0.12], z: [0, -0.5, 0.86], y: [0, 0.86, 0.5], poids: 0 }, gauche: null, recul: {}, rechargeT: 0 },
-  lancer: { haute: { p: [-0.16, 0.12, 0.18] }, basse: { p: [-0.20, -0.42, 0.12], z: [0, -0.4, 0.9], y: [0, 0.9, 0.4], poids: 0 }, gauche: null, recul: {}, rechargeT: 0 },
+  lancer: { haute: { p: [-0.24, 0.10, -0.04] }, basse: { p: [-0.20, -0.42, 0.12], z: [0, -0.4, 0.9], y: [0, 0.9, 0.4], poids: 0 }, gauche: null, recul: {}, rechargeT: 0 },
 };
 for (const g of Object.values(GENRES)) { g.coudeD = [-0.62, -0.78, -0.12]; g.coudeG = [0.40, -0.90, 0.0]; }
 GENRES.poing2.coudeD = [-0.55, -0.83, 0]; GENRES.poing2.coudeG = [0.55, -0.83, 0]; void H;
@@ -21,6 +21,6 @@ let ARMES = null; const cache = new Map();
 export async function chargePrises() { const m = await import('../armes/prises.js').catch(() => null); ARMES = m?.PRISES || m?.prises || m?.default || null; cache.clear(); return !!ARMES; }
 export function priseDe(nom) {
   if (cache.has(nom)) return cache.get(nom); const a = ARMES?.[nom], g = a?.tenue && GENRES[a.tenue] ? a.tenue : NOMS.find((n) => n[0].test(nom))?.[1] || 'poing2', p = { ...GENRES[g], tenue: g, haute: { ...GENRES[g].haute } };
-  if (a) { if (a.gauche) p.gauche = a.gauche; if (a.epaule && p.haute.epaule) p.haute.epaule = a.epaule; if (a.recharge) p.rechargeT = a.recharge; if (a.chargeur) p.chargeur = a.chargeur; if (a.recul) p.recul = { ...p.recul, ...a.recul }; }
+  if (a) { if (a.gauche) p.gauche = a.gauche; if (a.epaule && p.haute.epaule) p.haute.epaule = a.epaule; if (a.recharge) p.rechargeT = a.recharge; if (a.chargeur) p.chargeur = a.chargeur; if (a.charge) p.charge = a.charge; if (a.visee) p.visee = a.visee; if (a.recul) p.recul = { ...p.recul, ...a.recul }; }
   cache.set(nom, p); return p;
 }

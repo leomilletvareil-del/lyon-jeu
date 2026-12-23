@@ -4,7 +4,7 @@ import { meteo } from './matieres.js';
 import { Reserve, Lot } from './lots.js';
 import { FIXE } from './trame.js';
 import { MODELES, finition, metsPeinture, teinteDe } from './catalogue.js';
-import { ecritIdentite, personnalise } from './flotte.js';
+import { ecritIdentite, personnalise, doublure } from './flotte.js';
 import { Casse } from './casse.js';
 import { Traine } from './traine.js';
 const lisse = (a, b, v, dt) => a + (b - a) * (1 - Math.exp(-v * dt)), borne = THREE.MathUtils.clamp;
@@ -16,9 +16,9 @@ export class Joueur {
   }
   charge(modele, couleur, o = {}) {
     const d = MODELES[modele] || MODELES.compacte, f = (this.fiche = this.charge_.constructor.fiche(d.fichier)), graine = o.graine ?? .37, n = (this.numero = (this.numero || 0) + 1); this.modele = modele; this.fichier = d.fichier; this.graine = graine; Object.assign(this, personnalise(modele, graine, f, { salete: .22, usure: 0, ...o, jante: o.jante || (o.graine === undefined ? f.style : undefined) })); this.saleteBase = this.salete; this.peinture = finition(teinteDe(d, couleur || (d.teintes ? undefined : d.couleur || '#b3121c'), graine)); this.hex = this.peinture.hex;
-    ecritIdentite(this.reg, this.l, this); this.casse = o.casse || new Casse(f, modele); this.casse.lie(this, this.reg); this.traine?.retire(); this.traine = d.suite ? new Traine(this.flotte, modele, couleur, this) : null; this.ancres(f); this.G = null; this.mod = this.charge_.pret(d.fichier);
+    ecritIdentite(this.reg, this.l, this); this.casse = o.casse || new Casse(f, modele); this.casse.lie(this, this.reg); this.traine?.retire(); this.traine = d.suite ? new Traine(this.flotte, modele, couleur, this) : null; this.ancres(f); this.G = null; this.mod = this.charge_.pret(d.fichier); this.doublure = this.mod ? null : doublure(this.charge_, this); if (this.doublure) ecritIdentite(this.reg, this.l, this.doublure, d);
     // d'abord le modèle de la circulation (il est déjà là si l'on vient de monter dedans), puis le détaillé dès qu'il est décodé
-    this.pret = this.charge_.demande(d.fichier, 3).then((m) => { if (this.numero === n) this.mod = m; return this.charge_.detail(d.fichier); }).then((det) => { if (this.numero !== n || !det?.H) return; this.res.vide(); this.resV.vide(); const r = this.charge_.roues3[this.jante] || this.charge_.roues3[f.style]; this.G = { H: this.res.ajoute(det.H), V: det.H_v && this.resV.ajoute(det.H_v), R: r && this.res.ajoute(r) }; }, () => {}); return this;
+    this.pret = this.charge_.demande(d.fichier, 3).then((m) => { if (this.numero === n) { this.mod = m; if (this.doublure) { this.doublure = null; ecritIdentite(this.reg, this.l, this); this.casse.lie(this, this.reg); } } return this.charge_.detail(d.fichier); }).then((det) => { if (this.numero !== n || !det?.H) return; this.res.vide(); this.resV.vide(); const r = this.charge_.roues3[this.jante] || this.charge_.roues3[f.style]; this.G = { H: this.res.ajoute(det.H), V: det.H_v && this.resV.ajoute(det.H_v), R: r && this.res.ajoute(r) }; }, () => {}); return this;
   }
   ancres(f) {
     const c = this.caisse; for (const o of [...c.children]) c.remove(o); this.places = {}; const cd = f.conducteur, A = (nom, p) => { const a = (this.places[nom] = new THREE.Object3D()); a.position.set(...p); a.name = 'place_' + nom; c.add(a); return a; };
@@ -45,19 +45,19 @@ export class Joueur {
   }
   /** appelé par le module, une fois par image, juste avant le dessin */
   dessine() {
-    const g = this.groupe, L = this.lot, V = this.lotV, O = this.ombre, f = this.fiche; L.debut(); V.debut(); O.debut(); if (g.visible && f && this.mod?.pret) {
+    const g = this.groupe, L = this.lot, V = this.lotV, O = this.ombre, f = this.fiche, b = this.doublure || this; L.debut(); V.debut(); O.debut(); if (g.visible && f && b.mod?.pret) {
       g.updateMatrixWorld(true); this.M.set((f.deuxRoues ? this.caisse : g).matrixWorld.elements); // un deux-roues penche tout entier, roues comprises
-      this.reg.M.set(this.M, this.l * 16); this.reg.D.set(this.D, this.l * 16); const F = this.flotte, m = this.mod, a = this.casse.rouesParties; O.met(m.L1, this.l);
-      if (this.G) { L.met(this.G.H, this.l); V.met(this.G.V, this.l); if (this.G.R) f.roues.forEach((_, i) => { if (!a?.[i]) L.met(this.G.R, this.l, i + 1); }); } else { F.P[0].met(m.L0, this.l); F.V.met(m.V0, this.l); if (f.style) F.roues(F.P[0], this, this.charge_.roues); } F.toit(F.P[0], this);
+      this.reg.M.set(this.M, this.l * 16); this.reg.D.set(this.D, this.l * 16); const F = this.flotte, m = b.mod, a = this.casse.rouesParties; O.met(m.L1, this.l);
+      if (this.G) { L.met(this.G.H, this.l); V.met(this.G.V, this.l); if (this.G.R) f.roues.forEach((_, i) => { if (!a?.[i]) L.met(this.G.R, this.l, i + 1); }); } else { F.P[0].met(m.L0, this.l); F.V.met(m.V0, this.l); if (b.fiche.style) F.roues(F.P[0], b, this.charge_.roues); } F.toit(F.P[0], this);
       if (this.traine) { const e = this.oT ||= {}, D = this.D; e.vitesse = 1; e.conduit = D[4] > 0; e.frein = D[5]; e.clignotant = D[6]; e.phares = D[4] > 0 ? D[4] - 1 : 0; e.tangage = -g.rotation.x; this.traine.pose(g.position.x, g.position.y, g.position.z, g.rotation.y, e, F.sol); }
     } L.fin(); V.fin(); O.fin();
   }
   effetsImage() {
-    const g = this.groupe, L = this.mod?.lampes, f = this.fiche; if (!g.visible || !f) return; const x = g.position.x, y = g.position.y, z = g.position.z, cap = g.rotation.y, s = Math.sin(cap), c = Math.cos(cap), nuit = meteo.nuit.value, F = this.D, tan = -(g.rotation.x + this.caisse.rotation.x), rou = g.rotation.z, k = this.casse.feux, ok = (p, i) => !(k & (1 << (i + (p[0] > 0 ? 0 : 1)))); this.effets.poseOmbre(x, y, z, cap, f.longueur, f.largeur * (f.deuxRoues ? .8 : .93), tan, rou);
+    const b = this.doublure || this, g = this.groupe, L = b.mod?.lampes, f = b.fiche; if (!g.visible || !f || !b.mod) return; /* pas d'ombre sans carrosserie */ const x = g.position.x, y = g.position.y, z = g.position.z, cap = g.rotation.y, s = Math.sin(cap), c = Math.cos(cap), nuit = meteo.nuit.value, F = this.D, tan = -(g.rotation.x + this.caisse.rotation.x), rou = g.rotation.z, k = this.casse.feux, ok = (p, i) => !(k & (1 << (i + (p[0] > 0 ? 0 : 1)))); this.effets.poseOmbre(x, y, z, cap, f.longueur, f.largeur * (f.deuxRoues ? .8 : .93), tan, rou);
     const h = (p, t, r, v, b, q, i) => this.effets.poseHalo(x + c * p[0] + s * p[2], y + p[1] + p[2] * tan, z - s * p[0] + c * p[2], t, r, v, b, s * q, c * q, i); const lum = L && F[4] > 1.5 ? Math.max(nuit, meteo.pluie.value > .3 ? .4 : 0) : 0;
     if (L && F[4] > 1.5 && nuit > .2) { for (const p of L.av) if (ok(p, 0)) h(p, 1.3, 1, .95, .86, 1, 2 * nuit); for (const p of L.ar) if (ok(p, 2)) h(p, .7, 1, .05, .02, -1, .45 * nuit); } if (L && F[5]) for (const p of L.ar) if (ok(p, 2)) h(p, .9, 1, .04, .02, -1, .35 + nuit);
-    // faisceaux : deux vraies lampes de l'équipe lumière, sinon la tache au sol
-    const B = this.ctx.R?.lampes || this.ctx.lampes; if (B?.ajoute) { if (!this.phares && lum > 0) this.phares = B.ajoute([0, 1].map(() => ({ x, y: y + .7, z, couleur: 0xfff0dc, portee: 46, intensite: 0, dir: [s, -.07, c], angle: .62, douceur: .8, halo: 0 }))); if (this.phares) { this.phares.lampes.forEach((q, i) => { const p = L?.av[i] || L?.av[0] || [0, .7, 2]; q.x = x + c * p[0] + s * (p[2] + .15); q.y = y + p[1] + p[2] * tan; q.z = z - s * p[0] + c * (p[2] + .15); const w = (i ? -1 : 1) * .05; q.dx = s * Math.cos(w) + c * Math.sin(w); q.dz = c * Math.cos(w) - s * Math.sin(w); q.dy = -.075 + tan; q.intensite = lum && ok(p, 0) ? 5.5 * (F[4] > 2.5 ? 2 : 1) : 0; }); this.phares.change(); } }
+    // faisceaux : ceux de l'équipe lumière quand elle suit le joueur (R.phares), sinon deux de ses lampes, sinon la tache au sol
+    const B = this.ctx.R?.lampes || this.ctx.lampes, suivi = !!this.ctx.R?.phares?.joueur; if (suivi) { if (this.phares) { this.phares.lampes.forEach((q) => { q.intensite = 0; }); this.phares.change(); } } else if (B?.ajoute) { if (!this.phares && lum > 0) this.phares = B.ajoute([0, 1].map(() => ({ x, y: y + .7, z, couleur: 0xfff0dc, portee: 46, intensite: 0, dir: [s, -.07, c], angle: .62, douceur: .8, halo: 0 }))); if (this.phares) { this.phares.lampes.forEach((q, i) => { const p = L?.av[i] || L?.av[0] || [0, .7, 2]; q.x = x + c * p[0] + s * (p[2] + .15); q.y = y + p[1] + p[2] * tan; q.z = z - s * p[0] + c * (p[2] + .15); const w = (i ? -1 : 1) * .05; q.dx = s * Math.cos(w) + c * Math.sin(w); q.dz = c * Math.cos(w) - s * Math.sin(w); q.dy = -.075 + tan; q.intensite = lum && ok(p, 0) ? 5.5 * (F[4] > 2.5 ? 2 : 1) : 0; }); this.phares.change(); } }
     else if (lum && L) this.effets.poseSol(x + s * L.zav, y + L.zav * tan, z + c * L.zav, cap, tan, rou, nuit * .8);
   }
   dispose() { this.traine?.retire(); this.phares?.retire(); this.casse.delie(); this.lot.dispose(); this.lotV.dispose(); this.ombre.dispose(); this.res.dispose(); this.resV.dispose(); this.reg.rend(this.l); this.ctx.scene.remove(this.groupe); this.numero = -1; }

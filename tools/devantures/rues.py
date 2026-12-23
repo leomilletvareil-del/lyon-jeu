@@ -1,6 +1,7 @@
 """Photos de rue -> mesures et textures des devantures. Toujours lancé par la place réservée :
   tools/verrou.sh python3 tools/devantures/rues.py reference I,J …          arêtes des murs officiels (1 à 3 min par secteur, une fois)
   tools/verrou.sh python3 tools/devantures/rues.py poses I,J [--rue "Rue Victor Hugo"]      vraie pose des panoramas utiles
+  tools/verrou.sh python3 tools/devantures/rues.py accorde I,J                              les panoramas du secteur accordés ensemble -> poses/a_I_J.pkl
   tools/verrou.sh python3 tools/devantures/rues.py robes I,J [--rue …]      fusion, mesures, textures -> raw/eq_devantures/robes/r_I_J.pkl
   tools/verrou.sh python3 tools/devantures/rues.py tout I,J …               les trois, puis publie.py"""
 import sys, os, re, time
@@ -16,3 +17,6 @@ if __name__ == '__main__':
         if quoi in ('poses', 'tout'):
             from poses import poses
             r = poses(I, J, [rue] if rue else None, float(a[a.index('--duree') + 1]) if '--duree' in a else 1e9)
+        if quoi in ('accorde', 'tout'):
+            import pickle; from accorde import accorde, EQ
+            D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); Q = accorde(I, J, D); p = f'{EQ}poses/a_{I}_{J}.pkl'; pickle.dump(Q, open(p + '.tmp', 'wb')); os.replace(p + '.tmp', p); print((I, J), len(Q), 'panoramas accordés', round(time.time() - t), 's', flush=True)

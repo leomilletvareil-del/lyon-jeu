@@ -1,0 +1,35 @@
+@ c1 « La liste de Paulo » — Contrat à répétition. Une voiture, un quartier, un état à respecter. Paulo ne finit jamais la description.
+
+== commande [variantes] | Au téléphone, une clé à molette dans la bouche.
+1 paulo : J'ai un client qui cherche une… Ah, comment ça s'appelle. Elle a des roues, déjà.
+2 paulo : Tu vois la petite, là, avec le… Non, pas celle-là. L'autre. Bon, je t'envoie la photo.
+3 paulo : C'est pour un monsieur très… Enfin, il paye. Et y veut pas une rayure. Pas UNE. Une, à la rigueur.
+4 paulo : Celle-là, j'en ai rêvé. J'étais dedans, et puis… Bref. Elle est garée.
+5 paulo : La police m'en demande une. Oui. Non, je sais. Mais y payent bien.
+6 paulo : Tu me la ramènes comme si t'étais… Voilà. Comme si t'étais quelqu'un d'autre.
+
+== trouvee [variantes] | La voiture est là.
+7 zef : Oh. Bonjour, toi.
+8 zef : C'est elle. Elle dort.
+9 fine : Elle correspond. Il manque un enjoliveur, mais elle correspond.
+
+== livree_neuve [variantes] | Il en fait le tour. Il a les larmes aux yeux.
+10 paulo : Oh, elle est… Oh. Oh la la. Non mais regarde-moi ce…
+11 paulo : Pas une rayure. T'es malade ? Tu te sens bien ?
+
+== livree_bosse [variantes] | Il passe le doigt sur une bosse.
+12 paulo : C'était déjà… ? Non. Bon. Ça se voit pas trop. De loin. La nuit.
+13 paulo : Elle a vécu. Le client voulait du vécu. Enfin, je vais lui dire que…
+
+== livree_epave [variantes] | Il ouvre la portière. Elle lui reste dans la main.
+14 paulo : Ah ouais. Ah ouais, d'accord.
+15 paulo : Je peux en faire une… Attends. Un barbecue, peut-être.
+
+== serie | Six voitures livrées.
+16 paulo : Six. T'en as ramené six. Moi, à ton âge, j'en avais déjà… Bon, moi c'était neuf. Mais elles étaient à moi.
+
+== echec_perdue [variantes] | La voiture n'existe plus.
+17 paulo : C'est pas grave. Enfin, si. Mais c'est pas… Voilà.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+18 basile : Un véhicule a changé de rue. Le propriétaire dort encore.

@@ -1,0 +1,86 @@
+@ s22 « L'examen » — Un matin ordinaire. Zef repasse le permis à la place de Paulo. Il suffit de conduire parfaitement pendant cinq minutes. Des gens lui tirent dessus.
+
+== garage | Le garage de la rue de Crimée. Paulo tient une convocation comme on tient un oiseau mort.
+1 paulo : J'ai le… Demain, là, j'ai le… Enfin, depuis 2011, quoi.
+2 zef : Le permis.
+3 paulo : Voilà.
+4 zef : Eh ben repasse-le.
+5 paulo : Je l'ai repassé. Neuf… onze fois. C'est l'examinateur. Y me parle. Alors moi, je…
+6 zef : Tu conduis mieux que lui.
+7 paulo : Ben oui. Mais faut finir les phrases.
+8 paulo (lui tend un bonnet, puis une petite boîte) : Alors je me disais que, comme on a la même… enfin, de dos…
+9 zef : C'est quoi, dans la boîte ?
+10 paulo : Une moustache. C'est de la vraie.
+
+== depart | Devant l'auto-école. Une petite voiture blanche, une pancarte sur le toit. Monsieur Dubreuil, cinquante-huit ans, imperméable, une grille sur les genoux. Il ne lève pas les yeux.
+11 passant~L'examinateur : Teyssier. Paul.
+12 zef (la voix de Paulo) : C'est le… Voilà.
+13 passant~L'examinateur : Vous faites plus grand que sur la photographie.
+14 zef : C'est les… semelles.
+15 passant~L'examinateur : Démarrez quand vous le jugerez utile.
+
+== route_un [route] | Une berline noire s'est glissée derrière. Une vitre se baisse. Ça claque.
+16 passant~L'examinateur : On entend un bruit.
+17 zef : C'est l'échappement.
+18 passant~L'examinateur : À l'arrière.
+19 zef : Ben oui. L'échappement.
+20 passant~L'examinateur : Que voyez-vous dans votre rétroviseur ?
+21 zef : Trois messieurs en manteau, avec des fusils.
+22 passant~L'examinateur : Et quelle est la distance de sécurité ?
+23 zef : …Plus que ça.
+
+== route_deux [route] | La lunette arrière n'est plus là.
+24 passant~L'examinateur : Vous avez ouvert la vitre ?
+25 zef : Elle s'est ouverte.
+26 passant~L'examinateur : Signalez-le avant, la prochaine fois.
+27 passant~L'examinateur : Vous serrez un peu à droite.
+28 zef : On me tire dessus !
+29 passant~L'examinateur : Ce n'est pas une raison.
+30 passant~L'examinateur : Prenez votre temps. Vous avez l'air tendu.
+
+== portegant_cri [fond] | De la berline noire.
+31 portegant : Monsieur Passot ! Rangez-vous, je vous prie !
+32 portegant : Il s'arrête au feu, monsieur Edmond. Que fait-on ?
+33 portegant : On ne va tout de même pas s'arrêter derrière lui !
+34 portegant : Il a mis son clignotant. C'est très déroutant.
+
+== faute_vitesse [variantes] | Trop vite.
+35 passant~L'examinateur (il écrit) : Vitesse.
+36 passant~L'examinateur (il écrit) : Nous ne sommes pas poursuivis, monsieur Teyssier.
+== faute_feu [variantes] | Au rouge.
+37 passant~L'examinateur (il écrit) : C'était rouge. Ça l'est toujours.
+38 passant~L'examinateur (il écrit) : Le feu. L'autre feu, celui avec les couleurs.
+== faute_choc [variantes] | Il a touché quelque chose.
+39 passant~L'examinateur (il écrit) : Contact.
+40 passant~L'examinateur (il écrit) : Cette voiture était là avant vous.
+== faute_trottoir [variantes] | Sur le trottoir.
+41 passant~L'examinateur (il écrit) : Ceci est un trottoir. On le reconnaît aux gens.
+
+== grille | La berline noire a grillé le feu. Une sirène, deux notes. Une voiture de police l'a rangée contre le trottoir, sans hâte.
+42 mouton (penché à la portière de la berline) : Papiers, messieurs. Le feu était rouge. J'ai noté.
+43 passant~L'examinateur (sans lever les yeux) : Vous voyez. Eux ne l'auront pas.
+
+== creneau | Un quai, une place entre deux voitures.
+44 passant~L'examinateur : Un créneau, je vous prie. Et ensuite, le silence.
+
+== fin | Le moteur est coupé. Il relit sa grille. Il y a onze trous dans la portière.
+45 passant~L'examinateur : Il y a des impacts sur la carrosserie.
+46 zef : Ils y étaient.
+47 passant~L'examinateur : Je n'ai pas noté qu'ils n'y étaient pas.
+48 passant~L'examinateur : Vous conduisez comme quelqu'un qui a quelque chose à se faire pardonner. C'est devenu rare.
+49 passant~L'examinateur (il tamponne, il tend un papier rose) : Monsieur Teyssier.
+50 zef : Merci, monsieur.
+51 passant~L'examinateur (il ouvre sa portière ; elle tombe) : La moustache se décolle. À gauche.
+
+== paulo_fin | Le garage. Paulo tourne le papier rose dans la lumière.
+52 paulo : Quinze ans… Je vais enfin pouvoir…
+53 zef : Conduire ?
+54 paulo (il a les yeux mouillés) : M'arrêter aux feux.
+
+== echec_permis [variantes] | La grille est pleine.
+55 passant~L'examinateur : Monsieur Teyssier. Nous nous reverrons dans quinze ans.
+== echec_voiture [variantes] | La petite voiture blanche a rendu l'âme.
+56 passant~L'examinateur : Le véhicule est… moins complet qu'au départ. C'est éliminatoire.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+57 basile : Permis de conduire obtenu par M. Teyssier, qui était dans son garage. Félicitations unanimes.

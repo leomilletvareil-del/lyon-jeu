@@ -1,0 +1,33 @@
+// Les contrats : des missions que l'on peut refaire autant de fois qu'on veut, jamais deux fois tout à fait pareilles.
+//   c1 « La liste de Paulo » : une voiture à trouver, à prendre, à rendre belle.   c6 « La tournée » : quatre enveloppes, à pied, sans se presser.
+import { aide } from '../recit.js';
+import { PORTES } from '../lieux.js';
+const xz = (p) => [p.x, p.z, p.cap, p.y];
+/** la commande : modèle, façon de le dire, prix quand elle est impeccable */
+const COMMANDES = [['citadine', 'une petite citadine', 260], ['compacte', 'une compacte', 340], ['berline', 'une berline', 620], ['break', 'un break', 540], ['coupe', 'un coupé', 1500], ['ancienne', 'une ancienne', 2200], ['suv', 'un tout-terrain des villes', 900], ['sportive', 'une sportive', 3200], ['cabriolet', 'un cabriolet', 1900], ['utilitaire', 'un utilitaire', 420]];
+const COULEURS = [['rouge', '#a3171c'], ['bleue', '#24427c'], ['verte', '#2f5a44'], ['noire', '#17181b'], ['blanche', '#e8e8e4'], ['grise', '#8d9096'], ['jaune', '#d9a92b']];
+
+export const c1 = {
+  id: 'c1', ossature: 'voler, puis ramener intact', titre: 'La liste de Paulo', icone: 'C', de: 'paulo', genre: 'annexe', une: false, apres: ['h05'], depart: 'garage_paulo', desc: 'Une voiture, un quartier, un état à respecter. Paulo paie à la rayure près.',
+  *recit(m) {
+    const h = aide(m, 'c1'), J = m.P.J, j = m.jeu, S = h.save('liste') || 0, M = j.M?.vehicules?.modeles || {}; h.un('commande'); const dispo = COMMANDES.filter(([k]) => M[k] || !Object.keys(M).length), n = Math.min(dispo.length, 3 + Math.floor(S / 2)), tri = [...dispo].sort((a, b) => a[2] - b[2]), C = tri[Math.min(tri.length - 1, Math.floor(m.hasard() * n))], K = COULEURS[Math.floor(m.hasard() * COULEURS.length)], ou = m.memo(() => { const q = m.tire(420, 1100, J); return q ? { x: q.x, z: q.z, cap: q.cap || 0 } : { x: J.x + 300, z: J.z, cap: 0 }; });
+    const g = place(j, ou), v = m.vehicule({ route: false, modele: C[0], couleur: K[1], x: g.x, z: g.z, cap: g.cap, verrou: true, garde: true }), l = j.W.lieu(g.x, g.z); m.P.ui.message?.('Paulo', `${C[1][0].toUpperCase() + C[1].slice(1)}, couleur ${K[0]}. ${l.rue || l.quartier || 'Dans le coin'}.`, '#c98a4b'); let etat = 100; const soin = h.chaque(() => { if (v.etat === 'epave') h.rate('echec_perdue'); etat = Math.min(etat, v.vie ?? 100); });
+    yield* m.va({ x: g.x, z: g.z }, { rayon: 32, arret: false, libre: true, texte: `Trouve ${C[1]}, couleur ${K[0]} : ${l.rue || l.quartier || 'par là'}` }); h.un('trouvee'); yield* m.vole(v, { texte: 'Prends-la. Doucement' }); yield* h.point('volee', () => j.joueur.attache?.(v)); etat = Math.min(100, v.vie ?? 100); m.jauge('etat', { valeur: 1, texte: 'État' }); const vue = h.chaque(() => m.jauge('etat', { valeur: etat / 100, texte: `État ${Math.round(etat)} %`, couleur: etat < 60 ? 'var(--rouge)' : '' }));
+    yield* m.va(h.pt('garage_paulo@auto'), { rayon: 12, arret: true, texte: 'Ramène-la à Paulo, rue de Crimée' }); if (j.police?.etoiles > 0) yield* m.seme({ texte: 'Pas avec la police aux fesses' }); vue(); soin(); m.jauge('etat', null); yield* h.un(etat > 92 ? 'livree_neuve' : etat > 55 ? 'livree_bosse' : 'livree_epave'); h.save('liste', S + 1); if ((S + 1) % 6 === 0) yield* h.joue('serie'); return h.fin(Math.round((C[2] * (etat > 92 ? 1 : etat > 55 ? 0.35 + etat / 180 : 0.15) + ((S + 1) % 6 === 0 ? 1000 : 0)) / 10) * 10);
+  },
+};
+/** une place le long du trottoir, à côté de ce point de la chaussée */
+const place = (j, p) => { const W = j.W, q = W.reseau.proche(p.x, p.z, 20, (e) => !e.b && e.t <= 6), l = q ? Math.max(0.6, (q.e.width || 6) / 2 - 1.1) : 2; for (const s of [1, -1]) { const x = p.x - Math.cos(p.cap) * l * s, z = p.z + Math.sin(p.cap) * l * s; if (!W.batimentA(x, z) && !W.surEau?.(x, z)) return { x, z, cap: s > 0 ? p.cap : p.cap + Math.PI }; } return p; };
+
+export const c6 = {
+  id: 'c6', ossature: 'marche du soir, sans se presser', titre: 'La tournée', icone: 'T', de: 'mado', genre: 'annexe', une: false, apres: ['h11d'], depart: 'bouchon', desc: 'Quatre enveloppes, quatre portes, à pied. Il ne courait jamais. Les gens disent bonsoir.',
+  *recit(m) {
+    const h = aide(m, 'c6'), J = m.P.J, j = m.jeu, qui = j.personnages?.courant?.cle === 'fine' ? 'fine' : 'zef'; yield* h.entre('bouchon', 'Pousse la porte du bouchon'); const mado = h.acteur('mado', 'bouchon:comptoir'); yield* h.marche(mado, 'Mado est au comptoir', { rayon: 3 }); yield* h.scene('depart_' + qui, { vers: mado }); yield* h.sort(); if (j.heure > 6 && j.heure < 18.5 && !m.rapide) m.decor({ heure: 20.6, ambiance: 'nuit' }); yield* h.point('depart');
+    // quatre portes qui tournent autour du bouchon : une au nord, une à l'est, une au sud, une à l'ouest
+    const o = h.pt('bouchon'), P = m.memo(() => { const L = PORTES.filter((p) => p.x !== null && Math.hypot(p.x - o.x, p.z - o.z) > 110 && Math.hypot(p.x - o.x, p.z - o.z) < 640 && Math.abs(j.W.h(p.x, p.z) - j.W.h(o.x, o.z)) < 60), out = []; for (let q = 0; q < 4; q++) { const s = L.filter((p) => Math.floor(((Math.atan2(p.x - o.x, p.z - o.z) + Math.PI) / (Math.PI * 2)) * 4 - 1e-6) === q && !out.includes(p)), p = s[Math.floor(Math.random() * s.length)]; if (p) out.push(p); } while (out.length < 4 && L.length > out.length) { const p = L[Math.floor(Math.random() * L.length)]; if (!out.includes(p)) out.push(p); } return out.map((p) => { const d = j.partie.devant(p.x, p.z); return { x: d.x, z: d.z, nom: p.nom }; }); });
+    let vu = 0, tS = 14; const allure = h.chaque((dt) => { if (m.rapide || j.sceneActive) return; const court = J.pied && J.v > 3.6; if (!J.pied) vu += dt * 0.08; vu = m.borne(vu + (court ? dt * 0.13 : -dt * 0.05), 0, 1); m.jauge('presse', vu > 0.02 ? { valeur: vu, texte: court ? 'Il ne courait jamais' : 'On te regarde', couleur: vu > 0.6 ? 'var(--rouge)' : '' } : null); if (court && vu > 0.35) h.un('presse', { repos: 16 }); if (vu >= 1 && !(j.faux || m.P.muet)) h.rate('echec_vu'); if ((tS -= dt) <= 0) { tS = 17 + m.hasard() * 16; if (J.v < 2.6 && J.pied) h.un('salut', { repos: 12 }); } });
+    let t0 = j.heure; for (const [i, p] of P.entries()) { yield* h.agit({ x: p.x, z: p.z, cap: 0 }, 'Glisser l’enveloppe', { ligne: `${['Première', 'Deuxième', 'Troisième', 'Dernière'][i]} enveloppe : ${p.nom}`, r: 2.2, maintien: 0.7 }); h.un('porte'); yield* h.point('porte_' + i); } allure(); m.jauge('presse', null); void t0;
+    yield* h.entre('bouchon', 'Rentre chez Mado'); const ma = m.acteurs.find((a) => a.qui === 'mado' && !a.retirer) || h.acteur('mado', 'bouchon:comptoir'); yield* h.marche(ma, 'Elle a gardé une assiette', { rayon: 3 }); yield* h.scene('retour_' + qui, { vers: ma }); yield* h.sort(); return h.fin(1000);
+  },
+};
+void xz;

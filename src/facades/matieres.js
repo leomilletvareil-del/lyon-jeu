@@ -132,9 +132,15 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
     }
     if ((dr & ${DR.TOIT}) != 0) { float lt = dot(base, vec3(.25, .65, .10)); base = max(mix(vec3(lt), base, 1.25), vec3(0.)) * (.92 - .22 * smoothstep(.12, .55, lt)); }     // terre cuite : plus dense que sur la photo surexposée
     if ((dr & ${DR.TOIT}) == 0 && co < 8) base = fresque ? base * .85 : enduit(base);
-    float l = d.r * d.r * 4.; vec3 k = pow(vec3(max(mix(1., l, min(cc.w * 1.1, 1.)), .02)), uChr[co]); vec2 fin = vec2(0.);
+    float fo = cc.w;                                                         // force du grain
   #ifndef SIMPLE
-    float pres = vBat.y > .5 ? 1. - smoothstep(1.2, 5., vViewPosition.z) : 0.; if (pres > .01) { float cf = co == 3 || co == 4 ? 2. : float(co); vec4 e = texture(uDet, vec3(q.x * 6.3 + .37, -q.y * 6.3 + .11, cf)); k *= mix(1., e.r * e.r * 4., pres * .75); fin = (e.gb * 2. - 1.) * pres * .8; }     // à bout de nez, le grain reste net
+    float pres = vBat.y > .5 ? 1. - smoothstep(1.2, 5., vViewPosition.z) : 0.; if (co < 2) fo *= mix(.36, 1., pres);     // un enduit lyonnais est lisse dès qu'on recule de quelques pas
+  #else
+    if (co < 2) fo *= .36;
+  #endif
+    float l = d.r * d.r * 4.; vec3 k = pow(vec3(max(mix(1., l, min(fo * 1.1, 1.)), .02)), uChr[co]); vec2 fin = vec2(0.);
+  #ifndef SIMPLE
+    if (pres > .01) { float cf = co == 3 || co == 4 ? 2. : float(co); vec4 e = texture(uDet, vec3(q.x * 6.3 + .37, -q.y * 6.3 + .11, cf)); k *= mix(1., e.r * e.r * 4., pres * .75); fin = (e.gb * 2. - 1.) * pres * .8; }     // à bout de nez, le grain reste net
   #endif
   #ifndef SIMPLE
     if (vBat.y > .5 && (dr & ${DR.SALE}) != 0) {                              // nuances de l'enduit ; coulures et poussière seulement sous les corniches, sous les appuis et au pied des murs
@@ -143,7 +149,7 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
     }
     if ((dr & ${DR.TOIT}) != 0) { float t1 = texture(uDet, vec3(vUvm.yx * .043 + .21, 1.)).r * 2. - 1.; k *= 1. + t1 * .9; }
   #endif
-    diffuseColor.rgb = base * k; gRug = clamp(d.a + (cc.y - .8) * 0., .05, 1.); gMet = cc.z; vec2 nxy = (d.gb * 2. - 1.) * cc.w + fin; gNor = vec3(nxy, sqrt(max(0., 1. - dot(nxy, nxy))));
+    diffuseColor.rgb = base * k; gRug = clamp(d.a + (cc.y - .8) * 0., .05, 1.); gMet = cc.z; vec2 nxy = (d.gb * 2. - 1.) * fo + fin; gNor = vec3(nxy, sqrt(max(0., 1. - dot(nxy, nxy))));
     gRug = mix(gRug, gRug * .55, uMouille * step(.25, normalize(cross(dFdx(vMonde), dFdy(vMonde))).y)); if ((dr & ${DR.TOIT}) != 0) diffuseColor.rgb *= mix(1., .72, uMouille);
   }
   diffuseColor.rgb = clamp(diffuseColor.rgb * mix(1., gOcc, .45), 0., .93);

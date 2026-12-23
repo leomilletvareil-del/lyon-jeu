@@ -1,0 +1,134 @@
+@ portes — La Grande Traboule. Quarante et une petites portes ; sur chaque clé, une étiquette, et sur l'étiquette un mot de Lucien. On l'entend le dire quand la serrure tourne.
+
+== p_1 | L'étiquette de la clé 1 : Passage Thiaffait.
+1 lucien~Lucien, sur l'étiquette : La première. On n’oublie pas la première.
+
+== p_2 | L'étiquette de la clé 2 : Cour des Voraces.
+2 lucien~Lucien, sur l'étiquette : Six étages d’escaliers. On m’a vu. On m’a toujours vu.
+
+== p_3 | L'étiquette de la clé 3 : Passage Mermet.
+3 lucien~Lucien, sur l'étiquette : Attention à la tête. Pas la tienne, la mienne.
+
+== p_4 | L'étiquette de la clé 4 : Montée du Perron.
+4 lucien~Lucien, sur l'étiquette : Un coude, une rampe, un chat.
+
+== p_5 | L'étiquette de la clé 5 : Impasse des Capucins.
+5 lucien~Lucien, sur l'étiquette : Une impasse, c’est une porte timide.
+
+== p_6 | L'étiquette de la clé 6 : Rue Lorette.
+6 lucien~Lucien, sur l'étiquette : Personne ne la connaît. Elle ne s’en plaint pas.
+
+== p_7 | L'étiquette de la clé 7 : La cave de Chez Mado.
+7 lucien~Lucien, sur l'étiquette : Celle du mercredi matin.
+
+== p_8 | L'étiquette de la clé 8 : Rue Capponi.
+8 lucien~Lucien, sur l'étiquette : Le numéro impair.
+
+== p_9 | L'étiquette de la clé 9 : Tables-Claudiennes.
+9 lucien~Lucien, sur l'étiquette : Les Romains passaient déjà. En se plaignant.
+
+== p_10 | L'étiquette de la clé 10 : Montée de l’Amphithéâtre.
+10 lucien~Lucien, sur l'étiquette : Ça sent la pierre mouillée et le lion.
+
+== p_11 | L'étiquette de la clé 11 : Passage de l’Abbaye.
+11 lucien~Lucien, sur l'étiquette : Des dames très silencieuses. On s’entendait bien.
+
+== p_12 | L'étiquette de la clé 12 : Sous le Gros Caillou.
+12 lucien~Lucien, sur l'étiquette : Sous ce qui ne bouge pas.
+
+== p_13 | L'étiquette de la clé 13 : Cour des Moirages.
+13 lucien~Lucien, sur l'étiquette : On y pliait la soie. On y plie encore les gens.
+
+== p_14 | L'étiquette de la clé 14 : Montée Saint-Sébastien.
+14 lucien~Lucien, sur l'étiquette : Trois paliers. Je compte pour toi.
+
+== p_15 | L'étiquette de la clé 15 : Montée de la Grande-Côte.
+15 lucien~Lucien, sur l'étiquette : Par la porte que tout le monde voit.
+
+== p_16 | L'étiquette de la clé 16 : La cave de la rue Burdeau.
+16 lucien~Lucien, sur l'étiquette : Le milieu des pentes. Pas encore le milieu.
+
+== p_17 | L'étiquette de la clé 17 : Passage des Terreaux.
+17 lucien~Lucien, sur l'étiquette : Il fait un coude. Moi aussi.
+
+== p_18 | L'étiquette de la clé 18 : Passage Tolozan.
+18 lucien~Lucien, sur l'étiquette : Deux portes, un seul concierge, il dort.
+
+== p_19 | L'étiquette de la clé 19 : Le soupirail des Terreaux.
+19 lucien~Lucien, sur l'étiquette : On entend les gens s’aimer au-dessus.
+
+== p_20 | L'étiquette de la clé 20 : Passage Ménestrier.
+20 lucien~Lucien, sur l'étiquette : Côté Rhône. L’autre pays.
+
+== p_21 | L'étiquette de la clé 21 : Rue Dubois.
+21 lucien~Lucien, sur l'étiquette : Une voûte. Un courant d’air. Rien d’autre, et c’est déjà bien.
+
+== p_22 | L'étiquette de la clé 22 : Passage des Imprimeurs.
+22 lucien~Lucien, sur l'étiquette : Ils travaillaient la nuit, eux aussi.
+
+== p_23 | L'étiquette de la clé 23 : Traboule du quai Saint-Antoine.
+23 lucien~Lucien, sur l'étiquette : Entre les poissons et les livres.
+
+== p_24 | L'étiquette de la clé 24 : Rue Thomassin.
+24 lucien~Lucien, sur l'étiquette : Elle ne mène nulle part. J’y vais souvent.
+
+== p_25 | L'étiquette de la clé 25 : Passage de l’Argue.
+25 lucien~Lucien, sur l'étiquette : La seule où je mets une cravate.
+
+== p_26 | L'étiquette de la clé 26 : Petit passage de l’Argue.
+26 lucien~Lucien, sur l'étiquette : La petite sœur.
+
+== p_27 | L'étiquette de la clé 27 : Cour des Archers.
+27 lucien~Lucien, sur l'étiquette : Trois marches de trop.
+
+== p_28 | L'étiquette de la clé 28 : La petite porte de la rue de Pazzi.
+28 lucien~Lucien, sur l'étiquette : Le mardi.
+
+== p_29 | L'étiquette de la clé 29 : Rue Moncharmont.
+29 lucien~Lucien, sur l'étiquette : Le théâtre est à côté. Personne n’a jamais demandé.
+
+== p_30 | L'étiquette de la clé 30 : Rue des Trois-Passages.
+30 lucien~Lucien, sur l'étiquette : Trois. Comme quoi, d’autres y ont pensé avant.
+
+== p_31 | L'étiquette de la clé 31 : Voûte d’Ainay.
+31 lucien~Lucien, sur l'étiquette : La plus chère. Elle le sait.
+
+== p_32 | L'étiquette de la clé 32 : Quai Romain-Rolland.
+32 lucien~Lucien, sur l'étiquette : Les pieds dans l’eau.
+
+== p_33 | L'étiquette de la clé 33 : Traboule du Gouverneur.
+33 lucien~Lucien, sur l'étiquette : Le gouverneur est mort. La porte ferme toujours mal.
+
+== p_34 | L'étiquette de la clé 34 : La Longue Traboule.
+34 lucien~Lucien, sur l'étiquette : La plus longue. J’y ai perdu un parapluie et une dispute.
+
+== p_35 | L'étiquette de la clé 35 : Rue du Bœuf.
+35 lucien~Lucien, sur l'étiquette : La même, dans l’autre sens. Ce n’est pas la même.
+
+== p_36 | L'étiquette de la clé 36 : Montée du Garillan.
+36 lucien~Lucien, sur l'étiquette : Quatre volées. Elle siffle quand il vente.
+
+== p_37 | L'étiquette de la clé 37 : Montée du Change.
+37 lucien~Lucien, sur l'étiquette : Un banc. Je t’y ai attendue, une fois.
+
+== p_38 | L'étiquette de la clé 38 : Montée des Chazeaux.
+38 lucien~Lucien, sur l'étiquette : Deux cent vingt-huit. Compte-les si tu ne me crois pas.
+
+== p_39 | L'étiquette de la clé 39 : Montée Nicolas-de-Lange.
+39 lucien~Lucien, sur l'étiquette : La dernière avant le ciel.
+
+== p_40 | L'étiquette de la clé 40 : Rue Saint-Georges.
+40 lucien~Lucien, sur l'étiquette : Celle de Joséphine. Elle ne le sait pas.
+
+== jalon_10 [sms:leon] | Dix portes ouvertes.
+41 leon : On me dit que vous en êtes à dix. Il aurait haussé les épaules. Il aurait été très content.
+
+== jalon_20 [sms:zelie] | Vingt portes ouvertes.
+42 zelie~Zélie (dicté à un voisin) : VINGT ! IL M'EN A FALLU TROIS NUITS POUR LES PERCER ET VOUS VOUS PROMENEZ DEDANS ! C'EST BIEN !
+
+== jalon_30 [sms:mado] | Trente portes ouvertes.
+43 mado : Y a un courant d'air dans ma cave depuis que vous passez par là. Il sent la rue d'Hélène. Fermez derrière vous.
+
+== seule [variantes] | Une seule porte ouverte ne mène nulle part.
+44 zef : Il en faut une deuxième pour que ça fasse un chemin.
+45 fine : Une porte seule, c'est un placard.

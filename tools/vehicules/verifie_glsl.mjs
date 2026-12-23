@@ -26,7 +26,7 @@ function lit(nom, m, plus = '') {
   }
 }
 const brut = (nom, m) => { for (const [et, src] of [['vertex', m.vertexShader], ['fragment', 'vec4 linearToOutputTexel( vec4 v ) { return v; }\nvec3 toneMapping( vec3 c ) { return c; }\n' + m.fragmentShader]]) { const som = et === 'vertex', t = '#version 310 es\n' + PREC + traduit((som ? TS : TF) + deroule(F(inclus(src))), som); n++; try { glslang.compileGLSL(t, et, false); } catch (e) { faute++; const L = t.split('\n'); console.log(`\n### ${nom} (${et})`); for (const x of String(e.message || e).split('\n').filter((y) => /ERROR/.test(y)).slice(0, 4)) { const k = +(x.match(/:(\d+):/) || [])[1]; console.log('  ' + x + '\n      ' + (L[k - 1] || '').trim().slice(0, 300)); } } } };
-const LOTS = '#define USE_BATCHING\n#define gl_DrawID 0\n';
+const LOTS = '#define USE_BATCHING\n';
 for (const niveau of ['haute', 'moyenne', 'legere']) {
   const mat = { prepare: creerBranche({ U: creerUniformes(), niveau, table: [], lib: {}, inverse: true, reflets: niveau === 'haute' }) }, ctx = { mat, niveau }, reg = new Registre(), haute = niveau === 'haute', V = '#define USE_CLEARCOAT\n#define PHYSICAL\n#define IOR\n#define USE_SPECULAR\n';
   lit(niveau + '_vernis', matiereCorps(ctx, reg, { simple: !haute, rue: haute }), LOTS + (haute ? V : '')); lit(niveau + '_simple', matiereCorps(ctx, reg, { simple: true, rue: haute }), LOTS); lit(niveau + '_loin', matiereCorps(ctx, reg, { simple: true, loin: true }), LOTS); lit(niveau + '_vitre', matiereVitre(ctx, reg, { rue: haute }), LOTS + '#define PREMULTIPLIED_ALPHA\n'); lit(niveau + '_joueur', matiereCorps(ctx, reg, { simple: niveau === 'legere', rue: niveau !== 'legere', ecran: haute }), LOTS + (niveau === 'legere' ? '' : V));

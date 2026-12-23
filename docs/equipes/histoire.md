@@ -13,6 +13,11 @@ Bible : `docs/histoire/bible.md`. Carte des missions : `docs/histoire/missions.m
 | `jeu.histoire.relation(clan, delta?)`, `humeur(clan)` | -100..100 ; ennemi, hostile, mefiant, cordial, ami. Événement `relation { clan, valeur, delta, humeur }` |
 | `jeu.histoire.messagerie()`, `appli(cle)`, `astuce()` | le message non lu de Zef ; applications `bajafle`, `debaroule`, `pigeonnier`, `fourchette`, `zou`, `serenite` ; phrase d'écran de chargement |
 | `jeu.histoire.apres(fichier, bloc, s)` | message ou appel livré quand tout est calme |
+| `jeu.histoire.rue` | petites choses qui arrivent dans la rue, hors mission (douze événements, `src/histoire/rue.js`) : `essai('mime')`, `actif`, `courant` ; événement `rue { id, etat: 'debut' \| 'fin', ok }` ; `reglages.rue === false` les coupe |
+| `jeu.histoire.antenne`, `disque(station)` | ce que disent les radios au volant (`antenne { actif, station, bloc, qui, cle }`, puis `parle`), bulletins sur ce que le joueur vient de faire ; `disque('Saône FM')` -> `{ artiste, titre }` |
+| `jeu.histoire.monument(o)` | le Gros Caillou sur son socle (187, −1868) : `{}`, `{ faux, nez }`, `{ sans: true }` |
+| `jeu.histoire.apprend(cle)` | conseil de commande, une seule fois par partie, écrit pour ce que le joueur tient en main (`competences.js`, `CONSEILS`) |
+| `jeu.histoire.jour(d)` | avance l'horloge au prochain jour voulu (0 = lundi) ; chaque mission a le sien (`missions/index.js`, `JOURS`) |
 | `jeu.histoire.cleDe(qui, texte)` | clé d'une réplique, donc nom de son fichier de voix |
 
 Événements émis, à prendre ou à laisser : `titre`, `acte { n, nom }`, `siffle { qui, notes, x, z }`, `cloches`, `eclairage { actif }`, `piano { x, z, joue, juste }`, `corde`, `oreille { actif | indice }`, `debaroule { actif }`, `foreuse`, `rame`, `inondation`, `recit { actif }` (on est dans ce que Zef raconte), `decision { cle, valeur }`.
@@ -28,7 +33,12 @@ Règle des trois notes (mi, sol dièse, si) : on n'en entend que deux avant la m
 3. Lieux : toujours par leur nom (`'bouchon'`, `'bourse@auto'`, `'banque:casier_1'`), jamais de coordonnées dans une mission. `src/histoire/lieux.js` suit les vraies portes d'INTÉRIEURS.
 4. `node tools/histoire/verifie.mjs h13` (quelques secondes) puis `node tools/histoire/joue.mjs h13` (vrai moteur) et `--vrai` (durées réelles).
 
+- Lumière : `h.scene` pose la nuit, et dans les pièces, une lampe douce à côté de la caméra et une plus froide derrière ceux qui parlent (`projecteurs`) ; `{ lumiere: 0 }` pour s'en passer.
+- Trajet : `h.trajet` se conduit en entier ; une fois la conversation finie, une invite « Passer le trajet » apparaît (sauf `passe: false`). `coupe` n'agit que dans le prologue et dans les essais.
+
 ## Outils
+- `node tools/histoire/joue.mjs --rue` : les événements de rue, un par un, avec Zef puis Fine. `node tools/histoire/joue.mjs h00 --vue=21,44` : contrôle d'essai.js avant une photo.
+- Images dans le vrai jeu, sur la ferme : `tools/ferme/images.sh histoire shots/histoire/ferme '[{"fumee":["--joue","h00"]}]'` ; à une réplique précise, une vue de `lab/jeu.js` avec `{ essai: ['histoire', 'h00', 21] }`.
 - `tools/histoire/compile.mjs` : scènes -> JSON pour SON, `pack.js` et `ambiance.js` pour le jeu. Signale parenthèses, répliques trop longues, numéros répétés.
 - `tools/histoire/verifie.mjs` : vrais verbes, faux monde. Lieux, points d'intérieur, règle 4 d'EXACTITUDE, répliques jamais dites, blocages, reprise à chaque point de passage, durées, variété.
 - `tools/histoire/joue.mjs` : vrai moteur sous Node, pilote automatique. `--choix=b,ben,basile`, `--echec=<point>`, `--bavard`.

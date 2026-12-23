@@ -1,0 +1,71 @@
+@ s24 « Contrejour » — Un dimanche, six heures quarante. Fine. Inès Carle photographie une ville où il n'y a personne. Moment calme.
+
+== rendezvous | Quai Romain-Rolland, la nuit finit. Inès Carle, trente-six ans, un trépied sur l'épaule, deux gobelets dans une main.
+1 ines : Vous êtes à l'heure.
+2 fine : Je suis en avance. C'est vous qui êtes à l'heure.
+3 ines : J'ai pris deux cafés. Je savais pas si vous en buviez.
+4 fine (prend le gobelet) : Non.
+5 ines : …Et là ?
+6 fine : Il est chaud.
+7 ines (elle rit) : Bon. Je fais un livre sur une ville où il n'y a personne.
+8 fine : Il y a cinq cent mille habitants.
+9 ines : Le dimanche, il y a douze minutes où ils dorment tous en même temps. Après, y a les coureurs.
+10 fine : Que dois-je faire ?
+11 ines : Regarder. Vous, vous entendez tout, mais vous regardez jamais.
+
+== consigne | Elle lui met l'appareil dans les mains.
+12 ines : Trois vues. Personne dans le cadre. Pas un chien.
+13 fine : Et si quelqu'un passe ?
+14 ines : On attend. C'est tout le métier, attendre. Le reste, c'est un bouton.
+
+== intrus [variantes] | Il y a quelqu'un dans l'image.
+15 ines : Un coureur. Je hais les coureurs.
+16 ines : Là, à gauche. Une manche. Si, si, une manche.
+17 fine : Il rattache son lacet. Il en a deux.
+18 ines : Laissez-le sortir. Doucement. Au revoir, monsieur.
+19 fine : On ne pourrait pas lui demander de… ne pas être ?
+20 ines : Pas grave. On a toute la nuit. Enfin, plus que dix minutes.
+
+== vue_un | La Saône est lisse comme une assiette. Pas un bruit.
+21 fine : Il y a un si, sous le pont.
+22 ines : Moi, je vois un reflet.
+23 fine : C'est peut-être la même chose.
+24 ines (la regarde, un peu trop longtemps) : Peut-être.
+
+== vue_deux | Place des Terreaux. Les réverbères s'éteignent un par un. Le banc connecté clignote tout seul.
+25 ines : Vous avez toujours habité seule ?
+26 fine : J'ai neuf pianos.
+27 ines : C'est pas ce que je demande.
+28 fine : Je sais. J'essayais de gagner du temps.
+
+== vue_trois | L'esplanade, en haut de la colline. Toute la ville à leurs pieds. Le ciel est jaune sur un bord.
+29 ines : Dans quatre minutes, elle se réveille.
+30 fine : Comment le savez-vous ?
+31 ines : Y a une fenêtre, là-bas, au sixième. Une dame. Tous les dimanches. Elle ouvre, elle regarde, elle referme. Après, tout s'allume.
+32 fine : Vous la connaissez ?
+33 ines : Je l'attends. C'est pas pareil. C'est presque mieux.
+
+== retardateur | Inès a posé le trépied. Elle recule, elle regarde dans l'appareil, elle tourne une bague.
+34 ines : Mettez-vous là. Contre la rambarde. Pour l'échelle.
+35 fine : D'habitude, c'est Basile, l'échelle.
+36 ines (elle règle le retardateur) : Dix secondes. Bougez pas.
+37 ines (elle ne bouge pas non plus ; puis si ; elle vient à côté) : …
+38 fine : Vous êtes dans le cadre.
+39 ines : Oui.
+40 fine : Vous aviez dit : personne.
+41 ines : …Oui.
+
+== apres_vue | Le déclic. En bas, au sixième, une fenêtre s'est ouverte.
+42 ines (elle regarde l'écran, elle ne le montre pas) : Celle-là, elle ira pas dans le livre.
+43 fine : Elle est ratée ?
+44 ines : Non.
+45 fine (elle finit le café, froid) : C'est très mauvais.
+46 ines : Vous l'avez bu.
+47 fine : Oui.
+
+== bilan [variantes] | Procès-verbal. Il n'y a pas de procès-verbal.
+48 basile : Trois photographies sans personne. Une quatrième, dont on n'a pas voulu me parler.
+
+== apres_ines [sms:ines] | Le lundi.
+49 ines : J'ai développé. Vous regardez l'appareil comme si c'était lui qui mentait.
+50 ines : C'est la meilleure.

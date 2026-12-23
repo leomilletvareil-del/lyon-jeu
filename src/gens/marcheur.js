@@ -77,6 +77,7 @@ export class Marcheur extends Corps {
   }
   cameraYeux(dt, cam) { // première personne : la tête disparaît, les bras restent
     const R = this.r, f = this.fig, o = this.oeil([0, 0, 0]), jo = this.vis.oui ? 1 : 0; ressort(R.kt, 0, 0.09, dt); ressort(R.kc, 0, 0.09, dt); const cap = this.camCap + R.kc.x, t = borne(this.camTan + R.kt.x, -1.25, 1.25), s = Math.sin(cap), c = Math.cos(cap), ct = Math.cos(t), P = this.oeilL || (this.oeilL = { x: o[0], y: o[1], z: o[2] }); if (!this.camP || Math.hypot(P.x - o[0], P.z - o[2]) > 1.5) { P.x = o[0]; P.y = o[1]; P.z = o[2]; } const k = 1 - Math.exp(-dt * 30), kv = 1 - Math.exp(-dt * 16); P.x += (o[0] - P.x) * k; P.z += (o[2] - P.z) * k; P.y += (o[1] - P.y) * kv; this.camP = [P.x + s * 0.05, P.y + 0.03, P.z + c * 0.05];
+    { const Y = this.axeYeux || (this.axeYeux = {}); Y.x = this.camP[0]; Y.y = this.camP[1]; Y.z = this.camP[2]; Y.cap = cap; Y.tan = t; } // l'arme en joue s'aligne dessus
     cam.position.set(...this.camP); cam.up.set(0, 1, 0); cam.lookAt(P.x + s * (0.05 + ct * 6), P.y + 0.03 + Math.sin(t) * 6, P.z + c * (0.05 + ct * 6)); const fov = ressort(R.fov, jo ? this.fovVise || 46 : 68, 0.1, dt); if (Math.abs(cam.fov - fov) > 0.02) { cam.fov = fov; cam.updateProjectionMatrix(); } f.visible = true; f.sansTete = true;
   }
   /** Autoportrait : le bras droit tend le téléphone, la caméra est dans la main ; le regard de la souris déplace le bras. */
