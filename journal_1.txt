@@ -1,0 +1,35 @@
+     1 s kit déballé 4 secteurs
+   173 s photo aérienne 144 sur 144
+   173 s réseau des véhicules True
+   268 s INCOMPLET 6_6 ['t', 'm', 'v', 'p']
+   268 s fini 3 secteurs sur 4
+1_10 plan 45 s, processeur 43 s
+1_10 peinture 31 s, processeur 42 s
+1_10 tk 0 s, processeur 0 s
+1_10 tuiles 14 s, processeur 14 s
+1_10 mobilier 2 s, processeur 3 s
+1_10 arbres 0 s, processeur 0 s
+1_10 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 1 reste 8 95 s
+
+ÉCHEC plan 6_6  c1 = os.times() |                                                                                                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 523, in fabrique |     t = time.time(); S = Source(I, J); B = charge_bati(S); V = voies(S); il = largeurs(S, V, B); pk = U([g for p, k, g, A in S.osm if k == 'A' and p.get('amenity') == 'parking' and p.get('parking', 'surface') in ('surface', 'street_side', 'lane') and dehors(p)]); E, R, ref, fos, F, dur = chaussees(S, B, V, il, pk); ph = Photo(S); K, mar, ml = classe(S, B, V, R, ref, fos, F, dur, ph) |                                                                                                                                                                                                                                                                                                  ~~~~~~~~~^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 207, in chaussees |     F, dur = faces(S, B, V, ilots, []); a = part(F, E); aire = shapely.area(F); Co = Contours(F); lm, _ = Co.sur(np.array(S.lig('limite'), object)); mm, _ = Co.sur(np.array(S.lig('mur', None, .4), object)); arb = arbres_connus(S); Ta = cKDTree(arb) if len(arb) else None |              ~~~~~^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/lyon-jeu/lyon-jeu/tools/sol/plan.py", line 164, in faces |     L = dur + lignes(B.boundary.intersection(W)) + [W.exterior] + [g for g in douces if g is not None and not g.is_empty] |                      ^^^^^^^^^^^^^^^^^^^^^^^ | AttributeError: 'NoneType' object has no attribute 'intersection' | 
+secteurs finis dans cette tranche 0 reste 9 3 s
+
+7_11 plan 31 s, processeur 31 s
+7_11 peinture 39 s, processeur 48 s
+7_11 tk 0 s, processeur 0 s
+7_11 tuiles 12 s, processeur 12 s
+7_11 mobilier 0 s, processeur 0 s
+7_11 arbres 0 s, processeur 0 s
+7_11 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 1 reste 8 84 s
+
+9_9 plan 29 s, processeur 29 s
+9_9 peinture 48 s, processeur 59 s
+9_9 tk 0 s, processeur 0 s
+9_9 tuiles 14 s, processeur 14 s
+9_9 mobilier 1 s, processeur 1 s
+9_9 arbres 0 s, processeur 0 s
+9_9 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 1 reste 8 95 s
+
