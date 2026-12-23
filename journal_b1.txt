@@ -1,0 +1,41 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:07:18 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=bruits
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'transformers<5'
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "b1", "etape": "bruits", "faire": "bruits.ferme:trie", "minutes": 36, "sons": ["amb_terrasse", "amb_grillons", "amb_gare", "clochette", "corne_bateau", "pas_eau", "rideau_fer", "trinque", "photo", "choc_bois", "pneu_crisse", "voiture_passe_mouille", "bateau", "pigeon", "chat", "rire_homme", "douille", "de_machine"]}
+amb_terrasse 25 écoutés ; 0.298 Asian Restaurant. wav (gusgus26, CC0, 26.91 s) | 0.297 Sizzle Stir Fry.wav (bsumusictech, CC0, 20.95 s) | 0.294 Tachinomi yatai .wav (kaonaya, CC0, 29.92 s) | 0.266 Indoor adult murmur, large group.wav (SpliceSound, CC0, 22.07 s)
+amb_grillons 41 écoutés ; 0.491 Night Ambiance - 44.1k, 16-Bit Depth.a (DidntGoToFilmSchool, CC0, 19.5 s) | 0.49 Crickets (thedogryan420, CC0, 12.5 s) | 0.486 LARGE FIELD LATE NIGHT DISTANT TOWN RE (mitchellsounds, CC-BY 3.0, 26.41 s) | 0.48 crickets (rucisko, CC-BY 3.0, 27.12 s)
+amb_gare 33 écoutés ; 0.343 RunningForTrain.flac (qubodup, CC0, 14.54 s) | 0.342 NYC Subway - Last stop Hudson Yards -  (polymorpheva, CC0, 28.81 s) | 0.305 Subway Platform Noise with Train Pulli (synthetic-oz, CC-BY 3.0, 18.75 s) | 0.289 TrainStation2.wav (pcaeldries, CC-BY 3.0, 19.16 s)
+clochette 45 écoutés ; 0.57 door bell.wav (kulppari, CC0, 1.22 s) | 0.536 shop_door_bell.wav (3bagbrew, CC-BY 3.0, 8.0 s) | 0.505 Doorbell11.wav (FrogPrince79, CC0, 3.71 s) | 0.496 Doorbell (vdr3, CC0, 5.25 s)
+corne_bateau 44 écoutés ; 0.384 Ocean Cruise Liner Ship (TiredHippo, CC0, 21.82 s) | 0.362 Cruise Ship Horn, 3x (Kinoton, CC0, 28.0 s) | 0.331 queen-mary-2_NY-3.wav (skitchscharff, CC0, 14.2 s) | 0.331 msfinmarken_Bergen.aif (milo, CC-BY 3.0, 17.0 s)
+pas_eau 43 écoutés ; 0.412 Stepping in puddles w ambient rain.wav (mffm, CC0, 21.76 s) | 0.364 splashing footsteps1.mp3 (soundmary, CC-BY 3.0, 6.7 s) | 0.356 puddle splashing in shop.wav (k.ritter, CC0, 12.71 s) | 0.352 footsteps in a water puddle (hintringer, CC0, 9.64 s)
+rideau_fer 45 écoutés ; 0.446 garage_door_electric_open_inside.wav (magedu, CC-BY 3.0, 28.8 s) | 0.333 Light Metal Gate Close (qubodup, CC-BY 3.0, 5.5 s) | 0.318 Metal door closing, locking and leavin (avakas, CC-BY 3.0, 26.17 s) | 0.318 Opening Garage Doors.wav (earthsounds, CC-BY 3.0, 5.02 s)
+trinque 45 écoutés ; 0.569 Wine glasses clink.mp3 (DJ Burnham, CC-BY 3.0, 6.82 s) | 0.549 Glass Clinks.wav (bolcol, CC0, 26.08 s) | 0.516 Knife Hitting Wine Glass.wav (bolcol, CC0, 20.84 s) | 0.514 clink of glasses (SirMediabert, CC0, 6.51 s)
+photo 45 écoutés ; 0.563 Camera Focusing and Shutter (uEffects, CC0, 7.7 s) | 0.562 canon 40D camera shutter.wav (blukotek, CC0, 2.45 s) | 0.555 cameraflash.mp3 (seedlife, CC0, 2.06 s) | 0.554 pentax me - shutter 02.wav (Anthousai, CC0, 0.5 s)
+choc_bois 45 écoutés ; 0.461 Snapping, Wooden Fence, H.wav (InspectorJ, CC-BY 3.0, 2.73 s) | 0.439 Snapping, Wooden Fence, A.wav (InspectorJ, CC-BY 3.0, 5.89 s) | 0.409 Wood Crack 1 (corkscr3w, CC0, 1.63 s) | 0.396 Wood_Bones_Break_Slow_Juicy - 02.ogg (LamaMakesMusic, CC0, 0.82 s)
+pneu_crisse 45 écoutés ; 0.344 AE0091 Volvo 740 GLE handbrake turn 02 (audible-edge, CC-BY 3.0, 7.54 s) | 0.331 car screech (waveplay, CC0, 1.99 s) | 0.32 AE0090 Volvo 740 GLE handbrake turn 01 (audible-edge, CC-BY 3.0, 10.37 s) | 0.283 Train-1_Arrival_Outside_Screech_Steam. (LamaMakesMusic, CC0, 14.87 s)
+voiture_passe_mouille 45 écoutés ; 0.4 car pass me by.wav (Zbyhek, CC-BY 3.0, 7.91 s) | 0.399 Single Car Pass_City Ambience.wav (Hupguy, CC0, 8.47 s) | 0.379 Cars_Passing_By_Rainy_Day_Atmo.WAV (equiloud, CC-BY 3.0, 19.0 s) | 0.333 Car passing (_jack, CC0, 6.72 s)
+bateau 37 écoutés ; 0.406 ship engine.wav (monotraum, CC0, 26.71 s) | 0.404 Diesel engine 1.WAV (Sandermotions, CC0, 20.58 s) | 0.369 Boat Slowing and and Stopping (bone666138, CC-BY 3.0, 13.48 s) | 0.354 Bangkok Saphan Taksin Boat 2.WAV (freesoundjon01, CC0, 28.46 s)
+pigeon 45 écoutés ; 0.43 Cooing Doves (FairhavenCollection, CC0, 17.01 s) | 0.427 pigeon.wav (squashy555, CC0, 12.76 s) | 0.425 20071229.cooing.wav (dobroide, CC-BY 3.0, 25.59 s) | 0.328 20061030.pigeon.wings.ms.03.flac (dobroide, CC-BY 3.0, 7.58 s)
+chat 45 écoutés ; 0.473 Cat irritated meow (pushkin, CC0, 20.49 s) | 0.436 Cat Meowing.mp3 (thearxx08, CC0, 1.38 s) | 0.423 Cat meowing x5 (peridactyloptrix, CC0, 16.44 s) | 0.417 Cat Meow 3 (ebcrosby, CC-BY 3.0, 2.19 s)
+rire_homme 45 écoutés ; 0.348 Laugh_male_quiet.wav (Adam_N, CC0, 2.02 s) | 0.337 timber-chuckling.aiff (jhx4mp, CC0, 5.22 s) | 0.33 Nerd Laugh 1.wav (ecfike, CC0, 1.52 s) | 0.289 LEGUERN_Tracy_2015_2016_menlaugh.wav (iut_Paris8, CC0, 1.9 s)
+douille 45 écoutés ; 0.588 bullet shells - linearly 01.wav (Anthousai, CC0, 3.94 s) | 0.572 bullet shells - linearly 02.wav (Anthousai, CC0, 3.0 s) | 0.552 Shell_9mm_luger_02.wav (CGEffex, CC-BY 3.0, 0.74 s) | 0.545 Shell_.22_Remington_02.wav (CGEffex, CC-BY 3.0, 1.01 s)
+de_machine 41 écoutés ; 0.399 Machine loop 02.wav (The Baron, CC-BY 3.0, 3.41 s) | 0.384 Sewing machine (tutenchwimse, CC0, 17.24 s) | 0.374 Old Bosch Sawing Machine, Start Fast,  (avakas, CC0, 11.85 s) | 0.363 sewing machine.wav (temawas, CC0, 26.62 s)
+fini en 336 s
+Wed Dec 23 21:15:38 UTC 2026
