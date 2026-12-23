@@ -1,0 +1,83 @@
+outils à jour : outils du son 23/12 21:40
+Wed Dec 23 20:42:15 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=qwen
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops 'onnx-asr[cpu,hub]' praat-parselmouth pyloudnorm huggingface_hub safetensors soxr
++ uv pip install --system -q distillmos
++ case "$E" in
++ uv pip install --system -q transformers==4.57.3 accelerate==1.12.0 onnxruntime sox
++ uv pip install --system -q --no-deps qwen-tts==0.1.1
++ sudo apt-get install -y -qq sox
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "q4", "etape": "qwen", "faire": "voix.prod:casting", "moteur": "qwen", "B": 4, "minutes": 45, "voix": ["basile", "ferlay", "jo", "aime", "pinchard", "josiane", "greffe", "passant.7", "passante.7", "marinier.2", "collaborateur.2", "auditrice.0"]}
+[0;93m2026-12-23 20:55:49.479395612 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+basile~qwen50 4.702 {'duree': np.float64(11.6), 'per': 0.0, 'mos': 4.33, 'f0': 152.1, 'f0_etendue': 6.2, 'voise': 0.51, 'trou': 0.52} Pardon, excusez-moi. J'ai rédigé le compte rendu, comme vous me l'aviez demandé. J'ai mis 
+basile~qwen51 4.212 {'duree': np.float64(11.78), 'per': 0.0, 'mos': 4.1, 'f0': 185.2, 'f0_etendue': 7.3, 'voise': 0.45, 'trou': 0.76} Pardon, excusez-moi. J'ai rédigé le compte rendu, comme vous me l'aviez demandé. J'ai mis 
+basile~qwen52 4.79 {'duree': np.float64(9.79), 'per': 0.0, 'mos': 4.33, 'f0': 173.6, 'f0_etendue': 10.7, 'voise': 0.46, 'trou': 0.67} Pardon, excusez-moi. J'ai rédigé le compte rendu. Comme vous me l'aviez demandé, j'ai mis 
+basile~qwen53 4.916 {'duree': np.float64(12.69), 'per': 0.0, 'mos': 4.58, 'f0': 148.0, 'f0_etendue': 11.1, 'voise': 0.41, 'trou': 1.24} Pardon, excusez-moi. J'ai rédigé le compte rendu, comme vous me l'aviez demandé. J'ai mis 
+ferlay~qwen50 4.024 {'duree': np.float64(7.71), 'per': 0.0, 'mos': 4.43, 'f0': 291.9, 'f0_etendue': 7.0, 'voise': 0.63, 'trou': 0.72} J'ai pas le temps, j'ai le chat, j'ai la machine qui tourne et j'ai laissé ma porte ouvert
+ferlay~qwen51 4.083 {'duree': np.float64(7.38), 'per': 0.0, 'mos': 4.65, 'f0': 314.3, 'f0_etendue': 9.0, 'voise': 0.65, 'trou': 0.72} J'ai pas le temps, j'ai le chat, j'ai la machine qui tourne et j'ai laissé ma porte ouvert
+ferlay~qwen52 4.217 {'duree': np.float64(7.26), 'per': 0.014, 'mos': 4.24, 'f0': 267.5, 'f0_etendue': 9.0, 'voise': 0.6, 'trou': 0.54} J'ai pas le temps, j'ai les chats, j'ai la machine qui tourne et j'ai laissé ma porte ouve
+ferlay~qwen53 3.976 {'duree': np.float64(6.44), 'per': 0.0, 'mos': 4.44, 'f0': 305.9, 'f0_etendue': 10.9, 'voise': 0.63, 'trou': 0.26} J'ai pas le temps, j'ai le chat, j'ai la machine qui tourne et j'ai laissé ma porte ouvert
+jo~qwen50 4.712 {'duree': np.float64(10.47), 'per': 0.0, 'mos': 4.43, 'f0': 173.0, 'f0_etendue': 7.1, 'voise': 0.45, 'trou': 1.14} Prenez votre temps. Je ne suis pas pressée. Vous allez me raconter votre soirée une deuxiè
+jo~qwen51 4.66 {'duree': np.float64(9.19), 'per': 0.0, 'mos': 4.42, 'f0': 176.5, 'f0_etendue': 5.5, 'voise': 0.47, 'trou': 1.05} Prenez votre temps, je ne suis pas pressée. Vous allez me raconter votre soirée une deuxiè
+jo~qwen52 4.974 {'duree': np.float64(9.49), 'per': 0.0, 'mos': 4.65, 'f0': 171.6, 'f0_etendue': 5.4, 'voise': 0.49, 'trou': 0.64} Prenez votre temps, je ne suis pas pressée. Vous allez me raconter votre soirée une deuxiè
+jo~qwen53 4.546 {'duree': np.float64(8.41), 'per': 0.0, 'mos': 4.52, 'f0': 202.6, 'f0_etendue': 6.5, 'voise': 0.53, 'trou': 0.93} Prenez votre temps. Je ne suis pas pressée. Vous allez me raconter votre soirée une deuxiè
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+aime~qwen50 4.769 {'duree': np.float64(14.97), 'per': 0.01, 'mos': 4.54, 'f0': 85.1, 'f0_etendue': 9.4, 'voise': 0.39, 'trou': 0.98} On ne siffle pas sur un plateau. Jamais. La dernière fois que quelqu'un a sifflé ici, le l
+aime~qwen51 4.704 {'duree': np.float64(12.34), 'per': 0.01, 'mos': 4.25, 'f0': 111.0, 'f0_etendue': 8.4, 'voise': 0.36, 'trou': 0.87} On ne siffle pas sur un plateau, jamais. La dernière fois que quelqu'un a sifflé ici, le l
+aime~qwen52 4.97 {'duree': np.float64(12.59), 'per': 0.02, 'mos': 4.62, 'f0': 112.2, 'f0_etendue': 7.7, 'voise': 0.42, 'trou': 0.92} On ne siffle pas sur un plateau. Jamais. La dernière fois que quelqu'un a sifflé ici, le l
+aime~qwen53 4.228 {'duree': np.float64(13.76), 'per': 0.01, 'mos': 4.49, 'f0': 78.3, 'f0_etendue': 8.6, 'voise': 0.33, 'trou': 1.23} On ne siffle pas sur un plateau, jamais. La dernière fois que quelqu'un a sifflé ici, le l
+pinchard~qwen50 2.201 {'duree': np.float64(8.52), 'per': 0.0, 'mos': 4.08, 'f0': 281.2, 'f0_etendue': 6.5, 'voise': 0.71, 'trou': 0.18} Mon cher client, mon cher ami, vous êtes innocent, c'est 120 euros. Et si vous me dites qu
+pinchard~qwen51 4.241 {'duree': np.float64(9.88), 'per': 0.0, 'mos': 4.45, 'f0': 188.7, 'f0_etendue': 11.6, 'voise': 0.65, 'trou': 0.5} Mon cher client, mon cher ami, vous êtes innocent, c'est 120 euros. Et si vous me dites qu
+pinchard~qwen52 3.687 {'duree': np.float64(11.49), 'per': 0.0, 'mos': 4.02, 'f0': 191.9, 'f0_etendue': 12.1, 'voise': 0.57, 'trou': 1.0} Mon cher client, mon cher ami, vous êtes innocent, c'est 120 euros. Et si vous me dites qu
+pinchard~qwen53 4.723 {'duree': np.float64(10.59), 'per': 0.0, 'mos': 4.4, 'f0': 164.1, 'f0_etendue': 17.7, 'voise': 0.64, 'trou': 0.13} Mon cher client, mon cher ami, vous êtes innocent, c'est 120 euros. Et si vous me dites qu
+josiane~qwen50 4.152 {'duree': np.float64(15.31), 'per': 0.0, 'mos': 4.65, 'f0': 107.6, 'f0_etendue': 6.1, 'voise': 0.56, 'trou': 0.85} Radio Gongon, bonsoir. Oui, monsieur, vous êtes à l'antenne, c'est le principe. Non, je ne
+josiane~qwen51 4.98 {'duree': np.float64(14.46), 'per': 0.0, 'mos': 4.44, 'f0': 141.4, 'f0_etendue': 12.6, 'voise': 0.59, 'trou': 0.65} Radio Gongon, bonsoir. Oui, monsieur. Vous êtes à l'antenne. C'est le principe. Non, je ne
+josiane~qwen52 4.005 {'duree': np.float64(11.71), 'per': 0.0, 'mos': 4.71, 'f0': 100.0, 'f0_etendue': 7.3, 'voise': 0.41, 'trou': 0.89} Radio Gongon, bonsoir. Oui, monsieur, vous êtes à l'antenne, c'est le principe. Non, je ne
+josiane~qwen53 4.901 {'duree': np.float64(9.69), 'per': 0.02, 'mos': 4.73, 'f0': 125.8, 'f0_etendue': 11.2, 'voise': 0.54, 'trou': 0.8} Radio Gongbon, bonsoir. We monsieur. We're at antenna, c'est le principe. No, I'm not tris
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+greffe~qwen50 4.92 {'duree': np.float64(9.08), 'per': 0.028, 'mos': 4.61, 'f0': 209.0, 'f0_etendue': 7.5, 'voise': 0.73, 'trou': 0.45} It is 19 hours. A camionette has traversed the place Bellecour sans arrêter. The place was
+greffe~qwen51 4.988 {'duree': np.float64(10.06), 'per': 0.028, 'mos': 4.66, 'f0': 191.3, 'f0_etendue': 7.8, 'voise': 0.59, 'trou': 0.75} Il est 19h. Une camionnette a traversé la place Bellecour sans s'arrêter. La place va bien
+greffe~qwen52 4.984 {'duree': np.float64(9.11), 'per': 0.028, 'mos': 4.68, 'f0': 215.1, 'f0_etendue': 7.4, 'voise': 0.6, 'trou': 0.88} Il est 19h. Une camionnette a traversé la place Bellecour sans s'arrêter. La place va bien
+greffe~qwen53 4.944 {'duree': np.float64(9.84), 'per': 0.028, 'mos': 4.67, 'f0': 193.9, 'f0_etendue': 6.9, 'voise': 0.61, 'trou': 0.54} Il est 19h. Une camionnette a traversé la place Bellecour sans s'arrêter. La place va bien
+passant.7~qwen50 4.168 {'duree': np.float64(9.11), 'per': 0.0, 'mos': 4.22, 'f0': 198.6, 'f0_etendue': 15.4, 'voise': 0.67, 'trou': 0.55} Non mais là, c'est pas normal. Vous avez entendu ? Moi j'ai entendu. On devrait appeler qu
+passant.7~qwen51 3.082 {'duree': np.float64(7.73), 'per': 0.035, 'mos': 3.95, 'f0': 235.0, 'f0_etendue': 10.4, 'voise': 0.66, 'trou': 0.4} Oh mais là, c'est pas normal. Vous avez entendu? Moi j'ai entendu. On devrait appeler quel
+passant.7~qwen52 4.99 {'duree': np.float64(8.98), 'per': 0.012, 'mos': 4.51, 'f0': 139.6, 'f0_etendue': 9.2, 'voise': 0.52, 'trou': 0.81} Non mais là, c'est pas normal. Vous avez entendu ? Moi, j'ai entendu. On devrait appeler q
+passant.7~qwen53 3.77 {'duree': np.float64(8.42), 'per': 0.012, 'mos': 4.02, 'f0': 205.9, 'f0_etendue': 15.5, 'voise': 0.58, 'trou': 0.65} No mais là, c'est pas normal. Vous avez entendu? Moi j'ai entendu. On devrait appeler quel
+passante.7~qwen50 4.954 {'duree': np.float64(10.13), 'per': 0.0, 'mos': 4.45, 'f0': 210.8, 'f0_etendue': 8.4, 'voise': 0.42, 'trou': 0.9} Asseyez-vous une minute. Voilà. Vous êtes tout pâle. Vous avez mangé ce midi? Un café, ce 
+passante.7~qwen51 4.938 {'duree': np.float64(10.71), 'per': 0.0, 'mos': 4.5, 'f0': 176.3, 'f0_etendue': 8.8, 'voise': 0.44, 'trou': 1.05} Asseyez-vous une minute. Voilà. Vous êtes tout pâle. Vous avez mangé ce midi? Un café, ce 
+passante.7~qwen52 4.928 {'duree': np.float64(11.37), 'per': 0.0, 'mos': 4.57, 'f0': 162.1, 'f0_etendue': 7.6, 'voise': 0.42, 'trou': 0.95} Asseyez-vous une minute. Voilà. Vous êtes tout pâle. Vous avez mangé ce midi ? Un café, ce
+passante.7~qwen53 4.469 {'duree': np.float64(13.65), 'per': 0.0, 'mos': 4.5, 'f0': 195.2, 'f0_etendue': 7.8, 'voise': 0.33, 'trou': 1.63} Asseyez-vous une minute. Voilà. Vous êtes tout pâle. Vous avez mangé, ce midi? Un café? Ce
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+marinier.2~qwen50 1.497 {'duree': np.float64(7.59), 'per': 0.012, 'mos': 4.15, 'f0': 330.1, 'f0_etendue': 9.0, 'voise': 0.67, 'trou': 0.4} Le citadin, tu vas glisser avec tes chaussures. No, but vas-y, vas-y, on regarde, on a le 
+marinier.2~qwen51 3.562 {'duree': np.float64(6.61), 'per': 0.061, 'mos': 4.37, 'f0': 190.7, 'f0_etendue': 14.0, 'voise': 0.74, 'trou': 0.39} Hey, le citadin ! Tu vas glisser avec tes chaussures ? Non mais vas-y, vas-y, on regarde. 
+marinier.2~qwen52 1.995 {'duree': np.float64(6.13), 'per': 0.0, 'mos': 4.29, 'f0': 305.2, 'f0_etendue': 10.4, 'voise': 0.7, 'trou': 0.33} Hé ! Le citadin ! Tu vas glisser avec tes chaussures ! Non mais vas-y, vas-y, on regarde, 
+marinier.2~qwen53 2.311 {'duree': np.float64(7.96), 'per': 0.0, 'mos': 3.82, 'f0': 248.3, 'f0_etendue': 15.4, 'voise': 0.62, 'trou': 0.86} Hé! Le citadin, tu vas glisser avec tes chaussures! Non mais vas-y, vas-y, on regarde, on 
+collaborateur.2~qwen50 4.92 {'duree': np.float64(7.55), 'per': 0.0, 'mos': 4.6, 'f0': 79.8, 'f0_etendue': 5.6, 'voise': 0.49, 'trou': 0.91} Je vais vous accompagner vers la sortie. C'est une expérience très fluide. La plupart des 
+collaborateur.2~qwen51 4.88 {'duree': np.float64(6.42), 'per': 0.0, 'mos': 4.34, 'f0': 89.2, 'f0_etendue': 10.7, 'voise': 0.51, 'trou': 0.8} Je vais vous accompagner vers la sortie. C'est une expérience très fluide. La plupart des 
+collaborateur.2~qwen52 4.908 {'duree': np.float64(5.83), 'per': 0.0, 'mos': 4.5, 'f0': 126.3, 'f0_etendue': 12.6, 'voise': 0.53, 'trou': 0.85} Je vais vous accompagner vers la sortie. C'est une expérience très fluide. La plupart des 
+collaborateur.2~qwen53 4.12 {'duree': np.float64(9.12), 'per': 0.0, 'mos': 3.58, 'f0': 111.6, 'f0_etendue': 30.4, 'voise': 0.53, 'trou': 0.8} Je vais vous accompagner vers la sortie. C'est une expérience très fluide. La plupart des 
+auditrice.0~qwen50 4.594 {'duree': np.float64(8.72), 'per': 0.0, 'mos': 4.09, 'f0': 231.8, 'f0_etendue': 8.9, 'voise': 0.64, 'trou': 0.62} Hello? On mentant? I appeal for Monsieur Duban. I would say he has reason.
+auditrice.0~qwen51 5.166 {'duree': np.float64(8.18), 'per': 0.0, 'mos': 4.65, 'f0': 193.7, 'f0_etendue': 8.6, 'voise': 0.55, 'trou': 0.67} Allô ? On m'entend ? Je vous écoute tous les soirs, je fais ma vaisselle avec vous. J'appe
+auditrice.0~qwen52 4.864 {'duree': np.float64(8.82), 'per': 0.012, 'mos': 4.6, 'f0': 243.4, 'f0_etendue': 9.1, 'voise': 0.53, 'trou': 0.88} Allô ? On m'entend ? Je vous écoute tous les soirs, je fais ma vaisselle avec vous. Chappe
+auditrice.0~qwen53 4.681 {'duree': np.float64(9.01), 'per': 0.0, 'mos': 4.6, 'f0': 257.0, 'f0_etendue': 8.4, 'voise': 0.6, 'trou': 0.74} Allô, on m'entend ? Je vous écoute tous les soirs, je fais ma vaisselle avec vous, j'appel
+fini en 1427 s
+Wed Dec 23 21:19:38 UTC 2026
