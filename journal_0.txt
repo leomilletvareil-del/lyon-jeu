@@ -1,0 +1,39 @@
+[0;93m2026-12-23 20:06:26.119094060 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 20:06:26.142102490 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 20:06:26.149496616 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 20:06:26.171394260 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/habille.py", line 86, in _facade
+    m = mesure(r, f, l, portes) if cov > .5 else None; dv = {}
+        ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/enseignes.py", line 118, in mesure
+    if a + .2 < u < b - .2 and .6 < w < 3.4 and not any(abs(u - (p[0] + p[1]) / 2) < .5 for p in portes): P.append([max(a + .05, u - w / 2), min(b - .05, u + w / 2), y, max(linteau, y + 2.0)])
+                                                                                                                                                                                      ~~^~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'float'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_pages.py", line 22, in lot
+    D = json.load(open(f'{EQ}lots/s_{I}_{J}.json')); E, murs, n_ = habille(I, J, D['im'], D['TE'], D['OU']); im = {b: [f for f in l if f.get('ph')] for b, l in D['im'].items()}; json.dump(dict(im={b: l for b, l in im.items() if l}, murs=murs, bilan=n_), gzip.open(f'{R}/sortie/h_{I}_{J}.json.gz', 'wt'), ensure_ascii=False)
+                                                                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/habille.py", line 141, in habille
+    R_ = carte(_facade, T, 2); n = collections.Counter(); murs = {}; A = []
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ensemble.py", line 10, in carte
+    with mp.get_context('fork').Pool(min(COEURS, len(L)), _pret) as p: return p.map(f, L, paquet or max(1, len(L) // (COEURS * 8)))
+                                                                              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'float'
+ÉCHEC 2,3
