@@ -1,0 +1,40 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:15:56 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=bruits
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'transformers<5'
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "b4", "etape": "bruits", "faire": "bruits.ferme:trie", "minutes": 36, "sons": ["amb_circulation", "amb_pluie", "amb_chantier", "sirene_deux_tons", "pas_gravier", "porte_bois", "sonnette", "piece", "allumette", "corps_tombe", "moteur_ralenti", "bus", "metro_arrive", "corneille", "cri_homme", "rires_salle", "artifice"]}
+amb_circulation 44 écoutés ; 0.374 Street.wav (3dm0nd_M, CC0, 27.79 s) | 0.355 traffic.wav (jjjeahh, CC0, 29.13 s) | 0.338 highway_BG.wav (simosco, CC0, 29.05 s) | 0.329 Traffic (joaocardoso9, CC0, 18.99 s)
+amb_pluie 44 écoutés ; 0.471 evening_rain.wav (Fasolt, CC0, 17.0 s) | 0.451 INT_RainAgainstWindowPane.wav (jongrubbs, CC0, 26.12 s) | 0.433 Water City Ambience (murkertrer, CC0, 27.4 s) | 0.431 Rain on window.wav (mffm, CC0, 16.94 s)
+amb_chantier 29 écoutés ; 0.477 20131204_Construction Work_ZoomH2nXY.w (Soundscape_Leuphana, CC0, 16.35 s) | 0.46 20131204_Hammering Construction_ZoomH2 (Soundscape_Leuphana, CC0, 16.35 s) | 0.403 jackhammer.wav (Tomlija, CC-BY 3.0, 25.52 s) | 0.392 Construction, Jackhammer Excavator, A. (InspectorJ, CC-BY 3.0, 16.77 s)
+sirene_deux_tons 44 écoutés ; 0.566 MISC_Police_Siren_Various_Stationary_0 (conleec, CC0, 21.07 s) | 0.562 AMB_Siren_Police_Misc_Stationary_001.w (conleec, CC0, 20.38 s) | 0.542 police.wav (guitarguy1985, CC0, 27.49 s) | 0.526 police2.wav (guitarguy1985, CC0, 4.32 s)
+pas_gravier 43 écoutés ; 0.447 footsteps_gravel.aif (smokingsound, CC-BY 3.0, 2.78 s) | 0.425 Footsteps_On_Rough_Gravel.wav (purplewalrus23, CC0, 8.96 s) | 0.384 FOOTSTEPS_005.wav (rollingmill, CC0, 29.43 s) | 0.372 Walk on a gravel.wav (14FPanskaSilovsky_Petr, CC0, 6.52 s)
+porte_bois 45 écoutés ; 0.496 Wooden Door opening and closing with k (kd_jack, CC0, 7.04 s) | 0.496 open wooden doorlocked by safty chain_ (martian, CC0, 11.09 s) | 0.456 Light Hollow Wooden Door Open Close.wa (SpliceSound, CC0, 3.14 s) | 0.445 door open and close.mp3 (fattirewhitey, CC0, 4.52 s)
+sonnette 45 écoutés ; 0.445 Doorbell harsh (dav0r, CC0, 29.28 s) | 0.444 Doorbell apartment front door (hanneswannerberger, CC0, 5.23 s) | 0.439 Doorbell11.wav (FrogPrince79, CC0, 3.71 s) | 0.43 Doorbell9.wav (FrogPrince79, CC0, 2.48 s)
+piece 45 écoutés ; 0.512 11 - coins on a table.wav (14G_Panska_Vagnerova_Adela, CC0, 7.08 s) | 0.506 Coins_Table_Long.wav (LamaMakesMusic, CC0, 6.05 s) | 0.464 Coins.wav (Rainkiljoy, CC0, 11.0 s) | 0.453 Coins Drop.wav (CapsLok, CC0, 24.3 s)
+allumette 45 écoutés ; 0.529 Match Box Match Strike and Lighting a  (bbrocer, CC0, 14.9 s) | 0.522 20170530_wooden.match.02.wav (dobroide, CC-BY 3.0, 9.25 s) | 0.516 Matches Light Up.wav (CapsLok, CC0, 29.88 s) | 0.511 20170530_wooden.match.01.wav (dobroide, CC-BY 3.0, 18.18 s)
+corps_tombe 45 écoutés ; 0.242 Large Couch Falling Off Balcony.wav (deleted_user_4401185, CC-BY 3.0, 6.88 s) | 0.219 Stone dropping to ground_northern87 (northern87, CC0, 27.11 s) | 0.181 Thump 2 (_stubb, CC0, 1.5 s) | 0.156 Grassy thud (Coolshows101sound, CC-BY 3.0, 0.58 s)
+moteur_ralenti 42 écoutés ; 0.541 Car Engine.wav (ceberation, CC-BY 3.0, 21.74 s) | 0.522 SFX_Car_Engine_Outside_Idle.wav (GiocoSound, CC0, 3.12 s) | 0.519 idle_mitsubishi_lancer_exhaust_rear_si (gladkiy, CC0, 22.13 s) | 0.499 idle_MITSUBISHI_PAJERO_front_engine.wa (gladkiy, CC0, 19.1 s)
+bus 42 écoutés ; 0.42 dublinbus2.wav (carthach, CC0, 28.74 s) | 0.419 japaneseairportbusstopping2.mp3 (morgantj, CC-BY 3.0, 4.88 s) | 0.418 Bus Step Lowering FS.wav (Sailor55, CC-BY 3.0, 7.76 s) | 0.415 japaneseairportbusstopping.mp3 (morgantj, CC-BY 3.0, 8.05 s)
+metro_arrive 41 écoutés ; 0.553 Metro_station_161021_0324.wav (AlexanderChe, CC0, 23.4 s) | 0.544 waiting_for_subway.wav (martats, CC0, 26.54 s) | 0.523 Subway car arriving, from inside (Vospi, CC0, 24.7 s) | 0.521 subway door sounds and train leaving ( (derjuli, CC0, 24.01 s)
+corneille 45 écoutés ; 0.524 Raven call.wav (dauser, CC0, 22.28 s) | 0.475 birds-incl-woodpigeon-crow.wav (echobones, CC0, 8.89 s) | 0.473 crow.WAV (inchadney, CC-BY 3.0, 0.86 s) | 0.468 crows squawking (LimitSnap_Creations, CC0, 27.33 s)
+cri_homme 45 écoutés ; 0.482 Warcry Yarghh! - British Male (theuncertainman, CC-BY 3.0, 3.7 s) | 0.481 screaming_male_painIII.mp3 (GabrielaUPF, CC-BY 3.0, 2.25 s) | 0.48 man screaming HEY breaking voice.wav (klankbeeld, CC-BY 3.0, 0.86 s) | 0.475 screaming_male_painII.mp3 (GabrielaUPF, CC-BY 3.0, 1.26 s)
+rires_salle 45 écoutés ; 0.384 big crowd a little laughter 2.wav (Kyster, CC-BY 3.0, 3.07 s) | 0.294 big crowd a little laughter.wav (Kyster, CC-BY 3.0, 5.79 s) | 0.294 Approx 800 Laughter Only 1.wav (lonemonk, CC-BY 3.0, 13.79 s) | 0.293 Laugh 7.mp3 (J.Zazvurek, CC-BY 3.0, 5.25 s)
+artifice 39 écoutés ; 0.474 Fireworks Beach Crowd Night [St.Ives - (Skjor1, CC0, 23.95 s) | 0.469 Fireworks Beach Crowd Night [St.Ives - (Skjor1, CC0, 27.17 s) | 0.416 Fireworks10.wav (kingsrow, CC0, 21.85 s) | 0.414 Fireworks16.wav (kingsrow, CC0, 28.38 s)
+fini en 375 s
+Wed Dec 23 21:22:36 UTC 2026
