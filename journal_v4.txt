@@ -1,0 +1,61 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:35:19 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/mapper/cow-root  145G   56G   90G  39% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "v4", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 3, "minutes": 38, "voix": ["basile", "valfleury", "isere", "clappier", "ambroise", "q4", "passant.5", "passante.6", "marinier.2", "portegant.0"]}
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+basile~vox50 4.106 {'duree': np.float64(9.79), 'per': 0.0, 'mos': 3.62, 'f0': 115.1, 'f0_etendue': 8.1, 'voise': 0.69, 'trou': 0.31} Pardon, excusez-moi. J'ai rédigé le compte rendu, comme vous me l'aviez demandé. J'ai mis 
+basile~vox51 2.965 {'duree': np.float64(9.42), 'per': 0.02, 'mos': 3.24, 'f0': 93.5, 'f0_etendue': 7.4, 'voise': 0.47, 'trou': 0.39} Pardon, excusez-moi. J'ai rédigé le compte rendu, comme vous m'aviez demandé, j'ai mis tou
+basile~vox52 4.104 {'duree': np.float64(7.22), 'per': 0.0, 'mos': 3.75, 'f0': 162.9, 'f0_etendue': 5.9, 'voise': 0.66, 'trou': 0.19} Pardon, excusez-moi. J'ai rédigé le compte rendu comme vous me l'aviez demandé, j'ai mis t
+valfleury~vox50 4.26 {'duree': np.float64(12.12), 'per': 0.0, 'mos': 3.72, 'f0': 106.2, 'f0_etendue': 9.5, 'voise': 0.64, 'trou': 0.38} Goûtez non, ne dites rien, goûtez d'abord voyez vous, une ville, c'est comme une sauce, on
+valfleury~vox51 4.37 {'duree': np.float64(11.29), 'per': 0.0, 'mos': 4.09, 'f0': 124.0, 'f0_etendue': 6.2, 'voise': 0.49, 'trou': 0.95} Goûtez, non, ne dites rien, goûtez d'abord. Voyez-vous, une ville, c'est comme une sauce. 
+valfleury~vox52 3.563 {'duree': np.float64(9.81), 'per': 0.032, 'mos': 3.88, 'f0': 146.5, 'f0_etendue': 10.1, 'voise': 0.54, 'trou': 0.48} Goûtez No, ne dites rien, goûtez d'abord. Voyez vous, une ville, c'est comme une sauce. On
+isere~vox50 4.818 {'duree': np.float64(8.72), 'per': 0.0, 'mos': 4.5, 'f0': 204.6, 'f0_etendue': 5.3, 'voise': 0.64, 'trou': 0.64} Vous nous devez 4 212 euros. J'ai arrondi en votre faveur. C'est la dernière fois que j'ar
+isere~vox51 1.984 {'duree': np.float64(8.22), 'per': 0.011, 'mos': 2.91, 'f0': 312.7, 'f0_etendue': 7.8, 'voise': 0.73, 'trou': 0.0} Vous nous devez 4212 euros. J'ai arrondi en votre faveur. C'est la dernière fois que j'arr
+isere~vox52 4.251 {'duree': np.float64(6.44), 'per': 0.0, 'mos': 3.97, 'f0': 233.2, 'f0_etendue': 8.4, 'voise': 0.69, 'trou': 0.09} Vous nous devez 4 212 euros, j'ai arrondi en votre faveur. C'est la dernière fois que j'ar
+clappier~vox50 3.125 {'duree': np.float64(6.72), 'per': 0.0, 'mos': 3.78, 'f0': 208.8, 'f0_etendue': 8.4, 'voise': 0.79, 'trou': 0.02} Mesdames, Messieurs, chers amis, c'est avec une émotion que je qualifierais de républicain
+clappier~vox51 2.824 {'duree': np.float64(6.53), 'per': 0.022, 'mos': 4.0, 'f0': 217.6, 'f0_etendue': 4.6, 'voise': 0.76, 'trou': 0.01} Mesdames et Messieurs, chers amis, c'est avec une émotion que je qualifierais de républica
+clappier~vox52 3.579 {'duree': np.float64(6.99), 'per': 0.055, 'mos': 4.48, 'f0': 205.3, 'f0_etendue': 7.4, 'voise': 0.72, 'trou': 0.2} Mesdames, chers amis, c'est avec une émotion que je qualifierais de républicaine, que je c
+ambroise~vox50 3.19 {'duree': np.float64(7.17), 'per': 0.0, 'mos': 4.1, 'f0': 226.8, 'f0_etendue': 13.3, 'voise': 0.64, 'trou': 0.47} Ils ont mis de la crème, de la crème dans une sauce qui n'avait rien demandé. Trente ans d
+ambroise~vox51 1.509 {'duree': np.float64(11.57), 'per': 0.011, 'mos': 4.46, 'f0': 361.0, 'f0_etendue': 10.1, 'voise': 0.34, 'trou': 1.26} Ils ont mis de la crème, de la crème dans une sauce qui n'avait rien demandé. Trente ans d
+ambroise~vox52 2.302 {'duree': np.float64(10.42), 'per': 0.0, 'mos': 4.04, 'f0': 276.6, 'f0_etendue': 7.8, 'voise': 0.57, 'trou': 0.71} Ils ont mis de la crème, de la crème dans une sauce qui n'avait rien demandé. Trente ans d
+q4~vox50 4.449 {'duree': np.float64(13.12), 'per': 0.0, 'mos': 4.21, 'f0': 92.6, 'f0_etendue': 6.6, 'voise': 0.37, 'trou': 1.0} Bonsoir, je suis Qquatre. J'ai 38 ans et des mains. Ce soir, je ressens de la musique. Vou
+q4~vox51 4.24 {'duree': np.float64(8.38), 'per': 0.022, 'mos': 3.81, 'f0': 99.0, 'f0_etendue': 9.0, 'voise': 0.39, 'trou': 0.07} Bonsoir, je suis Q4, j'ai 38 ans et des mains. Ce soir, je ressens de la musique. Vous aus
+q4~vox52 4.109 {'duree': np.float64(12.22), 'per': 0.0, 'mos': 4.24, 'f0': 80.8, 'f0_etendue': 15.2, 'voise': 0.27, 'trou': 0.99} Bonsoir, je suis Qcoître, j'ai 38 ans et des mains. Ce soir, je ressens de la musique. Vou
+passant.5~vox50 2.388 {'duree': np.float64(6.48), 'per': 0.16, 'mos': 2.81, 'f0': 118.1, 'f0_etendue': 6.3, 'voise': 0.6, 'trou': 0.0} Vas-y c'est bon, viens d'élargir le métro et il est en deux minutes. Au pire on marche, au
+passant.5~vox51 3.595 {'duree': np.float64(5.39), 'per': 0.053, 'mos': 3.32, 'f0': 118.8, 'f0_etendue': 14.8, 'voise': 0.68, 'trou': 0.13} Vas-y c'est bon, on est large. Le métro il est dans deux minutes, au pire on marche, au pi
+passant.5~vox52 4.029 {'duree': np.float64(6.59), 'per': 0.0, 'mos': 3.93, 'f0': 163.7, 'f0_etendue': 7.2, 'voise': 0.47, 'trou': 0.66} Vas-y, c'est bon, on est large. Le métro il est dans deux minutes. Au pire, on marche. Au 
+passante.6~vox50 2.394 {'duree': np.float64(6.04), 'per': 0.014, 'mos': 3.63, 'f0': 406.9, 'f0_etendue': 10.1, 'voise': 0.65, 'trou': 0.19} Oh là là, faites attention enfin ! Vous m'avez fait une de ces peurs, mon cœur, écoutez, i
+passante.6~vox51 1.708 {'duree': np.float64(7.57), 'per': 0.071, 'mos': 2.85, 'f0': 368.4, 'f0_etendue': 10.8, 'voise': 0.5, 'trou': 0.15} Oh là là ! Faites attention, vous m'avez fait une de ces peurs ! Mon cœur, écoutez, il bat
+passante.6~vox52 4.835 {'duree': np.float64(5.72), 'per': 0.043, 'mos': 4.51, 'f0': 217.5, 'f0_etendue': 10.2, 'voise': 0.74, 'trou': 0.11} Oh là là, faites attention, faim, vous m'avez fait une de ces peurs, mon cœur écouté, y ba
+marinier.2~vox50 3.557 {'duree': np.float64(4.72), 'per': 0.024, 'mos': 4.26, 'f0': 188.4, 'f0_etendue': 9.4, 'voise': 0.73, 'trou': 0.43} Eh elle, Citadel ! Tu vas glisser avec tes chaussures ! Non mais vas-y, vas-y, on regarde,
+marinier.2~vox51 -3.42 {'duree': np.float64(6.5), 'per': 0.317, 'mos': 1.76, 'f0': 385.8, 'f0_etendue': 2.2, 'voise': 0.61, 'trou': 0.05} Tu as glissé tes chaussures ? Non mais vas-y, vas-y, on regarde, on attend et on peut se é
+marinier.2~vox52 0.976 {'duree': np.float64(10.21), 'per': 0.024, 'mos': 3.21, 'f0': 291.1, 'f0_etendue': 9.0, 'voise': 0.39, 'trou': 0.61} Hé le citadine ! Tu vas glisser avec tes chaussures ! Non mais vas-y ! Vas-y ! On regarde 
+portegant.0~vox50 4.59 {'duree': np.float64(3.68), 'per': 0.0, 'mos': 4.17, 'f0': 110.2, 'f0_etendue': 7.0, 'voise': 0.49, 'trou': 0.32} Monsieur s'est trompé de porte. Cela arrive. Cela n'arrive généralement qu'une fois.
+portegant.0~vox51 4.809 {'duree': np.float64(3.95), 'per': 0.0, 'mos': 4.47, 'f0': 128.6, 'f0_etendue': 9.8, 'voise': 0.57, 'trou': 0.2} Monsieur s'est trompé de porte, cela arrive, cela n'arrive généralement qu'une fois.
+portegant.0~vox52 4.129 {'duree': np.float64(3.9), 'per': 0.0, 'mos': 4.08, 'f0': 138.8, 'f0_etendue': 14.4, 'voise': 0.53, 'trou': 0.25} Monsieur s'est trompé de porte. Cela arrive. Cela n'arrive généralement qu'une fois.
+fini en 1053 s
+Wed Dec 23 21:53:26 UTC 2026
