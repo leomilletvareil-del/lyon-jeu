@@ -1,0 +1,78 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:12:06 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=qwen
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos transformers==4.57.3 accelerate==1.12.0 onnxruntime sox
++ uv pip install --system -q --no-deps qwen-tts==0.1.1
++ sudo apt-get install -y -qq sox
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "q6", "etape": "qwen", "faire": "voix.prod:casting", "moteur": "qwen", "B": 4, "minutes": 45, "voix": ["gaston", "grandclement", "isere", "hippolyte", "crepi", "priscilla", "passant.1", "passante.1", "agent.1", "mariniere.1", "portegant.1"]}
+[0;93m2026-12-23 21:12:38.919707154 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+gaston~qwen50 3.759 {'duree': np.float64(12.14), 'per': 0.0, 'mos': 4.41, 'f0': 157.2, 'f0_etendue': 15.5, 'voise': 0.53, 'trou': 0.89} Entre, entre! Reste pas sur la passerelle, elle mord! J'ai du vin blanc, du brochet, et tr
+gaston~qwen51 1.895 {'duree': np.float64(9.87), 'per': 0.0, 'mos': 4.07, 'f0': 234.6, 'f0_etendue': 14.5, 'voise': 0.73, 'trou': 0.08} Entre, entre, reste pas sur la passerelle, elle mord ! J'ai du vin blanc, du brochet et tr
+gaston~qwen52 0.214 {'duree': np.float64(9.29), 'per': 0.0, 'mos': 3.68, 'f0': 321.0, 'f0_etendue': 7.4, 'voise': 0.7, 'trou': 0.22} Entre ! Entre ! Reste pas sur la passerelle, elle mord ! J'ai du vin blanc, du brochet et 
+gaston~qwen53 0.885 {'duree': np.float64(12.4), 'per': 0.022, 'mos': 4.07, 'f0': 284.3, 'f0_etendue': 6.2, 'voise': 0.68, 'trou': 0.45} Entre eux, entre eux, reste pas sur la passerelle, elle mord. J'ai du vin blanc, du broche
+grandclement~qwen50 4.798 {'duree': np.float64(10.5), 'per': 0.0, 'mos': 4.57, 'f0': 216.7, 'f0_etendue': 3.8, 'voise': 0.54, 'trou': 0.87} Je vous lis l'acte. Je vous prierai de ne pas m'interrompre, car il est long, et de ne pas
+grandclement~qwen51 4.944 {'duree': np.float64(7.96), 'per': 0.0, 'mos': 4.62, 'f0': 189.4, 'f0_etendue': 5.4, 'voise': 0.51, 'trou': 0.66} Je vous lis l'acte. Je vous prierai de ne pas m'interrompre, car il est long, et de ne pas
+grandclement~qwen52 4.87 {'duree': np.float64(7.7), 'per': 0.0, 'mos': 4.6, 'f0': 169.4, 'f0_etendue': 4.5, 'voise': 0.57, 'trou': 0.57} Je vous lis l'acte. Je vous prierai de ne pas m'interrompre, car il est long, et de ne pas
+grandclement~qwen53 5.02 {'duree': np.float64(9.05), 'per': 0.0, 'mos': 4.69, 'f0': 159.5, 'f0_etendue': 5.7, 'voise': 0.51, 'trou': 0.85} Je vous lis l'acte. Je vous prierai de ne pas m'interrompre, car il est long, et de ne pas
+isere~qwen50 5.018 {'duree': np.float64(9.47), 'per': 0.0, 'mos': 4.64, 'f0': 199.3, 'f0_etendue': 6.3, 'voise': 0.54, 'trou': 0.89} Vous nous devez 4 212 euros. J'ai arrondi en votre faveur. C'est la dernière fois que j'ar
+isere~qwen51 5.07 {'duree': np.float64(8.29), 'per': 0.0, 'mos': 4.53, 'f0': 209.3, 'f0_etendue': 13.3, 'voise': 0.71, 'trou': 0.61} Vous nous devez 4 212 euros. J'ai arrondi en votre faveur. C'est la dernière fois que j'ar
+isere~qwen52 4.998 {'duree': np.float64(7.97), 'per': 0.0, 'mos': 4.5, 'f0': 209.3, 'f0_etendue': 8.3, 'voise': 0.62, 'trou': 0.56} Vous nous devez 4 212 euros. J'ai arrondi en votre faveur. C'est la dernière fois que j'ar
+isere~qwen53 5.0 {'duree': np.float64(9.1), 'per': 0.0, 'mos': 4.46, 'f0': 213.1, 'f0_etendue': 11.6, 'voise': 0.62, 'trou': 0.81} Vous nous devez 4 212 euros. J'ai arrondi en votre faveur. C'est la dernière fois que j'ar
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+hippolyte~qwen50 3.542 {'duree': np.float64(10.51), 'per': 0.052, 'mos': 4.49, 'f0': 317.5, 'f0_etendue': 11.6, 'voise': 0.8, 'trou': 0.11} Ah ben voilà autre chose ! Moi Gnafron j'ai jamais bu d'eau, sauf une fois par accident et
+hippolyte~qwen51 3.181 {'duree': np.float64(10.38), 'per': 0.073, 'mos': 4.42, 'f0': 333.4, 'f0_etendue': 9.5, 'voise': 0.71, 'trou': 0.42} Bah bav là autre chose! Moi, Gnafhron, j'ai jamais bu d'eau sauf une fois par accident, et
+hippolyte~qwen52 1.989 {'duree': np.float64(12.35), 'per': 0.052, 'mos': 4.19, 'f0': 428.2, 'f0_etendue': 7.1, 'voise': 0.75, 'trou': 0.08} Ha ! Ah ! Bah voilà, autre chose ! Moi, Gnafront, j'ai jamais bu d'eau, sauf une fois par 
+hippolyte~qwen53 2.332 {'duree': np.float64(15.24), 'per': 0.135, 'mos': 3.97, 'f0': 326.0, 'f0_etendue': 6.1, 'voise': 0.82, 'trou': 0.2} Above la autre chose, moi Gaffron, j'ai jamais bu d'eau sauf une fois par accident, et j'a
+crepi~qwen50 4.768 {'duree': np.float64(6.85), 'per': 0.0, 'mos': 4.36, 'f0': 82.6, 'f0_etendue': 6.8, 'voise': 0.36, 'trou': 0.79} Vous avez une belle façade. Ce serait dommage. Je repasse mardi. Je repasse toujours.
+crepi~qwen51 5.03 {'duree': np.float64(7.26), 'per': 0.0, 'mos': 4.61, 'f0': 73.9, 'f0_etendue': 7.0, 'voise': 0.51, 'trou': 0.68} Vous avez une belle façade. Ce serait dommage. Je repasse mardi. Je repasse toujours.
+crepi~qwen52 4.918 {'duree': np.float64(6.43), 'per': 0.0, 'mos': 4.51, 'f0': 85.2, 'f0_etendue': 6.8, 'voise': 0.54, 'trou': 0.66} Vous avez une belle façade. Ce serait dommage. Je repasse mardi. Je repasse toujours.
+crepi~qwen53 4.594 {'duree': np.float64(6.86), 'per': 0.0, 'mos': 4.15, 'f0': 72.4, 'f0_etendue': 7.5, 'voise': 0.32, 'trou': 0.91} Vous avez une belle façade. Ce serait dommage. Je repasse mardi. Je repasse toujours.
+priscilla~qwen50 4.9 {'duree': np.float64(8.57), 'per': 0.022, 'mos': 4.47, 'f0': 258.8, 'f0_etendue': 9.8, 'voise': 0.65, 'trou': 0.48} Bonjour, bonjour, bonjour. We're sur la radio qui sourit, it feels beau, et si it ne feel 
+priscilla~qwen51 5.105 {'duree': np.float64(8.71), 'per': 0.011, 'mos': 4.62, 'f0': 272.4, 'f0_etendue': 11.6, 'voise': 0.7, 'trou': 0.4} Bonjour, bonjour, bonjour ! Vous êtes sur la radio qui sourit, il fait beau et s'il ne fai
+priscilla~qwen52 3.074 {'duree': np.float64(12.98), 'per': 0.0, 'mos': 3.69, 'f0': 386.1, 'f0_etendue': 11.8, 'voise': 0.7, 'trou': 0.4} Bonjour, bonjour, bonjour! Vous êtes sur la radio, qui sourit! Il fait beau et s'il ne fai
+priscilla~qwen53 3.82 {'duree': np.float64(12.31), 'per': 0.066, 'mos': 4.4, 'f0': 350.7, 'f0_etendue': 12.6, 'voise': 0.68, 'trou': 0.31} Bonjour, bonjour, bonjour. Vous êtes sur la radio qui sourit. You feel beau? Et si on ne f
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+passant.1~qwen50 4.675 {'duree': np.float64(9.2), 'per': 0.013, 'mos': 4.2, 'f0': 97.5, 'f0_etendue': 13.6, 'voise': 0.49, 'trou': 0.76} Excusez-moi, la rue, c'est pour tout le monde. Ça fait un quart d'heure que je tourne pour
+passant.1~qwen51 4.191 {'duree': np.float64(7.57), 'per': 0.0, 'mos': 4.28, 'f0': 155.7, 'f0_etendue': 10.6, 'voise': 0.73, 'trou': 0.27} Excusez-moi, la rue, c'est pour tout le monde. Ça fait un quart d'heure que je tourne pour
+passant.1~qwen52 5.17 {'duree': np.float64(8.32), 'per': 0.0, 'mos': 4.63, 'f0': 94.0, 'f0_etendue': 14.6, 'voise': 0.58, 'trou': 0.67} Excusez-moi, la rue c'est pour tout le monde. Ça fait un quart d'heure que je tourne pour 
+passant.1~qwen53 4.391 {'duree': np.float64(9.96), 'per': 0.0, 'mos': 4.69, 'f0': 70.6, 'f0_etendue': 31.0, 'voise': 0.5, 'trou': 0.89} Excusez-moi la rue, c'est pour tout le monde. Ça fait un quart d'heure que je tourne pour 
+passante.1~qwen50 4.902 {'duree': np.float64(8.2), 'per': 0.0, 'mos': 4.55, 'f0': 210.8, 'f0_etendue': 6.1, 'voise': 0.61, 'trou': 0.72} J'ai fait les courses, j'ai fait la queue, j'ai fait semblant d'être contente. Maintenant 
+passante.1~qwen51 4.926 {'duree': np.float64(8.39), 'per': 0.0, 'mos': 4.5, 'f0': 203.5, 'f0_etendue': 7.1, 'voise': 0.54, 'trou': 0.7} J'ai fait les courses, j'ai fait la queue, j'ai fait semblant d'être contente. Maintenant 
+passante.1~qwen52 4.814 {'duree': np.float64(8.49), 'per': 0.014, 'mos': 4.44, 'f0': 191.3, 'f0_etendue': 7.4, 'voise': 0.56, 'trou': 0.64} J'ai fait les courses, j'ai fait la queue, j'ai fait semblant d'être contente. Maintenant 
+passante.1~qwen53 5.07 {'duree': np.float64(9.5), 'per': 0.0, 'mos': 4.59, 'f0': 181.3, 'f0_etendue': 8.0, 'voise': 0.46, 'trou': 0.9} J'ai fait les courses, j'ai fait la queue, j'ai fait semblant d'être contente. Maintenant,
+agent.1~qwen50 4.873 {'duree': np.float64(9.34), 'per': 0.013, 'mos': 4.56, 'f0': 103.4, 'f0_etendue': 11.5, 'voise': 0.43, 'trou': 1.17} Bon. On ne va pas y passer la nuit. Vos papiers, ceux du véhicule et l'explication que vou
+agent.1~qwen51 4.351 {'duree': np.float64(10.35), 'per': 0.013, 'mos': 4.62, 'f0': 67.8, 'f0_etendue': 5.5, 'voise': 0.43, 'trou': 0.66} B on va pas y passer la nuit. Vos papiers, ce vehicule, and the explication that you have 
+agent.1~qwen52 5.21 {'duree': np.float64(9.56), 'per': 0.0, 'mos': 4.67, 'f0': 82.7, 'f0_etendue': 9.0, 'voise': 0.42, 'trou': 0.85} Bon, on va pas y passer la nuit. Vos papiers, ceux du véhicule, et l'explication que vous 
+agent.1~qwen53 4.672 {'duree': np.float64(10.46), 'per': 0.013, 'mos': 4.49, 'f0': 123.3, 'f0_etendue': 7.0, 'voise': 0.51, 'trou': 0.91} Bon, on ne va pas y passer la nuit. Vos papiers, ceux du véhicule et l'explication que vou
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+mariniere.1~qwen50 2.57 {'duree': np.float64(5.67), 'per': 0.039, 'mos': 4.47, 'f0': 342.6, 'f0_etendue': 11.0, 'voise': 0.59, 'trou': 0.5} En largue ! Et que je vois personne avec les mains dans les poches. Le Rhône, il n'a pas d
+mariniere.1~qwen51 3.159 {'duree': np.float64(5.97), 'per': 0.02, 'mos': 4.57, 'f0': 308.9, 'f0_etendue': 11.6, 'voise': 0.66, 'trou': 0.4} On largue, et que je vois personne avec les mains dans les poches ! Le Rhône, il n'a pas d
+mariniere.1~qwen52 1.703 {'duree': np.float64(5.2), 'per': 0.02, 'mos': 4.3, 'f0': 421.7, 'f0_etendue': 9.7, 'voise': 0.72, 'trou': 0.19} Oh largue ! Et que je vois personne avec les mains dans les poches ! Le Rhône, il a pas de
+mariniere.1~qwen53 2.585 {'duree': np.float64(5.02), 'per': 0.0, 'mos': 3.98, 'f0': 315.8, 'f0_etendue': 10.6, 'voise': 0.59, 'trou': 0.37} On largue ! Et que je vois personne avec les mains dans les poches ! Le Rhône, il a pas de
+portegant.1~qwen50 4.689 {'duree': np.float64(4.48), 'per': 0.077, 'mos': 4.54, 'f0': 97.2, 'f0_etendue': 8.9, 'voise': 0.7, 'trou': 0.45} Je vous prie de bien vouloir lâcher ce chandelier. Il est du 18e et vous ne l'êtes pas.
+portegant.1~qwen51 4.948 {'duree': np.float64(6.63), 'per': 0.0, 'mos': 4.57, 'f0': 113.0, 'f0_etendue': 7.3, 'voise': 0.58, 'trou': 1.0} Je vous prie de bien vouloir lâcher ce chandelier. Il est du dix-huitième, et vous ne l'êt
+portegant.1~qwen52 4.813 {'duree': np.float64(6.03), 'per': 0.019, 'mos': 4.53, 'f0': 99.9, 'f0_etendue': 6.3, 'voise': 0.75, 'trou': 0.19} Je vous prie de bien vouloir lâcher ce chandelier, il est du dix-huitième, et vous n'êtes 
+portegant.1~qwen53 4.585 {'duree': np.float64(6.02), 'per': 0.077, 'mos': 4.43, 'f0': 80.3, 'f0_etendue': 9.3, 'voise': 0.62, 'trou': 0.88} Je vous prie de bien vouloir lâcher ce chandelier. Il est du 18e, et vous ne l'êtes pas.
+fini en 1215 s
+Wed Dec 23 21:32:54 UTC 2026
