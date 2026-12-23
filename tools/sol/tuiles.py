@@ -1,0 +1,496 @@
+"""Maille le sol d'un secteur d'après plan.py et peinture.py : 16 tuiles de 128 m, deux niveaux de détail, posées sur le relief publié.
+usage : tuiles.py I_J …   -> public/ville/sol/t_I_J.pk      (format : docs/equipes/rues.md)"""
+import relief1m as R1
+import sys, os, pickle, math, time, collections, json, zlib, functools
+import numpy as np, cv2, shapely, pythoncdt as cdt
+from scipy import ndimage as ndi
+from scipy.spatial import cKDTree
+from shapely.geometry import Polygon, MultiPolygon, LineString, Point, box
+from shapely.strtree import STRtree
+from plan import EQ, SRC, X0, Z0, C, polys, lignes, U, MATS, DEF, large, seg
+from maillage import bil, Tampon, chaines, normales2, drape, pose, quant, cale, ordre, plans, plansi, morton
+RAC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, RAC + '/tools/ville'); import paquet
+EAU_Y = -6.0; IM = {m: i for i, m in enumerate(MATS)}; MOTIF = {IM[m] for m in ('dalles', 'pave', 'mosaique', 'pave_vieux', 'bois', 'bordure')}
+MUR = ['quai', 'moellon', 'bordure', 'beton', 'fonte', 'pierre', 'grille', 'bois', 'metal']                  # matières des éléments dressés (bibliothèque commune)
+H_ = lambda *a: zlib.crc32(repr(a).encode()) / 2**32
+class Terrain:
+    """relief publié autour du secteur (marge 24 m) : ce que lit src/core/relief.js"""
+    M = 24
+    def __init__(s, I, J, P):
+        from trottoir_secteur import tk
+        s.x0, s.z0 = X0 + I * C - s.M, Z0 + J * C - s.M; n = C + 2 * s.M; s.n = n; f = RAC + '/public/ville/relief/'; s.H2 = np.full((n // 2 + 1, n // 2 + 1), np.nan); 
+        for a in (-1, 0, 1):
+            for b in (-1, 0, 1):
+                g = f'{f}r_{I + a}_{J + b}.pk'
+                if os.path.exists(g): d = paquet.lit(g); m = d['meta']; s.colle(s.H2, np.frombuffer(d['h'], np.int16).reshape(m['n'], m['n']) * m['ech'], (a * C + s.M) // 2, (b * C + s.M) // 2)
+        s.H1 = R1.grille('h', s.x0, s.z0, n + 1, n + 1).astype(float); s.pp = R1.grille('p', s.x0, s.z0, n + 1, n + 1).astype(float)
+        if np.isnan(s.H2).any():
+            k = np.isnan(s.H2)
+            if k.all(): raise SystemExit(f'relief absent pour {I}_{J}')
+            s.H2 = s.H2[tuple(ndi.distance_transform_edt(k, return_distances=False, return_indices=True))]
+        up = ndi.zoom(s.H2, (n + 1) / (n // 2 + 1), order=1) if np.isnan(s.H1).any() else None
+        if up is not None: s.H1 = np.where(np.isnan(s.H1), up[:n + 1, :n + 1], s.H1)
+        s.pont = ~np.isnan(s.pp)
+        if s.pont.any(): s.pp = s.pp[tuple(ndi.distance_transform_edt(~s.pont, return_distances=False, return_indices=True))]
+        t, k = tk(P, s.M); s.K = k.astype(float) / 1000
+    @staticmethod
+    def colle(D, a, i, j):
+        h, w = D.shape; y0, x0 = max(0, j), max(0, i); y1, x1 = min(h, j + a.shape[0]), min(w, i + a.shape[1])
+        if y1 > y0 and x1 > x0: D[y0:y1, x0:x1] = a[y0 - j:y1 - j, x0 - i:x1 - i]
+    def h(s, x, z): return bil(s.H2, (np.asarray(x, float) - s.x0) / 2, (np.asarray(z, float) - s.z0) / 2)
+    def h1(s, x, z): return bil(s.H1, np.asarray(x, float) - s.x0, np.asarray(z, float) - s.z0)
+    def k(s, x, z): return bil(s.K, (np.asarray(x, float) - s.x0) / 2, (np.asarray(z, float) - s.z0) / 2)
+    def tablier(s, x, z): return bil(s.pp, np.asarray(x, float) - s.x0, np.asarray(z, float) - s.z0)
+# ---------- murs ----------
+def murs(P, T):
+    """partage les murs du plan : ceux qui retiennent la terre (bandes dont les deux bords n'ont pas la même altitude) et ceux qui se dressent seuls [(a, b, épaisseur, hauteur, genre)]"""
+    bandes, seuls = [], []; Bb = P['B'].boundary; faces = [q for c, m, t, g in P['classes'] if c == 'mur' for q in polys(g)]; tf = STRtree(faces) if faces else None; haut = None; fh = f"/home/claude/raw/laser/haut/{P['I']}_{P['J']}.npz"
+    if os.path.exists(fh): haut = np.load(fh)['d']
+    def deniv(a, b):
+        t = (b - a) / max(np.hypot(*(b - a)), 1e-6); n = np.array([-t[1], t[0]]); m = (a + b) / 2; y = [T.h1(*[[v] for v in m + n * s * 2.0])[0] for s in (1, -1)]; return y, n, m
+    def mesure(a, b):
+        if haut is None: return None
+        n = max(2, int(np.hypot(*(b - a)) * 3)); q = a + (b - a) * np.linspace(.1, .9, n)[:, None]; i = np.clip(((q[:, 0] - (X0 + P['I'] * C)) * 2).astype(int), 0, 1023); j = np.clip(((q[:, 1] - (Z0 + P['J'] * C)) * 2).astype(int), 0, 1023); return float(np.percentile(haut[j, i], 60)) / 10
+    for q in faces:
+        c = np.asarray(seg(q.exterior, 1.5).coords)[:, :2]; a, b = c[:-1], c[1:]; t = b - a; l = np.hypot(*t.T); k = l > .3
+        if k.sum() < 2: continue
+        t = t[k] / l[k][:, None]; m = (a + b)[k] / 2; n = np.stack([t[:, 1], -t[:, 0]], 1); s = 1 if Polygon(q.exterior).exterior.is_ccw else -1; o = m + n * s * 1.9; y = T.h1(o[:, 0], o[:, 1])
+        if np.percentile(y, 88) - np.percentile(y, 12) > .42: bandes.append(q)
+        else:
+            r = np.asarray(q.minimum_rotated_rectangle.exterior.coords)[:4]; e = np.hypot(*(np.roll(r, -1, 0) - r).T); i = int(np.argmax(e[:2])); p0, p1 = (r[i] + r[(i + 3) % 4]) / 2, (r[(i + 1) % 4] + r[(i + 2) % 4]) / 2
+            seuls.append((q, None, min(e[0], e[1]), mesure(p0, p1), 0))
+    for a, t in P['murs']:
+        c = np.asarray(seg(LineString(a[:, :2]), 5.).coords)[:, :2]
+        for p, q in zip(c[:-1], c[1:]):
+            if np.hypot(*(q - p)) < .25: continue
+            m = Point((p + q) / 2)
+            if tf is not None and len(tf.query(m, 'dwithin', .08)): continue        # déjà pris comme face
+            if Bb.distance(m) < .7: continue
+            y, n, _ = deniv(p, q)
+            if abs(y[0] - y[1]) > .42: bandes.append(LineString([p, q]).buffer(.17, cap_style='square', join_style=2))
+            else: seuls.append((p, q, .28, mesure(p, q), t))
+    f = EQ + 'murs_centre.pkl' if os.path.exists(EQ + 'murs_centre.pkl') else EQ + 'classes.pkl'; ancien = []
+    if os.path.exists(f) and 0 <= P['I'] < 5 and 0 <= P['J'] < 6:                 # au centre : parois du modèle de terrain, là où le plan n'a rien
+        g = shapely.clip_by_rect(pickle.load(open(f, 'rb'))['murs'], X0 + P['I'] * C - 12, Z0 + P['J'] * C - 12, X0 + P['I'] * C + C + 12, Z0 + P['J'] * C + C + 12); tb = STRtree(bandes) if bandes else None; esc = U(P['marches']).buffer(.6)
+        for q in polys(g):
+            if tb is not None and len(tb.query(q, 'dwithin', 1.4)) and shapely.length(q.intersection(U([bandes[int(i)] for i in tb.query(q, 'dwithin', 1.4)]).buffer(1.4)).boundary) > .5 * q.length: continue
+            q = q.difference(esc); ancien += [z for z in polys(q) if z.area > .8]
+    G = U(bandes + ancien); G = G.buffer(.03, join_style=2).buffer(-.03, join_style=2); return U([q for q in polys(G) if q.area > .15]), seuls
+# ---------- une tuile : triangulation contrainte ----------
+def lignes_tuile(cl, T, simpl):
+    big = T.buffer(2, join_style=2).bounds; L = [q for q in (shapely.clip_by_rect(g.boundary, *big) for _, _, _, g in cl) if not q.is_empty]; u = shapely.union_all(L, grid_size=.01) if L else LineString()
+    if simpl and not u.is_empty: u = shapely.union_all([q for q in shapely.simplify(shapely.get_parts(shapely.line_merge(u)), simpl) if q.length > simpl * 2], grid_size=.01)
+    b = seg(LineString(T.exterior.coords), 4. if not simpl else 16.); u = shapely.union_all([shapely.clip_by_rect(u, *T.bounds), b], grid_size=.01); return seg(u, 5. if not simpl else 24.)
+def points_aretes(u):
+    P, E, n = [], [], 0
+    for q in lignes(u): c = np.array(q.coords)[:, :2]; k = len(c); P.append(c); E.append(np.stack([np.arange(n, n + k - 1), np.arange(n + 1, n + k)], 1)); n += k
+    P = np.round(np.concatenate(P), 3); E = np.concatenate(E); U_, inv = np.unique(P, axis=0, return_inverse=True); E = inv.reshape(-1)[E]; return U_, np.unique(np.sort(E[E[:, 0] != E[:, 1]], 1), axis=0)
+def img(g, pas, ox, oz, n):
+    m = np.zeros((n, n), np.uint8)
+    for p in polys(g): cv2.fillPoly(m, [np.round((np.asarray(r.coords)[:, :2] - [ox, oz]) / pas * 16).astype(np.int32) for r in [p.exterior, *p.interiors]], 1, cv2.LINE_8, 4)
+    return m
+GENRE = {'chaussee': 0, 'mur': 2, 'eau': 3, 'trou': 4}
+PUBLIC = {'chaussee', 'cyclable', 'pieton', 'place', 'place2', 'trottoir', 'allee', 'bordure', 'bande', 'refuge'}
+def tuile(T, cl, x0, z0, niv, pont=False):
+    B_ = box(x0, z0, x0 + 128, z0 + 128); cl = [(c, m, t, MultiPolygon(polys(shapely.clip_by_rect(g, x0 - 3, z0 - 3, x0 + 131, z0 + 131)))) for c, m, t, g in cl]; cl = [q for q in cl if not q[3].is_empty]
+    if not cl: return None
+    u = lignes_tuile(cl, B_, [0, .35][niv]); P, E = points_aretes(u); pas = .25; n = 560; ox, oz = x0 - 6, z0 - 6; li = np.ones((n, n), np.uint8); q = np.round((P - [ox, oz]) / pas * 16).astype(np.int32)
+    for a, b in E: cv2.line(li, tuple(map(int, q[a])), tuple(map(int, q[b])), 0, 1, shift=4)
+    dl = cv2.distanceTransform(li, cv2.DIST_L2, 5) * pas; mur = [g for c, m, t, g in cl if c in ('mur', 'eau')]; mm = img(U(mur), pas, ox, oz, n) if mur else np.zeros((n, n), np.uint8); aM = mm.any()
+    if aM: dm, idx = ndi.distance_transform_edt(1 - mm, return_indices=True); dm = dm * pas
+    def zsol(x, z):
+        """relief publié ; près d'un mur, valeur prise à 2 m du mur, du même côté"""
+        if pont: return T.tablier(x, z)
+        y = T.h(x, z)
+        if aM:
+            a = np.clip(((x - ox) / pas).round().astype(int), 0, n - 1); b = np.clip(((z - oz) / pas).round().astype(int), 0, n - 1); d = dm[b, a]; k = d < 3.4
+            if k.any():
+                mx = ox + idx[1][b[k], a[k]] * pas; mz = oz + idx[0][b[k], a[k]] * pas; vx, vz = x[k] - mx, z[k] - mz; l = np.hypot(vx, vz); g = l < .45
+                if g.any(): aa, bb = np.clip(a[k][g], 3, n - 4), np.clip(b[k][g], 3, n - 4); sx = sum(dm[bb + e, aa + 3] - dm[bb + e, aa - 3] for e in (-2, 0, 2)); sz = sum(dm[bb + 3, aa + e] - dm[bb - 3, aa + e] for e in (-2, 0, 2)); vx[g], vz[g] = sx, sz; l[g] = np.hypot(sx, sz)
+                l[l < 1e-6] = 1; r = np.maximum(1.8, d[k]); w = np.clip((3.4 - d[k]) / 1.2, 0, 1); y[k] = y[k] * (1 - w) + w * T.h1(mx + vx / l * r, mz + vz / l * r)
+        for g_, h_ in T.bas:
+            b_ = g_.bounds; e_ = (x > b_[0]) & (x < b_[2]) & (z > b_[1]) & (z < b_[3])
+            if e_.any(): w_ = np.where(e_)[0]; y[w_[shapely.contains_xy(g_, x[w_], z[w_])]] = h_
+        return y
+    mp = img(U([g for c, m, t, g in cl if c in PUBLIC]), pas, ox, oz, n); g2 = np.arange(2, 128, 2.); gx, gz = [a.ravel() for a in np.meshgrid(x0 + g2, z0 + g2)]; a = ((gx - ox) / pas).astype(int); b = ((gz - oz) / pas).astype(int); y = zsol(gx, gz).reshape(63, 63)
+    L = np.abs(cv2.Laplacian(y.astype(np.float32), cv2.CV_32F)).ravel(); ip = mp[b, a] > 0; dd = dl[b, a]; I_, J_ = [q.ravel() + 1 for q in np.meshgrid(np.arange(63), np.arange(63))]; r = lambda k: (I_ % k == 0) & (J_ % k == 0)
+    gd = (ip & r(4) & (dd > 1.3)) | (ip & (L > .06) & (dd > .8)) | (r(8) & (dd > 1.5)) | ((L > .14) & r(4) & (dd > 1.2)) | ((L > .3) & (dd > .8)) if niv == 0 else (r(16) & (dd > 3)) | (r(8) & (L > .12) & (dd > 2)) | (r(4) & (L > .35) & (dd > 1.5))
+    P = np.concatenate([P, np.stack([gx, gz], 1)[gd]]); t = cdt.Triangulation(cdt.VertexInsertionOrder.AUTO, cdt.IntersectingConstraintEdges.TRY_RESOLVE, 1e-3); t.insert_vertices(np.ascontiguousarray(P - [x0, z0])); t.insert_edges(np.ascontiguousarray(E.astype(np.uint32))); t.erase_super_triangle(); P = np.array(t.vertices_array().view(np.float64).reshape(-1, 2)) + [x0, z0]
+    ta = t.triangles_array(); tri = np.array(ta['vertices'] if ta.dtype.names else ta.view(np.uint32).reshape(len(ta), -1)[:, :3]).astype(np.int64); A2 = (P[tri[:, 1], 0] - P[tri[:, 0], 0]) * (P[tri[:, 2], 1] - P[tri[:, 0], 1]) - (P[tri[:, 2], 0] - P[tri[:, 0], 0]) * (P[tri[:, 1], 1] - P[tri[:, 0], 1]); k = np.abs(A2) > 2e-4; tri, A2 = tri[k], A2[k]; tri[A2 > 0] = tri[A2 > 0][:, [0, 2, 1]]
+    c = P[tri].mean(1); cls = np.full(len(tri), -1); pr = shapely.points(c); G = np.array([g for *_, g in cl], object); shapely.prepare(G); i, j = STRtree(G).query(pr, predicate='intersects')
+    pri = np.array([{'trou': 0, 'mur': 1}.get(q[0], 2) for q in cl]); o = np.lexsort((j, pri[j])); i, j = i[o][::-1], j[o][::-1]; cls[i] = j; k = cls >= 0; tri, cls, c = tri[k], cls[k], c[k]
+    return dict(P=P, tri=tri, cls=cls, kind=np.array([GENRE.get(q[0], 1) for q in cl])[cls] if len(cls) else np.zeros(0, int), cl=cl, zsol=zsol, x0=x0, z0=z0, pont=pont)
+def grille(V, a, b, ya, yb, h, niv, mat='grille', fin=.05):
+    """garde-corps : panneau à barreaux (texture découpée) et main courante"""
+    a, b = np.asarray(a, float), np.asarray(b, float); L = float(np.hypot(*(b - a)))
+    if L < .05: return
+    q = lambda p, y: [p[0], y, p[1]]; u0 = float(np.dot(a, (b - a) / L)); V.quad(mat, q(a, ya), q(b, yb), q(b, yb + h), q(a, ya + h), [u0, 0], [u0 + L, 0], [u0 + L, 1], [u0, 1])
+    if niv == 0: V.boite('fonte', a, b, fin, (ya + h - .02, yb + h - .02), (ya + h + .03, yb + h + .03), 1, False)
+def assemble(T, t, niv, V, ctx):
+    """hauteurs, sommets dédoublés entre chaussée et trottoir, bordures, murs, quais, parapets"""
+    P, tri, kind, cls, cl = t['P'], t['tri'], t['kind'], t['cls'], t['cl']; n = len(P); base = t['zsol'](P[:, 0], P[:, 1]); K = T.k(P[:, 0], P[:, 1]) if not t['pont'] else np.full(n, .14)
+    a = lambda k: (lambda m: (m.__setitem__(np.unique(tri[kind == k]), True), m)[1])(np.zeros(n, bool)); ch, ht, mu, ea, tr = [a(k) for k in range(5)]; zr = base - np.where(ch & ht, .012 if niv == 0 else 0, 0); zh = base + K
+    if niv: m = (zr + zh) / 2; zr = np.where(ch & ht, m, zr); zh = np.where(ch & ht, m, zh)
+    zm = np.where(ht, zh, np.where(ch, zr, base)); zm = np.where(ea & ~ht & ~ch, EAU_Y - 1, zm); Z = np.stack([zr, zh, zm, np.full(n, EAU_Y), zh], 1)
+    e = np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]); q = np.tile(np.arange(len(tri)), 3); s = np.sort(e, 1); cle = s[:, 0] * n + s[:, 1]; o = np.argsort(cle, kind='stable'); m = np.where(cle[o][1:] == cle[o][:-1])[0]; e1, e2 = o[m], o[m + 1]; k1, k2 = kind[q[e1]], kind[q[e2]]
+    def aretes(ka, kb): x, y = (k1 == ka) & (k2 == kb), (k2 == ka) & (k1 == kb); return np.concatenate([np.c_[e[e1[x]], q[e1[x]], q[e2[x]]], np.c_[e[e2[y]], q[e2[y]], q[e1[y]]]])
+    X = lambda p, y: np.stack([p[:, 0], np.broadcast_to(y, len(p)), p[:, 1]], 1)
+    if niv == 0:
+        Bo = aretes(1, 0)
+        for c in chaines(Bo[:, :2].tolist()):                                # bordures : trois facettes, arête adoucie, dessus de 24 cm
+            c = np.array(c); p = P[c]; nn = normales2(P, c); L = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))] + (p[0, 0] * 7.3 % 1); f = Bo[(Bo[:, 0] == c[0]) & (Bo[:, 1] == c[1])][0, 2]; nn = nn * (np.sign(np.dot(nn[0], P[tri[f]].mean(0) - p[0])) or 1)
+            r, h = zr[c], zh[c]; i2 = p + nn * .24; hi = t['zsol'](i2[:, 0], i2[:, 1]) + (T.k(i2[:, 0], i2[:, 1]) if not t['pont'] else .14); g_ = normales2(P, c); b_ = np.c_[p[:, 0], r, p[:, 1], h, hi]; V.bo.append(b_ if g_[0] @ nn[0] > 0 else b_[::-1])      # suite de points, trottoir à gauche ; les trois facettes sont montées par le lecteur (decode_v2.js, bordures)
+    # quais : paroi verticale entre la terre et l'eau
+    qe = np.concatenate([aretes(1, 3), aretes(0, 3), aretes(4, 3)])
+    if len(qe):
+        for c in chaines(qe[:, :2].tolist()):
+            c = np.array(c); p = P[c]; y = np.where(ch[c] & ~ht[c], zr[c], zh[c]); f = qe[(qe[:, 0] == c[0]) & (qe[:, 1] == c[1])][0, 2]; L = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; A, D = X(p, EAU_Y - 1.6), X(p, y); uv = lambda v: np.stack([L, v], 1); nn = normales2(P, c); sg = np.sign(np.dot(nn[0], P[tri[f]].mean(0) - p[0])) or 1; nv = np.cross(A[1:] - A[:-1], D[1:] - A[:-1]).sum(0); g = (A[:-1], A[1:], D[1:], D[:-1], uv(A[:, 1])[:-1], uv(A[:, 1])[1:], uv(D[:, 1])[1:], uv(D[:, 1])[:-1])
+            if nv @ np.array([-nn[0, 0] * sg, 0, -nn[0, 1] * sg]) < 0: g = (g[1], g[0], g[3], g[2], g[5], g[4], g[7], g[6])
+            V.quad('quai', *g, .92)
+    # murs de soutènement : faces inclinées entre le haut et le bas
+    w = np.where(kind == 2)[0]
+    if len(w):
+        p3 = np.stack([P[tri[w], 0], Z[tri[w], 2], P[tri[w], 1]], 2); nr = np.cross(p3[:, 1] - p3[:, 0], p3[:, 2] - p3[:, 0]); l = np.linalg.norm(nr, axis=1); nr /= np.maximum(l, 1e-9)[:, None]; g = np.hypot(nr[:, 0], nr[:, 2]); an = np.round(np.arctan2(nr[:, 0], -nr[:, 2]) / (np.pi / 18)) * (np.pi / 18); tx = np.stack([np.cos(an), np.sin(an)], 1); u = p3[:, :, 0] * tx[:, None, 0] + p3[:, :, 2] * tx[:, None, 1]; uv = np.where((g > .3)[:, None, None], np.stack([u, p3[:, :, 1]], 2), p3[:, :, [0, 2]])
+        pc = shapely.points(P[tri[w]].mean(1)); pres = np.zeros(len(w), bool)
+        if ctx['eau'] is not None: pres[ctx['eau'].query(pc, 'dwithin', 45)[0]] = True
+        for mat, m_ in (('quai', pres), ('moellon', ~pres)): V.tri(mat, p3[m_], uv[m_], .92)
+        # parapets sur les arêtes hautes
+        minv = np.full(n, 99.); [np.minimum.at(minv, tri[w, k], Z[tri[w], 2].min(1)) for k in range(3)]; [np.minimum.at(minv, tri[w, k], minv[tri[w]].min(1)) for k in range(3)]; ar = np.concatenate([aretes(1, 2), aretes(0, 2)])
+        if len(ar):
+            ok = (Z[ar[:, 0], 2] - minv[ar[:, 0]] > 1.) & (Z[ar[:, 1], 2] - minv[ar[:, 1]] > 1.); ok &= np.array([q[0] in PUBLIC or q[0] == 'cour' for q in cl])[cls[ar[:, 2]]]; ar = ar[ok]
+            for c in chaines(ar[:, :2].tolist()):
+                c = np.array(c); p = P[c]
+                if np.hypot(*np.diff(p, axis=0).T).sum() < 3: continue
+                nn = normales2(P, c); f = ar[(ar[:, 0] == c[0]) & (ar[:, 1] == c[1])][0, 2]; nn *= -(np.sign(np.dot(nn[0], P[tri[f]].mean(0) - p[0])) or 1); ax = p + nn * .12; y = Z[c, 2]; pr = ctx['eau'] is not None and len(ctx['eau'].query(Point(*p[len(p) // 2]), 'dwithin', 60)) > 0
+                for k in range(len(c) - 1):
+                    sg = LineString([p[k], p[k + 1]])
+                    if len(ctx['marches'].query(sg, 'dwithin', 1.0)): continue
+                    if abs(y[k + 1] - y[k]) > .3 * sg.length + .04: continue      # bout de rampe : pas de garde-corps de travers
+                    if len(ctx['clot'].query(sg, 'dwithin', .9)): continue          # une clôture est déjà relevée là
+                    if niv == 0: ctx['obst'].append((*ax[k], *ax[k + 1], (y[k] + y[k + 1]) / 2 + (.95 if pr else 1.07), .44 if pr else .3, 0 if pr else 1))
+                    if pr: V.boite('quai', ax[k], ax[k + 1], .34, (y[k] - .5, y[k + 1] - .5), (y[k] + .82, y[k + 1] + .82), .95, False); V.boite('bordure', ax[k], ax[k + 1], .44, (y[k] + .82, y[k + 1] + .82), (y[k] + .95, y[k + 1] + .95), 1, False)
+                    else: V.boite('quai', ax[k], ax[k + 1], .3, (y[k] - .4, y[k + 1] - .4), (y[k] + .12, y[k + 1] + .12), .95, False); grille(V, ax[k], ax[k + 1], y[k] + .12, y[k + 1] + .12, .95, niv)
+    return Z, ch, ht
+def dressees(P, T, seuls, x0, z0, niv, V, ctx):
+    """marches, murs isolés, clôtures : éléments posés sur le sol, rangés dans la tuile de leur milieu"""
+    ici = lambda x, z: x0 <= x < x0 + 128 and z0 <= z < z0 + 128; sol = lambda p: T.h(p[:, 0], p[:, 1]) + T.k(p[:, 0], p[:, 1])
+    if niv == 0:
+        import mapbox_earcut as ec
+        for c, ar in P['escaliers']:
+            m = c[:, :2].mean(0)
+            if not ici(*m): continue
+            n = len(c); tri = ec.triangulate_float64(c[:, :2], np.array([n], np.uint32)).reshape(-1, 3)
+            if not len(tri): continue
+            e = np.roll(c[:, :2], -1, 0) - c[:, :2]; k = int(np.argmax(np.hypot(*e.T))); t = e[k] / max(np.hypot(*e[k]), 1e-6); uv = np.stack([c[:, :2] @ t, c[:, :2] @ [-t[1], t[0]]], 1); p = c[:, [0, 2, 1]]; q = p[tri]; nv = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])[:, 1]; tri[nv < 0] = tri[nv < 0][:, [0, 2, 1]]; te = .97 + .06 * (H_(round(m[0], 1)) - .5); V.tri('bordure', p[tri], uv[tri], te)
+            haut = {i for i, *_ in ar}; ce = np.array([c[:, 0].mean(), c[:, 1].mean()])
+            for i, y0, y1, h0, h1 in ar:                                     # contremarche, tournée vers le giron du bas ; nez usé, plus clair
+                a, b = c[i, :2], c[(i + 1) % n, :2]; L = np.hypot(*(b - a)); nn = np.array([b[1] - a[1], a[0] - b[0]]) / max(L, 1e-6); nn = nn if nn @ (ce - (a + b) / 2) > 0 else -nn; f = [[a[0], y0 - .02, a[1]], [b[0], y1 - .02, b[1]], [b[0], h1, b[1]], [a[0], h0, a[1]]]; u = [[0, 0], [L, 0], [L, h1 - y1], [0, h0 - y0]]
+                if np.cross(np.subtract(f[1], f[0]), np.subtract(f[3], f[0])) @ [nn[0], 0, nn[1]] < 0: f = [f[1], f[0], f[3], f[2]]; u = [u[1], u[0], u[3], u[2]]
+                V.quad('bordure', *f, *u, .80)
+            y = sol(c[:, :2])
+            for i in range(n):                                               # joue : ferme le giron jusque sous le sol
+                a, b = i, (i + 1) % n
+                if i in haut or ctx['joints'].get((round(c[a, 0] + c[b, 0], 1), round(c[a, 1] + c[b, 1], 1)), 0) > 1: continue
+                ya, yb = min(y[a], c[a, 2]) - .35, min(y[b], c[b, 2]) - .35; L = np.hypot(*(c[b, :2] - c[a, :2]))
+                if L < .02: continue
+                if y[a] > c[a, 2] + .015 or y[b] > c[b, 2] + .015:              # giron plus bas que le sol voisin : la paroi se voit de l'intérieur
+                    ni = np.array([c[b, 1] - c[a, 1], c[a, 0] - c[b, 0]]) / L; ni = ni if ni @ (ce - (c[a, :2] + c[b, :2]) / 2) > 0 else -ni; f = [[c[a, 0], c[a, 2] - .02, c[a, 1]], [c[b, 0], c[b, 2] - .02, c[b, 1]], [c[b, 0], max(y[b], c[b, 2]), c[b, 1]], [c[a, 0], max(y[a], c[a, 2]), c[a, 1]]]; u = [[0, 0], [L, 0], [L, f[2][1] - f[1][1]], [0, f[3][1] - f[0][1]]]
+                    if np.cross(np.subtract(f[1], f[0]), np.subtract(f[3], f[0])) @ [ni[0], 0, ni[1]] < 0: f = [f[1], f[0], f[3], f[2]]; u = [u[1], u[0], u[3], u[2]]
+                    V.quad('bordure', *f, *u, .8)
+                nn = np.array([c[b, 1] - c[a, 1], c[a, 0] - c[b, 0]]) / L; nn = nn if nn @ ((c[a, :2] + c[b, :2]) / 2 - ce) > 0 else -nn; f = [[c[a, 0], ya, c[a, 1]], [c[b, 0], yb, c[b, 1]], [c[b, 0], c[b, 2], c[b, 1]], [c[a, 0], c[a, 2], c[a, 1]]]; u = [[0, 0], [L, 0], [L, c[b, 2] - yb], [0, c[a, 2] - ya]]
+                if np.cross(np.subtract(f[1], f[0]), np.subtract(f[3], f[0])) @ [nn[0], 0, nn[1]] < 0: f = [f[1], f[0], f[3], f[2]]; u = [u[1], u[0], u[3], u[2]]
+                V.quad('bordure', *f, *u, .84)
+    DH = {0: .85, 1: 1.6, 2: .75, 3: 1.3, 4: .6, 5: .5, 6: .6}
+    for a, b, ep, mes, t in seuls:
+        if b is None:                                                        # contour exact d'un muret relevé des deux côtés
+            m = a.representative_point()
+            if not ici(m.x, m.y): continue
+            h = min(max(mes, .35), 3.2) if mes is not None and mes > .25 else .85; c = np.asarray(shapely.simplify(a.exterior, .02).coords)[:-1, :2]; y = sol(c); top = float(np.median(y)) + h if np.ptp(y) < .35 else None; yt = np.full(len(c), top) if top else y + h; n = len(c); d = np.roll(c, -1, 0); L = np.hypot(*(d - c).T); s = np.r_[0, np.cumsum(L)]; sg = 1 if Polygon(c).exterior.is_ccw else -1; j = np.roll(np.arange(n), -1); A = lambda p, q: np.stack([p[:, 0], q, p[:, 1]], 1); f = (A(c, y - .4), A(d, y[j] - .4), A(d, yt[j]), A(c, yt)); u = (np.stack([s[:-1], y - .4], 1), np.stack([s[1:], y[j] - .4], 1), np.stack([s[1:], yt[j]], 1), np.stack([s[:-1], yt], 1)); mat = 'quai' if ep > .3 else 'beton'
+            if niv == 0:
+                q4 = np.asarray(a.minimum_rotated_rectangle.exterior.coords)[:4]; e4 = np.hypot(*(np.roll(q4, -1, 0) - q4).T); i4 = int(np.argmax(e4[:2])); ctx['obst'].append((*((q4[i4] + q4[(i4 + 3) % 4]) / 2), *((q4[(i4 + 1) % 4] + q4[(i4 + 2) % 4]) / 2), float(np.median(yt)), float(min(e4[0], e4[1])), 0))
+            k = (0, 1, 2, 3) if sg < 0 else (1, 0, 3, 2); V.quad(mat, *[f[q] for q in k], *[u[q] for q in k], .93)
+            import mapbox_earcut as ec
+            tri = ec.triangulate_float64(c, np.array([n], np.uint32)).reshape(-1, 3); p = A(c, yt)
+            if len(tri): q = p[tri]; nv = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])[:, 1]; tri[nv < 0] = tri[nv < 0][:, [0, 2, 1]]; V.tri('bordure', p[tri], c[tri], 1.)
+            continue
+        m = (a + b) / 2
+        if not ici(*m): continue
+        h = min(max(mes, .3), 3.5) if mes is not None and mes > .25 else DH.get(t, .8) if mes is None else .35; y = sol(np.array([a, b])); V.boite('moellon' if h > 1.2 else 'quai', a, b, ep, (y[0] - .5, y[1] - .5), (y[0] + h, y[1] + h), .94, True)
+        if niv == 0: ctx['obst'].append((*a, *b, float(y.mean()) + h + .07, ep + .08, 0))
+        if niv == 0: V.boite('bordure', a, b, ep + .08, (y[0] + h, y[1] + h), (y[0] + h + .07, y[1] + h + .07), 1, True)
+    for a, b, h in ctx['cl_seg']:
+        if ici(*((a + b) / 2)):
+            y = sol(np.array([a, b])); sg = LineString([a, b])
+            if ctx['soutien'] is not None and len(ctx['soutien'].query(sg, 'dwithin', .6)) and not len(ctx['marches'].query(sg, 'dwithin', .8)):      # en crête d'un mur de soutènement : posé sur le niveau du haut
+                c_ = np.arange(8) * math.pi / 4; y = np.array([T.h1(p_[0] + 1.3 * np.cos(c_), p_[1] + 1.3 * np.sin(c_)).max() for p_ in (a, b)]) + T.k(np.array([a[0], b[0]]), np.array([a[1], b[1]]))
+            if niv == 0: ctx['obst'].append((*a, *b, float(y.mean()) + h, .06, 1))
+            grille(V, a, b, y[0], y[1], h, niv, 'grille', .045)
+def clotures(P):
+    """lignes de clôture et de garde-corps du plan, par segments : (a, b, hauteur)"""
+    o = []; Bb = STRtree(np.array(lignes(P['B'].boundary), object)); R = P['R']; Rb = STRtree(polys(R)) if not R.is_empty else None; esc = STRtree(P['marches']) if P['marches'] else None
+    for c in P['clotures']:
+        g = shapely.simplify(LineString(c[:, :2]), .05); q = np.asarray(seg(g, 3.).coords)[:, :2]
+        if g.length < .8: continue
+        for a, b in zip(q[:-1], q[1:]):
+            m = Point((a + b) / 2)
+            if np.hypot(*(b - a)) < .2 or len(Bb.query(m, 'dwithin', .45)): continue
+            pub = Rb is not None and len(Rb.query(m, 'dwithin', 9)); o.append((a, b, 1.0 if pub or esc is not None and len(esc.query(m, 'dwithin', 4)) else 1.5))
+    return o
+# ---------- nappe : sommets du sol ----------
+def orientation(P):
+    """angle de pose des pavés : arêtes propres pour les petites faces, axe de la voie la plus proche ailleurs"""
+    A = [LineString([a, b]) for v in P['voies'] for a, b in zip(v['P'][:-1], v['P'][1:])]
+    for p, k, A_ in pickle.load(open(f"{SRC}osm_{P['I']}_{P['J']}.pkl", 'rb')):
+        if k == 'L' and p.get('highway') in ('pedestrian', 'footway', 'living_street'): A += [LineString([a, b]) for a, b in zip(A_[0][:-1], A_[0][1:]) if np.hypot(*(b - a)) > 1.5]
+    if not A: return None, None
+    return STRtree(A), np.array([math.atan2(q.coords[1][1] - q.coords[0][1], q.coords[1][0] - q.coords[0][0]) for q in A])
+def nappe(t, Z, ch, ht, niv, ctx):
+    P, tri, kind, cls, cl = t['P'], t['tri'], t['kind'], t['cls'], t['cl']; g = kind < 2; T_, k_, c_ = tri[g], kind[g], cls[g]
+    if not len(T_): return None
+    mc = np.array([IM.get(q[1], 0) for q in cl]); tc = np.array([q[2] for q in cl]); noms = np.array([q[0] for q in cl]); bas = np.array([q[0] == 'bassin' for q in cl]); ac = np.full(len(cl), -1)
+    if niv == 0:                                                             # orientation du motif : direction dominante du contour pour les petites faces simples
+        for i, q in enumerate(cl):
+            if mc[i] in MOTIF and q[0] in ('bande', 'bordure', 'place', 'pieton') and len(q[3].geoms) == 1 and q[3].area < 90:
+                e = np.diff(np.asarray(q[3].geoms[0].exterior.coords)[:, :2], axis=0); l = np.hypot(*e.T); a = np.arctan2(e[:, 1], e[:, 0]) * 2; v = (l * np.exp(1j * a)).sum(); ac[i] = int(round((np.angle(v) / 2 % np.pi) / np.pi * 60)) % 60 * 4
+    an = np.maximum(ac[c_], 0); f = np.isin(mc[c_], list(MOTIF)) & (ac[c_] < 0)
+    if niv == 0 and f.any() and ctx['axes'][0] is not None: q = ctx['axes'][0].nearest(shapely.points(P[T_[f]].mean(1))); an[f] = np.round((ctx['axes'][1][q] % np.pi) / np.pi * 60).astype(int) % 60 * 4
+    dy = bas[c_]; cle = T_ + len(P) * (k_[:, None] + 2 * (dy[:, None] + 2 * (an[:, None] + 256 * (mc[c_][:, None] + 32 * tc[c_][:, None].astype(np.int64))))); u, inv = np.unique(cle, return_inverse=True); inv = inv.reshape(-1, 3); iv = u % len(P); r = u // len(P); kv = r % 2; dv = (r // 2) % 2; av = (r // 4) % 256; mv = (r // 1024) % 32; tv = r // 32768
+    pos = np.stack([P[iv, 0], Z[iv, kv] - dv * .35, P[iv, 1]], 1); nr = np.cross(pos[inv[:, 1]] - pos[inv[:, 0]], pos[inv[:, 2]] - pos[inv[:, 0]]); N2 = np.zeros((len(P) * 2, 3)); [np.add.at(N2, T_[:, k] + len(P) * k_, nr) for k in range(3)]; N = N2[iv + len(P) * kv]; N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; N[N[:, 1] < .2] = [0, 1, 0]
+    om = np.full(len(iv), 1.); om[(kv == 0) & ch[iv] & ht[iv]] = .93
+    if ctx['bati'] is not None: i, d = ctx['bati'].query_nearest(shapely.points(P[iv]), max_distance=.35, return_distance=True, all_matches=False); om[i[0]] = .84
+    hz = np.stack([Z[T_[:, k], k_] for k in range(3)], 1); return dict(pos=pos, N=N, om=om, an=av, mat=mv, tei=tv, tri=inv, P=P[T_], hz=hz, route=k_ == 0, dur=~dy)
+def a_plat(T2, TY, L, tol=.009):
+    """décalques posés d'un seul rectangle dans le plan du triangle qui porte leur centre, quand le sol y est plan (les très petits toujours) : (même sortie que pose(), pris ou non)"""
+    p = np.array([m[0] for m in L]); u = np.array([m[1] for m in L]); n = len(L); q = np.concatenate([p.mean(1)[:, None], p], 1); tr = np.full((n, 5), -1); i, j = STRtree(shapely.polygons(T2)).query(shapely.points(q.reshape(-1, 2)), predicate='intersects'); tr.reshape(-1)[i] = j
+    a, b, d = T2[:, 0], T2[:, 1] - T2[:, 0], T2[:, 2] - T2[:, 0]; de = b[:, 0] * d[:, 1] - b[:, 1] * d[:, 0]; de = np.where(np.abs(de) > 1e-7, de, 1e-7)
+    def plan(k, x): e = x - a[k]; s = (e[..., 0] * d[k, 1] - e[..., 1] * d[k, 0]) / de[k]; t = (b[k, 0] * e[..., 1] - b[k, 1] * e[..., 0]) / de[k]; return TY[k, 0] * (1 - s - t) + TY[k, 1] * s + TY[k, 2] * t
+    c = tr[:, 0]; y = np.stack([plan(c, p[:, k]) for k in range(4)], 1); v = np.stack([np.where(tr[:, k + 1] >= 0, plan(tr[:, k + 1], p[:, k]), np.nan) for k in range(4)], 1); petit = np.array([m[4] < .05 for m in L]); ok = (c >= 0) & (petit | (np.nan_to_num(np.abs(y - v), nan=9.).max(1) < tol))
+    r = np.concatenate([p[..., :1], y[..., None], p[..., 1:], u, np.broadcast_to(np.arange(n)[:, None, None], (n, 4, 1)).astype(float)], 2)[ok]; return r[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 6), ok
+def fabrique(P, T, cl, clp, seuls, M, x0, z0, niv, ctx):
+    t = tuile(T, cl, x0, z0, niv); V = Tampon(); V.bo = []
+    if t is None or not len(t['tri']): return None
+    Z, ch, ht = assemble(T, t, niv, V, ctx); NA = [nappe(t, Z, ch, ht, niv, ctx)]; dressees(P, T, seuls, x0, z0, niv, V, ctx); tp = tuile(T, clp, x0, z0, niv, True) if clp else None; NA.append(nappe(tp, *assemble(T, tp, niv, V, ctx), niv, ctx) if tp is not None and len(tp['tri']) else None); ok = [q for q in NA if q is not None]
+    if not ok: return None
+    dec = np.cumsum([0] + [len(q['pos']) for q in ok]); pos, N, om, an, mat, tei = [np.concatenate([q[k] for q in ok]) for k in ('pos', 'N', 'om', 'an', 'mat', 'tei')]; tri = np.concatenate([q['tri'] + d for q, d in zip(ok, dec)]); tri = tri[np.argsort(morton(pos[tri][:, :, [0, 2]].mean(1), x0, z0), kind='stable')]
+    vp, vu, vn, vo, gv = [], [], [], [], []; nn = 0
+    for m, L in V.d.items():
+        a = [np.concatenate([q[k].reshape(-1, q[k].shape[-1]) if k < 3 else q[k].reshape(-1) for q in L]) for k in range(4)]; k = np.repeat(np.linalg.norm(np.cross(a[0][1::3] - a[0][::3], a[0][2::3] - a[0][::3]), axis=1) > 1e-6, 3) & np.repeat(np.isfinite(a[0]).reshape(-1, 9).all(1), 3); a = [q[k] for q in a]
+        if len(a[0]): vp.append(a[0]); vu.append(a[1]); vn.append(a[2]); vo.append(a[3]); gv.append([m, nn, len(a[0])]); nn += len(a[0])
+    if nn: vp, vu, vn, vo = map(np.concatenate, (vp, vu, vn, vo)); r32 = lambda c: (c - np.floor(c.min(1, keepdims=True) / 32) * 32).reshape(-1); vu = np.stack([r32(vu[:, 0].reshape(-1, 3)), r32(vu[:, 1].reshape(-1, 3))], 1)
+    y0 = min(pos[:, 1].min(), vp[:, 1].min() if nn else 1e9) - .5; y1 = max(pos[:, 1].max(), vp[:, 1].max() if nn else -1e9) + .5; ys = max((y1 - y0) / 65535, [.003, .01][niv]); pas = [2, 6][niv]; Q = lambda p: np.round(quant(p, x0, z0, y0, ys) / [pas, 1, pas]).astype(np.uint16); I_, o = ordre(tri.reshape(-1), len(pos)); d = dict(y0=round(float(y0), 4), ys=float(ys), p=pas, nv=len(o), ni=len(I_)); blob = plans(Q(pos[o]))
+    aux = np.stack([(np.round(N[:, 0] * 31).astype(np.int8) * 4).view(np.uint8), (np.round(N[:, 2] * 31).astype(np.int8) * 4).view(np.uint8), np.round(om * 100).astype(np.uint8), an.astype(np.uint8), mat.astype(np.uint8), tei.astype(np.uint8)], 1); blob += cale(aux[o].T.tobytes()) + plansi(I_)
+    if nn:
+        r = np.concatenate([Q(vp), np.round(np.clip(vu, 0, 63.9) * [256, 64][niv]).astype(np.uint16)], 1); a = np.concatenate([(np.round(vn * 31).astype(np.int8) * 4).view(np.uint8), (np.round(vo * 50).clip(0, 63) * 4).astype(np.uint8)[:, None]], 1); d['u'] = [256, 64][niv]; full = np.concatenate([r.view(np.uint8).reshape(nn, -1), a], 1); u, ix, gv2 = [], [], []; bas = ni = 0
+        for m, s, c in gv: uu, i2 = np.unique(full[s:s + c].copy().view(np.dtype((np.void, full.shape[1]))).ravel(), return_inverse=True); i2, oo = ordre(i2.reshape(-1), len(uu)); u.append(uu.view(np.uint8).reshape(-1, full.shape[1])[oo]); ix.append(i2 + bas); bas += len(uu); gv2.append([m, ni, c]); ni += c
+        u = np.concatenate(u); ix = np.concatenate(ix); d.update(vv=len(u), vi=len(ix), vg=gv2); blob += plans(u[:, :10].copy().view(np.uint16).reshape(-1, 5)) + cale(u[:, 10:14].T.tobytes()) + plansi(ix)
+    if V.bo:
+        q = np.concatenate(V.bo); d['bo'] = [len(b) for b in V.bo]; blob += plans(np.concatenate([Q(q[:, :3]), np.clip(np.round((q[:, 3:] - y0) / ys), 0, 65535).astype(np.uint16)], 1))
+    dm = []
+    for nom in ('peinture', 'decalque') if niv == 0 else ('peinture',):     # marquages et décalques épousent les triangles du sol
+        L_ = M[nom].get((int(round((x0 - X0) / 128)), int(round((z0 - Z0) / 128))), []); rs = []
+        if niv and nom == 'peinture': L_ = [m for m in L_ if m[4] > .45]
+        for sp, q in enumerate(NA):
+            l = [m for m in L_ if m[3] == bool(sp)] if len(ok) > 1 else ([] if q is None else L_)
+            if q is None or not l: continue
+            f = q['dur']; pt = nom == 'decalque' and [m for m in l if m[4] < 1.3]; r2 = None
+            if pt: r2, ok_ = a_plat(q['P'][f], q['hz'][f], pt); l = [m for m in l if m[4] >= 1.3] + [m for m, k_ in zip(pt, ok_) if not k_]
+            r = pose(q['P'][f], q['hz'][f], [(m[0], m[1]) for m in l], x0, z0)
+            if pt: r2[:, 5] += len(l); r = np.concatenate([r, r2]); l = l + pt
+            if not len(r): continue
+            r[:, 5] = np.array([m[2] for m in l])[r[:, 5].astype(int)]; r = r.reshape(-1, 3, 6); r = r[np.isfinite(r).all((1, 2))]; ab, ac = r[:, 1] - r[:, 0], r[:, 2] - r[:, 0]; ny = ab[:, 2] * ac[:, 0] - ab[:, 0] * ac[:, 2]; k = np.abs(ny) > 1e-5; r, ny = r[k], ny[k]; r[ny < 0] = r[ny < 0][:, [0, 2, 1]]; rs.append(r.reshape(-1, 6))
+        if not rs: continue
+        r = np.concatenate(rs); q = np.empty((len(r), 6), np.uint16); q[:, :3] = Q(r[:, :3]); q[:, 3:5] = 0 if nom == 'peinture' else np.round(np.clip(r[:, 3:5], 0, 1) * 4096); q[:, 5] = r[:, 5]; uu, i2 = np.unique(q.copy().view(np.dtype((np.void, 12))).ravel(), return_inverse=True); i2, oo = ordre(i2.reshape(-1), len(uu)); uu = uu.view(np.uint16).reshape(-1, 6)[oo]; dm.append([nom, len(uu), len(i2)]); blob += plans(uu) + plansi(i2)
+    if dm: d['m'] = dm
+    return d, blob
+# ---------- marquages et décalques ----------
+AT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'atlas.json')))
+def c565(r, g=None, b=None): g = r if g is None else g; b = r if b is None else b; return (int(round(r * 31)) << 11) | (int(round(g * 63)) << 5) | int(round(b * 31))
+COUL = [c565(1), c565(1, .70, .08), c565(.18, .34, .72), c565(.52, .20, .13)]
+@functools.lru_cache(None)
+def contenu(nom):
+    """boîte du dessin dans sa case de l'atlas (x, y, l, h en points)"""
+    from PIL import Image
+    x, y, w, h = AT[nom]; m = np.asarray(Image.open(RAC + '/public/assets/rues/decalques.webp').convert('RGBA'))[y:y + h, x:x + w, 3] > 76; ys, xs = np.where(m); return int(xs.min()), int(ys.min()), int(np.ptp(xs)) + 1, int(np.ptp(ys)) + 1
+def marques(P, T):
+    import mapbox_earcut as ec
+    I, J = P['I'], P['J']; x0, z0 = X0 + I * C, Z0 + J * C; M = {'peinture': collections.defaultdict(list), 'decalque': collections.defaultdict(list)}; n = collections.Counter(); D = U([g for *_, g in P['ponts']]) if P['ponts'] else Polygon(); shapely.prepare(D); vide = D.is_empty
+    def met(nom, p, uv, c, aire):
+        m = p.mean(0)
+        if not (x0 <= m[0] < x0 + C and z0 <= m[1] < z0 + C): return
+        M[nom][(int((m[0] - X0) // 128), int((m[1] - Z0) // 128))].append((p, uv, c, not vide and bool(shapely.contains_xy(D, *m)), aire)); n[nom] += 1
+    def rect(o, a, l, w, c):
+        t = np.array([math.cos(a), math.sin(a)]); k = np.array([-t[1], t[0]]); o = np.asarray(o, float); p = np.array([o - t * l / 2 - k * w / 2, o + t * l / 2 - k * w / 2, o + t * l / 2 + k * w / 2, o - t * l / 2 + k * w / 2]); met('peinture', p, p.copy(), c, l * w)
+    def dec(nom, o, t, lo, la, teinte=1.):
+        """haut de l'image vers t"""
+        x, y, w, h = AT[nom]; t = np.asarray(t, float); t = t / (np.hypot(*t) or 1); k = np.array([-t[1], t[0]]); o = np.asarray(o, float); met('decalque', np.array([o + t * lo / 2 - k * la / 2, o + t * lo / 2 + k * la / 2, o - t * lo / 2 + k * la / 2, o - t * lo / 2 - k * la / 2]), np.array([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]) / 2048, c565(teinte), lo * la)
+    f = f'{EQ}peinture/{I}_{J}.pkl'
+    if os.path.exists(f):
+        q = pickle.load(open(f, 'rb'))
+        for x, z, a, l, w, c, net in q['r']: rect((x, z), a, l, w, COUL[int(c)])
+        for c, tr, k, net in q['p']:
+            v = np.concatenate([c, *tr]); r = np.cumsum([len(c)] + [len(t) for t in tr]).astype(np.uint32)
+            for t in ec.triangulate_float64(v, r).reshape(-1, 3): met('peinture', v[t], v[t].copy(), COUL[k], Polygon(c).area)
+        for nom, x, z, t, lo, la, v in q.get('s', []):                        # symboles reconnus : dessin net de l'atlas, à la taille mesurée
+            x0_, y0_, w_, h_ = contenu(nom); _, _, W, H = AT[nom]; t = np.asarray(t, float); k = np.array([-t[1], t[0]]); Lo, La = lo * H / h_, la * W / w_; o = np.array([x, z]) - k * ((x0_ + w_ / 2) / W - .5) * La + t * ((y0_ + h_ / 2) / H - .5) * Lo; dec(nom, o, t, Lo, La, .97); n['symbole'] += 1
+    else: q = {'autos': []}
+    # plaques, avaloirs, regards, bouches à clé : à leur vraie place, à leur vraie taille
+    d = np.load(f'{SRC}pcrs_{I}_{J}.npz'); R = [str(r) for r in d['reseaux']]; pris = []
+    if 'affe_c' in d.files:
+        c, o, a = d['affe_c'], d['affe_o'], d['affe_a']
+        for i in range(len(a)):
+            p = c[o[i]:o[i + 1], :2]; (cx, cz), (w, h), an = cv2.minAreaRect((p - p[0]).astype(np.float32)); cx += p[0, 0]; cz += p[0, 1]; nat, res = a[i] // 64, R[a[i] % 64]; an = math.radians(an)
+            if w < h: w, h, an = h, w, an + math.pi / 2
+            if w > 3.2 or h < .08: continue
+            te = .72 + .24 * H_(round(cx, 1), round(cz, 1)); t = (math.cos(an), math.sin(an)); k = (-t[1], t[0])
+            if nat == 1: dec('avaloir' if w < 1.7 * h else 'grille', (cx, cz), k, h, w, te); n['avaloir'] += 1
+            elif nat == 3:
+                if w < .34: dec('plaque4', (cx, cz), t, w, w, te)
+                elif res.startswith('ASSA') or res in ('AEP', '00', 'GAZ'): dec('plaque%d' % (1 + int(H_(cx, 2) * 3.99)), (cx, cz), t, min(w, .86), min(w, .86), te)
+                else: m = max(1, int(round(w / max(h * 1.2, .5)))); [dec('tampon', (cx + t[0] * w * ((j + .5) / m - .5), cz + t[1] * w * ((j + .5) / m - .5)), k, h, w / m, te) for j in range(m)]
+                n['regard'] += 1; pris.append((cx, cz))
+    if 'affp' in d.files:
+        for (x, z, y), a in zip(d['affp'], d['affp_a']):
+            if a // 64 == 4: u = H_(round(float(x), 1)); dec('plaque4' if u < .6 else 'plaque1', (x, z), (math.cos(6 * u), math.sin(6 * u)), .17, .17, .8); n['bouche à clé'] += 1
+    # usure : fissures bouchées, taches sous les places, gommes, feuilles au pied des arbres
+    R_ = P['R']; shapely.prepare(R_)
+    for x, z, l, w, a, cf, g in q['autos']:
+        if H_(round(x, 1), 4) < .5 and l < 6: dec('tache%d' % (1 + int(H_(x, 5) * 2.99)), (x + .5 * (H_(z, 1) - .5), z + .5 * (H_(x, 7) - .5)), (math.cos(a), math.sin(a)), 1.7, 1.3)
+    for v in P['voies']:
+        if v['t'] > 6 or v['mat'] not in ('enrobe', None): continue
+        L, s = v['st'][-1], 6 + 20 * H_(v['P'][0][0], 1); w = v['w']['left'] + v['w']['right']
+        while s < L - 3:
+            u = H_(round(s, 1), round(v['P'][0][0], 1)); k = min(int(s), len(v['st']) - 1); o = v['XZ'][k]; N = v['N'][k]; t = np.array([N[1], -N[0]])
+            if u < .38: dec('fissure%d' % (1 + int(u * 97) % 3), o + N * (u / .38 - .5) * w[k] * .8, N if u < .24 else t, .45, 2.6 + 3 * H_(s, 1), .9)
+            s += 14 + 26 * H_(round(s, 1), 3)
+    for c, m, t, g in P['classes']:
+        if c not in ('trottoir', 'pieton', 'place') or m in ('gore', 'gravier', 'herbe', 'terre', 'sous_bois'): continue
+        for z_ in polys(g):
+            k = int(z_.area / 110)
+            if k < 1: continue
+            r = np.random.default_rng(int(abs(z_.bounds[0] * 7 + z_.bounds[1] * 13)) + 1); b = z_.bounds; pt = np.stack([r.uniform(b[0], b[2], k * 5), r.uniform(b[1], b[3], k * 5)], 1); zz = z_.buffer(-.7); pt = pt[shapely.contains_xy(zz, *pt.T)][:k] if not zz.is_empty else pt[:0]
+            for x, z in pt[::3]: a = r.uniform(0, 6.28); dec('tache%d' % r.integers(1, 4), (x, z), (math.cos(a), math.sin(a)), 1.5, 1.5, .9)
+    podotactiles(P, R_, dec)
+    return M, n
+def podotactiles(P, R, dec):
+    """dalles à plots au débouché de chaque traversée d'OpenStreetMap, le long de la bordure"""
+    if R.is_empty: return
+    Rb = R.boundary; vus = []
+    for p, k, A in pickle.load(open(f"{SRC}osm_{P['I']}_{P['J']}.pkl", 'rb')):
+        if k != 'L' or p.get('footway') != 'crossing' or len(A[0]) < 2 or p.get('crossing') == 'unmarked': continue
+        x = LineString(A[0]).intersection(Rb)
+        for q in getattr(x, 'geoms', [x]):
+            if q.is_empty or q.geom_type != 'Point' or any((q.x - a) ** 2 + (q.y - b) ** 2 < 6 for a, b in vus): continue
+            vus.append((q.x, q.y)); s = Rb.project(q); a, b = Rb.interpolate(max(s - 1.4, 0)), Rb.interpolate(s + 1.4); t = np.array([b.x - a.x, b.y - a.y]); l = np.hypot(*t)
+            if l < 2.2: continue
+            t /= l; n = np.array([-t[1], t[0]]); o = np.array([q.x, q.y]); n = -n if shapely.contains_xy(R, *(o + n * .6)) else n
+            for d in np.arange(-1.5, 1.6, .6): c = o + t * d + n * .82; shapely.contains_xy(R, *c) or dec('podotactile', c, n, .6, .6, .95)
+def ctx_arbres(P):
+    d = np.load(f"{SRC}pcrs_{P['I']}_{P['J']}.npz"); a = [d['arbre'][:, :2]] if 'arbre' in d.files else []; c = pickle.load(open(f"{SRC}couches_{P['I']}_{P['J']}.pkl", 'rb')); a.append(np.array([A[0][0] for p, k, A in c.get('arbres', []) if p.get('genre') != 'Souche']).reshape(-1, 2)); a = np.concatenate(a); return a if len(a) < 2 else a[np.unique(np.round(a / 1.5).astype(int), axis=0, return_index=True)[1]]
+# ---------- carte de teinte et de creux : 1 m par pixel, un secteur ----------
+def carte(P, T):
+    """RVB : écart à la couleur moyenne de la matière lu sur la photo (128 = aucun, 0 = moitié, 255 = double) ; alpha : profondeur des creux où l'eau reste (255 = 5 cm)"""
+    import ortho5
+    from plan import reflet, reflet_ombre
+    I, J = P['I'], P['J']; x0, z0 = X0 + I * C, Z0 + J * C; m = 8; n = C + 2 * m; f = 5; im = ortho5.vue(x0 - m, z0 - m, x0 + C + m, z0 + C + m, 1 / f, False); N = n * f; ref = np.zeros((N, N, 3), np.float32); o = np.array([x0 - m + .5 / f, z0 - m + .5 / f])
+    for c, mt, t, g in P['classes']:
+        if c in ('eau', 'bassin', 'mur') or mt in ('herbe', 'sous_bois'): continue
+        for q in polys(g): cv2.fillPoly(ref, [np.round((np.asarray(r.coords)[:, :2] - o) * f * 16).astype(np.int32) for r in [q.exterior, *q.interiors]], tuple(float(v) for v in P['palette'][t]), cv2.LINE_8, 4)
+    b = im.astype(np.float32); L = b @ np.array([.11, .59, .30], np.float32); ex = 2 * b[..., 1] - b[..., 0] - b[..., 2]; veg = cv2.dilate(((ex > 11) & (ex > .08 * L)).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0; ombre = (b[..., 0] > 1.06 * b[..., 2]) & (L < 95) | (L < 46); bord = cv2.dilate(cv2.Canny((ombre * 255).astype(np.uint8), 50, 100), np.ones((5, 5), np.uint8)) > 0; ok = (ref[..., 0] > 0) & (L > 2) & ~veg & ~bord; au = np.zeros((N, N), np.uint8)
+    fp = f'{EQ}peinture/{I}_{J}.pkl'
+    if os.path.exists(fp):
+        for x, z, l, w, a, cf, g in pickle.load(open(fp, 'rb'))['autos']: cv2.fillConvexPoly(au, np.round(cv2.boxPoints((((x - o[0]) * f, (z - o[1]) * f), ((l + .8) * f, (w + .8) * f), math.degrees(a)))).astype(np.int32), 1)
+    ok &= au == 0; rvb = b[..., ::-1]; r = np.where(ombre[..., None], .125 * (rvb / np.asarray(P['refo'], np.float32)) ** 2.2, .125 * (rvb / 120.) ** 2.2) / np.maximum(ref, 1e-3); lg = np.log2(np.clip(r, .2, 5)); ok &= np.abs(lg.mean(2)) < 1.25; lum = lg.mean(2, keepdims=True); ok &= np.abs(lg - lum).max(2) < .6; lg = lum + np.clip(lg - lum, -.30, .30)      # une couleur très différente : store, parasol, terrasse, passant
+    # médiane large par type d'éclairement : on ne garde que les écarts locaux à l'ombre, et l'écart vrai au soleil
+    w = ok.astype(np.float32); s = 151; mo = lambda k: (cv2.blur(lg * k[..., None], (s, s)) / np.maximum(cv2.blur(k, (s, s)), 1e-3)[..., None]); lg = np.where(ombre[..., None], (lg - mo(w * ombre)) * .7, lg); pq = cv2.GaussianBlur(w, (0, 0), 1.2); lg = np.clip(lg, -1, 1)
+    A = lambda a: cv2.resize(a, (n, n), interpolation=cv2.INTER_AREA); v, k = A(lg * w[..., None]), A(w); out = np.zeros((n, n, 3), np.float32); fait = np.zeros((n, n), np.float32)
+    for sg in (0, 1.2, 3, 8):                                                # trous comblés par le voisinage, de plus en plus large
+        vs, ks = (v, k) if sg == 0 else (cv2.GaussianBlur(v, (0, 0), sg), cv2.GaussianBlur(k, (0, 0), sg)); q = np.clip(ks / (.5 if sg == 0 else .15), 0, 1) * (1 - fait); out += (vs / np.maximum(ks, 1e-3)[..., None]) * q[..., None]; fait += q
+    out = np.clip(out * .85, -.95, .95)
+    # creux : comblement du relief de la chaussée et des places
+    gx, gz = np.meshgrid(np.arange(x0 - m, x0 + C + m) + .5, np.arange(z0 - m, z0 + C + m) + .5); h = (T.h(gx.ravel(), gz.ravel())).reshape(n, n); h = cv2.GaussianBlur(h, (0, 0), 1.0); from skimage.morphology import reconstruction
+    sd = np.full_like(h, h.max()); sd[0], sd[-1], sd[:, 0], sd[:, -1] = h[0], h[-1], h[:, 0], h[:, -1]; p = np.clip((reconstruction(sd, h, method='erosion') - h) / .05, 0, 1); q = np.dstack([np.clip(np.round(128 + out * 127), 0, 255), np.clip(np.round(p * 255), 1, 255)]).astype(np.uint8)[m:-m, m:-m]
+    # feuilles mortes : sous les arbres, en paquets, retenues par les bordures, les murs et les caniveaux, balayées au milieu des rues
+    A_ = ctx_arbres(P); fe = np.zeros((n, n), np.float32)
+    for x, z in A_:
+        i, j = int(x - x0 + m), int(z - z0 + m); r = 11; i0, i1, j0, j1 = max(0, i - r), min(n, i + r + 1), max(0, j - r), min(n, j + r + 1)
+        if i1 > i0 and j1 > j0: a, b = np.meshgrid(np.arange(i0, i1) - i, np.arange(j0, j1) - j); fe[j0:j1, i0:i1] += np.exp(-(a * a + b * b) / 34.) * (.35 + .5 * H_(round(float(x), 1), 9))
+    if A_ is not None and len(A_):
+        g = np.random.default_rng(I * 97 + J * 13 + 5000); br = lambda k: (lambda a: (a - a.mean()) / max(a.std(), 1e-6))(cv2.GaussianBlur(g.standard_normal((n, n)).astype(np.float32), (0, 0), k)); fe = np.minimum(fe, 1.2) * np.clip(.55 + .55 * br(5) + .35 * br(1.6), 0, 2)
+        R_ = raster1(P['R'], x0 - m, z0 - m, n); mur_ = raster1(P['B'], x0 - m, z0 - m, n); d1 = cv2.distanceTransform(1 - R_, cv2.DIST_L2, 3); d2 = cv2.distanceTransform(R_, cv2.DIST_L2, 3); d3 = cv2.distanceTransform(1 - mur_, cv2.DIST_L2, 3); fe *= np.where(R_ > 0, np.where(d2 < 1.6, 1.9, .22), 1.) * np.where((d3 < 1.6) & (mur_ == 0), 1.8, 1.) * np.where((d1 > 0) & (d1 < 1.5), .6, 1.)
+    fe = np.clip(np.round(fe * 150), 0, 255).astype(np.uint8)[m:-m, m:-m]
+    from PIL import Image; import io
+    def webp(a, q): b = io.BytesIO(); Image.fromarray(a).save(b, 'WEBP', quality=q, method=6); return b.getvalue()
+    return webp(q[..., :3], 72), webp(q[..., 3], 60), webp(fe, 60)
+def raster1(g, x0, z0, n):
+    m = np.zeros((n, n), np.uint8)
+    for p in polys(g): cv2.fillPoly(m, [np.round((np.asarray(r.coords)[:, :2] - [x0 + .5, z0 + .5]) * 16).astype(np.int32) for r in [p.exterior, *p.interiors]], 1, cv2.LINE_8, 4)
+    return m
+def matieres(P):
+    """carte des matières à 1 m, pour les pas, les impacts et les traces : numéro dans MATS, 16 eau, 17 marches, 255 rien (bâti)"""
+    I, J = P['I'], P['J']; x0, z0 = X0 + I * C, Z0 + J * C; m = np.full((C, C), 255, np.uint8); q = lambda r: np.round((np.asarray(r.coords)[:, :2] - [x0 + .5, z0 + .5]) * 16).astype(np.int32)
+    for c, mat, t, g in P['classes']:
+        v = 16 if c in ('eau', 'bassin') else IM.get(mat, IM['beton'])
+        for p in polys(g):
+            if not p.interiors: cv2.fillPoly(m, [q(p.exterior)], v, cv2.LINE_8, 4); continue
+            b = p.bounds; i0, j0, i1, j1 = max(0, int(b[0] - x0) - 1), max(0, int(b[1] - z0) - 1), min(C, int(b[2] - x0) + 2), min(C, int(b[3] - z0) + 2)
+            if i1 <= i0 or j1 <= j0: continue
+            k = np.zeros((j1 - j0, i1 - i0), np.uint8); cv2.fillPoly(k, [q(r_) - np.array([i0, j0]) * 16 for r_ in [p.exterior, *p.interiors]], 1, cv2.LINE_8, 4); m[j0:j1, i0:i1][k > 0] = v
+    for p in P['marches']: cv2.fillPoly(m, [q(p.exterior)], 17, cv2.LINE_8, 4)
+    return m
+def murets(P, L):
+    """murets, parapets, garde-corps : u16 (n, 6) = x0, z0, x1, z1 (cm depuis le coin), dessus (cm au-dessus de y0), épaisseur (cm) | genre << 14"""
+    x0, z0 = X0 + P['I'] * C, Z0 + P['J'] * C
+    if not L: return np.zeros((0, 6), np.uint16), 0.
+    a = np.array(L, float); y0 = math.floor(a[:, 4].min()); a[:, [0, 2]] -= x0; a[:, [1, 3]] -= z0; o = np.zeros((len(a), 6), np.uint16); o[:, :4] = np.clip(np.round(a[:, :4] * 100), 0, 65535); o[:, 4] = np.clip(np.round((a[:, 4] - y0) * 100), 0, 65535); o[:, 5] = np.clip(np.round(a[:, 5] * 100), 1, 16383).astype(int) | (a[:, 6].astype(int) << 14); return o[np.lexsort((o[:, 0], o[:, 1] // 1600))], y0
+def eaux(P):
+    """contours de l'eau du secteur, à découper pour la surface animée"""
+    o = []
+    for c, m, t, g in P['classes']:
+        if c not in ('eau', 'bassin'): continue
+        for q in polys(shapely.clip_by_rect(g.buffer(1.6 if c == 'eau' else 0, join_style=2), X0 + P['I'] * C, Z0 + P['J'] * C, X0 + P['I'] * C + C, Z0 + P['J'] * C + C)):
+            if q.area < 3: continue
+            q = shapely.simplify(q, .15 if c == 'eau' else .03); r = lambda c_: [[round(float(a), 2), round(float(b), 2)] for a, b in c_.coords[:-1]]; o.append(dict(type='bassin' if c == 'bassin' else 'saone' if q.representative_point().x < 100 and q.representative_point().y > -1500 or q.representative_point().x < -400 else 'rhone', contour=r(q.exterior), trous=[r(i) for i in q.interiors if Polygon(i).area > 2]))
+    return o
+def soigne(P, T):
+    """girons dont l'altitude ne colle pas au sol (escalier de passerelle au-dessus du quai, ligne mal levée) : ils redeviennent du sol ; teintes des bassins et des ponts ; fond des bassins à plat"""
+    bons, esc, faux = [], [], []; a = np.arange(8) * math.pi / 4; dx = np.concatenate([[0], .7 * np.cos(a), 1.5 * np.cos(a)]); dz = np.concatenate([[0], .7 * np.sin(a), 1.5 * np.sin(a)]); M_ = P['marches']; tm = STRtree(M_) if M_ else None
+    for q, e in zip(M_, P['escaliers']):
+        c = e[0]; y = c[:, 2]; m = q.representative_point(); hm = float(T.h1(np.array([m.x]), np.array([m.y]))[0]); seul = not e[1] and len(tm.query(q, 'dwithin', .03)) < 2
+        if not np.isfinite(y).all() or np.ptp(y) > .7: faux.append(q); continue
+        ym = float(np.median(y))
+        if seul: ok = abs(ym - hm) < .35                                      # un giron isolé doit être au ras du sol
+        else: h = T.h1((c[:, :1] + dx).ravel(), (c[:, 1:2] + dz).ravel()); ok = h.min() - .4 < ym < h.max() + .4 and abs(ym - hm) < 1.3
+        (bons.append(q), esc.append(e)) if ok else faux.append(q)
+    if esc:                                                                  # les volées gardent leurs hauteurs de marche ; l'ensemble est ramené en douceur au niveau du relief publié
+        m = np.array([[q.representative_point().x, q.representative_point().y] for q in bons]); y = np.array([np.median(e[0][:, 2]) for e in esc]); de = T.h1(m[:, 0], m[:, 1]) - y; k = cKDTree(m).query_ball_point(m, 9.); D_ = np.zeros(len(m))
+        for i, v in enumerate(k): v = np.array(v); w = np.exp(-((m[v] - m[i]) ** 2).sum(1) / 18.); D_[i] = (w * de[v]).sum() / w.sum()
+        esc = [(np.c_[c[:, :2], c[:, 2] + d], [(i, a_ + d, b_ + d, c_ + d, e_ + d) for i, a_, b_, c_, e_ in ar]) for (c, ar), d in zip(esc, D_)]
+    P['marches'], P['escaliers'] = bons, esc; pal = P['palette']
+    if faux: pal.append(DEF['dalles']); P['classes'].append(('place', 'dalles', len(pal) - 1, U(faux)))
+    pal.append((.20, .27, .24)); k = len(pal) - 1; T.bas = []
+    for i, (c, m, t, g) in enumerate(P['classes']):
+        if c == 'bassin':
+            P['classes'][i] = (c, 'beton', k, g)
+            for q in polys(g): b = np.asarray(seg(q.exterior, 1.).coords)[:, :2]; T.bas.append((q.buffer(.05), float(np.percentile(T.h1(b[:, 0], b[:, 1]), 30))))
+    for i, (c, m, t, g) in enumerate(P['ponts']):
+        if t == 0: pal.append(DEF.get(m, DEF['asphalte'])); P['ponts'][i] = (c, m, len(pal) - 1, g)
+    if faux: print('  girons rendus au sol', len(faux), 'sur', len(faux) + len(bons), flush=True)
+def secteur(I, J):
+    t0 = time.time(); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); T = Terrain(I, J, P); soigne(P, T); bandes, seuls = murs(P, T); trous = U(P['marches']); bandes = bandes.difference(trous); cl = [('mur', 'mur', 0, bandes)] if not bandes.is_empty else []
+    if not trous.is_empty: cl.append(('trou', 'trou', 0, trous))
+    for c, m, t, g in P['classes']:                                          # les murets isolés restent sur le sol : ils y reprennent la matière voisine
+        if c == 'mur': c, m, t = 'cour', 'beton', next((k for k, p in enumerate(P['palette']) if k and abs(p[0] - DEF['beton'][0]) < .06), 1)
+        q = g.difference(bandes) if not bandes.is_empty and g.intersects(bandes) else g; q = MultiPolygon(polys(q)); cl += [(c, m, t, q)] if not q.is_empty else []
+    clL = [q if q[0] != 'trou' else ('marches', 'bordure', 0, q[3]) for q in cl]; E = [q for c, m, t, g in cl if c == 'eau' for q in polys(seg(g, 60))]; joints = collections.Counter()
+    for c, ar in P['escaliers']:
+        for a, b in zip(c, np.roll(c, -1, 0)): joints[(round(a[0] + b[0], 1), round(a[1] + b[1], 1))] += 1
+    Bl = lignes(seg(P['B'].boundary, 60)); clo = clotures(P); ctx = dict(eau=STRtree(E) if E else None, marches=STRtree(P['marches']), clot=STRtree([LineString([a, b]) for a, b, h in clo]), cl_seg=clo, bati=STRtree(np.array([LineString(c) for l in Bl for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 12)) if len(c) > 1], object)) if Bl else None, joints=joints, axes=orientation(P), obst=[], soutien=STRtree(polys(bandes)) if not bandes.is_empty else None); M, n = marques(P, T); it, meta, tot = {}, {}, np.zeros(2); print('  prêt', round(time.time() - t0, 1), 's', dict(n), 'murs isolés', len(seuls), 'clôtures', len(clo), flush=True)
+    for i in range(I * 4, I * 4 + 4):
+        for j in range(J * 4, J * 4 + 4):
+            for niv in (0, 1):
+                r = fabrique(P, T, cl if niv == 0 else clL, P['ponts'], seuls, M, X0 + i * 128, Z0 + j * 128, niv, ctx)
+                if r: meta.setdefault(f'{i}_{j}', [None, None])[niv] = r[0]; it[f'{i}_{j}_{niv}'] = (r[1], 'bin.gz'); tot[niv] += (r[0]['ni'] + r[0].get('vi', 0) + sum(q[2] for q in r[0].get('m', []))) / 3
+    ob, oy = murets(P, ctx['obst']); a, b, fe = carte(P, T); s = lambda c: int(round(255 * min(1, max(0, 1.055 * max(c, .0031308) ** (1 / 2.4) - .055)))); pal = [[255, 255, 255]] + [[s(v) for v in p] for p in P['palette'][1:]]
+    f = RAC + f'/public/ville/sol/t_{I}_{J}.pk'; paquet.ecrit(f + '.tmp', {'meta': (dict(v=2, mats=MATS, pal=pal, eau=eaux(P), t=meta, murets=[len(ob), oy], compte=dict(marches=len(P['escaliers']), bordures=len(P['bordures']), peinture=int(n['peinture'] + n['symbole']), regards=int(n['regard']), avaloirs=int(n['avaloir']))), 'json.gz'), 'teinte': (a, 'webp'), 'creux': (b, 'webp'), 'feuilles': (fe, 'webp'), 'matiere': (matieres(P), 'bin.gz'), 'murets': (ob, 'bin.gz'), **it}); os.replace(f + '.tmp', f); print(I, J, round(time.time() - t0), 's', os.path.getsize(f) // 1024, 'Ko, triangles', tot.round().astype(int).tolist(), 'teinte', len(a) // 1024, 'creux', len(b) // 1024, 'feuilles', len(fe) // 1024, 'Ko, murets', len(ob), flush=True)
+if __name__ == '__main__':
+    for a in sys.argv[1:]: secteur(*map(int, a.split('_')))
