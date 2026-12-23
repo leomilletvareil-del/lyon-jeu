@@ -1,0 +1,62 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:52:00 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "v8", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 3, "minutes": 38, "voix": ["clarisse", "karim", "claudius", "ondine", "josiane", "passant.0", "passante.1", "agent.2", "mutualiste.1", "ravaleur.1"]}
+[0;93m2026-12-23 21:52:24.376290155 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+clarisse~vox50 5.19 {'duree': np.float64(8.76), 'per': 0.0, 'mos': 4.65, 'f0': 230.9, 'f0_etendue': 12.1, 'voise': 0.6, 'trou': 0.43} Respirez, je sens que vous portez beaucoup de choses là dans les épaules. C'est normal. Po
+clarisse~vox51 4.21 {'duree': np.float64(11.84), 'per': 0.075, 'mos': 4.3, 'f0': 180.5, 'f0_etendue': 8.0, 'voise': 0.41, 'trou': 0.82} Respirez. Je sens que vous portez beaucoup de choses là dans les époules. It's normal. Pos
+clarisse~vox52 4.703 {'duree': np.float64(9.81), 'per': 0.0, 'mos': 4.47, 'f0': 186.4, 'f0_etendue': 6.8, 'voise': 0.52, 'trou': 1.07} Respirez. Je sens que vous portez beaucoup de choses là dans les épaules, c'est normal. Po
+karim~vox50 3.461 {'duree': np.float64(7.11), 'per': 0.0, 'mos': 3.74, 'f0': 148.3, 'f0_etendue': 6.2, 'voise': 0.72, 'trou': 0.09} Allo la colline, bonsoir. Le pont est fluide, le quai est calme et la Lune est exactement 
+karim~vox51 4.557 {'duree': np.float64(10.37), 'per': 0.0, 'mos': 4.06, 'f0': 79.1, 'f0_etendue': 14.4, 'voise': 0.36, 'trou': 0.75} Hello, la colline, bonsoir. The pont is fluid, the quai is calm, and the lune is exactly l
+karim~vox52 3.904 {'duree': np.float64(7.32), 'per': 0.0, 'mos': 3.4, 'f0': 118.1, 'f0_etendue': 8.4, 'voise': 0.7, 'trou': 0.0} Allo la colline, bonsoir. Le pont est fluide, le quai est calme et la lune est exactement 
+claudius~vox50 3.101 {'duree': np.float64(9.77), 'per': 0.021, 'mos': 4.53, 'f0': 172.6, 'f0_etendue': 9.3, 'voise': 0.47, 'trou': 1.03} Une pire ne ment pas. Elle attend. Celle-ci a voyagé 140 000 ans sur le dos d'un glacier. 
+claudius~vox51 4.772 {'duree': np.float64(11.11), 'per': 0.0, 'mos': 4.25, 'f0': 108.0, 'f0_etendue': 8.7, 'voise': 0.63, 'trou': 0.1} Une pierre ne ment pas. Elle attend. Celle-ci a voyagé cent quarante mille ans sur le dos 
+claudius~vox52 4.832 {'duree': np.float64(10.59), 'per': 0.0, 'mos': 4.52, 'f0': 100.1, 'f0_etendue': 6.9, 'voise': 0.49, 'trou': 1.07} Une pierre ne ment pas. Elle attend. Celle-ci a voyagé cent quarante mille ans sur le dos 
+ondine~vox50 4.714 {'duree': np.float64(10.37), 'per': 0.0, 'mos': 4.39, 'f0': 193.2, 'f0_etendue': 6.5, 'voise': 0.4, 'trou': 1.01} J'ai fabriqué une application qui dit aux gens qu'en respirer, ils sont deux millions. Ils
+ondine~vox51 3.739 {'duree': np.float64(6.08), 'per': 0.011, 'mos': 3.81, 'f0': 238.7, 'f0_etendue': 5.6, 'voise': 0.63, 'trou': 0.37} Et fabriquer une application qui dit aux gens qu'en respirer, ils sont deux millions, ils 
+ondine~vox52 4.255 {'duree': np.float64(8.96), 'per': 0.0, 'mos': 4.09, 'f0': 154.3, 'f0_etendue': 7.0, 'voise': 0.48, 'trou': 0.74} J'ai fabriqué une application qui dit aux gens qu'en respirer, ils sont deux millions, ils
+josiane~vox50 4.337 {'duree': np.float64(6.93), 'per': 0.03, 'mos': 4.02, 'f0': 149.9, 'f0_etendue': 8.6, 'voise': 0.5, 'trou': 0.08} Aurélio Gongon, bonsoir. Oui, monsieur, vous êtes à l'antenne, c'est le principe. Non, je 
+josiane~vox51 3.925 {'duree': np.float64(6.3), 'per': 0.03, 'mos': 3.82, 'f0': 135.2, 'f0_etendue': 6.4, 'voise': 0.75, 'trou': 0.01} Ouio Gongon, bonsoir. Oui monsieur, vous êtes à l'antenne, c'est le principe, non je ne su
+josiane~vox52 3.02 {'duree': np.float64(8.94), 'per': 0.059, 'mos': 3.05, 'f0': 126.0, 'f0_etendue': 8.8, 'voise': 0.72, 'trou': 0.0} Gogon, bonsoir. Oui, monsieur, vous êtes à l'antenne, c'est le principe. Non, je ne suis p
+passant.0~vox50 4.037 {'duree': np.float64(5.52), 'per': 0.0, 'mos': 3.52, 'f0': 127.6, 'f0_etendue': 14.6, 'voise': 0.59, 'trou': 0.01} Ouais non mais attends, je suis au marché là, je te rappelle, non j'ai pas pris de pain, j
+passant.0~vox51 4.984 {'duree': np.float64(5.2), 'per': 0.0, 'mos': 4.52, 'f0': 120.5, 'f0_etendue': 10.2, 'voise': 0.56, 'trou': 0.22} Ouais non mais attends, je suis au marché là, je te rappelle. Non, j'ai pas pris de pain, 
+passant.0~vox52 3.668 {'duree': np.float64(3.52), 'per': 0.042, 'mos': 3.69, 'f0': 120.4, 'f0_etendue': 15.3, 'voise': 0.69, 'trou': 0.05} Ouais non mais attends, je suis au marché là, je te rappelle, j'ai pas pris de pain, je cr
+passante.1~vox50 1.044 {'duree': np.float64(4.89), 'per': 0.042, 'mos': 2.74, 'f0': 334.1, 'f0_etendue': 7.3, 'voise': 0.53, 'trou': 0.29} J'ai les courses, j'ai fait la queue, j'ai fait semblant d'être contente, maintenant je re
+passante.1~vox51 3.781 {'duree': np.float64(6.73), 'per': 0.014, 'mos': 3.93, 'f0': 241.7, 'f0_etendue': 7.6, 'voise': 0.62, 'trou': 0.04} J'ai fait les courses, j'ai fait la queue, j'ai fait semblant d'être contente. Maintenant 
+passante.1~vox52 4.34 {'duree': np.float64(5.77), 'per': 0.014, 'mos': 4.17, 'f0': 221.7, 'f0_etendue': 7.7, 'voise': 0.65, 'trou': 0.07} J'ai fait les courses, j'ai fait la queue, j'ai fait semblant d'être contente. Maintenant 
+agent.2~vox50 2.815 {'duree': np.float64(7.14), 'per': 0.0, 'mos': 4.27, 'f0': 266.6, 'f0_etendue': 6.2, 'voise': 0.58, 'trou': 0.57} Central, je l'ai en visuel, il prend à gauche, à gauche, non ma gauche, on le suit, on lâc
+agent.2~vox51 1.802 {'duree': np.float64(4.8), 'per': 0.018, 'mos': 3.37, 'f0': 280.3, 'f0_etendue': 13.3, 'voise': 0.82, 'trou': 0.03} Central, je l'ai en visuel, il le prend à gauche, à gauche, non, ma gauche, on le suit, on
+agent.2~vox52 0.66 {'duree': np.float64(5.72), 'per': 0.089, 'mos': 2.98, 'f0': 311.1, 'f0_etendue': 16.5, 'voise': 0.56, 'trou': 0.16} Cet rage l'est en visuel! Il prend à gauche! A gauche! Nom my gauche! On le suit! On lâche
+mutualiste.1~vox50 3.747 {'duree': np.float64(6.58), 'per': 0.0, 'mos': 3.7, 'f0': 261.8, 'f0_etendue': 10.6, 'voise': 0.62, 'trou': 0.5} Je demande la parole depuis dix minutes. Il y a une liste et je suis dessus. On ne peut pa
+mutualiste.1~vox51 4.744 {'duree': np.float64(5.55), 'per': 0.0, 'mos': 4.39, 'f0': 224.7, 'f0_etendue': 6.1, 'voise': 0.63, 'trou': 0.5} Je demande la parole depuis dix minutes. Il y a une liste et je suis dessus. On ne peut pa
+mutualiste.1~vox52 2.194 {'duree': np.float64(5.78), 'per': 0.053, 'mos': 3.42, 'f0': 341.1, 'f0_etendue': 11.1, 'voise': 0.55, 'trou': 0.06} Je demande la parole depuis dix minutes, y'a une liste et je suis dessus ! On ne peut pas 
+ravaleur.1~vox50 3.865 {'duree': np.float64(5.28), 'per': 0.057, 'mos': 3.61, 'f0': 98.7, 'f0_etendue': 28.1, 'voise': 0.31, 'trou': 0.01} On fait passer une couche, deux couches, après on n'en parle plus.
+ravaleur.1~vox51 4.024 {'duree': np.float64(3.11), 'per': 0.057, 'mos': 3.91, 'f0': 114.4, 'f0_etendue': 8.0, 'voise': 0.42, 'trou': 0.36} On fait passer une couche, deux couches, après on n'en parle plus.
+ravaleur.1~vox52 2.108 {'duree': np.float64(3.04), 'per': 0.114, 'mos': 2.96, 'f0': 130.7, 'f0_etendue': 5.1, 'voise': 0.62, 'trou': 0.0} On fait que peut passer une couche de couche, après on n'en parle plus.
+fini en 1502 s
+Wed Dec 23 22:17:27 UTC 2026
