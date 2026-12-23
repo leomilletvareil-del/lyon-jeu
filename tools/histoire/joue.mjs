@@ -1,6 +1,7 @@
 // Joue les missions de l'histoire dans le vrai moteur, sous Node, sans image, avec un pilote automatique.
 //   node tools/histoire/joue.mjs                     toutes, à la suite, vite (téléportations, répliques coupées)
 //   node tools/histoire/joue.mjs h01 --vrai          en conduisant et en marchant pour de bon, scènes et répliques à leur durée : donne la durée réelle
+//   node tools/histoire/joue.mjs h00 --vue=21,44  amène à ces répliques comme le fera la page de photos (essai.js)
 //   options : --choix=a,b (réponses dans l'ordre)  --echec=nom (force un échec après le point « nom », puis reprend)  --bavard (journal des lignes)
 import { jeuSansImage } from '../sims/jeu.mjs';
 const args = process.argv.slice(2), ids = args.filter((a) => !a.startsWith('--')), opt = Object.fromEntries(args.filter((a) => a.startsWith('--')).map((a) => { const [k, v] = a.slice(2).split('='); return [k, v ?? true]; }));
@@ -45,6 +46,9 @@ export async function joue({ jeu, Pilote }, id, { vrai = false, choix = [], eche
   o1(); o2(); jeu.pilote = jeu.piloteMarche = null; void chemin; return { ok: ban.startsWith('Mission réussie'), texte: ban || 'pas finie : ' + ligne, secondes: Math.round(t), dites, journal, reprises, coinces };
 }
 if (process.argv[1]?.endsWith('joue.mjs')) {
+  if (opt.vue) { // contrôle d'essai.js avant une photographie : node tools/histoire/joue.mjs h00 --vue=21,44,56
+    const { jeu } = await prepare(); let ko = 0; for (const n of String(opt.vue).split(',')) { const t0 = Date.now(), r = await jeu.systemes.get('histoire').essai(ids[0], +n, { choix: opt.choix ? String(opt.choix).split(',') : [] }); if (!r.ok) ko++; console.log(`${r.ok ? 'vue  ' : 'RATÉ '} ${ids[0]}-${n} ${r.t.toFixed(0)} s de jeu, ${Date.now() - t0} ms, ligne « ${r.ligne} », joueur ${jeu.J.x.toFixed(0)},${jeu.J.z.toFixed(0)}`); } process.exit(ko ? 1 : 0);
+  }
   const M = await prepare(), l = M.jeu.partie.missions.filter((d) => /^h\d\d/.test(d.id) && (!ids.length || ids.includes(d.id))).map((d) => d.id); let ko = 0; console.log(`systèmes : ${JSON.stringify(M.jeu.systemes.etat)}`);
   for (const id of l) { const r = await joue(M, id, { vrai: !!opt.vrai, choix: opt.choix ? String(opt.choix).split(',') : [], echecApres: opt.echec === true ? null : opt.echec, bavard: !!opt.bavard }); if (!r.ok) ko++; console.log(`${r.ok ? 'ok   ' : 'ÉCHEC'} ${id} ${r.secondes} s, ${r.dites.size} répliques, ${r.texte}${r.reprises ? `, ${r.reprises} reprise(s)` : ''}${r.coinces ? `, pilote coincé ${r.coinces} fois` : ''}`); if (!r.ok && !opt.bavard) console.log(r.journal.slice(-25).join('\n')); }
   for (const e of erreurs.slice(0, 12)) console.log('ERREUR ' + e.slice(0, 700)); console.log(ko || erreurs.length ? `${ko} échec(s), ${erreurs.length} erreur(s)` : 'OK'); process.exit(ko ? 1 : 0);

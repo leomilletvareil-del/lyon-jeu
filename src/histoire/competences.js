@@ -4,8 +4,20 @@
 import * as THREE from 'three';
 import { borne } from '../jeu/outils.js';
 const DUREE = { debaroule: 7, oreille: 9 }, REPOS = { debaroule: 48, oreille: 26 }, NOMS = { debaroule: 'Débaroule', oreille: 'Oreille' };
-/** ce qu'on apprend au joueur, une seule fois : [touche, texte] */
-const CONSEILS = { oreille: 'X : tendre l’oreille. Fine entend ce qu’il y a derrière les murs.', debaroule: 'X, au volant : la Débaroule. Le temps ralentit, les escaliers se prennent.', velo: 'Le vélo-cargo est à toi. Il passe partout, il n’impressionne personne.', portes: 'Un trousseau, quarante et une clés. Les petites portes de la ville s’ouvrent (E).', porte: 'Une porte de plus sur le trousseau.' };
+/** ce qu'on apprend au joueur, une seule fois, au moment où il en a besoin.  t('action') = la commande telle qu'il la voit ; q = 'clavier' | 'manette' | 'tactile' */
+const CONSEILS = {
+  marche: (t, q) => (q === 'manette' ? 'Stick gauche : marcher. Stick droit : regarder.' : q === 'tactile' ? 'Pouce gauche : marcher. Pouce droit : regarder autour de toi.' : `${t('haut')} ${t('gauche')} ${t('bas')} ${t('droite')} : marcher. Souris : regarder. ${t('maj')} : courir.`),
+  voiture: (t, q) => (q === 'manette' ? 'Gâchettes : accélérer et freiner. Stick gauche : tourner.' : q === 'tactile' ? 'Pouce gauche : accélérer, freiner, tourner.' : `${t('haut')} : accélérer. ${t('bas')} : freiner, reculer. ${t('saut')} : frein à main. ${t('action')} : descendre.`),
+  chemin: (t, q) => (q === 'tactile' ? 'Suis le trait sur le plan. Touche-le pour ouvrir la grande carte.' : `Suis le trait sur le plan rond. ${t('carte')} : la grande carte.`),
+  scene: (t, q) => (q === 'tactile' ? 'Une scène se passe d’un doigt sur « Passer ».' : `${t('saut')} : passer une scène.`),
+  discret: (t) => `${t('accroupi')} : marcher baissé, sans bruit. On te voit moins, on ne t’entend plus.`,
+  perso: (t) => `${t('personnage')} : passer de Zef à Fine, quand tu veux.`,
+  oreille: (t) => `${t('competence')} : tendre l’oreille. Fine entend ce qu’il y a derrière les murs.`,
+  debaroule: (t) => `${t('competence')}, au volant : la Débaroule. Le temps ralentit, les escaliers se prennent.`,
+  velo: () => 'Le vélo-cargo est à toi. Il passe partout, il n’impressionne personne.',
+  portes: (t) => `Un trousseau, quarante et une clés. Les petites portes de la ville s’ouvrent (${t('action')}).`,
+  porte: () => 'Une porte de plus sur le trousseau.',
+};
 
 export function creer(jeu, D) {
   const J = jeu.J, V = jeu.V, S = { charge: { debaroule: 1, oreille: 1 }, actif: null, t: 0, vus: new Set(jeu.save.conseils || []), indice: null }, R = jeu.R, image = !!R?.scene && typeof document !== 'undefined', ronds = []; let groupe = null;
@@ -24,7 +36,7 @@ export function creer(jeu, D) {
   };
   // ---------- la Débaroule : la voiture va où elle regarde, même sur des marches
   const roule = (dt) => { if (J.pied || !J.vehicule) { arrete(); return; } const s = Math.sin(V.cap), c = Math.cos(V.cap), l = V.vx * c - V.vz * s, f = V.vx * s + V.vz * c, k = Math.min(1, dt * 3.4), gaz = jeu.entrees?.conduite?.().gaz ?? 0; V.vx -= l * c * k; V.vz += l * s * k; if (gaz > 0.2 && f > 3 && f < 34) { V.vx += s * 3 * dt; V.vz += c * 3 * dt; } };
-  const apprend = (c) => { const t = CONSEILS[c]; if (!t || (S.vus.has(c) && c !== 'porte')) return; S.vus.add(c); jeu.save.conseils = [...S.vus]; jeu.ui.toast?.(t, 7); };
+  const apprend = (c) => { const f = CONSEILS[c]; if (!f || (S.vus.has(c) && c !== 'porte')) return; S.vus.add(c); jeu.save.conseils = [...S.vus]; const u = jeu.ui, q = jeu.entrees?.dernier || 'clavier'; u.toast?.(f((a) => u.nomTouche?.(a) || a, q), 8); };
   jeu.bus.on('monte', () => { if (D.cle === 'zef' && jeu.partie.m?.def.id === 'h03') apprend('debaroule'); });
   return {
     S, apprend, arrete,

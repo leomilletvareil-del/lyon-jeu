@@ -15,29 +15,29 @@ import { Vie } from './vie.js';
 import { COUCHES } from './maille.js';
 import { VERSION } from './version.js';
 /** relief et contraste de chaque matière (1 = comme les matériaux communs) */
-const FORCE = { pierre_grise_assise: .5, pierre_doree_assise: .7, moellon: .8, pierre: .8 };
-//  r1, r2 : portée du volume complet et du volume simplifié ; loin : portée du lointain ; lo, px : couches d'images ; fen : au-delà, la photo remplace les fenêtres dessinées
+const FORCE = { enduit: .42, enduit_vieux: .55, beton: .7, pierre_grise_assise: .5, pierre_doree_assise: .7, moellon: .8, pierre: .8 };
+//  r1, r2 : portée du volume complet et du volume simplifié ; loin : portée du lointain ; lo, px : couches d'images ; fen : au-delà, la photo remplace les fenêtres dessinées ; grain : taille apparente (radians) sous laquelle l'horizon oublie un immeuble
 const REGLAGES = {
-  haute: { r1: 38, r2: 118, loin: 1250, fen: 620, page: 2048, detail: 1024, lo: 92, px: 40, simple: 0, aniso: 8, ouvriers: 2 },
-  moyenne: { r1: 26, r2: 85, loin: 900, fen: 380, page: 1024, detail: 512, lo: 60, px: 28, simple: 0, aniso: 4, ouvriers: 2 },
-  legere: { r1: 0, r2: 45, loin: 560, fen: 200, page: 1024, detail: 256, lo: 30, px: 10, simple: 1, aniso: 2, ouvriers: 1 },
+  haute: { r1: 38, r2: 118, loin: 1250, fen: 620, page: 2048, detail: 1024, lo: 72, px: 24, simple: 0, aniso: 8, ouvriers: 2, grain: .0018 },
+  moyenne: { r1: 26, r2: 85, loin: 900, fen: 380, page: 1024, detail: 512, lo: 60, px: 28, simple: 0, aniso: 4, ouvriers: 2, grain: .0026 },
+  legere: { r1: 0, r2: 45, loin: 440, fen: 200, page: 1024, detail: 256, lo: 24, px: 8, simple: 1, aniso: 2, ouvriers: 1, grain: .0050 },
 };
 export async function creer(ctx) {
   const { scene, base = '' } = ctx, r = ctx.renderer || ctx.R.renderer, Q = { ...(REGLAGES[ctx.niveau] || REGLAGES.haute), ...(ctx.facades || {}) }, gr = new THREE.Group(); gr.name = 'facades'; gr.matrixAutoUpdate = false; scene.add(gr);
   // pages d'essai photographiées sans carte graphique : lointain écourté (l'horizon prend la suite), sauf si l'adresse demande floin=1250
-  const ad = new URLSearchParams(globalThis.location?.search || ''), photo = ad.has('photo'); if (photo) Q.loin = Math.min(Q.loin, 560); if (ad.has('floin')) Q.loin = +ad.get('floin');
+  const ad = new URLSearchParams(globalThis.location?.search || ''), photo = ad.has('photo'); if (photo && !ad.has('floin')) { Q.loin = Math.min(Q.loin, 560); Q.lo = Math.min(Q.lo, 26); Q.px = Math.min(Q.px, 20); } if (ad.has('floin')) Q.loin = +ad.get('floin');
   const index = ctx.index || (await chargeIndex(base)), flux = ctx.flux || new Flux(), aMoi = !ctx.flux, dossier = base + 'ville/facades/';
   if (!index.present) console.warn('façades : ville/index.json absent, lancer tools/index_ville.py');
   const json = async (n) => JSON.parse(new TextDecoder().decode(await flux.telecharge(base + n, { priorite: 5 })));
   // immeubles remplacés par un modèle de l'équipe monuments (ctx.monuments === false : on les dessine quand même)
   const sans = { ids: new Set(), cles: new Set() }; if (ctx.monuments !== false) try { const [e, m] = await Promise.all([json('ville/monuments/emprises.json'), json('ville/monuments/monuments.json')]); sans.cles = new Set(m.map((q) => q.cle)); sans.ids = new Set(e.filter((q) => sans.cles.has(q.cle)).flatMap((q) => q.ids_batiments || [])); } catch { /* pas de monuments */ }
-  const atelier = new Atelier(() => (ctx.ouvrier ? ctx.ouvrier('src/facades/ouvrier.js') : new Worker('/__w/src/facades/ouvrier.js', { type: 'module' })), Q.ouvriers);
+  const atelier = new Atelier(() => (ctx.ouvrier ? ctx.ouvrier('src/facades/ouvrier.js') : new Worker('/__w/src/facades/ouvrier.js', { type: 'module' })), Q.ouvriers, Q.simple ? 1 : 2);
   // --- textures : état des immeubles (r, g : paliers proches ; b : apparition du lointain), des secteurs (r : horizon effacé), photos, détail des matières
   const octets = (l, h) => { const t = new THREE.DataTexture(new Uint8Array(l * h * 4), l, h, THREE.RGBAFormat); t.needsUpdate = true; return t; }, etat = octets(128, NBAT / 128), etatS = octets(64, 64), fiche = octets(128, NBAT / 128);
   const atlas = new Atlas(r, Q.page, Q.lo + Q.px); atlas.tex.anisotropy = Q.aniso;
   const jour = new Date(), noel = ctx.noel ?? ((jour.getMonth() === 11 && jour.getDate() > 5) || (jour.getMonth() === 0 && jour.getDate() < 8));
-  for (const q of await atelier.tous('regle', { cote: 2048, s3tc: atlas.s3tc, boutiques: ctx.boutiques === true, noel })) if (q.version !== VERSION) console.error(`façades : la page (${VERSION}) et l'ouvrier (${q.version}) ne sont pas de la même version : recharger, ou reprendre la photo`);   // publication pendant un chargement
-  const buf = await flux.telecharge(base + 'assets/facades/detail.pk', { priorite: 6 }), D = await atelier.fais(0, 'detail', { buf, cote: Q.detail }, { passe: [buf] });
+  for (const q of await atelier.tous('regle', { cote: 2048, fmt: atlas.fmt, boutiques: ctx.boutiques === true, noel, leger: !!Q.simple })) if (q.version !== VERSION) console.error(`façades : la page (${VERSION}) et l'ouvrier (${q.version}) ne sont pas de la même version : recharger, ou reprendre la photo`);   // publication pendant un chargement
+  const buf = await flux.telecharge(base + (Q.detail <= 256 ? 'assets/facades/detail_leger.pk' : 'assets/facades/detail.pk'), { priorite: 6 }), D = await atelier.fais(0, 'detail', { buf, cote: Q.detail }, { passe: [buf] });
   const dt = new THREE.DataArrayTexture(D.tout, Q.detail, Q.detail, D.meta.couches.length); D.tout = null; dt.format = THREE.RGBAFormat; dt.wrapS = dt.wrapT = THREE.RepeatWrapping; dt.minFilter = THREE.LinearMipmapLinearFilter; dt.magFilter = THREE.LinearFilter; dt.generateMipmaps = true; dt.anisotropy = Q.aniso; dt.needsUpdate = true; dt.onUpdate = () => { dt.source.data.data = null; };
   if (D.meta.couches.some((c, i) => c.nom !== COUCHES[i])) console.error('façades : detail.pk ne correspond pas au code');
   const M = fabrique(ctx, { etat, etatS, fiche }, atlas.tex, { tex: dt, motifs: D.motifs, cou: D.meta.couches.map((c) => new THREE.Vector4(1 / c.t, c.r, c.me, FORCE[c.nom] ?? 1)), chr: D.meta.couches.map((c) => new THREE.Vector3(...c.ch)) }, { simple: Q.simple, biais: 0 });
@@ -51,7 +51,7 @@ export async function creer(ctx) {
       const b = new THREE.BufferGeometry(), a = (n, A, k, norm) => { const q = new THREE.BufferAttribute(A, k, norm); q.onUpload(rend); b.setAttribute(n, q); };
       a('position', g.P, 4, false); a('normal', g.N, 4, true); a('aUv', g.U, 2, false); a('aPh', g.F, 2, true); a('aMat', g.M, 4, false); a('aTe', g.T, 4, true); a('aBat', g.B, 2, false); const I = new THREE.BufferAttribute(g.I, 1); I.onUpload(rend); b.setIndex(I);
       const d = new THREE.Vector3(...g.demi).divideScalar(g.e); b.boundingBox = new THREE.Box3(d.clone().negate(), d); b.boundingSphere = new THREE.Sphere(new THREE.Vector3(), d.length());
-      const m = new THREE.Mesh(b, mat); m.name = nom; m.position.set(...g.o); m.scale.setScalar(g.e); m.updateMatrix(); m.matrixAutoUpdate = false; m.updateMatrixWorld(true); m.tri = g.I.length / 3; return m;
+      const m = new THREE.Mesh(b, mat); m.name = nom; m.position.set(...g.o); m.scale.setScalar(g.e); m.updateMatrix(); m.matrixAutoUpdate = false; m.updateMatrixWorld(true); m.tri = g.I.length / 3; m.octets = g.P.byteLength + g.N.byteLength + g.U.byteLength + g.F.byteLength + g.M.byteLength + g.T.byteLength + g.B.byteLength + g.I.byteLength; return m;
     },
     /** état d'un immeuble lu par les shaders : f1, f2 = paliers proches, a = apparition */
     ecrit(i, f1, f2, a) { const E = etat.image.data, k = i * 4; E[k] = f1 * 255; E[k + 1] = f2 * 255; E[k + 2] = a * 255; X.sale = true; },
@@ -88,7 +88,9 @@ export async function creer(ctx) {
     /** palier affiché pour un immeuble (identifiant) : 0 lointain, 1 volume complet, 2 volume simplifié */
     palierDe: (id) => proches.palierDe(id),
     /** pour les essais : ce qui est vivant en ce moment */
-    bilan: () => ({ objets: gr.children.length, secteurs: secteurs.S.size, immeubles: secteurs.nImm, libres: secteurs.plages.libres, couchesLoin: secteurs.libres.length, couchesProches: proches.libres.length, proches: proches.actifs.size, solides: X.col.S.size, attente: atelier.attente, taches: flux.taches.length }),
+    bilan: () => ({ objets: gr.children.length, secteurs: secteurs.S.size, immeubles: secteurs.nImm, libres: secteurs.plages.libres, couchesLoin: secteurs.libres.length, couchesProches: proches.libres.length, proches: proches.actifs.size, solides: X.col.S.size, attente: atelier.attente, taches: flux.taches.length,
+      /** mémoire vidéo en Mo */ video: api.memoire }),
+    get memoire() { const M = (v) => +(v / 1e6).toFixed(1), l = [...secteurs.S.values()].reduce((s, q) => s + q.mailles.reduce((a, m) => a + m.octets, 0), 0), p = proches.R ? proches.R.mur.octets + proches.R.vitre.octets : proches.octets, d = Q.detail * Q.detail * D.meta.couches.length * 4 * 4 / 3; return { images: M(atlas.octets), format: atlas.fmt, lointain: M(l), proches: M(p), horizon: M(horizon.octets), matieres: M(d), total: M(atlas.octets + l + p + horizon.octets + d) }; },
     dispose() { atelier.dispose(); vie.dispose(); proches.dispose(); secteurs.dispose(); horizon.dispose(); for (const m of [M.mur, M.vitre, M.ombre, M.ombreP, M.horizon]) m?.dispose(); atlas.dispose(); dt.dispose(); etat.dispose(); etatS.dispose(); fiche.dispose(); M.u.uGrille.value.dispose(); scene.remove(gr); },
   };
   if (ctx.R?.ambiance) api.ambiance(ctx.R.ambiance);

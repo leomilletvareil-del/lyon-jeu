@@ -62,7 +62,7 @@ export function fabrique(ctx, { etat, etatS, fiche }, atlas, detail, opt) {
   const vert = (s, tire, extra = '') => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + BAT_V).replace('#include <project_vertex>', '#include <project_vertex>\nvMonde = (modelMatrix * vec4(transformed, 1.)).xyz;' + tire + extra + CACHE_V); };
   // ----- MUR
   const mur = new THREE.MeshStandardMaterial({ name: 'facades_mur', roughness: 1, metalness: 0 });
-  mur.defines = { ...mur.defines, NC: detail.cou.length, ...(opt.simple ? { SIMPLE: 1 } : {}) };
+  mur.defines = { ...mur.defines, NC: detail.cou.length, ...(opt.simple ? { SIMPLE: 1 } : {}) }; if (opt.simple) mur.alphaToCoverage = true;
   mur.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     // les fenêtres du lointain sont tirées un peu vers l'œil : jamais de scintillement avec le mur
@@ -98,8 +98,19 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
     vec3 cadre = mix(vec3(.50), vec3(.06, .065, .07), step(.5, fam)); diffuseColor.rgb = cadre * (1. - vx * (vh + vb)) + verre * ve + plein * vb * vx; gRug = mix(.42, .05, ve); gSpec = mix(.05, .15, ve); vec2 inc = (vec2(h1, h2) - .5) * .014 * net; gGri = inc;
     float lot = hach(vec2(floor(c.x / 4.) + vBat.w, ce.y)), part = .30 * smoothstep(0., .25, uPart); float on = mix(part, step(lot, part), net), pl = smoothstep(.55, 1., fract(c.y)); gEmi = mix(vec3(1., .86, .66), vec3(.92, .97, 1.), step(.5, lot * 7. - floor(lot * 7.))) * on * ve * uNuit * mix(.42, .22 + .62 * pl, net) * (.6 + .8 * h2 * net + .4 * (1. - net));
   } else if ((dr & ${DR.GRILLE}) != 0) {                                      // garde-corps découpé
-    if (vMat.y > 5.5 && vMat.y < 6.5) { if (trame() > .42) discard; diffuseColor.rgb = vTe.rgb; gRug = .06; gSpec = .12; } else {
-    vec3 gq = vec3(vUvm.x, 1. - vUvm.y, vMat.y); vec4 g = texture(uGrille, gq); vec2 fg = fwidth(vUvm) * 256.; float net = smoothstep(1.2, 3., max(fg.x, fg.y)); if (mix(g.r - .5, g.g - (tram(gl_FragCoord.xy + 17.) * .9 + .05), net) < 0.) discard;
+    if (vMat.y > 5.5 && vMat.y < 6.5) {
+    #ifdef SIMPLE
+      diffuseColor.a = .42;                                                    // téléphone : couverture partielle (alphaToCoverage), sans trame
+    #else
+      if (trame() > .42) discard;
+    #endif
+    diffuseColor.rgb = vTe.rgb; gRug = .06; gSpec = .12; } else {
+    vec3 gq = vec3(vUvm.x, 1. - vUvm.y, vMat.y); vec4 g = texture(uGrille, gq); vec2 fg = fwidth(vUvm) * 256.; float net = smoothstep(1.2, 3., max(fg.x, fg.y));
+    #ifdef SIMPLE
+      float lw = max(fwidth(g.r), .02); diffuseColor.a = mix(smoothstep(.5 - lw, .5 + lw, g.r), g.g, net); if (diffuseColor.a < .05) discard;
+    #else
+      if (mix(g.r - .5, g.g - (fract(tram(gl_FragCoord.xy + 17.) + uTrame) * .9 + .05), net) < 0.) discard;
+    #endif
     diffuseColor.rgb = vTe.rgb * (.75 + .5 * smoothstep(.5, .75, g.r)); gRug = .5; gGri = (vec2(texture(uGrille, gq + vec3(.006, 0., 0.)).r, texture(uGrille, gq + vec3(0., .006, 0.)).r) - g.r) * (1. - net); }
   } else {
     int co = int(vMat.x + .5); bool fresque = co == 18; if (fresque) co = 0; vec4 cc = uCou[co]; vec2 q = vUvm * cc.x; vec4 d = texture(uDet, vec3(q.x, -q.y, float(co)));
@@ -127,8 +138,8 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
   #endif
   #ifndef SIMPLE
     if (vBat.y > .5 && (dr & ${DR.SALE}) != 0) {                              // nuances de l'enduit ; coulures et poussière seulement sous les corniches, sous les appuis et au pied des murs
-      vec4 g1 = texture(uDet, vec3(vUvm.yx * .061 + .37, 1.)), g2 = texture(uDet, vec3(vUvm * vec2(.62, .031), 0.)); float t1 = g1.r * 2. - 1., t2 = g2.r * 2. - 1.;
-      float abri = smoothstep(.98, .62, vOcc); k *= 1. + (t1 * .55 + t2 * .5) * mix(.22, .62, abri); base = mix(base, base * vec3(.80, .77, .72), clamp((.92 - vOcc) * 1.1, 0., .4));
+      vec4 g1 = texture(uDet, vec3(vUvm.yx * .061 + .37, 1.)), g2 = texture(uDet, vec3(vUvm * vec2(.21, .017), 0.), 2.); float t1 = g1.r * 2. - 1., t2 = g2.r * 2. - 1.;
+      float abri = smoothstep(.98, .62, vOcc); k *= 1. + t1 * mix(.12, .34, abri) + t2 * .55 * abri; base = mix(base, base * vec3(.80, .77, .72), clamp((.92 - vOcc) * 1.1, 0., .4));
     }
     if ((dr & ${DR.TOIT}) != 0) { float t1 = texture(uDet, vec3(vUvm.yx * .043 + .21, 1.)).r * 2. - 1.; k *= 1. + t1 * .9; }
   #endif
@@ -222,7 +233,7 @@ vec3 piece(vec2 p, vec2 wh, vec3 r, float a, out float lum) {
   };
   // ombres : le lointain s'efface là où le proche est monté, sauf dans la plus grande cascade où il suffit ; les grilles sont ajourées
   const fond = () => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }), ombre = fond(), ombreP = fond();
-  ombre.onBeforeCompile = (s) => { s.uniforms.uEtat = u.uEtat; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aBat; attribute vec4 aMat; uniform sampler2D uEtat;').replace('#include <project_vertex>', `#include <project_vertex>\n{ int ib = int(aBat.x + .5), dr = int(aMat.z + .5); vec4 et = texelFetch(uEtat, ivec2(ib & 127, ib >> 7), 0); float v = et.g; if (et.b < .5 || (v > .5 && projectionMatrix[0][0] > ${(1 / GRANDE).toFixed(6)}) || (dr & ${DR.FENETRE}) != 0) gl_Position = vec4(0., 0., 2., -1.); }`); };
+  ombre.onBeforeCompile = (s) => { s.uniforms.uEtat = u.uEtat; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aBat; attribute vec4 aMat; uniform sampler2D uEtat;').replace('#include <project_vertex>', `#include <project_vertex>\n{ int ib = int(aBat.x + .5), dr = int(aMat.z + .5); vec4 et = texelFetch(uEtat, ivec2(ib & 127, ib >> 7), 0); float v = et.g; if (et.b < .5 || (v > .5 && ${opt.simple ? 'false' : `projectionMatrix[0][0] > ${(1 / GRANDE).toFixed(6)}`}) || (dr & ${DR.FENETRE}) != 0) gl_Position = vec4(0., 0., 2., -1.); }`); };
   ombreP.onBeforeCompile = (s) => { s.uniforms.uGrille = u.uGrille; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aUv; attribute vec4 aMat; varying vec2 vUvm; flat varying vec2 vMg;').replace('#include <project_vertex>', '#include <project_vertex>\nvUvm = aUv / 200.; vMg = aMat.yz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray; uniform sampler2DArray uGrille; varying vec2 vUvm; flat varying vec2 vMg;').replace('#include <map_fragment>', `if ((int(vMg.y + .5) & ${DR.GRILLE}) != 0 && texture(uGrille, vec3(vUvm.x, 1. - vUvm.y, vMg.x)).r < .5) discard;`); };
   mur.shadowSide = THREE.DoubleSide; const loin = lointaine(u);
   return { u, mur: ctx.mat.prepare(mur) || mur, vitre: ctx.mat.prepare(vitre) || vitre, ombre, ombreP, horizon: ctx.mat.prepare(loin) || loin };
@@ -234,7 +245,11 @@ function lointaine(u) {
     s.uniforms.uSect = u.uSect; s.uniforms.uNuit = u.uNuit; s.uniforms.uPart = u.uPart; s.uniforms.uTrame = u.uTrame; s.uniforms.uSoleil = u.uSoleil;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aTe; attribute vec4 aTt; attribute vec4 aPied; uniform sampler2D uSect; flat varying vec4 vTe; flat varying vec4 vTt; flat varying vec3 vPi; varying vec3 vMonde;')
       .replace('#include <project_vertex>', `#include <project_vertex>
-  vMonde = (modelMatrix * vec4(transformed, 1.)).xyz; vTe = vec4(pow(aTe.rgb, vec3(2.2)), aTe.a * 25.5); vTt = vec4(pow(aTt.rgb, vec3(2.2)), aTt.a * 255.); int ca = int(aPied.z + .5); float ap = texelFetch(uSect, ivec2(ca & 63, ca >> 6), 0).r; vPi = vec3(aPied.x * .1, aPied.y, ap); if (ap > .99) gl_Position = vec4(0., 0., 2., -1.);`);
+  vec4 pMonde = vec4(transformed, 1.);
+#ifdef USE_BATCHING
+  pMonde = batchingMatrix * pMonde;
+#endif
+  vMonde = (modelMatrix * pMonde).xyz; vTe = vec4(pow(aTe.rgb, vec3(2.2)), aTe.a * 25.5); vTt = vec4(pow(aTt.rgb, vec3(2.2)), aTt.a * 255.); int ca = int(aPied.z + .5); float ap = texelFetch(uSect, ivec2(ca & 63, ca >> 6), 0).r; vPi = vec3(aPied.x * .1, aPied.y, ap); if (ap > .99) gl_Position = vec4(0., 0., 2., -1.);`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 flat varying vec4 vTe; flat varying vec4 vTt; flat varying vec3 vPi; varying vec3 vMonde; uniform float uNuit; uniform float uPart; uniform float uTrame; uniform vec3 uSoleil; vec3 gEmi = vec3(0.); float gOcc = 1., gRug = .9, gJour = 1.;
 vec3 enduit(vec3 c) { float l = dot(c, vec3(.25, .65, .10)); return max(mix(vec3(l), c, 1.24), vec3(0.)) * (.90 - .20 * smoothstep(.25, .80, l)); }

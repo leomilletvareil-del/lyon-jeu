@@ -40,7 +40,8 @@ export const allonge = (f, u) => (u < .03 ? u - f._x[0] : u > f.L - .03 ? u + f.
 /** tuiles : [[nom, immeubles, rang du premier], …] ; idx0 : premier numéro du secteur ; lo : couche de chaque image lointaine */
 /** immeuble à toit-terrasse : pas d'avant-toit */
 const plat = (b) => (b._plat ??= b.t.filter((t) => t.m === 'toit_bitume').length * 2 > b.t.length);
-export function lointain(tuiles, idx0, lo, cote, sans = { ids: new Set(), cles: new Set() }) {
+/** leger : téléphones ; ni mitrons, ni faîtages, ni châssis, avant-toits en une seule bande, pas de fenêtres dessinées sur cour (la photo les montre) */
+export function lointain(tuiles, idx0, lo, cote, sans = { ids: new Set(), cles: new Set() }, leger = false) {
   const m = new Maille(1 << 16), bats = [], so = new Solides();
   const dehors = { fac: 0, fen: 0 };
   for (const [cle, im, rang] of tuiles) for (let ib = 0; ib < im.length; ib++) {
@@ -66,10 +67,10 @@ export function lointain(tuiles, idx0, lo, cote, sans = { ids: new Set(), cles: 
         m.photo = 255; m.pw = 0; m.ao = .95; const T = f.p, S = aire2(T) < 0 ? -1 : 1, sm = m.te, cm = m.couche;
         for (let i = 0; i < T.length; i++) { let A = T[i], B = T[(i + 1) % T.length]; if (S < 0) { const t = A; A = B; B = t; } const l = A[0] - B[0]; if (l < 1.6 || A[1] < bo.v1 - .4 || B[1] < bo.v1 - .4 || Math.abs(A[1] - B[1]) > .12 * l) continue;
           const ub = allonge(f, B[0]), ua = allonge(f, A[0]), V = (u, y, e, nx, ny, nz) => m.s(q.ox + q.dx * u + q.nx * e, y, q.oz + q.dz * u + q.nz * e, q.nx * nz, ny, q.nz * nz, u, y + e), Q = (P, ny, nz) => { const j = P.map(([u, y, e]) => V(u, y, e, 0, ny, nz)); m.t(j[0], j[1], j[2]); m.t(j[0], j[2], j[3]); }, e = .42, a = A[1], z = B[1];
-          m.couche = C.enduit; m.te = b.tt; Q([[ub, z - .15, e], [ua, a - .15, e], [ua, a + .03, 0], [ub, z + .03, 0]], .92, .39); m.te = [130, 134, 134]; Q([[ub, z - .27, e], [ua, a - .27, e], [ua, a - .15, e], [ub, z - .15, e]], 0, 1); m.te = [140, 130, 114]; m.ao = .7; Q([[ub, z - .27, 0], [ua, a - .27, 0], [ua, a - .27, e], [ub, z - .27, e]], -1, 0); m.ao = .95; }
+          m.couche = C.enduit; m.te = b.tt; Q([[ub, z - .15, e], [ua, a - .15, e], [ua, a + .03, 0], [ub, z + .03, 0]], .92, .39); if (leger) { m.te = [118, 112, 102]; m.ao = .8; Q([[ub, z - .27, 0], [ua, a - .27, 0], [ua, a - .15, e], [ub, z - .15, e]], -.6, .6); m.ao = .95; continue; } m.te = [130, 134, 134]; Q([[ub, z - .27, e], [ua, a - .27, e], [ua, a - .15, e], [ub, z - .15, e]], 0, 1); m.te = [140, 130, 114]; m.ao = .7; Q([[ub, z - .27, 0], [ua, a - .27, 0], [ua, a - .27, e], [ub, z - .27, e]], -1, 0); m.ao = .95; }
         m.te = sm; m.couche = cm;
       }
-      if (f.ou && f.ou.length && !f.mp) {                         // fenêtres à fleur : dessinées par le shader, éclairées la nuit
+      if (f.ou && f.ou.length && !f.mp && !(leger && f.c)) {                         // fenêtres à fleur : dessinées par le shader, éclairées la nuit
         m.fin = true; m.drap = DR.FENETRE | DR.PROCEDURAL; const re = reglagesOuverture(b, f, g);
         for (let io = 0; io < f.ou.length; io++) {
           const o = f.ou[io]; if (o[0] === 'l' && o[3] < .4) continue; const R = re(o, io); m.alea = aleaFenetre(R, io); const [, u, y, w, h] = o, [A, B] = codeFenetre(R);
@@ -100,7 +101,7 @@ export function lointain(tuiles, idx0, lo, cote, sans = { ids: new Set(), cles: 
       plans.push({ t, pl }); if (b.gen) { terrasse(m, b, t, pl, g, 0); m.drap = DR.TOIT; }
     }
     m.drap = 0; m.photo = 255; m.pw = 0;
-    traitsLoin(m, b, plans); if (b.gen) chassisLoin(m, b, plans, g); souches(m, b, plans, g, 0); releves(m, b, plans, g, 0);
+    if (!leger) { traitsLoin(m, b, plans); if (b.gen) chassisLoin(m, b, plans, g); } souches(m, b, plans, g, leger ? -1 : 0); releves(m, b, plans, g, 0);
     if (cache) { m.n = n0; m.k = k0; m.j = j0; }
     bats.push({ x: b.f.map((f) => f._x), cache, id: b.id, idx: id, cle, bb: [x0, y0, z0, x1, y1, z1], sol: b.y0, pages: [...pages], st: b.st, adr: b.adr, te: b.te, prof: style(b).tab });
   }

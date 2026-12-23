@@ -10,8 +10,9 @@ for f in glob.glob(D + 'm_*.pk'):
 for f in glob.glob(D + 'v_*.pk'):
     c = paquet.lit(f)['meta'].get('compte')
     if c: A.update(c['poses']); R.update(c['releves'])
-for f in glob.glob(EQ + 'plan/*.pkl'): P = pickle.load(open(f, 'rb')); marche += len(P['escaliers']); bord += len(P['bordures'])
-for f in glob.glob(EQ + 'peinture/*.pkl'): P = pickle.load(open(f, 'rb')); peint += len(P['r']) + len(P['p'])
+for f in glob.glob(D + 't_*.pk'):
+    c = paquet.lit(f)['meta'].get('compte')
+    if c: marche += c['marches']; bord += c['bordures']; peint += c['peinture']
 def som(types, k): return sum(M[t][q][k] for t in types for q in M[t])
 def pose(types, *src): return sum(M[t][q][1] for t in types for q in src)
 nb = lambda v: f'{v:,}'.replace(',', ' '); pc = lambda a, b: f'{100 * a / max(b, 1):.0f} %'; L = []

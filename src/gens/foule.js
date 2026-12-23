@@ -86,8 +86,10 @@ export class Foule {
     // places d'attente proches (quelques-unes par image)
     const L = this.lieux || [], nb = this.premier ? L.length : Math.min(L.length, 24); for (let k = 0; k < nb; k++) { this.il = ((this.il || 0) + 1) % L.length; const l = L[this.il], d = Math.hypot(l.x - cx, l.z - cz), taux = l.type === 'serveur' ? 1 : (l.type === 'vitrine' ? 0.4 : l.type === 'arret' ? 0.75 : 0.62) * Math.min(1.2, this.densite) * (this.pluie > 0.25 && l.type !== 'arret' && l.type !== 'vitrine' ? 0.15 : 1); if (!l.p && l.h < taux && d < this.portee * 0.7 && G.length < cible * 0.95 && (this.premier || d > this.portee * 0.5 || !this.visible(l.x, l.z))) this.installe(l); else if (l.p && d > this.portee * 0.85) this.ote(l.p); }
     for (let k = this.premier ? 400 : 2; k > 0 && G.length < cible; k--) this.nait(cam, this.premier); this.premier = false;
+    this.mobiles ||= []; this.mobiles.length = 0; const GV = this.gv || (this.gv = new Map()); for (const l of GV.values()) l.length = 0; if (GV.size > 900) GV.clear(); // véhicules : ceux qui roulent à part, tous rangés par cases de 10 m
+    for (const v of this.vehicules) { if (Math.abs(v.vx || 0) + Math.abs(v.vz || 0) > 1.2) this.mobiles.push(v); const a0 = Math.floor((v.x - 4) / 10), a1 = Math.floor((v.x + 4) / 10), b0 = Math.floor((v.z - 4) / 10), b1 = Math.floor((v.z + 4) / 10); for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) { const k = a * 65536 + b; let l = GV.get(k); if (!l) GV.set(k, (l = [])); l.push(v); } }
     this.grille.clear(); for (const p of G) { const c = cle(p.x, p.z, 2.4), l = this.grille.get(c); if (l) l.push(p); else this.grille.set(c, [p]); }
-    for (let i = G.length - 1; i >= 0; i--) { const p = G[i]; const d = Math.hypot(p.x - cx, p.z - cz); p.d = d; if (!p.lieu && (d > this.portee * 1.12 || (d > this.portee * 0.62 && !p.f.vu && G.length > cible)) || p.mort) { this.ote(p); continue; } if (this.joueur?.pied && d < 9) this.bouscule(p, this.joueur, dt); if (this.gens[i] !== p) continue; this.vit(p, dt); this.place(p, dt); }
+    for (let i = G.length - 1; i >= 0; i--) { const p = G[i]; const d = Math.hypot(p.x - cx, p.z - cz); p.d = d; if (!p.lieu && (d > this.portee * 1.12 || (d > this.portee * 0.62 && !p.f.vu && G.length > cible)) || p.mort) { this.ote(p); continue; } if (this.joueur?.pied && d < 9) this.bouscule(p, this.joueur, dt); if (this.gens[i] !== p) continue; const loin = d > 48 && !p.pan; if (loin && (this.im + p.pg) & 1) { p.dtR = (p.dtR || 0) + dt; continue; } const dq = loin ? Math.min(0.1, dt + (p.dtR || 0)) : dt; p.dtR = 0; /* au loin : une image sur deux */ this.vit(p, dq); if (this.gens[i] === p) this.place(p, dq); }
     if (this.zone && (this.zone.t -= dt) <= 0) this.zone = null;
     this.ms += (performance.now() - t0 - this.ms) * 0.1;
   }
@@ -102,7 +104,7 @@ export class Foule {
   }
   /** Voiture qui arrive sur la personne : direction où s'écarter. */
   vehiculeProche(p) {
-    for (const v of this.vehicules) { const dx = p.x - v.x, dz = p.z - v.z, d2 = dx * dx + dz * dz; if (d2 > 900) continue; const sp = Math.hypot(v.vx || 0, v.vz || 0); if (sp < 1.2) continue; const ux = v.vx / sp, uz = v.vz / sp, av = dx * ux + dz * uz, la = -dx * uz + dz * ux, w = (v.w || 1.9) / 2 + 0.75; if (av < -1 || av > 3 + sp * 1.35 || Math.abs(la) > w) continue; const s = la >= 0 ? 1 : -1; return { x: -uz * s, z: ux * s, urgence: Math.min(1, 0.35 + (1 - av / (3 + sp * 1.35)) * 0.9) }; } return null;
+    for (const v of this.mobiles || this.vehicules) { const dx = p.x - v.x, dz = p.z - v.z, d2 = dx * dx + dz * dz; if (d2 > 900) continue; const sp = Math.hypot(v.vx || 0, v.vz || 0); if (sp < 1.2) continue; const ux = v.vx / sp, uz = v.vz / sp, av = dx * ux + dz * uz, la = -dx * uz + dz * ux, w = (v.w || 1.9) / 2 + 0.75; if (av < -1 || av > 3 + sp * 1.35 || Math.abs(la) > w) continue; const s = la >= 0 ? 1 : -1; return { x: -uz * s, z: ux * s, urgence: Math.min(1, 0.35 + (1 - av / (3 + sp * 1.35)) * 0.9) }; } return null;
   }
   fuit(p, dt) {
     const f = p.fuite; f.t -= dt; p.v += (f.v - p.v) * Math.min(1, dt * 9); p.cap += ecart(Math.atan2(f.x, f.z), p.cap) * Math.min(1, dt * 12); p.x += f.x * p.v * dt; p.z += f.z * p.v * dt; this.cadence(p, 'fuite'); if (f.t > 0) return; const v = this.vehiculeProche(p); if (v) { f.t = 0.3; return; }
@@ -134,11 +136,11 @@ export class Foule {
   marche(p, dt) {
     const g = p.groupe, chef = g && g.chef && g.chef !== p && g.chef.etat === 'marche' ? g.chef : null; let v = p.but; const q = p.q; if (!q) { this.raccroche(p); return; }
     // point visé, un peu en avant sur le tronçon
-    const dl = p.dl || 0; let lat = Math.max(-q.demi, Math.min(q.demi, p.lat)) + dl + p.dev, c = point(q, p.sens > 0 ? p.s : q.L - p.s, lat * p.sens), dx = c.x - p.x, dz = c.z - p.z, d = Math.hypot(dx, dz); let garde = 0; const vise = 0.9 + v * 0.35;
+    const dl = p.dl || 0; let lat = Math.max(-q.demi, Math.min(q.demi, p.lat)) + dl + p.dev, c = pointR(q, p.sens > 0 ? p.s : q.L - p.s, lat * p.sens), dx = c.x - p.x, dz = c.z - p.z, d = Math.hypot(dx, dz); let garde = 0; const vise = 0.9 + v * 0.35;
     while (d < vise && garde++ < 40) {
       if (p.s >= p.q.L) { if (!p.sv) p.sv = chef && chef.passe && chef.passe.de === p.q ? { q: chef.passe.q, s: chef.passe.s } : this.suite(p); const n = p.sv; if (!n) { p.mort = true; return; }
         if (n.q.type === 'passage' && !p.pan && !this.peutTraverser(n.q.o)) { p.bloc = 0.4; break; } p.passe = { de: p.q, q: n.q, s: n.s }; p.q = n.q; p.sens = n.s; p.s = 0; p.sv = null; p.traverse = n.q.type === 'passage'; if (n.q.demi < 0.6) p.dl = dl * 0.55; else if (g) p.dl = Math.sign(dl) * Math.max(Math.abs(dl), Math.abs(dl) > 0.01 ? (g.l.length > 2 ? 0.7 : 0.35) : 0); }
-      p.s = Math.min(p.q.L, p.s + 0.2); lat = Math.max(-p.q.demi, Math.min(p.q.demi, p.lat)) + (p.dl || 0) + p.dev; c = point(p.q, p.sens > 0 ? p.s : p.q.L - p.s, lat * p.sens); dx = c.x - p.x; dz = c.z - p.z; d = Math.hypot(dx, dz); if (p.s >= p.q.L && d < vise) continue; 
+      p.s = Math.min(p.q.L, p.s + 0.2); lat = Math.max(-p.q.demi, Math.min(p.q.demi, p.lat)) + (p.dl || 0) + p.dev; c = pointR(p.q, p.sens > 0 ? p.s : p.q.L - p.s, lat * p.sens); dx = c.x - p.x; dz = c.z - p.z; d = Math.hypot(dx, dz); if (p.s >= p.q.L && d < vise) continue; 
     }
     if (p.bloc > 0) { p.bloc -= dt; if (d < 0.55) v = 0; else v = Math.min(v, 0.5 + d); } if (p.traverse) { v = Math.max(v, 1.45); if (!this.peutTraverser(p.q.o)) v = 2.5; } if (p.arret > 0) { p.arret -= dt; v = 0; }
     if (chef) { const e = (chef.x - p.x) * Math.sin(chef.cap) + (chef.z - p.z) * Math.cos(chef.cap); v *= Math.max(0.55, Math.min(1.3, 1 + e * 0.6)); if (chef.v < 0.2 && e < 0.4) v = 0; }
@@ -173,7 +175,7 @@ export class Foule {
   /** Klaxon : les gens regardent, ceux de devant s'écartent. */
   klaxon(x, z, rayon = 12) { for (const p of this.gens) if (Math.hypot(p.x - x, p.z - z) < rayon) { p.rl = ecart(Math.atan2(x - p.x, z - p.z), p.cap); p.pr = p.tg = 1.5; p.dev += p.alt ? 0.5 : -0.5; } }
   place(p, dt) {
-    for (const v of this.vehicules) { const dx = p.x - v.x, dz = p.z - v.z; if (dx * dx + dz * dz > 49) continue; const s = Math.sin(v.cap || 0), c = Math.cos(v.cap || 0), a = dx * s + dz * c, b = dx * c - dz * s, L = (v.l || 4.3) / 2 + 0.30, W = (v.w || 1.8) / 2 + 0.30; if (Math.abs(a) < L && Math.abs(b) < W) { if (W - Math.abs(b) < L - Math.abs(a)) { const k = (W - Math.abs(b)) * (b < 0 ? -1 : 1); p.x += c * k; p.z -= s * k; } else { const k = (L - Math.abs(a)) * (a < 0 ? -1 : 1); p.x += s * k; p.z += c * k; } } } // jamais dans une voiture
+    const lv = this.gv ? this.gv.get(Math.floor(p.x / 10) * 65536 + Math.floor(p.z / 10)) : this.vehicules; if (lv) for (const v of lv) { const dx = p.x - v.x, dz = p.z - v.z; if (dx * dx + dz * dz > 49) continue; const s = Math.sin(v.cap || 0), c = Math.cos(v.cap || 0), a = dx * s + dz * c, b = dx * c - dz * s, L = (v.l || 4.3) / 2 + 0.30, W = (v.w || 1.8) / 2 + 0.30; if (Math.abs(a) < L && Math.abs(b) < W) { if (W - Math.abs(b) < L - Math.abs(a)) { const k = (W - Math.abs(b)) * (b < 0 ? -1 : 1); p.x += c * k; p.z -= s * k; } else { const k = (L - Math.abs(a)) * (a < 0 ? -1 : 1); p.x += s * k; p.z += c * k; } } } // jamais dans une voiture
     const f = p.f, h = this.ctx.monde.hAt; if (!p.lieu || p.lieu.y === undefined) { const y = h(p.x, p.z) || 0; p.y += Math.abs(y - p.y) > 1.2 || !dt ? y - p.y : (y - p.y) * Math.min(1, dt * 12); } f.x = p.x; f.y = p.y; f.z = p.z; f.cap = p.cap; const E = p.entite; if (E) { E.x = p.x; E.y = p.y; E.z = p.z; E.cap = p.cap; E.vx = Math.sin(p.cap) * p.v; E.vz = Math.cos(p.cap) * p.v; E.h = p.pan && (p.pan.mode === 'baisse' || p.pan.mode === 'couche') ? 0.9 : p.etat === 'assis' ? 1.3 : 1.72 * f.ech; }
     if (p.d < 32 && (this.im + p.pg) % 5 === 0) { const e = 0.35, gx = ((h(p.x + e, p.z) || 0) - (h(p.x - e, p.z) || 0)) / (2 * e), gz = ((h(p.x, p.z + e) || 0) - (h(p.x, p.z - e) || 0)) / (2 * e), s = Math.sin(p.cap), c = Math.cos(p.cap), b = (v) => Math.max(-0.28, Math.min(0.28, v)), q = f.etat.pente; q[0] += (b(gx * c - gz * s) - q[0]) * 0.4; q[1] += (b(gx * s + gz * c) - q[1]) * 0.4; }
   }
@@ -181,7 +183,9 @@ export class Foule {
 }
 const T = { x: 0, z: 0, dx: 0, dz: 1 };
 /** Point à l'abscisse s d'un tronçon, décalé de lat vers la gauche du sens a -> b. */
-function point(q, s, lat = 0) { const c = q.cum, p = q.pts; let i = 0; const n = c.length - 1; while (i < n - 1 && c[i + 1] < s) i++; const L = c[i + 1] - c[i] || 1, t = Math.min(1, Math.max(0, (s - c[i]) / L)), dx = (p[i * 2 + 2] - p[i * 2]) / L, dz = (p[i * 2 + 3] - p[i * 2 + 1]) / L; T.x = p[i * 2] + dx * L * t + dz * lat; T.z = p[i * 2 + 1] + dz * L * t - dx * lat; T.dx = dx; T.dz = dz; return { ...T }; }
+const point = (q, s, lat) => ({ ...pointR(q, s, lat) });
+/** même chose, dans un objet réutilisé (boucle de chaque image) */
+function pointR(q, s, lat = 0) { const c = q.cum, p = q.pts; let i = 0; const n = c.length - 1; while (i < n - 1 && c[i + 1] < s) i++; const L = c[i + 1] - c[i] || 1, t = Math.min(1, Math.max(0, (s - c[i]) / L)), dx = (p[i * 2 + 2] - p[i * 2]) / L, dz = (p[i * 2 + 3] - p[i * 2 + 1]) / L; T.x = p[i * 2] + dx * L * t + dz * lat; T.z = p[i * 2 + 1] + dz * L * t - dx * lat; T.dx = dx; T.dz = dz; return T; }
 const cle = (x, z, c) => Math.floor(x / c) * 73856093 ^ Math.floor(z / c) * 19349663;
 const hasard = (i) => { const s = Math.sin(i * 127.1) * 43758.5453; return s - Math.floor(s); };
 function alea(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }

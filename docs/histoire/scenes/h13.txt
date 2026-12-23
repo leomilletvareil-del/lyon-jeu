@@ -1,0 +1,150 @@
+@ h13 « Demi-deuil » — Vendredi 20 novembre, 12 h 30, soleil pâle. Zef et Fine. Une ancienne carrière au pied du rocher, quai Pierre-Scize, puis les quais. Depuis la veille au soir, elle le tutoie.
+
+== invitation [sms:valfleury] | Le soir du 19, aux deux.
+1 valfleury : Mes enfants. Vous n'avez rien mangé hier, je me trompe ? Demain, midi et demi, quai Pierre-Scize. La porte de tôle, sous l'Homme de la Roche.
+2 valfleury : Venez avec votre faim. On s'occupe du reste.
+
+== porte | Le quai, place de l'Homme de la Roche. Un rocher à pic, une statue dans sa niche, et plus bas une porte de tôle verte. Gisèle est mal garée.
+103 zef (le nez en l'air) : C'est qui, le monsieur dans sa niche ?
+104 fine : L'Homme de la Roche. Un banquier. Il dotait les filles pauvres.
+105 zef : Un banquier qui donne. Et y l'ont mis dans un trou.
+3 zef : Bon. C'est là ? C'est un caillou.
+4 fine : C'est une carrière. On y a pris la pierre de la moitié de la ville.
+5 zef : Et l'autre moitié ?
+6 fine : À crédit.
+7 zef (renifle) : Ça sent le beurre.
+8 fine : À travers de la tôle, Joseph. C'est un homme dangereux.
+
+== rue | Derrière la porte, il y a une rue. Une vraie : des volets, des géraniums, un réverbère, une enseigne de barbier. Pas un bruit. Plus haut, la voûte de la carrière. Vingt-trois façades debout, face à face, tenues par des étais.
+9 zef (chuchote) : On est dehors ou on est dedans ?
+10 valfleury (loin, un torchon sur l'épaule) : Voilà vingt ans que je me le demande !
+11 fine (pousse une porte cochère ; derrière, trois étais et de la roche) : Il n'y a rien.
+12 valfleury : Il y a le mur, mademoiselle. C'est le plus difficile à sauver, un mur. Les gens s'appuient dessus.
+13 zef : C'est quoi, tout ça ?
+14 valfleury : Des façades. On démolissait, j'ai demandé si je pouvais garder le visage. La pierre était partie d'ici. J'ai trouvé poli de la raccompagner.
+15 zef : Et ceux qui habitaient derrière ?
+16 valfleury : Relogés. Très bien relogés. Ils m'écrivent, à Noël.
+17 fine (lit une plaque) : « Rue Bodin. » C'est chez toi, Joseph.
+18 valfleury : Celle-là, je l'ai prise en photo, c'est tout. Pour l'instant.
+
+== tablier | Une table dressée au milieu de la rue, trois couverts, une lampe. Une poularde crue sur un linge blanc, une truffe noire à côté. Il leur tend un tablier à chacun.
+19 valfleury : On ne mange pas à ma table sans avoir travaillé. Votre père disait ça. Il ne faisait rien, remarquez.
+20 zef : Vous le connaissiez bien ?
+21 valfleury : La même allée, la même cour, le même hiver. On avait une bicyclette pour deux. Il avait la selle, moi les pédales.
+22 fine : Et le guidon ?
+23 valfleury (ravi) : Voilà. C'est exactement la question.
+24 valfleury : Poularde demi-deuil. On glisse la truffe sous la peau, en lamelles. Noir sur blanc. Fine, la lamelle : on doit lire le journal au travers.
+
+== souvenirs [variantes] | À chaque lamelle réussie, il en raconte un peu.
+25 valfleury : Celle-là, on lit les petites annonces. Bien.
+26 valfleury : Lucien volait une pomme aux Halles, tous les matins. Et le soir, il en rapportait une. On n'a jamais su où il trouvait la deuxième.
+27 valfleury : Une année, on a cassé le carreau de la concierge. Lucien a été puni une fois. Moi, deux.
+28 valfleury : Il ne prenait jamais le grand escalier. Je lui disais : Lucien, un jour, tu manqueras une marche.
+29 valfleury : La patience, c'est du beurre. Ça se clarifie.
+
+== trop_epais [variantes] | Une lamelle trop épaisse.
+30 valfleury : Non. On fait un deuil, pas une omelette.
+31 valfleury : Ça, c'est une semelle. Donnez, je la mets dans l'oubli, avec les autres.
+32 valfleury : Plus mince. On doit la deviner. C'est ce qu'il y a de plus cher, ce qu'on devine.
+
+== trop_fin [variantes] | Une lamelle trop fine, elle se déchire.
+33 valfleury : Là, vous avez coupé l'idée de la truffe.
+34 valfleury : Elle s'est envolée. Ce n'est rien. J'en ai trois kilos.
+
+== prete | La peau est refermée. On voit le noir par transparence.
+35 valfleury (longtemps) : Regardez. Elle est en deuil, et elle a encore envie de sortir.
+36 zef : …On dirait ma mère.
+37 valfleury : On dirait toutes nos mères, mon garçon.
+
+== offre | À table. La poularde fume. Un homme en blanc sert le vin, gants aux mains. Il ne regarde personne.
+38 valfleury : Onze millions. C'est une somme bête. Ça fait faire des bêtises.
+39 valfleury : Je paie. Tout. Lundi, si vous voulez, les quatre maisons ont leur dû, et plus personne ne meurt au milieu d'une phrase.
+40 zef (la fourchette en l'air) : En échange de quoi ?
+41 valfleury : D'une signature. Votre père avait acheté deux ou trois caves. Des trous, des couloirs, rien qui vaille. Moi, un trou, ça me rend triste.
+42 fine : Quarante et un.
+43 valfleury (il ressert Zef avant de répondre) : Vous avez compté. C'est bien, de compter.
+44 valfleury : Ne répondez pas. On ne signe pas la bouche pleine. Je vous demande trois jours. Et un petit service.
+45 valfleury : Une vieille dame, sur le plateau. Toute seule dans cinq étages. Ça me serre le cœur. J'aimerais qu'on l'aide à partir, avec délicatesse.
+102 valfleury (pose une enveloppe sur la nappe) : Avec vos yeux.
+
+== gant | Le serveur remplit le verre de Zef. Le gant droit a deux doigts qui ne plient pas.
+46 zef : Merci. …Vous avez deux doigts qui dorment.
+47 valfleury (à sa place) : Un accident de chantier. Blaise ne se plaint jamais. C'est reposant.
+48 zef : Et il parle ?
+49 valfleury : Quand ça tient, il le dit.
+50 zef (au serveur, un peu trop longtemps) : …Et quand ça tient plus ?
+
+== retour [route] | Dans Gisèle, au pas, le long de la Saône. Ils ont trop mangé.
+51 zef : C'était bon.
+52 fine : C'était parfait. C'est ce qui m'inquiète.
+53 zef : Il paie tout, Fine. On signe, et c'est fini. On a même plus besoin de se parler.
+54 fine : Il a dit « deux ou trois ». J'ai dit quarante et une. Il n'a pas demandé où.
+55 zef : Il est poli.
+56 fine : Il le savait.
+57 zef : Et le serveur ? T'as vu la main ?
+58 fine : Il en manque deux, à celui d'hier, sur le toit ?
+59 zef : …Je courais. J'ai pas compté.
+60 fine : Alors on ne sait pas.
+61 zef (plus bas) : Y m'a resservi trois fois. Y a que ma mère qui me ressert trois fois.
+
+== fourgons | Dans le rétroviseur. Deux fourgons sont sortis d'une rue en même temps. Un brassard noir est noué à chaque portière.
+62 zef : C'est quoi, ces deux-là ?
+63 fine (se retourne) : Des cirés jaunes. Des brassards noirs. Des fusils.
+64 zef : Les Ravat. Y nous croient… Baisse-toi !
+65 fine (elle ouvre la boîte à gants, puis la fenêtre) : Non. Roule droit.
+66 zef : C'est des PAVÉS !
+67 fine : Alors roule droit sur des pavés.
+
+== tiens [variantes] | Elle vise. Elle a besoin qu'il tienne la voiture.
+68 fine : Droit, Joseph.
+69 fine : Tu respires dans mon tir.
+70 fine : Encore. …Encore.
+71 fine : Ne tourne pas. Ne tourne PAS.
+72 fine : Là. On est en sol. Tiens le sol.
+
+== secoue [variantes] | Il a braqué, elle a raté.
+73 fine : J'ai tué un platane.
+74 fine : Tu conduis comme on éternue !
+75 fine : C'était un réverbère. Classé.
+76 fine : Je te préviens, je compte les balles.
+
+== touche [variantes] | Un fourgon est sorti de la route.
+77 fine : Le pneu. Avant gauche. Un la bémol.
+78 zef : Oh ! T'as fait ça avec Gisèle qui ferme pas ?
+79 fine : Un. Il en reste.
+80 zef : Y va mettre une heure à sortir de là-dedans.
+
+== durance_radio | Le poste de Gisèle grésille. Quelqu'un parle sur la fréquence des bateaux.
+81 durance (très calme) : Zef. Tu manges avec eux.
+82 zef : Durance ? C'était pas nous !
+83 durance : J'ai la photo. L'homme a un manteau de laine. Comme les Aubépin. Comme ton père. Comme toi, le dimanche.
+84 zef : J'ai pas de manteau de laine !
+85 durance : T'as une odeur de truffe.
+86 durance : Rentre chez toi. Lundi, je rouvre les comptes.
+
+== mariniers [fond] | Les hommes des fourgons, fenêtre ouverte.
+87 marinier : Pour Gaston !
+88 marinier : Serre-le au quai ! Au quai !
+89 marinier : Finis ta phrase, Ravat !
+90 marinier : Au milieu du repas ! Au MILIEU DU REPAS !
+
+== apres | Plus personne derrière. Le pont, la Saône verte. Il s'est garé n'importe comment. Elle range le pistolet dans la boîte à gants, avec les pastilles.
+91 zef : Ça va ?
+92 fine : J'ai du beurre sur la détente.
+93 zef (il rit, puis plus du tout) : Je connais leurs prénoms, à ceux-là. Y en a un, j'étais à son mariage.
+94 fine : J'ai visé les pneus.
+95 zef : Je sais.
+96 fine (après un temps) : Pas pour le deuxième.
+
+== echec_gisele [variantes] | Gisèle est morte.
+97 zef : Gisèle ! …Elle ferme plus du tout, là.
+98 fine : Nous sommes à pied, devant des gens en deuil. Je note.
+
+== echec_truffe [variantes] | Il n'y a plus de truffe.
+99 valfleury : Il n'y en a plus. Vous avez mangé une voiture, Joseph.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+100 basile : Déjeuner : trois couverts, vingt-trois façades. Offre reçue. Réponse différée. Pneus : en cours de comptage.
+
+== apres_valfleury [sms:valfleury] | Le soir.
+101 valfleury : On me dit que vous avez été bousculés, sur le quai. J'en suis malade. Mangez quelque chose.

@@ -12,6 +12,8 @@ const A = jeu.armes;
 A.donne('pistolet', { munitions: 45, accessoires: ['silencieux'], teinte: 'soie', prend: true });   // mission, boutique, cadeau
 A.possede(cle); A.retire(cle); A.munitions('fusil' | cle, n); A.prend(cle); A.courante; A.range(true|false);   // range : sans la perdre (cinématique, intérieur)
 A.armeVisible();                                                  // témoins (loi)
+await A.essai('tir', { arme: 'pompe' });                          // scène d'essai pour une photo (src/armes/scenes.js) ; tout est remis en place au prochain jeu.tp
+A.stand.choisit({ cle: 'quincaillerie' }); A.stand.debut('fixe', repere);      // stand de tir
 A.sac.trousses++; A.soigne(); A.lanceVite();                      // trousse de secours (roue), grenade sans ranger l'arme (touche G)
 A.instantane(); A.restaure(o);                                    // points de reprise
 A.tireDe(acteur); A.rechargeDe(acteur); A.meleeDe(acteur, cle);   // appelés par MOUVEMENT
@@ -36,6 +38,7 @@ A.boutique.ouvre({ titre }); A.boutique.etabli(cle?); A.boutique.coffre(vehicule
 | `projectiles.js`, `feu.js`, `vitres.js` | grenades et roquettes, souffle, feu, vitres brisées (éclats animés par la carte graphique) |
 | `combat.js`, `couverts.js` | intelligence : sens, mémoire, abris (murs, voitures, poteaux), jetons de tir, contournement, grenade, moral, reddition |
 | `sac.js`, `visee.js`, `affichage.js`, `boutique.js` | inventaire, visée et recul, viseur et munitions, écrans de vente |
+| `stand.js`, `scenes.js` | cinq épreuves du stand de tir ; scènes préparées pour les photos (jamais chargées en jeu) |
 | `modele.js`, `matiere.js` | modèles et pièces mobiles, seize matières dans un seul programme |
 | `effets/` | choix et doses des effets de LUMIÈRE (`R.particules`, `R.decalques`, `R.eclair`), traits de balles |
 | `son.js` | synthèse provisoire ; se tait dès que `jeu.son.armes` ou `jeu.systemes.get('son').armes` existe |
@@ -47,7 +50,8 @@ python3 tools/armes/modeles.py pistolet --brut && python3 tools/armes/vite.py /t
 tools/verrou.sh --fond tools/armes/tout.sh pistolet,revolver                                          # définitif : masque cuit, version de loin, compression, points.js
 python3 tools/armes/silhouettes.py                                                                    # dessins de la roue
 node tools/photo.mjs lab/armes.js pistolet,ratelier_long --t 960x540 --n 3                            # dans le moteur
-node tools/photo.mjs lab/armes_rue.js tir_nuit,fusillade_jour,explosion_3,vitrine_2 --t 960x540       # dans le vrai jeu
+node tools/photo.mjs lab/armes_tir.js p_flammes_nuit,p_impacts,p_vitre,p_boum --t 640x360 --n 2       # stand léger, sans la ville : planches de six vues
+node tools/photo.mjs lab/armes_jeu.js tir_nuit,fusillade_jour,explosion_3,vitrine_2 --t 960x540       # dans le vrai jeu (long) ; ou une vue de shots/tour/vues.json avec { "essai": ["armes", "tir"] }
 ```
 Explosion et flammes : simulation de fluide maison, `tools/armes/simule.py` (long, par `--fond`), puis `planches.py` -> `public/assets/armes/effets.pk`.
 
@@ -58,7 +62,9 @@ node tools/armes/essais/combat.mjs [1..6]              # intelligence dans une r
 node tools/armes/essais/jeu.mjs ; node tools/armes/essais/route.mjs       # vrai jeu, vrais corps : tir, clan contre police, voiture, coffre, mort
 node tools/armes/essais/rue.mjs 274 -500 60            # fusillade dans la vraie rue, vue de dessus toutes les 4 s -> shots/armes/film/rue.jpg
 node tools/armes/studio.mjs mains tenue pistolet,pompe # les vraies armes dans les vraies mains (aussi : tir, recharge, premiere, joueur, pas) -> shots/armes/film/
-node tools/armes/studio.mjs vues                       # joue toutes les vues de lab/armes_rue.js avec un moteur d'effets qui vérifie chaque appel ; À LANCER AVANT CHAQUE PHOTO
+node tools/armes/studio.mjs vues ; node tools/armes/studio.mjs tir_lab      # joue toutes les vues de lab/armes_jeu.js et lab/armes_tir.js avec un moteur d'effets qui vérifie chaque appel ; À LANCER AVANT CHAQUE PHOTO
+node tools/armes/essais/commandes.mjs ; node tools/armes/essais/armurerie.mjs      # clavier, manette, doigt ; armuriers et stand
+tools/verrou.sh tools/armes/essais/tous.sh             # tout, l'un après l'autre
 ```
 `essais/vraijeu.mjs` (vrai jeu sous Node avec les corps de MOUVEMENT), `essais/faux_rendu.mjs` (effets vérifiés et comptés) et `essais/minidom.mjs` (page minuscule) peuvent servir aux autres équipes.
 

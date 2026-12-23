@@ -2,6 +2,7 @@
 import { VERSION } from './version.js';
 import { Paquet } from '../core/paquet.js';
 import { reductions, bc1 } from './bc1.js';
+import { etc1 } from '../coeur/etc.js';
 import { lointain, raccords } from './lointain.js';
 import { immeuble, signature } from './proche.js';
 import { tampons } from './maille.js';
@@ -9,19 +10,19 @@ import { tamponsSolides } from './collisions.js';
 import { compose } from './percements.js';
 import { champsMotifs } from './ferronnerie.js';
 import { horizon } from './horizon.js';
-const secteurs = new Map(), lus = new Map(), NIV = 7; let cote = 2048, s3tc = true, boutiques = false, noel = false;
+const secteurs = new Map(), lus = new Map(), NIV = 7; let cote = 2048, fmt = 's3tc', boutiques = false, noel = false, leger = false;
 const lisse = (b) => (b.gen ? compose(b) : b);
 /** page d'images -> réductions prêtes pour la carte graphique, rangée en haut à gauche d'une couche carrée */
 async function page(pk, nom, N) {
   const im = await pk.image(nom), f = N / cote, c = new OffscreenCanvas(N, N), g = c.getContext('2d', { willReadFrequently: true });
   g.fillStyle = '#000'; g.fillRect(0, 0, N, N); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, im.width * f, im.height * f); im.close();
-  const L = reductions(g.getImageData(0, 0, N, N).data, N, N, NIV); return L.map((q) => (s3tc ? bc1(q.d, q.w, q.h) : new Uint8Array(q.d.buffer, q.d.byteOffset, q.d.byteLength).slice()));
+  const L = reductions(g.getImageData(0, 0, N, N).data, N, N, NIV); return L.map((q) => (fmt === 's3tc' ? bc1(q.d, q.w, q.h) : fmt === 'etc' ? etc1(q.d, q.w, q.h) : new Uint8Array(q.d.buffer, q.d.byteOffset, q.d.byteLength).slice()));
 }
 const texte = new TextDecoder(), gunzip = async (b) => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-/** les immeubles d'une tuile, relus quand il faut (les 14 dernières tuiles restent en mémoire) */
-async function tuile(S, nom) { const k = S.cle + '/' + nom; let t = lus.get(k); if (!t) { t = JSON.parse(texte.decode(await gunzip(S.json.get(nom)))).im.map(lisse); if (lus.size > 14) lus.delete(lus.keys().next().value); } else lus.delete(k); lus.set(k, t); return t; }
+/** les immeubles d'une tuile, relus quand il faut (les 14 dernières tuiles restent en mémoire, 4 sur téléphone) */
+async function tuile(S, nom) { const k = S.cle + '/' + nom; let t = lus.get(k); if (!t) { t = JSON.parse(texte.decode(await gunzip(S.json.get(nom)))).im.map(lisse); if (lus.size > (leger ? 4 : 14)) lus.delete(lus.keys().next().value); } else lus.delete(k); lus.set(k, t); return t; }
 const T = {
-  regle(d) { cote = d.cote; s3tc = d.s3tc; boutiques = d.boutiques; noel = !!d.noel; return [{ version: VERSION }]; },
+  regle(d) { cote = d.cote; fmt = d.fmt; boutiques = d.boutiques; noel = !!d.noel; leger = !!d.leger; return [{ version: VERSION }]; },
   /** grain des matières : 4 plans gris côte à côte -> une couche RVBA par matière */
   async detail(d) {
     const pk = new Paquet(d.buf), meta = await pk.json('meta'), N = d.cote, tout = new Uint8Array(N * N * 4 * meta.couches.length);
@@ -45,7 +46,7 @@ const T = {
   async pageLoin(d) { const S = secteurs.get(d.cle), L = await page(S.pk, 'lo_' + d.k, d.page); S.faites = (S.faites || 0) + 1; if (S.faites === S.nlo) S.pk = null; return [{ L }, L.map((a) => a.buffer)]; },
   /** un morceau du secteur, vu de loin */
   morceau(d) {
-    const S = secteurs.get(d.cle), r = lointain(S.m.get(d.m), d.idx0, d.lo, cote, d.sans); S.m.delete(d.m); S.idx0 = d.idx0; S.lo = d.lo; for (const b of r.bats) { S.x.set(b.idx, b.x); delete b.x; }
+    const S = secteurs.get(d.cle), r = lointain(S.m.get(d.m), d.idx0, d.lo, cote, d.sans, leger); S.m.delete(d.m); S.idx0 = d.idx0; S.lo = d.lo; for (const b of r.bats) { S.x.set(b.idx, b.x); delete b.x; }
     return [r, [...tampons(r.geo), ...tamponsSolides(r.solides)]];
   },
   prendProche(d) { const S = secteurs.get(d.cle); if (S) S.px = new Paquet(d.buf); return [{}]; },

@@ -8,12 +8,12 @@ const TERRE = [[150, 112, 92], [134, 98, 82], [160, 128, 108], [120, 92, 78]];
 /** teinte des tuiles isolées, tirée de la couleur du toit et un peu passée */
 const cuite = (b, k = 1) => { const t = b.tt, l = (t[0] + t[1] + t[2]) / 3; return t.map((v) => Math.min(235, (v * .68 + l * .32) * k)); };
 const rep = (x, z, dx, dz) => ({ ox: x, oz: z, dx, dz, nx: -dz, nz: dx });
-/** souche : massif allongé dans la direction (dx, dz), sommet à y1. niv 0 lointain, 1 près, 2 moyen */
+/** souche : massif allongé dans la direction (dx, dz), sommet à y1. niv -1 lointain des téléphones, 0 lointain, 1 près, 2 moyen */
 export function souche(m, x, z, dx, dz, L, l, y0, y1, r, niv, te) {
   const D = new Dessin(m, rep(x, z, dx, dz)), a = -L / 2, b = L / 2, e = l / 2; m.photo = 255; m.pw = 0; m.ao = .95; const brique = r() < .3;
   m.couche = brique ? C.brique : C.enduit_vieux; const cl = .80 + .22 * r(), gris = (te[0] + te[1] + te[2]) / 3; m.te = brique ? [148, 108, 90] : te.map((v) => Math.min(220, v * .40 + gris * .12 + 84) * cl);
   D.boite(a, b, y0, y1, -e, e, 'agdr'); const T = TERRE[r() * 4 | 0], n = Math.max(1, Math.min(7, Math.round((L - .2) / .42))), pas = L / n, H = .38 + r() * .3;
-  if (niv === 0) { D.boite(a, b, y1, y1, -e, e, 'h'); m.couche = C.enduit; m.te = T.map((v) => v * .82); D.boite(a + .16, b - .16, y1, y1 + H * .6, -.07, .07, 'agdrh'); return; }
+  if (niv <= 0) { D.boite(a, b, y1, y1, -e, e, 'h'); if (niv < 0) return; m.couche = C.enduit; m.te = T.map((v) => v * .82); D.boite(a + .16, b - .16, y1, y1 + H * .6, -.07, .07, 'agdrh'); return; }
   m.couche = C.pierre; m.te = [190, 180, 160]; D.boite(a - .06, b + .06, y1, y1 + .09, -e - .06, e + .06, 'agdrbh');
   if (niv === 1) { D.boite(a - .03, b + .03, y1 - .22, y1 - .15, -e - .03, e + .03, 'agdrbh'); m.te = [126, 120, 108]; for (let i = 0; i < n; i++) D.boite(a + pas * (i + .5) - .15, a + pas * (i + .5) + .15, y1 + .09, y1 + .13, -.15, .15, 'agdrh'); }
   for (let i = 0; i < n; i++) {

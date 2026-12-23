@@ -5,7 +5,7 @@ import { Distribution } from './distribution.js';
 import { cleDe, bloc } from './textes.js';
 import { recale } from './lieux.js';
 import { CLANS, clanA, membre, vehiculeDe, relation, HUMEUR, EFFETS } from './clans.js';
-import { missions, ENCHAINE, ANNONCES } from './missions/index.js';
+import { missions, ENCHAINE, ANNONCES, JOURS } from './missions/index.js';
 import { PERSONNAGES } from './personnages.js';
 import { disque } from './disques.js';
 
@@ -33,6 +33,8 @@ export async function creer(jeu) {
   // messages et appels un peu après la mission, quand tout est calme
   const suite = (etat.suite ||= []); H.apres = (f, b, s = 20) => { suite.push({ f, b, t: s }); }; const libre = () => !jeu.partie.m && !jeu.sceneActive && !jeu.figeUi && !(jeu.police?.etoiles > 0) && !jeu.J.entite.mort && !jeu.dialogues.occupe;
   const livre = ({ f, b }) => { const B = bloc(f, b); if (!B) return; if (B.genre === 'sms') { B.l.forEach((r, i) => setTimeout(() => { const p = PERSONNAGES[r.qui] || {}; jeu.ui.message(p.nom || r.qui, r.texte, p.couleur || '#5a6272'); jeu.bus.emet('sms', { qui: r.qui, nom: p.nom, texte: r.texte, cle: r.cle }); }, i * 1500)); return; } const n = PERSONNAGES[B.avec]?.nom || ''; jeu.ui.enLigne?.(n.split(',')[0]); jeu.son?.('tel'); jeu.bus.emet('appel', { qui: B.avec, nom: n, actif: true }); let d = null; for (const r of B.l) { const p = PERSONNAGES[r.qui] || {}; d = jeu.dialogues.dis({ cle: r.qui, nom: r.nom || p.nom, couleur: p.couleur, voix: r.qui }, r.texte, { cle: r.cle }); } H.ligne = d; };
+  // l'horloge du jeu montre le jour : chaque mission a le sien, sans jamais reculer dans le calendrier
+  H.jour = (d) => { const k = (((d - jeu.jourSemaine) % 7) + 7) % 7; if (d === undefined || !k || !Number.isFinite(k)) return; jeu.jour += k; jeu.bus.emet('jour', { j: jeu.jour }); }; abo('mission', (e) => { if (e.etat === 'debut') H.jour(JOURS[e.id]); }, -5);
   // une mission en appelle parfois une autre dans le même souffle
   let enchaine = null; abo('mission', (e) => { if (e.etat === 'reussite') for (const [f, b, s] of ANNONCES[e.id] || []) H.apres(f, b, s); if (e.etat === 'reussite') for (const [c, n] of EFFETS[e.id] || []) H.relation(c, n, e.id); if (e.etat === 'reussite' && ENCHAINE[e.id]) enchaine = { id: ENCHAINE[e.id], t: 4.5 }; else if (e.etat === 'debut') enchaine = null; });
   // une mission abandonnée ou finie ne laisse pas dans la peau de quelqu'un qu'on ne joue pas encore
@@ -40,7 +42,7 @@ export async function creer(jeu) {
   // point de départ d'une mission dans la ville : un halo, et E
   const halos = new Map(); let tH = 0; const departs = () => { if ((tH -= 0.1) > 0) return; tH = 1; const P = jeu.partie, vis = new Set(P.m || P.police?.etoiles ? [] : P.visibles.filter((d) => d.genre === 'histoire' && d.lieu)); for (const [d, o] of halos) if (!vis.has(d)) { o.halo.visible = false; o.inv.retire(); halos.delete(d); jeu.reperes.groupe.remove(o.halo); } for (const d of vis) if (!halos.has(d)) { const halo = jeu.reperes.halo(0xe0a458, 1.5); halo.visible = true; halo.position.set(d.lieu.x, jeu.W.h(d.lieu.x, d.lieu.z) - 0.05, d.lieu.z); const inv = jeu.invites.point({ x: d.lieu.x, z: d.lieu.z, r: 4.5, voiture: true, priorite: 1, texte: `${d.titre}, avec ${PERSONNAGES[d.de]?.nom || 'quelqu’un'}`, si: () => !P.m && jeu.V.vitesse < 4, action: () => P.lance(d.id) }); halos.set(d, { halo, inv }); } };
   // première partie : le prologue commence tout seul ; ensuite, la suite de l'histoire se signale au téléphone
-  abo('pret', () => { const S = jeu.save.done; if (!S.h00 && !Object.keys(S).some((k) => /^h\d\d/.test(k)) && jeu.reglages?.histoire !== false && jeu.ui.actif !== false && !jeu.save.runs) H.debut = 1.2; });
+  abo('pret', () => { const S = jeu.save.done; if (!S.h00 && !Object.keys(S).some((k) => /^h\d\d/.test(k)) && jeu.reglages?.histoire !== false && jeu.ui.actif !== false && !jeu.save.runs) H.debut = 0.15; });
 
   return {
     nom: 'histoire',

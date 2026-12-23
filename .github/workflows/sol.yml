@@ -1,0 +1,66 @@
+# Ferme du sol : fabrique chaussées, trottoirs, arbres, mobilier et réseau à pied de Lyon sur les machines gratuites de GitHub. Lancé par tools/ferme/sol.sh, jamais à la main.
+name: sol
+on:
+  push:
+    branches: ['sol/**']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      lots: ${{ steps.p.outputs.lots }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
+      - id: p
+        run: echo "lots=$(jq -c .lots tools/ferme/commande_sol.json)" >> "$GITHUB_OUTPUT"
+  secteurs:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        lot: ${{ fromJSON(needs.plan.outputs.lots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: bibliothèques
+        run: |
+          sudo mkdir -p /home/claude/raw && sudo chown -R "$USER" /home/claude
+          pip install -q numpy==2.5.3 scipy==1.18.1 shapely==2.2.0 numba==0.68.1 opencv-python-headless==5.0.0.93 pillow scikit-image==0.26.0 pythoncdt==2.1.1 mapbox_earcut==2.1.0 onnxruntime==1.29.0 pyproj
+      - uses: actions/cache@v4
+        id: reseau
+        with: { path: /home/claude/raw/eq_rues/modele, key: yolo11s-obb-640 }
+      - name: réseau qui repère les véhicules sur la photo (outil, non redistribué)
+        if: steps.reseau.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          python -m venv /tmp/yolo && /tmp/yolo/bin/pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && /tmp/yolo/bin/pip install -q ultralytics onnx
+          cd /tmp && /tmp/yolo/bin/yolo export model=yolo11s-obb.pt format=onnx imgsz=640 simplify=False
+          mkdir -p /home/claude/raw/eq_rues/modele && cp /tmp/yolo11s-obb.onnx /home/claude/raw/eq_rues/modele/
+      - name: secteurs
+        env: { LOT: '${{ toJSON(matrix.lot) }}' }
+        run: |
+          mkdir -p sortie
+          python -W ignore tools/ferme/sol_lot.py > sortie/journal_${{ strategy.job-index }}.txt 2>&1 || true
+          tail -60 sortie/journal_${{ strategy.job-index }}.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1, compression-level: 0 }
+  range:
+    needs: secteurs
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/r, merge-multiple: true }
+      - name: renvoi des secteurs sur une branche de résultats
+        run: |
+          N="${GITHUB_REF_NAME#sol/}"
+          mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
+          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "sol $N"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/sol-$N"

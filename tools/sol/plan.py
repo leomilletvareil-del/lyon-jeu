@@ -329,14 +329,14 @@ class Photo:
 def reflet(c): return .125 * (np.asarray(c, float) / 120.) ** 2.2
 def reflet_ombre(c, ref): return .125 * (np.asarray(c, float) / np.asarray(ref, float)) ** 2.2
 DEF = {'enrobe': (.118, .118, .120), 'asphalte': (.150, .148, .146), 'desactive': (.30, .275, .24), 'beton': (.29, .28, .26), 'dalles': (.30, .285, .265), 'pave': (.20, .19, .178), 'mosaique': (.20, .19, .178), 'pave_vieux': (.17, .155, .135), 'gore': (.36, .255, .195), 'gravier': (.34, .30, .245), 'herbe': (.062, .092, .026), 'terre': (.155, .115, .078), 'caoutchouc': (.28, .11, .09), 'bois': (.20, .15, .105), 'bordure': (.32, .31, .29), 'sous_bois': (.095, .072, .045)}
-BORNES = {'enrobe': (.055, .24, .10), 'asphalte': (.08, .30, .12), 'herbe': (.03, .16, 9), 'gore': (.12, .55, 9), 'pave_vieux': (.09, .32, .3), 'sous_bois': (.03, .14, 9)}   # clarté mini, maxi, écart de teinte admis
+BORNES = {'enrobe': (.055, .24, .10), 'asphalte': (.08, .30, .12), 'herbe': (.03, .16, 9), 'gore': (.12, .55, 9), 'pave_vieux': (.09, .32, .2), 'sous_bois': (.03, .14, 9), 'caoutchouc': (.10, .5, 9), 'gravier': (.12, .55, .35), 'terre': (.06, .3, .5)}   # clarté mini, maxi, écart de teinte admis
 def teinte(m, soleil, ombre, refo, sur=False):
     """couleur d'une face : la photo si elle est crédible, sinon la valeur courante de la matière"""
     d = np.array(DEF[m]); c = reflet(soleil) if soleil is not None else reflet_ombre(ombre, refo) if ombre is not None and refo is not None else None
     if c is None: return d
-    L = c @ [.2126, .7152, .0722]; a, b, s = BORNES.get(m, (.10, .62, 9)); L2 = min(max(L, a), b)
+    L = c @ [.2126, .7152, .0722]; a, b, s = BORNES.get(m, (.10, .62, .20)); L2 = min(max(L, a), b)
     if soleil is None: Ld = d @ [.2126, .7152, .0722]; L2 = min(max(L2, .72 * Ld), 1.35 * Ld)      # à l'ombre, la clarté est mal connue; c = c * L2 / max(L, 1e-4)
-    if sur and s < 9: s = .5                                                 # vaste surface bien vue au soleil : un enrobé rouge est rouge
+    if sur and m in ('enrobe', 'asphalte'): s = .5                                                 # vaste surface bien vue au soleil : un enrobé rouge est rouge
     if s < 9: g = c.mean(); c = g + np.clip(c - g, -s * g, s * g)            # enrobés et pavés gris : la teinte reste presque neutre
     k = .85 if soleil is not None else .30; return np.clip(d * (1 - k) + c * k, .01, .8)
 def matiere_photo(soleil, ombre, vert, refo):
@@ -478,11 +478,13 @@ def escaliers(S, mar, ml):
 def _tabliers():
     """contours exacts des tabliers de pont de la maquette 2018, toute la ville"""
     import glob
-    o = []
+    o = []; f0 = EQ + 'tabliers.pkl'
+    if os.path.exists(f0): return pickle.load(open(f0, 'rb'))
     for f in sorted(glob.glob('/home/claude/raw/pkl/pont_?.pkl')):
         for ob in pickle.load(open(f, 'rb')):
             g = U([Polygon(q['rings'][0][:, [0, 2]]).buffer(.03) for q in ob['surfs'] if len(q['rings'][0]) > 3])
             if g.area > 12: o.append(g)
+    if o: pickle.dump(o, open(f0 + '.tmp', 'wb'), protocol=5); os.replace(f0 + '.tmp', f0)
     return o
 def tablier_relief(S):
     """là où le relief publié a un tablier"""

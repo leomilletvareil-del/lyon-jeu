@@ -2,8 +2,8 @@
 export const NBAT = 16384;                                         // immeubles présents à la fois (un point chacun dans la texture d'état)
 /** Nombre fixe d'ouvriers. Chacun a sa file ; deux travaux d'avance au plus, pour que le plus urgent passe vite même quand on roule. */
 export class Atelier {
-  constructor(fabrique, n) {
-    this.mort = false; this.o = Array.from({ length: n }, () => { const o = { w: fabrique(), file: [], cours: new Map(), n: 0 }; o.w.onmessage = (e) => this.recu(o, e.data); o.w.onerror = (e) => console.error('ouvrier façades :', e.message || e); return o; });
+  constructor(fabrique, n, avance = 2) {                            // avance : travaux envoyés d'avance à chaque ouvrier (1 sur téléphone : un seul secteur ouvert à la fois en mémoire)
+    this.mort = false; this.avance = avance; this.o = Array.from({ length: n }, () => { const o = { w: fabrique(), file: [], cours: new Map(), n: 0 }; o.w.onmessage = (e) => this.recu(o, e.data); o.w.onerror = (e) => console.error('ouvrier façades :', e.message || e); return o; });
   }
   /** k : ouvrier (n'importe quel entier) ; prio : nombre ou fonction, le plus petit d'abord ; cle : pour tout annuler d'un coup ; passe : tampons donnés à l'ouvrier */
   fais(k, t, d = {}, { prio = 0, cle = null, passe = [] } = {}) {
@@ -12,7 +12,7 @@ export class Atelier {
   }
   tous(t, d) { return Promise.all(this.o.map((_, k) => this.fais(k, t, d, { prio: -1e9 }))); }
   lance(o) {
-    while (o.cours.size < 2 && o.file.length) {
+    while (o.cours.size < this.avance && o.file.length) {
       let m = 0, b = Infinity; o.file.forEach((q, i) => { const p = typeof q.prio === 'function' ? q.prio() : q.prio; if (p < b) { b = p; m = i; } });
       const q = o.file.splice(m, 1)[0], n = ++o.n; o.cours.set(n, q); o.w.postMessage({ t: q.t, n, ...q.d }, q.passe);
     }

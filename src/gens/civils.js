@@ -7,7 +7,7 @@ const auHasard = (l) => l[(Math.random() * l.length) | 0];
 
 /** Entité d'un passant : se vise os par os, se touche, garde ses champs à jour (foule.place). */
 export function entitePassant(p, F, foule) {
-  const c = { F, fig: p.f, os: Corps.prototype.os }; const e = { genre: 'passant', camp: 'civil', p, x: p.x, y: p.y, z: p.z, cap: p.cap, vx: 0, vz: 0, r: 0.28, h: 1.72 * p.f.ech, vie: 100, vieMax: 100, mort: false, parties: (o, d, t) => Corps.prototype.parties.call(c, o, d, t), touche: (coup) => { const v = coup.vehicule; if (coup.type === 'choc' && v && v.etat === 'roule' && coup.force < 14) { foule.ecarte(p, v); return true; } /* circulation ordinaire : la personne saute de côté, personne n'est blessé */ const a = foule.promeut?.(p); if (a) { a.encaisse(coup); a.civil?.touche(coup); } return false; } }; return e;
+  const c = { F, fig: p.f, os: Corps.prototype.os }; const e = { genre: 'passant', camp: 'civil', p, x: p.x, y: p.y, z: p.z, cap: p.cap, vx: 0, vz: 0, r: 0.28, h: 1.72 * p.f.ech, vie: 100, vieMax: 100, mort: false, parties: (o, d, t) => Corps.prototype.parties.call(c, o, d, t), touche: (coup) => { const v = coup.vehicule; if (coup.type === 'choc' && v && v.etat !== 'joueur' && (v.etat === 'roule' || p.d > 40 || Math.random() < 0.75)) { foule.ecarte(p, v); return true; } /* circulation ordinaire : la personne saute de côté, personne n'est blessé */ const a = foule.promeut?.(p); if (a) { a.encaisse(coup); a.civil?.touche(coup); } return false; } }; return e;
 }
 
 /** Humeur d'un civil devenu acteur : se bat, fuit, proteste, appelle, aide, puis reprend sa route. */

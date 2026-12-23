@@ -16,6 +16,9 @@ def ordre():
     X = existants(); S = set(X); E = etat(); C = [s for s in CENTRE if s in S]; vieux = lambda s: E.get(f'{s[0]}_{s[1]}', {}).get('v', 0) < 7 or not os.path.exists(f'{SORTIE}s_{s[0]}_{s[1]}.pk')
     L = sorted((s for s in C if vieux(s)), key=lambda s: os.path.exists(f'{SORTIE}s_{s[0]}_{s[1]}.pk')) + [s for I, J in ENSUITE for s in X if s[0] in I and s[1] in J and s not in C] + C + X
     return list(dict.fromkeys(L))
+def perime(I, J, e):
+    """à refaire : autre version des outils, ou immeubles réassemblés depuis (constructions neuves, démolitions)"""
+    p = f'{VILLE}s_{I}_{J}.pkl'; return e.get('v') != VERSION or bool(e.get('t')) and os.path.exists(p) and os.path.getmtime(p) > e['t']
 def bloc_pret(I, J): A, B = bloc_de(I, J); return os.path.exists(f'{VILLE}blocs/fait_{A}_{B}.json') and os.path.exists(f'{VILLE}blocs/H_{A}_{B}.npy')
 def blocs_a_reassembler():
     """blocs dont le laser a livré des immeubles neufs ou disparus depuis leur assemblage"""

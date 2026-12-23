@@ -10,6 +10,7 @@ def session():
         o = ort.SessionOptions(); o.intra_op_num_threads = 2; _s = ort.InferenceSession(MOD, o, providers=['CPUExecutionProvider'])
     return _s
 def autos(x0, z0, x1, z1, pas=.16, seuil=.22, im=None, utile=None):
+    if not os.path.exists(MOD) and os.environ.get('LYON_FERME'): return []                 # réseau introuvable sur la machine louée : on s'en passe, c'est dit dans le journal du lot
     S = session(); im = ortho5.vue(x0, z0, x1, z1, pas) if im is None else im; h, w = im.shape[:2]; R = []
     # les rues à l'ombre sont éclaircies avant la lecture
     L = cv2.cvtColor(im, cv2.COLOR_BGR2LAB); L[:, :, 0] = cv2.createCLAHE(3.0, (max(2, h // 160), max(2, w // 160))).apply(L[:, :, 0]); im = cv2.cvtColor(L, cv2.COLOR_LAB2BGR)

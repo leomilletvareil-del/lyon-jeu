@@ -30,6 +30,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "navigateur-${{ hashFiles('package-lock.json') }}" }
+      - run: npx playwright install chromium
       - name: images
         env: { LYON_VERROU: '1', LOT: '${{ toJSON(matrix.lot) }}' }
         run: |

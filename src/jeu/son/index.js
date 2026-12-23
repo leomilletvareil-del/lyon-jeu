@@ -12,7 +12,7 @@ export class Son {
   async lance() {
     const ac = this.ouvre(); if (!ac || this.monte) return; this.monte = true;
     const G = (v, d) => { const g = ac.createGain(); g.gain.value = v; g.connect(d); return g; }; const lim = ac.createDynamicsCompressor(); lim.threshold.value = -9; lim.ratio.value = 10; lim.attack.value = 0.004; lim.release.value = 0.16; this.maitre = G(0, lim); lim.connect(ac.destination); this.bus = G(1, this.maitre); this.ville = G(1, this.maitre); this.fx = G(1, this.maitre); this.echo = ac.createConvolver(); this.echo.buffer = echoRue(ac); this.echoG = G(0.22, this.maitre); this.echo.connect(this.echoG); this.env = G(1, this.echo);
-    this.radio = new Radio(ac, this.maitre, { surTitre: (n, t) => this.j.ui.station?.(n, t) }); if (this.radioVoulue !== undefined) { this.radio.regle(this.radioVoulue); } this.volumes(); await this.fabrique(); this.branche(); this.pret = true;
+    this.radio = new Radio(ac, this.maitre, { surTitre: (n, t) => this.j.ui.station?.(n, t), disque: (n) => this.j.histoire?.disque?.(n) || null }); if (this.radioVoulue !== undefined) { this.radio.regle(this.radioVoulue); } this.volumes(); await this.fabrique(); this.branche(); this.pret = true;
   }
   volumes() { if (!this.ac) return; const t = this.ac.currentTime, r = this.r; this.maitre.gain.setTargetAtTime(this.pause ? 0 : r.volume * 1.15, t, 0.12); this.ville.gain.setTargetAtTime(r.ville * 1.2, t, 0.1); this.radio.niveau(r.musique); }
   metPause(v) { this.pause = v; this.volumes(); }

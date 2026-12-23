@@ -10,8 +10,8 @@ export default {
     const mado = h.acteur('mado', h.pres('bouchon', 0.95, 0)); yield* h.scene('seuil', { plans: { 0: { cadre: 'duo', sur: h.moi(), avec: mado, dist: 2.4 }, 3: { cadre: 'face', sur: h.moi(), avec: mado }, 6: { cadre: 'large', sur: mado, dist: 6 } } }); mado.va?.(...xz(h.pt('bouchon:comptoir')), { allure: 'marche' });
 
     // le passage, puis la voiture
-    h.cause('passage', { apres: 1.5, ecart: 0.8 }); yield* h.marche('thiaffait_bas', 'Va jusqu’au passage Thiaffait'); const co = h.voiture('cave_burdeau@auto', { modele: 'ancienne', couleur: '#17181b' });
-    yield* h.traboule('thiaffait', 'Monte par le passage, jusqu’à la rue Burdeau (E)', { sens: 'b' }); yield* m.vole(co, { texte: 'Monte dans Colette, ta voiture' }); h.joue('colette'); yield* h.point('colette', () => m.jeu.joueur.attache?.(co));
+    h.conseil('marche', 0.4); h.cause('passage', { apres: 1.5, ecart: 0.8 }); yield* h.marche('thiaffait_bas', 'Va jusqu’au passage Thiaffait'); const co = h.voiture('cave_burdeau@auto', { modele: 'ancienne', couleur: '#17181b' });
+    yield* h.traboule('thiaffait', 'Monte par le passage, jusqu’à la rue Burdeau (E)', { sens: 'b' }); yield* m.vole(co, { texte: 'Monte dans Colette, ta voiture' }); h.joue('colette'); h.conseil('voiture', 1); h.conseil('chemin', 14); yield* h.point('colette', () => m.jeu.joueur.attache?.(co));
 
     // première enveloppe : la Mutuelle
     yield* h.trajet('voraces', 'Première enveloppe : cour des Voraces', { cause: 'route_pentes', apres: 6, ecart: 2, coupe: 75, rayon: 14 }); const V = h.troupe({ solene: h.pres('voraces', 1.7, 0.3), bebert: h.pres('voraces', 2.6, -0.5) }), eux = h.figurants(7, 'voraces', { qui: 'mutualiste', rayon: 6, avatar: undefined });

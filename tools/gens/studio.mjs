@@ -33,7 +33,7 @@ export async function studio(o = {}) {
   }
   let cases = [];
   const S = {
-    G, F, ctx, jeu, THREE, sharp, W: o.L || 300, H: o.Ht || 360, modele,
+    get nb() { return cases.length; }, G, F, ctx, jeu, THREE, sharp, W: o.L || 300, H: o.Ht || 360, modele,
     /** une image de jeu : le code réel avance de dt */
     pas(dt, cam = ctx.camera) { jeu.temps += dt; entites.maj(); G.maj(dt, cam); F.im; },
     camera(de, vers, fov = 40) { const c = ctx.camera; c.fov = fov; c.aspect = S.W / S.H; c.position.set(...de); c.lookAt(...vers); c.updateProjectionMatrix(); c.updateMatrixWorld(true); c.matrixWorldInverse.copy(c.matrixWorld).invert(); return c; },

@@ -10,7 +10,7 @@ const ou = (s) => { s %= total; for (let i = 1; i < P.length; i++) { if (s <= L[
 const dt = 1 / 15, releve = []; let lent = 0, pas = 0; const t0 = Date.now(); cam.position.set(P[0][0], 6, P[0][1]); cam.updateMatrixWorld(); await F.force(cam.position); console.log('départ', JSON.stringify(F.bilan()), 'géométries', compte.vivantes, ((Date.now() - t0) / 1000).toFixed(1), 's');
 for (let s = 0; s < KM * 1000; s += V * dt) {
   const [x, z] = ou(s); cam.position.set(x, 6, z); cam.updateMatrixWorld(); flux.place(x, z); const t = performance.now(); F.maj(dt, cam); flux.maj(6); lent = Math.max(lent, performance.now() - t); pas++;
-  for (let k = 0; k < 3; k++) await new Promise((ok) => setImmediate(ok)); if (pas % 8 === 0) await new Promise((ok) => setTimeout(ok, 4));                                     // l'ouvrier travaille dans le même fil : on lui laisse la main
+  for (const fin = performance.now() + 45; ;) { await new Promise((ok) => setImmediate(ok)); if (!F.X.atelier.attente || performance.now() > fin) break; } if (pas % 8 === 0) await new Promise((ok) => setTimeout(ok, 4));                                     // l'ouvrier travaille dans le même fil : on lui laisse le temps qu'il aurait sur son propre cœur
   if (Math.floor(s / 1000) > releve.length - 1) { globalThis.gc?.(); const m = process.memoryUsage(), b = F.bilan(); releve.push({ km: releve.length, ...b, geometries: compte.vivantes, Mo: Math.round((m.heapUsed + m.external + m.arrayBuffers) / 1e6) }); console.log(JSON.stringify(releve.at(-1)), 'à', Math.round(x), Math.round(z), ((Date.now() - t0) / 1000).toFixed(0), 's'); }
 }
 console.log('nées', compte.nees, 'vivantes', compte.vivantes, 'image la plus longue', lent.toFixed(1), 'ms (fil unique, processeur seul)');

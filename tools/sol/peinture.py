@@ -138,6 +138,7 @@ def releve(I, J, zones=None):
             if o is None: cach += float(route.sum()); continue
             m, r, vis, omb = o; cach += float(((route > 0) & ~vis).sum()); g = np.where(vis, np.clip(r * 100, 1, 255), 0).astype(np.uint8)[::2, ::2]; gi, gj = int(round((a - x0) * 10)), int(round((b - z0) * 10)); i0, j0, i1, j1 = max(gi, bx * 640), max(gj, bz * 640), min(gi + g.shape[1], bx * 640 + 640), min(gj + g.shape[0], bz * 640 + 640); divers = []
             if i1 > i0 and j1 > j0: G[j0:j1, i0:i1] = g[j0 - gj:j1 - gj, i0 - gi:i1 - gi]
+            dr = cv2.distanceTransform((route > 0).astype(np.uint8), cv2.DIST_L2, 5) * PAS
             for coul in (1, 2, 3):
                 k = (m == coul).astype(np.uint8)
                 if k.sum() < 8: continue
@@ -152,6 +153,7 @@ def releve(I, J, zones=None):
                     if rw < rh: rw, rh, an = rh, rw, an + 90
                     aire = s * PAS * PAS; lo, la = rw * PAS, rh * PAS; plein = s / (rw * rh); u = lab[Y:Y + h, X:X + w] == i; net = float(r[Y:Y + h, X:X + w][u].mean()); so = omb[Y:Y + h, X:X + w][u].mean() > .5; ox, oz = a + (X - 2) * PAS, b + (Y - 2) * PAS; t = Ax.dir(cx, cz); ob = 0. if t is None else abs((math.radians(an) - math.atan2(t[1], t[0]) + math.pi / 4) % (math.pi / 2) - math.pi / 4)   # écart à l'axe de la voie ou à sa perpendiculaire
                     if aire < .035 and lo < .4: continue
+                    if coul == 1 and lo > .8 and (dr[Y:Y + h, X:X + w][u] < .42).mean() > .55: continue      # pierre claire de la bordure ou du caniveau
                     if plein > .70 and la < .85 and (lo > 1.6 * la or aire > .05):
                         if so and ob > .21: fauxr += 1; continue               # reflet de fenêtre sur une rue à l'ombre
                         e = 2 * aire / max(2 * lo, 1e-6) if plein > .9 else aire / lo; rects.append((ox + (rx + .5) * PAS, oz + (ry + .5) * PAS, math.radians(an), lo, max(e, .06), coul - 1, net)); continue

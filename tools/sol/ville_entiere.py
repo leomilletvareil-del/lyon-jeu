@@ -4,17 +4,21 @@ usage : ville_entiere.py [--duree 1000] [--seul I_J,I_J] [--jusqu_a n] [--etapes
 Arrêt propre : créer /home/claude/raw/eq_rues/STOP."""
 import sys, os, json, time, subprocess, hashlib, shutil
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(os.path.dirname(ICI)); EQ = '/home/claude/raw/eq_rues/'; sys.path.insert(0, ICI); import ortho5
-V = dict(plan=2, peinture=2, tk=1, tuiles=1, mobilier=1, arbres=1, pietons=1)                        # versions des étapes
+ETAT = os.environ.get('LYON_ETAT') or EQ + 'etat.json'; FERME = bool(os.environ.get('LYON_FERME'))                        # FERME : machine de GitHub (tools/ferme/sol_lot.py), plusieurs copies à la fois, rien à effacer ni à sommer
+V = dict(plan=3, peinture=3, tk=1, tuiles=3, mobilier=1, arbres=1, pietons=1)                        # versions des étapes
 DEP = dict(plan=(), peinture=('plan',), tk=('plan',), tuiles=('plan', 'peinture', 'tk', 'relief'), mobilier=('plan', 'relief'), arbres=('plan', 'relief'), pietons=('plan', 'peinture'))
 SCRIPT = dict(plan='plan.py', peinture='peinture.py', tk='trottoir_secteur.py', tuiles='tuiles.py', mobilier='mobilier_secteur.py', arbres='arbres_secteur.py', pietons='pietons_secteur.py')
 PHOTO = {'plan', 'peinture', 'tuiles', 'arbres'}
 opt = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 def lis():
-    try: return json.load(open(EQ + 'etat.json'))
+    try: return json.load(open(ETAT))
     except (OSError, ValueError): return {}
-def ecris(e): json.dump(e, open(EQ + 'etat.json.tmp', 'w')); os.replace(EQ + 'etat.json.tmp', EQ + 'etat.json')
+def ecris(e): json.dump(e, open(ETAT + '.tmp', 'w')); os.replace(ETAT + '.tmp', ETAT)
 def relief(I, J):
     """empreinte de l'altitude du secteur : les couches t et k (à nous) n'y comptent pas"""
+    if FERME:                                                                # sur une machine louée : l'empreinte calculée chez nous, le relief y arrive au centimètre
+        if not EMP: EMP.update({tuple(map(int, k.split('_'))): v for k, v in json.load(open(EQ + 'empreintes.json')).items()})
+        return EMP.get((I, J))
     f = f'/home/claude/raw/laser/relief/r_{I}_{J}.npz'
     if not os.path.exists(f): return None
     m = f'{os.path.getmtime(f):.0f}_{os.path.getsize(f)}'; c = EMP.get((I, J))
@@ -74,5 +78,6 @@ if __name__ == '__main__':
             for k, t, cpu in faites: marque(e, I, J, k); e[n].get('echec', {}).pop(k, None); print(f'{n} {k} {t:.0f} s, processeur {cpu} s', flush=True)
             if not ok: k = g[len(faites)]; q = e.setdefault(n, {}).setdefault('echec', {}); q[k] = q.get(k, 0) + 1; print(f'ÉCHEC {k} {n}', open(f'{EQ}log/{k}_{n}.log').read()[-300:].replace('\n', ' | '), flush=True)
             ecris(e)
-        if ok: faits += 1; subprocess.run([sys.executable, RAC + '/tools/index_ville.py'], stdout=subprocess.DEVNULL); ortho5.libere(I, J, {q for q in tous if not a_faire(e, *q)}, tous)
+        if ok: faits += 1
+        if ok and not FERME: subprocess.run([sys.executable, RAC + '/tools/index_ville.py'], stdout=subprocess.DEVNULL); ortho5.libere(I, J, {q for q in tous if not a_faire(e, *q)}, tous)
     print('secteurs finis dans cette tranche', faits, 'reste', sum(bool(a_faire(lis(), *q)) for q in tous), round(time.time() - t0), 's', flush=True)

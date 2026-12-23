@@ -8,7 +8,7 @@ case "$*" in *facades/ville.py*|*facades/segmente.py*|*boutiques/interieurs.py*|
 memoire() { local k=0; while [ "$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)" -lt "$1" ] && [ $k -lt 200 ]; do sleep 3; k=$((k+1)); done; }
 if [ $FOND = 1 ]; then
   F=/tmp/lyon-verrou-fond; P=19; G=12
-  case "$*" in *facades/ville.py*) F=/tmp/lyon-verrou-facades; P=-6; G=-9;; *devantures/rues.py*) F=/tmp/lyon-verrou-devantures; P=5; G=2;; *sol/atelier.sh*|*ville_entiere*) F=/tmp/lyon-verrou-rues; P=-4; G=-7;; esac   # 23 décembre : les façades du centre passent avant tout, puis le sol et les photos de rue
+  case "$*" in *facades/ville.py*) F=/tmp/lyon-verrou-facades; P=15; G=8;; *devantures/rues.py*) F=/tmp/lyon-verrou-devantures; P=5; G=2;; *sol/atelier.sh*|*ville_entiere*) F=/tmp/lyon-verrou-rues; P=0; G=0;; esac   # 23 décembre 15 h 25 : les façades du centre sont faites, tout Lyon passe par la ferme GitHub ; ici, les essais du jeu d'abord
   exec 9>$F
   while ! flock -n 9; do sleep 3; done
   memoire 1300
@@ -19,6 +19,7 @@ C=2; case "$*" in *photo.mjs*|*smoke.mjs*|*studio.mjs*|*tour.mjs*|*playwright*|*
 # un ticket par demande ; les tickets des processus morts sont retirés
 T=/tmp/lyon-file-$C; mkdir -p $T; t=$T/$(date +%s%N)-$$; : > "$t"; trap 'rm -f "$t"' EXIT
 while :; do
+  [ -e "$t" ] || : > "$t"   # ticket effacé par un ménage : on le refait
   for f in "$T"/*; do [ -e "$f" ] && ! kill -0 "${f##*-}" 2>/dev/null && rm -f "$f"; done
   if [ "$(ls "$T" | sort | head -1)" = "${t##*/}" ]; then
     exec 9>/tmp/lyon-verrou-$C

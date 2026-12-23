@@ -22,7 +22,7 @@ for (let essai = 1; ; essai++) {
   try { await esbuild.build({ plugins: greffons, entryPoints: [path.join(RAC, entree)], bundle: true, format: 'esm', outfile: out, logLevel: essai < 5 ? 'silent' : 'warning', loader: { '.glsl': 'text' }, define: { 'process.env.NODE_ENV': '"production"' } }); break; } catch (e) { if (essai >= 5) throw e; console.log('assemblage en attente :', String(e.message).split('\n')[1]?.slice(0, 200)); await new Promise((r) => setTimeout(r, 4000)); }
 }
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.wasm': 'application/wasm' };
-const RESERVE = '/home/claude/raw/eq_lumiere/cache'; // panoramas de nuages déjà calculés (10 s chacun sans carte graphique) : partagés par toutes les photos
+const RESERVE = process.env.CI ? '/tmp/cache-nuages' : '/home/claude/raw/eq_lumiere/cache'; // panoramas de nuages déjà calculés (10 s chacun sans carte graphique) : partagés par toutes les photos
 const srv = http.createServer(async (q, r) => {
   const u = decodeURIComponent(new URL(q.url, 'http://x').pathname);
   if (u.startsWith('/__cache/')) { const f = path.join(RESERVE, path.basename(u)); if (q.method === 'POST') { const l = []; for await (const c of q) l.push(c); mkdirSync(RESERVE, { recursive: true }); writeFileSync(f + '.tmp' + process.pid, Buffer.concat(l)); (await import('node:fs')).renameSync(f + '.tmp' + process.pid, f); return r.end('ok'); } if (existsSync(f)) return r.end(readFileSync(f)); r.statusCode = 204; return r.end(); }

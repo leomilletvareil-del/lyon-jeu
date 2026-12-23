@@ -22,3 +22,11 @@
 - Essai : `node tools/histoire/joue.mjs [h01 …] [--vrai] [--bavard]` joue une mission dans le vrai moteur avec un pilote automatique ; `--vrai` = répliques et trajets à leur durée.
 - Exactitude (règle 4) : adresses de l'acte 1 contrôlées, garage, bar et pharmacie inventés déplacés (voir `demandes.md`).
 - Suite : h08 à h12, compétences (Débaroule, Oreille), clans, ambiance, `verifie.mjs`.
+
+## 23 décembre, 15 h 20 : prologue, acte 1 entier et premier grand coup jouables
+- **Missions** h00 à h12 (grand coup h11 a à d, deux approches) : jouées de bout en bout par le pilote dans le vrai moteur ; contrôle rapide `node tools/histoire/verifie.mjs` (15 s) : OK, 79 min de jeu, 1 225 répliques entendues sur 1 378.
+- **Ambiance complète** : 400 passants, 150 police, 4 × 100 clans, 74 Zef, 74 Fine. `src/histoire/ambiance.js` : les passants se parlent quand on marche près d'eux, les agents et les gardes des clans aussi ; les phrases toutes faites des équipes JEU et MOUVEMENT sont remplacées par les nôtres au passage (événement `parle`), avec leur clé de voix.
+- **Radios** : `docs/histoire/radios.md`, 154 répliques, six stations ; `src/histoire/antenne.js` (interludes, réclames, bulletins sur ce que le joueur vient de faire), `disques.js` (60 faux titres).
+- **h10** joue maintenant dans la vraie `galerie` de INTÉRIEURS.
+- Portes : tout suit `docs/equipes/interieurs.md` (déménagements de 10 h 45 compris).
+- Reste : regarder les scènes à l'image (cadrages), régler la jauge « secousses » de h01, puis l'acte 2.

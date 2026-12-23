@@ -2,9 +2,11 @@
 import * as THREE from 'three';
 import { estAnnule } from './atelier.js';
 import { GRANDE } from './matieres.js';
+import { Reserve } from './reserve.js';
 const DUREE = .45;
 export class Proches {
-  constructor(X) { this.X = X; this.actifs = new Set(); this.pages = new Map(); this.libres = Array.from({ length: X.Q.px }, (_, i) => X.Q.lo + i); this.tic = 0; this.t = 9; this.enCours = 0; this.manque = 0; }
+  constructor(X) { this.X = X; this.actifs = new Set(); this.pages = new Map(); this.libres = Array.from({ length: X.Q.px }, (_, i) => X.Q.lo + i); this.tic = 0; this.t = 9; this.enCours = 0; this.manque = 0; this.octets = 0;
+    this.R = X.Q.simple ? { mur: new Reserve(X.gr, X.M.mur, 96000, 180000, 'proches_mur'), vitre: new Reserve(X.gr, X.M.vitre, 16000, 24000, 'proches_vitre') } : null; }
   get reste() { return this.manque + this.enCours; }
   distance(b, dx, dz) { const { cam } = this.X, q = b.bb, x = cam.x + dx, z = cam.z + dz, a = Math.max(q[0] - x, 0, x - q[3]), y = Math.max(q[1] - cam.y, 0, cam.y - q[4]) * .8, c = Math.max(q[2] - z, 0, z - q[5]); return Math.sqrt(a * a + y * y + c * c); }
   maj(dt) { this.t += dt; if (this.t > .12) { this.t = 0; this.choisit(this.X.vite ? 5 : 3); } this.anime(this.X.vite ? 1e3 : dt); }
@@ -14,7 +16,7 @@ export class Proches {
       if (s.etat !== 'la' || s.app < .5) continue; const d = X.secteurs.loin(s); if (d > Q.r2 * 1.7 + 80) { if (s.px && !s.bats.some((b) => b.att)) this.oublieImages(s); continue; }
       for (const b of s.bats) {
         if (b.cache) continue; let d = this.distance(b, 0, 0); if (k && d > Q.r1) d = Math.min(d, this.distance(b, ax, az) + 6); b.d = d; b.but = d < Q.r1 * (b.but === 1 ? 1.12 : 1) ? 1 : d < Q.r2 * (b.but ? 1.1 : 1) ? 2 : 0;
-        if (b.but || b.v[1] || b.v[2]) this.actifs.add(b); if (b.but && !b.att && !b.rate) { const g = b.v[b.but]; if (!g) L.push(b); else if (!Q.simple && Math.hypot(cam.x - g.oeil[0], cam.y - g.oeil[1], cam.z - g.oeil[2]) > (b.but === 1 ? 9 : 24)) { b.d += 25; L.push(b); } }   // grand immeuble : le détail suit l'œil
+        if (b.but || b.v[1] || b.v[2]) this.actifs.add(b); if (b.but && !b.att && !(b.rate > X.horloge)) { const g = b.v[b.but]; if (!g) L.push(b); else if (!Q.simple && Math.hypot(cam.x - g.oeil[0], cam.y - g.oeil[1], cam.z - g.oeil[2]) > (b.but === 1 ? 9 : 24)) { b.d += 25; L.push(b); } }   // grand immeuble : le détail suit l'œil
       }
     }
     L.sort((a, c) => a.d - c.d); this.manque = L.length; for (const b of L) { if (this.enCours >= max) break; this.enCours++; this.manque--; this.monte(b, b.but === 1 && !b.v[1] && !b.v[2] && b.d > 12 && !X.vite ? 2 : b.but).finally(() => { this.enCours--; }); }
@@ -36,15 +38,19 @@ export class Proches {
       const x = await X.atelier.fais(s.k, 'immeuble', { cle: s.cle, idx: b.idx, niv: X.Q.simple ? 3 : niv, px, oeil, sign: b.v[niv]?.sign }, { prio: () => b.d, cle: s.cle });
       if (x.pareil) { for (const [, p] of P) p.n--; if (b.v[niv]) b.v[niv].oeil = oeil; b.att = 0; return; }
       await X.pose(() => { if (s.etat === 'la') this.pose(b, niv, x, P, oeil); else for (const [, p] of P) p.n--; }, b.bb[0], b.bb[2], 'immeuble');
-    } catch (e) { for (const [, p] of P) p.n--; if (!estAnnule(e)) { console.error('façades', b.id, e.message); b.rate = true; } } b.att = 0;
+    } catch (e) { for (const [, p] of P) p.n--; if (!estAnnule(e)) { console.error('façades', b.id, e.message); b.rate = Infinity; } } b.att = 0;
   }
   pose(b, niv, x, P, oeil) {
+    if (this.R) {                                                    // un seul maillage pour tous : rien à trier, pas d'ombre portée (le lointain s'en charge)
+      if (b.v[niv]) this.retire(b, niv); const lots = []; for (const k of ['mur', 'vitre']) if (x[k]) { const e = this.R[k].pose(x[k]); if (e) lots.push([this.R[k], e]); else { for (const [r, q] of lots) r.retire(q); for (const [, p] of P) p.n--; b.rate = this.X.horloge + 5; return; } }
+      const v = lots.find((l) => l[0] === this.R.vitre); b.v[niv] = { lots, tri: x.tri, P, oeil, sign: x.sign, visible: true, vitres: x.vitres, vitre: v ? this.R.vitre.m : null, base: v ? v[1].a : 0 }; this.X.vie.monte(b, b.v[niv]); return;
+    }
     const { X } = this, g = new THREE.Group(); g.matrixAutoUpdate = false; g.tri = x.tri; g.P = P; g.oeil = oeil; g.sign = x.sign;
     if (x.mur) { const m = X.maille(x.mur, X.M.mur, 'mur'), n = x.mur.gros, G = m.geometry; m.castShadow = m.receiveShadow = true; m.customDepthMaterial = X.M.ombreP; m.onBeforeShadow = (r, o, c, sc) => G.setDrawRange(0, sc.right > GRANDE ? 0 : n); m.onAfterShadow = () => G.setDrawRange(0, Infinity); g.add(m); g.mur = m; }
     if (x.vitre) { const cm = x.vitre.M, m = X.maille(x.vitre, X.M.vitre, 'vitre'); m.geometry.attributes.aMat.copie = cm; /* gardé : une vitre peut casser */ m.receiveShadow = true; g.add(m); g.vitre = m; g.vitres = x.vitres; }
-    X.gr.add(g); if (b.v[niv]) this.retire(b, niv); b.v[niv] = g; X.vie.monte(b, g);
+    g.octets = g.children.reduce((s, m) => s + m.octets, 0); this.octets += g.octets; X.gr.add(g); if (b.v[niv]) this.retire(b, niv); b.v[niv] = g; X.vie.monte(b, g);
   }
-  retire(b, niv) { const g = b.v[niv]; if (!g) return; b.v[niv] = null; this.X.gr.remove(g); for (const m of g.children) { m.geometry.dispose(); m.onBeforeShadow = m.onAfterShadow = () => {}; } for (const [, p] of g.P) p.n--; }
+  retire(b, niv) { const g = b.v[niv]; if (!g) return; b.v[niv] = null; if (g.lots) { for (const [r, e] of g.lots) r.retire(e); for (const [, p] of g.P) p.n--; return; } this.octets -= g.octets; this.X.gr.remove(g); for (const m of g.children) { m.geometry.dispose(); m.onBeforeShadow = m.onAfterShadow = () => {}; } for (const [, p] of g.P) p.n--; }
   anime(dt) {
     const v = dt / DUREE; for (const b of this.actifs) {
       const g1 = b.v[1], g2 = b.v[2], c1 = b.but === 1 && g1, c2 = b.but && (g2 || g1), a = b.f[0], c = b.f[1];
@@ -59,5 +65,5 @@ export class Proches {
   /** le secteur s'en va : tout ce qui en dépend est rendu */
   oublie(s) { for (const b of s.bats) { this.retire(b, 1); this.retire(b, 2); this.actifs.delete(b); } for (const [c, p] of this.pages) if (p.s === s) { this.pages.delete(c); this.libres.push(p.c); } s.px = null; }
   palierDe(id) { for (const b of this.actifs) if (b.id === id) return b.f[0] >= .5 ? 1 : b.f[1] >= .5 ? 2 : 0; return 0; }
-  dispose() { for (const b of this.actifs) { this.retire(b, 1); this.retire(b, 2); } this.actifs.clear(); }
+  dispose() { for (const b of this.actifs) { this.retire(b, 1); this.retire(b, 2); } this.actifs.clear(); if (this.R) for (const r of Object.values(this.R)) r.dispose(); }
 }

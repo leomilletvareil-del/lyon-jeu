@@ -7,6 +7,7 @@ import { LIEUX, PORTES_INTERIEURS, INTERIEURS } from './lieux.js';
 import { PERSONNAGES } from './personnages.js';
 import { Discretion, ronde } from './discretion.js';
 
+const SEMAINE = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 const attente = (fini) => ({ get fini() { return fini(); }, arrete() {}, *[Symbol.iterator]() { while (!fini()) yield; } }), FINI = attente(() => true);
 const ecart = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 /** à la place d'un personnage que le jeu n'a pas pu créer : tout existe, rien ne bouge */
@@ -102,7 +103,7 @@ export class Aide {
     const m = this.m, j = this.jeu, J = this.J, p = this.pt(typeof ref === 'string' && !ref.includes('@') ? ref + '@auto' : ref); if (this.rapide) { if (texte) m.ligne = texte; return; }
     const f = fil || (cause ? this.cause(cause, { apres, ecart: gap, avec }) : null); let t = 0, saute = false; const libre = () => (!f || f.fini) && ecart(p, J) > 320 && J.vehicule && !(j.police?.etoiles > 0) && !j.sceneActive;
     const inv = j.invites.point({ x: J.x, z: J.z, r: 1e7, voiture: true, priorite: 3, texte: 'Passer le trajet', si: () => !J.pied && t > 12 && j.V.vitesse > 4 && libre(), action: () => (saute = true) }), otes = () => inv.retire(); m.defait.push(otes);
-    const va = m.va(p, { rayon: 12, texte, ...o }); while (!va.next().done) { t += m.dt; if ((saute || (coupe && t > coupe)) && libre()) { m.P.but(null); yield* m.promesse(j.ui.fondu(titre, async () => { if (heure !== undefined) j.regleHeure(heure, 0); await j.tp(p.x, p.z, p.cap || 0); j.cam.saut = true; }, 0.6)); break; } yield; } otes(); if (texte) m.ligne = texte; if (f) yield* this.finit(fil ? this.bavarde : f, reste);
+    const va = m.va(p, { rayon: 12, texte, ...o }); while (!va.next().done) { t += m.dt; if ((saute || (coupe && t > coupe)) && libre()) { m.P.but(null); yield* m.promesse(j.ui.fondu(titre, async () => { const de = { x: J.x, z: J.z }; if (heure !== undefined) j.regleHeure(heure, 0); await j.tp(p.x, p.z, p.cap || 0); j.cam.saut = true; await this.charge(de); }, 0.6)); break; } yield; } otes(); if (texte) m.ligne = texte; if (f) yield* this.finit(fil ? this.bavarde : f, reste);
   }
   *marche(ref, texte, o = {}) { yield* this.m.va(this.pt(ref), { pied: true, libre: true, rayon: 2.6, texte, ...o }); }
   /** joue une suite, mais l'abandonne (rend null) dès que fini() est vrai */
@@ -153,7 +154,7 @@ export class Aide {
   voiture(ref, { modele = 'berline', couleur, cap, ...o } = {}) { const p = this.pt(typeof ref === 'string' && !ref.includes('@') ? ref + '@auto' : ref); return this.m.vehicule({ route: false, modele: Array.isArray(modele) ? this.modele(...modele) : modele, couleur, x: p.x, z: p.z, cap: cap ?? p.cap ?? 0, garde: true, ...o }); }
 
   // ---------- se cacher, suivre, courir après
-  discret(o) { return new Discretion(this, o); }
+  discret(o) { this.conseil('discret', 0.6); return new Discretion(this, o); }
   ronde(a, points, o) { return ronde(this, a, points, o); }
   /** quelqu'un court le long d'étapes et règle sa vitesse sur le joueur : toujours devant, jamais trop loin. Rend 'arrive' ou 'attrape'. */
   *talonne(a, etapes, { ligne = null, max = 48, patience = 6, perdu = 'echec_seme', prise = 0, touche = null, lent = 1 } = {}) {
@@ -179,7 +180,17 @@ export class Aide {
     if (o.action) { const a = P[0]?.action; if (P[0]) P[0].action = (m, passe) => { a?.(m, passe); return o.action(m, passe); }; else P.push({ camera: o.camera, action: o.action, duree: 1.5 }); } if (o.fin) P.push(o.fin); return P;
   }
   /** scène jouée devant la caméra. o : { plans: { i: {…} }, camera, vers, action, fin, de, a, si, passable } */
-  *scene(b, o = {}) { const L = this.l(b, o); this.bavarde?.arrete(); if (!this.rapide) this.face(L); yield* this.m.scene(this.plans(L, o), { passable: o.passable !== false }); }
+  *scene(b, o = {}) { const L = this.l(b, o); this.bavarde?.arrete(); if (!this.rapide) this.face(L); const eteint = this.projecteurs(L, o.lumiere ?? 1); yield* this.m.scene(this.plans(L, o), { passable: o.passable !== false }); eteint(); }
+  /** lumière de scène : la nuit et dans une pièce, une lampe douce à côté de la caméra, une plus froide derrière ceux qui parlent ; elles suivent chaque plan, sans ombre ni halo */
+  projecteurs(L, force = 1) {
+    const j = this.jeu, R = j.R, rien = () => {}, t = j.heure; if (this.rapide || !force || !R?.lampes?.ajoute || !(t >= 17.4 || t < 7.8 || this.I?.courant)) return rien;
+    const q = R.lampes.ajoute([{ x: 0, y: -90, z: 0, couleur: 0xffd7ae, portee: 9, intensite: 0, halo: 0, jour: 1 }, { x: 0, y: -90, z: 0, couleur: 0xa8c2ff, portee: 7, intensite: 0, halo: 0, jour: 1 }]); if (!q?.lampes) return rien; const [cle, dos] = q.lampes, k = j.camera, qui = [...new Set(L.map((r) => this.corps(r.qui, r.nom)).filter(Boolean))]; let i = -1, x0 = 1e9, z0 = 1e9, fini = false;
+    const regle = () => {
+      const s = j.sceneActive; if (!s || !k?.matrixWorld) return; const p = k.position; if (s.i === i && Math.hypot(p.x - x0, p.z - z0) < 0.5) return; i = s.i; x0 = p.x; z0 = p.z; const e = k.matrixWorld.elements, ax = -e[8], az = -e[10]; let S = null, n = 1e9;
+      for (const a of qui) { const dx = a.x - p.x, dz = a.z - p.z, d = Math.hypot(dx, dz) || 1, c = (dx * ax + dz * az) / d; if (c < 0.3) continue; const v = d * (1.6 - c); if (v < n) { n = v; S = { x: a.x, y: (a.y || 0) + 1.6, z: a.z, d }; } }
+      if (!S) { cle.intensite = dos.intensite = 0; q.change(); return; } const d = Math.min(9, S.d), ux = (S.x - p.x) / S.d, uz = (S.z - p.z) / S.d; Object.assign(cle, { x: p.x - uz * (0.5 + d * 0.32), y: S.y + 0.75, z: p.z + ux * (0.5 + d * 0.32), portee: d + 7, intensite: force * Math.min(0.95, 0.06 + 0.032 * d * d) }); Object.assign(dos, { x: S.x + ux * 1.7 + uz * 1.1, y: S.y + 0.9, z: S.z + uz * 1.7 - ux * 1.1, portee: 7, intensite: force * 0.13 }); q.change();
+    }, arrete = this.chaque(regle), eteint = () => { if (fini) return; fini = true; arrete(); q.retire(); }; this.m.defait.push(eteint); return eteint;
+  }
   /** ceux qui se parlent se tournent les uns vers les autres ; ceux qui sont assis ne tournent que la tête */
   face(L) {
     const m = this.m, J = this.J, C = this.jeu.marcheur?.r, parlent = new Set(L.map((r) => r.qui)), A = m.acteurs.filter((a) => !a.vehicule && !a.entite?.mort && !a.fantome && parlent.has(a.qui) && ecart(a, this.J) < 9); let b = null, bd = 9;
@@ -194,10 +205,12 @@ export class Aide {
     const [x, z, c] = Array.isArray(porte) ? porte : PORTES_INTERIEURS[porte] || [this.J.x, this.J.z, 0], sx = Math.sin(c), sz = Math.cos(c), W = this.jeu.W, lib = W.murs.rayon(x + sx * 0.6, z + sz * 0.6, x + sx * recul, z + sz * recul), d = Math.max(3.4, Math.min(recul, recul * lib * 0.92)), u = 2.2;
     const lat = W.murs.rayon(x + sx * d, z + sz * d, x + sx * d + sz * u, z + sz * d - sx * u) > 0.98 ? u : 0; yield* this.m.scene(this.plans(this.l(b, o), { ...o, camera: { de: [x + sx * d + sz * lat, 1.7, z + sz * d - sx * lat], a: [x + sx * (d - 0.9) + sz * lat * 0.6, 1.9, z + sz * (d - 0.9) - sx * lat * 0.6], vers: [x, h, z], fov: 40 } }), { passable: true });
   }
+  /** après un grand saut, on attend les façades et les gens d'ici (cinq secondes au plus) avant de rallumer */
+  async charge(de) { const j = this.jeu, J = this.J; if (!j.force || j.faux || this.I?.courant || Math.hypot(J.x - de.x, J.z - de.z) < 120) return; await Promise.race([Promise.resolve(j.force(J)).catch(() => {}), new Promise((ok) => setTimeout(ok, 5000))]); }
   /** fondu au noir : le temps passe, on se retrouve ailleurs. { lieu, heure, ambiance, qui, fn } */
   *ellipse(texte = '', { lieu = null, heure, ambiance, qui = null, fn = null, cap } = {}) {
-    const m = this.m, j = this.jeu; if (heure !== undefined || ambiance) m.decor({ heure, ambiance }); if (this.rapide) { if (qui) j.personnages?.impose?.(qui); if (typeof lieu === 'string' && lieu.includes(':')) this.dedans = lieu.split(':')[0]; else if (lieu) this.dedans = null; fn?.(true); return; }
-    yield* m.promesse(j.ui.fondu(texte, async () => { if (qui) j.personnages?.impose?.(qui); if (heure !== undefined) j.regleHeure(heure, 0); if (ambiance) j.regleAmbiance(ambiance, 0); if (lieu) await this.met(lieu, { cap }); await fn?.(false); j.cam.saut = true; }, 0.6));
+    const m = this.m, j = this.jeu, d = SEMAINE.indexOf(texte.split(/[\s,]/)[0].toLowerCase()); if (d >= 0) j.histoire?.jour?.(d); if (heure !== undefined || ambiance) m.decor({ heure, ambiance }); if (this.rapide) { if (qui) j.personnages?.impose?.(qui); if (typeof lieu === 'string' && lieu.includes(':')) this.dedans = lieu.split(':')[0]; else if (lieu) this.dedans = null; fn?.(true); return; }
+    yield* m.promesse(j.ui.fondu(texte, async () => { const de = { x: this.J.x, z: this.J.z }; if (qui) j.personnages?.impose?.(qui); if (heure !== undefined) j.regleHeure(heure, 0); if (ambiance) j.regleAmbiance(ambiance, 0); if (lieu) await this.met(lieu, { cap }); await fn?.(false); j.cam.saut = true; await this.charge(de); }, 0.6));
   }
   /** passer à l'autre personnage */
   *devient(qui, o = {}) { yield* this.ellipse(o.texte ?? PERSONNAGES[qui]?.nom ?? '', { ...o, qui }); }
@@ -212,6 +225,9 @@ export class Aide {
   }
   /** la façade la plus proche d'un point de rue : [x, z, cap vers la rue] */
   mur(ref, r = 14) { const p = this.pt(ref), W = this.jeu.W; let b = null, bd = 9; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r, l = W.murs.rayon(p.x, p.z, x, z) * r; if (l < bd && l > 0.8) { bd = l; b = [p.x + Math.sin(a) * l, p.z + Math.cos(a) * l, a + Math.PI]; } } return b || [p.x, p.z + 3, Math.PI]; }
+
+  /** ° un conseil de commande (competences.js, CONSEILS), une seule fois par partie, écrit pour ce que le joueur tient en main */
+  conseil(cle, apres = 0) { if (this.rapide) return; if (!apres) { this.jeu.histoire?.apprend?.(cle); return; } this.fil(function* () { yield* this.m.attend(apres); this.jeu.histoire?.apprend?.(cle); }); }
 
   // ---------- armes, combats, jeux d'adresse
   /** ° donne une arme au joueur, chargée ; retirée à la fin de la mission si prete */

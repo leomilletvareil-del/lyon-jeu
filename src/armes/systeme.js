@@ -21,7 +21,8 @@ const SOIN = '<path d="M10 17h30a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3
 const V = () => new THREE.Vector3(), b = V(), dv = V(), ej = V(), dr = V(), ha = V(), m4 = new THREE.Matrix4(), M = { t: 0, x: 0, y: 0, z: 0, nx: 0, ny: 1, nz: 0, matiere: '', quoi: '', objet: null }, d1 = { x: 0, y: 0, z: 0 }, borne = (v, a, c) => (v < a ? a : v > c ? c : v), REC = {};
 const FEU = (a) => !!a && a.mode !== 'melee' && a.mode !== 'lancer';
 
-export async function creer(jeu) { const s = new Armes(jeu); await s.prepare(); return s; }
+/** rend la main tout de suite : les modèles (0,8 Mo) arrivent pendant que la partie commence ; `await jeu.armes.prete` pour les attendre */
+export async function creer(jeu) { const s = new Armes(jeu); s.prete = s.prepare().then(() => { if (s.arsenal && !s.vue && s.courante !== 'poing') s.montreArme(s.courante, s.sac.fiche(s.courante)); return s; }); return s; }
 export class Armes {
   constructor(jeu) {
     this.nom = 'armes'; this.jeu = jeu; jeu.armes = this; const { W, entites, bus, R } = jeu; this.W = W; this.entites = entites; this.bus = bus; this.R = R; this.ctx = jeu.ctx; this.image = !!(R?.scene && R.particules?.emet && (R.factice || typeof document !== 'undefined')); this.t = 0;
@@ -198,10 +199,10 @@ export class Armes {
   /** après le calcul des poses : chaque arme va dans sa main */
   apresGens(dt) {
     const jeu = this.jeu, J = jeu.J, C = this.corps, cam = this.R.camera.position; if (this.vue) { const v = this.vue, on = J.pied && !this.rangee && !!C?.attache && C.fig?.visible !== false && !(this.visee.lunette && this.visee.k > 0.9) && (this.etat.a.genre !== 'lancer' || !this.lancer?.parti) && this.sac.montre(this.courante); v.groupe.visible = on; if (on) { C.attache('mainD', v.groupe.matrix); v.groupe.matrixWorldNeedsUpdate = true; v.groupe.updateMatrixWorld(true); } v.vise = this.visee.k; v.maj(dt); this.visee.lampe(v, on, dt); }
-    if (!this.arsenal) return; this.loin?.debut(); const L = jeu.acteurs?.liste; if (L) for (const a of L) { const nom = a.armeNom; if (!nom || a.mort || a.vehicule || !a.attache || (a.fig && a.fig.visible === false)) { const p = this.porteurs.get(a); if (p?.vue) p.vue.groupe.visible = false; continue; } const p = this.porteur(a), q = (a.x - cam.x) ** 2 + (a.z - cam.z) ** 2; if (q > 16900) { if (p.vue) p.vue.groupe.visible = false; continue; }
+    if (!this.arsenal) return; this.loin?.debut(); const L = jeu.acteurs?.liste, im = (this.im = (this.im || 0) + 1); if (L) for (const a of L) { const nom = a.armeNom; { const p = this.porteurs.get(a); if (p) p.im = im; } if (!nom || a.mort || a.vehicule || !a.attache || (a.fig && a.fig.visible === false)) { const p = this.porteurs.get(a); if (p?.vue) p.vue.groupe.visible = false; continue; } const p = this.porteur(a), q = (a.x - cam.x) ** 2 + (a.z - cam.z) ** 2; if (q > 16900) { if (p.vue) p.vue.groupe.visible = false; continue; }
       if (q < 196 && this.arsenal.existe(p.cle)) { if (!p.vue && !p.charge) { p.charge = true; this.arsenal.montre(p.cle, { simple: true, usure: 0.5, accessoires: Object.values(a.accessoires || {}) }).then((m) => { p.charge = false; if (this.porteurs.get(a) !== p) { this.arsenal.libere(m); return; } p.vue = m; m.groupe.matrixAutoUpdate = false; this.ctx.scene.add(m.groupe); }).catch(() => { p.cle = p.cle; }); } if (p.vue) { a.attache('mainD', p.vue.groupe.matrix); p.vue.groupe.visible = true; p.vue.groupe.updateMatrixWorld(true); p.vue.maj(dt); continue; } } else if (p.vue && q > 324) { this.arsenal.libere(p.vue); p.vue = null; } else if (p.vue) { a.attache('mainD', p.vue.groupe.matrix); p.vue.groupe.updateMatrixWorld(true); p.vue.maj(dt); continue; }
       a.attache('mainD', m4); this.loin?.met(p.cle, m4); }
-    this.loin?.fin(); if ((this.tMenage = (this.tMenage || 0) + dt) > 2) { this.tMenage = 0; const S = new Set(L || []); for (const [a, p] of this.porteurs) if (!S.has(a)) this.lachePorteur(a, p); }
+    this.loin?.fin(); for (const [a, p] of this.porteurs) if (p.im !== im && p.vu !== undefined) this.lachePorteur(a, p); else p.vu = 1; // parti : son arme part avec lui
   }
 
   // ---------- objets lancés, armes tombées

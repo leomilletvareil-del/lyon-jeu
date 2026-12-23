@@ -1,3 +1,4 @@
+import { triangule } from './maille.js';
 // Dessin dans le repère d'une façade : u vers la droite, y vers le haut, e vers la rue. Les faces sont données dans le sens direct vues de dehors.
 export class Dessin {
   constructor(m, q, ph = null, pu = null) { this.m = m; this.q = q; this.ph = ph; this.pu = pu; this.du = 0; this.sol = null; }
@@ -41,7 +42,12 @@ export class Dessin {
       m.t(i, i + 1, i + 2); m.t(i, i + 2, i + 3); s += l;
     }
     m.ao = o; const E = Math.min(...prof.map((q) => q[0]));
-    for (const [c, u, mm, sg] of [[c0, u0, m0, -1], [c1, u1, m1, 1]]) if (c) { const i = m.n; this.p(u, y + (prof[0][1] + prof[n - 1][1]) / 2, E, sg, 0, 0, E, y); for (const [e, d] of prof) this.p(u + sg * mm * e, y + d, e, sg, 0, 0, e, y + d); for (let k = 0; k < n - 1; k++) if (sg < 0) m.t(i, i + 1 + k, i + 2 + k); else m.t(i, i + 2 + k, i + 1 + k); }
+    for (const [c, u, mm, sg] of [[c0, u0, m0, -1], [c1, u1, m1, 1]]) if (c) {
+      const i = m.n, yc = (prof[0][1] + prof[n - 1][1]) / 2; this.p(u, y + yc, E, sg, 0, 0, E, y); for (const [e, d] of prof) this.p(u + sg * mm * e, y + d, e, sg, 0, 0, e, y + d);
+      let creux = false; for (let k = 0; k < n - 1 && !creux; k++) creux = (prof[k][0] - E) * (prof[k + 1][1] - yc) - (prof[k + 1][0] - E) * (prof[k][1] - yc) < -1e-7;
+      if (creux) { const { tri } = triangule(prof); for (let k = 0; k < tri.length; k += 3) { const [a, b, q] = [tri[k], tri[k + 1], tri[k + 2]]; if (sg < 0) m.t(i + 1 + a, i + 1 + b, i + 1 + q); else m.t(i + 1 + a, i + 1 + q, i + 1 + b); } }          // console en S : l'éventail se retournerait
+      else for (let k = 0; k < n - 1; k++) if (sg < 0) m.t(i, i + 1 + k, i + 2 + k); else m.t(i, i + 2 + k, i + 1 + k);
+    }
   }
   /** moulure qui suit un chemin (u, y) ; prof = [[o, e]…] avec o = distance vers la gauche du chemin */
   suivi(ch, prof, ferme = false) {

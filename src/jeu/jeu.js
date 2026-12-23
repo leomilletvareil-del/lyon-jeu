@@ -41,14 +41,15 @@ const t4 = [0, 0, 0, 0], v3 = new THREE.Vector3();
 function pompe(jeu) { const h = setInterval(() => { if (performance.now() - jeu.tImage > 200) jeu.flux.maj(jeu.pret ? 8 : 14); }, 8); h.unref?.(); return () => clearInterval(h); }
 
 /** place de départ : la dernière position (la voiture sur la rue la plus proche si l'on était à pied, à l'écart), sinon une rue au nord de Bellecour */
-function depart(W, save) {
+function depart(W, save, prologue) {
+  if (prologue) { const q = W.surRue(95.7, -1341.4, 260); pointSur(q.e.pts, q.e.cum, q.s, t4); return { x: t4[0], z: t4[1], cap: Math.atan2(t4[2], t4[3]), pied: { x: 95.7, z: -1341.4, cap: 1.8 } }; }      // l'histoire commence rue René-Leynaud : on ne charge que ce quartier
   if (save.pos && save.pos.every(Number.isFinite) && W.dedans(save.pos[0], save.pos[1], 5)) {
     const [x, z, cap] = save.pos, ici = W.reseau.proche(x, z, 20, (e) => e.t <= 7), q = W.surRue(x, z, 260); if (!save.pied && ici && ici.d < ici.e.width / 2 + 0.6) return { x, z, cap }; if (q) { pointSur(q.e.pts, q.e.cum, q.s, t4); const d = Math.hypot(t4[0] - x, t4[1] - z), c = Math.atan2(t4[2], t4[3]), o = q.e.o ? 0 : Math.min(2.2, q.e.width / 4); return { x: t4[0] - Math.cos(c) * o, z: t4[1] + Math.sin(c) * o, cap: c, pied: save.pied && !W.batimentA(x, z) && !W.surEau(x, z) && d < 200 ? { x, z, cap } : null }; }
   }
   const q = W.surRue(20, -118); pointSur(q.e.pts, q.e.cum, q.e.len / 2, t4); return { x: t4[0], z: t4[1], cap: Math.atan2(t4[2], t4[3]) };
 }
 
-export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save = { money: 0, runs: 0 }, ecrit = () => {}, etape = () => {}, choix = {}, reglages = {}, limite, assemble = null, ville = false, mobile = false }) {
+export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save = { money: 0, runs: 0 }, ecrit = () => {}, etape = () => {}, choix = {}, reglages = {}, limite, assemble = null, ville = false, mobile = false, prologue = false }) {
   const Q = mobile ? NIV.mobile : NIV[niveau] || NIV.haute, { scene, camera } = R, mesure = new Mesure(R), bus = new Bus(), entites = new Entites(bus), flux = new Flux();
   const J = { x: 0, y: 0, z: 0, cap: 0, v: 0, vx: 0, vz: 0, pied: false, glisse: 0, ayl: 0, modele: save.car || 'berline', casse: 1, L: 4.5, l: 1.8, joueur: true, rapport: 1, regime: 0, boost: 1, vf: 0, heurte: false, entite: null };
   const jeu = { bus, entites, flux, R, J, mesure, scene, camera, niveau, mobile, THREE, save, reglages, choix, ui: muette(), son: null, entrees: null, pause: false, pret: false, temps: 0, tImage: -1e9, vitesse: 1, heure: 14, jour: save.jour || 1, ambiance: 'apresmidi', cycle: true, libre: null, photo: null, cameraPrise: null, pharesVoulus: -1, chocPolice: 0, instantane: false, ev: null, /** 0 = lundi */ get jourSemaine() { return (this.jour + 1) % 7; } };
@@ -57,7 +58,7 @@ export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save =
   const ctx = (jeu.ctx = { THREE, R, renderer: R.renderer, scene, camera, mat: R.mat, niveau, mobile, monde: W, base, ouvrier, boutiques: false, bus, flux, index, jeu });
   // les façades laissent la bande du rez-de-chaussée aux boutiques si ce module existe
   if (choix.boutiques !== false) ctx.boutiques = await import('../boutiques/index.js').then((m) => !!m.creer).catch(() => false);
-  const part = depart(W, save); flux.place(part.x, part.z); if (W.secteurs) { etape('Immeubles autour de toi', 0.14); await W.secteurs.pret(part.x, part.z, 600); } J.x = part.x; J.z = part.z; J.cap = part.cap;
+  const part = depart(W, save, prologue); flux.place(part.x, part.z); if (W.secteurs) { etape('Immeubles autour de toi', 0.14); await W.secteurs.pret(part.x, part.z, 600); } J.x = part.x; J.z = part.z; J.cap = part.cap;
   camera.position.set(part.x - Math.sin(part.cap) * 7, W.h(part.x, part.z) + 2.5, part.z - Math.cos(part.cap) * 7);
   const M = (jeu.M = await chargeModules(ctx, { avance: (t, f) => etape(t, 0.15 + f * 0.7), choix, limite }));
   W.modules = M; etape('Mise en route de la circulation', 0.88); void W.gpsPied;

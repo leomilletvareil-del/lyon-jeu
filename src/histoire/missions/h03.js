@@ -27,8 +27,8 @@ export default {
     yield* h.point('tabouret', () => m.jeu.joueur.attache?.(gi)); yield* h.scene('tabouret', { plans: { 0: { cadre: 'large', sur: fine, avec: h.moi(), dist: 5 }, 1: { cadre: 'face', sur: fine, avec: h.moi() } } }); fine.monte?.(gi, 'passager', { vite: true });
 
     // première nuit, face à la Saône
-    yield* h.ellipse('Une heure du matin', { heure: 1, ambiance: 'nuit', fn: async (r) => { if (r) return; const q = h.pt('quai_antoine@auto'); await m.jeu.tp(q.x, q.z, q.cap); } }); yield* h.scene('nuit', { camera: h.cabine(gi, { cote: -1, d: 3.2, fov: 30 }), plans: { 9: { cadre: 'large', sur: h.moi(), dist: 9, h: 3 } } });
-    m.jeu.personnages?.ouvre('fine'); h.save('dette', 8000); h.apres('apres_durance', 12); m.P.ui?.toast?.('Touche K : passer de Zef à Fine, quand tu veux.', 7); return h.fin(200);
+    m.jeu.histoire?.jour?.(5); yield* h.ellipse('Une heure du matin', { heure: 1, ambiance: 'nuit', fn: async (r) => { if (r) return; const q = h.pt('quai_antoine@auto'); await m.jeu.tp(q.x, q.z, q.cap); } }); yield* h.scene('nuit', { camera: h.cabine(gi, { cote: -1, d: 3.2, fov: 30 }), plans: { 9: { cadre: 'large', sur: h.moi(), dist: 9, h: 3 } } });
+    m.jeu.personnages?.ouvre('fine'); h.save('dette', 8000); h.apres('apres_durance', 12); h.conseil('perso'); return h.fin(200);
   },
 };
 const xz = (p) => [p.x, p.z, p.cap, p.y];

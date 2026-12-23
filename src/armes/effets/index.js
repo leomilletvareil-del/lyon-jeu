@@ -16,7 +16,7 @@ export function creerEffets(jeu) {
     bouche(a, b, d, { ejection = null, droite = null, haut = null, vx = 0, vz = 0 } = {}) {
       const dist = loin(b.x, b.y, b.z); if (dist > 220) return; const E = a.eclair || {}, k = E.intensite || 3, sourd = a.sourd, o = { x: b.x, y: b.y, z: b.z, nx: d.x, ny: d.y, nz: d.z, vx, vz }, t = Math.min(1.5, 0.55 + k * 0.10), nuit = R.ambiance.nuit;
       if (a.type === 'impulsion') { R.eclair({ x: b.x, y: b.y, z: b.z, couleur: E.couleur, rayon: 5, intensite: 1.1, duree: 0.12, vacille: 0.6 }); P.emet('etincelles', { ...o, n: 0.4, force: 0.4, taille: 0.6, couleur: 0x9fd0ff }); return; }
-      if (!sourd) { P.emet('flamme_bouche', { ...o, taille: t }); if (dist < 60) P.emet('eclat_bouche', { ...o, taille: t }); R.eclair({ x: b.x + d.x * 0.25, y: b.y + d.y * 0.25 + 0.03, z: b.z + d.z * 0.25, couleur: E.couleur, rayon: E.rayon || 8, intensite: k * (0.16 + 0.10 * nuit), duree: 0.055 }); }
+      if (!sourd) { P.emet('flamme_bouche', { ...o, taille: t }); if (dist < 60) P.emet('eclat_bouche', { ...o, taille: t }); R.eclair({ x: b.x + d.x * 0.25, y: b.y + d.y * 0.25 + 0.03, z: b.z + d.z * 0.25, couleur: E.couleur, rayon: E.rayon || 8, intensite: k * (0.5 - 0.40 * nuit), duree: 0.055 }); } // de nuit l'image est posée bien plus clair : un dixième suffit
       if (dist < 45) P.emet('fumee_bouche', { ...o, taille: t * (sourd ? 0.6 : 0.9), n: a.genre === 'pompe' ? 2 : 1 });
       const n = DOUILLE[a.cle]; if (n && ejection && droite && dist < 30 && a.mode !== 'pompe' && a.mode !== 'verrou') F.douille(n, ejection, droite, haut, d, vx, vz);
     },

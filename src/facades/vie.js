@@ -26,8 +26,8 @@ export class Vie {
   /** un palier proche vient d'être monté : ses vitres cassées le restent, ses vitres retirées aussi */
   monte(b, g) { if (this.casse.has(b.id) || this.perce.has(b.id)) this.applique(b, g); }
   applique(b, g) {
-    const C = this.casse.get(b.id), P = this.perce.get(b.id), V = g.vitres, m = g.vitre; if (!V || !m) return; const a = m.geometry.attributes.aMat; if (!a.copie) return; let n = 0;
-    for (let i = 0; i < V.length; i += 3) { const c = V[i] + ':' + V[i + 1], d = (C?.has(c) ? DR.CASSE : 0) | (P?.has(c) ? DR.PERCE : 0); for (let k = V[i + 2]; k < V[i + 2] + 4; k++) { const q = k * 4 + 2, v = (a.copie[q] & ~(DR.CASSE | DR.PERCE)) | d; if (v !== a.copie[q]) { a.copie[q] = v; n++; } } } if (n) { a.array = a.copie; a.needsUpdate = true; }
+    const C = this.casse.get(b.id), P = this.perce.get(b.id), V = g.vitres, m = g.vitre; if (!V || !m) return; const a = m.geometry.attributes.aMat, A = a.copie || a.array, base = g.base || 0; if (!A) return; let n = 0;                          // base : début de l'immeuble dans la réserve commune
+    for (let i = 0; i < V.length; i += 3) { const c = V[i] + ':' + V[i + 1], d = (C?.has(c) ? DR.CASSE : 0) | (P?.has(c) ? DR.PERCE : 0); for (let k = base + V[i + 2]; k < base + V[i + 2] + 4; k++) { const q = k * 4 + 2, v = (A[q] & ~(DR.CASSE | DR.PERCE)) | d; if (v !== A[q]) { A[q] = v; n++; if (!a.copie) a.addUpdateRange(q, 1); } } } if (n) { a.array = A; a.needsUpdate = true; }
   }
   dispose() { for (const f of this.fins) f(); this.fins = []; }
 }

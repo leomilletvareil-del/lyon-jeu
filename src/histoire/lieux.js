@@ -5,7 +5,7 @@ const L = (nom, rue, pied, auto = null, o = {}) => ({ nom, rue, x: pied[0], z: p
 /** portes des intérieurs de l'histoire (secours si l'équipe INTÉRIEURS n'est pas là) : [x, z, cap vers la rue] */
 export const PORTES_INTERIEURS = {
   bouchon: [74.91, -1338.26, 0.234], canut_zef: [287.78, -1807.45, 1.013], canut_zelie: [311.28, -1940, 1.569], atelier_fine: [-510.43, -117.54, -1.694], hotel_aubepin: [-410.05, 449.1, 2.704], ficelle: [-309.75, -852.07, -1.493], notaire: [-305.65, 451.18, -2.031], quincaillerie: [300.33, -1230.48, -1.365],
-  surete: [-260.75, 415.31, -0.406], garage_marguerite: [-138.98, -1736.63, -3.096], banque: [350.45, -832.6, 1.558], cour_voraces: [161.7, -1595.32, -2.776], cave: [-380.01, -805.12, -1.525],
+  surete: [-260.75, 415.31, -0.406], garage_marguerite: [-138.98, -1736.63, -3.096], banque: [350.45, -832.6, 1.558], cour_voraces: [161.7, -1595.32, -2.776], cave: [-380.01, -805.12, -1.525], galerie: [-3.83, -1388.15, -2.944], carriere: [-880.8, -975.8, -2.74],
 };
 /** un lieu dont le point à pied est le trottoir devant la porte d'un intérieur, face à la porte */
 const I = (nom, rue, interieur, auto) => { const [x, z, c] = PORTES_INTERIEURS[interieur]; return L(nom, rue, [x + Math.sin(c) * 2.3, z + Math.cos(c) * 2.3, c > 0 ? c - Math.PI : c + Math.PI], auto, { interieur }); };
@@ -15,7 +15,7 @@ export const LIEUX = {
   bouchon: I('Chez Mado', 'Rue René-Leynaud', 'bouchon', [95.7, -1341.4, 1.8]),
   thiaffait_bas: L('Passage Thiaffait, en bas', 'Rue René-Leynaud', [57.6, -1334.1, 3.1]),
   thiaffait_cour: L('Cour du passage Thiaffait', 'Passage Thiaffait', [52, -1350, 0.2]),
-  cave_burdeau: L('La cave de Lucien', 'Rue Burdeau', [-10, -1394, 3.0], [-9.6, -1391.6, -1.4]),
+  cave_burdeau: I('La cave de Lucien', 'Rue Burdeau', 'galerie', [-9.6, -1391.6, -1.4]),
   rue_burdeau: L('Rue Burdeau', 'Rue Burdeau', [20, -1399, -1.4], [20, -1396.8, -1.4]),
   voraces: L('Cour des Voraces', 'Place Colbert', [165, -1600, 2.6], [175.5, -1609.7, 2.6], { interieur: 'cour_voraces' }),
   colbert: L('Place Colbert', 'Place Colbert', [190, -1618, -1.2], [194.4, -1621.5, -1.2]),
@@ -32,6 +32,8 @@ export const LIEUX = {
   banc_caillou: L('Le banc du Gros Caillou', 'Esplanade du Gros Caillou', [195, -1878, 1.6]),
   grenaille: I('Quincaillerie Grenaille', 'Rue du Griffon', 'quincaillerie', [238.6, -1282.5, 2.4]),
   plateau: L('Grande Rue de la Croix-Rousse', 'Grande Rue de la Croix-Rousse', [-42, -2183, 0]),
+
+  carriere: I('La carrière', 'Quai Pierre-Scize', 'carriere', [-886.4, -987.5, 1.95]),
 
   // ---------- Presqu'île
   opera_cote: L('Derrière l’Opéra', 'Rue Joseph-Serlin', [300, -1089, 2.1], [291.6, -1086.2, 2.1]),
@@ -87,6 +89,9 @@ export const LIEUX = {
 };
 for (const k in LIEUX) LIEUX[k].cle = k;
 
+/** intérieurs demandés à l'équipe INTÉRIEURS, pas encore livrés : l'histoire se joue devant la porte en attendant */
+export const DEMANDES = new Set(['carriere']);
+
 /** points d'intérieur dont l'histoire se sert, lieu par lieu (contrôlés par verifie.mjs contre lieux.json) */
 export const INTERIEURS = {
   bouchon: ['comptoir', 'caisse', 'employe', 'table_1', 'table_2', 'table_3', 'table_4', 'table_5', 'table_6', 'table_7', 'table_8', 'table_patron', 'cuisine', 'cave', 'cadre', 'chambre_froide', 'telephone', 'client_1', 'client_2', 'client_3', 'couvert_1', 'couvert_2', 'couvert_3', 'sortie_secours'],
@@ -95,6 +100,8 @@ export const INTERIEURS = {
   hotel_aubepin: ['couloir', 'piano', 'canape', 'fauteuil_1', 'fauteuil_2', 'cheminee', 'bibliotheque', 'fenetre', 'office', 'bureau', 'coffre'],
   ficelle: ['guichet', 'rang_1', 'rang_2', 'rang_3', 'scene', 'castelet', 'coulisses', 'regie', 'loge', 'cintres', 'trappe', 'sortie_secours'],
   notaire: ['attente_1', 'attente_2', 'attente_3', 'secretaire', 'bureau', 'chaise_1', 'chaise_2', 'chaise_3', 'dossiers', 'coffre', 'fenetre'],
+  carriere: ['entree', 'table', 'chaise_1', 'chaise_2', 'chaise_3', 'fourneau', 'porte_cochere', 'plaque', 'etai_1', 'etai_2', 'etai_3', 'etai_4', 'couvert_1', 'couvert_2', 'couvert_3', 'couvert_4', 'couvert_5', 'couvert_6', 'passerelle', 'fond'],
+  galerie: ['entree', 'grille_1', 'grille_2', 'champi', 'table_1', 'table_2', 'porte_fer', 'vanne', 'echelle'],
   quincaillerie: ['comptoir', 'employe', 'munitions', 'tiroirs', 'escalier', 'stand', 'cible_1', 'cible_2', 'cible_3', 'couvert_1', 'couvert_2'],
   surete: ['accueil', 'interrogatoire', 'chaise_suspect', 'chaise_policier', 'miroir', 'cellule', 'salle_des_preuves'],
   banque: ['sas', 'file', 'guichet_1', 'guichet_2', 'guichet_3', 'employe_1', 'employe_2', 'bureau_directeur', 'escalier', 'securite', 'grille', 'salle_des_coffres', 'porte_coffre', 'casier_1', 'casier_2', 'casier_3', 'mur_mitoyen', 'garde_1', 'garde_2', 'client_1', 'client_2', 'client_3', 'client_4', 'client_5', 'sortie_secours'],
