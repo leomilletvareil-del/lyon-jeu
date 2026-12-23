@@ -1,0 +1,30 @@
+(4, 5) 318 façades à commerces, 215 panoramas utiles, 215 à recaler
+215 / 215 110 s
+215 panoramas, 44 du relevé de la Métropole ; 163 recalés à moins de 11 cm ; 46 douteux ; {'pas de mur connu autour': 6} 110 s
+  poses 110 s
+  liaisons : 661 paires, 15950 points ; 0 panoramas repris d’après leurs voisins 13 s
+  liaisons : 713 paires, 17304 points ; 114 panoramas repris d’après leurs voisins 25 s
+  glissement le long de la rue, séquence 0 : [-3.25, -3.0, -2.75, -2.5, -2.25, -2.25, -2.25, -2.0, -1.5, -1.5, -1.5, -1.0, -0.5, -0.5, -0.5, -0.5] gain 0.167
+  glissement le long de la rue, séquence 1 : [2.25, 2.25, 0.75, 1.0, 1.0, 1.0, 1.25, 1.0, 0.75, 0.25, -0.25, -0.5, -0.75, -1.0, -1.0, -1.0, -1.0, -1.0] gain 0.232
+  glissement le long de la rue, séquence 2 : [-0.25, -0.25, -0.5, -0.5, -1.0, -1.25, -1.5, -1.5] gain 0.129
+  glissement le long de la rue, séquence 4 : [-1.0, -0.5, 0.5, 1.25, 0.25, 0.0, 0.0, 0.25, 1.0, 1.0, 1.25, 0.5, 0.75, -0.25, -1.5] gain 0.118
+  glissement le long de la rue, séquence 5 : [0.0] gain 0.0
+  glissement le long de la rue, séquence 6 : [1.5, 1.5] gain 0.037
+  glissement le long de la rue, séquence 7 : [0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 1.0, 1.25] gain 0.087
+  glissement le long de la rue, séquence 8 : [-0.75, -0.5, -0.5, -0.5] gain 0.254
+  glissement le long de la rue, séquence 9 : [0.5, 0.5] gain 0.16
+  glissement le long de la rue, séquence 10 : [-0.25, -0.5, 0.0, 0.25, 0.0, 0.0, 0.25, 0.5, 0.5, 0.5, -0.25, 0.25, 0.25, 0.75, 1.0, 1.25, 0.75, 0.0] gain 0.075
+   34 s
+  liaisons : 1167 paires, 26951 points ; 114 panoramas repris d’après leurs voisins 49 s
+  accord entre prises 0.085 m ; vraies fenêtres 0.048 m, tenues à part 0.057 m ( 775 ) ; relevé de la Métropole déplacé de [1.73, 3.06] m 60 s
+  hauteurs d’appareil {31: 1.75, 235: 1.69, 248: 2.12, 1025: 2.33, 1400: 2.42, 2235: 1.8, 2270: 2.1, 2363: 2.13, 2412: 2.19, 2578: 1.95, 2847: 2.02}
+  accord 170 s
+40 / 318 façades, 0 photographiées 0 s
+80 / 318 façades, 6 photographiées 12 s
+120 / 318 façades, 13 photographiées 36 s
+160 / 318 façades, 19 photographiées 63 s
+200 / 318 façades, 24 photographiées 94 s
+240 / 318 façades, 29 photographiées 114 s
+280 / 318 façades, 43 photographiées 153 s
+318 / 318 façades, 51 photographiées 179 s
+(4, 5) 51 façades photographiées, 2.7 Mo, 349 s ; photos gardées 110M
