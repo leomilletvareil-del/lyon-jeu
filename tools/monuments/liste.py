@@ -58,6 +58,7 @@ PONTS = {
 SITES_NOMS = {      # fabriqués sans maquette : theatres.py
     'theatre_antique': 'Théâtre antique de Fourvière',
     'odeon_antique': 'Odéon antique de Fourvière',
+    'amphitheatre_trois_gaules': 'Amphithéâtre des Trois-Gaules',
 }
 
 
@@ -87,6 +88,11 @@ PONTS_VILLE = {
     'pont_clemenceau': ('Pont Clemenceau', 'PONT_18_PONT_CLEMENCEAU'), 'pont_schuman': ('Pont Robert-Schuman', 'PONT_80_PONT_SCHUMAN'), 'passerelle_masaryk': ('Passerelle Masaryk', 'PONT_42_PONT_MAZARYK'), 'pont_ile_barbe': ('Pont de l’île Barbe', 'PONT_29_PONT_ILE_BARBE'), 'viaduc_a6_saone': ('Viaduc du quai Pierre-Scize', 'PONT_52_VIADUC_A6_SAONE'), 'viaduc_gorge_de_loup': ('Viaduc de Gorge-de-Loup', 'PONT_51_VIADUC_A6_GORGE_DE_LOUP'),
     'petit_pont_darse': ('Petit pont de la darse', 'PONT_75_PETIT_PONT_DARSE_CONFLUENCE'), 'grand_pont_darse': ('Grand pont de la darse', 'PONT_76_GRAND_PONT_DARSE_CONFLUENCE'),
 }
+ORDINAIRES = {      # monuments tirés d'un immeuble ordinaire (depuis_ordinaire.py), façade principale dessinée d'après la photo aérienne
+    'saint_polycarpe': ('Église Saint-Polycarpe', 'ORD_SAINT_POLYCARPE', [(1, '69381AP67')]),
+    'saint_just': ('Église Saint-Just', 'ORD_SAINT_JUST', [(5, '69385AR73')]),
+}
+BATIMENTS.update(ORDINAIRES)
 def _remplaces():
     import json, os
     f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'remplace.json'); R = json.load(open(f)) if os.path.exists(f) else {}
@@ -94,3 +100,7 @@ def _remplaces():
 _R = _remplaces()
 for _k, _v in VILLE.items(): BATIMENTS[_k] = (_v[0], _v[1], _R[_k])
 PONTS.update(PONTS_VILLE)
+
+# bâtiments anciens à fenêtres et portes de bois : menuiseries dessinées au net à la place de la photo
+ANCIENS = {'prefecture', 'mairie_1', 'mairie_2', 'mairie_3', 'mairie_4', 'mairie_5', 'mairie_6', 'mairie_7', 'mairie_8', 'gare_perrache', 'gare_brotteaux', 'gare_saint_paul', 'douane', 'universite_catholique', 'universite_quais', 'lycee_saint_just', 'conservatoire', 'institut_lumiere', 'brasserie_perrache',
+           'manufacture_tabacs', 'bourse_travail', 'hotel_des_postes', 'monoprix', 'palais_justice', 'celestins', 'bourse', 'beaux_arts', 'hotel_dieu', 'hotel_de_ville', 'saint_polycarpe', 'saint_just', 'fourviere', 'saint_jean', 'saint_nizier'}

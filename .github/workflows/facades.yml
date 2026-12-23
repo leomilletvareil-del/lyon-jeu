@@ -1,6 +1,7 @@
 # Ferme de façades : lit les photos des maquettes de la Métropole sur les machines gratuites de GitHub (4 cœurs chacune). Lancé par tools/ferme/facades.sh, jamais à la main.
 #   plan   : lots (une machine chacun) et arrondissements, d'après tools/ferme/commande_facades.json
 #   photos : chaque arrondissement est téléchargé une seule fois, cinq à la fois pour ménager le serveur de la Métropole, puis partagé entre les lots
+#            (ou reprises d'un travail de moins de trois jours aux mêmes lots : clé photos_du_travail de la commande)
 #   lot    : assemble les immeubles, lit les façades, écrit s_I_J.pk et p_I_J.pk
 #   range  : tout ce qui est arrivé part sur la branche resultats/facades-<nom>, même si un lot a échoué
 name: facades
@@ -9,12 +10,14 @@ on:
     branches: ['facades/**']
 permissions:
   contents: write
+  actions: read
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
       lots: ${{ steps.p.outputs.lots }}
       photos: ${{ steps.p.outputs.photos }}
+      travail: ${{ steps.p.outputs.travail }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
@@ -22,8 +25,10 @@ jobs:
         run: |
           echo "lots=$(jq -c '[.lots[].n]' tools/ferme/commande_facades.json)" >> "$GITHUB_OUTPUT"
           echo "photos=$(jq -c '[.photos[].a]' tools/ferme/commande_facades.json)" >> "$GITHUB_OUTPUT"
+          echo "travail=$(jq -r '.photos_du_travail // ""' tools/ferme/commande_facades.json)" >> "$GITHUB_OUTPUT"
   photos:
     needs: plan
+    if: needs.plan.outputs.travail == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -38,40 +43,40 @@ jobs:
         run: python3 tools/ferme/facades.py photos ${{ matrix.a }}
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n0 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n0 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/0', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n0 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/0', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n1 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n1 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/1', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n1 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/1', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n2 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n2 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/2', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n2 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/2', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n3 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n3 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/3', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n3 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/3', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n4 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n4 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/4', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n4 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/4', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n5 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n5 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/5', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n5 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/5', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n6 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n6 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/6', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n6 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/6', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n7 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n7 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/7', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n7 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/7', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n8 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n8 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/8', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n8 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/8', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n9 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n9 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/9', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n9 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/9', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n10 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n10 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/10', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n10 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/10', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
         if: steps.t.outputs.n11 != ''
-        with: { name: 'photos-${{ steps.t.outputs.n11 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/11', retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+        with: { name: 'photos-${{ steps.t.outputs.n11 }}-${{ matrix.a }}', path: '${{ steps.t.outputs.dossier }}/11', retention-days: 3, compression-level: 0, if-no-files-found: ignore }
   lot:
     needs: [plan, photos]
     if: ${{ !cancelled() && needs.plan.result == 'success' }}
@@ -93,7 +98,7 @@ jobs:
           pip uninstall -q -y openvino-telemetry || true
           sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p /home/claude/raw/maq sortie
       - uses: actions/download-artifact@v4
-        with: { pattern: 'photos-${{ matrix.n }}-*', path: /home/claude/raw/maq, merge-multiple: true }
+        with: { pattern: 'photos-${{ matrix.n }}-*', path: /home/claude/raw/maq, merge-multiple: true, github-token: '${{ github.token }}', run-id: '${{ needs.plan.outputs.travail || github.run_id }}' }
       - name: lecture des façades
         run: |
           set -o pipefail

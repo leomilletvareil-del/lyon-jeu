@@ -62,7 +62,7 @@ export class Circulation {
       this.cand = out; this.tot = tot;
     }
     if (!this.cand.length) return;
-    const voulu = Math.min(this.actif, Math.round(this.actif * this.densite * borne(this.tot / 950, 0.15, 1)));
+    const voulu = Math.min(this.actif, Math.round(this.actif * (this.part ?? 1) * this.densite * borne(this.tot / 950, 0.15, 1)));
     let essais = 0; const lot = this.premier ? 400 : 6; while (this.cars.length < voulu && essais++ < lot) this.apparait(J, cam, this.premier);
   }
   apparait(J, cam, partout) {

@@ -1,9 +1,9 @@
 // Fabrique de géométrie des rez-de-chaussée. Repère d'une façade : u vers la droite (vu de la rue), y vers le haut, w vers la rue.
 // Sommet : position (3 f32), normale (4 i8), aUv (2 f32), aCol (4 u8 : teinte sRVB + occlusion), aInf (4 u8 : matière, hauteur au-dessus du sol / 2 cm, code, réglage).
 export const T = { VERRE: 0, LETTRE: 1, RELIEF: 2, HALO: 3, NEON: 4, LUEUR: 5, DECAL: 6, OMBRE: 7 };             // genres du lot « transparent »
-export const CODE = { LAMPE: 1, CROIX: 2, NUIT: 3, LETTRE: 4, FEUILLE: 5, ENSEIGNE: 6, AUNOIR: 7, TISSU: 8, REFEND: 9, PHOTO: 10, DEDANS: 11 };   // codes du lot « opaque » (aInf.z)
+export const CODE = { LAMPE: 1, CROIX: 2, NUIT: 3, LETTRE: 4, FEUILLE: 5, ENSEIGNE: 6, AUNOIR: 7, TISSU: 8, REFEND: 9, PHOTO: 10, DEDANS: 11, ROBE: 12 };   // codes du lot « opaque » (aInf.z)
 export const FILM = { CASSE: 8, OUVERT: 9 };                                                                       // carreau brisé, baie sans vitre (aInf.w du lot « vitrine »)
-export const ETATS = { l: 32, h: 4096, banc: 2048 };                                                               // texture d'état : une ligne par immeuble (vitrines à partir de `banc`), une colonne par boutique ; R = rideau relevé, V = lampes, B = case du bandeau photographié + 1
+export const ETATS = { l: 32, h: 4096, banc: 2048, haut: 1024 };                                                   // texture d'état : une ligne par morceau dessiné (murs à partir de 0, lettres de `haut`, vitrines de `banc`), une colonne par boutique. Murs : R rideau relevé, V lampes, B bandeau photographié + 1, A devanture photographiée + 1 (colonne = numéro de la photo). Lettres : B nom à cacher, A lampes
 export const DECO = 64;                                                                                          // aInf.x >= 64 : couche (x - 64) de nos images
 export class Tas {
   constructor(n = 4096) { this.n = 0; this.ni = 0; this.cap = n; this.P = new Float32Array(n * 3); this.N = new Int8Array(n * 4); this.U = new Float32Array(n * 2); this.C = new Uint8Array(n * 4); this.F = new Uint8Array(n * 4); this.I = new Uint32Array(n * 2); }

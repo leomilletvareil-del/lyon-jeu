@@ -15,8 +15,25 @@ def vitres(m, f, seuil=.5, w=-.25, plus=(), ferme=.22, simp=.09, amin=.35, zone=
     for q in p:
         a, b, c, d = q.bounds
         if vit is not None and d - b > 1.1 and b > f.y0 + .9: C.append(R(q, w, mat='vitrail', img=vit, cadre=cadre_vitrail(q, vit)))
+        elif mat == 'verre' and (im := menuiserie(m, f, q)): C.append(R(q, w, mat=im[1], img=im[0], cadre=(a, b, c, d)))
         else: C.append(R(q, w, mat=mat))
     if p or plus: m.sculpte(f, C + list(plus))
+
+
+def menuiserie(m, f, q):
+    """fenêtre ou porte dessinée au net pour une baie de taille courante (m.fenetres), à la place de la photo floue -> (image, matière) ou None. Teinte des bois : m.bois ; teinte des portes : relevée sur la photo"""
+    if not getattr(m, 'fenetres', False): return None
+    a, b, c, d = q.bounds; l, h = c - a, d - b
+    if q.area < .8 * l * h or h < .75 * l: return None
+    if b < f.y0 + .5 and .85 < l < 3.4 and 1.9 < h < 6.5:
+        ph, M = f._ph; z = np.s_[max(0, int((f.y1 - d) / f._px)):int((f.y1 - b) / f._px), max(0, int(a / f._px)):int(c / f._px)]; t = ph[z][M[z] > 0]
+        if len(t) < 8: return None
+        t = np.median(t, 0)[::-1].astype(float); g = t.mean()
+        if g < 34 or t.max() - t.min() < 9: return image_fenetre(m, 'porte_vitree', (74, 66, 58), 2, 3, .3), 'verre'
+        t = np.clip(t * np.clip(96 / g, 1, 1.9), 30, 190); t = tuple(int(round(x / 22) * 22) for x in t); from outils import image_porte
+        return image_porte(m, 'porte%d_%d_%d' % t, t, 2 if l > 1.35 else 1, 4), 'bois'
+    if .5 < l < 2.5 and .7 < h < 5.2: n = int(np.clip(round(h / l * 2.1), 2, 7)); return image_fenetre(m, f'fenetre{n}', getattr(m, 'bois', (214, 210, 198)), 2 if l > .72 else 1, n), 'verre'
+    return None
 
 
 def cadre_vitrail(q, vit):
@@ -407,11 +424,18 @@ def opera(m):
     for q in range(2, 31, 2):
         a = arcp[q, 0] * f.a + arcp[q, 1] * UP; m.ajoute(m.mappe(tube([a + pd.centre @ f.n * f.n, a + pg.centre @ f.n * f.n], .04, 5, False), 'acier'), 'fer')
     # façades : arcades, baies, pilastres, corniches
+    from outils import verriere_img
+    m.uni('pierre_bas', (208, 193, 154), 8); ver, fen = verriere_img(m, 'arcade', (142, 132, 116), 4, 6), verriere_img(m, 'baie', (206, 200, 186), 4, 8); m.uni('dedans', (150, 132, 108), 7)
     def travees(q, cs, fait=True):
-        C = [];
-        for u in cs: C.append(R(arc(u - 1.35, 12.0, u + 1.35, 16.75), .08, [R(arc(u - 1.02, 12.05, u + 1.02, 16.85), -.5, mat='verre')]))
-        C += [R(rect((a + b) / 2 - .45, 12, (a + b) / 2 + .45, 19.2), .22) for a, b in zip(cs, cs[1:])] + [R(rect(cs[0] - 2.4, 12, cs[0] - 1.45, 19.2), .22), R(rect(cs[-1] + 1.45, 12, cs[-1] + 2.4, 19.2), .22)]
-        m.sculpte(q, C)
+        """travée de pierre redessinée au net (photo trop grossière de près) : arcade vitrée en retrait, baie cintrée, pilastres ; la frise sculptée reste en photo"""
+        C, B, b, ta = [], [], q.y0, dict(tex='pierre', mat='taille'); tb = dict(tex='pierre_bas', mat='taille')
+        for u in cs:
+            C.append(R(arc(u - 1.38, 12.0, u + 1.38, 16.75), .09, [R(arc(u - 1.02, 12.35, u + 1.02, 16.75), -.5, img=fen, mat='verre', tex='pierre', cadre=(u - 1.02, 12.35, u + 1.02, 17.8))], **ta))
+            B.append(R(arc(u - 1.68, b, u + 1.68, 7.62), .10, [R(arc(u - 1.42, b, u + 1.42, 7.62), -1.15, img=ver, mat='verre', tex='pierre_bas', cadre=(u - 1.42, b, u + 1.42, 9.05))], **tb)); B.append(R(poly((u - .24, 8.95), (u + .24, 8.95), (u + .34, 9.72), (u - .34, 9.72)), .2, **tb))
+        X = [(a + c) / 2 for a, c in zip(cs, cs[1:])]; bords = [cs[0] - 1.92, cs[-1] + 1.92]
+        for u in [*X, *bords]:
+            if .4 < u < q.L - .4: C.append(R(rect(u - .45, 12, u + .45, 19.75), .22, [R(rect(u - .52, 12, u + .52, 12.5), .3, **ta), R(rect(u - .53, 18.85, u + .53, 19.75), .33, **ta)], **ta))
+        z = q.union.buffer(.05); m.sculpte(q, [R(z.intersection(rect(-1, 10.7, q.L + 1, 21.0)), .004, C, **ta), R(z.intersection(rect(-1, b - 1, q.L + 1, 10.05)), .05, B, **tb)])
     travees(f, (2.15, 5.95, 9.8, 13.65, 17.5, 21.35, 25.2))
     fait = [f, pg, pd]
     for q in m.F:

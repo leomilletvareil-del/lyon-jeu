@@ -39,3 +39,22 @@ Contrôles à l'œil : `habille.py planche I,J sortie.jpg "Rue …"` (photo, lot
 - Le point OpenStreetMap d'un commerce est posé 2,5 m derrière la vitrine.
 - Un panorama recalé seul annonce 4 cm d'erreur et se trompe d'une fenêtre : ne jamais croire l'écart aux arêtes sans l'accord entre prises.
 - Des appareils sont montés penchés de 17°, et 174 séquences ont un azimut tourné d'un quart ou d'un demi-tour.
+
+## La photo comme devanture (convenu avec BOUTIQUES, 23 décembre)
+Dans `d_I_J.pk`, une façade photographiée porte **`photo: [ { p, x, y, l, h, u0, u1, y0, y1 } ]`** : morceaux de façade (en pixels, multiples de 8, dans la page `p`), couvrant `u0..u1` mètres le long du mur et `y0..y1` en altitude. Pages à part, chargées à la demande : `r_I_J_<p>.webp` (2048 px, transparence 0 = vitrage, couleur gardée dessous, 8 px de marge) et `b_I_J_<p>.webp` (512 px, sans trou). Les façades d'une même rue, deux côtés compris, sont rangées ensemble. Trous = `dv.glaces` et `dv.portes` (portes vitrées). **Un local absent de `photo` est un local dont la photo est douteuse** : le dessin de BOUTIQUES prend sa place.
+Refusé d'office : photo d'avant 2025 dont l'enseigne n'est pas celle du registre, autre nom lisible, image floue, moins de 86 % du local vu, vitrages introuvables, façade mal calée sur ses fenêtres. Passants, voitures, tables : effacés ; sous les vitres il ne reste qu'une couleur moyenne (ni visage ni affiche).
+`peau.py` (lumière, trous des passants, vitrages), `habille.py` (choix, morceaux, pages). Sur la ferme : `tools/ferme/devantures.sh pages <nom> <envoi des bandes>` puis `recolte_pages` ; rien n'est redemandé à Panoramax.
+
+## Pour FAÇADES-PHOTO : les poses justes des panoramas (`accorde.py`)
+Entrée : `poses/s_I_J.pkl` (`poses.poses(I, J)` : première pose de chaque panorama utile). Sortie : **`raw/eq_devantures/poses/a_I_J.pkl`** = `{ id Panoramax : { pose, acc, na, fen, nf, t, dens, seq, h } }`.
+- `pose` = (x, y, z, cap, tangage, roulis), mètres et radians, repère du jeu ; `acc` = écart médian avec les autres prises (m), `na` = points communs, `fen` = écart aux vraies fenêtres (m), `t` = date (secondes), `dens` > 20 = relevé de la Métropole (8192 px), sinon GoPro (5760 px).
+- À n'utiliser que si `robes.fiable(d)` (acc < 0,12 m et 40 points communs, ou relevé de la Métropole bien calé).
+- Image : `pano.image_sd(id)` (2048 px, gardée en cache), tuiles pleine définition demandées seulement si besoin.
+- Redresser un morceau de mur, à n'importe quelle hauteur :
+```python
+import sys; sys.path.insert(0, 'tools/devantures')
+import pickle, pano; from facades import fiche, EQ; from robes import fiable
+Q = pickle.load(open(EQ + 'poses/a_2_4.pkl', 'rb')); f = next(f for b in fiche(2, 4) for f in b['fa'] if b['id'] == '69382AP27')      # f : o, d, n, L, v0, v1, s
+i, d = next((i, d) for i, d in Q.items() if fiable(d)); etages = pano.redresse_sd(pano.image_sd(i), f, d['pose'], 0, f['L'], max(f['s']) + 4, f['v1'], 40)      # u0, u1, y0, y1, px par mètre
+```
+- Quels panoramas voient une façade, du meilleur au moins bon, et passants masqués : `robes.vues(f, Q, poses.index())`, `robes.bandes(f, V, F, emps, y0, y1, ppm)`.

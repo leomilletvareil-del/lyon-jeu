@@ -1,7 +1,7 @@
 """Plan exact du sol d'un secteur : chaussées, trottoirs, bordures, marches, murs, revêtements.
 Sources rangées par sources.py : plan topographique officiel (10 cm), OpenStreetMap, patrimoine de voirie, photo aérienne 2023.
 usage : plan.py I_J …  -> eq_rues/plan/I_J.pkl   (voir la fin du fichier pour le contenu)   ;  plan.py --image I_J : contrôle dans /tmp/plan_I_J.jpg"""
-import relief1m as R1, lieux
+import solide, relief1m as R1, lieux
 import sys, os, pickle, json, math, time, collections, functools
 import numpy as np, shapely, cv2
 from shapely.geometry import Polygon, MultiPolygon, LineString, Point, box
@@ -152,7 +152,7 @@ def raccorde(L, B, dmax=1.6):
             c1 = v @ t / l; c2 = -(v @ ends[j][2]) / l
             if l < .25 or (c1 > .6 and c2 > .6) : best = min(best or (9, None), (l, tuple(ends[j][1])))
         if best is None:
-            r = LineString([a + t * .01, a + t * dmax]); H = [L[int(j)] for j in T.query(r, 'intersects')]; x = [shapely.intersection(r, h) for h in H] + [shapely.intersection(r, Bb)]; pa = Point(a); x = [(pa.distance(q), q) for q in x if not q.is_empty]
+            r = LineString([a + t * .01, a + t * dmax]); H = [L[int(j)] for j in T.query(r, 'intersects')]; x = [shapely.intersection(r, h) for h in H] + [shapely.intersection(r, Bb)]; pa = Point(a); x = [(pa.distance(q), q) for q in x if q is not None and not q.is_empty]
             if x: d, q = min(x, key=lambda u: u[0]); best = (d, tuple((a + t * (d + .02)).tolist()))
         if best: aj.append(LineString([a, best[1]]))
     return aj
@@ -233,7 +233,7 @@ def chaussees(S, B, V, ilots, parkings=None):
 def charge_bati(S):
     if S.bati: B = [g for g, h, y in S.bati if h > 2.2 and g.area > 6]
     else:
-        E = pickle.load(open(EQ + 'emprises.pkl', 'rb')); B = [g for g, h, y in E['l'] if h > 2.2 and g.area > 6 and g.intersects(S.W)]
+        E = pickle.load(open(EQ + 'emprises.pkl', 'rb')) if os.path.exists(EQ + 'emprises.pkl') else {'l': []}; B = [g for g, h, y in E['l'] if h > 2.2 and g.area > 6 and g.intersects(S.W)]
     for p, k, g, A in S.osm:                                                 # hors des maquettes : contours OpenStreetMap
         pass
     B = U(B).buffer(.25, join_style=2).buffer(-.25, join_style=2); return U([q for q in polys(B) if q.area > 4]).intersection(S.W.buffer(6))

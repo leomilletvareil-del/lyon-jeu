@@ -3,27 +3,43 @@ import { hasard, pointSur, borne } from './outils.js';
 import { chargePietons } from '../sol/pietons.js';
 import { neuf } from './vehicules.js';
 import { TX0, TZ0 } from '../core/const.js';
-const t0 = [0, 0, 0, 0], GLISSE = [0.25, -0.25, 0.5, -0.5, 0.75, -0.75];
+const t0 = [0, 0, 0, 0], GLISSE = [0.25, -0.25, 0.5, -0.5, 0.75, -0.75], COINS = [[-10, -10], [10, -10], [-10, 10], [10, 10]];
 const TEINTES = ['#e9e9e6', '#1b1c1f', '#8d9096', '#3a4046', '#1f3566', '#6f1d22', '#c9c2b0', '#27463a', '#555a61', '#dcdcd8', '#7d3f22'];
 
 export class Stationnement {
   constructor({ W, parc, max = 140, rayon = 135 }) {
-    this.W = W; this.parc = parc; this.max = max; this.rayon = rayon; this.vrais = new Set(); this.rues = new Map(); this.cases = new Map(); this.vus = new Map(); this.l = []; this.t = 0; this.libres = new Set();
+    this.W = W; this.parc = parc; this.max = max; this.rayon = rayon; this.vrais = new Set(); this.cases = new Map(); this.vus = new Map(); this.l = []; this.t = 0; this.libres = new Set();
     const l = W.reseau.stationnements || this.devine(); this.n = l.length;
     l.forEach((p, i) => { const k = Math.floor(p[0] / 64) * 1000 + Math.floor(p[1] / 64); let a = this.cases.get(k); if (!a) this.cases.set(k, (a = [])); a.push([p[0], p[1], p[2], i, p[3]]); });
     this.reel = !!W.reseau.stationnements; this.bordes = new Set(); this.passages = new Map(); this.rang = new Map(W.reseau.edges.map((e, i) => [e, i]));
     for (const a of W.reseau.pietons?.aretes || []) if (a.type === 'passage') { const p = a.points[a.points.length >> 1]; this.ajoute(this.passages, p[0], p[1], p); }
     for (const p of W.reseau.arrets || []) this.ajoute(this.passages, p.x, p.z, [p.x, p.z, 11]);
   }
-  /** vraies places des secteurs relevés (véhicules vus sur la photo), complétées par celles d'OpenStreetMap ; puis chaque rue sait de quel côté on s'y gare et où il reste la place de rouler */
+  /** vraies places des secteurs relevés (véhicules vus sur la photo), à la place de celles d'OpenStreetMap : d'un coup au centre, au fil des secteurs dans toute la ville.
+   *  Chaque rue apprend, la première fois qu'on en a besoin, de quel côté on s'y gare et où il reste la place de rouler. */
   async prepare({ index = null, flux = null, base = '' } = {}) {
-    const Z = this.W, K = 512, L = []; if (index?.a) for (let i = Math.floor((Z.minX - TX0) / K); i <= Math.floor((Z.maxX - TX0) / K); i++) for (let j = Math.floor((Z.minZ - TZ0) / K); j <= Math.floor((Z.maxZ - TZ0) / K); j++) if (index.a('sol/p', i, j)) L.push(chargePietons(i, j, { base, flux, index }).catch(() => null));
-    for (const s of await Promise.all(L)) { if (!s?.stationnements.length) continue; const x0 = TX0 + s.I * K, z0 = TZ0 + s.J * K, num = 3e6 + ((s.I + 64) * 128 + s.J + 64) * 1024, N = s.stationnements.map((p, i) => [p[0], p[1], p[2], num + i, p[3]]); this.vrais.add(s.I * 1000 + s.J); this.reel = true;
-      for (const [k, a] of this.cases) { const g = a.filter((p) => p[0] < x0 || p[0] >= x0 + K || p[1] < z0 || p[1] >= z0 + K || !N.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 4.9)); if (g.length !== a.length) this.cases.set(k, g); } for (const p of N) this.ajoute(this.cases, p[0], p[1], p); }
-    this.n = 0; for (const a of this.cases.values()) for (const p of a) { this.n++; this.rattache(p); } for (const [e, l] of this.rues) this.partage(e, l);
+    const W = this.W, K = 512, L = []; this.src = { index, flux, base }; W.reseau.avant = (e) => this.rue(e); if (!index?.a) return;
+    if (W.ville && W.secteurs) { W.secteurs.quandMonte.push((q) => this.secteur(q.i, q.j)); for (const q of W.secteurs.S.values()) if (q.la) L.push(this.secteur(q.i, q.j)); }
+    else for (let i = Math.floor((W.minX - TX0) / K); i <= Math.floor((W.maxX - TX0) / K); i++) for (let j = Math.floor((W.minZ - TZ0) / K); j <= Math.floor((W.maxZ - TZ0) / K); j++) L.push(this.secteur(i, j)); await Promise.all(L);
   }
-  /** rue le long de laquelle on se gare, et de combien on s'écarte de son tracé (à droite : positif) */
-  rattache(p) { const q = this.W.reseau.proche(p[0], p[1], 10, (e) => e.t <= 7 && !e.b), t = t0; if (!q) return; pointSur(q.e.pts, q.e.cum, q.s, t); if (Math.abs(Math.sin(p[2]) * t[2] + Math.cos(p[2]) * t[3]) < 0.82) return; /* en épi ou sur un parking */ let l = this.rues.get(q.e); if (!l) this.rues.set(q.e, (l = [])); l.push((p[1] - t[1]) * t[2] - (p[0] - t[0]) * t[3]); }
+  async secteur(I, J) {
+    const { index, flux, base } = this.src, k = I * 1000 + J, K = 512; if (this.vrais.has(k) || !index.a('sol/p', I, J)) return; const s = await chargePietons(I, J, { base, flux, index }).catch(() => null); if (!s?.stationnements.length || this.vrais.has(k)) return; this.vrais.add(k); this.reel = true;
+    const x0 = TX0 + I * K, z0 = TZ0 + J * K, num = 3e6 + ((I + 64) * 128 + J + 64) * 1024, M = new Map(), dedans = (p) => p[0] >= x0 && p[0] < x0 + K && p[1] >= z0 && p[1] < z0 + K; s.stationnements.forEach((p, i) => this.ajoute(M, p[0], p[1], [p[0], p[1], p[2], num + i, p[3]])); const touchees = new Set();
+    for (let a = Math.floor(x0 / 64); a <= Math.floor((x0 + K) / 64); a++) for (let b = Math.floor(z0 / 64); b <= Math.floor((z0 + K) / 64); b++) { const c = this.cases.get(a * 1000 + b); if (!c) continue; const g = c.filter((p) => !dedans(p) || !this.pres(M, p[0], p[1], 4.9)); if (g.length !== c.length) { for (const p of c) if (p[5]) touchees.add(p[5]); this.cases.set(a * 1000 + b, g); } }
+    for (const l of M.values()) for (const p of l) { this.ajoute(this.cases, p[0], p[1], p); const e = this.rattache(p)[5]; if (e) touchees.add(e); }
+    for (const e of touchees) if (e.gar) { e.gar = 0; e.lu = e.ax = 0; e.pv = null; e.files = []; }                 // les files sont refaites à la prochaine lecture ; une voiture déjà engagée finit sur la sienne
+  }
+  /** rue le long de laquelle on se gare (p[5]) et de combien on s'écarte de son tracé (p[6], à droite : positif) ; calculé une fois */
+  rattache(p) {
+    if (p.length > 5) return p; p.push(null, 0); const q = this.W.reseau.proche(p[0], p[1], 10, (e) => e.t <= 7 && !e.b), t = t0; if (!q) return p; pointSur(q.e.pts, q.e.cum, q.s, t);
+    if (Math.abs(Math.sin(p[2]) * t[2] + Math.cos(p[2]) * t[3]) < 0.82) return p; /* en épi ou sur un parking */ p[5] = q.e; p[6] = (p[1] - t[1]) * t[2] - (p[0] - t[0]) * t[3]; return p;
+  }
+  /** voitures garées le long d'une rue, et ce qu'elles laissent à la circulation */
+  rue(e) {
+    if (e.gar) return; e.gar = 1; e.nGar = 0; if (e.t > 7 || e.b || e.len < 4) return; const vus = new Set(), l = [], P = e.pts;
+    for (let i = 0; i < P.length - 2; i += 2) { const n = Math.max(1, Math.ceil(Math.hypot(P[i + 2] - P[i], P[i + 3] - P[i + 1]) / 24)); for (let k = 0; k <= n; k++) { const x = P[i] + ((P[i + 2] - P[i]) * k) / n, z = P[i + 1] + ((P[i + 3] - P[i + 1]) * k) / n; for (const [a, b] of COINS) vus.add(Math.floor((x + a) / 64) * 1000 + Math.floor((z + b) / 64)); } }
+    for (const k of vus) for (const p of this.cases.get(k) || []) if (p[4] !== 'b' && this.rattache(p)[5] === e) l.push(p[6]); e.nGar = l.length; if (l.length) this.partage(e, l);
+  }
   /** ce qui reste à la circulation entre les voitures garées */
   partage(e, l) {
     const bord = (s) => { const c = l.filter((w) => w * s > 0).map((w) => w * s - 0.92).sort((a, b) => a - b); return c.length >= 2 || (c.length && e.len < 60) ? { v: c[Math.floor(c.length * 0.2)], n: c.length } : null; }, D = bord(1), G = bord(-1), m = e.width / 2; if (!D && !G) return;
@@ -38,7 +54,7 @@ export class Stationnement {
   pres(M, x, z, r) { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const p of M.get((Math.floor(x / 64) + i) * 1000 + Math.floor(z / 64) + j) || []) if (Math.hypot(p[0] - x, p[1] - z) < Math.max(r, p.length === 3 ? p[2] : 0)) return true; return false; }
   /** complète les places relevées : le long des bordures, là où la chaussée réelle laisse la largeur d'une voiture en dehors des files */
   borde(e) {
-    const W = this.W, t = [0, 0, 0, 0], n = this.rang.get(e), r = hasard(n * 131 + 7); const arbres = /^(Quai|Cours|Avenue|Boulevard)/.test(e.name || ''); /* sous les arbres, la photo ne voit pas les voitures */ if (e.t < (arbres ? 1 : 3) || e.t > 6 || e.b || e.len < 30 || (this.rues.has(e) && !arbres)) return; if (!arbres) { const m = (e.pts.length >> 2) * 2; if (this.vrais.has(Math.floor((e.pts[m] - TX0) / 512) * 1000 + Math.floor((e.pts[m + 1] - TZ0) / 512))) return; } // secteur relevé : personne ne s'y gare
+    const W = this.W, t = [0, 0, 0, 0], n = this.rang.get(e), r = hasard(n * 131 + 7); const arbres = /^(Quai|Cours|Avenue|Boulevard)/.test(e.name || ''); /* sous les arbres, la photo ne voit pas les voitures */ if (e.t < (arbres ? 1 : 3) || e.t > 6 || e.b || e.len < 30 || (this.rue(e), e.nGar && !arbres)) return; if (!arbres) { const m = (e.pts.length >> 2) * 2; if (this.vrais.has(Math.floor((e.pts[m] - TX0) / 512) * 1000 + Math.floor((e.pts[m + 1] - TZ0) / 512))) return; } // secteur relevé : personne ne s'y gare
     for (const c of [1, -1]) { if (r() < 0.2) continue; for (let s = 12, k = 0; s < e.len - 12; s += 5.7, k++) {
       if (r() > 0.8) continue; pointSur(e.pts, e.cum, s, t); let d = 0; while (d < 9 && W.marche(t[0] - t[3] * d * c, t[1] + t[2] * d * c) < 0.06) d += 0.2; if (d > 8.5 && W.ville && W.murs.rayon(t[0], t[1], t[0] - t[3] * (e.width / 2 + 3.4) * c, t[1] + t[2] * (e.width / 2 + 3.4) * c) > 0.99) d = e.width / 2 + 2.1; /* bordures pas encore relevées dans ce secteur */ if (d > 8.5 || d < 2.6) continue;
       const o = d - 1.1, x = t[0] - t[3] * o * c, z = t[1] + t[2] * o * c; if (!W.dedans(x, z, 6) || this.pres(this.cases, x, z, 5.2) || this.pres(this.passages, x, z, 5.5)) continue;
@@ -67,12 +83,12 @@ export class Stationnement {
     return !this.W.batimentA(x, z);
   }
   maj(dt, J) {
-    this.t -= dt; const saut = Math.hypot(J.x - this.jx, J.z - this.jz) > 70 || this.jx === undefined; if (saut) this.pretes = false; else if (this.t > 0) return; this.t = 0.2; this.jx = J.x; this.jz = J.z; const R = this.rayon, voulus = [];
+    this.t -= dt; const saut = Math.hypot(J.x - this.jx, J.z - this.jz) > 70 || this.jx === undefined; if (saut) this.pretes = false; else if (this.t > 0) return; this.t = 0.2; this.jx = J.x; this.jz = J.z; const R = this.rayon * (0.6 + 0.4 * (this.part ?? 1)), max = this.max * (this.part ?? 1), voulus = [];
     if (this.reel) { const H = this.W.reseau.hash; let n = 0; H.autour(J.x, J.z, R + 20, (id) => { const e = this.W.reseau.edges[Math.floor(H.meta[id] / 4096)]; if (!this.bordes.has(e) && (n < 3 || !this.pretes)) { this.bordes.add(e); this.borde(e); n++; } }); this.pretes = true; }
     for (let i = Math.floor((J.x - R) / 64); i <= Math.floor((J.x + R) / 64); i++) for (let j = Math.floor((J.z - R) / 64); j <= Math.floor((J.z + R) / 64); j++) { const a = this.cases.get(i * 1000 + j); if (a) for (const p of a) { const d = Math.hypot(p[0] - J.x, p[1] - J.z); if (d < R && !this.libres.has(p[3]) && !this.vus.has(p[3])) { const r = hasard(p[3] * 7919 + 13); const q = r() < (p[4] === 'h' ? 0.45 : p[4] === 'l' ? 0.4 : p[4] === 'b' ? 0.8 : 0.89) && this.loge(p[0], p[1], p[2]); if (q) voulus.push([d, p, r, q]); else this.libres.add(p[3]); } } }
     for (let i = this.l.length - 1; i >= 0; i--) { const c = this.l[i], d = Math.hypot(c.x - J.x, c.z - J.z); if (d > R + 25 && !c.garde && !c.perso) { this.ote(c); this.parc.retire(c.id); c.id = -1; this.quandPart?.(c); } }
     voulus.sort((a, b) => a[0] - b[0]); let n = 0; const lot = saut ? 400 : 6;
-    for (const [, p, r, [px, pz]] of voulus) { if (n >= lot || this.vus.size >= this.max) break; if (this.serre(px, pz, p[2])) { this.libres.add(p[3]); continue; } n++; const ferme = r() < 0.88, gare = (...q) => { const c = this.gare(...q); c.verrou = ferme && !c.deux; return c; };      // fermée à clef, sauf quelques étourdis
+    for (const [, p, r, [px, pz]] of voulus) { if (n >= lot || this.vus.size >= max) break; if (this.serre(px, pz, p[2])) { this.libres.add(p[3]); continue; } n++; const ferme = r() < 0.88, gare = (...q) => { const c = this.gare(...q); c.verrou = ferme && !c.deux; return c; };      // fermée à clef, sauf quelques étourdis
       if (this.parc.tire && p[4] !== 'l') { const q = this.parc.tire('gare', r, { quartier: this.quartier, heure: this.heure }); if (q && this.parc.connait(q.modele)) { gare(p[3], q.modele, q.couleur, px, pz, p[2] + (r() < 0.12 ? Math.PI : 0) + (r() - 0.5) * 0.04, q.options ? { identite: { options: q.options } } : undefined); continue; } } const M = this.parc.modeles.filter((m) => !/bus|velo|scooter|police|taxi/.test(m)), w = p[4] === 'l' ? r() * 0.17 : r(), modele = w < 0.14 && M.includes('utilitaire') ? 'utilitaire' : w < 0.17 && M.includes('sportive') ? 'sportive' : M.filter((m) => m !== 'sportive' && m !== 'utilitaire')[Math.floor(r() * M.filter((m) => m !== 'sportive' && m !== 'utilitaire').length)] || M[0]; gare(p[3], modele, TEINTES[Math.floor(r() * TEINTES.length)], px, pz, p[2] + (r() < 0.12 ? Math.PI : 0) + (r() - 0.5) * 0.04); }
   }
   /** une autre voiture occupe-t-elle déjà la place ? */

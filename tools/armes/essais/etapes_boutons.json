@@ -1,0 +1,70 @@
+[
+ {
+  "nom": "prepare",
+  "js": "const j = __game.jeu, S = j.armes; j.cycle = false; await j.tp(276, -470, 3.12, { pied: true }); for (const k of ['pistolet', 'pompe', 'precision']) S.donne(k); S.donne('grenade', { munitions: 4 }); S.donne('assaut', { munitions: 120, prend: true }); __game.avance(1.2); for (let i = 0; i < 40 && !S.vue; i++) await new Promise((r) => setTimeout(r, 100)); S.etat.chargeur = 12; j.loi.regle(2, j.J); j.loi.muet = true; const inv = j.invites; if (inv?.ajoute) inv.ajoute((J) => ({ texte: 'Prendre la voiture', d: 1, action() {} })); window.__bout = () => { const vis = (el) => { const r = el.getBoundingClientRect(); let o = 1; for (let e = el; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') return null; o *= +s.opacity; } return r.width > 6 && r.height > 6 && o > 0.05 ? r : null; }; const L = [...document.querySelectorAll('#tactile button')].map((b) => [b.dataset.t, vis(b), b.dataset.t !== 'agir' && b.dataset.t !== 'passer']).filter((x) => x[1]); for (const [n, q] of [['munitions', '#munitions'], ['carte', '#carte, #mini'], ['argent', '#argent']]) { const e = document.querySelector(q), r = e && vis(e); if (r && !L.some((x) => x[0] === n)) L.push([n, r, false]); } const P = []; for (let i = 0; i < L.length; i++) for (let k = i + 1; k < L.length; k++) { const a = L[i][1], b = L[k][1], dx = Math.min(a.right, b.right) - Math.max(a.left, b.left), dy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (dx <= 1 || dy <= 1) continue; if (L[i][2] && L[k][2] && Math.hypot(a.left + a.width / 2 - b.left - b.width / 2, a.top + a.height / 2 - b.top - b.height / 2) >= (a.width + b.width) / 2 - 1) continue; P.push(`${L[i][0]}/${L[k][0]} ${Math.round(dx)}x${Math.round(dy)}`); } const H = L.filter((x) => x[1].left < -1 || x[1].top < -1 || x[1].right > innerWidth + 1 || x[1].bottom > innerHeight + 1).map((x) => x[0]); return [`${innerWidth}x${innerHeight}`, 'chevauchent : ' + (P.join(', ') || 'rien'), 'hors écran : ' + (H.join(', ') || 'rien'), L.filter((x) => x[2]).map((x) => `${x[0]} ${Math.round(x[1].width)}`).join(' ')]; }; return S.courante"
+ },
+ {
+  "tape": [
+   470,
+   120
+  ]
+ },
+ {
+  "avance": 0.4
+ },
+ {
+  "ecran": "932x430"
+ },
+ {
+  "avance": 0.5,
+  "photo": "boutons_932x430"
+ },
+ {
+  "nom": "boutons",
+  "js": "return __bout()"
+ },
+ {
+  "ecran": "844x390"
+ },
+ {
+  "avance": 0.5,
+  "photo": "boutons_844x390"
+ },
+ {
+  "nom": "boutons",
+  "js": "return __bout()"
+ },
+ {
+  "ecran": "667x375"
+ },
+ {
+  "avance": 0.5,
+  "photo": "boutons_667x375"
+ },
+ {
+  "nom": "boutons",
+  "js": "return __bout()"
+ },
+ {
+  "ecran": "430x932"
+ },
+ {
+  "avance": 0.5,
+  "photo": "boutons_430x932"
+ },
+ {
+  "nom": "boutons",
+  "js": "return __bout()"
+ },
+ {
+  "ecran": "390x844"
+ },
+ {
+  "avance": 0.5,
+  "photo": "boutons_390x844"
+ },
+ {
+  "nom": "boutons",
+  "js": "return __bout()"
+ }
+]

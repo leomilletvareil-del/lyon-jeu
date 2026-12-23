@@ -52,6 +52,7 @@ function facade(o, F, T, s, X) {
 }
 const etais = (o, F, T) => { const m = (F.y0 + F.y1) / 2, L = F.y1 - F.y0; for (const [q, h, d] of [[F.y0 + L * .16, 8.6, 5.1], [m, 5.6, 4.2], [F.y1 - L * .16, 8.6, 5.1]]) { if (F.genre === 'cochere' && q === m) continue; const a = T(q, -.36), b = T(q, -d); o.poutre([a[0], a[1], h], [b[0], b[1], .05], .075, 'bois', 0xa8854f); o.boite(b[0], b[1], 0, .12, .22, .22, 0, 'bois', 3, 0x7a5c36, .2); } };
 
+import { patere, pantoufles } from './meubles.js';
 export const DECORS = {
   /** vues de la rue : portail de carrière (tôle verte dans un cadre de pierre) et porte de service */
   portail_tole(o) {
@@ -93,8 +94,8 @@ export const DECORS = {
   /** la chambre du milieu : une cave ronde, balayée, habitée */
   chambre(o) {
     const n = 24, R0 = 3.5, zn = 2.0, H = 3.5, r = o.r, T = [0xcdb891, 0xc3ad86, 0xd6c29c, 0xb9a47e]; for (let i = 0; i < n; i++) for (let j = 0; j < 7; j++) { const a0 = i / n * 2 * Math.PI, a1 = (i + 1) / n * 2 * Math.PI, P = (a, k) => { const t = k / 7 * Math.PI / 2; return [R0 * 1.02 * Math.cos(t) * Math.cos(a), 28.5 + R0 * 1.02 * Math.cos(t) * Math.sin(a), zn + (H - zn) * Math.sin(t)]; }; o.quatre(P(a1, j), P(a0, j), P(a0, j + 1), P(a1, j + 1), 'pierre', T[Math.floor(r() * 4)]); }
-    // patères et écharpes, pantoufles, projecteur, réchaud, étagère : les traces de trois personnes
-    const S = [[0xa8242c, 2.35], [0x8d9094, 2.6], [0xd9a92e, 2.85]]; for (const [k, [c, a]] of S.entries()) { const x = 3.36 * Math.cos(a), y = 28.5 + 3.36 * Math.sin(a), rot = a + Math.PI / 2; o.boite(x * .985, 28.5 + (y - 28.5) * .985, 1.72, 1.76, .02, .07, a, 'laiton', 3, 0xb98e46); o.boite(x * .965, 28.5 + (y - 28.5) * .965, 1.0 - k * .04, 1.74, .035, .075, a, 'tissu', 2, c, .1); o.boite(x * .955, 28.5 + (y - 28.5) * .955, .78 - k * .04, 1.05, .03, .06, a, 'tissu', 2, c, .1); void rot; for (const d of [-.07, .07]) o.boite(2.9 * Math.cos(a) - d * Math.sin(a), 28.5 + 2.9 * Math.sin(a) + d * Math.cos(a), 0, .07, .13, .05, a, 'tissu', 3, [0x6e2a2c, 0x4a5a6a, 0x7a6a42][k], .1); }
+    // les traces de trois personnes, au mur de gauche : trois patères, trois écharpes, trois paires de pantoufles
+    [[0xa8242c, 2.45, .80, 1.02], [0x8d9094, 2.75, .92, .74], [0xd9a92e, 3.05, .70, .96]].forEach(([c, a, l1, l2], k) => { patere(o.at.la(3.44 * Math.cos(a), 28.5 + 3.44 * Math.sin(a), Math.atan2(Math.cos(a), -Math.sin(a))), c, l1, l2, k); pantoufles(o.at, [0x7a2430, 0x4a5a6e, 0x8a6a34][k], .44); });
   },
   /** l'Opéra : cadre de scène, rideau ouvert, pendrillons, perches et toiles des cintres, passerelle, fauteuils, loges */
   opera(o) {

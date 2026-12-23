@@ -1,0 +1,169 @@
+@ h24 « Le mauvais quai » — Lundi 30 novembre, 22 h. Pluie battante. Du quai Saint-Antoine aux berges du Rhône, rive gauche. Zef, Fine, les Ravat.
+# Personne ici n'a tort sur les faits. Personne n'attaque. La mission laisse au joueur le premier coup de feu, et ne lui en dit rien.
+
+== photo | Gisèle, garée à l'endroit de la première nuit. La pluie, l'essuie-glace de droite qui ne va pas jusqu'au bout. Sur le téléphone de Zef, une photo : l'escalier des Chazeaux, la nuit, un ciré jaune, de dos.
+1 zef : J'ai reçu ça.
+2 fine : De qui ?
+3 zef : On s'en fout, de qui. C'est un ciré.
+4 fine : On ne s'en fout jamais, de qui.
+5 zef : Y a une famille en ciré jaune, dans cette ville. Une.
+6 fine : Léon a dit : personne.
+7 zef : Léon protégeait tout le monde. Même eux.
+8 fine (il met le contact) : Zef.
+
+== route [route] | Il roule trop vite. Elle ne se tient pas.
+9 fine : Fais demi-tour.
+10 zef : Donne-moi une raison.
+11 fine (elle regarde droit devant) : Ce n'est pas eux. C'est moi.
+12 zef : …Quoi, c'est toi ?
+13 fine : Le 3 novembre. Dix heures et quart. Je l'attendais dans la cuisine, avec un carnet.
+14 fine : Je lui ai dit : vous leur dites ce soir, ou je le fais.
+15 zef : Leur dire quoi ?
+16 fine : Toi.
+17 zef : …Tu savais.
+18 fine : Sept ans. Tes amendes arrivaient chez moi. Je n'ai pas de voiture.
+19 zef : Devant l'église, t'as dit : c'est impossible.
+20 fine : Je mens très bien quand il pleut.
+21 fine : Je t'avais vu, à une terrasse, avec lui. Tu parlais avec les mains. Il ne regardait pas sa montre.
+22 fine (plus bas) : Avec moi, il la regardait.
+23 zef : Et ce soir-là, il t'a dit quoi ?
+24 fine : Oui. Il a dit oui. Il est parti à dix heures et demie, avec sa tarte.
+25 zef : À moins le quart, il était mort.
+26 fine : Oui.
+27 zef : Tu l'as tué.
+28 fine (longtemps après) : Et toi, à moins le quart ? Tu faisais quoi ?
+29 zef : …Rien.
+30 fine : Un quart de ton, Joseph.
+31 zef : Il m'a appelé. J'ai regardé sonner.
+32 fine : Il a laissé un message.
+33 zef : Ouais.
+34 fine : Il dit quoi ?
+35 zef : J'y sais pas. Je l'ai pas écouté.
+36 fine : Vingt-sept jours.
+37 zef (très bas) : Tant que je l'écoute pas, il a encore un truc à me dire.
+38 fine : Il avait un truc à te dire. Tu l'as laissé sonner.
+39 zef : Descends.
+40 fine : Arrête-toi, d'abord.
+
+== arret [variantes] | Il ne s'arrête pas.
+41 fine : Arrête-toi, Joseph.
+42 fine : Je descends en marche, ou tu t'arrêtes ?
+43 fine : La voiture. Arrête-la.
+
+== portiere | Au bord du trottoir. Elle est dehors, sans parapluie, une main sur la portière qui n'a jamais fermé du premier coup.
+44 fine : Un ciré, Zef, ça s'achète.
+45 zef : Ferme la porte.
+
+== seul | Elle l'a fermée. Du premier coup. Il regarde la portière.
+46 zef (un temps) : …Maintenant, elle ferme.
+
+== karim [tel:karim] | Le central des taxis, « Allô la Colline ». On n'entend que l'essuie-glace.
+47 karim : Zef. J'entends qu'un clignotant. Elle est où, ta sœur ?
+48 zef : Coupe, Karim.
+49 karim : Je coupe pas. Je me tais. C'est pas pareil.
+
+== fusil | L'arrière de Gisèle, une couverture, le fusil de la Mère Grenaille.
+50 zef (pour lui) : Un ciré.
+
+== chaises [fond] | Sur le bas-port, sous la pluie, des gens portent des choses. De loin, on ne voit que du jaune.
+51 marinier~Rémi : Il en manque combien, des chaises ?
+52 mariniere~Lucette : Six. Prends celles du bateau.
+53 mariniere~Nadège : Les verres, c'est dans la bleue. Doucement, y a ceux de sa mère.
+54 marinier~Pascal : Et le café ?
+55 mariniere~Nadège : Il l'aimait trop fort. On l'a fait trop fort.
+56 marinier~Thibaut : Moi, j'en ai jamais fait, des comme ça. Je mets mes mains où ?
+57 mariniere~Angèle : Dans tes poches. Tu les sors pour servir.
+58 marinier~Maurice (il lit un papier, tout bas) : « Gaston, toi qui… » Non. « Gaston, tu… » Non plus.
+59 marinier~Yves : Tu dis son nom et tu te rassieds. Il aurait fait pareil.
+60 marinier~Émile : À trois ans, il tenait debout dans une barque. C'est par terre qu'il savait pas.
+
+== somme [variantes] | Il a le fusil à la main. Ils se redressent. Quelques-uns posent ce qu'ils portaient.
+61 marinier : Range ça, petit. Pas ici.
+62 marinier : Tu te trompes de soir.
+63 mariniere : Qu'est-ce qu'il fait avec un fusil, celui-là ?
+64 mariniere : Baisse ce canon. Y a du monde derrière moi.
+65 marinier : Il est armé ! C'est le petit à Lucien, et il est armé !
+
+== passe [variantes] | Il n'a rien dans les mains. Ils s'écartent.
+66 marinier : Laisse. C'est le fils à la Navette.
+67 mariniere : Va. C'est au bout.
+68 marinier (il enlève son bonnet) : …Bonsoir.
+69 mariniere : Mets-toi à l'abri, t'es trempé.
+70 marinier : Y a du café, au fond.
+
+== megaphone | Au bout du quai, la voix de Durance dans un mégaphone. La pluie la coupe en morceaux.
+71 durance : Zef ! Je te vois ! Range ça, et viens à pied !
+72 durance : C'est pas nous ! T'entends ? C'est pas nous !
+73 durance : Rentre chez toi ! Pas ce soir !
+74 durance (sans le mégaphone) : ZEF ! Y a des gens, ici !
+
+== assez | Elle s'est mise au milieu du quai, les bras écartés.
+75 durance (de toute sa voix, aux siens) : ARRÊTEZ ! Tous ! Laissez-le venir ! Laissez-le voir !
+
+== abri | Au bout, une bâche entre quatre perches. Des chaises en rond. Des bougies dans des pots de confiture. Au milieu, sur deux tréteaux, une barque. Gaston est dedans, bordé jusqu'au menton.
+76 isere (elle ne se lève pas) : C'est la veillée.
+77 loire : On nous l'a rendu ce matin. Ils l'ont gardé onze jours.
+78 zef : …J'ai reçu une photo.
+79 isere : On en a tous reçu une.
+80 isere (elle pose son téléphone sur la table, l'écran vers lui) : Nous, c'était un bleu de travail.
+81 loire : Assieds-toi, ou va-t'en. Mais lâche ça.
+
+== abri_nu | Le même abri. Il est venu à pied, les mains vides.
+82 isere : T'es en retard. Ça a commencé à neuf heures.
+83 loire : On nous l'a rendu ce matin. Ils l'ont gardé onze jours.
+84 zef : …J'ai reçu une photo.
+85 isere (elle pose son téléphone sur la table, l'écran vers lui) : Nous aussi. Nous, c'était un bleu de travail.
+86 loire (elle pousse une chaise du pied) : Assieds-toi.
+
+== compte | Durance est debout. Le mégaphone pend au bout de son bras.
+87 durance : On était quatorze à tenir le quai. Compte.
+
+== noms | Elle ne regarde pas son papier. Elle n'en a pas.
+88 durance : Rémi Chassagne. Vingt-huit ans.
+89 durance : Lucette Tournier. Cinquante et un.
+90 durance : Pascal Reynaud. Quarante-six.
+91 durance : Nadège Colin. Trente-neuf.
+92 durance : Thibaut Perrin. Vingt-quatre.
+93 durance : Angèle Morel. Trente-quatre.
+94 durance : Maurice Dugas. Cinquante-sept.
+95 durance : Yves Montagnon. Soixante.
+96 durance : Sandrine Vuillet. Quarante-quatre.
+97 durance : Bastien Guichard. Trente et un.
+98 durance : Joannès Vial. Soixante-trois.
+99 durance : Loris Fayard. Vingt-six.
+100 durance : Chantal Gerin. Cinquante-cinq.
+101 durance : Émile Ravat. Soixante et onze. Son frère.
+
+== pourquoi | Plus personne ne bouge. La pluie sur la bâche.
+102 durance : Redis-moi pourquoi.
+103 zef : …Pour une photo.
+
+== personne | Il compte. Il recommence. Ils sont tous là, derrière lui, le bonnet à la main.
+104 zef : …Quatorze.
+105 durance : Quatorze. T'as de la chance. T'en as toujours eu.
+106 durance : C'est les autres qui en ont pas.
+107 loire (elle lui met un gobelet dans la main) : Bois. Il l'aimait trop fort.
+
+== bleus | Des gyrophares sur l'eau. Personne ne court. La capitaine descend la rampe à pied, sans parapluie.
+108 jo : Levez-vous, Joseph.
+109 zef : Comment vous saviez ?
+110 jo : Vous êtes toujours en retard. J'avais un peu d'avance.
+111 jo (les menottes ; elle ne serre pas) : …Ça va, là ?
+112 zef : Vous demandez ça à tout le monde ?
+113 jo : Taisez-vous. C'est un conseil.
+114 jo (elle ne le regarde pas) : C'est un conseil de… C'est un conseil.
+115 mouton (il a enlevé sa casquette ; il compte les bougies) : Je mets quoi, capitaine ?
+116 jo : Mettez qu'il pleuvait.
+
+== echec_mort [variantes] | Il est tombé sur un quai où personne ne l'attendait.
+117 isere : Ajoutez une chaise.
+118 durance : …Mais quel con. Mais quel pauvre con.
+
+== echec_fine | La camionnette est arrivée. Elle est restée assise.
+119 fine : Je t'avais demandé de t'arrêter.
+
+== bilan_tous | Procès-verbal, B. Mermet.
+120 basile : Présents : tous. Le secrétaire a posé son stylo.
+
+== bilan_noms | Procès-verbal, B. Mermet.
+121 basile : Le secrétaire ne sait pas écrire ça. Il a mis les noms.

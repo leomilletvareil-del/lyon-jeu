@@ -170,6 +170,17 @@ def teintes_lues():
     for f in (EQ + 'teintes.pkl', RAW + 'eq_photo/teintes_ville.pkl'):
         if os.path.exists(f): T.update(pickle.load(open(f, 'rb')))
     dit(len(T), 'teintes'); return T
+def etalonnes():
+    """immeubles dont la couleur est calée sur la rue : ceux des tuiles `co: 1` de FAÇADES-PHOTO"""
+    import gzip, struct
+    S = set(); n = 0
+    for f in glob.glob(SORTIE + 's_*.pk'):
+        b = open(f, 'rb').read(); q = struct.unpack('<I', b[4:8])[0]; base = (8 + q + 3) & ~3
+        for k, e in json.loads(b[8:8 + q]).items():
+            if k.startswith('t_'):
+                t = json.loads(gzip.decompress(b[base + e[0]:base + e[0] + e[1]])); n += 1
+                if t.get('co'): S.update(m['id'] for m in t['im'])
+    dit(len(S), 'immeubles étalonnés dans', n, 'tuiles'); return S
 def reserve(duree=1e9):
     """façades de chaque immeuble (partie longue), gardées par arrondissement ; reprend où elle s'est arrêtée, code 3 si le temps manque"""
     V = None
@@ -305,7 +316,7 @@ class Forme:
         i, j = s.p(*a), s.p(*b)
         if i != j: s.m.append((i, j))
 def horizon(vite=False):
-    H, S = cartes(); T = teintes_lues(); mon = monuments(); L = []
+    H, S = cartes(); T = teintes_lues(); CO = etalonnes(); mon = monuments(); L = []
     def ajoute(F, st, niv, te, tt, mat, y0, c, dr=0):
         if not F.t or len(F.v) > 255 or len(F.t) > 255 or len(F.m) > 255: return False
         L.append((sect(c), F, st, min(255, niv), te, tt, mat, y0, dr)); return True
@@ -325,7 +336,7 @@ def horizon(vite=False):
                 F.murs(H)
                 if tol < 6 and (len(F.t) + 2 * len(F.m) > droit or len(F.v) > 250): continue
                 st = STYLES.index(b['st']) + (8 if b['culte'] or b['us'] == 'Dépendance' or (b['us'].startswith('Tert') and b['aire'] > 1500 and b['h'] < 9) else 0) + (16 if b['bur'] and b['h'] > 24 else 0)
-                if ajoute(F, st, 0 if st & 8 else b['niv'], b['te'], b['tt'], MAT.index(b['mm']), b['y0'] - 1, b['c'], (1 if b['id'] in mon else 0) | (2 if (T.get(b['id']) or {}).get('co') else 0)): break
+                if ajoute(F, st, 0 if st & 8 else b['niv'], b['te'], b['tt'], MAT.index(b['mm']), b['y0'] - 1, b['c'], (1 if b['id'] in mon else 0) | (2 if b['id'] in CO else 0)): break
         dit('horizon', k, len(L), 'immeubles', sum(len(q[1].t) + 2 * len(q[1].m) for q in L), 'triangles')
     if not vite or not os.path.exists(ville): pose(ville, L)
     couronne(ajoute, H, T); dit('avec la couronne', len(L), sum(len(q[1].t) + 2 * len(q[1].m) for q in L), 'triangles')

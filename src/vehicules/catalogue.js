@@ -5,6 +5,7 @@
 const VIVES = ['#a3171c', '#c7a019', '#0f1012', '#e7e7e4', '#1f3557', '#d9560f', '#3d4a3d', '#5b5f64'], NOIRES = ['#0f1012', '#1c1e22', '#5b5f64', '#1f3557', '#3a1418'], PASSEES = ['#7d8f94', '#a08a63', '#8c2f28', '#c9c4b4', '#4f6b52', '#3b5673', '#b9a26a', '#6b4a35'];
 const MOTOS = ['#0f1012', '#a3171c', '#1f3557', '#e7e7e4', '#5b5f64', '#3d4a3d', '#d9560f', '#c7a019'], VELOS = ['#0f1012', '#3d4a3d', '#38618f', '#a3171c', '#c9c4b4', '#5b5f64', '#1f3557', '#c7a019'];
 const BUS = [{ couleur: '#ecece8', couleur2: '#b0181d', motif: 'toit' }, { couleur: '#ecece8', couleur2: '#b0181d', motif: 'toit' }, { couleur: '#ecece8', couleur2: '#6d7377', motif: 'toit' }, { couleur: '#b0181d', couleur2: '#ecece8', motif: 'toit' }];
+const RAIL = [{ couleur: '#ecece8', couleur2: '#5f666c', motif: 'toit' }], METRO = [{ couleur: '#ecebe6', couleur2: '#c8501a', motif: 'toit' }], FUNI = [{ couleur: '#ecece8', couleur2: '#a3171c', motif: 'toit' }];
 export const MODELES = {
   compacte: { fichier: 'compacte', jouable: true, titre: 'Compacte', usage: 'courant', poids: 5, hasard: { barres: .1, autocollants: .12, coffre_toit: .04 } },
   berline: { fichier: 'berline', jouable: true, titre: 'Berline', usage: 'courant', poids: 3, hasard: { autocollants: .05 } },
@@ -57,6 +58,9 @@ export const MODELES = {
   montgolfiere: { fichier: 'montgolfiere', titre: 'Montgolfière', usage: 'air', teintes: [{ couleur: '#a3171c', couleur2: '#e4dfd0', motif: 'toit' }, { couleur: '#1f3557', couleur2: '#c7a019', motif: 'toit' }, { couleur: '#2f5d3a', couleur2: '#e4dfd0', motif: 'toit' }], physique: 'ballon', jantes: 'aucune' },
   trolleybus: { fichier: 'trolleybus', teintes: BUS, jouable: true, titre: 'Trolleybus articulé', usage: 'ville', physique: 'articule', suite: ['trolleybus_ar'], jantes: 'aucune' },
   trolleybus_ar: { fichier: 'trolleybus_ar', cache: true, titre: 'Trolleybus, seconde caisse', usage: 'suite', jantes: 'aucune' },
+  // matériel roulant : posé sur les voies par rails.js, jamais tiré au sort ni volé
+  tram_tete: { fichier: 'tram_tete', cache: true, titre: 'Tram', usage: 'rail', teintes: RAIL, physique: 'rail', jantes: 'aucune' }, tram_nacelle: { fichier: 'tram_nacelle', cache: true, titre: 'Tram', usage: 'rail', teintes: RAIL, physique: 'rail', jantes: 'aucune' }, tram_bogie: { fichier: 'tram_bogie', cache: true, titre: 'Tram', usage: 'rail', teintes: RAIL, physique: 'rail', jantes: 'aucune' },
+  metro: { fichier: 'metro', cache: true, titre: 'Métro', usage: 'rail', teintes: METRO, physique: 'rail', jantes: 'aucune' }, metro_inter: { fichier: 'metro_inter', cache: true, titre: 'Métro', usage: 'rail', teintes: METRO, physique: 'rail', jantes: 'aucune' }, funiculaire: { fichier: 'funiculaire', cache: true, titre: 'Funiculaire', usage: 'rail', teintes: FUNI, physique: 'rail', jantes: 'aucune' },
 };
 /** jantes interchangeables, par genre de véhicule */
 export const JANTES = { voiture: ['sport', 'multi', 'turbine', 'etoile', 'classique', 'enjoliveur', 'lames', 'aero'], sport: ['sport', 'gt', 'multi', 'lames', 'etoile'], chic: ['batons', 'multi', 'turbine', 'classique'], populaire: ['retro', 'tole', 'enjoliveur'], utilitaire: ['utilitaire', 'tole'], aucune: [] };

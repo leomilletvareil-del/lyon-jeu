@@ -2,12 +2,13 @@
 import * as THREE from 'three';
 import { eclairePar, auDehors } from './dessin.js';
 import { DECORS } from './decors.js';
+import { atelier, dessine, pare, luminaire } from './meubles.js';
 const c3 = (h) => new THREE.Color(h), D = Math.PI / 180;
 /** matière du plan -> [couche de la bibliothèque, teinte sRGB] */
 const M = {
   parquet: ['bois', 0xc79a6b], carrelage: ['plastique', 0xd9d8d2], carreaux: ['marbre', 0xe6e2d8], tomette: ['brique', 0xc87a56], marbre: ['marbre', 0xf2efe8], beton: ['beton', 0xc9c8c4], dalle: ['dalle_granit', 0xd8d2c6], pave: ['pave_vieux', 0xcfc8bc], terre: ['terre', 0xb9a58c], tapis: ['tissu', 0x7a1f28], lino: ['plastique', 0x9fb0b2], ballast: ['gravier', 0x8d877e], tole: ['metal_peint', 0x9aa3a6],
   platre: ['enduit', 0xf1ece1], enduit: ['enduit_vieux', 0xece2cf], boiserie: ['bois', 0x7d5234], brique: ['brique', 0xc98d6c], pierre: ['pierre_doree_assise', 0xe6d6b4], velours: ['tissu', 0x6b1a24], soie: ['tissu', 0x7f9380], casiers: ['metal_peint', 0xb0a58d], noir: ['enduit', 0x26262a], blanc: ['enduit', 0xf6f3ec], poutres: ['enduit', 0xf3ecdd], dalles: ['enduit', 0xf4f4f1], voute: ['enduit_vieux', 0xeee3cf],
-  laiton: ['metal', 0xc9a24a], laiton_: ['metal', 0xb98e46], bois: ['bois', 0xa5764b], tissu: ['tissu', 0xc9bfae], cuir: ['tissu', 0x5a3424], metal: ['metal_peint', 0x7f878b], inox: ['metal', 0xd2d6d8], acier: ['metal', 0xa9adb0], zinc: ['zinc', 0xc9cdce], fonte: ['fonte', 0x3a3b3d], email: ['plastique', 0xf4f4f0], laque: ['plastique', 0x17181b], nappe: ['tissu', 0xe9e2d2], verre: ['plastique', 0x9fb6ba], miroir: ['plastique', 0xb9c6ca], rayon: ['bois', 0x9a7450], caisse: ['bois', 0xb98f5e], affiche: ['tissu', 0xd8c9a0], cible: ['tissu', 0xf0ead8], bas: ['enduit', 0x101012],
+  laiton: ['metal', 0xc9a24a], laiton_: ['metal', 0xb98e46], bois: ['bois', 0xa5764b], tissu: ['tissu', 0xc9bfae], cuir: ['tissu', 0x5a3424], metal: ['metal_peint', 0x7f878b], inox: ['metal', 0xd2d6d8], acier: ['metal', 0xa9adb0], zinc: ['zinc', 0xc9cdce], fonte: ['fonte', 0x3a3b3d], email: ['plastique', 0xf4f4f0], laque: ['plastique', 0x17181b], nappe: ['tissu', 0xe9e2d2], verre: ['plastique', 0x9fb6ba], miroir: ['plastique', 0xb9c6ca], rayon: ['bois', 0x9a7450], caisse: ['bois', 0xb98f5e], affiche: ['tissu', 0xd8c9a0], cible: ['tissu', 0xf0ead8], bas: ['enduit', 0x101012], plastique: ['plastique', 0xd8d8d4],
 };
 const MOBILE = /^(porte_|grille)/;
 const PRODUITS = [0xc8372d, 0xe8a72f, 0x2f6e8a, 0xf2ead8, 0x4f8a4a, 0x7a3e86, 0xe06a3c, 0x23303a, 0xd9c9a4, 0xb8b4a8], HABITS = [0x2b3442, 0x7a2d2a, 0xc9b58f, 0x46594a, 0x1d1d20, 0xb9b6ae, 0x86603c, 0x5a6f8c];
@@ -26,6 +27,8 @@ export function maille(plan, noms, graine = 1) {
     for (let j = 0; j <= nb; j++) for (let i = 0; i <= na; i++) { const u = i / na, v = j / nb; P.push(o[0] + a[0] * u + b[0] * v, o[1] + a[1] * u + b[1] * v, o[2] + a[2] * u + b[2] * v); N.push(n[0] / ln, n[1] / ln, n[2] / ln); U.push(u * la + o[0] * .37 + o[2] * .11, v * lb + o[1] * .29); C.push(col.r, col.g, col.b); A.push(k); }
     for (let j = 0; j < nb; j++) for (let i = 0; i < na; i++) { const p = b0 + j * (na + 1) + i; I.push(p, p + 1, p + na + 2, p, p + na + 2, p + na + 1); }
   };
+  /** sommets libres (meubles) ; code : lampe (-1) ou lueur douce (-2) */
+  const brut = (Q, V, T, J, m, teinte = null, varie = 0, code = null) => { const [couche, tc] = M[m] || M.platre, k = code ?? Math.max(0, noms.indexOf(couche)), b0 = P.length / 3; col.copy(c3(teinte ?? tc)); if (varie) col.multiplyScalar(1 + (r() - .5) * varie); for (let i = 0; i < Q.length; i++) { P.push(...Q[i]); N.push(...V[i]); U.push(...T[i]); C.push(col.r, col.g, col.b); A.push(k); } for (const j of J) I.push(b0 + j); }, AT = atelier(quad, brut, r);
   const boite = (cx, cy, z0, z1, hx, hy, rot, m, pas = .8, teinte = null, varie = 0, dessous = false) => {
     const s = Math.sin(rot), c = Math.cos(rot), q = (u, v, z) => [cx + u * c - v * s, cy + u * s + v * c, z], a = [2 * hx * c, 2 * hx * s, 0], b = [-2 * hy * s, 2 * hy * c, 0], h = [0, 0, z1 - z0], ng = (v) => v.map((x) => -x);
     quad(q(-hx, -hy, z0), a, h, m, pas, teinte, varie); quad(q(hx, hy, z0), ng(a), h, m, pas, teinte, varie); quad(q(hx, -hy, z0), b, h, m, pas, teinte, varie); quad(q(-hx, hy, z0), ng(b), h, m, pas, teinte, varie); quad(q(-hx, -hy, z1), a, b, m, pas, teinte, varie); if (dessous) quad(q(-hx, hy, z0), a, ng(b), m, pas, teinte, varie);
@@ -39,7 +42,7 @@ export function maille(plan, noms, graine = 1) {
   for (const p of plan.plafonds) { quad([p[0], p[3], p[4]], [p[1] - p[0], 0, 0], [0, p[2] - p[3], 0], p[5] || 'blanc', .8); if (p[5] === 'poutres') for (let y = p[2] + .4; y < p[3]; y += .62) boite((p[0] + p[1]) / 2, y, p[4] - .2, p[4], (p[1] - p[0]) / 2, .08, 0, 'bois', 1.2, 0x5a3f28, .3, true); }
   for (const m of plan.murs) { const [x0, y0, x1, y1, b, h, mat] = m; if (mat === 'cache' || mat === 'grille') continue; quad([x1, y1, b], [x0 - x1, y0 - y1, 0], [0, 0, h - b], mat, .6); if (h - b > 2 && !/carrel|tole|casiers|pierre|noir/.test(mat)) { const l = Math.hypot(x1 - x0, y1 - y0), nx = (y0 - y1) / l, ny = (x1 - x0) / l; quad([x1 + nx * .02, y1 + ny * .02, b], [x0 - x1, y0 - y1, 0], [0, 0, .11], 'bois', 1.4, 0xe4ddd0); } }
   for (const b of plan.blocs) {
-    if (b[7] === 'cache') continue; const [x0, x1, y0, y1, z0, z1, rot, mat, nom] = b, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hx = (x1 - x0) / 2, hy = (y1 - y0) / 2, a = (rot || 0) * D, s = Math.sin(a), c = Math.cos(a), h = z1 - z0;
+    if (b[7] === 'cache' || dessine(b, AT, plan)) continue; const [x0, x1, y0, y1, z0, z1, rot, mat, nom] = b, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hx = (x1 - x0) / 2, hy = (y1 - y0) / 2, a = (rot || 0) * D, s = Math.sin(a), c = Math.cos(a), h = z1 - z0;
     const dans = (u, v, zz0, zz1, hu, hv, m, t = null, va = 0) => boite(cx + u * c - v * s, cy + u * s + v * c, zz0, zz1, hu, hv, a, m, 2, t, va);
     if (MOBILE.test(nom || '') && Math.min(hx, hy) < .2) { // porte de fer ou grille : un vantail qui tourne sur ses gonds
       const long = hx >= hy, L = long ? hx : hy, E = Math.max(.02, long ? hy : hx), bx = (u, v, zz0, zz1, hu, hv, m, t) => (long ? dans(u, v, zz0, zz1, hu, hv, m, t) : dans(v, u, zz0, zz1, hv, hu, m, t)), g = /^grille/.test(nom);
@@ -62,12 +65,12 @@ export function maille(plan, noms, graine = 1) {
     bx(n === 2 ? .05 : l / 2 - .16, n === 2 ? .09 : l / 2 - .12, .98, 1.12, .02, .06, 'laiton_', 0xb98e46); if (vit) bx(-l / 2 + .1, l / 2 - .1, .004, .012, -.75, -.1, 'tissu', 0x3a3632);
   }
   // globes au plafond, seulement là où il y a une lampe
-  for (const l of plan.lampes) if (l[6] !== 'nue') dans3(l[0], l[1], l[2] + .06); function dans3(x, y, z) { const b0 = P.length / 3; boite(x, y, z, z + .05, .16, .16, 0, 'email', 2, 0xffffff, 0, true); for (let i = b0; i < P.length / 3; i++) A[i] = -1; }
+  pare(AT, plan); for (const l of plan.lampes) if (l[6] !== 'nue') luminaire(AT, plan, l[0], l[1], l[2]);
   if (plan.decor && DECORS[plan.decor]) { // grand décor : formes libres, et morceaux qui peuvent bouger
     const quatre = (a, b, c, d, m, teinte = null) => { const [couche, tc] = M[m] || M.platre, e = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], f = [d[0] - a[0], d[1] - a[1], d[2] - a[2]]; let n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; const l = Math.hypot(...n) || 1, k = Math.max(0, noms.indexOf(couche)), b0 = P.length / 3, le = Math.hypot(...e), lf = Math.hypot(...f); n = n.map((v) => v / l); col.copy(c3(teinte ?? tc)); for (const [q, u, v] of [[a, 0, 0], [b, le, 0], [c, le, lf], [d, 0, lf]]) { P.push(...q); N.push(...n); U.push(u + a[1] * .7, v + a[2] * .5); C.push(col.r, col.g, col.b); A.push(k); } I.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3); };
     const poutre = (p, q, e, m, teinte) => { const d = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], l = Math.hypot(...d), h = Math.abs(d[2]) > .95 * l ? [1, 0, 0] : [0, 0, 1]; let a = [d[1] * h[2] - d[2] * h[1], d[2] * h[0] - d[0] * h[2], d[0] * h[1] - d[1] * h[0]]; const la = Math.hypot(...a); a = a.map((v) => v / la * e); let b = [a[1] * d[2] - a[2] * d[1], a[2] * d[0] - a[0] * d[2], a[0] * d[1] - a[1] * d[0]]; b = b.map((v) => v / l); const K = (o, s, t) => [o[0] + a[0] * s + b[0] * t, o[1] + a[1] * s + b[1] * t, o[2] + a[2] * s + b[2] * t], S = [[-1, -1], [1, -1], [1, 1], [-1, 1]]; for (let i = 0; i < 4; i++) { const [s, t] = S[i], [u, v] = S[(i + 1) % 4]; quatre(K(p, s, t), K(q, s, t), K(q, u, v), K(p, u, v), m, teinte); } };
     const lueur = (o, a, b, douce = false) => { const b0 = P.length / 3; quad(o, a, b, 'email', 9, 0xffffff); for (let i = b0; i < P.length / 3; i++) A[i] = douce ? -2 : -1; }; // lampe, ou fenêtre éclairée
-    DECORS[plan.decor]({ quad, boite, poutre, quatre, lueur, mobile, r }, plan);
+    DECORS[plan.decor]({ quad, boite, poutre, quatre, lueur, mobile, r, at: AT }, plan);
   }
   return { ...paquet(), mobiles };
 }
@@ -88,9 +91,11 @@ export function cuisson(g, plan, salle, F) {
   } return L;
 }
 /** repère du lieu (x droite, y fond, z haut) -> repère three du groupe (x droite, y haut, -z fond) */
+/** couleur moyenne de chaque matière de la bibliothèque : la teinte voulue est divisée par elle, sinon le bois et la brique sortent deux fois trop sombres et trop rouges */
+let MOY = null; const moyennes = (ctx) => { MOY = (ctx.mat.noms || []).map((n) => ctx.mat.table?.[n]?.moy || [1, 1, 1]); };
 function geometrie(g, L, tri = null) {
-  const n = g.P.length / 3, P = new Float32Array(n * 3), N = new Float32Array(n * 3), geo = new THREE.BufferGeometry(), A = g.A.map((a) => Math.max(0, a)); for (let i = 0; i < n; i++) { if (g.A[i] < 0) g.C[i * 3] = g.C[i * 3 + 1] = g.C[i * 3 + 2] = 1; P[i * 3] = g.P[i * 3]; P[i * 3 + 1] = g.P[i * 3 + 2]; P[i * 3 + 2] = -g.P[i * 3 + 1]; N[i * 3] = g.N[i * 3]; N[i * 3 + 1] = g.N[i * 3 + 2]; N[i * 3 + 2] = -g.N[i * 3 + 1]; }
-  geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(g.U, 2)); geo.setAttribute('color', new THREE.BufferAttribute(g.C, 3)); geo.setAttribute('aMat', new THREE.BufferAttribute(A, 1)); geo.setAttribute('aLum', new THREE.BufferAttribute(L, 3, true)); geo.setIndex(new THREE.BufferAttribute(tri || g.I, 1)); return geo;
+  const n = g.P.length / 3, P = new Float32Array(n * 3), N = new Float32Array(n * 3), geo = new THREE.BufferGeometry(), A = g.A.map((a) => Math.max(0, a)); for (let i = 0; i < n; i++) { if (g.A[i] < 0) g.C[i * 3] = g.C[i * 3 + 1] = g.C[i * 3 + 2] = 1; else if (MOY && !g.normee) { const m = MOY[g.A[i]]; if (m) for (let e = 0; e < 3; e++) g.C[i * 3 + e] = Math.min(5, g.C[i * 3 + e] / Math.max(.06, m[e])); } P[i * 3] = g.P[i * 3]; P[i * 3 + 1] = g.P[i * 3 + 2]; P[i * 3 + 2] = -g.P[i * 3 + 1]; N[i * 3] = g.N[i * 3]; N[i * 3 + 1] = g.N[i * 3 + 2]; N[i * 3 + 2] = -g.N[i * 3 + 1]; }
+  g.normee = true; geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(g.U, 2)); geo.setAttribute('color', new THREE.BufferAttribute(g.C, 3)); geo.setAttribute('aMat', new THREE.BufferAttribute(A, 1)); geo.setAttribute('aLum', new THREE.BufferAttribute(L, 3, true)); geo.setIndex(new THREE.BufferAttribute(tri || g.I, 1)); return geo;
 }
 /** morceau de décor qui tombe d'un bloc : il pivote sur son pied, casse en deux contre la façade d'en face, et s'abat */
 class Pan {
@@ -104,7 +109,7 @@ class Pan {
   }
 }
 /** portail d'un lieu sans immeuble, vu de la rue (l.porte = 'tole' | 'service') */
-export function portail(ctx, quoi) { const g = maille({ H: 3, sols: [], plafonds: [], murs: [], blocs: [], lampes: [], portes: [], decor: 'portail_' + quoi }, ctx.mat.noms, 5), geo = geometrie(g, new Uint8Array(g.P.length)), m = new THREE.Mesh(geo, auDehors(ctx)); m.name = 'portail ' + quoi; m.castShadow = m.receiveShadow = true; return m; }
+export function portail(ctx, quoi) { moyennes(ctx); const g = maille({ H: 3, sols: [], plafonds: [], murs: [], blocs: [], lampes: [], portes: [], decor: 'portail_' + quoi }, ctx.mat.noms, 5), geo = geometrie(g, new Uint8Array(g.P.length)), m = new THREE.Mesh(geo, auDehors(ctx)); m.name = 'portail ' + quoi; m.castShadow = m.receiveShadow = true; return m; }
 /** vantail : pivote sur ses gonds */
 class Battant {
   constructor(m, g, L, mat) { const [x, y] = m.battant; this.pied = new THREE.Group(); this.pied.position.set(x, 0, -y); const a = new THREE.Mesh(geometrie(g, L), mat); a.position.set(-x, 0, y); this.pied.add(a); this.geos = [a.geometry]; this.t = this.but = 0; }
@@ -113,7 +118,7 @@ class Battant {
 }
 /** lumière rangée par tools/interieurs/lumieres.mjs : { meta: { h, n }, l: [octets par morceau] } */
 const range = (lum, G) => { if (!lum || lum.meta.h !== empreinte(G)) return null; return lum.l.map((D, j) => { const n = G[j].P.length / 3, L = new Uint8Array(n * 3); for (let e = 0; e < 3; e++) { let v = 0; for (let i = 0; i < n; i++) L[i * 3 + e] = v = (v + D[e * n + i]) & 255; } return L; }); };
-export function dessinSimple(ctx, plan, salle, F, graine, lum = null) {
+export function dessinSimple(ctx, plan, salle, F, graine, lum = null) { moyennes(ctx);
   const g = maille(plan, ctx.mat.noms, graine), pret = range(lum, [g, ...g.mobiles.map((m) => m.g)]), mat = eclairePar(ctx, 'bibliotheque'), gr = new THREE.Group(), geos = [geometrie(g, pret?.[0] || cuisson(g, plan, salle, F))], me = new THREE.Mesh(geos[0], mat); me.name = 'piece simple'; me.castShadow = false; me.receiveShadow = false; gr.add(me); let tri = g.I.length / 3; const mobiles = new Map();
   for (const [j, m] of g.mobiles.entries()) { const p = new (m.battant ? Battant : Pan)(m, m.g, pret?.[j + 1] || cuisson(m.g, plan, salle, F), mat); mobiles.set(m.nom, p); gr.add(p.pied); geos.push(...p.geos); tri += m.g.I.length / 3; }
   return { groupe: gr, triangles: tri, mobiles, lumiere: pret ? 'rangée' : 'calculée', anime(nom, geste) { const p = mobiles.get(nom); return !p ? null : p.tombe ? (geste === 'tombe' ? p.tombe() : null) : p.va(geste === 'ferme' ? 0 : /arrache|casse/.test(geste) ? 2.5 : 1.75); }, maj: mobiles.size ? (dt, chute) => { for (const [nom, p] of mobiles) if (p.maj(dt)) chute?.(nom, p); } : null, dispose() { for (const q of geos) q.dispose(); } };

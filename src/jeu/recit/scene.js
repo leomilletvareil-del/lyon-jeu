@@ -25,7 +25,7 @@ export class Scene {
   }
   camera(cam, dt) {
     const p = this.plans[this.i], c = p?.camera; if (!c) { if (!this.libre) { this.libre = this.calcule({ cadre: 'large', sur: this.jeu.J }); } this.met(cam, this.libre, 0); return; }
-    if (!this.cadre) { const W = this.jeu.W, abs = (q) => [q[0], W.h(q[0], q[2]) + q[1], q[2]]; this.cadre = c.de ? { de: abs(c.de), a: c.a ? abs(c.a) : null, vers: c.vers ? (Array.isArray(c.vers) ? abs(c.vers) : c.vers) : null, fov: c.fov || 45 } : this.calcule(c); } this.met(cam, this.cadre, lisse(0, 1, this.t / Math.max(1, this.duree || 4)));
+    if (!this.cadre) { const W = this.jeu.W, abs = (q) => [q[0], W.h(q[0], q[2]) + q[1], q[2]]; this.cadre = c.de ? { de: abs(c.de), a: c.a ? abs(c.a) : null, vers: c.vers ? (Array.isArray(c.vers) ? abs(c.vers) : c.vers) : null, fov: c.fov || 45 } : this.calcule(c); } this.met(cam, this.cadre, lisse(0, 1, this.t / Math.max(1, this.lignes?.reduce((t, l) => t + (l.duree || 0), 0) || this.duree || 4)));
   }
   met(cam, q, k) {
     A.set(...q.de); if (q.a) A.lerp(B.set(...q.a), k); const v = q.vers; if (Array.isArray(v)) B.set(...v); else if (v) B.set(v.x, v.y + 1.5, v.z); const t = this.jeu.temps; cam.up.set(0, 1, 0); cam.position.set(A.x + Math.sin(t * 0.7) * 0.008, A.y + Math.sin(t * 0.9 + 1) * 0.008, A.z); cam.lookAt(B); cam.fov = borne(q.fov, 12, 80);

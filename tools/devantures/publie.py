@@ -3,10 +3,11 @@
   commerces.json  tous les commerces de Lyon (carte, téléphone, missions)     vides.json  locaux réellement vides
   python3 tools/devantures/publie.py [I,J …] [--force]     secteurs dont les façades ou le registre ont changé
   python3 tools/devantures/publie.py --veille              recommence toutes les deux minutes (à lancer par nohup setsid … &)"""
-import subprocess
+import subprocess, shutil
 from corrige_tuiles import *
 sys.path.insert(0, R + '/tools/ville'); from paquet import ecrit
 SOR = R + '/public/ville/devantures/'
+PAGES = EQ + 'pages/'                                             # photos mises en forme par la ferme (ferme_pages.py) : h_I_J.json.gz, r_I_J_<p>.webp, b_I_J_<p>.webp
 ROBES = EQ + 'robes/'                                              # mesures sur photo (rues.py) : { 'id/k': [ { u0, u1, dv } ] } + pages d'images
 def pose_j(p, o): t = p + '.tmp'; json.dump(o, open(t, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); os.replace(t, p)
 def lots_origine(T): return {f"{im['id']}/{k}": json.dumps((fa.get('rd') or {}).get('lots')) for t in T.values() for im in t['im'] for k, fa in enumerate(im['f'])}
@@ -17,13 +18,26 @@ def secteur(I, J):
             for k, fa in enumerate(b['f']):
                 rd = fa.get('rd')
                 if rd and json.dumps(rd['lots']) != av[f"{b['id']}/{k}"]: im.setdefault(b['id'], []).append(dict(o=fa['o'], L=fa['L'], y=rd['y'], lots=rd['lots'], k=k))
-    entrees = {}
-    if os.path.exists(f'{ROBES}r_{I}_{J}.pkl'): from habille import habille; entrees = habille(I, J, T, im)
-    os.makedirs(SOR, exist_ok=True); q = f'{SOR}d_{I}_{J}.pk'; ecrit(q + '.tmp', {'lots': (dict(v=1, im=im), 'json.gz'), **entrees}); os.replace(q + '.tmp', q); return bilan, absents, os.path.getsize(q)
+    ph = photographiees(I, J, im); os.makedirs(SOR, exist_ok=True); q = f'{SOR}d_{I}_{J}.pk'; ecrit(q + '.tmp', {'lots': (dict(v=1, im=im), 'json.gz')}); os.replace(q + '.tmp', q); bilan['façades en photo'] = ph; return bilan, absents, os.path.getsize(q)
+def photographiees(I, J, im):
+    """façades relevées sur photo : leurs lots, mesures et morceaux de photo remplacent les lots calculés ; pages copiées à côté"""
+    p, n = f'{PAGES}h_{I}_{J}.json.gz', 0; voulues = set()
+    if os.path.exists(p):
+        H = json.load(gzip.open(p, 'rt'))
+        for b, L in H['im'].items():
+            for fa in L:
+                l = im.setdefault(b, []); k = next((i for i, o in enumerate(l) if o['k'] == fa['k']), None); fa = {c: v for c, v in fa.items() if v not in (None, [])}; n += bool(fa.get('photo')); voulues |= {f"{t}_{I}_{J}_{q['p']}.webp" for q in fa.get('photo', []) for t in 'rb'}
+                if k is None: l.append(fa)
+                else: l[k] = fa
+        for f in voulues:
+            if not os.path.exists(SOR + f) or os.path.getmtime(PAGES + f) > os.path.getmtime(SOR + f): shutil.copyfile(PAGES + f, SOR + f + '.tmp'); os.replace(SOR + f + '.tmp', SOR + f)
+    for f in glob.glob(f'{SOR}[rb]_{I}_{J}_*.webp'):
+        if os.path.basename(f) not in voulues: os.remove(f)
+    return n
 def a_faire(force=False):
     S = []
     for q in sorted(glob.glob(tu.FAC + 's_*.pk')):
-        I, J = map(int, re.match(r'.*s_(-?\d+)_(-?\d+)\.pk$', q).groups()); d = f'{SOR}d_{I}_{J}.pk'; src = [q, EQ + 'registre.pkl', f'{ROBES}r_{I}_{J}.pkl', *[os.path.dirname(os.path.abspath(__file__)) + '/' + f for f in ('compose.py', 'rattache.py', 'corrige_tuiles.py')]]
+        I, J = map(int, re.match(r'.*s_(-?\d+)_(-?\d+)\.pk$', q).groups()); d = f'{SOR}d_{I}_{J}.pk'; src = [q, EQ + 'registre.pkl', f'{PAGES}h_{I}_{J}.json.gz', *[os.path.dirname(os.path.abspath(__file__)) + '/' + f for f in ('compose.py', 'rattache.py', 'corrige_tuiles.py')]]
         if force or not os.path.exists(d) or os.path.getmtime(d) < max(os.path.getmtime(s) for s in src if os.path.exists(s)): S.append((I, J))
     return sorted(S, key=lambda s: math.hypot(s[0] - 2.1, s[1] - 3.4))
 FAM = [('r', 'restaurant fast_food food_court'), ('c', 'cafe bar pub biergarten coffee tea nightclub lounge hookah_lounge'), ('g', 'bakery pastry chocolate confectionery ice_cream'), ('a', 'deli cheese butcher seafood convenience supermarket grocery greengrocer marketplace farm food alcohol wine beverages organic spices frozen_food health_food pasta dairy'), ('l', 'books newsagent art antiques stationery frame collector library camera photo photo_studio'), ('k', 'theatre cinema museum arts_centre music musical_instrument'), ('p', 'pharmacy optician post_office bank bureau_de_change'), ('h', 'hotel hostel'), ('f', 'florist'), ('v', 'clothes shoes jewelry leather watches fashion_accessories bag perfumery cosmetics boutique tailor second_hand sports outdoor')]

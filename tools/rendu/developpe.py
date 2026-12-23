@@ -15,7 +15,7 @@ def local(c, force, pivot=.30):
 def developpe(c, g, ex, cle=None, auto=.62, bornes=(.72, 1.9), loc=0., pivot=.30):
     k = np.clip((g['cle'] / max(ex, 1e-4)) ** auto, *bornes); c = np.maximum(c, 0) * k; c = local(c, loc, pivot); c = c * g['expo'] * np.array(g['bal'], np.float32) * 1.12
     c = c @ R1.T @ E_.T; c = np.clip((np.log2(np.maximum(c, 1e-10)) + 12.47393) / 16.5, 0, 1); x2 = c * c; x4 = x2 * x2; c = 15.5 * x4 * x2 - 40.14 * x4 * c + 31.96 * x4 - 6.868 * x2 * c + .4298 * x2 + .1191 * c - .00232
-    c = np.maximum(c, 0) * g['blanc']; l = np.maximum(c @ L, 1e-4)[..., None]; P = .42; p = g['contraste']; f = lambda v: np.where(v < P, P * (np.maximum(v, 0) / P) ** p, 1 - (1 - P) * np.maximum((1 - v) / (1 - P), 0) ** p)
+    c = np.maximum(c, 0) * g['blanc']; l = np.maximum(c @ L, 1e-4)[..., None]; P = g.get('pivotc', .42); p = g['contraste']; pp = g.get('pied') or p; f = lambda v: np.where(v < P, P * (np.maximum(v, 0) / P) ** pp, 1 - (1 - P) * np.maximum((1 - v) / (1 - P), 0) ** p)  # pied : exposant des ombres, contraste : celui des clairs
     c = c * (f(l) / l) * .65 + f(c) * .35; l = (c @ L)[..., None]; c = np.maximum(l + (c - l) * g['sat'] * 1.06, 0); t = np.clip((l - .12) / .6, 0, 1); t = t * t * (3 - 2 * t); c = c * (np.array(g['ombres'], np.float32) * (1 - t) + np.array(g['hautes'], np.float32) * t)
     c = np.clip(c, 0, 1.2) @ S1.T; c = np.clip(np.maximum(c, 0) ** 2.2 @ R2.T, 0, 1); return np.where(c < .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055)
 if __name__ == '__main__':

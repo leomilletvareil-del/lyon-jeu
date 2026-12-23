@@ -83,8 +83,31 @@
 60 gaston (hoche la tête, longtemps) : Le fleuve prend, le fleuve rend.
 61 gaston : Traîne pas trop quand même.
 
+== fourgon [route] | Le quai, vers le sud. Dans le rétroviseur, un fourgon blanc d'artisan, une échelle sur le toit, les phares éteints.
+89 lucien (l'œil au rétroviseur) : Un façadier. À dix heures moins le quart du soir.
+90 lucien : On dit : si on te suit, invite. Mais eux, j'ai pas assez d'assiettes.
+
+== fourgon_choc [variantes] | Le fourgon touche l'arrière de la voiture.
+91 lucien : Il a touché Colette.
+92 lucien : Qu'il laisse sa carte, au moins.
+93 lucien : Il a tout le quai, et c'est moi qu'il veut.
+
+== fourgon_rue [variantes] | Il faut quitter le quai.
+94 lucien : Les petites rues. Un fourgon, ça n'aime pas les petites rues.
+95 lucien : Tourne, Colette. N'importe où, mais tourne.
+
+== fourgon_seme | Plus personne dans le rétroviseur. Il remet son clignotant.
+96 lucien : Voilà. Il a dû trouver son mur.
+97 lucien (un temps) : Avec ça, on va être à l'heure. Edmond va s'inquiéter.
+
+== fourgon_sac [variantes] | Deux hommes en blanc ont ouvert la portière.
+98 lucien : Messieurs. C'est lourd, hein ?
+99 lucien : Trente ans que je le porte. Fallait demander.
+
 == edmond | Place Antonin-Gourju. Edmond, sous un parapluie, en tient un second, réparé, qu'il lui tend.
-62 edmond (incline la tête) : Monsieur. Madame s'inquiéterait de votre toux.
+100 edmond (regarde l'aile de la voiture, puis sa montre) : Monsieur est à l'heure.
+101 lucien : On m'a raccompagné.
+62 edmond (incline la tête) : Madame s'inquiéterait de votre toux.
 63 lucien : Elle l'entend d'Ainay ?
 64 edmond : Madame entend ce qu'elle veut. C'est un don.
 65 lucien (prend l'enveloppe) : Elle est tiède.

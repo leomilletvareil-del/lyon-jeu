@@ -8,7 +8,7 @@ D=$(python3 -c "import json; print(json.load(open('package.json'))['repository']
 exec 8>/tmp/lyon-ferme-git
 essaie() { for e in 1 2 3 4 5 6; do flock 8; "$@" 2>/tmp/ferme-git-$$ && { flock -u 8; return 0; }; flock -u 8; sleep $((e*5)); done; cat /tmp/ferme-git-$$ | tail -3; return 1; }   # deux échanges git à la fois au plus vers le dépôt
 I=$(mktemp -u /tmp/ferme-idx-XXXX); export GIT_INDEX_FILE=$I; cp .git/index $I 2>/dev/null || git read-tree HEAD; git add -A . 2>/dev/null || true; git add -f -- public/ville public/assets; git ls-files | grep -E '\.(tmp|t|neuf)$|~$' | xargs -r git rm -q --cached; B=$(echo "$LOTS" | git hash-object -w --stdin); git update-index --add --cacheinfo 100644,$B,tools/ferme/commande.json
-T=$(git write-tree); C=$(git -c user.name=Claude -c user.email=noreply@anthropic.com commit-tree $T -p HEAD -m "images : $NOM"); rm -f $I; unset GIT_INDEX_FILE
+T=$(git write-tree); C=$(git -c user.name=Claude -c user.email=noreply@anthropic.com commit-tree $T -p HEAD -m "images : $NOM"); rm -f $I; unset GIT_INDEX_FILE; case "$1" in controle*) git update-ref "refs/candidats/$NOM" $C;; esac   # état contrôlé : publiable tel quel par tools/publication/candidat.sh
 essaie git push -q origin "$C:refs/heads/images/$NOM"; echo "$(date +%H:%M:%S) envoyé : $NOM"
 for k in $(seq 1 240); do sleep 8; if gh api "repos/$D/git/ref/heads/resultats/$NOM" >/dev/null 2>&1; then
   essaie git fetch -q origin "+refs/heads/resultats/$NOM:refs/ferme/$NOM"; mkdir -p "$SORTIE"; git archive "refs/ferme/$NOM" | tar -x -C "$SORTIE"; echo "$(date +%H:%M:%S) reçu dans $SORTIE : $(git ls-tree --name-only refs/ferme/$NOM | tr '\n' ' ')"; git update-ref -d "refs/ferme/$NOM"; exit 0; fi; done

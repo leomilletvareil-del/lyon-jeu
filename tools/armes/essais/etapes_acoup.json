@@ -1,0 +1,58 @@
+[
+ {
+  "nom": "outil",
+  "js": "const j = __game.jeu, S = j.armes, r = j.R.renderer, gl = r.getContext(); j.loi.muet = true; j.cycle = false; await j.tp(276, -470, 3.12, { pied: true }); __game.avance(1); window.__mes = async (nom, f, n = 5) => { const p0 = r.info.programs.length, noms = new Set(r.info.programs.map((p) => p.cacheKey)); await f?.(); const L = []; for (let i = 0; i < n; i++) { const t = performance.now(); __game.avance(1 / 30); const t1 = performance.now(); __game.dessine(); gl.finish(); const px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); L.push([Math.round(t1 - t), Math.round(performance.now() - t1)]); await new Promise((ok) => setTimeout(ok, 0)); } const neufs = r.info.programs.filter((p) => !noms.has(p.cacheKey)).map((p) => p.name || p.type); return `${nom} : programmes +${r.info.programs.length - p0} ${neufs.join(',')} ; images [calcul, dessin] ms ${L.map((x) => x.join('+')).join(' ')}`; }; return [S.courante, !!S.arsenal, !!S.echantillon, r.info.programs.length]"
+ },
+ {
+  "nom": "repos",
+  "js": "return await __mes('sans arme', null, 4)"
+ },
+ {
+  "nom": "arme",
+  "js": "const S = __game.jeu.armes; return await __mes('pistolet en main', async () => { S.donne('pistolet', { munitions: 60, prend: true }); for (let i = 0; i < 60 && !S.vue; i++) await new Promise((r) => setTimeout(r, 30)); })"
+ },
+ {
+  "nom": "vise",
+  "js": "return await __mes('en joue', () => __game.En.appuie('viser', true))"
+ },
+ {
+  "nom": "tir",
+  "js": "return await __mes('premier tir', () => { __game.En.appuie('tirer', true); setTimeout(() => __game.En.appuie('tirer', false), 1); })"
+ },
+ {
+  "nom": "tir2",
+  "js": "return await __mes('deuxième tir', () => { __game.En.appuie('tirer', true); setTimeout(() => __game.En.appuie('tirer', false), 1); })"
+ },
+ {
+  "nom": "fusil",
+  "js": "const S = __game.jeu.armes; return await __mes('fusil en main', async () => { S.donne('assaut', { munitions: 60, prend: true }); for (let i = 0; i < 60 && (!S.vue || S.vue.cle !== 'assaut'); i++) await new Promise((r) => setTimeout(r, 30)); })"
+ },
+ {
+  "nom": "mur",
+  "js": "const j = __game.jeu, S = j.armes, m = j.W.rayon({ x: j.J.x, y: 1.5, z: j.J.z }, { x: 1, y: 0, z: 0 }, 40, {}); return m ? await __mes('impacts sur un mur', () => { for (let i = 0; i < 5; i++) S.feu(S.etat.a, { x: m.x - 4, y: m.y, z: m.z }, { x: 1, y: 0, z: 0 }, 0.05, { silence: true }); }) : 'pas de mur'"
+ },
+ {
+  "nom": "corps",
+  "js": "const j = __game.jeu, a = j.acteurs.cree({ x: j.J.x, z: j.J.z - 6, cap: 0, camp: 'clan', arme: 'pistolet', avatar: 'homme' }); window.__a = a; return await __mes('un ennemi armé apparaît', null)"
+ },
+ {
+  "nom": "touche",
+  "js": "const j = __game.jeu, S = j.armes, a = __a; return await __mes('il est touché', () => S.feu(S.etat.a, { x: a.x, y: a.y + 1.3, z: a.z + 4 }, { x: 0, y: 0, z: -1 }, 0.001, { de: j.J.entite, silence: true }))"
+ },
+ {
+  "nom": "mort",
+  "js": "const j = __game.jeu, S = j.armes, a = __a; return await __mes('il meurt', () => { for (let i = 0; i < 5; i++) S.feu(S.etat.a, { x: a.x, y: a.y + 1.3, z: a.z + 4 }, { x: 0, y: 0, z: -1 }, 0.001, { de: j.J.entite, silence: true }); }, 8)"
+ },
+ {
+  "nom": "explosion",
+  "js": "const j = __game.jeu; return await __mes('explosion', () => j.bus.emet('explosion', { x: j.J.x, y: j.J.y + 0.2, z: j.J.z - 16, rayon: 7, force: 1.2, de: null }), 8)"
+ },
+ {
+  "nom": "vitre",
+  "js": "const j = __game.jeu, S = j.armes, v = (j.M.boutiques?.vitres?.(j.J.x, j.J.y + 1.4, j.J.z, 60) || []).find((v) => !v.brisee && v.L > 1.2); return v ? await __mes('vitrine', () => { S.vitres.touche({ ...v, ny: 0, objet: v }, 9); }) : 'pas de vitre'"
+ },
+ {
+  "nom": "mesure",
+  "js": "const m = __game.jeu.mesure; return m && m.max ? JSON.stringify(m.max) : ''"
+ }
+]

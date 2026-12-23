@@ -31,6 +31,7 @@ if __name__ == '__main__':
     copie(R + 'loin.pk', PUB + 'loin.pk'); E = {}
     for I, J in C + [s for s in P if s not in C]:
         f = R + f'pk/r_{I}_{J}.pk'; g = PUB + f'r_{I}_{J}.pk'; b = open(f, 'rb').read()
-        if not (os.path.exists(g) and open(g, 'rb').read() == b): copie(f, g)
-        q = paquet.lit(f)['meta']; E[f'{I}_{J}'] = dict(version=q['version'], source={1: 'modele2018', 2: 'laser2018', 3: 'laser2023'}.get(q['source'], '?'), eaux=q.get('eaux', []))
-    ecrit_json(PUB + 'etat.json', dict(secteurs=E, note='version 1 : modèle 2018 calé sur les points levés ; version 2 : laser 2023, définitif')); print(len(E), 'secteurs publiés,', sum(os.path.getsize(PUB + f) for f in os.listdir(PUB)) // 1024, 'Ko'); subprocess.run([sys.executable, RAC + '/tools/index_ville.py'])
+        fige = I < 4 and (I, J) in C                                       # les 24 secteurs pleins du centre appartiennent à RUES (tk_relief.py) : jamais réécrits
+        if not (os.path.exists(g) and (fige or open(g, 'rb').read() == b)): copie(f, g)
+        q = paquet.lit(g)['meta']; E[f'{I}_{J}'] = dict(version=q['version'], source={1: 'modele2018', 2: 'laser2018', 3: 'laser2023'}.get(q['source'], '?'), eaux=q.get('eaux', []))
+    ecrit_json(PUB + 'etat.json', dict(secteurs=E, note='version 1 : modèle 2018 calé sur les points levés ; version 2 : laser 2023 et 2018, points levés, définitif ; centre (version 1) : relief de RUES')); print(len(E), 'secteurs publiés,', sum(os.path.getsize(PUB + f) for f in os.listdir(PUB)) // 1024, 'Ko'); subprocess.run([sys.executable, RAC + '/tools/index_ville.py'])

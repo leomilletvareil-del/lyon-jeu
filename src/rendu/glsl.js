@@ -169,7 +169,7 @@ uniform vec3 lySoleilC, lyCielC, lySolC; // éclairement du soleil, du ciel, lum
 vec3 lyArtificiel( vec3 p, vec3 n ) { vec3 e = vec3( 0. ); int G = int( lyGrille.w );
   if ( G > 0 ) { ivec2 cs = ivec2( floor( ( p.xz - lyGrille.xy ) * lyGrille.z ) ); if ( cs.x >= 0 && cs.y >= 0 && cs.x < G && cs.y < G ) { int k0 = ( cs.y * G + cs.x ) * 2;
     for ( int k = 0; k < LY_LAMPES; k ++ ) { vec4 bl = lyLit( k0 + k / 4 ); int id = int( bl[ k & 3 ] ); if ( id < 0 ) break; vec4 a = lyLit( id ), b = lyLit( id + 1 ), c = lyLit( id + 2 ); vec3 d = a.xyz - p; float d2 = dot( d, d ), q = d2 * a.w; if ( q >= 1. ) continue;
-      vec3 l = d * inversesqrt( max( d2, 1e-4 ) ); float f = 1. - q * q, sp = clamp( ( dot( - l, c.xyz ) - c.w ) * b.w, 0., 1. ); e += b.rgb * ( f * f * sp * sp / ( d2 + .35 ) * max( dot( n, l ), 0. ) ); } } }
+      vec3 l = d * inversesqrt( max( d2, 1e-4 ) ); float f = 1. - q * q, sp = clamp( ( dot( - l, c.xyz ) - c.w ) * b.w, 0., 1. ); e += b.rgb * ( f * f * sp * sp / ( d2 + min( 7., .016 / a.w ) ) * max( dot( n, l ), 0. ) ); } } }
   for ( int k = 0; k < LY_ECLAIRS; k ++ ) { if ( k >= lyEclN ) break; vec4 a = lyEclA[ k ]; vec3 d = a.xyz - p; float d2 = dot( d, d ), q = d2 * a.w; if ( q >= 1. ) continue; vec3 l = d * inversesqrt( max( d2, 1e-4 ) ); float f = 1. - q * q, sp = clamp( ( dot( - l, lyEclC[ k ].xyz ) - lyEclC[ k ].w ) * lyEclB[ k ].w, 0., 1. ); e += lyEclB[ k ].rgb * ( f * f * sp * sp / ( d2 + .20 ) * max( dot( n, l ), 0. ) ); }
   return e; }
 vec3 lyEclaire( vec3 p, vec3 n, float s, float v ) {
@@ -201,11 +201,11 @@ float lyAo( vec3 p ) {
     float z = abs( t.y - h.w ) / h.w, a = ( o.x == 1 ? f.x : 1. - f.x ) * ( o.y == 1 ? f.y : 1. - f.y ) * exp( - z * z * 900. ); s += t.x * a; w += a; }
   float k = min( 1., w * 6. ); s = s / max( w, 1e-4 ); return k > .99 ? s : mix( lyAoPres( q, h.w ), s, k );
 }
-#ifdef LY_ULTRA
+#ifdef LY_CONTACT
 /** ombre de contact : quelques pas vers le soleil dans la profondeur de l'image d'avant ; rattrape les petits reliefs que les cascades lointaines ne voient plus */
 float lyContact( vec3 p, vec3 n ) {
   if ( lyAoP.z < .5 ) return 1.; float d = distance( cameraPosition, p ), portee = clamp( d * .03, .10, 1.5 ), j = lyIgn( gl_FragCoord.xy + 3. ); vec3 o = p + n * ( .005 + d * .0010 ); if ( d > 160. ) return 1.;
-  for ( int i = 0; i < 10; i ++ ) { float t = ( float( i ) + j ) / 10.; vec4 h = lyVPav * vec4( o + lySoleilDir * ( portee * t ), 1. ); vec2 u = h.xy / h.w * .5 + .5; if ( u.x < 0. || u.y < 0. || u.x > 1. || u.y > 1. ) break; float e = h.w - textureLod( lyAoT, u, 0. ).y; if ( e > .003 * h.w + .008 && e < .12 + portee * .5 ) return mix( .0, 1., t * t ) * smoothstep( 160., 110., d ) + smoothstep( 110., 160., d ); }
+  for ( int i = 0; i < LY_CONTACT; i ++ ) { float t = ( float( i ) + j ) / float( LY_CONTACT ); vec4 h = lyVPav * vec4( o + lySoleilDir * ( portee * t ), 1. ); vec2 u = h.xy / h.w * .5 + .5; if ( u.x < 0. || u.y < 0. || u.x > 1. || u.y > 1. ) break; float e = h.w - textureLod( lyAoT, u, 0. ).y; if ( e > .003 * h.w + .008 && e < .12 + portee * .5 ) return mix( .0, 1., t * t ) * smoothstep( 160., 110., d ) + smoothstep( 110., 160., d ); }
   return 1.;
 }
 #endif

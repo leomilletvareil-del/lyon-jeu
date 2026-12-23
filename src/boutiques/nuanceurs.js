@@ -1,10 +1,15 @@
 // Trois matériaux pour tous les rez-de-chaussée : OPAQUE (bibliothèque commune + nos images), VITRINE (glace et pièce en relief), LETTRES (signes, décalcomanies, lueurs).
 import * as THREE from 'three';
 import { CODE, DECO, ETATS, FILM, T } from './maille.js';
-import { CASES } from './photos.js';
+import { tables } from './photos.js';
 const V_PARS = /* glsl */`
 attribute vec2 aUv; attribute vec4 aCol; attribute vec4 aInf; uniform float uNuit; uniform highp sampler2D uEtat; flat varying vec2 vEt;
 varying vec2 vUvm; varying vec4 vCo; flat varying vec4 vInf; flat varying float vAv; varying float vHs; varying vec3 vMo; varying vec3 vNo;
+#ifdef B_NUIT
+uniform vec4 uZa[3], uZb[3];
+/** case de l'atlas des photos et position dans la case -> coordonnées de texture */
+vec2 caseUv(float c, vec2 t) { vec4 a = uZa[0], b = uZb[0]; if (c >= 1000.) { a = uZa[2]; b = uZb[2]; } else if (c >= uZa[1].x) { a = uZa[1]; b = uZb[1]; } float k = c - a.x; return vec2(mod(k, a.y), floor(k / a.y)) * b.xy + vec2(0., a.z) + (b.zw + t * (1. - 2. * b.zw)) * b.xy; }
+#endif
 `;
 const V_CORPS = /* glsl */`
 vUvm = aUv; vCo = vec4(pow(aCol.rgb, vec3(2.2)), aCol.a); vInf = aInf; vHs = aInf.y * .02; vAv = mod(floor(aCol.a * 255. + .5), 2.);
@@ -14,10 +19,11 @@ vEt = vec2(1., 0.);
   if (abs(aInf.z - ${CODE.NUIT}.) < .5) { float o = texelFetch(uEtat, ivec2(int(aInf.w + .5), int(getIndirectIndex(gl_DrawID))), 0).r; transformed.y += aInf.y * .02 * o; if (o > .985) transformed = vec3(0.); vHs = 9.; } // rideau : il s'enroule vers le haut quand la boutique ouvre
   #endif
   #ifdef B_NUIT
-  if (abs(aInf.z - ${CODE.PHOTO}.) < .5) { float c = floor(texelFetch(uEtat, ivec2(int(aInf.w + .5), int(getIndirectIndex(gl_DrawID))), 0).b * 255. + .5) - 1.; vEt.x = c; if (c >= 0.) vUvm = (vec2(mod(c, ${CASES.nx}.), floor(c / ${CASES.nx}.)) + vec2(.004, .02) + aUv * vec2(.992, .96)) / vec2(${CASES.nx}., ${CASES.ny}.); }
+  if (abs(aInf.z - ${CODE.PHOTO}.) < .5) { vec4 e = texelFetch(uEtat, ivec2(int(aInf.w + .5), int(getIndirectIndex(gl_DrawID))), 0); float c = floor(e.b * 255. + .5) - 1.; vEt = vec2(c, e.g); if (c >= 0.) vUvm = caseUv(1000. + c, aUv); }
+  if (abs(aInf.z - ${CODE.ROBE}.) < .5) { int li = int(getIndirectIndex(gl_DrawID)); float c = floor(texelFetch(uEtat, ivec2(int(aInf.w + .5), li), 0).a * 255. + .5) - 1.; vEt.x = c; vEt.y = aInf.x < 31.5 ? texelFetch(uEtat, ivec2(int(aInf.x + .5), li), 0).g : 0.; if (c >= 0.) vUvm = caseUv(c, aUv); vInf.x = float(ENDUIT); }
   #endif
   #ifdef B_LETTRE
-  if (aInf.y > .5 && texelFetch(uEtat, ivec2(int(aInf.y - .5), int(getIndirectIndex(gl_DrawID))), 0).b > .001) transformed = vec3(0.); // la photo du bandeau porte déjà le nom
+  if (aInf.y > .5) { vec4 e = texelFetch(uEtat, ivec2(int(aInf.y - .5), ${ETATS.haut} + int(getIndirectIndex(gl_DrawID))), 0); if (abs(aInf.x - ${T.LUEUR}.) < .5) vEt.x = e.a; else if (e.b > .001) transformed = vec3(0.); } // lueur : lampes de la boutique ; nom : la photo du bandeau le porte déjà
   #endif
   #ifdef B_VITRE
   vEt = texelFetch(uEtat, ivec2(int(aInf.y * .5 + .01), ${ETATS.banc} + int(getIndirectIndex(gl_DrawID))), 0).rg; vInf.y = mod(aInf.y, 2.);
@@ -40,10 +46,10 @@ float hb(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.3
 `;
 const sommet = (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + V_PARS).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + V_CORPS).replace('#include <project_vertex>', '#include <project_vertex>\n' + V_MONDE); };
 export function materiaux(ctx, R) {
-  const u = { uNuit: { value: 0 }, uT: { value: 0 }, uMouille: { value: 0 }, uPie: { value: R.pieces }, uFon: { value: R.fonds }, uPan: { value: R.panneaux }, uDeco: { value: R.deco }, uLet: { value: R.lettres }, uLetM: { value: new THREE.Vector4(R.meta.w, R.meta.h, R.meta.marge, R.meta.cap) }, uLibA: { value: null }, uLibB: { value: null }, uEtat: { value: R.etats }, uEns: { value: R.photos || null }, uTab: { value: R.table }, uMoy: { value: R.moyennes }, uJour: { value: .5 }, uRue: { value: new THREE.Vector4(.34, .31, .27, 10) }, uSol: { value: new THREE.Vector3(0, 1, 0) } };
+  const u = { uNuit: { value: 0 }, uT: { value: 0 }, uMouille: { value: 0 }, uPie: { value: R.pieces }, uFon: { value: R.fonds }, uPan: { value: R.panneaux }, uDeco: { value: R.deco }, uLet: { value: R.lettres }, uLetM: { value: new THREE.Vector4(R.meta.w, R.meta.h, R.meta.marge, R.meta.cap) }, uLibA: { value: null }, uLibB: { value: null }, uEtat: { value: R.etats }, uEns: { value: R.photos || null }, uTab: { value: R.table }, uMoy: { value: R.moyennes }, uJour: { value: .5 }, uRue: { value: new THREE.Vector4(.34, .31, .27, 10) }, uZa: { value: tables(ctx.niveau).A }, uZb: { value: tables(ctx.niveau).B }, uSol: { value: new THREE.Vector3(0, 1, 0) } };
   const bib = ctx.mat.textures; u.uLibA = bib?.A || u.uLibA; u.uLibB = bib?.B || u.uLibB; const NB = R.table.length, simple = ctx.niveau === 'legere';
   // ----- OPAQUE
-  const opaque = new THREE.MeshStandardMaterial({ name: 'boutiques_opaque', roughness: 1, metalness: 0 }); opaque.defines = { ...opaque.defines, B_NUIT: 1, ...(bib ? { B_LIB: 1 } : {}) };
+  const opaque = new THREE.MeshStandardMaterial({ name: 'boutiques_opaque', roughness: 1, metalness: 0 }); opaque.defines = { ...opaque.defines, B_NUIT: 1, ENDUIT: Math.max(0, (ctx.mat.noms || []).indexOf('enduit')), ...(bib ? { B_LIB: 1 } : {}) };
   opaque.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u); sommet(s);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + F_PARS + /* glsl */`
@@ -63,7 +69,9 @@ mat3 bRep(vec3 p, vec3 n, vec2 uv) { vec3 a = dFdx(p), b = dFdy(p); vec2 s = dFd
     float m = max(re, .2), y = vUvm.y / m, r = floor(y), L = m * 2.35, x = vUvm.x / L + .5 * mod(r, 2.) + .13 * r; vec2 d = vec2(abs(fract(x) - .5) * L, abs(fract(y) - .5) * m), e = vec2(L, m) * .5 - d, w = max(fwidth(vUvm), vec2(1e-4)); // e = distance au joint
     vec2 c = clamp((vec2(.010, .013) - e) / w + .5, 0., 1.) * min(vec2(1.), vec2(.020, .026) / w); float g = max(c.x * .75, c.y); base *= 1. - .30 * g; bOcc *= 1. - .28 * g; base *= .965 + .07 * hb(vec2(floor(x) * 3.1, r * 7.7));
     vec2 b = smoothstep(vec2(.034), vec2(.012), e) * (1. - c) * smoothstep(.030, .006, w.yy); bNor = normalize(vec3(bNor.xy + vec2(sign(fract(x) - .5), sign(fract(y) - .5)) * b * .85, bNor.z)); }
-  if (cd == ${CODE.PHOTO} && vEt.x > -.5) { base = texture2D(uEns, vUvm).rgb; bRug = .55; bMet = 0.; bNor = vec3(0., 0., 1.); bEmi = base * .55 * uNuit * step(.5, vEt.y + 1.); }
+  if (cd == ${CODE.PHOTO} && vEt.x > -.5) { base = texture2D(uEns, vUvm).rgb; bRug = .55; bMet = 0.; bNor = vec3(0., 0., 1.); bEmi = base * .55 * uNuit * vEt.y; }
+  if (cd == ${CODE.ROBE} && vEt.x > -.5) { // devanture entière en vraie photo ; vitrage non percé = verre sombre ; la nuit, le bandeau est éclairé quand la boutique l'est
+    vec4 t = texture2D(uEns, vUvm); float v = smoothstep(.62, .38, t.a); base = mix(t.rgb, vec3(.014, .016, .018), v); bRug = mix(.72, .07, v); bMet = 0.; bNor = vec3(0., 0., 1.); bEmi = t.rgb * vEt.y * uNuit * .5 * (1. - v); }
   if (cd == 0 || cd == ${CODE.NUIT} || cd == ${CODE.REFEND}) { // usure : bas des murs sali, voile de poussière
     #ifdef B_LIB
     float g = textureGrad(uLibA, vec3(vMo.xz * .11 + vMo.y * .07, 4.), dx * .1, dy * .1).g / uMoy[4].g, g2 = textureGrad(uLibA, vec3(vUvm * .37 + .2, 5.), dx * .4, dy * .4).g / uMoy[5].g;
@@ -95,38 +103,31 @@ mat3 bRep(vec3 p, vec3 n, vec2 uv) { vec3 a = dFdx(p), b = dFdy(p); vec2 s = dFd
     Object.assign(s.uniforms, u); sommet(s);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + F_PARS + /* glsl */`
 uniform sampler2DArray uPie, uFon; uniform highp sampler2D uPan; uniform float uJour; uniform vec4 uRue; uniform vec3 uSol; uniform float uMouille; vec3 pEmi = vec3(0.); vec3 pN = vec3(0., 0., 1.), pRd = vec3(0.); float pOp = 0., pNu = 0.; vec3 pDif = vec3(0.);
-#define PROF 2.72
 #ifdef SIMPLE
 #define NUITF .45
 #else
 #define NUITF 1.
 #endif
 vec2 proj(vec3 p) { float k = 5. / (5. + p.z); return vec2(.5 + p.x * .2 * k, .5 - (p.y - 1.6015) / 3.203 * k); }
-/** pièce en deux calques : les objets proches de la glace, avec leur profondeur, qu'on traverse à petits pas ; derrière, le fond sans eux, plaqué sur les murs, le sol et le plafond.
-    Rien n'est deviné : pas de traînées, pas de morceaux répétés, même en dix pas. Rend la couleur, et la profondeur touchée (m). */
+/** pièce en deux calques : devant, les objets proches de la glace, chacun rattaché à un plan (de face, horizontal ou de côté) que le rayon coupe exactement ; derrière, le fond sans eux, plaqué sur les murs, le sol et le plafond.
+    Aucun pas à pas : ni hachures ni images doubles, quel que soit l'angle. Au loin, un seul plan moyen. Rend la couleur, et la profondeur touchée (m). */
 vec4 lisPiece(vec3 p0, vec3 r, float c, float lod0, bool envers) {
-  int ic = int(c + .5); r /= max(r.z, 1e-3); r.xy /= sqrt(1. + dot(r.xy, r.xy) / 3.4); /* en vue rasante, la profondeur se tasse au lieu de se briser */ float fo = texelFetch(uPan, ivec2(6, ic), 0).x, zm = fo; if (abs(r.x) > 1e-3) zm = min(zm, (2.5 - sign(r.x) * p0.x) / abs(r.x)); if (abs(r.y) > 1e-3) zm = min(zm, (r.y > 0. ? 3.2 - p0.y : p0.y) / abs(r.y)); zm = clamp(zm, .02, fo);
-  #ifdef SIMPLE
-  const int N = 14;
-  #else
-  const int N = 24;
-  #endif
-  float zf = min(2.7, zm), z0 = 0., e0 = -PROF, ld = min(lod0, 1.); vec4 h = vec4(0., 0., 0., -1.);
-  for (int i = 1; i <= N; i++) {
-    float t = float(i) / float(N), z = zf * t * (.5 + .5 * t), pas = z - z0; vec2 q = proj(p0 + r * z);
-    if (abs(q.x - .5) < .498 && abs(q.y - .5) < .498) {
-      float e = z - textureLod(uPie, vec3(q, c), ld).a * PROF;
-      if (e >= 0. && e < pas + .07) { // le rayon vient peut-être de toucher un objet : on resserre, puis on vérifie sa silhouette ; un saut de profondeur au point trouvé = il passe derrière
-        float a = z0, b = z, da = z0 - e0, db = z - e; for (int k = 0; k < 6; k++) { float m = (a + b) * .5; vec2 g = clamp(proj(p0 + r * m), vec2(.002), vec2(.998)); float d = textureLod(uPie, vec3(g, c), ld).a * PROF; if (m >= d) { b = m; db = d; } else { a = m; da = d; } }
-        vec2 g = clamp(proj(p0 + r * b), vec2(.002), vec2(.998)); float s = textureLod(uFon, vec3(g, c), 0.).a; if (s > .44 && min(da - db, b - db) < .16) { h = vec4(g, s, b); break; }
-      }
-      e0 = e;
-    } else e0 = z - PROF;
-    z0 = z;
+  int ic = int(c + .5), k1 = -1; r /= max(r.z, 1e-3); r.xy /= sqrt(1. + dot(r.xy, r.xy) / 3.4); // en vue rasante, la profondeur se tasse
+  vec4 fk = texelFetch(uPan, ivec2(6, ic), 0); float zm = fk.x; if (abs(r.x) > 1e-3) zm = min(zm, (2.5 - sign(r.x) * p0.x) / abs(r.x)); if (abs(r.y) > 1e-3) zm = min(zm, (r.y > 0. ? 3.2 - p0.y : p0.y) / abs(r.y)); zm = clamp(zm, .02, fk.x);
+  vec2 uf = clamp(proj(p0 + r * zm), vec2(.003), vec2(.997)), g = vec2(0.); vec3 f = textureLod(uFon, vec3(uf, c), clamp(lod0 - 1. + zm * .16, 0., 6.)).rgb, o = vec3(0.); float z = zm, s = 0.; bool cache = false;
+  if (lod0 > 1.35) { z = min(fk.z, zm); g = proj(p0 + r * z); if (abs(g.x - .5) < .498 && abs(g.y - .5) < .498) s = smoothstep(.38, .58, textureLod(uFon, vec3(g, c), clamp(lod0 - 1., 0., 5.)).a); }
+  else {
+    int nk = int(fk.y + .5); vec2 ta = vec2(textureSize(uPie, 0).xy);
+    for (int k = 0; k < 15; k++) {
+      if (k >= nk) break; vec4 q = texelFetch(uPan, ivec2(7 + 2 * k, ic), 0); float den = dot(q.xyz, r); if (abs(den) < 1e-4) continue; float zz = (q.w - dot(q.xyz, p0)) / den; if (zz < .01 || zz >= z) continue;
+      vec2 h = proj(p0 + r * zz); if (abs(h.x - .5) > .498 || abs(h.y - .5) > .498) continue; int lb = int(texelFetch(uPie, ivec3(ivec2(h * ta), ic), 0).a * 255. + .5);
+      if ((lb & 15) == k + 1) { z = zz; g = h; k1 = k; cache = false; } else if ((lb >> 4) == k + 1) { z = zz; g = h; k1 = k; cache = true; }
+    }
+    if (k1 >= 0) { float w = clamp(.05 * exp2(clamp(lod0, 0., 3.)), .05, .3); s = cache ? 1. : smoothstep(.5 - w, .5 + w * .4, textureLod(uFon, vec3(g, c), 0.).a); }
   }
-  vec2 uf = clamp(proj(p0 + r * zm), vec2(.003), vec2(.997)); vec3 f = textureLod(uFon, vec3(uf, c), clamp(lod0 - 1. + zm * .16, 0., 6.)).rgb; if (h.w < 0.) return vec4(f, zm);
-  vec2 g = h.xy; if (envers) for (int i = 0; i < 6; i++) { vec4 q = texelFetch(uPan, ivec2(i, ic), 0); if (q.z <= 0.) break; if (abs(g.x - q.x) < q.z && abs(g.y - q.y) < q.w) { g.x = 2. * q.x - g.x; break; } } // un texte ne se lit jamais à l'envers
-  float w = clamp(.05 * exp2(clamp(lod0, 0., 3.)), .05, .3); return vec4(mix(f, textureLod(uPie, vec3(g, c), clamp(lod0, 0., 8.)).rgb, smoothstep(.5 - w, .5 + w * .4, h.z)), h.w);
+  if (s <= 0.) return vec4(f, zm); if (cache) return vec4(texelFetch(uPan, ivec2(8 + 2 * k1, ic), 0).rgb, z);
+  if (envers) for (int i = 0; i < 6; i++) { vec4 q = texelFetch(uPan, ivec2(i, ic), 0); if (q.z <= 0.) break; if (abs(g.x - q.x) < q.z && abs(g.y - q.y) < q.w) { g.x = 2. * q.x - g.x; break; } } // un texte ne se lit jamais à l'envers
+  o = textureLod(uPie, vec3(g, c), clamp(lod0, 0., 8.)).rgb; return vec4(mix(f, o, s), s > .5 ? z : zm);
 }
 `).replace('#include <map_fragment>', /* glsl */`
   efface(vViewPosition.z); pN = normalize(vNo); vec3 T0 = vec3(pN.z, 0., -pN.x), rd = normalize(vMo - cameraPosition); pRd = rd; float sens = vInf.y > .5 ? -1. : 1., ech = max(vInf.z / 200., .3); vec3 r = vec3(dot(rd, T0) * sens, rd.y * ech, max(-dot(rd, pN), .02)); int film = int(vInf.w + .5);
@@ -176,7 +177,7 @@ float sdf(vec2 q) { return (texture(uLet, q).r - .5) * 2. * uLetM.z; }
       if (ge == ${T.HALO}) { lEmi = col * nuit * .05; lAdd = vec3(1., .86, .66) * exp(-max(-d, 0.) * .30) * smoothstep(-8.6, -5.5, d) * (1. - cov) * nuit * 1.7; col *= mix(1., .45, nuit); } else lEmi = col * nuit * 1.1; }
     else { float n1 = clamp((d + .2) / w + .5, 0., 1.); float c1 = smoothstep(0., 3.2, d); lA = n1 * .6; float on = mix(.75, 1.6, uNuit); lEmi = vec3(0.); col = vec3(.02); lAdd = (mix(vCo.rgb, vec3(1.), .55 * c1) * n1 * 1.5 + vCo.rgb * exp(-max(-d, 0.) * .42) * smoothstep(-8.8, -5., d) * (1. - n1) * .9) * on; }
   } else if (ge == ${T.DECAL}) { vec4 q = texture(uDeco, vec3(vUvm, vInf.w)); col *= q.rgb; lA = q.a * vCo.a; lRug = .7; lEmi = col * nuit; }
-  else if (ge == ${T.LUEUR}) { float v = 1. - vUvm.y; lAdd = col * v * v * smoothstep(0., .18, vUvm.x) * smoothstep(1., .82, vUvm.x) * nuit * .5; lA = 0.; col = vec3(0.); }
+  else if (ge == ${T.LUEUR}) { float v = 1. - vUvm.y; lAdd = col * v * v * smoothstep(0., .18, vUvm.x) * smoothstep(1., .82, vUvm.x) * nuit * vEt.x * .5; lA = 0.; col = vec3(0.); }
   else if (ge == 0) { lA = vCo.a; lRug = .05; lVer = 1.; }
   if (lA + lAdd.r + lAdd.g + lAdd.b < .004) discard;
   diffuseColor = vec4(col, lA);

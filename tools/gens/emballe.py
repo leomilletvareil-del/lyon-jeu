@@ -104,7 +104,11 @@ def base():
         for V, T, sg in L: geo += [colonnes(V), ecarts(T)]; lo.append(dict(v=len(V), t=len(T), seg=sg))
         ops = [bool(x) for x in seg[3:]]; av.append(dict(id=i, sexe=inf['sexe'], role=cfg.get('role'), age=cfg.get('age'), paupiere=round(inf['paupiere'], 3), genre=cfg.get('manteau'), couvert=bool(cfg.get('manteau_toujours')), bonnet=cfg.get('bonnet', 0), options=ops, teintes={z: tex[z] for z in ('haut', 'bas') if z in tex}, loin=lo, pres=k // PAR, tri=len(tri)))
         it[f'{i}.corps'] = (webp(F + f'{i}_loin_corps.png', 78, plancher=True), 'webp'); it[f'{i}.tete'] = (webp(F + f'{i}_loin_tete.png', 80), 'webp')
-    it['loin.bin'] = (b''.join(geo), 'bin.gz')
+    coins = sum(l['t'] * 3 for a in av for l in a['loin']); gros = max((n, a['id'], k + 1) for a in av for k, l in enumerate(a['loin']) for n in l['seg'])
+    # src/gens/figures.js range « premier coin » sur 20 bits et « nombre de triangles d'un segment » sur 12 bits
+    if coins > 1048575: raise SystemExit(f"TROP DE PERSONNAGES : {coins} coins de triangles lointains pour {len(av)} avatars, le lecteur (figures.js, uSeg) n'en adresse que 1 048 575. Retirer des avatars ou baisser CIBLE dans lod.mjs.")
+    if gros[0] > 4095: raise SystemExit(f"SEGMENT TROP LOURD : {gros[1]}, niveau {gros[2]}, {gros[0]} triangles ; figures.js n'en compte que 4 095 par segment. Baisser CIBLE dans lod.mjs.")
+    print(f"table lointaine : {coins} coins sur 1 048 575, segment le plus lourd {gros[0]} triangles sur 4 095 ({gros[1]})"); it['loin.bin'] = (b''.join(geo), 'bin.gz')
     for n in ('acc', 'manteau', 'doudoune', 'parka'):
         it[f'commun.{n}'] = (webp(F + f'commun_{n}.png', 80, 90, plancher=True), 'webp'); it[f'commun.{n}_n'] = (webp(F + f'commun_{n}_n.png', 82), 'webp')
     it['info.json'] = (dict(os=OS, parents=IP, nb=NB, squelettes=sq, clips=clips, avatars=av, par=PAR), 'json.gz'); os.makedirs(S_, exist_ok=True); paquet.ecrit(S_ + 'base.pk', it); print('base.pk', os.path.getsize(S_ + 'base.pk') // 1024, 'Ko ; anims', {k: len(v[0]) // 1024 for k, v in it.items() if k in ('anims.bin', 'loin.bin')}, 'Ko bruts')

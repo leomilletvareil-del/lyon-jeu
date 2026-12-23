@@ -118,7 +118,7 @@ def _vers_pano(H, x0, z0, pas, ox, oz, dx, dz, nx, nz, us, ys, X, Y, Z, out):
             out[j, i] = c
 def plan_vues(F):
     """{cle: [panoramas]} : pour chaque bout de 8 m de façade, les deux mieux placés"""
-    P = panos(); arbre = cKDTree(np.c_[P['x'], P['z']]); out = {}
+    P = panos(); arbre = cKDTree(np.c_[P['x'], P['z']]); out = {}; pris = set()
     for f in F:
         o, d, n, L = f['o'], f['d'], f['n'], f['L']; K = []
         for u in ([L / 2] if L < 11 else np.linspace(4, L - 4, max(2, round(L / 8)))):
@@ -126,12 +126,12 @@ def plan_vues(F):
             if not len(i): continue
             dx, dz = P['x'][i] - c[0], P['z'][i] - c[1]; w = dx * n[0] + dz * n[1]; t = np.abs(dx * d[0] + dz * d[1]); ok = (w > 2.8) & (w < 23) & (t < 1.2 * w)
             if not ok.any(): continue
-            i, w, t = i[ok], w[ok], t[ok]; note = -np.abs(np.log(w / 9.)) - .7 * t / w + .06 * (P['t'][i] - 1.5e9) / 3.15e7 / 5; mis = []
+            i, w, t = i[ok], w[ok], t[ok]; note = -np.abs(np.log(w / 9.)) - .7 * t / w + .06 * (P['t'][i] - 1.5e9) / 3.15e7 / 5 + .3 * np.array([int(k) in pris for k in i]); mis = []
             for k in np.argsort(-note):
                 if any(math.hypot(P['x'][i[k]] - P['x'][m], P['z'][i[k]] - P['z'][m]) < 2 for m in mis): continue
                 mis.append(int(i[k]))
                 if len(mis) == 2: break
-            K += [k for k in mis if k not in K]
+            K += [k for k in mis if k not in K]; pris.update(mis)
         if K: out[f['cle']] = K[:8]
     return out
 def contours(c, ppm, k=8):
@@ -167,11 +167,9 @@ def compose_vue(f, K, ap, ppm=16, ref=None):
     P = panos(); w, h = max(1, round(f['L'] * ppm)), max(1, round((f['v1'] - f['v0']) * ppm)); H, _, x0, z0, pas = masques(); H = np.asarray(H); gu, gy = np.arange(.25, max(f['L'], .5), .5), np.arange(f['v1'] - .25, min(f['v0'], f['v1'] - .5), -.5); V = []
     U, Y = np.meshgrid((np.arange(0, w + 3, 4) + .5) / ppm, f['v1'] - (np.arange(0, h + 3, 4) + .5) / ppm); g_ = lambda c: cv2.resize(c.astype(np.float32), (c.shape[1] * 4, c.shape[0] * 4), interpolation=cv2.INTER_LINEAR)[:h, :w]
     for k in K:
-        im = _pano(k)
+        im = _pano(k) if k in ap else None
         if im is None: continue
-        x, z, cap = float(P['x'][k]), float(P['z'][k]), math.radians(float(P['cap'][k])); s = float(_sol().h(x, z)[0]); tg, rl_ = ap.get(k, (0., 0.))
-        if s != s: continue
-        o = np.array([x, s + HAUT, z]); dw = (x - f['o'][0]) * f['n'][0] + (z - f['o'][1]) * f['n'][1]; du = (x - f['o'][0]) * f['d'][0] + (z - f['o'][1]) * f['d'][1]
+        tg, rl_, x, y_, z, cap = ap[k]; o = np.array([x, y_, z]); dw = (x - f['o'][0]) * f['n'][0] + (z - f['o'][1]) * f['n'][1]; du = (x - f['o'][0]) * f['d'][0] + (z - f['o'][1]) * f['d'][1]
         def vue(cu=0., cy=0., cw=0.):                          # calage : le mur est décalé de (cu, cy) et plus loin de cw
             s_ = (dw + cw) / dw; uu, yy = du + (U - cu - du) * s_, o[1] + (Y - cy - o[1]) * s_; Q = np.stack([f['o'][0] + f['d'][0] * uu.ravel(), yy.ravel(), f['o'][1] + f['d'][1] * uu.ravel()], 1); u, v = projette(Q, o, cap, tg, rl_)
             u = np.unwrap(np.unwrap(u.reshape(U.shape) * 2 * math.pi / LS, axis=1), axis=0) * LS / (2 * math.pi); return cv2.remap(im, np.mod(g_(u), LS), g_(v.reshape(U.shape)), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
@@ -226,9 +224,9 @@ def pose_vraie(k, im, tg, rl_, L, s):
     c0, n0 = essaie([(x, y0, z, cap)]); G = [(x + a, y0, z + b, cap + math.radians(e) + t) for a in np.arange(-2.4, 2.5, .6) for b in np.arange(-2.4, 2.5, .6) for e in np.arange(-5, 5.1, 1.25) for t in (0., math.pi)]; b1, n1 = essaie(G)
     for pas, pe, py in ((.3, .6, .15), (.12, .25, .08)): b1, n1 = essaie([(b1[0] + i * pas, b1[1] + j * py, b1[2] + l * pas, b1[3] + math.radians(e * pe)) for i in (-1, 0, 1) for j in (-1, 0, 1) for l in (-1, 0, 1) for e in (-1, 0, 1)] * 1); b1, n1 = essaie([(b1[0] + i * pas, b1[1] + j * py, b1[2] + l * pas, b1[3] + math.radians(e * pe)) for i in (-1, 0, 1) for j in (-1, 0, 1) for l in (-1, 0, 1) for e in (-1, 0, 1)])
     return (*[float(v) for v in b1], n1, n0)
-def prepare_vues(I, J, F, fils=6):
-    """télécharge les panoramas utiles aux façades F ({cle, o, d, n, L}) d'un secteur, mesure leur aplomb, écrit eq_photo/rues/plan_I_J.pkl = ({cle: [panoramas]}, {panorama: (tangage, roulis)}) -> (façades servies, panoramas)"""
-    V = plan_vues(F); T = sorted({k for K in V.values() for k in K}); P = panos(); os.makedirs(RUES, exist_ok=True); A = {}
+def prepare_vues(I, J, F, besoins=None, fils=6):
+    """télécharge les panoramas utiles aux façades `besoins` d'un secteur (F : toutes ses façades sur rue, repères pour recaler les poses), mesure leur aplomb, écrit eq_photo/rues/plan_I_J.pkl = ({cle: [panoramas]}, {panorama: (tangage, roulis, x, y, z, cap)}) -> (façades servies, panoramas demandés, panoramas sûrs)"""
+    V = plan_vues([f for f in F if besoins is None or f['cle'] in besoins]); T = sorted({k for K in V.values() for k in K}); P = panos(); os.makedirs(RUES, exist_ok=True); A = {}
     def un(k): im = image_pano(P['id'][k]); return (k, aplomb(im)) if im is not None and im.shape[:2] == (HS, LS) else None
     with ThreadPoolExecutor(fils) as X: A.update(q for q in X.map(un, T) if q)
     # poses vraies : façades à moins de 17 m, tournées vers l'appareil, bien vues d'avion
@@ -244,8 +242,16 @@ def prepare_vues(I, J, F, fils=6):
             if ar[i] is not None: L.append(ar[i])
             if len(L) == 5: break
         if L: poses[k] = pose_vraie(k, image_pano(P['id'][k]), *A[k], L, s)
-    A = {k: (*v, *(poses.get(k) or (None,))) for k, v in A.items()}
-    p = f'{RUES}plan_{I}_{J}.pkl'; pickle.dump(({c: [k for k in K if k in A] for c, K in V.items()}, A), open(p + '.tmp', 'wb')); os.replace(p + '.tmp', p); return len(V), len(A)
+    bons = {k: q for k, q in poses.items() if q[4] >= .34}; suite = {}; brut = lambda k: (float(P['x'][k]), float(S.h(float(P['x'][k]), float(P['z'][k]))[0]) + HAUT, float(P['z'][k]), math.radians(float(P['cap'][k])))
+    for k in bons: suite.setdefault(int(P['seq'][k]), []).append(k)
+    def pose(k):
+        """la sienne, sinon l'écart moyen des trois panoramas sûrs les plus proches de la même tournée"""
+        if k in bons: return bons[k][:4]
+        o = brut(k); V_ = sorted(suite.get(int(P['seq'][k]), []), key=lambda q: math.hypot(P['x'][q] - o[0], P['z'][q] - o[2]))[:3]; V_ = [q for q in V_ if math.hypot(P['x'][q] - o[0], P['z'][q] - o[2]) < 60]
+        if not V_ or o[1] != o[1]: return None
+        D = np.array([[a - b for a, b in zip(bons[q][:4], brut(q))] for q in V_]); m = np.median(D[:, :3], 0); c = np.angle(np.exp(1j * D[:, 3]).mean()); return (*[float(a + b) for a, b in zip(o[:3], m)], float(o[3] + c))
+    A = {k: (*v, *q) for k, v in A.items() for q in [pose(k)] if q}
+    p = f'{RUES}plan_{I}_{J}.pkl'; pickle.dump(({c: [k for k in K if k in A] for c, K in V.items()}, A), open(p + '.tmp', 'wb')); os.replace(p + '.tmp', p); return len(V), len(T), len(A)
 def marie(f, b, j, a, ppm):
     """complète la photo d'avion (a = apprete(), ou None) par les vues de la rue : là où un toit ou un arbre cachait le mur, la mosaïque prend la place, à la même lumière -> nouveau `a`, ou None s'il n'y a rien à ajouter"""
     from lumiere import corrige

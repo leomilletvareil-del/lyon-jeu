@@ -6,9 +6,9 @@ import { creerBranche } from './branche.js';
 import { Quad } from './quad.js';
 /** clarté des sols secs au soleil : l'enrobé vieilli d'une rue renvoie 10 à 15 % de la lumière, plus que la photo d'origine */
 const CLARTE = { asphalte: 1.42, asphalte_use: 1.32, trottoir: 1.12 };
-export async function creerMateriaux({ renderer, niveau, base = '', U, inverse, reflets, ultra }) {
+export async function creerMateriaux({ renderer, niveau, base = '', U, inverse, reflets, ultra, mobile }) {
   const nomPk = niveau === 'legere' ? 'legere' : 'haute', url = (k) => `${base}assets/mat/${nomPk}_${k}.pk`;
-  const p0 = await chargePaquet(url(0)), meta = await p0.json('meta'), Ns = meta.cote, N = niveau === 'moyenne' ? Ns / 2 : Ns /* moitié de la photo : 95 Mo au lieu de 380 sur la carte graphique */, noms = meta.noms, D = noms.length;
+  const p0 = await chargePaquet(url(0)), meta = await p0.json('meta'), Ns = meta.cote, N = niveau === 'moyenne' || mobile ? Ns / 2 : Ns /* moitié de la photo : 95 Mo au lieu de 380 au niveau moyen, 24 au lieu de 95 sur téléphone */, noms = meta.noms, D = noms.length;
   const table = noms.map((n) => { const t = meta.table[n]; const l = .2126 * t.moy[0] + .7152 * t.moy[1] + .0722 * t.moy[2]; return { nom: n, ...t, gain: t.neutre ? .92 / l : CLARTE[n] || 1 }; });
   const cible = (srgb) => { const c = new THREE.WebGLArrayRenderTarget(N, N, D, { depthBuffer: false, type: THREE.UnsignedByteType, format: THREE.RGBAFormat, colorSpace: srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
     const t = c.texture; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), niveau === 'haute' ? 8 : niveau === 'moyenne' ? 4 : 2); t.mipmapsAutoUpdate = false; return c; };

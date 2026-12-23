@@ -36,7 +36,7 @@ void sommetG(){
   m = osG(int(B.x), ligne) * w.x; if (w.y > 0.0) m += osG(int(B.y), ligne) * w.y; if (w.z > 0.0) m += osG(int(B.z), ligne) * w.z; if (w.w > 0.0) m += osG(int(B.w), ligne) * w.w;
   n = octG(vec2(float(a.w & 65535u), float(a.w >> 16u)) / 65535.0);
 #else
-  int c = gl_VertexID, d = -1; for (int k = 0; k < 8; k++) { uint s = k < 4 ? iSegA[k] : iSegB[k - 4]; int t = int(s >> 19u) * 3; if (c < t) { d = int(s & 524287u) + c; break; } c -= t; }
+  int c = gl_VertexID, d = -1; for (int k = 0; k < 8; k++) { uint s = k < 4 ? iSegA[k] : iSegB[k - 4]; int t = int(s >> 20u) * 3; if (c < t) { d = int(s & 1048575u) + c; break; } c -= t; }
   if (d < 0) { gVide = true; gPos = vec3(0.0); gNor = vec3(0.0, 1.0, 0.0); return; }
   a = texelFetch(uMaille, ivec2(d % ${LM}, d / ${LM}), 0); fl = a.w >> 16u; float w = float((a.w >> 10u) & 63u) / 63.0;
   m = osG(int(a.w & 31u), ligne) * w; if (w < 1.0) m += osG(int((a.w >> 5u) & 31u), ligne) * (1.0 - w);
@@ -134,8 +134,8 @@ export class Figures {
   async prepare() {
     const { info, pq, N } = this, nav = info.avatars.length, T = N.loin; this.uP = { value: this.tPoses };
     // maillages moyens et lointains, dépliés coin par coin dans une texture
-    const buf = await pq.bin('loin.bin'); let o = 0, tot = 0; for (const a of info.avatars) for (const l of a.loin) tot += l.t * 3; const h = Math.ceil(tot / LM), D = new Uint32Array(LM * h * 4); let c = 0; this.segs = [];
-    for (const a of info.avatars) { const s = []; for (const l of a.loin) { const v = colonnes(buf, o, l.v, 4); o += l.v * 16; const ix = indices(buf, o, l.t * 3); o += l.t * 6; const t = []; let p = c; for (const n of l.seg) { t.push(((n << 19) | p) >>> 0); p += n * 3; } for (let i = 0; i < ix.length; i++, c++) { const q = ix[i] * 4; D[c * 4] = v[q]; D[c * 4 + 1] = v[q + 1]; D[c * 4 + 2] = v[q + 2]; D[c * 4 + 3] = v[q + 3]; } s.push(t); } this.segs.push(s); }
+    const buf = await pq.bin('loin.bin'); let o = 0, tot = 0; for (const a of info.avatars) for (const l of a.loin) tot += l.t * 3; if (tot > 1048575) console.error('[gens] table lointaine trop grande : ' + tot + ' coins, 20 bits au plus'); const h = Math.ceil(tot / LM), D = new Uint32Array(LM * h * 4); let c = 0; this.segs = [];
+    for (const a of info.avatars) { const s = []; for (const l of a.loin) { const v = colonnes(buf, o, l.v, 4); o += l.v * 16; const ix = indices(buf, o, l.t * 3); o += l.t * 6; const t = []; let p = c; for (const n of l.seg) { t.push(((n << 20) | p) >>> 0); p += n * 3; } for (let i = 0; i < ix.length; i++, c++) { const q = ix[i] * 4; D[c * 4] = v[q]; D[c * 4 + 1] = v[q + 1]; D[c * 4 + 2] = v[q + 2]; D[c * 4 + 3] = v[q + 3]; } s.push(t); } this.segs.push(s); }
     const nl = this.logis = Math.min(nav, N.logis || nav); this.rang = new Int16Array(nav).fill(-1); this.habite = new Array(nl).fill(-1); this.pretLoin = new Uint8Array(nav); this.vuLoin = new Float64Array(nl);
     this.tLoin = entiers(D, h); this.couleurs = tableau(T, nl * 2 + 4, true); this.nCommun = nl * 2;
     if (nl === nav) for (let i = 0; i < nav; i++) { this.rang[i] = this.habite[i] = i; this.pretLoin[i] = 1; }
@@ -179,7 +179,7 @@ export class Figures {
   retire(f) { const i = this.liste.indexOf(f); if (i < 0) return; this.liste[i] = this.liste[this.liste.length - 1]; this.liste.pop(); this.libres.push(f.ligne); }
   met(m, f, k, seg) { // inscrit une personne dans un lot
     const a = m.geometry.userData.at, i = k * 4, P = a.iPose.array, I = a.iInfo.array; P[i] = f.x; P[i + 1] = f.y; P[i + 2] = f.z; P[i + 3] = f.cap; I[i] = f.ligne; I[i + 1] = this.nCommun; I[i + 2] = this.rang[f.av] * 2; I[i + 3] = seg ? (seg === 1 ? 0.013 : 0.022) : f.sansTete ? f.seg | 32768 : f.seg; a.iCoul.array.set(f.coul, i);
-    if (seg) { const S = this.segs[f.av][seg - 1], A = a.iSegA.array, B = a.iSegB.array; let n = 0, t = 0; for (let s = 0; s < SEG && n < 8; s++) if ((f.seg >> s) & 1 && S[s] >>> 19) { if (n < 4) A[i + n] = S[s]; else B[i + n - 4] = S[s]; n++; t += S[s] >>> 19; } for (; n < 8; n++) if (n < 4) A[i + n] = 0; else B[i + n - 4] = 0; return t; } return 0;
+    if (seg) { const S = this.segs[f.av][seg - 1], A = a.iSegA.array, B = a.iSegB.array; let n = 0, t = 0; for (let s = 0; s < SEG && n < 8; s++) if ((f.seg >> s) & 1 && S[s] >>> 20) { if (n < 4) A[i + n] = S[s]; else B[i + n - 4] = S[s]; n++; t += S[s] >>> 20; } for (; n < 8; n++) if (n < 4) A[i + n] = 0; else B[i + n - 4] = 0; return t; } return 0;
   }
   finit(m, n, t) { const g = m.geometry; m.userData.n = n; g.instanceCount = n; if (t !== undefined) g.setDrawRange(0, t * 3); if (n) for (const a of Object.values(g.userData.at)) { a.clearUpdateRanges(); a.addUpdateRange(0, n * 4); a.needsUpdate = true; } }
   /** Chaque image : niveaux de détail, poses, listes d'instances. */
@@ -187,7 +187,7 @@ export class Figures {
     const t0 = performance.now(), { N, liste } = this; this.im++; const e = camera.matrixWorld.elements, cx = e[12], cy = e[13], cz = e[14]; camera.updateMatrixWorld(); this.fr.setFromProjectionMatrix(this.m4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     const zoom = Math.max(1, 1 / Math.tan((camera.fov || 55) * Math.PI / 360) / 1.92), z2 = 1 / (zoom * zoom); let np = 0, nm = 0, nl = 0, tm = 0, tl = 0, o1 = 0, o2 = 0, t1 = 0, t2 = 0, poses = 0; const cand = this._c || (this._c = []); cand.length = 0; for (const p of this.places) p.n = 0;
     if (this.im % 30 === 0) { for (const p of this.places) p.garde = false; for (const f of liste) { this.vuLoin[this.rang[f.av]] = this.im; if (f.force) { const p = this.etatAv[f.av].place; if (p) p.garde = true; } } }
-    for (const f of liste) { const dx = f.x - cx, dy = f.y + 1 - cy, dz = f.z - cz; f.r2 = dx * dx + dy * dy + dz * dz; f.d2 = f.force ? 0 : f.r2 * z2; this.sph.center.set(f.x, f.y + 0.95, f.z); this.sph.radius = 1.35; f.vu = f.visible && this.pretLoin[f.av] > 0 && this.fr.intersectsSphere(this.sph); f.pr = false; if (f.vu && f.d2 < N.dPres * N.dPres * (f.niv === 0 ? 1.25 : 1)) cand.push(f); }
+    for (const f of liste) { const dx = f.x - cx, dy = f.y + 1 - cy, dz = f.z - cz; f.r2 = dx * dx + dy * dy + dz * dz; f.d2 = f.force ? 0 : f.r2 * z2; this.sph.center.set(f.x, f.y + 0.95, f.z); this.sph.radius = 1.35; f.vu = f.visible && this.pretLoin[f.av] > 0 && (f.joueur || dx * dx + dz * dz > 0.36 || Math.abs(dy) > 1.6) && this.fr.intersectsSphere(this.sph); f.pr = false; if (f.vu && f.d2 < N.dPres * N.dPres * (f.niv === 0 ? 1.25 : 1)) cand.push(f); }
     cand.sort((a, b) => a.d2 - b.d2); for (let i = 0; i < cand.length && np < N.pres + 1; i++) { const f = cand[i], s = this.etatAv[f.av]; this.demande(f.av, f.force); if (s.place?.pret && s.place.n < 8) { f.pr = true; f.niv = 0; np++; s.place.vu = this.im; this.met(s.place.mesh, f, s.place.n++, 0); } }
     for (const p of this.places) { if (p.pret) this.finit(p.mesh, p.n); p.mesh.visible = p.pret && p.n > 0; }
     for (const f of liste) {

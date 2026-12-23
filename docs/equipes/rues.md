@@ -11,6 +11,7 @@ Depuis le 23 décembre, tout vient du **plan topographique officiel** (10 cm), d
 
 - **Obstacles** : `{ x, z, r, y (pied), h (hauteur), nom, leger, cle, matiere?, renverse }`. `leger` = se renverse sous un choc (`renverse`) ; `h` sert aux tirs, à la grimpe et au couvert ; `cle` est stable d'une session à l'autre. Un arbre a `matiere: 'bois'`.
 - `sol.matiereA(x, z)` -> `asphalte, pave, dalle, gore, herbe, terre, beton, bois, pierre, eau` ou `null` (secteur pas chargé).
+- **`sol.hauteur(x, z, y, pas = .55)`** -> hauteur exacte du sol dessiné (trottoirs, bordures, marches une à une, pied des murs), la plus haute sous `y + pas` ; `null` au-delà de 100 m environ : garder alors `monde.hAt`. `W.h` (équipe JEU) s'en sert déjà.
 - `sol.murets(x, z, r)` -> `[[x0, z0, x1, z1, altitude du dessus, épaisseur, 'muret' | 'garde-corps'], …]` : murets, parapets de quai, garde-corps, clôtures (segment au milieu du mur).
 - `mobilier.rayon(o, d, portee)` -> `{ t, x, y, z, nx, ny, nz, objet }` ou `null`.
 - Une borne d'incendie renversée émet `jet_eau { x, y, z }` sur le bus.
@@ -29,7 +30,7 @@ Depuis le 23 décembre, tout vient du **plan topographique officiel** (10 cm), d
 
 **`t_I_J.pk`** : `meta` = `{ v: 2, mats (noms), pal (teintes sRGB), eau, t: { i_j: [fiche0, fiche1] } }` ; `teinte` (webp 512², écart de couleur par rapport à la moyenne de la surface, 1 m, 128 = aucun, ±1 diaphragme), `creux` (là où l'eau de pluie reste), `feuilles` (densité de feuilles mortes) ; `matiere` (u8 512², une matière par mètre : numéro dans `mats`, 16 eau, 17 marches, 255 rien) ; `murets` (u16 ×6 : x0, z0, x1, z1 en cm depuis le coin, dessus en cm au-dessus de `meta.murets[1]`, épaisseur en cm | genre << 14) ; `i_j_n` = géométrie. Lecture : `src/sol/decode_v2.js`, en quatre blocs :
 1. nappe : positions u16 ×3, puis normale x, z, clarté, direction de pose (π/240), matière, teinte ;
-2. éléments dressés (bordures, murs, quais, garde-corps) par matière ;
+2. éléments dressés (murs, quais, marches, garde-corps) par matière, puis les bordures (`bo` : suites de points x, chaussée, z, trottoir, trottoir à 24 cm ; les trois facettes sont montées par `bordures()`) ;
 3. marquages `peinture` ; 4. décalques (plaques, avaloirs, fissures).
 
 **`m_I_J.pk`** : `meta` = `{ types, n, feux: [[id, x, z, cap]], panneaux: [[code, x, z, cap, h, l]], plaques: [[nom, x, z, cap, dy]], compte }`, `inst` u16 ×4 : x, z (cm depuis le coin nord-ouest), cap (65536 = un tour), `type | variante << 8 | pont << 15`. `compte[type][source] = [relevés, posés]`.
@@ -47,7 +48,23 @@ Depuis le 23 décembre, tout vient du **plan topographique officiel** (10 cm), d
 - **Sites des autres équipes** : `tools/sol/lieux.py`, `exclus()` lit `public/ville/monuments/emprises.json` (genre `site`) et n'y pose ni arbre, ni mur, ni mobilier.
 - Changement d'altitude dans `r_I_J.pk` : le sol du secteur est refait tout seul (empreinte du relief dans `raw/eq_rues/etat.json`).
 
+## Moteur
+- `src/sol/bascule.js` : l'ancien sol tant que `public/ville/sol/bascule_0_0.json` n'existe pas, le nouveau ensuite (`?rues=1` ou `?rues=2` pour forcer). Mise en service : `tools/sol/bascule.sh` ; retour en arrière : `tools/sol/bascule.sh retour`.
+- `src/sol/lots.js` : un seul lot (BatchedMesh) par matière pour toutes les tuiles, tous les panneaux, toutes les vitres d'abri. `src/sol/ouvrier_v2.js` : décodage, cartes de teinte, fond lointain, hors du fil principal.
+- Coût mesuré aux Jacobins, niveau haut : 27 appels de dessin et 17 d'ombre pour le sol, les arbres et le mobilier réunis, 260 000 triangles.
+
+## Contrôler
+```bash
+python3 tools/sol/apercu.py /tmp/a.jpg 95 -340 115 -400          # une vue en 5 s, sans navigateur (--dessus 150 : vue du dessus)
+node tools/sol/moteur.mjs --vues jacobins,quai --pieds           # appels, triangles, écart entre sol dessiné et relief, sans carte graphique
+node tools/sol/moteur.mjs --trajet " -500,-640,300,-150,25"      # fuites et longues mises à jour le long d'un trajet
+python3 tools/sol/pieds.py 2_3 2_4                               # pieds et roues : physique contre maillage, par secteur
+python3 tools/sol/exactitude.py                                  # mesures pour docs/EXACTITUDE.md
+tools/ferme/images.sh rues shots/rues '[{"page":"lab/rues.js","vues":"v_rue_de_brest,jacobins","p":"facades=1"}]'   # vues v_<nom> : mêmes places que les vraies photos de shots/compare/
+```
+
 ## Refaire les données (`tools/sol/`)
+**Sur la ferme GitHub (à préférer : 40 minutes pour toute la ville)** : `tools/ferme/sol.sh <nom> tout | reste | I_J I_J …`. Un envoi à la fois ; les paquets de données déjà serrés sont repris ; les résultats sont rangés tout seuls. Si le serveur s'est arrêté entre-temps : récupérer les lots (`gh api repos/<dépôt>/actions/runs/<n>/artifacts`), les déballer dans un dossier, puis `python3 tools/ferme/sol_range.py <dossier>`.
 ```bash
 python3 tools/sol/pcrs.py 1 2 … 9 ; python3 tools/sol/sources.py osm bati pcrs couches     # une fois : sources rangées par secteur
 tools/sol/chaine.sh "photo plan peinture tk tuiles mobilier arbres index" 2_3             # un secteur
@@ -63,6 +80,7 @@ python3 tools/sol/loin.py eaux ville blocs ; python3 tools/sol/arbres_secteur.py
 | `trottoir_secteur.py` | couches `t` et `k` du relief |
 | `tuiles.py` | maillage, marques, plaques et avaloirs à leur place, cartes de teinte, de creux et de feuilles |
 | `mobilier_secteur.py`, `arbres_secteur.py` | objets et arbres, chacun avec sa source |
+| `solide.py` | opérations de géométrie qui réparent et recommencent au lieu de s'arrêter |
 | `lieux.py` | ce qui est repris à la main sur la photo (parvis de Bellecour, grands mâts…) |
 
-Pièges : le service de cartes refuse une échelle multiple exacte de 5 cm (d'où 2 552 pixels pour 128 m) ; altitude 0 du plan = inconnue ; toujours `grid_size=.01` dans les unions.
+Pièges : le kit de la ferme arrondit au millimètre (un trait plus court devient un point) ; ne jamais modifier `sol.sh` sur place pendant un envoi (remplacer par `mv`) ; le service de cartes refuse une échelle multiple exacte de 5 cm (d'où 2 552 pixels pour 128 m) ; altitude 0 du plan = inconnue ; toujours `grid_size=.01` dans les unions.

@@ -1,0 +1,124 @@
+// Trams, funiculaires et métro. Les rames suivent les vraies voies (public/assets/vehicules/rails.json : tracés OpenStreetMap, arrêts officiels), avec départs réguliers, arrêts, freinage devant un obstacle.
+// Position d'une rame = fonction du temps : rien n'est simulé au loin, et l'on retrouve la même rame en revenant. Le joueur monte et descend aux arrêts (touche E) et voyage en regardant dehors.
+import * as THREE from 'three';
+import { chocs } from '../jeu/stationnement.js';
+import { Passagers } from './passagers.js';
+/** composition : [modèle, centre par rapport au milieu de la rame, retourné] */
+const RAMES = {
+  tram: [['tram_tete', 12.77, 0], ['tram_nacelle', 5.66, 0], ['tram_bogie', 0, 0], ['tram_nacelle', -5.66, 0], ['tram_tete', -12.77, 1]],
+  funi: [['funiculaire', 0, 0]], metro: [['metro', 17.5, 0], ['metro_inter', 0, 0], ['metro', -17.5, 1]],
+};
+const GENRE = { tram: { v: 12.5, a: 1.05, lat: .85, arret: 17, H: 150, titre: 'tram' }, funi: { v: 7, a: .6, lat: 2, arret: 24, H: 150, titre: 'funiculaire' } };
+const borne = (x, a, b) => (x < a ? a : x > b ? b : x), RIEN = () => {}, FIXE = { avance: 0, cote: 0, course: false, lent: false };
+/** un trajet orienté : points, abscisses, horaire (temps de passage tous les 4 m, arrêts compris) */
+class Trajet {
+  constructor(nom, genre, sens, o) {
+    this.nom = nom; this.genre = genre; this.sens = sens; const n = (this.n = o.pts.length / 2), P = (this.P = new Float32Array(o.pts.length)), S = (this.S = new Float32Array(n)); for (let i = 0; i < P.length; i++) P[i] = o.pts[i] / 10; for (let i = 1; i < n; i++) S[i] = S[i - 1] + Math.hypot(P[i * 2] - P[i * 2 - 2], P[i * 2 + 1] - P[i * 2 - 1]); this.L = S[n - 1]; this.arrets = o.arrets.map(([s, nom]) => ({ s, nom })); this.vers = this.arrets.at(-1).nom; this.ouvert = o.ouvert || null; this.cle = nom + sens; this.phase = (sens * .43 + (nom.charCodeAt(1) * .27)) % 1;
+    const G = GENRE[genre], pas = 4, m = (this.m = Math.ceil(this.L / pas) + 1), V = new Float32Array(m), a = [0, 0, 0, 0], b = [0, 0, 0, 0]; this.pas = pas; // vitesse permise : courbes, puis arrêts, puis accélérations dans les deux sens
+    for (let i = 0; i < m; i++) { this.ou(i * pas - 5, a); this.ou(i * pas + 5, b); const k = Math.abs(Math.atan2(Math.sin(b[2] - a[2]), Math.cos(b[2] - a[2]))) / 10; V[i] = Math.min(G.v, k > 1e-3 ? Math.max(2.8, Math.sqrt(G.lat / k)) : G.v); }
+    for (const q of this.arrets) V[(q.i = borne(Math.round(q.s / pas), 0, m - 1))] = 0; for (let i = 1; i < m; i++) V[i] = Math.min(V[i], Math.sqrt(V[i - 1] ** 2 + 2 * G.a * pas)); for (let i = m - 2; i >= 0; i--) V[i] = Math.min(V[i], Math.sqrt(V[i + 1] ** 2 + 2 * G.a * 1.1 * pas));
+    this.V = V; const T = (this.T = new Float32Array(m)), A = new Set(this.arrets.map((q) => q.i)); this.arr = A; let t = A.has(0) ? G.arret : 0; for (let i = 1; i < m; i++) { t += (2 * pas) / Math.max(.8, V[i] + V[i - 1]); T[i] = t; if (A.has(i)) t += G.arret; } this.D = t + G.arret; for (const q of this.arrets) q.t = T[q.i];
+  }
+  /** [x, z, cap, indice] à l'abscisse s ; prolongé tout droit au-delà des bouts */
+  ou(s, o) { const S = this.S, P = this.P; let a = 0, b = this.n - 2; while (a < b) { const m = (a + b + 1) >> 1; if (S[m] <= s) a = m; else b = m - 1; } const l = S[a + 1] - S[a] || 1, t = (s - S[a]) / l, dx = P[a * 2 + 2] - P[a * 2], dz = P[a * 2 + 3] - P[a * 2 + 1]; o[0] = P[a * 2] + dx * t; o[1] = P[a * 2 + 1] + dz * t; o[2] = Math.atan2(dx, dz); o[3] = a; return o; }
+  /** abscisse d'une rame partie depuis t secondes ; null avant le départ ou après l'arrivée */
+  abscisse(t) { if (t < 0 || t > this.D) return null; const T = this.T, A = this.arr, d = GENRE[this.genre].arret; let a = 0, b = this.m - 2; while (a < b) { const m = (a + b + 1) >> 1; if (T[m] <= t) a = m; else b = m - 1; } const t0 = T[a] + (A.has(a) ? d : 0); if (t <= t0) return a * this.pas; const D = T[a + 1] - t0, v0 = this.V[a], v1 = this.V[a + 1], u = borne((t - t0) / Math.max(D, 1e-3), 0, 1); const k = v0 + v1 > .05 ? (v0 * u + (v1 - v0) * u * u * .5) / ((v0 + v1) * .5) : u; return Math.min(this.L, (a + k) * this.pas); }
+  /** prochain passage à l'arrêt q, en secondes, à l'heure T */
+  prochain(q, T, H, passe) { let b = 1e9; for (let k = Math.floor((T - q.t) / H - this.phase) - 1; k < Math.ceil(T / H) + 40; k++) { const w = (k + this.phase) * H + q.t - T; if (w > -4 && passe(k)) { b = w; break; } } return b; }
+}
+export class Rails {
+  constructor(jeu) { this.jeu = jeu; this.trajets = []; this.rames = new Map(); this.t = 0; this.T0 = 2000; this.dans = null; this.o = [0, 0, 0, 0]; this.p = [0, 0, 0, 0]; this.arretsPres = []; this.voie = null; this.vx = 1e9; this.vz = 1e9; this.passagers = new Passagers(jeu); this.fins = []; this.station = null; this.masque = { x: 0, z: 0 }; }
+  async charge() {
+    const j = this.jeu, r = await fetch((j.ctx?.base || '') + 'assets/vehicules/rails.json').then((q) => (q.ok ? q.json() : null)).catch(() => null); if (!r) return this; for (const g of ['tram', 'funi']) for (const [n, l] of Object.entries(r[g] || {})) l.forEach((o, i) => this.trajets.push(new Trajet(n, g, i, o))); this.metro = r.metro; this.bus = r.bus; this.branche(); return this;
+  }
+  /** facteur de service selon l'heure : 1 départ sur n ; 0 = pas de service */
+  service() { const h = this.jeu.heure ?? 12; return h > .7 && h < 4.8 ? 0 : (h > 6.9 && h < 9.6) || (h > 16 && h < 19.6) ? 1 : h > 21 || h < 6 ? 3 : 2; }
+  get T() { return this.T0 + (this.jeu.temps || 0); }
+  branche() {
+    const j = this.jeu, C = j.circulation; // les voitures voient les rames comme des obstacles
+    if (C?.maj) { const maj = C.maj.bind(C); C.maj = (dt, J, vue) => { for (const r of this.rames.values()) if (r.d < 170) for (const m of r.mods) C.obstacles.push(m); return maj(dt, J, vue); }; this.fins.push(() => { C.maj = maj; }); }
+    if (j.invites) this.fins.push(j.invites.ajoute((J) => this.invite(J)));
+  }
+  // ---------- rames autour du joueur
+  veille() {
+    const { x, z } = this.jeu.J, T = this.T, n = this.service(), vues = new Set(), R = this.jeu.niveau === 'legere' ? 240 : 400, o = this.o;
+    for (const q of this.trajets) { const H = GENRE[q.genre].H; for (let k = Math.ceil((T - q.D) / H - q.phase); k <= T / H - q.phase; k++) { const cle = q.cle + '#' + k, r = this.rames.get(cle); if (!r && (!n || ((k % n) + n) % n)) continue; const s = q.abscisse(T - (k + q.phase) * H - (r?.retard || 0)); if (s === null) continue; q.ou(s, o); const d = Math.hypot(o[0] - x, o[1] - z); if (d > R + (r ? 60 : 0) && !(r && this.dans?.r === r)) continue; vues.add(cle); if (!r) this.cree(cle, q, k); } }
+    for (const [c, r] of this.rames) if (!vues.has(c) && this.dans?.r !== r) this.retire(c);
+  }
+  cree(cle, q, k) {
+    const F = this.jeu.M.vehicules.flotte, D = this.jeu.M.vehicules.modeles, L = RAMES[q.genre]; if (!L.every(([m]) => D[m])) return; const g = ((k * .618 + q.phase) % 1 + 1) % 1;
+    const r = { cle, q, k, retard: 0, f: 1, v: 0, s: null, d: 0, arret: null, mods: L.map(([modele, ds, ret]) => ({ modele, ds, ret, id: F.ajoute(modele, undefined, { graine: g, salete: .12, usure: 0 }), x: 0, y: undefined, z: 0, cap: 0, tang: 0, v: 0, L: D[modele].longueur, l: 2.4, h: 3.3, m: 26000, rail: true, conducteur: true, places: D[modele].places || {}, siege: D[modele].conducteur })) }; r.mods.forEach((m) => { m.rame = r; }); this.rames.set(cle, r); this.avance(r, 0); return r;
+  }
+  retire(c) { const r = this.rames.get(c); if (!r) return; const F = this.jeu.M.vehicules.flotte; for (const m of r.mods) F.retire(m.id); this.passagers.oublie(r); this.rames.delete(c); }
+  avance(r, dt) {
+    const q = r.q, G = GENRE[q.genre], W = this.jeu.W, J = this.jeu.J; if (dt) { const b = this.gene(r) ? 0 : 1; r.f = b > r.f ? Math.min(1, r.f + dt * .22) : Math.max(0, r.f - dt * (r.v > 1 ? 1.6 / Math.max(1.6, r.v) + .12 : 1)); r.retard += dt * (1 - r.f); }
+    const t = this.T - (r.k + q.phase) * G.H - r.retard, s = q.abscisse(t); if (s === null) { r.fini = true; return; } const s0 = r.s; r.s = s; r.v = dt > 0 && s0 !== null ? borne((s - s0) / dt, 0, 22) : r.v; r.arret = null; for (const a of q.arrets) if (Math.abs(a.s - s) < 2.5 && r.v < .3) r.arret = a; const o = this.o, p = this.p, F = this.jeu.M.vehicules.flotte; let d2 = 1e9;
+    for (const m of r.mods) {
+      const e = m.L * .36; q.ou(s + m.ds + e, o); q.ou(s + m.ds - e, p); const x = (o[0] + p[0]) / 2, z = (o[1] + p[1]) / 2, y1 = this.sol(q, o, m.ya), y2 = this.sol(q, p, m.yb), dx = o[0] - p[0], dz = o[1] - p[1], tg = Math.atan2(y1 - y2, Math.hypot(dx, dz)), cap = Math.atan2(dx, dz); m.ya = y1; m.yb = y2; m.x = x; m.z = z; m.y = (y1 + y2) / 2; m.cap = cap; m.tang = tg; m.v = r.v; m.vx = Math.sin(cap) * r.v; m.vz = Math.cos(cap) * r.v; d2 = Math.min(d2, Math.hypot(x - J.x, z - J.z)); const a = (this.opt ||= {});
+      a.vitesse = r.v; a.tangage = m.ret ? -tg : tg; a.roulis = 0; a.braquage = 0; if (m.ret) { a.conduit = false; a.frein = 1; a.phares = undefined; a.clignotant = 0; } else { a.conduit = true; a.frein = 0; a.phares = undefined; a.clignotant = 0; } F.pose(m.id, x, m.y, z, cap + (m.ret ? Math.PI : 0), a);
+    } r.d = d2;
+  }
+  /** hauteur du rail : le sol (ou le pont) ; en tunnel, la droite entre les deux bouts */
+  sol(q, o, y0) { const W = this.jeu.W, h = W.h(o[0], o[1], y0); if (!q.profil) return y0 === undefined ? h : y0 + borne(h - y0, -.12, .12); return h; }
+  /** quelqu'un ou une voiture sur la voie, devant ? */
+  gene(r) {
+    const j = this.jeu, m = r.mods[0], s = Math.sin(m.cap), c = Math.cos(m.cap), lim = 5 + r.v * 1.4 + r.v * r.v / 2.6, vu = (x, z, l) => { const dx = x - m.x, dz = z - m.z, u = dx * s + dz * c - m.L / 2, w = Math.abs(dx * c - dz * s); return u > -.5 && u < lim && w < 1.35 + l; }; if (this.dans?.r === r) return false; if (vu(j.J.x, j.J.z, j.J.pied ? .4 : .9)) return true; const P = j.perso; if (P && P !== j.vehicules.joueur && vu(P.x, P.z, .9)) return true;
+    for (const v of j.circulation?.cars || []) if (Math.abs(v.x - m.x) < 60 && Math.abs(v.z - m.z) < 60 && (v.v || 0) < 2.5 && vu(v.x, v.z, .8)) return true; return false;
+  }
+  // ---------- monter, voyager, descendre
+  invite(J) {
+    if (this.dans) { const r = this.dans.r, a = r.arret; return { d: 0, priorite: 3, texte: a ? `Descendre à ${a.nom}` : r.v > .3 ? `Prochain arrêt : ${this.suivant(r)?.nom || 'terminus'}` : 'Descendre', action: () => (a || r.v < .3 ? this.descend() : null) }; }
+    if (!J.pied) return null; let b = null, bd = 2.1; for (const r of this.rames.values()) { if (!r.arret || r.v > .2 || r.d > 24) continue; for (const m of r.mods) { const dx = J.x - m.x, dz = J.z - m.z, s = Math.sin(m.cap), c = Math.cos(m.cap), u = Math.abs(dx * s + dz * c), w = Math.abs(dx * c - dz * s), d = Math.hypot(Math.max(0, u - m.L / 2), Math.max(0, w - m.l / 2)); if (d < bd) { bd = d; b = [r, m]; } } }
+    if (b) { const [r, m] = b; return { d: bd, priorite: 1, texte: `Monter : ${GENRE[r.q.genre].titre} ${r.q.nom} vers ${r.q.vers}`, action: () => this.monte(r, m) }; }
+    for (const q of this.arretsPres) if (Math.hypot(q.x - J.x, q.z - J.z) < 5) { const w = this.attente(q); if (w.length) return { d: 1.5, texte: `${q.nom} : ${w.map((a) => `${a.nom} ${a.vers} ${a.t < 45 ? 'à l’approche' : Math.max(1, Math.round(a.t / 60)) + ' min'}`).join(', ')}. Attendre`, action: () => { const t = Math.min(...w.map((a) => a.t)); if (t > 12) this.jeu.ui.fondu(q.nom, () => { this.T0 += t - 9; this.veille(); }); } }; }
+    return null;
+  }
+  attente(q) { const n = this.service(); if (!n) return []; const T = this.T; return this.trajets.flatMap((t) => { const a = t.arrets.find((e) => e.nom === q.nom); if (!a || a === t.arrets.at(-1)) return []; const w = t.prochain(a, T, GENRE[t.genre].H, (k) => ((k % n) + n) % n === 0); return w < 1500 ? [{ nom: t.nom, vers: t.vers, t: w }] : []; }).sort((a, b) => a.t - b.t).slice(0, 2); }
+  suivant(r) { return r.q.arrets.find((a) => a.s > r.s + 3); }
+  monte(r, m) {
+    const j = this.jeu, M = j.marcheur; this.dans = { r, m, x: .12, z: m.modele === 'tram_nacelle' ? .35 : m.modele === 'tram_tete' ? -2.2 : 0, y: m.modele === 'funiculaire' ? .82 : .38, cap0: m.cap, dit: null }; j.piloteMarche = () => FIXE; M.montre?.(false); j.son?.('portiere'); this.dans.cam = (c) => this.regarde(c); j.cameraPrise = this.dans.cam; j.bus?.emet('monte_tram', { ligne: r.q.nom, arret: r.arret?.nom }); this.suit(0);
+  }
+  /** le voyageur suit sa caisse ; la vue tourne avec elle */
+  suit() {
+    const D = this.dans, m = D.m, j = this.jeu, M = j.marcheur, s = Math.sin(m.cap), c = Math.cos(m.cap), t = Math.tan(m.tang) * D.z, x = m.x + c * D.x + s * D.z, z = m.z - s * D.x + c * D.z, y = m.y + D.y + t, R = M.r; if (R) { R.x = x; R.z = z; R.y = y; R.synchro?.(); } M.position?.set?.(x, y, z); const J = j.J; J.x = x; J.y = y; J.z = z; J.entite.x = x; J.entite.y = y; J.entite.z = z; const d = Math.atan2(Math.sin(m.cap - D.cap0), Math.cos(m.cap - D.cap0)); D.cap0 = m.cap; if (d && 'lacet' in M) M.lacet += d; const n = this.suivant(D.r); if (n && D.r.v > 2 && D.dit !== n) { D.dit = n; j.ui?.toast?.(`Prochain arrêt : ${n.nom}`); }
+  }
+  regarde(c) { const D = this.dans; if (!D) return; const M = this.jeu.marcheur, a = M.lacet ?? D.m.cap, h = borne(M.hauteur ?? 0, -.9, .6), J = this.jeu.J, b = Math.sin((this.jeu.temps || 0) * 7) * .004 * Math.min(1, D.r.v / 6); c.up.set(0, 1, 0); c.position.set(J.x, J.y + 1.60 + b, J.z); c.fov = 66; c.lookAt(J.x + Math.sin(a) * Math.cos(h), J.y + 1.60 + b + Math.sin(h), J.z + Math.cos(a) * Math.cos(h)); }
+  descend() {
+    const D = this.dans, j = this.jeu; if (!D) return; const m = D.m, s = Math.sin(m.cap), c = Math.cos(m.cap), W = j.W, a = D.r.arret; let g = -1; if (a) { const q = this.arretsPres.find((e) => e.nom === a.nom); if (q) g = Math.sign((q.x - m.x) * c - (q.z - m.z) * s) || -1; } // on descend du côté du quai
+    const lib = (k) => { const x = m.x + c * k * 2.15 + s * D.z, z = m.z - s * k * 2.15 + c * D.z; return W.batimentA?.(x, z) || W.surEau?.(x, z) ? null : [x, z]; }, p = lib(g) || lib(-g) || [m.x + c * g * 2.15, m.z - s * g * 2.15]; this.dans = null; if (j.cameraPrise === D.cam) j.cameraPrise = null; j.piloteMarche = null; const M = j.marcheur; M.place(p[0], W.h(p[0], p[1], m.y), p[1], m.cap + g * Math.PI / 2); M.montre?.(true); if (j.cam) j.cam.saut = true; j.son?.('portiere');
+  }
+  // ---------- voies dessinées autour du joueur : deux rails et leur gorge, posés sur le sol réel
+  poseVoies() {
+    const { x, z } = this.jeu.J; if (Math.hypot(x - this.vx, z - this.vz) < 70) return; this.vx = x; this.vz = z; const R = this.jeu.niveau === 'legere' ? 130 : 230, W = this.jeu.W, P = [], N = [], C = [], I = [], o = this.o; this.arretsPres = []; const faits = new Map();
+    for (const q of this.trajets) {
+      for (const a of q.arrets) { q.ou(a.s, o); if (Math.hypot(o[0] - x, o[1] - z) < 160) this.arretsPres.push({ nom: a.nom, x: o[0] + Math.cos(o[2]) * -2.4, z: o[1] + Math.sin(o[2]) * 2.4, q, a }); } if (q.genre !== 'tram') continue; let av = null, y0;
+      for (let s = 0; s < q.L; s += 3) { q.ou(s, o); if (Math.abs(o[0] - x) > R || Math.abs(o[1] - z) > R) { av = null; y0 = undefined; s += 24; continue; } const k = Math.round(o[0] / 1.2) * 65536 + Math.round(o[1] / 1.2); if (faits.has(k) && faits.get(k) !== q) { av = null; continue; } faits.set(k, q); // deux lignes sur la même voie : dessinée une fois
+        const c = Math.cos(o[2]), n = -Math.sin(o[2]), base = P.length / 3; y0 = W.h(o[0], o[1], y0); for (const g of [.7175, -.7175]) { const e = Math.sign(g); for (const [w, noir] of [[g + e * .034, 0], [g - e * .034, 0], [g - e * .034, 1], [g - e * .075, 1]]) { const px = o[0] + c * w, pz = o[1] + n * w; P.push(px - x, W.h(px, pz, y0) + .018, pz - z); N.push(0, 1, 0); const v = noir ? .02 : .42; C.push(v, v, v * 1.02); } }
+        if (av !== null) for (const d of [0, 2, 4, 6]) { const a = av + d, b = base + d; if (d < 4) I.push(a, a + 1, b, a + 1, b + 1, b); else I.push(a, b, a + 1, a + 1, b, b + 1); } av = base; }
+    }
+    if (this.voie) { this.jeu.ctx.scene.remove(this.voie); this.voie.geometry.dispose(); } if (!I.length) { this.voie = null; return; } const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); G.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); G.setIndex(I);
+    if (!this.mat) { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .34, metalness: .75, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); m.name = 'rails'; this.mat = this.jeu.ctx.mat?.prepare?.(m) || m; } this.voie = new THREE.Mesh(G, this.mat); this.voie.name = 'rails'; this.voie.position.set(x, 0, z); this.voie.receiveShadow = true; this.jeu.ctx.scene.add(this.voie);
+  }
+  // ---------- métro : dans une station, une rame arrive, attend, repart
+  metroEnStation(dt) {
+    const j = this.jeu, c = j.J.salle, I = j.interieurs, F = j.M.vehicules.flotte; if (!c || !/^metro_/.test(c) || !I?.points) { if (this.station) this.fermeStation(); return; }
+    if (this.station?.c !== c) { this.fermeStation(); if (!j.M.vehicules.modeles.metro) return; const p = I.points(c); if (!p.quai_a || !p.quai_b || !p.tunnel_a || !p.tunnel_b) return; const A = p.quai_a, B = p.quai_b; let nx = B.x - A.x, nz = B.z - A.z; const nl = Math.hypot(nx, nz) || 1; nx /= nl; nz /= nl; let ux = p.tunnel_b.x - p.tunnel_a.x, uz = p.tunnel_b.z - p.tunnel_a.z; const k = ux * nx + uz * nz; ux -= k * nx; uz -= k * nz; const cap = Math.atan2(ux, uz); // la voie passe entre les deux quais
+      this.station = { c, x: (A.x + B.x) / 2, y: A.y - 1.2, z: (A.z + B.z) / 2, cap, t: 6, etat: 'vide', s: -120, v: 0, sens: 1, ids: null, nom: { metro_bellecour: ['D', 'Gare de Vaise', 'Gare de Vénissieux'], metro_vieux_lyon: ['D', 'Gare de Vaise', 'Gare de Vénissieux'], metro_croix_rousse: ['C', 'Cuire', 'Hôtel de Ville'] }[c] || ['A', 'Perrache', 'Vaulx-en-Velin'] }; j.M.vehicules.precharge(['metro', 'metro_inter']); }
+    const S = this.station; S.t -= dt; if (S.etat === 'vide' && S.t <= 0) { S.etat = 'arrive'; S.s = -95; S.v = 13; S.ids = RAMES.metro.map(([m]) => F.ajoute(m, undefined, { graine: .3 + S.sens * .1, salete: .15, usure: 0 })); j.son?.('metro'); }
+    if (S.etat === 'arrive') { S.v = Math.sqrt(Math.max(.05, 2 * .95 * Math.max(0, -S.s))); S.v = Math.min(13, S.v); S.s += S.v * dt; if (S.s > -.03) { S.s = 0; S.v = 0; S.etat = 'quai'; S.t = 20; j.son?.('portiere'); } } else if (S.etat === 'quai' && S.t <= 0) { S.etat = 'part'; j.son?.('portiere'); } else if (S.etat === 'part') { S.v = Math.min(14, S.v + 1.05 * dt); S.s += S.v * dt; if (S.s > 100) { for (const i of S.ids) F.retire(i); S.ids = null; S.etat = 'vide'; S.t = 28; S.sens *= -1; } }
+    if (S.ids) { const cap = S.cap + (S.sens < 0 ? Math.PI : 0), s = Math.sin(cap), k = Math.cos(cap); RAMES.metro.forEach(([, ds, ret], i) => { const d = S.s + ds; F.pose(S.ids[i], S.x + s * d, S.y, S.z + k * d, cap + (ret ? Math.PI : 0), { vitesse: S.v, conduit: !ret, frein: ret ? 1 : 0, phares: ret ? undefined : 1 }); }); }
+  }
+  fermeStation() { const S = this.station; if (S?.ids) for (const i of S.ids) this.jeu.M.vehicules.flotte.retire(i); this.station = null; }
+  inviteMetro(J) { const S = this.station; if (!S || S.etat !== 'quai' || !J.pied) return null; const V = { metro_bellecour: ['metro_vieux_lyon', 'Vieux Lyon'], metro_vieux_lyon: ['metro_bellecour', 'Bellecour'], metro_croix_rousse: ['metro_bellecour', 'Bellecour, par l’Hôtel de Ville'] }[S.c]; if (!V || Math.hypot(J.x - S.x, J.z - S.z) > 26) return null; return { d: .8, priorite: 1, texte: `Monter : ligne ${S.nom[0]} vers ${V[1]}`, action: async () => { this.jeu.bloque('metro'); try { await this.jeu.ui.fondu(V[1], async () => { this.fermeStation(); await this.jeu.interieurs.entre(V[0], { par: 'quai_a', fondu: false }); }, 1.4); } finally { this.jeu.debloque('metro'); } } }; }
+  // ---------- à chaque pas
+  maj(dt) {
+    if (!this.trajets.length) return; const j = this.jeu; if ((this.t -= dt) <= 0) { this.t = .5; if (!j.J.salle) { this.veille(); this.poseVoies(); } }
+    if (!j.J.salle) { for (const [c, r] of this.rames) { this.avance(r, dt); if (r.fini) { if (this.dans?.r === r) this.descend(); this.retire(c); } } if (this.dans) this.suit(); else this.heurts(); this.passagers.maj(dt, this.rames); } this.metroEnStation(dt); if (!this.m1 && this.station) { this.m1 = true; this.fins.push(j.invites.ajoute((J) => this.inviteMetro(J))); }
+  }
+  /** une rame ne se traverse pas : voiture repoussée, piéton écarté ou renversé */
+  heurts() {
+    const j = this.jeu, J = j.J; for (const r of this.rames.values()) { if (r.d > 40) continue; if (!J.pied && j.V && j.vehicules.joueur) { const t = chocs(j.V, r.mods, RIEN); if (t && t.force > 2.5) j.vehicules.joueur.vie = Math.max(1, (j.vehicules.joueur.vie ?? 100) - t.force * 1.5); continue; }
+      if (J.pied) for (const m of r.mods) { const dx = J.x - m.x, dz = J.z - m.z, s = Math.sin(m.cap), c = Math.cos(m.cap), u = dx * s + dz * c, w = dx * c - dz * s, hu = m.L / 2 + .32, hw = m.l / 2 + .32; if (Math.abs(u) > hu || Math.abs(w) > hw || Math.abs(J.y - m.y) > 2.5) continue; const lat = hw - Math.abs(w), lon = hu - Math.abs(u); let k = lat < lon || r.v < .5 ? [c * Math.sign(w || 1) * lat, -s * Math.sign(w || 1) * lat] : [s * Math.sign(u) * lon, c * Math.sign(u) * lon]; const R = j.marcheur.r; if (R) { R.x += k[0]; R.z += k[1]; } j.marcheur.position?.set?.(J.x + k[0], J.y, J.z + k[1]); if (r.v > 3 && lon < lat + .5 && !(J.entite.tRenverse > (j.temps || 0) - 1.5)) { J.entite.tRenverse = j.temps; j.entites?.frappe?.(J.entite, { type: 'choc', degats: r.v * 7, partie: 'torse', x: J.x, y: J.y + .8, z: J.z, dx: s, dy: .3, dz: c, force: r.v }); } } }
+  }
+  dispose() { if (this.dans) this.descend(); for (const c of [...this.rames.keys()]) this.retire(c); this.fermeStation(); this.passagers.dispose(); for (const f of this.fins) f?.(); if (this.voie) { this.jeu.ctx.scene.remove(this.voie); this.voie.geometry.dispose(); } }
+}

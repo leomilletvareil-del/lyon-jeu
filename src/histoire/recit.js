@@ -7,6 +7,7 @@ import { LIEUX, PORTES_INTERIEURS, INTERIEURS } from './lieux.js';
 import { PERSONNAGES, varie } from './personnages.js';
 import { Discretion, ronde } from './discretion.js';
 import { Cadreur } from './cadre.js';
+import { objet } from './accessoires.js';
 
 const SEMAINE = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 const attente = (fini) => ({ get fini() { return fini(); }, arrete() {}, *[Symbol.iterator]() { while (!fini()) yield; } }), FINI = attente(() => true);
@@ -186,6 +187,25 @@ export class Aide {
     } m.extra = ''; m.P.but(null); return 'arrive';
   }
 
+  /** des voitures vous collent : on les perd (loin, ou cachées quelques secondes) sans quitter sa route des yeux. Elles se lassent : personne n'est jamais coincé là. bloque() si l'on reste arrêté sous leur nez */
+  *echappe(F, { ligne = 'Sème-les', but = null, loin = 85, cache = 2.6, mou = 48, bloque = null, patience = 6, vif = 1 } = {}) {
+    const m = this.m, j = this.jeu, J = this.J, W = j.W, essai = !!(m.P.muet || j.faux); if (ligne) m.ligne = ligne; if (this.rapide) return; if (but) m.P.but(this.pt(but), { libre: true }); let t = 0, hors = 0, arret = 0, tV = 0; const vifs = () => F.filter((v) => v.etat !== 'epave' && v.vie !== 0);
+    for (;;) {
+      t += m.dt; const L = vifs(); if (!L.length || (essai && t > 12)) break; const v = L.reduce((a, b) => (ecart(b, J) < ecart(a, J) ? b : a)), d = ecart(v, J), vu = W.voit(v.x, v.z, J.x, J.z);
+      if ((tV -= m.dt) <= 0) { tV = 1.4; for (const q of L) { const e = ecart(q, J); j.vehicules.dirige(q, { suit: J, distance: 2, style: 'furieux', vitesse: vif * (t > mou ? Math.max(5, 14 - (t - mou) * 0.4) : e < 12 ? 14.5 : e < 40 ? 18 : 22) }); } }
+      hors = d > loin || (!vu && d > 34) ? hors + m.dt : Math.max(0, hors - m.dt * 1.5); if (hors > cache) break; arret = d < 9 && (J.pied || J.v < 1.6) ? arret + m.dt : 0; if (arret > patience && bloque && !essai) bloque();
+      m.extra = arret > 1.6 ? 'Ne reste pas là' : hors > 0.4 ? 'Il te cherche' : `${Math.round(d)} m derrière`; yield;
+    }
+    m.extra = ''; if (but) m.P.but(null); for (const v of F) if (v.etat !== 'epave') j.vehicules.dirige(v, { stop: true }); const parti = this.fil(function* () { yield* this.m.attend(3); for (;;) { const R = F.filter((v) => v.etat && v.etat !== 'epave' && ecart(v, J) > 70 && !W.voit(v.x, v.z, J.x, J.z)); for (const v of R) { F.splice(F.indexOf(v), 1); for (const a of this.m.acteurs) if (a.vehicule === v) a.retire?.(); j.vehicules.retire(v); } if (!F.length) return; yield* this.m.attend(1); } }); void parti;
+  }
+  /** la route que le joueur vient de faire : (d) -> le point où il était d mètres plus tôt, tourné dans le sens de la marche ; .L = longueur parcourue */
+  trace() { const J = this.J, P = [[J.x, J.z]], a = (d) => { let i = P.length - 1, r = d; while (i > 0) { const [x1, z1] = P[i], [x0, z0] = P[i - 1], l = Math.hypot(x1 - x0, z1 - z0) || 1e-6; if (r <= l) return { x: x1 + ((x0 - x1) * r) / l, z: z1 + ((z0 - z1) * r) / l, cap: Math.atan2(x1 - x0, z1 - z0) }; r -= l; i--; } const [x0, z0] = P[0], q = P[Math.min(2, P.length - 1)]; return { x: x0, z: z0, cap: q === P[0] ? J.cap : Math.atan2(q[0] - x0, q[1] - z0) }; }; a.L = 0; a.fin = this.chaque(() => { const q = P[P.length - 1], l = Math.hypot(J.x - q[0], J.z - q[1]); if (l > 60) { P.length = 0; P.push([J.x, J.z]); a.L = 0; } else if (l > 2.5) { P.push([J.x, J.z]); a.L += l; if (P.length > 160) P.shift(); } }); return a; }
+  /** une voiture avec ses deux hommes, à d mètres derrière le joueur, sur la route qu'il vient de prendre (trace) ou sur la rue la plus proche */
+  suiveur(d, { trace = null, modele = ['artisan', 'utilitaire'], couleur = '#e9e7e0', qui = 'ravaleur', camp = 'ravaleurs', n = 2, mortel = true } = {}) {
+    const m = this.m, J = this.J, p = trace && trace.L > d * 0.8 ? trace(d) : m.accroche(J.x - Math.sin(J.cap) * d, J.z - Math.cos(J.cap) * d), e = trace ? 0 : Math.atan2(Math.sin(p.cap - J.cap), Math.cos(p.cap - J.cap)), v = m.vehicule({ route: false, modele: this.modele(...modele), couleur, x: p.x, z: p.z, cap: Math.abs(e) > 1.6 ? p.cap + Math.PI : p.cap }); v.v = Math.max(6, J.v || 0); v.gens = [];
+    for (let i = 0; i < n; i++) { const a = this.acteur(qui, p, { mortel, camp }); a.monte?.(v, i ? 'passager' : 'conducteur', { vite: true }); v.gens.push(a); } return v;
+  }
+
   // ---------- scènes
   /** cadrage automatique : large pour poser, puis champ et contrechamp du même côté, un plan sur celui qui écoute à chaque silence */
   plans(L, o = {}, b = '') {
@@ -200,7 +220,7 @@ export class Aide {
     if (o.action) { const a = P[0]?.action; if (P[0]) P[0].action = (m, passe) => { a?.(m, passe); return o.action(m, passe); }; else P.push({ camera: o.camera, action: o.action, duree: 1.5 }); } if (o.fin) P.push({ ...o.fin }); P.forEach((p, i) => { p.camera &&= this.objectif(p.camera, `${b || ''} ${i}`); }); return P;
   }
   /** scène jouée devant la caméra. o : { plans: { i: {…} }, camera, vers, action, fin, de, a, si, passable, fixe : personne ne se tourne ni ne bouge } */
-  *scene(b, o = {}) { const L = this.l(b, o); this.bavarde?.arrete(); if (!this.rapide && !o.fixe) { this.ecarte(L); this.face(L); } const eteint = this.projecteurs(L, o.lumiere ?? 1); yield* this.m.scene(this.plans(L, o, b), { passable: o.passable !== false }); eteint(); }
+  *scene(b, o = {}) { const L = this.l(b, o); this.bavarde?.arrete(); if (!this.rapide && !o.fixe) { this.ecarte(L); this.face(L); } const eteint = this.projecteurs(L, o.lumiere ?? 1); yield* this.m.scene(this.plans(L, o, b), { passable: o.passable !== false }); this.demasque(); eteint(); }
   /** lumière de scène : la nuit et dans une pièce, une lampe douce à côté de la caméra, une plus froide derrière ceux qui parlent ; elles suivent chaque plan, sans ombre ni halo */
   projecteurs(L, force = 1) {
     const j = this.jeu, R = j.R, rien = () => {}, t = j.heure; if (this.rapide || !force || !R?.lampes?.ajoute || !(t >= 17.4 || t < 7.8 || this.I?.courant)) return rien;
@@ -211,32 +231,42 @@ export class Aide {
       if (!S) { cle.intensite = dos.intensite = 0; q.change(); return; } const d = Math.min(9, S.d), ux = (S.x - p.x) / S.d, uz = (S.z - p.z) / S.d; Object.assign(cle, { x: p.x - uz * (0.5 + d * 0.32), y: S.y + 0.75, z: p.z + ux * (0.5 + d * 0.32), portee: d + 7, intensite: force * Math.min(0.95, 0.06 + 0.032 * d * d) }); Object.assign(dos, { x: S.x + ux * 1.7 + uz * 1.1, y: S.y + 0.9, z: S.z + uz * 1.7 - ux * 1.1, portee: 7, intensite: force * 0.13 }); q.change();
     }, arrete = this.chaque(regle), eteint = () => { if (fini) return; fini = true; arrete(); q.retire(); }; this.m.defait.push(eteint); return eteint;
   }
-  /** personne dans personne : ceux qui parlent se poussent d'un pas avant que la caméra ne tourne */
+  /** mise en place, avant que la caméra ne tourne : une bonne distance de conversation (1,4 m), personne dans personne, ceux qui ne disent rien à deux pas */
   ecarte(L) {
-    const J = this.J, parlent = new Set(L.map((r) => r.qui)), pose = [], assis = (a) => a.posture === 'assis' || a.posture === 'a_terre', pres = (p, d) => pose.find((q) => Math.hypot(q.x - p.x, q.z - p.z) < d); if (J.vehicule || !J.pied) return;
-    const A = this.m.acteurs.filter((a) => a.place && !a.vehicule && !a.fantome && !a.entite?.mort && !a.fixe && ecart(a, J) < 7).sort((a, b) => (assis(b) ? 1 : 0) - (assis(a) ? 1 : 0) || (parlent.has(b.qui) ? 1 : 0) - (parlent.has(a.qui) ? 1 : 0));
-    for (const a of A) if (assis(a)) { pose.push(a); if (ecart(a, J) < 0.55) { const p = this.pres(a, 0.95, 0); try { this.jeu.joueur.tp(p.x, p.z, p.cap, { pied: true }); } catch { /* joueur simple */ } } } pose.push({ x: J.x, z: J.z });
-    for (const a of A) { if (assis(a)) continue; const q = pres(a, 0.72); if (q) { const g = Math.atan2(a.x - q.x, a.z - q.z), c = { x: q.x, z: q.z, y: a.y, cap: 0, dedans: this.jeu.W.salle ? true : undefined }; let b = null; for (const [d, e] of [[1.05, 0], [1.05, 0.7], [1.05, -0.7], [1.2, 1.5], [1.2, -1.5], [1.3, 2.6]]) { const p = this.pres(c, d, g + e); if (!pres(p, 0.7)) { b = p; break; } } if (b) a.place(b.x, b.z, a.cap, a.y); } pose.push(a); }
+    const J = this.J, j = this.jeu, parlent = new Set(L.map((r) => r.qui)), assis = (a) => a.posture === 'assis' || a.posture === 'a_terre'; if (J.vehicule || !J.pied) return; const parle = (a) => parlent.has(a.qui) || parlent.has(a.role);
+    const A = this.m.acteurs.filter((a) => a.place && !a.vehicule && !a.fantome && !a.entite?.mort && ecart(a, J) < 9), S = A.filter(parle).sort((a, b) => ecart(a, J) - ecart(b, J)), R = A.filter((a) => !parle(a)), b = S[0]; for (const a of S) if (a.ordre?.type === 'va' && !a.libre && (a.v || 0) > 0.2) a.arrete?.();
+    const libre = (p, qui, d) => !A.some((q) => q !== qui && Math.hypot(q.x - p.x, q.z - p.z) < d) && (qui === J || Math.hypot(J.x - p.x, J.z - p.z) >= d), autour = (c, a0, D, qui, d) => { for (const r of D) for (const e of [0, 0.45, -0.45, 0.9, -0.9, 1.5, -1.5, 2.2, -2.2, 3.1]) { const p = this.pres({ x: c.x, z: c.z, y: c.y, cap: 0, dedans: j.W.salle ? true : undefined }, r, a0 + e); if (Math.hypot(p.x - c.x, p.z - c.z) > r - 0.15 && libre(p, qui, d)) return p; } return null; };
+    // le joueur recule d'un pas s'il est dans son interlocuteur (assis : il se met devant)
+    if (b && !b.fixe) { const e = ecart(b, J), trop = assis(b) ? 1.25 : 1.05; if (e < trop) { const p = autour(b, assis(b) ? b.cap || 0 : e > 0.15 ? Math.atan2(J.x - b.x, J.z - b.z) : b.cap || 0, assis(b) ? [1.5, 1.35] : [1.4, 1.25, 1.1], J, 0.8); if (p) try { j.joueur.tp(p.x, p.z, p.cap, { pied: true }); } catch { /* joueur simple */ } } }
+    const pose = [{ x: J.x, z: J.z }, ...S.slice(0, 1)]; for (const a of [...S.slice(1), ...R]) { const mini = parle(a) ? 0.95 : 1.15, q = a.fixe || assis(a) ? null : pose.find((o) => Math.hypot(o.x - a.x, o.z - a.z) < mini); if (q) { const p = autour(q, ecart(a, q) > 0.1 ? Math.atan2(a.x - q.x, a.z - q.z) : Math.random() * 6.28, parle(a) ? [1.25, 1.5] : [1.7, 2.2, 2.8], a, 0.8); if (p) a.place(p.x, p.z, a.cap, a.y); } pose.push(a); }
   }
   /** ceux qui se parlent se tournent les uns vers les autres ; ceux qui sont assis ne tournent que la tête */
   face(L) {
     const m = this.m, J = this.J, C = this.jeu.marcheur?.r, parlent = new Set(L.map((r) => r.qui)), A = m.acteurs.filter((a) => !a.vehicule && !a.entite?.mort && !a.fantome && parlent.has(a.qui) && ecart(a, this.J) < 9); let b = null, bd = 9;
-    for (const a of A) { const d = ecart(a, J); if (d < bd) { bd = d; b = a; } } for (const a of A) { const v = a === b || !b ? J : ecart(a, J) < 3.2 ? J : b; a.regarde?.(v); if (a.posture === 'assis' || a.libre) continue; try { a.tourne?.(v); } catch { /* corps simple */ } }
-    if (b && J.pied && C && !C.geste) { const c = Math.atan2(b.x - J.x, b.z - J.z); C.cap = c; C.camCap = c; J.cap = c; }
+    for (const a of A) { const d = ecart(a, J); if (d < bd) { bd = d; b = a; } } for (const a of A) { const v = a === b || !b ? J : ecart(a, J) < 3.2 ? J : b; a.regarde?.(v); if (a.posture === 'assis' || a.posture === 'a_terre' || a.fixe || a.libre) continue; if (a.geste && !a.gesteH) try { a.finGeste?.(true); } catch { /* corps simple */ } const c = Math.atan2(v.x - a.x, v.z - a.z); try { if (Math.abs(Math.atan2(Math.sin(c - (a.cap || 0)), Math.cos(c - (a.cap || 0)))) > 1.1 && a.place) a.place(a.x, a.z, c, a.y); else a.tourne?.(v); } catch { /* corps simple */ } }
+    if (b && J.pied && C) { if (C.geste && ecart(b, J) < 4) try { C.finGeste?.(true); } catch { /* corps simple */ } const c = Math.atan2(b.x - J.x, b.z - J.z); C.cap = c; C.camCap = c; J.cap = c; this.moi().regarde(b); }
   }
+  /** ce qui se trouve entre l'objectif et le visage (un dos, un passant qui s'arrête) n'est pas dessiné le temps du plan */
+  masque(q, c) {
+    this.demasque(); if (this.rapide || !q?.de) return; const j = this.jeu, J = this.J, [ox, , oz] = q.de, dx = q.vers[0] - ox, dz = q.vers[2] - oz, L2 = dx * dx + dz * dz || 1, L = Math.sqrt(L2), de = (k) => (typeof k === 'string' ? this.a[k] : k), garde = [de(c.sur), de(c.avec)], moi = garde.some((g) => g && (g.joueur || g === J)), l = [];
+    const teste = (x, z, y) => { const px = x - ox, pz = z - oz, t = (px * dx + pz * dz) / L2, e = Math.abs(px * dz - pz * dx) / L; return Math.abs((y || 0) + 0.9 - q.de[1]) < 2.4 && ((t > 0 && t < 0.94 && e < 0.4 + 0.12 * L * t * (L < 4 ? 1 : 0)) || Math.hypot(px, pz) < 0.62); };
+    for (const a of this.m.acteurs) if (!garde.includes(a) && a.fig && a.fig.visible !== false && !a.vehicule && !a.entite?.mort && teste(a.x, a.z, a.y)) l.push(a.fig); if (!moi && J.pied && c.cadre !== 'large' && c.cadre !== 'dessus') { const f = j.marcheur?.r?.fig; if (f && f.visible !== false && teste(J.x, J.z, J.y)) l.push(f); }
+    try { for (const p of j.systemes?.get?.('gens')?.foule?.proches?.(ox + dx / 2, oz + dz / 2, L / 2 + 1.5) || []) if (p.f && p.f.visible !== false && teste(p.x, p.z, p.y)) l.push(p.f); } catch { /* sans foule */ } for (const f of l) f.visible = false; this.masques = l; if (l.length && !this.masqueFin) { this.masqueFin = true; this.m.defait.push(() => this.demasque()); }
+  }
+  demasque() { for (const f of this.masques || []) f.visible = true; this.masques = null; }
   /** cadrage calculé au moment du plan, là où sont vraiment les gens : cadre.js cherche une place d'où on les voit */
   objectif(c, nom = '') {
-    if (!c.cadre) return c; const h = this, K = (this.cadreur_ ||= new Cadreur(this.jeu, (k) => (k === '*' ? this.m.acteurs : this.a[k] || this.m.qui(k)?.acteur || null))), W = this.jeu.W; let q = null; const f = () => { if (!q) { q = K.cadre({ ...c, sur: c.sur ?? h.m.dernierParleur ?? h.J }); h.jeu.histoire?.cadres?.push({ id: h.f, nom, cadre: c.cadre, qui: c.sur?.qui || (c.sur === h.J ? 'joueur' : ''), ...q }); } return q; }, rel = (p) => [p[0], p[1] - W.h(p[0], p[2]), p[2]];
+    if (!c.cadre) return c; const h = this, K = (this.cadreur_ ||= new Cadreur(this.jeu, (k) => (k === '*' ? this.m.acteurs : this.a[k] || this.m.qui(k)?.acteur || null))), W = this.jeu.W; let q = null; const f = () => { if (!q) { q = K.cadre({ ...c, sur: c.sur ?? h.m.dernierParleur ?? h.J }); h.jeu.histoire?.cadres?.push({ id: h.f, nom, cadre: c.cadre, qui: c.sur?.qui || (c.sur === h.J ? 'joueur' : ''), ...q }); try { h.masque(q, { ...c, sur: c.sur ?? h.m.dernierParleur ?? h.J }); } catch (e) { console.error('[histoire] masque', e.stack || e); } } return q; }, rel = (p) => [p[0], p[1] - W.h(p[0], p[2]), p[2]];
     return { get de() { return rel(f().de); }, get vers() { return rel(f().vers); }, get fov() { return f().fov; }, sur: c.sur };
   }
   /** caméra posée à la main, en coordonnées du monde (y absolu) : dans une pièce à étages, « 1,7 m au-dessus du sol » ne veut rien dire */
   vue(de, vers, fov = 40, a = null) { const W = this.jeu.W, r = (p) => [p.x, p.y - W.h(p.x, p.z), p.z]; return { get de() { return r(de); }, get a() { return a ? r(a) : null; }, get vers() { return r(vers); }, fov, sur: true }; }
   /** caméra posée devant le pare-brise d'un véhicule : on voit les deux de face */
   cabine(v, o = {}) { return { cadre: 'cabine', sur: v, ...o }; }
-  /** scène entendue derrière une façade : la caméra regarde la fenêtre et s'approche très lentement */
-  *facade(b, { porte, h = 4.6, recul = 9, ...o } = {}) {
+  /** scène entendue derrière une façade : la caméra regarde la fenêtre (éclairée, deux ombres à table) et s'approche très lentement */
+  *facade(b, { porte, h = 4.6, recul = 9, fenetre = true, ...o } = {}) {
     this.bavarde?.arrete();
-    const [x, z, c] = Array.isArray(porte) ? porte : PORTES_INTERIEURS[porte] || [this.J.x, this.J.z, 0]; yield* this.m.scene(this.plans(this.l(b, o), { ...o, camera: { cadre: 'facade', sur: [x, this.jeu.W.h(x + Math.sin(c), z + Math.cos(c)) + h, z, c], recul } }, b), { passable: true });
+    const [x, z, c] = Array.isArray(porte) ? porte : PORTES_INTERIEURS[porte] || [this.J.x, this.J.z, 0], sol = this.jeu.W.h(x + Math.sin(c), z + Math.cos(c)); let L = null; if (fenetre && !this.rapide) { objet(this, 'fenetre_cuisine', { x: x + Math.sin(c) * 0.02, z: z + Math.cos(c) * 0.02, y: sol + h - 0.95, cap: c }); try { L = this.jeu.R?.lampes?.ajoute([{ x: x + Math.sin(c) * 0.9, y: sol + h + 0.1, z: z + Math.cos(c) * 0.9, couleur: 0xffb765, portee: 6, intensite: 0.35, halo: 0, jour: 1 }]); this.m.defait.push(() => L?.retire()); } catch { /* sans lampes */ } } yield* this.m.scene(this.plans(this.l(b, o), { ...o, camera: { cadre: 'facade', sur: [x, this.jeu.W.h(x + Math.sin(c), z + Math.cos(c)) + h, z, c], recul } }, b), { passable: true });
   }
   /** noir > 0 : l'écran est noir, un changement de lieu se prépare (les essais arrêtent leur montre) */
   async noirci(f) { this.noir = (this.noir || 0) + 1; try { return await f(); } finally { this.noir--; } }

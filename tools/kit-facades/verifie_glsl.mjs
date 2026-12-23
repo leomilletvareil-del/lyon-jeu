@@ -26,6 +26,6 @@ function lit(nom, m, plus = '') {
 }
 for (const niveau of ['haute', 'moyenne', 'legere']) {
   const prepare = creerBranche({ U: creerUniformes(), niveau, table: [], lib: {}, inverse: true, reflets: niveau === 'haute' }), X = new T.Texture(), M = fabrique({ mat: { prepare } }, { etat: X, etatS: X, fiche: X }, X, { tex: X, motifs: new Uint8Array(4 * 4 * 2 * 14), cou: Array.from({ length: 18 }, () => new T.Vector4()), chr: Array.from({ length: 18 }, () => new T.Vector3()) }, { simple: niveau === 'legere', biais: 0 });
-  lit(niveau + '_mur', M.mur); lit(niveau + '_vitre', M.vitre); lit(niveau + '_horizon', M.horizon, '#define FLAT_SHADED\n#define USE_BATCHING\n'); if (niveau === 'haute') { lit('ombre', M.ombre, '#define DEPTH_PACKING 3201\n'); lit('ombre_proche', M.ombreP, '#define DEPTH_PACKING 3201\n'); }
+  lit(niveau + '_mur', M.mur, '#define USE_BATCHING\n'); lit(niveau + '_vitre', M.vitre, '#define USE_BATCHING\n'); lit(niveau + '_horizon', M.horizon, '#define FLAT_SHADED\n#define USE_BATCHING\n'); if (niveau === 'haute') { lit('ombre', M.ombre, '#define DEPTH_PACKING 3201\n#define USE_BATCHING\n'); lit('ombre_proche', M.ombreP, '#define DEPTH_PACKING 3201\n#define USE_BATCHING\n'); }
 }
 console.log(faute ? `ÉCHEC : ${faute}` : `RÉUSSI : ${n} shaders`); process.exit(faute ? 1 : 0);

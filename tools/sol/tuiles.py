@@ -356,6 +356,8 @@ def marques(P, T):
         q = pickle.load(open(f, 'rb'))
         for x, z, a, l, w, c, net in q['r']: rect((x, z), a, l, w, COUL[int(c)])
         for c, tr, k, net in q['p']:
+            fo = Polygon(c); ep = 2 * fo.area / max(fo.length, .01); sol_ = fo.area / max(fo.convex_hull.area, 1e-6)      # tache déchiquetée (pierre de bordure, reflet, symbole à demi caché) : mieux vaut rien ; on garde les formes pleines et nettes et les traits fins
+            if not (sol_ > .82 and fo.area > .12 and net > 1.25 or ep < .17 and net > 1.35 and fo.length > 2.4): continue
             v = np.concatenate([c, *tr]); r = np.cumsum([len(c)] + [len(t) for t in tr]).astype(np.uint32)
             for t in ec.triangulate_float64(v, r).reshape(-1, 3): met('peinture', v[t], v[t].copy(), COUL[k], Polygon(c).area)
         for nom, x, z, t, lo, la, v in q.get('s', []):                        # symboles reconnus : dessin net de l'atlas, à la taille mesurée
@@ -492,14 +494,42 @@ def joints(q, nmax=10):
         if med < 92 or so.sum() < 600: continue
         h = np.clip(cv2.GaussianBlur(im, (0, 0), .8) - cv2.GaussianBlur(im, (0, 0), 4), -9, 9); gx, gy = cv2.Sobel(h, cv2.CV_32F, 1, 0), cv2.Sobel(h, cv2.CV_32F, 0, 1); e = (gx * gx + gy * gy) * so; z4 += (e * np.exp(4j * np.arctan2(gy, gx))).sum(); n += float(e.sum()); k += 1
     return abs(z4) / n if k > 1 and n else None
+def accorde(P):
+    """une place d'un seul revêtement a une seule teinte : les morceaux dont la mesure s'écarte (parasols blancs, ombre d'un immeuble) prennent celle de l'ensemble"""
+    pal = P['palette']; L = [(i, q) for i, (c, m, t, g) in enumerate(P['classes']) if c in ('place', 'place2', 'pieton') and m not in ('herbe', 'terre', 'sous_bois', 'gore') for q in polys(g)]
+    if len(L) < 2: return
+    par = list(range(len(L))); cle = [P['classes'][i][:2] for i, _ in L]
+    def rac(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    G = [q for _, q in L]; a, b = STRtree(G).query(G, 'dwithin', .35)
+    for i, j in zip(a, b):
+        if i < j and cle[i] == cle[j]: par[rac(i)] = rac(j)
+    gr = collections.defaultdict(list); [gr[rac(i)].append(i) for i in range(len(L))]; neuf = {}
+    for g in gr.values():
+        w = np.array([G[i].area for i in g])
+        if len(g) < 2 or w.sum() < 120: continue
+        l = np.array([np.dot(pal[P['classes'][L[i][0]][2]], (.21, .72, .07)) for i in g]); o = np.argsort(l); m = o[np.searchsorted(np.cumsum(w[o]), w.sum() / 2)]; lim = .22 if cle[g[0]][0] != 'pieton' else .5
+        for i, v in zip(g, l):
+            if abs(math.log2(max(v, 1e-3) / max(l[m], 1e-3))) > lim: neuf[i] = P['classes'][L[g[m]][0]][2]
+    if not neuf: return
+    ote = collections.defaultdict(list); [ote[L[i][0]].append((i, t)) for i, t in neuf.items()]; o = []; par_c = collections.defaultdict(list); [par_c[i].append(k) for k, (i, _) in enumerate(L)]
+    for n, (c, m, t, g) in enumerate(P['classes']):
+        if n not in ote: o.append((c, m, t, g)); continue
+        ch = dict(ote[n]); r_ = [G[k] for k in par_c[n] if k not in ch]
+        if r_: o.append((c, m, t, MultiPolygon(r_)))
+        for t2 in sorted(set(ch.values())): o.append((c, m, t2, MultiPolygon([G[k] for k, v in ch.items() if v == t2])))
+    P['classes'] = o; print('  teintes de place accordées', len(neuf), round(sum(G[i].area for i in neuf)), 'm2', flush=True)
 def pierre(P):
     """trottoirs et places donnés pour de l'asphalte mais clairs sur la photo : des dalles s'ils ont des joints, sinon une pierre ou un béton lisse"""
     o, a, nb = [], 0., 0; pal = P['palette']
     for c, m, t, g in P['classes']:
         L = float(np.dot(pal[t], (.21, .72, .07)))
-        if c not in ('trottoir', 'pieton', 'place') or m != 'asphalte' or L < .25: o.append((c, m, t, g)); continue
+        beton = c == 'place' and m == 'beton'
+        if not beton and (c not in ('trottoir', 'pieton', 'place') or m != 'asphalte' or L < .25): o.append((c, m, t, g)); continue
         d, r_ = [], []
-        for q in polys(g): j = joints(q) if q.area > 40 else None; ok = j is not None and j > (.12 if L > .275 else .35); (d if ok else r_).append(q)
+        for q in polys(g): j = joints(q) if q.area > 40 else None; ok = j is not None and j > (.12 if L > .275 or beton else .35); (d if ok else r_).append(q)
+        if beton and sum(q.area for q in d) > .4 * g.area: d, r_ = d + r_, []            # une place dallée l'est partout
         if d: o.append((c, 'dalles', t, MultiPolygon(d))); a += sum(q.area for q in d); nb += len(d)
         if r_: o.append((c, 'beton' if L > .275 else m, t, MultiPolygon(r_)))
     P['classes'] = o
@@ -529,7 +559,7 @@ def soigne(P, T):
         if t == 0: pal.append(DEF.get(m, DEF['asphalte'])); P['ponts'][i] = (c, m, len(pal) - 1, g)
     if faux: print('  girons rendus au sol', len(faux), 'sur', len(faux) + len(bons), flush=True)
 def secteur(I, J):
-    t0 = time.time(); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); T = Terrain(I, J, P); pierre(P); soigne(P, T); bandes, seuls = murs(P, T); trous = U(P['marches']); bandes = bandes.difference(trous); cl = [('mur', 'mur', 0, bandes)] if not bandes.is_empty else []
+    t0 = time.time(); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); T = Terrain(I, J, P); accorde(P); pierre(P); soigne(P, T); bandes, seuls = murs(P, T); trous = U(P['marches']); bandes = bandes.difference(trous); cl = [('mur', 'mur', 0, bandes)] if not bandes.is_empty else []
     if not trous.is_empty: cl.append(('trou', 'trou', 0, trous))
     for c, m, t, g in P['classes']:                                          # les murets isolés restent sur le sol : ils y reprennent la matière voisine
         if c == 'mur': c, m, t = 'cour', 'beton', next((k for k, p in enumerate(P['palette']) if k and abs(p[0] - DEF['beton'][0]) < .06), 1)

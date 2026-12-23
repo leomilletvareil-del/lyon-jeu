@@ -5,7 +5,7 @@ Arrêt propre : créer /home/claude/raw/eq_rues/STOP."""
 import sys, os, json, time, subprocess, hashlib, shutil
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(os.path.dirname(ICI)); EQ = '/home/claude/raw/eq_rues/'; sys.path.insert(0, ICI); import ortho5
 ETAT = os.environ.get('LYON_ETAT') or EQ + 'etat.json'; FERME = bool(os.environ.get('LYON_FERME'))                        # FERME : machine de GitHub (tools/ferme/sol_lot.py), plusieurs copies à la fois, rien à effacer ni à sommer
-V = dict(plan=4, peinture=6, tk=1, tuiles=8, mobilier=2, arbres=1, pietons=1)                        # versions des étapes
+V = dict(plan=5, peinture=6, tk=1, tuiles=9, mobilier=3, arbres=2, pietons=1)                        # versions des étapes
 DEP = dict(plan=(), peinture=('plan',), tk=('plan',), tuiles=('plan', 'peinture', 'tk', 'relief'), mobilier=('plan', 'relief'), arbres=('plan', 'relief'), pietons=('plan', 'peinture'))
 SCRIPT = dict(plan='plan.py', peinture='peinture.py', tk='trottoir_secteur.py', tuiles='tuiles.py', mobilier='mobilier_secteur.py', arbres='arbres_secteur.py', pietons='pietons_secteur.py')
 PHOTO = {'plan', 'peinture', 'tuiles', 'arbres'}
@@ -28,16 +28,16 @@ def relief(I, J):
 EMP = {}
 GROUPES = [('plan',), ('peinture',), ('tk', 'tuiles', 'mobilier', 'arbres', 'pietons')]                       # chacun dans un processus fils (les bibliothèques ne sont lues qu'une fois)
 FONCTION = dict(plan='fabrique', peinture='releve', tk='ecrit', tuiles='secteur', mobilier='secteur', arbres='secteur', pietons='secteur')
-def groupe(g, I, J, limite=1500):
+def groupe(g, I, J, limite=900):
     """exécute les étapes g dans un fils : ([(étape, secondes)], réussite)"""
     import importlib
     for k in SCRIPT.values(): importlib.import_module(k[:-3])
     etat = f'/tmp/rues-etapes-{os.getpid()}'; open(etat, 'w').close(); pid = os.fork()
     if not pid:
-        code = 1; c0 = sum(os.times()[:2])
+        code = 1; c0 = sum(os.times()[:2]); import faulthandler
         try:
             for k in g:
-                fd = os.open(f'{EQ}log/{k}_{I}_{J}.log', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644); os.dup2(fd, 1); os.dup2(fd, 2); os.close(fd); t = time.time(); getattr(importlib.import_module(SCRIPT[k][:-3]), FONCTION[k])(I, J); sys.stdout.flush(); c1 = os.times()
+                fd = os.open(f'{EQ}log/{k}_{I}_{J}.log', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644); os.dup2(fd, 1); os.dup2(fd, 2); os.close(fd); faulthandler.dump_traceback_later(limite - 30, exit=True); t = time.time(); getattr(importlib.import_module(SCRIPT[k][:-3]), FONCTION[k])(I, J); sys.stdout.flush(); c1 = os.times()
                 with open(etat, 'a') as q: q.write(f'{k} {time.time() - t:.1f} {c1[0] + c1[1] - c0:.0f}\n')
                 c0 = c1[0] + c1[1]
             code = 0

@@ -64,3 +64,16 @@ def chaines(F, joint=1.7):
         while s[L[-1]] not in vus: L.append(s[L[-1]]); vus.add(L[-1])
         a = [F[L[k - 1]]['d'][0] * F[L[k]]['d'][0] + F[L[k - 1]]['d'][1] * F[L[k]]['d'][1] for k in range(len(L))]; k = int(np.argmin(a)); out.append(L[k:] + L[:k])
     return out
+PORTE = .75                                                       # demi-largeur d'une porte d'allée ordinaire
+def portes_sures(f):
+    """portes d'allée dont la place est connue : [(centre, demi-largeur, numéro, preuve)], et numéros dont on ne sait pas où est la porte.
+    Mesuré : le point « numéro de rue » de la Métropole est au MILIEU de la façade trois fois sur quatre, pas au droit de la porte ; il ne vaut que confirmé par un seuil, une entrée relevée, ou s'il n'est pas au milieu."""
+    S = [q for q in f['seuils'] if .7 < q[1] < 4.4]; E = [u for u, t in f['portes'] if t not in ('shop', 'exit', 'emergency', 'garage', 'service')]; P, libres, pris = [], [], set()
+    for u, num in f['nums']:
+        e = min(E, key=lambda e: abs(e - u), default=None); milieu = abs(u / f['L'] - .5) < .12
+        if e is not None and abs(e - u) < (f['L'] / 2 if milieu else 3) and e not in pris: q = min(S, key=lambda q: abs(q[0] - e), default=None); q = q if q and abs(q[0] - e) < 1.2 else None; P.append((q[0] if q else e, max(.55, q[1] / 2) if q else PORTE, num, 'entree')); pris.add(e); continue
+        q = min(S, key=lambda q: abs(q[0] - u), default=None)
+        if q is not None and abs(q[0] - u) < (.6 if milieu else 1.4) and q[0] not in pris: P.append((q[0], max(.55, q[1] / 2), num, 'seuil')); pris.add(q[0])
+        elif not milieu: P.append((u, PORTE, num, 'numero'))
+        else: libres.append(num)
+    return sorted(P), libres

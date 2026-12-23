@@ -131,6 +131,11 @@ def borne_carree(m): m.mat('#bab4a8', .85); m.boite((0, .23, 0), (.34, .46, .34)
 @modele
 def borne_cube(m): m.mat('#bcb9b1', .85); m.boite((0, .25, 0), (.6, .5, .6), .02)
 @modele
+def colonne_lumineuse(m):
+    """pilier de pierre carré à fente lumineuse (rangées de la place des Terreaux) : forme simple, sans le décor de l'œuvre"""
+    m.mat('#a3a098', .8); m.boite((0, 1.5, 0), (.42, 3., .42), .012); m.mat('#8f8c84', .8); m.boite((0, .03, 0), (.5, .06, .5), .005)
+    for q in range(4): a = q * np.pi / 2; m.mat((1, .95, .86), .3, 0, .8); m.boite((.2115 * np.sin(a), 2.45, .2115 * np.cos(a)), (.1, .7, .004), 0, -a)
+@modele
 def velo_station(m):
     m.mat(GRIS, .45, .4); m.boite((0, .38, 1.0), (.16, .76, .2), .03); m.mat(ACIER, .3, .6); m.boite((0, .74, .9), (.1, .08, .16), .02)
     m.mat('#a32a2a', .4, .1); velo(m)

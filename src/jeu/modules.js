@@ -1,3 +1,4 @@
+import { mondeAPied } from './monde.js';
 // Table des modules d'équipe. Un module absent ou en panne est remplacé par une version de secours : le jeu tourne quand même.
 // (esbuild laisse passer un import() introuvable quand il porte un .catch)
 const absent = (nom) => (e) => { console.warn(`[jeu] module « ${nom} » absent :`, e.message); return null; };
@@ -27,7 +28,7 @@ export async function chargeModules(ctx, { avance = () => {}, choix = {}, limite
     const T = TABLE[nom], t = performance.now(); let m = null;
     if (T.si && !T.si(etat)) { M[nom] = NEUTRE; etat[nom] = 'dans le sol'; fait += T.poids; return; }
     if (choix[nom] === false) { M[nom] = NEUTRE; etat[nom] = 'écarté'; return; }
-    if (choix[nom] !== 'secours') { const src = await T.charge(), f = src && (src[T.fabrique || 'creer']); if (f) try { m = await delai(Promise.resolve(T.monte ? T.monte(f, ctx) : f(ctx)), limite, nom); if (m && !m.maj) m.maj = () => {}; const v = T.verifie ? T.verifie(m) : true; if (v !== true) { m.dispose?.(); throw new Error(v); } etat[nom] = 'équipe'; } catch (e) { console.error(`[jeu] module « ${nom} » en panne, secours :`, e.stack || e.message); m = null; } else if (src) console.warn(`[jeu] module « ${nom} » sans fonction creer`); }
+    if (choix[nom] !== 'secours') { const src = await T.charge(), f = src && (src[T.fabrique || 'creer']); if (f) try { m = await delai(Promise.resolve(T.monte ? T.monte(f, ctx) : f(nom === 'gens' ? Object.create(ctx, { monde: { value: mondeAPied(ctx.monde) } }) : ctx)), limite, nom); if (m && !m.maj) m.maj = () => {}; const v = T.verifie ? T.verifie(m) : true; if (v !== true) { m.dispose?.(); throw new Error(v); } etat[nom] = 'équipe'; } catch (e) { console.error(`[jeu] module « ${nom} » en panne, secours :`, e.stack || e.message); m = null; } else if (src) console.warn(`[jeu] module « ${nom} » sans fonction creer`); }
     if (!m && T.secours) try { m = await T.secours(ctx); etat[nom] = 'secours'; console.info(`[jeu] ${nom} : version de secours`); } catch (e) { console.error(`[jeu] secours « ${nom} » :`, e.stack || e.message); }
     M[nom] = m || NEUTRE; if (!m) etat[nom] = 'vide'; fait += T.poids; avance(T.titre, fait / total, nom); M[nom].duree = Math.round(performance.now() - t);
   };

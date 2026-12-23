@@ -18,10 +18,28 @@ def reseau():
         d = paquet.lit(f).get('reseau')
         if d: return d if isinstance(d, dict) else json.loads(bytes(d))
     return json.load(open(RAC + '/public/ville/reseau.json'))
-def debout(x, z, g):
+def rangees(P, d=7.4, n=5):
+    """points d'une même rangée serrée : {(x, z): cap de la rangée}"""
+    if len(P) < n: return {}
+    T = cKDTree(P); par = list(range(len(P)))
+    def rac(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    for i, j in T.query_pairs(d): par[rac(i)] = rac(j)
+    G = collections.defaultdict(list); [G[rac(i)].append(i) for i in range(len(P))]; o = {}
+    for g in G.values():
+        if len(g) < n: continue
+        for i in g: k = [j for j in T.query(P[i], k=3)[1] if j < len(P) and j != i]; v = P[k[-1]] - P[k[0]] if len(k) > 1 else P[k[0]] - P[i]; o[(round(P[i][0], 2), round(P[i][1], 2))] = float(math.atan2(v[0], v[1]) + math.pi / 2)
+    return o
+def ombre_haute(x, z):
+    """un objet de plus de deux mètres porte-t-il une ombre fine ici, au soleil, sur la photo de 2023 ?"""
+    im = ortho5.vue(x - 3, z - 3, x + 3, z + 3, .05, False).astype(np.float32); L = cv2.GaussianBlur(im.mean(2), (0, 0), 1.); Y, X = np.mgrid[:120, :120]; d = np.hypot(X - 59.5, Y - 59.5) * .05; f = float(np.percentile(L[(d > .8) & (d < 2.6)], 65))
+    if f < 85: return False
+    t = np.arange(36) * math.pi / 18; r = np.arange(.6, 2.2, .1)[:, None]; v = np.median(L[np.round(59.5 + r * np.sin(t) / .05).astype(int), np.round(59.5 + r * np.cos(t) / .05).astype(int)], axis=0) / f; k = int(v.argmin()); return bool(v[k] < .66 and min(v[(k + 4) % 36], v[(k - 4) % 36]) > v[k] + .12)
+def debout(x, z, g, sur=False):
     """objet bas encore là sur la photo de 2023 ? Au soleil, son ombre touche son pied ; à l'ombre ou sous un arbre, on croit le plan"""
     im = ortho5.vue(x - 1.5, z - 1.5, x + 1.5, z + 1.5, .05, False).astype(np.float32); L = cv2.GaussianBlur(im.mean(2), (0, 0), 1.2); Y, X = np.mgrid[:60, :60]; d = np.hypot(X - 29.5, Y - 29.5) * .05; a = d > g / 2 + .3; f = float(np.median(L[a])); v = im[a].mean(0)
-    if L.max() < 5 or f < 92 or v[1] > 1.12 * v[2] or np.percentile(L[a], 90) > 1.7 * max(np.percentile(L[a], 10), 1): return True
+    if L.max() < 5 or f < 92 or v[1] > 1.12 * v[2] or np.percentile(L[a], 90) > 1.7 * max(np.percentile(L[a], 10), 1): return not sur
     k = np.arange(24) * math.pi / 12; r = g / 2 + .16; q = L[np.round(29.5 + r * np.sin(k) / .05).astype(int), np.round(29.5 + r * np.cos(k) / .05).astype(int)]; return bool(q.min() < .72 * f or abs(float(L[d < g * .3].mean()) - f) > .16 * f)
 def secteur(I, J):
     t0 = time.time(); S = Source(I, J); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); R, B = P['R'], P['B']; x0, z0 = X0 + I * C, Z0 + J * C; shapely.prepare(R); shapely.prepare(B); INST, FEUX, PAN, PLA = [], [], [], []; n = collections.Counter(); V = P['voies']; Tv = STRtree([LineString(v['P']) for v in V]) if V else None; Bs = np.array([LineString(c) for l in lignes(seg(B.boundary, 60)) for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 10)) if len(c) > 1], object); Tb = STRtree(Bs) if len(Bs) else None; Rl = np.array([LineString(c) for l in lignes(seg(R.boundary, 40)) for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 10)) if len(c) > 1], object); Tr = STRtree(Rl) if len(Rl) else None; D = U([g for *_, g in P['ponts']]) if P['ponts'] else Polygon(); shapely.prepare(D); pose_ = collections.defaultdict(list); SO = ['plan']; COMPTE = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))   # type -> source -> [relevés, posés]
@@ -76,7 +94,12 @@ def secteur(I, J):
         v, s, t, d, l = rue(x, z); q = quartier(x, z); quai = Te is not None and len(Te.query(Point(x, z), 'dwithin', 26)) > 0; large_ = v['w']['left'][0] + v['w']['right'][0]
         nom = 'mat_crosse' if 'bent' in m or he >= 7 or (v['t'] <= 3 and l < large_ / 2 + 4 and not quai and q != 'vieux') else 'candelabre_double' if quai and l < 14 else 'candelabre' if q in ('centre', 'vieux') else 'mat_place' if l > large_ / 2 + 4 or he and he <= 5 else 'mat_crosse'
         pose(nom, x, z, cap(d))
+    f7 = np.array([[x, z] for (x, z, y), a in zip(aff, at) if a // 64 == 7]).reshape(-1, 2); dense = rangees(f7)
     for (x, z, y), a in zip(aff, at):
+        if a // 64 == 7 and (round(x, 2), round(z, 2)) in dense:            # cinq mâts ou plus tous les sept mètres : ce ne sont pas des réverbères. Une ombre haute sur la photo : colonne lumineuse ; sinon un projecteur encastré dans le sol
+            vu('lampe', x, z, 'plan'); lam.append((x, z))
+            if ombre_haute(x, z): pose('colonne_lumineuse', x, z, dense[(round(x, 2), round(z, 2))])
+            continue
         if a // 64 == 7: vu('lampe', x, z, 'plan'); lampe(x, z, osm_l[To.query([x, z])[1]][2] if To is not None and To.query([x, z])[0] < 3.5 else {})
     for x, z, p in osm_l:
         vu('lampe', x, z, 'osm'); q = hors(x, z)
@@ -164,15 +187,20 @@ def secteur(I, J):
         SO[0] = 'plan'
         q = a[:, :2]; m = (q.min(0) + q.max(0)) / 2; e = np.ptp(q, axis=0)
         if not .06 < e.max() < .75 or e.min() < .55 * e.max() or shapely.contains_xy(B, *m): continue
-        b = bord(*m, 3.)
-        if b is None or not -.4 < b[2] < 2.6: continue
+        (_, _), (l, w), an = cv2.minAreaRect((q - m).astype(np.float32)); g = math.sqrt(max(l * w, 0)); carre = Polygon(q).area > .93 * l * w > 0; b = bord(*m, 3.); an = -math.radians(an); x, z = m
         if any(np.hypot(*(m - np.array(c))) < .5 for c in lam): continue
-        (_, _), (l, w), an = cv2.minAreaRect((q - m).astype(np.float32)); g = math.sqrt(max(l * w, 0)); carre = Polygon(q).area > .93 * l * w > 0
-        if g < .3 and shapely.contains_xy(R, *m): continue                  # clous d'un passage piéton, à plat sur la chaussée
-        x, z = (b[0][0] - b[1][0] * .25, b[0][1] - b[1][1] * .25) if b[2] < .15 else m; an = -math.radians(an)
-        if g >= .33 and not debout(*m, g): continue                         # borne levée au plan mais absente de la photo de 2023
+        if g < .33:                                                         # tube ou fonte : au bord d'une chaussée ; sur la chaussée ce sont les clous d'un passage, à plat
+            if b is None or not -.05 < b[2] < 2.6: continue
+            if b[2] < .15: x, z = b[0][0] - b[1][0] * .25, b[0][1] - b[1][1] * .25
+        elif not debout(*m, g, b is not None and b[2] < -.6): continue      # borne de pierre : partout où le plan la lève, sauf si la photo de 2023 montre un sol vide (en pleine chaussée : seulement si on l'y voit)
         if carre: pose('borne_cube' if g > .5 else 'borne_carree' if g > .24 else 'potelet', x, z, an, ecart=.45)
         else: pose('potelet' if g < .24 else 'borne_ronde' if g > .33 else 'borne_fonte', x, z, 0, ecart=.45)
+    hp, ha = S.P.get('habp', (np.zeros((0, 3)), np.zeros(0, int))); hp = hp[np.asarray(ha, int) == 3][:, :2] if len(ha) else np.zeros((0, 2))      # potelets levés par un seul point ; serrés à moins de 85 cm, c'est une clôture
+    if len(hp) > 1:
+        dv = cKDTree(hp).query(hp, k=2)[0][:, 1]; SO[0] = 'plan'
+        for (x, z), e in zip(hp, dv):
+            b = bord(x, z, 3.)
+            if e > .85 and b is not None and -.05 < b[2] < 2.6 and not shapely.contains_xy(B, x, z): pose('potelet', *((b[0][0] - b[1][0] * .25, b[0][1] - b[1][1] * .25) if b[2] < .15 else (x, z)), 0, ecart=.45)
     for p, k, g, A in S.osm:
         if k != 'P' and p.get('amenity') != 'toilets' or not dehors(p): continue
         c = g.centroid; x, z = c.x, c.y; a = p.get('amenity'); SO[0] = 'osm'

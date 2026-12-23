@@ -8,6 +8,7 @@ on:
     branches: ['devantures/**']
 permissions:
   contents: write
+concurrency: { group: devantures, cancel-in-progress: false }      # un seul envoi à la fois : jamais plus de 8 machines sur Panoramax
 jobs:
   plan:
     runs-on: ubuntu-latest

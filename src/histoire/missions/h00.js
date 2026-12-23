@@ -1,16 +1,17 @@
 // h00 « Mardi » — prologue. On joue Lucien Passot, dit la Navette, le soir de sa dernière tournée. Personne ne le sait.
 import { aide } from '../recit.js';
+import { objet } from '../accessoires.js';
 
 export default {
   id: 'h00', ossature: 'tournée, puis calme', titre: 'Mardi', icone: 'T', de: 'mado', genre: 'histoire', une: true, desc: 'Le premier mardi du mois, un homme fait sa tournée. Quatre enveloppes, quatre politesses.',
   *recit(m) {
-    const h = aide(m, 'h00'); m.decor({ foule: 0.5, circulation: 0.5 }); yield* h.ellipse('Mardi 3 novembre, 20 h 40', { lieu: 'bouchon', heure: 20.66, ambiance: 'nuit', qui: 'lucien' }); h.meteo('brouillard', 1);
+    const h = aide(m, 'h00'), PARC = [h.modele('populaire', 'ancienne'), h.modele('artisan', 'utilitaire')]; m.decor({ foule: 0.5, circulation: 0.5 }); try { m.jeu.M.vehicules.precharge?.(PARC); } catch { /* parc simple */ } yield* h.ellipse('Mardi 3 novembre, 20 h 40', { lieu: 'bouchon', heure: 20.66, ambiance: 'nuit', qui: 'lucien' }); h.meteo('brouillard', 1);
 
     // le seuil : elle lui noue son écharpe
-    const mado = h.acteur('mado', h.pres('bouchon', 0.95, 0)); yield* h.scene('seuil', { plans: { 0: { cadre: 'duo', sur: h.moi(), avec: mado, dist: 2.4 }, 3: { cadre: 'face', sur: h.moi(), avec: mado }, 6: { cadre: 'large', sur: mado, dist: 6 } } }); mado.va?.(...xz(h.pt('bouchon:comptoir')), { allure: 'marche' });
+    const mado = h.acteur('mado', h.pres('bouchon', 0.95, 0)); yield* h.scene('seuil', { plans: { 0: { cadre: 'duo', sur: h.moi(), avec: mado, dist: 2.4 }, 1: { cadre: 'face', sur: h.moi(), avec: mado }, 2: { cadre: 'face', sur: mado, avec: h.moi(), dist: 1.4 }, 3: { cadre: 'face', sur: h.moi(), avec: mado }, 4: { cadre: 'epaule', sur: mado, avec: h.moi() }, 5: { cadre: 'face', sur: h.moi(), avec: mado, dist: 1.2 }, 6: { cadre: 'large', sur: mado, dist: 6 } } }); mado.va?.(...xz(h.pt('bouchon:comptoir')), { allure: 'marche' });
 
     // le passage, puis la voiture
-    h.conseil('marche', 0.4); h.cause('passage', { apres: 1.5, ecart: 0.8 }); yield* h.marche('thiaffait_bas', 'Va jusqu’au passage Thiaffait'); const co = h.voiture('cave_burdeau@auto', { modele: 'ancienne', couleur: '#17181b' });
+    h.cause('passage', { apres: 1.5, ecart: 0.8 }); yield* h.marche('thiaffait_bas', 'Va jusqu’au passage Thiaffait'); const co = h.voiture('cave_burdeau@auto', { modele: PARC[0], couleur: '#17181b', identite: { usure: 0.06, salete: 0.05 } });
     yield* h.traboule('thiaffait', 'Monte par le passage, jusqu’à la rue Burdeau (E)', { sens: 'b' }); yield* m.vole(co, { texte: 'Monte dans Colette, ta voiture' }); h.joue('colette'); h.conseil('voiture', 1); h.conseil('chemin', 14); yield* h.point('colette', () => m.jeu.joueur.attache?.(co));
 
     // première enveloppe : la Mutuelle
@@ -30,10 +31,13 @@ export default {
     const gaston = h.acteur('gaston', h.pres('quai_antoine', 1.4, 0)); yield* h.trajet('quai_antoine', 'Troisième enveloppe : quai Saint-Antoine', { coupe: 18, titre: '21 h 40', heure: 21.66 }); yield* h.agit(gaston, 'Prendre l’enveloppe', { ligne: 'Rejoins Gaston Ravat au bord de l’eau', r: 2.8 }); const Q = h.pt('quai_antoine'); yield* h.scene('gaston', { plans: { 0: { camera: { de: [Q.x + 7.4, 1.9, Q.z + 4.2], a: [Q.x + 5.8, 1.75, Q.z + 2.8], vers: [Q.x - 2, 1.55, Q.z - 0.6], fov: 38 } }, 5: { cadre: 'duo', sur: h.moi(), avec: gaston, dist: 2.6 } } }); yield* h.point('gaston');
 
     // quatrième : les Soyeux, sous un parapluie
-    const edmond = h.acteur('edmond', h.pres('gourju', 1.5, 0)); yield* h.roule('gourju', 'Quatrième enveloppe : place Antonin-Gourju'); yield* h.agit(edmond, 'Prendre l’enveloppe', { ligne: 'Rejoins l’homme au parapluie', r: 2.8 }); yield* h.scene('edmond');
+    const edmond = h.acteur('edmond', h.pres('gourju', 1.5, 0)); h.abrite(edmond);
+    // un fourgon d'artisan, une échelle, les phares éteints : on ne saura qui c'était que bien plus tard
+    m.ligne = 'Quatrième enveloppe : place Antonin-Gourju'; if (!m.rapide) { m.P.but(h.pt('gourju@auto'), {}); const J = m.P.J; while (J.pied) yield; const T = h.trace(); let tT = 0; while (T.L < 62 && !((m.P.muet || m.jeu.faux) && (tT += m.dt) > 9)) yield; const F = [h.suiveur(44, { trace: T })]; T.fin(); F[0].eteint = true; m.musique('poursuite'); h.joue('fourgon'); h.fil(function* () { yield* this.m.attend(9); yield* this.un('fourgon_rue'); }); let choc = 0; const o = h.surChoc(() => { if (m.t > choc && F[0] && Math.hypot(F[0].x - J.x, F[0].z - J.z) < 9) { choc = m.t + 7; h.un('fourgon_choc', { urgent: true }); } }, 2); yield* h.echappe(F, { ligne: 'Sème le fourgon blanc', but: 'gourju@auto', bloque: () => h.rate('fourgon_sac') }); o(); m.musique(null); h.joue('fourgon_seme'); }
+    yield* h.roule('gourju', 'Quatrième enveloppe : place Antonin-Gourju'); yield* h.agit(edmond, 'Prendre l’enveloppe', { ligne: 'Rejoins l’homme au parapluie', r: 2.8 }); yield* h.scene('edmond');
 
     // la petite porte ; la caméra reste dehors
-    yield* h.ellipse('', { lieu: [-31.5, -178, -1.6], heure: 22.1, fn: (r) => { if (!r) { const c = h.pt('celestins@auto'); Object.assign(co, { x: c.x, z: c.z, cap: c.cap }); } } }); yield* h.agit('porte_celestins', 'Ouvrir la petite porte', { ligne: 'La petite porte, rue de Pazzi' }); const D = h.mur('porte_celestins');
+    yield* h.ellipse('', { lieu: [-31.5, -178, -1.6], heure: 22.1, fn: (r) => { if (!r) { const c = h.pt('celestins@auto'); Object.assign(co, { x: c.x, z: c.z, cap: c.cap }); } } }); const D = h.mur('porte_celestins'); objet(h, 'petite_porte', { x: D[0], z: D[1], cap: D[2], y: m.jeu.W.h(D[0] + Math.sin(D[2]) * 0.6, D[1] + Math.cos(D[2]) * 0.6) - 0.02 }); yield* h.agit([D[0] + Math.sin(D[2]) * 0.95, D[1] + Math.cos(D[2]) * 0.95, D[2] + Math.PI], 'Ouvrir la petite porte', { ligne: 'La petite porte, rue de Pazzi', r: 1.8 });
     yield* m.scene([{ camera: { de: [D[0] + Math.sin(D[2]) * 5 + 1.4, 1.5, D[1] + Math.cos(D[2]) * 5], vers: [D[0], 1.3, D[1]], fov: 38 }, duree: 2.4, action: () => { m.jeu.son?.('portiere'); } }, ...h.plans(h.l('porte'), { camera: { de: [D[0] + Math.sin(D[2]) * 3.4 + 0.8, 1.5, D[1] + Math.cos(D[2]) * 3.4], vers: [D[0], 1.4, D[1]], fov: 34 } })]); yield* h.point('porte', () => m.jeu.joueur.attache?.(co));
 
     // un crochet : une cuisine éclairée, une voix

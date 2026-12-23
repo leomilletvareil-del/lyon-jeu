@@ -18,6 +18,14 @@ def carte(b, f, r, k=16):
     ims += [d, lo]
     if r['px']: ims.append(cv2.resize(dec(r['px']), (w, h), interpolation=cv2.INTER_LINEAR))
     return ims
+def planche_rue(I, J, out, n=26, graine=1):
+    """façades mal vues d'avion et servies par les vues de la rue : avion, mosaïque (violet : toujours caché), lecture, lointain, proche"""
+    import rue; V, _ = rue._plan(I, J); B = [b for T in secteur(I, J).values() for b in T]; L = [(b, j) for b in B for j, f in enumerate(b['facades']) if f"{b['id']}/{j}" in V and f['L'] > 4.5 and f['v1'] - f['v0'] > 7]; L = random.Random(graine).sample(L, min(n, len(L))); C = []
+    for b, j in L:
+        f = b['facades'][j]; p = f"{F_}s_{I}_{J}/{b['id']}.pkl"; r = pickle.load(open(p, 'rb'))['F'][j]; a = apprete(f, 16); m = rue.marie(f, b, j, a, 16); c = carte(b, f, r); mo = (m or a or dict(g=c[0]))['g'].copy()
+        if m is not None: mo[m['cache']] = (90, 0, 90)
+        C.append((f"{f.get('rue')} {b['id']}/{j} {b['an']} {r['etat']} {r['vu']:.2f} {'rue seule' if m and 'seul' in m else 'avion + rue' if m else 'avion'}", [c[0], mo] + c[1:]))
+    planche(C, out, W=1900, H=260)
 if __name__ == '__main__':
     dos, s, out = sys.argv[1:4]; n = int(sys.argv[4]) if len(sys.argv) > 4 else 12; g = random.Random(int(sys.argv[5]) if len(sys.argv) > 5 else 0); rues = sys.argv[6:]; L = []
     for T in secteur(*map(int, s.split(','))).values():

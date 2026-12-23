@@ -7,7 +7,7 @@ const C = THREE.ShaderChunk;
 export function creerUniformes() {
   const v3 = (...a) => ({ value: new THREE.Vector3(...a) }), v4 = (...a) => ({ value: new THREE.Vector4(...a) });
   return {
-    lyTemps: v4(), /* neige posée, neige qui tombe, flaques, - */ lyNeige: v4(), lySoleilDir: v3(0, 1, 0), lyBrumeA: v3(.5, .6, .7), lyBrumeB: v3(.6, .65, .7), lyBrumeC: v3(.8, .75, .7), lyBrumeP: v4(.0004, 1 / 260, 0, .97), lyBrumeQ: v4(0, 1 / 30, -6, 0), lyBrumeF: v3(.5, .5, .5), lyNuageT: { value: null }, lyNuageP: v4(1500, 0, 0, 0), lyBruit: { value: null },
+    lyTemps: v4(), /* neige posée, neige qui tombe, flaques, - */ lyNeige: v4(), /* lumière diffuse : part de couleur gardée, gain, -, - */ lyAmbiP: v4(1, 1, 0, 0), lySoleilDir: v3(0, 1, 0), lyBrumeA: v3(.5, .6, .7), lyBrumeB: v3(.6, .65, .7), lyBrumeC: v3(.8, .75, .7), lyBrumeP: v4(.0004, 1 / 260, 0, .97), lyBrumeQ: v4(0, 1 / 30, -6, 0), lyBrumeF: v3(.5, .5, .5), lyNuageT: { value: null }, lyNuageP: v4(1500, 0, 0, 0), lyBruit: { value: null },
     lyOmbreT: { value: null }, lyOmbreM: { value: [] }, lyOmbreP: { value: [] }, lyOmbreR: v4(.02, .0095, 1, 0),
     lyVouteT: { value: null }, lyVouteP: v4(0, 0, 1, 0), lyVouteL: v4(0, 0, 1, 0), lyVouteQ: v4(1, 1, 1, 1), lyRebond: v3(), lyRebondDir: v3(),
     lyLampesT: { value: null }, lyGrille: v4(0, 0, 1, 0), lyEclN: { value: 0 }, lyEclA: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, lyEclB: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, lyEclC: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, 0, -1)) },
@@ -112,6 +112,12 @@ vec3 lyNg = normalize( nonPerturbedNormal * mat3( viewMatrix ) ), lyRw = normali
 #else
   vec3 lyV = vec3( 1., 1., 0. );
 #endif
+#ifdef LY_LOINTAIN
+  { vec4 a = texture( lyBruit, vLyM.xz * .083 ), b = texture( lyBruit, vLyM.xz * .41 + .3 ); float g = ( a.r - .5 ) * .55 + ( b.g - .5 ) * .7 * smoothstep( 260., 30., vViewPosition.z ); diffuseColor.rgb *= 1. + g * .42; } // photo aérienne à 2 m par point : un grain vrai cache le flou
+#endif
+#ifdef LY_SOL
+  { float l = dot( diffuseColor.rgb, vec3( .2126, .7152, .0722 ) ); diffuseColor.rgb *= mix( 1., .58, smoothstep( .13, .52, l ) ); } // un vrai sol de ville, même clair, renvoie moins du tiers de la lumière
+#endif
 float lyFl = 0., lyDe = lyInt( vLyM ); lyV = mix( lyV, vec3( 0., 0., 1. ), lyDe );
 #if defined( LY_MOUILLE ) && ! defined( LY_SEC )
 if ( lyTemps.z > .004 ) {
@@ -141,6 +147,9 @@ if ( lyNeige.x > .004 && lyDe < 1. ) { // neige : d'abord en plaques sur ce qui 
 #ifdef LY_ECRAN
   lyOcc *= lyAo( vLyM );
 #endif
+#ifdef LY_TRAVERSE
+  lyOcc = mix( lyOcc, 1., .45 ); // un feuillage laisse passer le jour : il ne noircit pas comme un mur
+#endif
 `;
 const SOLEIL = /* glsl */`
 #if UNROLLED_LOOP_INDEX == 0
@@ -148,7 +157,7 @@ const SOLEIL = /* glsl */`
   #ifdef LY_TRAVERSE
     if ( receiveShadow ) lyJour = lyOmbre( vLyM, lyNg * sign( dot( lyNg, lySoleilDir ) ) );
   #endif
-  #ifdef LY_ULTRA
+  #ifdef LY_CONTACT
     if ( receiveShadow && lyJour > .02 ) lyJour *= lyContact( vLyM, lyNg );
   #endif
   directLight.color *= lyJour * ( 1. - lyDe );
@@ -161,7 +170,7 @@ if ( lyGrille.w > .5 ) {
   if ( cs.x >= 0 && cs.y >= 0 && cs.x < G && cs.y < G ) { int k0 = ( cs.y * G + cs.x ) * 2;
     for ( int k = 0; k < LY_LAMPES; k ++ ) { vec4 bloc = lyLit( k0 + k / 4 ); int id = int( bloc[ k & 3 ] ); if ( id < 0 ) break;
       vec4 a = lyLit( id ), b = lyLit( id + 1 ), c = lyLit( id + 2 ); vec3 d = a.xyz - vLyM; float d2 = dot( d, d ), q = d2 * a.w; if ( q >= 1. ) continue;
-      vec3 l = d * inversesqrt( max( d2, 1e-4 ) ); float f = 1. - q * q, sp = clamp( ( dot( - l, c.xyz ) - c.w ) * b.w, 0., 1. ); f *= f * sp * sp / ( d2 + .35 ); if ( f <= 0. ) continue;
+      vec3 l = d * inversesqrt( max( d2, 1e-4 ) ); float f = 1. - q * q, sp = clamp( ( dot( - l, c.xyz ) - c.w ) * b.w, 0., 1. ); f *= f * sp * sp / ( d2 + min( 7., .016 / a.w ) ); if ( f <= 0. ) continue; // une grosse lanterne étale sa lumière ; une petite lampe reste vive de près
       directLight.color = b.rgb * f; directLight.direction = ( viewMatrix * vec4( l, 0. ) ).xyz; directLight.visible = true;
       RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
     } }
@@ -180,6 +189,11 @@ const AMBIANTE = /* glsl */`
   #else
     float lyRug = 1.;
   #endif
+  irradiance = mix( vec3( dot( irradiance, vec3( .2126, .7152, .0722 ) ) ), irradiance, lyAmbiP.x ) * lyAmbiP.y;
+  #ifdef LY_TRAVERSE
+    irradiance *= 1.35;
+  #endif
+  // // balance des blancs de la lumière du ciel (les reflets gardent leur bleu)
   { vec3 nw = normalize( geometryNormal * mat3( viewMatrix ) );
     #ifdef LY_ECRAN
       // près du sol, un bas de caisse, une chaise ou une jambe regarde sa propre ombre, pas une place au soleil
@@ -243,7 +257,7 @@ const BRUME = /* glsl */`
 export function creerBranche({ U, niveau, table, lib, inverse, reflets, ultra }) {
   const H = niveau === 'haute', M = niveau === 'moyenne', cascades = H ? 5 : M ? 4 : 1, [gx, gy] = GRILLES[niveau] || GRILLES.moyenne;
   const defs = [`#define LY_CASCADES ${cascades}`, `#define LY_ATLAS vec2( ${gx}., ${gy}. )`, `#define LY_CASE( i ) vec2( ( i ) % ${gx}, ( i ) / ${gx} )`, `#define LY_TAPS ${ultra ? 24 : H ? 16 : M ? 10 : 4}`, `#define LY_VERS ${inverse ? '+' : '-'}`, '#define LY_VOUTE', '#define LY_MOUILLE', `#define LY_LAMPES ${H ? 8 : M ? 6 : 4}`, `#define LY_ECLAIRS ${H ? 8 : M ? 6 : 4}`];
-  if (!(niveau === 'legere')) defs.push('#define LY_ECRAN'); if (ultra) defs.push('#define LY_ULTRA');
+  if (!(niveau === 'legere')) defs.push('#define LY_ECRAN'); if (ultra) defs.push('#define LY_ULTRA'); if (H) defs.push(`#define LY_CONTACT ${ultra ? 12 : 7}`);
   const faits = new WeakMap();
   const tete = (s, d) => d.join('\n') + '\n' + s;
   const avantMain = (s, code) => s.replace(/void\s+main\s*\(\s*(void)?\s*\)\s*\{/, (m) => code + '\n' + m);
@@ -258,7 +272,7 @@ export function creerBranche({ U, niveau, table, lib, inverse, reflets, ultra })
     if (!eclaire && !nu) return m; // ShaderMaterial : voir R.glsl
     const bib = opts.biblio, multi = opts.multi, sol = opts.sol ?? m.userData.sol ?? false, avantOBC = m.onBeforeCompile, defautOBC = THREE.Material.prototype.onBeforeCompile, cleOBC = m.customProgramCacheKey, cleDefaut = THREE.Material.prototype.customProgramCacheKey;
     const d = defs.slice(); if (opts.mouille === false) d.push('#define LY_SEC'); if (sol) d.push('#define LY_SOL'); if (bib) d.push('#define LY_LIB'); if (multi) d.push('#define LY_MULTI');
-    if (opts.additif || m.blending === THREE.AdditiveBlending) d.push('#define LY_ADDITIF'); if (opts.brume === false || m.fog === false || opts.interieur) d.push('#define LY_SANS_BRUME'); if (opts.traverse) d.push('#define LY_TRAVERSE'); if (opts.interieur) d.push('#define LY_INTERIEUR', '#define LY_SEC'); if (eclaire) d.push('#define LY_ECLAIRE');
+    if (opts.additif || m.blending === THREE.AdditiveBlending) d.push('#define LY_ADDITIF'); if (opts.brume === false || m.fog === false || opts.interieur) d.push('#define LY_SANS_BRUME'); if (opts.traverse) d.push('#define LY_TRAVERSE'); if (opts.interieur) d.push('#define LY_INTERIEUR', '#define LY_SEC'); if (m.name === 'sol_lointain') d.push('#define LY_LOINTAIN'); if (eclaire) d.push('#define LY_ECLAIRE');
     if (bib && H) d.push('#define LY_RELIEF 9'); if (bib && (opts.route || multi)) d.push('#define LY_ROUTE');
     if (reflets && (sol || opts.reflets || (ultra && eclaire)) && opts.reflets !== false) d.push('#define LY_REFLETS', opts.large ? `#define LY_PAS ${ultra ? 48 : 34}` : `#define LY_PAS ${ultra ? 30 : 22}`); if (opts.large) d.push('#define LY_LARGE');
     m.onBeforeCompile = function (sh, r) {
@@ -269,7 +283,7 @@ export function creerBranche({ U, niveau, table, lib, inverse, reflets, ultra })
       v = v.replace(/}\s*$/, `vLyM = ( vec4( mvPosition.xyz, 0. ) * viewMatrix ).xyz + cameraPosition;${bib ? ' vLyUv = uv;' : ''}${multi ? ' vLyMat = int( aMat + .5 );' : ''}\n}`);
       sh.vertexShader = v;
       if (eclaire) {
-        const pars = '\n' + ([COMMUN, OMBRES, VOUTE, LAMPES, niveau === 'legere' ? '' : ECRAN, MOUILLE, bib ? BIBLIO(table, multi) + ROUTE : '', 'uniform vec3 lySoleilC, lyCielC;\nfloat lyJour = 1.;'].join('\n')) + '\n'; f = f.includes('#include <clipping_planes_pars_fragment>') ? f.replace('#include <clipping_planes_pars_fragment>', (x) => x + pars) : avantMain(f, pars);
+        const pars = '\n' + ([COMMUN, OMBRES, VOUTE, LAMPES, niveau === 'legere' ? '' : ECRAN, MOUILLE, bib ? BIBLIO(table, multi) + ROUTE : '', 'uniform vec3 lySoleilC, lyCielC; uniform vec4 lyAmbiP;\nfloat lyJour = 1.;'].join('\n')) + '\n'; f = f.includes('#include <clipping_planes_pars_fragment>') ? f.replace('#include <clipping_planes_pars_fragment>', (x) => x + pars) : avantMain(f, pars);
         f = f.replace(/(void\s+main\s*\(\s*(?:void)?\s*\)\s*\{)/, '$1\nfloat lyOcc = 1., lyHaut = .5, lyRugVar = 0.;');
         const std = m.isMeshStandardMaterial;
         f = avant(f, 'emissivemap_fragment', (std ? '' : 'float roughnessFactor = .85, metalnessFactor = 0.;\n') + (bib ? LIT : '') + SURFACE); // après les retouches de normale des autres

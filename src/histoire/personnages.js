@@ -56,7 +56,7 @@ export const PERSONNAGES = {
   gaston: P('Gaston Ravat', 'Gaston Ravat', 68, 'patron de La Revanche', '#4f8f9a', 'business-male-07', V('h', 68, -3, 0.96, 'tonnerre, fleuve, bon vivant'), { camp: 'mariniers', lieu: 'peniche', habits: { bonnet: 0, manteau: 1, couleurs: { manteau: 0xc9a227, haut: 0x24384f, bas: 0x20242c } }, relations: { loire: 'fille', isere: 'fille', durance: 'fille' } }),
   loire: P('Loire', 'Loire Ravat', 41, 'l’aînée', '#5a94a0', 'female-adult-09', V('f', 41, -1, 0.8, 'traînante, imprévisible'), { camp: 'mariniers', lieu: 'peniche', habits: { manteau: 1, couleurs: { manteau: 0xc9a227 } } }),
   isere: P('Isère', 'Isère Ravat', 37, 'les comptes', '#6aa3b5', 'female-adult-11', V('f', 37, 0, 1, 'glacée'), { camp: 'mariniers', lieu: 'peniche', habits: { manteau: 1, couleurs: { manteau: 0xc9a227 } } }),
-  durance: P('Durance', 'Durance Ravat', 32, 'la crue', '#e07b4f', 'female-adult-04', V('f', 32, -1, 1.1, 'rauque, coupante, amusée malgré elle'), { camp: 'mariniers', lieu: 'peniche', habits: { bonnet: 1, couleurs: { haut: 0x4a2d22, bas: 0x4d5240 } }, relations: { zef: 'lui doit une coque' } }),
+  durance: P('Durance', 'Durance Ravat', 32, 'la crue', '#e07b4f', 'female-adult-04', V('f', 32, -1, 1.1, 'rauque, coupante, amusée malgré elle'), { camp: 'mariniers', lieu: 'peniche', habits: { couleurs: { haut: 0x4a2d22, bas: 0x4d5240 } }, relations: { zef: 'lui doit une coque' } }),
 
   // ---------- Bienveillance
   come: P('Côme', 'Côme Altier', 36, 'fondateur de Bienveillance', '#79c2a0', 'male-adult-07', V('h', 36, 1, 0.95, 'tiède, tutoyante, sourire audible'), { camp: 'bienveillance', ideal: 'male-adult-08', lieu: 'tour', habits: {} }),

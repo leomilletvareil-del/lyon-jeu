@@ -34,6 +34,12 @@ def liaisons(a, b, du=3., dy=1.6, maxi=30):
     if q[0] < 1.2 or q[1] < .8: return None
     if len(k) > maxi: k = k[np.linspace(0, len(k) - 1, maxi).astype(int)]
     return np.c_[i[k], j[k]]
+def vote(a, b, du=8.5, dy=1.3):
+    """de combien glisser la prise a le long du mur pour qu'elle recouvre la prise b : chaque détail commun vote, le bon décalage gagne nettement -> (décalage, voix) ou None"""
+    D = (a[3].astype(np.float32) / 400) @ (b[3].astype(np.float32).T / 400); U = b[0][None] - a[0][:, None]; D = np.where((np.abs(U) < du) & (np.abs(b[1][None] - a[1][:, None]) < dy), D, 0); r = np.arange(len(D)); j = D.argmax(1); ok = (D[r, j] > .70) & (D.argmax(0)[j] == r)
+    if ok.sum() < 8: return None
+    d = U[r, j][ok]; y = (b[1][j] - a[1])[ok]; g = np.arange(-du, du + .01, .1); H = np.exp(-.5 * ((g[:, None] - d[None]) / .16) ** 2); Y = np.arange(-dy, dy + .01, .2); K = (H[:, None] * np.exp(-.5 * ((Y[:, None] - y[None]) / .2) ** 2)[None]).sum(2); i, q = np.unravel_index(K.argmax(), K.shape); v = K[i, q]; loin = np.abs(g - g[i]) > .8; second = K[loin].max()
+    return (float(g[i]), float(v)) if v > 7 and v > 1.5 * second else None
 def _axes(d, p): s, c = np.sin(p[:, 3]), np.cos(p[:, 3]); ct, st, cr, sr = np.cos(p[:, 4]), np.sin(p[:, 4]), np.cos(p[:, 5]), np.sin(p[:, 5]); a, b = cr * d[:, 0] - sr * d[:, 1], sr * d[:, 0] + cr * d[:, 1]; e, g = ct * b + st * d[:, 2], -st * b + ct * d[:, 2]; return c * a + s * g, e, s * a - c * g
 def coupe(d, p, O, Dd, N):
     """rayons d (n, 3) des appareils p (n, 6) -> (u, y) sur les murs (O origine, Dd direction, N normale)"""
@@ -65,7 +71,13 @@ def _traits(a):
         if t is not None: out.append((k, uc, w, t))
     return a, out
 def _lie(k):
-    L, sq, out, vieux = E_['par'][k], E_['sq'], [], set()
+    L, sq, out, vieux = E_['par'][k], E_['sq'], [], set(); gl = E_['gl']
+    if E_['votes']:                                               # prises du relevé de la Métropole (bien placé) contre les autres : de combien celles-ci sont-elles décalées ?
+        for a, ua, wa, ta in L:
+            if gl[a]: continue
+            for _, i in sorted((abs(ua - ub), i) for i, (b, ub, wb, _) in enumerate(L) if gl[b] and abs(ua - ub) < 14)[:3]:
+                v = vote(ta, L[i][3])
+                if v: out.append(('vote', a, k, v[0], v[1]))
     for a, ua, wa, ta in L:
         V = sorted((abs(ua - ub) + (6 if sq[a] != sq[b] else 0) + 2 * abs(math.log(max(wa, 1.5) / max(wb, 1.5))), b, i) for i, (b, ub, wb, _) in enumerate(L) if b != a); choix = [(b, i) for _, b, i in V if sq[b] == sq[a]][:4]; vu = collections.Counter()
         for _, b, i in V if E_['croise'] else ():
@@ -93,7 +105,7 @@ def _fenetre(a):
         if len(q) < 3 or len(q) < .4 * (j - i): continue
         f = F[fa[q[0]]]; v = c[q[0]] < 2; P = Pp[q].mean(0); u = (P[0] - f['o'][0]) * f['d'][0] + (P[2] - f['o'][1]) * f['d'][1]; m = de[q].mean(); out.append((a, int(fa[q[0]]), rayons(np.array([u + (m if v else 0)]), np.array([P[1] + (0 if v else m)]), f, p)[0], u, P[1], v, float(w[q].mean()), int(grp[q[0]])))
     return out
-GRILLE = np.arange(-7., 7.01, .25)
+GRILLE = np.arange(-9., 9.01, .25)
 def _emission(a):
     """à quel point les vraies fenêtres et le bord des toits tombent juste, si l'on glisse ce panorama le long de la rue -> note par décalage"""
     F, REFS, A, emps = E_['M']; p, t = E_['Q'][a], E_['axe'][a]
@@ -112,7 +124,7 @@ def _emission(a):
     for i, g in enumerate(GRILLE):
         z = p.copy(); z[0] += g * t[0]; z[2] += g * t[1]; c, l = pano.projette(X, z); v = L_[np.clip(l, 0, 1023).astype(int), c.astype(int) % 2048]; tot = np.minimum(np.abs(v - np.median(v, 0)).sum(1), 60).sum(); ded = sum(np.minimum(np.abs(v[K == k] - np.median(v[K == k], 0)).sum(1), 60).sum() for k in mu); c, l = pano.projette(B, z, 1024, 512); nf[i] += 2. * (1 - ded / max(tot, 1.)) + .4 * float(np.clip(V_[np.clip(l, 0, 511).astype(int), c.astype(int) % 1024], -1, 3.5).mean())
     return nf
-def glisse(Q, sq, tm, gl, n, dit):
+def glisse(Q, sq, tm, gl, n, dit, VO=(), Q1=None):
     """d'une fenêtre à la suivante, une rue se ressemble : le bon calage est celui qui convient à toute la séquence (programmation dynamique) -> décalage le long de la rue par panorama, gain"""
     F, _, A, _ = E_['M']; axe = np.zeros((n, 2)); o = np.lexsort((tm, sq))
     for a in range(n):
@@ -121,7 +133,9 @@ def glisse(Q, sq, tm, gl, n, dit):
         z = (w * np.exp(2j * np.arctan2(d[:, 1], d[:, 0]))).sum(); an = np.angle(z) / 2; axe[a] = (math.cos(an), math.sin(an))
     for i, j in zip(o[:-1], o[1:]):
         if sq[i] == sq[j] and axe[i] @ axe[j] < 0: axe[j] *= -1
-    E_['Q'], E_['axe'] = Q, axe; M = carte(_emission, range(n)); m = len(GRILLE); out, gain = np.zeros(n), np.zeros(n)
+    E_['Q'], E_['axe'] = Q, axe; M = carte(_emission, range(n)); m = len(GRILLE); out, gain = np.zeros(n), np.zeros(n); anc = np.zeros((n, m)); nv = np.zeros(n, int)
+    for _, a, k, du, v in VO:                                     # le vote dit de combien le mur vu par a doit avancer de du le long de f['d'] : l'appareil avance d'autant
+        d = np.array(F[k]['d']) * du; x = float((Q1[a, [0, 2]] + d - Q[a, [0, 2]]) @ axe[a]); anc[a] += min(v / 12., 2.) * np.exp(-.5 * ((GRILLE - x) / .3) ** 2); nv[a] += 1
     for s in np.unique(sq):
         L = [i for i in o if sq[i] == s]
         if gl[L[0]]: continue
@@ -130,12 +144,12 @@ def glisse(Q, sq, tm, gl, n, dit):
             e = np.zeros(m) if M[a] is None else M[a] - np.median(M[a])
             if r:
                 b = L[r - 1]; g = float(np.hypot(*(Q[a, [0, 2]] - Q[b, [0, 2]]))); sg = .10 + .02 * g if tm[a] - tm[b] < 60 and g < 40 else 9.; D = S[None] - .5 * ((GRILLE[:, None] - GRILLE[None]) / sg) ** 2; k = D.argmax(1); T.append(k); S = D[np.arange(m), k]
-            S = S + 6 * e - .03 * GRILLE ** 2
+            S = S + (2.5 if nv[L].sum() > 3 else 6) * e - .03 * GRILLE ** 2 + 4. * np.minimum(anc[a], 4.)
         j = int(S.argmax()); 
         for r in range(len(L) - 1, -1, -1):
             a = L[r]; out[a] = GRILLE[j]; gain[a] = 0 if M[a] is None else M[a][j] - M[a][m // 2]
             if r: j = int(T[r - 1][j])
-        dit('  glissement le long de la rue, séquence', int(s), ':', [round(float(out[a]), 2) for a in L][::max(1, len(L) // 12)], 'gain', round(float(gain[L].mean()), 3), flush=True)
+        dit('  glissement le long de la rue, séquence', int(s), ':', [round(float(out[a]), 2) for a in L][::max(1, len(L) // 12)], 'gain', round(float(gain[L].mean()), 3), ';', int(nv[L].sum()), 'votes du relevé, écart', round(float(np.mean([abs(GRILLE[anc[a].argmax()] - out[a]) for a in L if nv[a]] or [0])), 2), 'm', flush=True)
     return out, axe
 LOG = np.log(np.arange(256, dtype=np.float32) + 12)
 def accorde(I, J, D, M=None, dit=print, tours=((None, 4), (None, 4), (.5, 2), (.36, 2), (.26, 2), (.2, 2), (.15, 2), (.12, 3))):
@@ -150,8 +164,8 @@ def accorde(I, J, D, M=None, dit=print, tours=((None, 4), (None, 4), (.5, 2), (.
     o = np.lexsort((tm, sq)); succ = [(int(a), int(b)) for a, b in zip(o[:-1], o[1:]) if sq[a] == sq[b] and tm[b] - tm[a] < 60 and np.hypot(*(gps[a] - gps[b])) < 50]
     from multiprocessing import RawArray
     E_.update(M=M, ids=ids, sq=sq, Q=Q, gris=np.frombuffer(RawArray('B', n * 2048 * 1024), np.uint8).reshape(n, 1024, 2048)); E_['ok'] = carte(_gris, range(n))
-    def lie(Q, croise, cherche):
-        E_.update(Q=Q, croise=croise, cherche=cherche); par = collections.defaultdict(list)
+    def lie(Q, croise, cherche, votes=False):
+        E_.update(Q=Q, croise=croise, cherche=cherche, votes=votes, gl=gl); par = collections.defaultdict(list)
         for a, L in carte(_traits, range(n)):
             for k, uc, w, t in L: par[k].append((a, uc, w, t))
         E_['par'] = par; return [l for L in carte(_lie, [k for k in par if len(par[k]) > 1]) for l in L]
@@ -160,8 +174,8 @@ def accorde(I, J, D, M=None, dit=print, tours=((None, 4), (None, 4), (.5, 2), (.
     def blocs_tenue(Q, hs, fort):
         e = np.eye(6); B = []; t = np.arange(n); un = lambda k, m=n: np.repeat(e[k][None], m, 0); r = Q[:, 1] - S - hs[sq]; B.append(([(t, un(1))], r, cauchy(r, np.full(n, 1 / .10 ** 2), 2.), (sq, -1.))); B.append(([], hs - 2.15, np.full(ns, 1 / .3 ** 2), (np.arange(ns), 1.)))
         for k, j in ((4, 0), (5, 1)): r = Q[:, k] - pente[:, j]; B.append(([(t, un(k))], r, cauchy(r, np.clip(pfort * 3, .1, 1.5) / math.radians(.5) ** 2, 2.), None))
-        for k in (0, 2): r = Q[:, k] - P0[:, k]; B.append(([(t, un(k))], r, np.where(gl, 1 / .25 ** 2, cauchy(r, fia * fort / .5 ** 2, 1.)), None))
-        r = tour_(Q[:, 3] - P0[:, 3]); B.append(([(t, un(3))], r, np.where(gl, 1 / math.radians(.5) ** 2, cauchy(r, fia * fort / math.radians(1.5) ** 2, 1.)), None))
+        for k in (0, 2): r = Q[:, k] - P0[:, k]; B.append(([(t, un(k))], r, np.where(gl, 1 / .25 ** 2, cauchy(r, fia * fort / .5 ** 2, 1.)), None)); r = np.where(gl, np.sign(r) * np.maximum(np.abs(r) - .4, 0), 0); B.append(([(t, un(k))], r, np.where(np.abs(r) > 0, 3000., 0.), None))
+        r = tour_(Q[:, 3] - P0[:, 3]); B.append(([(t, un(3))], r, np.where(gl, 1 / math.radians(.5) ** 2, cauchy(r, fia * fort / math.radians(1.5) ** 2, 1.)), None)); r = np.where(gl, np.sign(r) * np.maximum(np.abs(r) - .02, 0), 0); B.append(([(t, un(3))], r, np.where(np.abs(r) > 0, 2e6, 0.), None))
         if succ:
             a, b = np.array(succ).T; g = np.hypot(*(gps[a] - gps[b]).T); m = len(a)
             for k, j in ((0, 0), (2, 1)): r = (Q[a, k] - gps[a, j]) - (Q[b, k] - gps[b, j]); B.append(([(a, un(k, m)), (b, -un(k, m))], r, cauchy(r, 1 / (.7 + .06 * g) ** 2, 2.), None))
@@ -171,7 +185,7 @@ def accorde(I, J, D, M=None, dit=print, tours=((None, 4), (None, 4), (.5, 2), (.
         E_['Q'], E_['cher'] = Q, cher; T = [t for L in carte(_fenetre, range(n)) for t in L]
         if len(T) < 20: return [], None
         a, k, ray, uu, yy, v, w, g = [np.array(q) for q in zip(*T)]; O, Dd, N = [np.array([F[i][c] for i in k]) for c in 'odn']; u, y, Jx = derive(ray, a, Q, O, Dd, N); r = np.where(v, u - uu, y - yy); Jm = np.where(v[:, None], Jx[0], Jx[1]); part = (g * 7919 + 13) % 5 == 0; w = w / np.median(w); return [([(a, Jm)], r, np.where(part, 0, cauchy(r, np.clip(w, .2, 2) / .12 ** 2, 1.)), None)], (a, r, part)
-    LI, repris = [], []
+    LI, repris, VO, Q1 = [], [], [], Q
     for ph, (cher, fois) in enumerate(tours):
         if ph == 1 and LI:                                       # peu de points communs, ou décalage qui jure avec ses voisins : on repart du décalage des voisins
             _, (la, lb, lr) = blocs_liens(LI, Q, .15, 1.5); nl = np.bincount(np.r_[la[lr < .3], lb[lr < .3]], minlength=n); de = np.c_[Q[:, 0] - gps[:, 0], Q[:, 2] - gps[:, 1], tour_(Q[:, 3] - capg), Q[:, 1] - S]; bon = nl >= 30
@@ -182,8 +196,9 @@ def accorde(I, J, D, M=None, dit=print, tours=((None, 4), (None, 4), (.5, 2), (.
                 if nl[a] < 30 or math.hypot(*(de[a, :2] - m[:2])) > 2.5: Q[a] = [gps[a, 0] + m[0], S[a] + m[3], gps[a, 1] + m[1], capg[a] + m[2], *pente[a]]; P0[a] = Q[a]; fia[a] = .1; repris.append(a)
         if ph == 2:                                              # l'assemblage est rigide : on fait glisser chaque séquence jusqu'à ce que tout tombe juste, et seulement alors on relie les séquences entre elles (avant, elles se raccrochaient à la fenêtre d'à côté)
             if 'LYON_GARDE' in os.environ: pickle.dump(dict(Q=Q, hs=hs, LI=LI, P0=P0, fia=fia, ids=ids), open(EQ + 'poses/garde.pkl', 'wb'))
-            g, axe = glisse(Q, sq, tm, gl, n, dit); Q = Q.copy(); Q[:, 0] += g * axe[:, 0]; Q[:, 2] += g * axe[:, 1]; P0 = Q.copy(); dit('  ', round(time.time() - t0), 's', flush=True)
-        if ph < 3: LI = lie(Q, ph == 2, (1.1, .7) if ph == 2 else (3., 1.6)); dit('  liaisons :', len(LI), 'paires,', sum(len(l[3]) for l in LI), 'points ;', len(repris), 'panoramas repris d’après leurs voisins', round(time.time() - t0), 's', flush=True)
+            g, axe = glisse(Q, sq, tm, gl, n, dit, VO, Q1); Q = Q.copy(); Q[:, 0] += g * axe[:, 0]; Q[:, 2] += g * axe[:, 1]; P0 = np.where(gl[:, None], P0, Q); dit('  ', round(time.time() - t0), 's', flush=True)
+        if ph < 3:
+            Q1 = Q.copy(); LI = lie(Q, ph == 2, (1.1, .7) if ph == 2 else (3., 1.6), ph == 1); VO = [l for l in LI if l[0] == 'vote'] if ph == 1 else VO if ph == 2 else []; LI = [l for l in LI if l[0] != 'vote']; dit('  liaisons :', len(LI), 'paires,', sum(len(l[3]) for l in LI), 'points ;', len(repris), 'panoramas repris d’après leurs voisins', round(time.time() - t0), 's', flush=True)
         if not LI: return {}
         for _ in range(fois * (3 if cher is None else 1)):
             B = blocs_liens(LI, Q, .05 if ph else .15, 1.5)[0] + blocs_tenue(Q, hs, 1. if cher is None else .3 if ph == 2 else .05)

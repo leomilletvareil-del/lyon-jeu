@@ -28,8 +28,22 @@ def kit(nom, S):
         if L is None: lots.append([s])
         else: L.append(s)
     json.dump(dict(nom=nom, lots=[dict(n=k, secteurs=[f'{i},{j}' for i, j in l]) for k, l in enumerate(lots)]), open(R + '/tools/ferme/commande_devantures.json', 'w')); print(len(S), 'secteurs,', sum(poids.values()), 'commerces,', len(lots), 'machines,', int(m.sum()), 'panoramas connus ; kit', round(os.path.getsize(KIT + 'kit.tar.gz') / 1e6, 1), 'Mo', round(time.time() - t0), 's')
+def une(s):
+    """tout ce qu'il faut garder prêt pour un secteur (rien à refaire si c'est à jour)"""
+    i, j = s; t = time.time(); fi = fiche(i, j); p = f'{EQ}ferme/ref/s_{i}_{j}.pkl'; q = f'{tu.FAC}s_{i}_{j}.pk'
+    if os.path.exists(q) and not (os.path.exists(p) and os.path.getmtime(p) > os.path.getmtime(q)): pose_p(p, fenetres_seules(i, j))
+    n = sum(len(v) for v in affectation(i, j)['facades'].values()); fiche.cache_clear(); affectation.cache_clear(); return s, len(fi), n, round(time.time() - t, 1)
+def ordre():
+    """secteurs prêts, les plus commerçants d'abord"""
+    import collections; from corrige_tuiles import registre
+    C = collections.Counter((int((r['x'] - TX0) // COTE), int((r['z'] - TZ0) // COTE)) for r in registre().values() if r.get('rang', 9) < 3 and r['etat'] == 'ouvert'); P = {tuple(map(int, re.match(r'.*s_(-?\d+)_(-?\d+)\.pk$', q).groups())) for q in glob.glob(tu.FAC + 's_*.pk')}; return [(s, C[s]) for s in sorted(P, key=lambda s: -C[s])]
 if __name__ == '__main__':
+    if sys.argv[1] == 'caches':                                    # à lancer d'avance : 2 à 4 s de calcul par secteur
+        from ensemble import carte
+        O = ordre(); print(len(O), 'secteurs,', sum(n for _, n in O), 'commerces ; les premiers :', O[:12], flush=True)
+        for k in range(0, len(O), 8): print([r for r in carte(une, [s for s, n in O[k:k + 8] if n], 1)], flush=True)
+        sys.exit()
     a = sys.argv[1:]; S = [tuple(map(int, q.split(','))) for q in a[1:] if re.fullmatch(r'-?\d+,-?\d+', q)]
     if 'centre' in a: S = CENTRE
-    if 'tout' in a: S = sorted(tuple(map(int, re.match(r'.*s_(-?\d+)_(-?\d+)\.pk$', q).groups())) for q in glob.glob(tu.FAC + 's_*.pk'))
+    if 'tout' in a: S = [s for s, n in ordre() if n >= 3]
     kit(a[0], S)

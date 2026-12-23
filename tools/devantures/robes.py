@@ -44,7 +44,7 @@ def bandes(f, V, F, emps, y0, y1, ppm=PB, w=0.):
         q = sd_et_masque(v['id'])
         if q is None: G.append(None); M.append(None); continue
         mx, my = pano.cartes(f, v['pose'], -.4, f['L'] + .4, y0, y1, ppm, w); g = cv2.remap(q[0], mx[:h, :l], my[:h, :l], cv2.INTER_CUBIC, borderMode=cv2.BORDER_WRAP); m = cv2.remap(q[1], mx[:h, :l], my[:h, :l], cv2.INTER_NEAREST, borderMode=cv2.BORDER_WRAP); ok = (m < 128) & (np.abs(us - v['uc']) < 1.75 * v['w'])[None]
-        ok &= ~devant(f, v, F, emps, us)[None]; ok &= ~troncs(f, v, us, y1 - (np.arange(h) + .5) / ppm); G.append(g); M.append(ok)
+        ok &= ~devant(f, v, F, emps, us)[None]; ok &= ~troncs(f, v, us, y1 - (np.arange(h) + .5) / ppm); v['clair'] = float(np.median(g[:, ::4].max(2)[ok[:, ::4]])) if ok[:, ::4].sum() > 200 else 0.; G.append(g); M.append(ok)
     k = [j for j in range(len(V)) if G[j] is not None and M[j].mean() > .12]; return [V[j] for j in k], [G[j] for j in k], [M[j] for j in k]
 @functools.lru_cache(maxsize=1)
 def arbres():
@@ -61,9 +61,22 @@ def troncs(f, v, us, ys):
         k = w / (w - wt); u = uc + (ut - uc) * k; y = p[1] + (s + hf - p[1]) * k; out |= (np.abs(us - u) < (r + .22) * k)[None] & (ys < y + .3)[:, None]
         if feuilles: y0 = p[1] + (s + hf - .4 - p[1]) * k; out |= (np.abs(us - u) < rc * .9 * k)[None] & (ys > y0)[:, None]
     return out
-def intrus_par_accord(G, M, med, n):
-    """poteaux, feux, passants manqués : une prise contredite au même endroit par deux autres qui, elles, sont d'accord -> masques corrigés"""
-    if len(G) < 3: return M
+def intrus_par_accord(V, G, M):
+    """poteaux, feux, passants manqués : une prise contredite au même endroit par deux autres de la même époque qui, elles, sont d'accord -> masques corrigés"""
+    out = list(M)
+    for ep in epoques(V):
+        if len(ep) < 3: continue
+        med, _ = fond([G[j] for j in ep], [M[j] for j in ep], 0)
+        for j, m in zip(ep, _intrus([G[j] for j in ep], [M[j] for j in ep], med)): out[j] = m
+    return out
+def epoques(V):
+    """prises groupées par époque (moins de 14 mois d'écart), la plus récente d'abord : une boutique change souvent d'enseigne entre deux passages"""
+    o = sorted(range(len(V)), key=lambda j: -V[j]['t']); G = []
+    for j in o:
+        if G and V[G[-1][0]]['t'] - V[j]['t'] < 3.7e7: G[-1].append(j)
+        else: G.append([j])
+    return G
+def _intrus(G, M, med):
     E = [cv2.GaussianBlur(np.abs(g.astype(np.float32) - med).max(2), (0, 0), 3) for g in G]; ok = [(e < 20) & m for e, m in zip(E, M)]; nb = np.sum(ok, 0); out = []
     for e, m, o in zip(E, M, ok): x = ((e > 44) & m & (nb - o >= 2)).astype(np.uint8); x = cv2.morphologyEx(x, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); out.append(m & ~(cv2.dilate(x, np.ones((7, 7), np.uint8)) > 0))
     return out
@@ -106,11 +119,19 @@ def fond(G, M, ref):
     Z = np.where(V[..., None], S, 0).astype(np.float32); Z[~V] = np.nan
     with warnings.catch_warnings(): warnings.simplefilter('ignore'); med = np.nanmedian(Z, 0)
     return np.where(np.isfinite(med), med, 0).astype(np.uint8), n
+def fond_recent(V, G, M):
+    """médiane de l'époque la plus récente ; les plus anciennes ne servent que là où elle n'a rien vu"""
+    med = n = None
+    for ep in epoques(V):
+        a, b = fond([G[j] for j in ep], [M[j] for j in ep], 0)
+        if med is None: med, n = a.copy(), b.copy()
+        else: k = n == 0; med[k] = a[k]; n = np.where(k, b, n)
+    return med, n
 def regards(f, V, G, M, med, n, ppm=PB):
     """quelle prise pour quelle colonne : la plus nette, de face, récente et dégagée, en changeant le moins possible, et de préférence là où les deux prises se ressemblent -> rang par colonne (-1 : rien vu)"""
     h, l = M[0].shape; a, b = int(.12 * h), int(.92 * h); us = -.4 + (np.arange(l) + .5) / ppm; t1 = max(v['t'] for v in V); C = []; fl = lambda x: cv2.blur(np.float32(x)[None], (2 * ppm // 3 | 1, 1))[0]
     for v, g, m in zip(V, G, M):
-        val = m[a:b].mean(0); r = (16 if v['dens'] < 20 else 22.75) * 57.3 * v['w'] / ((us - v['uc']) ** 2 + v['w'] ** 2); d = np.where(m[a:b] & (n[a:b] > 2), np.abs(g[a:b].astype(np.float32) - med[a:b]).mean(2), 0).mean(0); C.append(3.2 * (1 - fl(val)) + 1.1 * (1 - np.minimum(r, 90) / 90) + .5 * (1 - math.exp(-(t1 - v['t']) / 31556952)) + np.minimum(fl(d) / 30, 1.) + 60. * (val < .3))
+        val = m[a:b].mean(0); r = (16 if v['dens'] < 20 else 22.75) * 57.3 * v['w'] / ((us - v['uc']) ** 2 + v['w'] ** 2); d = np.where(m[a:b] & (n[a:b] > 2), np.abs(g[a:b].astype(np.float32) - med[a:b]).mean(2), 0).mean(0); C.append(3.2 * (1 - fl(val)) + 1.1 * (1 - np.minimum(r, 90) / 90) + 1.7 * (1 - math.exp(-(t1 - v['t']) / 31556952)) + np.minimum(fl(d) / 30, 1.) + 1.3 * (1 - min(1., v.get('clair', 90) / 60)) + 60. * (val < .3))
     C = np.array(C); k = len(V); T = np.zeros((k, l), np.int16); S = C[:, 0].copy(); dif = np.ones((k, k, l)) * 1.
     for i in range(k):
         for j in range(i): q = fl(np.abs(G[i][a:b].astype(np.float32) - G[j][a:b]).mean((0, 2))); dif[i, j] = dif[j, i] = np.where((M[i] & M[j])[a:b].mean(0) > .5, q / 9., 4.)
@@ -148,9 +169,9 @@ def robe(f, D, P, F, emps, hd=True, ppm=int(os.environ.get('LYON_PPM', '80'))):
     if not V: return None
     s = max(f['s']); y0, y1 = min(f['s']) - .3, s + 6.4; V, G, M = bandes(f, V, F, emps, y0, y1)
     if not V: return None
-    ref = max(range(len(V)), key=lambda k: V[k]['note'] * M[k].mean()); G, M, dec = ajuste(G, M, ref); k = [j for j in range(len(V)) if M[j].any()]; V, G, M, dec, ref = [V[j] for j in k], [G[j] for j in k], [M[j] for j in k], [dec[j] for j in k], k.index(ref); G, gain = egalise(G, M, ref); med, n = fond(G, M, ref); M = intrus_par_accord(G, M, med, n); qui = regards(f, V, G, M, med, n); net, vu, bou, nt = assemble(f, V, G, M, dec, gain, qui, y0, y1, ppm, hd)
+    ref = max(range(len(V)), key=lambda k: V[k]['note'] * M[k].mean() * min(1., .35 + V[k]['clair'] / 90)); G, M, dec = ajuste(G, M, ref); k = [j for j in range(len(V)) if M[j].any()]; V, G, M, dec, ref = [V[j] for j in k], [G[j] for j in k], [M[j] for j in k], [dec[j] for j in k], k.index(ref); G, gain = egalise(G, M, ref); med, n = fond_recent(V, G, M); M = intrus_par_accord(V, G, M); qui = regards(f, V, G, M, med, n); net, vu, bou, nt = assemble(f, V, G, M, dec, gain, qui, y0, y1, ppm, hd)
     if (qui >= 0).mean() < .15: return None
-    pris = sorted(set(int(q) for q in qui if q >= 0)); return dict(date=max(V[j]['t'] for j in pris), y0=y0, y1=y1, ppm=ppm, net=net, vu=vu, bouche=bou, med=med, n=n, qui=qui, vues=[dict(id=v['id'], t=v['t'], uc=float(v['uc']), w=float(v['w']), pose=v['pose']) for v in V], tuiles=nt, gris=gris(V[ref], min(f['s'])), ecart=[round(float(np.abs(d[:, :2]).mean() / PB), 3) for d in dec])
+    pris = sorted(set(int(q) for q in qui if q >= 0)); return dict(date=max(V[j]['t'] for j in pris), y0=y0, y1=y1, ppm=ppm, net=net, vu=vu, bouche=bou, med=med, n=n, qui=qui, vues=[dict(id=v['id'], t=v['t'], clair=v['clair'], uc=float(v['uc']), w=float(v['w']), pose=v['pose']) for v in V], tuiles=nt, quand=np.array([V[j]['t'] if j >= 0 else 0 for j in qui[::10]], np.int64), gris=gris(V[ref], min(f['s'])), ecart=[round(float(np.abs(d[:, :2]).mean() / PB), 3) for d in dec])
 # ---------- un secteur
 O_ = {}
 def _robe(cle):
@@ -162,7 +183,7 @@ def _robe(cle):
     lire(r, f); g = cv2.resize(r['seg'].argmax(0).astype(np.uint8), r['net'].shape[1::-1], interpolation=cv2.INTER_NEAREST); m = (g == 2) & r['vu'] & ~r['bouche'] & (r['y1'] - (np.arange(g.shape[0]) + .5) / r['ppm'] > max(f['s']) + 3.9)[:, None]; r['mur'] = (np.median(r['net'][m], 0).tolist(), int(m.sum())) if m.sum() > 2000 else None; return cle, emballe(r)
 def emballe(r):
     """fiche légère : images en WebP et PNG"""
-    q = {k: r[k] for k in ('date', 'y0', 'y1', 'ppm', 'textes', 'vues', 'tuiles', 'ecart', 'mur', 'gris')}; q['net'] = cv2.imencode('.webp', r['net'], [cv2.IMWRITE_WEBP_QUALITY, 76])[1].tobytes(); q['med'] = cv2.imencode('.webp', cv2.resize(r['med'], None, fx=.6, fy=.6, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 62])[1].tobytes(); q['n'] = cv2.imencode('.png', np.minimum(cv2.resize(r['n'].astype(np.uint8), None, fx=.15, fy=.15, interpolation=cv2.INTER_NEAREST), 9))[1].tobytes(); v = cv2.resize((r['vu'].astype(np.uint8) + r['bouche']) * 100, None, fx=.25, fy=.25, interpolation=cv2.INTER_NEAREST); q['vu'] = cv2.imencode('.png', v)[1].tobytes(); q['ouv'] = {k: np.float16(x) for k, x in r['ouv'].items()}; q['seg'] = cv2.imencode('.png', r['seg'].argmax(0).astype(np.uint8))[1].tobytes(); return q
+    q = {k: r[k] for k in ('date', 'y0', 'y1', 'ppm', 'textes', 'vues', 'tuiles', 'ecart', 'mur', 'gris', 'quand')}; q['net'] = cv2.imencode('.webp', r['net'], [cv2.IMWRITE_WEBP_QUALITY, 76])[1].tobytes(); q['med'] = cv2.imencode('.webp', cv2.resize(r['med'], None, fx=.6, fy=.6, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 62])[1].tobytes(); q['n'] = cv2.imencode('.png', np.minimum(cv2.resize(r['n'].astype(np.uint8), None, fx=.15, fy=.15, interpolation=cv2.INTER_NEAREST), 9))[1].tobytes(); v = cv2.resize((r['vu'].astype(np.uint8) + r['bouche']) * 100, None, fx=.25, fy=.25, interpolation=cv2.INTER_NEAREST); q['vu'] = cv2.imencode('.png', v)[1].tobytes(); q['ouv'] = {k: np.float16(x) for k, x in r['ouv'].items()}; q['seg'] = cv2.imencode('.png', r['seg'].argmax(0).astype(np.uint8))[1].tobytes(); return q
 def deballe(q):
     r = dict(q); r['net'] = cv2.imdecode(np.frombuffer(q['net'], np.uint8), 1); v = cv2.resize(cv2.imdecode(np.frombuffer(q['vu'], np.uint8), 0), r['net'].shape[1::-1], interpolation=cv2.INTER_NEAREST); r['vu'], r['bouche'] = v > 50, v > 150; r['ouv'] = {k: np.float32(x) for k, x in q['ouv'].items()}; r['seg'] = cv2.imdecode(np.frombuffer(q['seg'], np.uint8), 0); return r
 def robes(I, J, rue=None, hd=True, cles=None):

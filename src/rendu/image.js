@@ -9,7 +9,7 @@ float zlin( vec2 uv ) { return prof.x / ( textureLod( tProf, uv, 0. ).x * prof.z
 const IGN = 'float ign( vec2 p ) { return fract( 52.9829189 * fract( dot( p, vec2( .06711056, .00583715 ) ) ) ); }';
 export function creerImage(R, U, niveau, inverse) {
   const { renderer, camera } = R, H = niveau === 'haute', legere = niveau === 'legere'; let W = 1, Ht = 1, w = 1, h = 1;
-  const I = { R, legere, dof: null, flou: 1, forceAo: 1, debug: 0 }; if (legere) { I.taille = (a, b) => { W = a; Ht = b; }; I.rend = () => { renderer.toneMappingExposure = R.image.expo * 1.2; renderer.setRenderTarget(null); renderer.render(R.scene, camera); }; I.cibleScene = null; I.redim = () => {}; return I; }
+  const I = { R, legere, dof: null, flou: 1, forceAo: 1, debug: 0 }; if (legere) { I.taille = (a, b) => { W = a; Ht = b; }; I.rend = () => { renderer.toneMappingExposure = R.image.expo * (1.10 + .45 * R.ambiance.nuit); /* pas d'exposition automatique ici */ renderer.setRenderTarget(null); renderer.render(R.scene, camera); }; I.cibleScene = null; I.redim = () => {}; return I; }
   const cible = (o = {}) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, ...o });
   const scene = cible({ depthBuffer: true, samples: 4 }); scene.depthTexture = new THREE.DepthTexture(4, 4, inverse ? THREE.FloatType : THREE.UnsignedIntType); scene.depthTexture.minFilter = scene.depthTexture.magFilter = THREE.NearestFilter;
   const ao = [cible({ format: THREE.RGFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }), cible({ format: THREE.RGFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter })], avant = cible({ generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), NB = 5, bas = Array.from({ length: NB }, () => cible()), haut = Array.from({ length: NB - 1 }, () => cible()), ldr = cible({ type: THREE.UnsignedByteType });
@@ -78,7 +78,7 @@ export function creerImage(R, U, niveau, inverse) {
       #endif
       vec2 v = ( uv - .5 ) * vec2( min( px.y / px.x, 1.78 ), 1. ) * .9; c *= 1. - q.y * smoothstep( .15, 1.1, dot( v, v ) * 2. );
       if ( q.z > 0. ) c *= pow( clamp( dot( min( texture2D( tLoc, uv ).rgb, vec3( 6. ) ), vec3( .2126, .7152, .0722 ) ) * vEx / .30, .08, 12. ), - q.z ); // exposition locale : comme on retient un ciel et on ouvre une ombre sous l'agrandisseur
-      vec3 o = lyDeveloppe( c * vEx, p, bal, ombres, hautes ); 
+      vec3 o = lyDeveloppe( c * vEx, p, q.w, bal, ombres, hautes ); 
       #ifdef FILTRES
         o = lyFiltreLDR( o, c * vEx, uv, px.y / px.x );
       #endif
@@ -111,7 +111,7 @@ export function creerImage(R, U, niveau, inverse) {
     for (let i = NB - 2; i >= 0; i--) { const s = i === NB - 2 ? bas[NB - 1] : haut[i + 1]; monte.u.s.value = s.texture; monte.u.f.value = bas[i].texture; monte.u.px.value.set(1 / s.width, 1 / s.height); passe(monte, haut[i]); }
     ie ^= 1; mesure.u.a.value = ex[ie ^ 1].texture; mesure.u.r.value.set(nImg <= 2 ? 1 : 1 - Math.exp(-Math.min(dt, 4) * 1.6), 0, 0, 0); passe(mesure, ex[ie]); uD.tEx.value = ex[ie].texture; const g = R.image; uD.oeil.value.set(g.cle ?? .24, R.expoAuto ?? .62, .70, g.monte ?? 1.6);
     // développement
- uD.p.value.set(g.expo, g.contraste, g.sat, g.blanc); uD.bal.value.fromArray(g.bal); uD.ombres.value.fromArray(g.ombres); uD.hautes.value.fromArray(g.hautes); uD.q.value.set(g.halo, .20, g.local ?? 0, 0); uD.px.value.set(1 / w, 1 / h); uD.debug.value = I.debug;
+ uD.p.value.set(g.expo, g.contraste, g.sat, g.blanc); uD.bal.value.fromArray(g.bal); uD.ombres.value.fromArray(g.ombres); uD.hautes.value.fromArray(g.hautes); uD.q.value.set(g.halo, .20, g.local ?? 0, g.pied ?? g.contraste); uD.px.value.set(1 / w, 1 / h); uD.debug.value = I.debug;
     const d = R.ambiance.soleil; camera.getWorldDirection(v); if (R.ciel && R.ambiance.nuit < .5 && R.ambiance.pluie < .5 && v.dot(d) > .1) { sP.set(d.x, d.y, d.z, 0).applyMatrix4(vp); uD.sol2.value.set(sP.x / sP.w * .5 + .5, sP.y / sP.w * .5 + .5, 0, sP.w > 0 && Math.abs(sP.x / sP.w) < 1 && Math.abs(sP.y / sP.w) < 1 ? 1 : 0); const c = R.ciel.soleil; uD.solC.value.set(c.color.r, c.color.g, c.color.b).multiplyScalar(c.intensity); } else uD.sol2.value.w = 0;
     const def = {}; if (I.dof) { def.DOF = ''; uD.dof.value.set(I.dof.distance, I.dof.ouverture ?? .035, I.dof.max ?? .012, 0); } if (I.flou && connu && (R.vitesse || 0) > 4) { def.BOUGE = ''; uD.bouge.value.set(I.flou * .55 * Math.min(1, R.vitesse / 14), R.distanceNette ?? 9, 0, 0); uD.inv.value.copy(camera.matrixWorld); uD.vpAv.value.copy(U.lyVPav.value); }
     if (R.filtres.actif) def.FILTRES = ''; const cle = Object.keys(def).join(); if (dev.cle !== cle) { dev.cle = cle; dev.m.defines = def; dev.m.needsUpdate = true; }

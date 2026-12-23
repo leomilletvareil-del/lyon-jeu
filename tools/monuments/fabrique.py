@@ -7,7 +7,7 @@ import glb, details, brut
 
 def trouve(cle, genre):
     """fonction de détail d'un monument : le module le plus récent l'emporte"""
-    for nom in ('theatres', 'ville3', 'ponts2', 'centre2', 'details'):
+    for nom in ('sites', 'theatres', 'centre3', 'ville3', 'ponts2', 'centre2', 'details'):
         if os.path.exists(os.path.join(ICI, nom + '.py')):
             fn = getattr(importlib.import_module(nom), cle, None)
             if fn: return fn
@@ -54,12 +54,16 @@ def niveau(s, n):
 
 
 def collisions(m, s):
-    """volume simple pour les tirs, la marche et l'escalade : gros œuvre du niveau lointain, 3 500 triangles au plus. m.solides : pièces ajoutées à la main (colonnes…)"""
-    k = ((s.L >= 2) & (s.K <= 2) & (s.aires() > .02)) | ((s.L == 1) & (s.K == 0) & (s.normales()[:, 1] > .9) & (s.aires() > .2)); q = s.prend(k); X = [q] + [x for x in getattr(m, 'solides', [])]; q = joint(X); P = np.round(q.P.reshape(-1, 3) * 50).astype(np.int64); _, i, inv = np.unique(P, axis=0, return_index=True, return_inverse=True); V = q.P.reshape(-1, 3)[i].astype('f4'); idx = inv.reshape(-1, 3); ok = (idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2]) & (idx[:, 0] != idx[:, 2]); idx, M = idx[ok], q.M[ok]
+    """volume simple pour les tirs, la marche et l'escalade : gros œuvre du niveau lointain, 3 500 triangles au plus ; à part et jamais simplifiées, les surfaces où l'on marche : marches une à une, paliers, terrasses proches. m.solides : pièces ajoutées à la main"""
+    def soude_(q):
+        P = np.round(q.P.reshape(-1, 3) * 50).astype(np.int64); _, i, inv = np.unique(P, axis=0, return_index=True, return_inverse=True); idx = inv.reshape(-1, 3); ok = (idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2]) & (idx[:, 0] != idx[:, 2]); return q.P.reshape(-1, 3)[i].astype('f4'), idx[ok], q.M[ok]
+    n = s.normales()[:, 1]; a = s.aires(); V, idx, M = soude_(s.prend((s.L >= 2) & (s.K <= 2) & (a > .02)))
     if len(idx) > 3500:
-        n = np.zeros((len(V), 3), 'f4'); n[:, 1] = 1; at, idx2 = allege(dict(POSITION=V, NORMAL=n, TEXCOORD_0=np.zeros((len(V), 2), 'f4')), idx.reshape(-1).astype('u4'), 3500, m.cle + '_c', None, .15); V2, idx2 = at['POSITION'], idx2.reshape(-1, 3)
+        n0 = np.zeros((len(V), 3), 'f4'); n0[:, 1] = 1; at, idx2 = allege(dict(POSITION=V, NORMAL=n0, TEXCOORD_0=np.zeros((len(V), 2), 'f4')), idx.reshape(-1).astype('u4'), 3500, m.cle + '_c', None, .15); V2, idx2 = at['POSITION'], idx2.reshape(-1, 3)
         from scipy.spatial import cKDTree
         M = M[cKDTree(V[idx].mean(1)).query(V2[idx2].mean(1))[1]]; V, idx = V2, idx2
+    W, jdx, N = soude_(joint([s.prend((s.L == 1) & (s.K == 0) & (n > .9) & (a > .12)), *getattr(m, 'solides', [])]))
+    if len(jdx): V, idx, M = np.concatenate([V, W]), np.concatenate([idx, jdx + len(V)]), np.concatenate([M, N])
     return dict(V=V, I=idx.astype('u4'), M=M.astype('u1'))
 
 
@@ -71,7 +75,8 @@ def fabrique(cle):
     if genre == 'batiment': m.socle()
     s = m.tout(); jalon('dessin')
     toits = np.isin(s.M, [IDM[x] for x in ('tuile', 'ardoise', 'metal_toit')])
-    dens = lambda t, tr: m.dens_toit if toits[tr].mean() > .5 else m.dens_mur
+    bas = np.percentile(s.P[..., 1].min(1), 2) + 9; dm = max(m.dens_mur, 46) if genre == 'batiment' and m.net else m.dens_mur          # photo gardée presque entière au pied des murs, où l'on passe ; un peu réduite plus haut
+    dens = lambda t, tr: m.dens_toit if toits[tr].mean() > .5 else dm * (1. if s.P[tr][..., 1].min() < bas else .74)
     vitre = np.isin(s.M, [IDM[x] for x in ('verre', 'vitrail', 'eau', 'lumiere')])
     def traite(im, t, tr, lo):
         if IMGS[t].startswith('mem:') or not m.k_eq: return im

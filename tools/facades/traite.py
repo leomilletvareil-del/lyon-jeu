@@ -266,7 +266,9 @@ def facade(b, f, P, sans_px=False):
     ppm = PPM if rue and (grande(f.get('rue')) or central(f) and f['L'] < 22) else 12 if rue else 8 if f['cl'] == 'cour' else 5
     if H < .5 or not f['src'] and not rue: return r_
     a = apprete(f, ppm, not rue)
-    if rue and H > 3.2 and f['L'] > 1.8 and not peinture(f): a = marie(f, b, next(i for i, g in enumerate(b['facades']) if g is f), a, ppm) or a      # ce que l'avion ne voit pas, la rue le montre
+    if rue and H > 3.2 and f['L'] > 1.8 and not peinture(f):   # ce que l'avion ne voit pas, la rue le montre
+        try: a = marie(f, b, next(i for i, g in enumerate(b['facades']) if g is f), a, ppm) or a
+        except Exception as x: print('  ! rue', b['id'], type(x).__name__, x, flush=True)
     if a is None or a['res'] < 5.2 or a['cos'] < .2: return r_
     vis = ~a['cache']; r_['res'] = a['res']; q = cle(f) + (('rue',) if 'rue' in a or 'seul' in a else ()); c0 = n0 = None
     if q in P: p = probas(P[q])

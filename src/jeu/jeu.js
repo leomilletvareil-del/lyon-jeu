@@ -26,6 +26,7 @@ import { Camera } from './camera.js';
 import { Occupants, brancheFoule } from './apied.js';
 import { Partie } from './partie.js';
 import { Reperes } from './reperes.js';
+import { Regulateur } from './regulateur.js';
 import { Mesure } from './mesure.js';
 import { Dialogues } from './dialogues.js';
 import { Objets } from './objets.js';
@@ -64,7 +65,7 @@ export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save =
   W.modules = M; etape('Mise en route de la circulation', 0.88); void W.gpsPied;
 
   // ---------- véhicules, joueur
-  const parc = (jeu.parc = creerParc(M.vehicules)), garees = (jeu.garees = new Stationnement({ W, parc, max: Q.garees, rayon: Q.rayon })), circulation = (jeu.circulation = new Circulation({ W, parc, nombre: Q.trafic })), pilotes = (jeu.pilotes = new Pilotes({ W, parc })); circulation.premier = true; await garees.prepare({ index, flux, base }).catch((e) => console.error('[jeu] stationnement', e.stack || e));
+  const parc = (jeu.parc = creerParc(M.vehicules)), garees = (jeu.garees = new Stationnement({ W, parc, max: Q.garees, rayon: Q.rayon })), circulation = (jeu.circulation = new Circulation({ W, parc, nombre: Q.trafic })), pilotes = (jeu.pilotes = new Pilotes({ W, parc })); circulation.premier = true; jeu.regulateur = new Regulateur(jeu); await garees.prepare({ index, flux, base }).catch((e) => console.error('[jeu] stationnement', e.stack || e));
   const vehicules = (jeu.vehicules = new Vehicules(jeu, { circulation, garees, pilotes })), cam = (jeu.cam = new Camera(camera, W)), reperes = (jeu.reperes = new Reperes(ctx));
   const figes = new Set(); jeu.bloque = (c = 'jeu') => figes.add(c); jeu.debloque = (c = 'jeu') => figes.delete(c); jeu.verrous = () => [...figes]; Object.defineProperty(jeu, 'figeUi', { get: () => figes.size > 0, set: (v) => (v ? figes.add('jeu') : figes.delete('jeu')) });
   const invites = (jeu.invites = new Invites(jeu)), joueur = (jeu.joueur = await creerJoueur(jeu, part)), { marcheur, V } = joueur, occupants = (jeu.occupants = new Occupants(M.gens, parc, niveau));

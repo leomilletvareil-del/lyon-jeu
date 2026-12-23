@@ -18,6 +18,7 @@ def famille(p):
     if g in GENRE: f = GENRE[g]
     else: t = ' '.join(str(p.get(k, '')) for k in ('genus:fr', 'species:fr', 'essencefrancais', 'essence', 'taxon:fr')).lower(); f = next((f for m, f in MOTS if m in t), None)
     e = str(p.get('espece') or p.get('species') or '').lower(); v = str(p.get('variete') or '').lower() + str(p.get('essencefrancais') or '').lower()
+    if f == 'magnolia' and 'grandiflora' not in e + v: f = 'fruitier'          # les magnolias de Chine perdent leurs feuilles : petit arbre clair, pas la boule persistante
     if f == 'peuplier' and ('alba' in e or 'tremula' in e or 'blanc' in v): f = 'micocoulier'
     if f in ('chene', 'erable', 'tilleul') and ('fastig' in v or 'colonn' in v or 'columnar' in v or 'pyramid' in v): f = 'colonne'
     return f

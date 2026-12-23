@@ -1,5 +1,5 @@
 """Raccorde les secteurs entre eux : bord commun identique, écart effacé sur 12 m de part et d'autre ; le centre (équipe RUES) ne bouge pas.
-usage : couture.py     (après relief.py ; réécrit les r_I_J.npz et .pk touchés)"""
+usage : couture.py     (après relief.py et ouvrages.py ; réécrit les r_I_J.npz touchés et tous les paquets relief/pk/ hors du centre)"""
 import time
 from commun import *
 import relief as R
@@ -28,10 +28,10 @@ def principal():
                 if fige(*v) and not fige(I, J): (H[I, J].__setitem__((slice(None), -1), H[v][:, 0]) if v[0] > I else H[I, J].__setitem__(-1, H[v][0]))
                 else: f(H[I, J], H[v])
     S = R.Sources(); n = 0
-    for s in T:
+    for s in L:
         if fige(*s): continue
         f = R.R + f'r_{s[0]}_{s[1]}.npz'; d = {k: v for k, v in np.load(f).items()}
-        if np.abs(d['h'] - H[s]).max() < 5e-4: continue
-        d['h'] = np.round(H[s], 3).astype(np.float32); sauve(f, **d); R.ecrit_pk(S, *s, d); n += 1
+        if np.abs(d['h'] - H[s]).max() > 1e-6: d['h'] = H[s].astype(np.float32); sauve(f, **d); n += 1
+        R.ecrit_pk(S, *s, d)
     print('plus grand écart avant', round(pire, 2), 'm ;', n, 'secteurs repris', round(time.time() - t, 1), 's')
 if __name__ == '__main__': principal()

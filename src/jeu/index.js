@@ -145,7 +145,7 @@ canvas.addEventListener('webglcontextlost', (e) => { if (mobile) { chutes = Math
 // ---------- boucle
 let dernier = 0, tSauve = 0, nSauve = 0, somme = 0, nb = 0, chaud = 0, calme = 0;
 function image(t) {
-  requestAnimationFrame(image); if (reglages.cadence < 100 && t - dernier < 12) return; /* écran à 120 : une image sur deux */ const brut = (t - dernier) / 1000; dernier = t; En.litManette(); if (pauseOn) { menu.maj(); return; } if (jeu.gele || brut <= 0) return; const dt = Math.min(0.05, brut); jeu.mesure.image(brut); tour(dt, dt); jeu.rend();
+  requestAnimationFrame(image); if (reglages.cadence < 100 && t - dernier < 12) return; /* écran à 120 : une image sur deux */ const brut = (t - dernier) / 1000; dernier = t; En.litManette(); if (pauseOn) { menu.maj(); return; } if (jeu.gele || brut <= 0) return; const dt = Math.min(0.05, brut); jeu.mesure.image(brut); jeu.regulateur.maj(brut); tour(dt, dt); jeu.rend();
   // définition dynamique : on baisse vite, on remonte prudemment
   if (reglages.nettete === 'auto' && jeu.R.dynamique === undefined && brut < 0.25) { somme += brut; nb++; chaud += brut; if (somme > 1.2) { const m = somme / nb; somme = 0; nb = 0; if (chaud > 5) { if (m > 1 / 47 && echelle > 0.55) { echelle = Math.max(0.55, echelle * 0.88); calme = 0; ajuste(); } else if (m < 1 / 56 && echelle < 1 && ++calme > 6) { calme = 0; echelle = Math.min(1, echelle * 1.08); ajuste(); } } } }
   if (reglages.ips && ips) ips.textContent = Math.round(jeu.mesure.ips) + ' images/s' + (jeu.R.cadence?.texte ? ', ' + jeu.R.cadence.texte() : '');

@@ -60,7 +60,7 @@ export async function creerMatiereSol(ctx) {
           } else { a = textureGrad( uSolA, vec3( uv, I ), dx, dy ); b = ${LEGER ? 'vec4( .5, .5, .74, mix( .55, 1., a.a ) )' : 'textureGrad( uSolB, vec3( uv, I ), dx, dy )'}; }
           vec4 ec = texture( uCarte, vLyM.xz / ${COTE}. ); vec3 kr = exp2( ( ec.rgb * 255. - 128. ) / 127. ); vec4 g1 = texture( lyBruit, vLyM.xz * .037 ), g2 = texture( lyBruit, vLyM.xz * .0071 + .37 ); float mv = ( ( g1.r - .5 ) * .5 + ( g2.r - .5 ) * .5 ) * P.w;
           vec3 c = a.rgb / SOL_M[ vMat ]; float te = min( vTei.a * 1.0, 1. ); vec3 teinte = pow( vTei.rgb, vec3( 2.2 ) ); c *= teinte * kr * ( 1. + .30 * mv ) * te;
-          if ( P.z < .5 ) { float j = smoothstep( .34, .12, a.a ), v = smoothstep( .50, .78, g1.g * .6 + g2.b * .4 ); c = mix( c, mix( vec3( .045, .040, .032 ), vec3( .040, .058, .018 ), v ), j * ( .25 + .45 * v ) ); } // terre et mousse dans les joints
+          if ( P.z < .5 ) { float j = smoothstep( .34, .12, a.a ), v = smoothstep( .50, .78, g1.g * .6 + g2.b * .4 ); c = mix( c, mix( vec3( .045, .040, .032 ), vec3( .040, .058, .018 ), v ), j * ( vMat == ${Math.max(0, noms.indexOf('dalles'))} || vMat == ${Math.max(0, noms.indexOf('pave'))} ? .10 : .25 + .45 * v ) ); } // terre et mousse dans les joints des vieux pavés ; joints clairs des dalles et des pavés sciés
           float feu = 0.; vec3 cf = vec3( 0. );
           ${litiere ? `{ // feuilles mortes : une par case, trois trames tournées, plus ou moins serrées selon la carte ; au loin, leur teinte moyenne
             const vec3 mf = vec3( .105, .066, .028 ); vec2 wx = dFdx( vLyM.xz ), wy = dFdy( vLyM.xz ); float q = texture( uFeuil, vLyM.xz / ${COTE}. ).r * uSaison * 1.7 * ( .55 + .9 * g1.g );
@@ -72,11 +72,11 @@ export async function creerMatiereSol(ctx) {
               feu = mix( tr, min( q * .55, .75 ), l ); cf = tr > .5 ? mix( cf, mf, l ) : mf; } }` : ''}
           if ( D < 9. && ( vMat == ${Math.max(0, noms.indexOf('asphalte'))} || vMat == ${Math.max(0, noms.indexOf('dalles'))} || vMat == ${Math.max(0, noms.indexOf('beton'))} ) ) { vec2 w = vLyM.xz * 3.1, ic = floor( w ); vec4 h = solTire( ic, 7u ); float d = length( w - ic - .06 - .88 * h.xy ) / 3.1, r = .007 + .010 * h.w * h.w; if ( h.z < .30 * smoothstep( .48, .72, g2.r * .6 + g1.b * .4 ) ) c *= mix( 1., .62, smoothstep( r + .004, r, d ) ); } // vieilles gommes écrasées
           c = mix( c, cf, feu ); a.a = mix( a.a, .8, feu ); b.b = mix( b.b, .78, feu ); b.rg = mix( b.rg, vec2( .5 ), feu * .7 ); b.a = mix( b.a, 1., feu );
-          diffuseColor.rgb *= c; roughnessFactor = clamp( b.b + ( g1.g - .5 ) * .10 * P.w, .25, 1. ); lyOcc = mix( 1., b.a, .9 ); lyHaut = .5 + ( a.a - .5 ) * .5 + .85 - 3.4 * ec.a;
+          diffuseColor.rgb *= c; roughnessFactor = clamp( b.b + ( g1.g - .5 ) * .10 * P.w, .25, 1. ); lyOcc = mix( 1., b.a, vMat == ${Math.max(0, noms.indexOf('dalles'))} || vMat == ${Math.max(0, noms.indexOf('pave'))} ? .45 : .9 ); lyHaut = .5 + ( a.a - .5 ) * .5 + .85 - 3.4 * ec.a;
           vec3 Nw = normalize( normal * mat3( viewMatrix ) ), Tw = normalize( vec3( vDir.x, 0., vDir.y ) - Nw * dot( Nw, vec3( vDir.x, 0., vDir.y ) ) ), Bw = cross( Tw, Nw ); vec3 nt = vec3( b.rg * 2. - 1., 0. ); nt.xy *= smoothstep( 90., 25., D ) * .75 + .25; nt.z = sqrt( max( 1. - dot( nt.xy, nt.xy ), .05 ) );
           normal = normalize( ( viewMatrix * vec4( Tw * nt.x + Bw * nt.y + Nw * nt.z, 0. ) ).xyz ); vec3 dn = fwidth( normal ); roughnessFactor = min( 1., sqrt( roughnessFactor * roughnessFactor + min( dot( dn, dn ) * .18, .12 ) ) );
         }`);
   };
-  m.customProgramCacheKey = () => 'sol-v3-' + niveau; ctx.mat.prepare(m, { sol: true });
+  m.customProgramCacheKey = () => 'sol-v4-' + niveau; ctx.mat.prepare(m, { sol: true });
   return { materiau: m, noms, poseCarte, saison(k) { uSaison.value = k; }, dispose() { A.dispose(); B?.dispose(); carte.dispose(); feuil.dispose(); litiere?.dispose(); m.dispose(); } };
 }

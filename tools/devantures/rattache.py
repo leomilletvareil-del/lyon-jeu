@@ -14,18 +14,6 @@ def adresses_batiment(b):
     return out
 @functools.lru_cache(maxsize=4000)
 def _cr(s): return cle_rue(s)
-def portes_sures(f):
-    """portes d'allée dont la place est connue : [(centre, demi-largeur, numéro, preuve)], et numéros dont on ne sait pas où est la porte.
-    Mesuré : le point « numéro de rue » de la Métropole est au MILIEU de la façade trois fois sur quatre, pas au droit de la porte ; il ne vaut que confirmé par un seuil, une entrée relevée, ou s'il n'est pas au milieu."""
-    S = [q for q in f['seuils'] if .7 < q[1] < 4.4]; E = [u for u, t in f['portes'] if t not in ('shop', 'exit', 'emergency', 'garage', 'service')]; P, libres, pris = [], [], set()
-    for u, num in f['nums']:
-        e = min(E, key=lambda e: abs(e - u), default=None); milieu = abs(u / f['L'] - .5) < .12
-        if e is not None and abs(e - u) < (f['L'] / 2 if milieu else 3) and e not in pris: q = min(S, key=lambda q: abs(q[0] - e), default=None); q = q if q and abs(q[0] - e) < 1.2 else None; P.append((q[0] if q else e, max(.55, q[1] / 2) if q else PORTE, num, 'entree')); pris.add(e); continue
-        q = min(S, key=lambda q: abs(q[0] - u), default=None)
-        if q is not None and abs(q[0] - u) < (.6 if milieu else 1.4) and q[0] not in pris: P.append((q[0], max(.55, q[1] / 2), num, 'seuil')); pris.add(q[0])
-        elif not milieu: P.append((u, PORTE, num, 'numero'))
-        else: libres.append(num)
-    return sorted(P), libres
 def troncons(f):
     """bouts de rez-de-chaussée entre portes d'allée connues : [(u0, u1)] ; et ces portes"""
     P, f['libres'] = portes_sures(f); T, c = [], 0.

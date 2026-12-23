@@ -65,7 +65,7 @@ export class Reseau {
   axe(e, ax, lu) { e.ax = ax; e.lu = lu; e.files = []; e.pv = Math.abs(ax) > 0.15 ? decale(e.pts, ax) : null; }
   /** ligne suivie par une file (dir = 1 ou -1, k = 0 à droite) : { pts, cum, len }, raccourcie aux carrefours */
   file(e, dir, k = 0) {
-    const cle = (dir > 0 ? 0 : 1); let F = e.files[cle]; if (!F) F = e.files[cle] = [];
+    if (!e.gar) this.avant?.(e); const cle = (dir > 0 ? 0 : 1); let F = e.files[cle]; if (!F) F = e.files[cle] = [];
     if (F[k]) return F[k];
     let p = e.pts;
     if (dir < 0) { p = new Float32Array(p.length); for (let i = 0; i < p.length; i += 2) { p[i] = e.pts[e.pts.length - 2 - i]; p[i + 1] = e.pts[e.pts.length - 1 - i]; } }

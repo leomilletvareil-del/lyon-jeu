@@ -12,8 +12,8 @@ T = {
  'asphalte':   dict(s='Asphalt023S', t=1.10, r=.86, k=.60, h=.40, p=.95, n=.75, z=.002, a=1, v=.8),
  'desactive':  dict(s='Gravel034', t=1.15, r=.88, k=.85, h=.75, p=.8, n=1.0, z=.004, a=1, v=.6),
  'beton':      dict(s='Concrete034', t=2.40, r=.84, k=1.0, h=.5, p=.5, n=.8, z=.002, a=1, v=.8),
- 'dalles':     dict(s='PavingStones017', t=3.00, r=.74, k=1.0, h=.8, p=.6, n=1.0, z=.006, a=0, v=.6, rot=1, pierres=.6),
- 'pave':       dict(s='Granite002A', t=2.10, r=.66, n=1.0, z=.006, a=0, v=.6, scie=1),      # pavés de granit sciés de la Presqu'île, teintes mêlées (rue Émile-Zola, rue Mercière) ; montés ici, grain de la photo
+ 'dalles':     dict(s='PavingStones017', t=3.00, r=.74, k=1.0, h=.8, p=.6, n=.8, z=.003, a=0, v=.6, rot=1, pierres=.6, joints=.62),
+ 'pave':       dict(s='Granite002A', t=2.10, r=.66, n=.8, z=.004, a=0, v=.6, scie=1),      # pavés de granit sciés de la Presqu'île, teintes mêlées (rue Émile-Zola, rue Mercière) ; montés ici, grain de la photo
 
  'mosaique':   dict(s='PavingStones051', t=2.40, r=.72, k=.95, h=.7, p=.5, n=1.1, z=.012, a=0, v=.6),
  'pave_vieux': dict(s='PavingStones119', t=2.10, r=.68, k=.95, h=.7, p=.5, n=1.2, z=.024, a=0, v=.7, rot=1, pierres=.5),
@@ -52,7 +52,7 @@ def scies(o):
             dx = np.abs((X - x0 - l / 2 + t / 2) % t - t / 2); a, b = l / 2 - .0035 - dx, hr / 2 - .0035 - dy; k = 7e-3; d = np.minimum(np.minimum(a, b), np.where((a < k) & (b < k), k - np.hypot(k - a, k - b), 9)); w = np.clip(d / .003 + .3, 0, 1); m = w > 0
             c, q = tire(g); sx, sy = g.integers(0, N, 2); G = np.roll(gr[::-1] if g.random() < .5 else gr, (sx, sy), (0, 1)); C[m] = C[m] * (1 - w[m, None]) + (G[m] * c * q) * w[m, None]; u = g.normal(0, 1, 3); H[m] = np.maximum(H[m], (w * (.80 + .05 * u[0] + .5 * u[1] * (np.sign(1) * ((X - x0) % t - l / 2)) * .12 + .07 * np.clip(d / .012, 0, 1)))[m]); R[m] = (o['r'] + .05 * u[2] + (1 - w) * .25)[m]; x0 += l
         y0 += hr
-    J = np.clip(1 - H / .35, 0, 1)[..., None]; C = C * (1 - J) + np.array([.50, .46, .40], np.float32) * (1 + .16 * br(1.2)[..., None]) * J; C *= 1 + .05 * br(60)[..., None]; H = np.clip(H + br(1.) * .012 + br(5) * .010, 0, 1); C, H, R = C.transpose(1, 0, 2), H.T, R.T
+    J = np.clip(1 - H / .35, 0, 1)[..., None]; C = C * (1 - J) + np.array([.74, .69, .62], np.float32) * (1 + .16 * br(1.2)[..., None]) * J; C *= 1 + .05 * br(60)[..., None]; H = np.clip(H + br(1.) * .012 + br(5) * .010, 0, 1); C, H, R = C.transpose(1, 0, 2), H.T, R.T
     Hb = np.pad(H, 1, mode='wrap'); gx = (Hb[1:-1, 2:] - Hb[1:-1, :-2]) / 2, (Hb[2:, 1:-1] - Hb[:-2, 1:-1]) / 2; n = np.stack([-gx[0] * .006 / mm, gx[1] * .006 / mm, np.ones_like(H)], 2) * [o['n'], o['n'], 1]; n /= np.linalg.norm(n, axis=2, keepdims=True); ao = np.clip(.35 + .65 * np.clip(flou(H, 2.2) / .7, 0, 1), 0, 1) * np.clip(.4 + .6 * H / .7, 0, 1); C = np.clip(C / (C @ LUM).mean() * .22, 0, 1).astype(np.float32); return C, np.stack([n[..., 0] * .5 + .5, n[..., 1] * .5 + .5, np.clip(R, .2, 1), ao, H]).astype(np.float32)
 def pierres(c, h, force):
     """donne à chaque pierre d'une photo sa propre teinte (pierres séparées par les joints, raccord d'un bord à l'autre)"""
@@ -68,6 +68,7 @@ def fabrique(o):
     c = lin(lit(o['s'], 'Color', .5)); nr = o.get('nr', o['s']); n = lit(nr, 'NormalGL', .5) * 2 - 1; r = lit(nr, 'Roughness', o['r'])[..., 1]; ao = lit(o['s'], 'AmbientOcclusion', 1.)[..., 1]; h = lit(o['s'], 'Displacement', .5)[..., 1]
     L = c @ LUM; c = c * (c.mean((0, 1)) / np.maximum(flou(c, 90), 1e-4)) ** o['p']; m = c.mean((0, 1)); L = np.maximum(c @ LUM, 1e-4); Lm = m @ LUM; q = (np.maximum(c / L[..., None], 1e-3) / (m / Lm)) ** o['h']; q /= np.maximum(q @ LUM, 1e-3)[..., None]; c = np.clip((L / Lm) ** o['k'], 0, 6)[..., None] * q; c /= (c @ LUM).mean(); c = np.clip(c * .22, 0, 1)      # moyenne 0,22 : le shader divise
     n[..., :2] *= o['n']; n /= np.linalg.norm(n, axis=2, keepdims=True); r = np.clip(o['r'] + (r - r.mean()) * .9, .15, 1); lo, hi = np.percentile(h, [.5, 99.5]); h = np.clip((h - lo) / max(hi - lo, 1e-3), 0, 1)
+    if o.get('joints'): l_ = (c @ LUM) / .22; b_ = np.maximum(l_ / np.maximum(flou(l_, 8), 1e-3), 1e-3); c = c * (np.where(b_ < .86, (.86 / b_) ** o['joints'], 1.))[..., None]      # joints éclaircis : à Lyon, un mortier gris clair
     if o.get('pierres'): c, np_ = pierres(c, h, o['pierres']); c = np.clip(c / (c @ LUM).mean() * .22, 0, 1); print('  pierres teintées', np_)
     if o.get('rot'): c, r, ao, h = np.rot90(c), np.rot90(r), np.rot90(ao), np.rot90(h); n = np.rot90(n); n = np.stack([-n[..., 1], n[..., 0], n[..., 2]], 2)      # rangs en travers de la rue
     return c, np.stack([n[..., 0] * .5 + .5, n[..., 1] * .5 + .5, r, ao, h])

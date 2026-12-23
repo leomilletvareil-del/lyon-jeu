@@ -1,6 +1,7 @@
 // Ce que propose la touche E : descendre, monter, prendre une traboule, et tout ce que les autres équipes ajoutent.
 //   const fin = jeu.invites.ajoute((J) => null | { texte, d, action, touche?, priorite? });
 //   const p = jeu.invites.point({ x, z, r, texte, action, si? });  p.retire();
+const DE_BASE = new Set(['sortir', 'monter', 'traboule']);
 export class Invites {
   constructor(jeu) { this.jeu = jeu; this.sources = []; this.points = []; this.courante = null; this.t = 0; }
   ajoute(f) { this.sources.push(f); return () => { const i = this.sources.indexOf(f); if (i >= 0) this.sources.splice(i, 1); }; }
@@ -8,7 +9,9 @@ export class Invites {
   /** la meilleure proposition à cet instant : priorité, puis distance */
   cherche() {
     const jeu = this.jeu, J = jeu.J; if (jeu.figeUi || jeu.marcheur.occupe || J.entite.mort) return null; let b = null, bs = 1e9;
-    const voit = (i) => { if (!i) return; const s = (i.d ?? 1) - (i.priorite || 0) * 100; if (s < bs) { bs = s; b = i; } };
+    /* pendant une mission, à pied et près du but : le décor (portes, bancs, boutiques) ne propose rien, sauf la porte qui est justement le but */
+    const P = jeu.partie, but = P?.m && J.pied && P.optBut?.pied !== false ? P.cible : null, pres = but && !jeu.W.salle && Math.hypot(but.x - J.x, but.z - J.z) < 40;
+    const voit = (i) => { if (!i || (pres && !(i.priorite > 0) && !DE_BASE.has(i.t) && Math.hypot(but.x - J.x, but.z - J.z) > 4.5)) return; const s = (i.d ?? 1) - (i.priorite || 0) * 100; if (s < bs) { bs = s; b = i; } };
     for (const p of this.points) { const d = Math.hypot(p.x - J.x, p.z - J.z); if (d < p.r && (p.y === undefined || Math.abs(p.y - J.y) < 2.5) && (J.pied || p.voiture) && (!p.si || p.si(J))) { p.d = d; voit(p); } }
     for (const f of this.sources) try { voit(f(J)); } catch (e) { console.error('[invites]', e.stack || e); this.sources.splice(this.sources.indexOf(f), 1); break; } return b;
   }

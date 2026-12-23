@@ -18,8 +18,9 @@ class Monument:
         if not m.surfs: m.s.ty, m.s.fid = np.zeros(0, '<U1'), np.zeros(0, int)
         m.annexes(ids)
         m.ajouts = []
-        m.taille = 2048; m.dens_mur, m.dens_toit = 26, 9; m.cible = 205; m.k_eq = .5; m.cell = 512
+        m.net = True; m.taille = 4096 if genre == 'batiment' else 2048; m.dens_mur, m.dens_toit = 26, 9; m.cible = 205; m.k_eq = .5; m.cell = 512
         m.nuit = dict(bas=(1.0, .72, .42), haut=(1.0, .66, .36), force=1.0)     # couleurs de l'éclairage nocturne
+        m.fenetres = cle in ANCIENS                                            # bâtiments anciens : fenêtres et portes redessinées au net (details.menuiserie)
         m.redresse = []                                                        # corrections mesurées au laser 2023 : fonctions P (n,3) -> P appliquées à tout, une fois le dessin fini
         m._F = None; m.ech = {}; m.mur_auto = None; m.cours = False; m.annexe_mode = 'ordonnance'
 
@@ -50,7 +51,7 @@ class Monument:
         """applique les corrections de forme (exactitude.py, comparaison au laser) à la maquette et aux pièces ajoutées"""
         L, m.redresse = m.redresse, []
         for fn in L:
-            for s in (m.s, *m.ajouts):
+            for s in (m.s, *m.ajouts, *getattr(m, 'solides', [])):
                 if len(s): s.P = fn(s.P.reshape(-1, 3)).reshape(-1, 3, 3)
         if L: m._F = None
 
@@ -149,6 +150,7 @@ class Monument:
                     t = Soupe(Q[[[0, 1, 2], [0, 2, 3]]], V[[[0, 1, 2], [0, 2, 3]]], m.s.T[i], m.s.M[i], O=1, A=20.)
                     if (t.normales()[0][[0, 2]] @ mont) > 0: t.P = t.P[:, ::-1]; t.U = t.U[:, ::-1]
                     S.append(t)
+            dessus = joint(S); dessus = dessus.prend(dessus.normales()[:, 1] > .9); m.solides = [*getattr(m, 'solides', []), dessus]          # chaque marche porte le joueur
             fond = m.s.prend(np.array(g)); fond.P[..., 1] -= hh * 1.05; S.append(fond); m.s.K[g] = 1; s = joint(S).matiere(K=0, L=0)
             m.ajoute(m.mappe(s, tex) if tex else s, L=0)
 

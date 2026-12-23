@@ -12,6 +12,12 @@ const metres = (a) => { const o = new Float32Array(a.length); for (let i = 0; i 
 /** étendue de tous les secteurs connus */
 function etendue(index) { const l = index.secteurs('relief/r'), c = TUILE * SECT; let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (const [i, j] of l) { x0 = Math.min(x0, TX0 + i * c); z0 = Math.min(z0, TZ0 + j * c); x1 = Math.max(x1, TX0 + (i + 1) * c); z1 = Math.max(z1, TZ0 + (j + 1) * c); } return { x0, z0, x1, z1 }; }
 
+const AUTOUR = [[2.2, 0], [-2.2, 0], [0, 2.2], [0, -2.2], [1.6, 1.6], [-1.6, 1.6], [1.6, -1.6], [-1.6, -1.6]];
+/** le monde vu par quelqu'un à pied : le relief donne la surface des fleuves comme un sol ; ici, elle s'ouvre sur un lit à quatre mètres (un mètre quarante près des bords), où l'on nage */
+export function mondeAPied(W) {
+  const bord = (x, z) => !W.surEau(x + 2.5, z) || !W.surEau(x - 2.5, z) || !W.surEau(x, z + 2.5) || !W.surEau(x, z - 2.5), eau = (x, z, h) => (h !== null && h !== undefined && Math.abs(h - W.YEAU) < 0.75 && !W.salle && W.surEau(x, z) ? W.YEAU - (bord(x, z) ? 1.4 : 4) : h);
+  return Object.create(W, { h: { value: (x, z, y) => eau(x, z, W.h(x, z, y)) }, hAt: { value: (x, z, y) => eau(x, z, W.hAt(x, z, y)) } });
+}
 /** ville : tout Lyon, chargé par secteur autour du joueur ; sinon le centre, chargé d'un bloc */
 export async function creerMonde({ base = '', etape = () => {}, flux = null, index = null, ville = false } = {}) {
   etape('Relief des deux collines', 0.05);
@@ -65,9 +71,9 @@ export async function creerMonde({ base = '', etape = () => {}, flux = null, ind
     dedans: ville ? (x, z, marge = 0) => { const S = W.secteurs; return S.dedans(x, z) && (marge <= 0 || (S.dedans(x - marge, z) && S.dedans(x + marge, z) && S.dedans(x, z - marge) && S.dedans(x, z + marge))); } : (x, z, marge = 0) => x > ZONE.x0 + marge && x < ZONE.x1 - marge && z > ZONE.z0 + marge && z < ZONE.z1 - marge,
     /** hauteur de roulement, à partir d'une hauteur connue (sous un pont : le quai) */
     h(x, z, y) {
-      const S = W.salle; if (S && (S.dans(x, z, y) || (y !== undefined && Math.abs(y - S.repere.y) < 9 && Math.abs(relief.solAt(x, z) - y) > 9))) return S.h(x, z, y); /* juste derrière la porte d'une pièce : son niveau, pas celui de la rue */
-      let r0 = y; if (y === undefined) { r0 = relief.solAt(x, z); r0 = r0 < YEAU + 0.45 ? Infinity : r0 - 0.3; } const h = relief.hAt(x, z, r0 + 0.9), k = /* sans hauteur connue : le sol, ou le pont au-dessus de l'eau */ W.casesRampes.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)); if (!k) return h;
-      for (const r of k) { const u = (x - r.x) * r.dx + (z - r.z) * r.dz, v = Math.abs((x - r.x) * -r.dz + (z - r.z) * r.dx); if (u >= 0 && u <= r.L && v <= r.l) { const q = r.h0 + (r.h1 - r.h0) * (u / r.L); if (y === undefined || Math.abs(q - y) < 2.4) return q; } } return h;
+      const S = W.salle; if (S && (S.dans(x, z, y) || (y !== undefined && Math.abs(y - S.repere.y) < 9 && Math.abs(relief.solAt(x, z) - y) > 9))) return S.h(x, z, y); /* juste derrière la porte d'une pièce : son niveau, pas celui de la rue */ if (y !== undefined && W.modules) { const q = W.modules.sol?.hauteur?.(x, z, y); if (q !== null && q !== undefined) return q; } /* sol dessiné, au millimètre (équipe RUES) */
+      let r0 = y; if (y === undefined) { r0 = relief.solAt(x, z); r0 = r0 < YEAU + 0.45 ? Infinity : r0 - 0.3; } const h = relief.hAt(x, z, r0 + 0.9), k = /* sans hauteur connue : le sol, ou le pont au-dessus de l'eau */ W.casesRampes.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)); if (y !== undefined && h < y - 0.45) { const q = joint(x, z, y); if (q !== null) return q; }
+      if (!k) return h; let bon = h, bt = 99; for (const r of k) { if (r.t >= bt) continue; const u = (x - r.x) * r.dx + (z - r.z) * r.dz, v = Math.abs((x - r.x) * -r.dz + (z - r.z) * r.dx); if (u >= 0 && u <= r.L && v <= r.l) { const q = r.h0 + (r.h1 - r.h0) * (u / r.L); const d = y === undefined ? 0 : Math.abs(q - y); if (y === undefined || (d < 2.4 && d <= Math.abs(h - y) + 0.3)) { bon = q; bt = r.t; } /* jamais une rampe qui passe loin dessous quand le sol est là */ } } return bon; /* là où deux rampes se croisent, la rue la plus grande l'emporte */
     },
     casesRampes: new Map(), rampes: [], murY, murB, modules: null, marches, noeudY: new Map(),
     // ---------- réservé à secteurs.js : ce qui arrive et repart avec un secteur
@@ -99,7 +105,9 @@ export async function creerMonde({ base = '', etape = () => {}, flux = null, ind
     /** point de chaussée praticable le plus proche */
     surRue(x, z, rayon = 200, tmax = 6) { const q = reseau.proche(x, z, rayon, (e) => e.t <= tmax && e.len > 8 && !e.b) || reseau.proche(x, z, rayon * 3, (e) => e.t <= 7); return q; },
   };
-  W.rayon = creerRayon(W); if (ville) W.secteurs = new Secteurs(W, { base, flux, index }); else for (const e of W.edges) raccordeTroncon(W, e); return W;
+  /** fente étroite entre un tablier de pont et la rive (le relief est au pas de 2 m) : on passe dessus au lieu d'y tomber */
+  const joint = (x, z, y) => { for (const [a, b] of AUTOUR) { const p = relief.pontAt(x + a, z + b); if (p === null || Math.abs(p - y) > 0.6) continue; const q = relief.hAt(x - a, z - b, y + 0.9); if (Math.abs(q - y) < 0.6) return (p + q) / 2; } return null; };
+  W.rayon = creerRayon(W); if (ville) W.secteurs = new Secteurs(W, { base, flux, index }); else { for (const e of W.edges) raccordeTroncon(W, e); for (const e of W.edges) lisseTroncon(W, e); } return W;
 }
 
 /** hauteur du nœud commun à un pont et à la rive (culée), ou undefined ; calculée une fois */
@@ -118,13 +126,26 @@ function raccordeTroncon(W, e) {
     if (Math.abs(P[i][2] - P[i - 1][2]) < 0.24) continue; let a = Math.max(0, i - 2), b = i; if (i < 2) a = 0;
     const bon = () => Math.abs(P[b][2] - P[a][2]) <= 0.16 * (b - a) + 0.1 && (b === n || Math.abs(P[b + 1][2] - P[b][2]) < 0.3); while (b < n && b - a < 40 && !bon()) b++;
     while (a > 0 && Math.abs(P[b][2] - P[a][2]) > 0.18 * (b - a) && b - a < 40) a--; const L = Math.hypot(P[b][0] - P[a][0], P[b][1] - P[a][1]); if (L < 0.5) { i = b; continue; }
-    for (let q = a; q < b; q += 6) {                                                // une rampe par tronçon de 6 m, pour suivre les courbes
-      const c = Math.min(b, q + 6), A = P[q], B = P[c], l = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1e-3, k = (v) => P[a][2] + ((P[b][2] - P[a][2]) * (v - a)) / (b - a), dx = (B[0] - A[0]) / l, dz = (B[1] - A[1]) / l;
-      const r = { x: A[0] - dx * 0.3, z: A[1] - dz * 0.3, dx, dz, L: l + 0.6, l: e.width / 2 + 1, h0: k(q), h1: k(c), rue: e.name, t: e.t, saut: P[b][2] - P[a][2], cases: null }; out.push(r); if (!W.ville) W.rampes.push(r); const vus = new Set();
-      for (let u = 0; u <= r.L + 2; u += 2) for (let v = -r.l; v <= r.l + 1; v += 2) vus.add(Math.floor((r.x + dx * Math.min(u, r.L) - dz * Math.min(v, r.l)) / 8) * 4096 + Math.floor((r.z + dz * Math.min(u, r.L) + dx * Math.min(v, r.l)) / 8));
-      r.cases = [...vus]; for (const q2 of vus) { let o = W.casesRampes.get(q2); if (!o) W.casesRampes.set(q2, (o = [])); o.push(r); }
-    }
-    i = b;
+    poseRampe(W, e, P, a, b, 6, e.t, out); i = b;
   }
   return out;
+}
+/** pente régulière entre les points a et b d'un profil de rue, un morceau tous les `pas` points pour suivre les courbes ; rang : la plus petite valeur l'emporte aux croisements */
+function poseRampe(W, e, P, a, b, pas, rang, out) {
+  for (let q = a; q < b; q += pas) {
+    const c = Math.min(b, q + pas), A = P[q], B = P[c], l = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1e-3, k = (v) => P[a][2] + ((P[b][2] - P[a][2]) * (v - a)) / (b - a), dx = (B[0] - A[0]) / l, dz = (B[1] - A[1]) / l;
+    const r = { x: A[0] - dx * 0.3, z: A[1] - dz * 0.3, dx, dz, L: l + 0.6, l: e.width / 2 + 1, h0: k(q), h1: k(c), rue: e.name, t: rang, saut: P[b][2] - P[a][2], cases: null }; out.push(r); if (!W.ville) W.rampes.push(r); const vus = new Set();
+    for (let u = 0; u <= r.L + 2; u += 2) for (let v = -r.l; v <= r.l + 1; v += 2) vus.add(Math.floor((r.x + dx * Math.min(u, r.L) - dz * Math.min(v, r.l)) / 8) * 4096 + Math.floor((r.z + dz * Math.min(u, r.L) + dx * Math.min(v, r.l)) / 8));
+    r.cases = [...vus]; for (const q2 of vus) { let o = W.casesRampes.get(q2); if (!o) W.casesRampes.set(q2, (o = [])); o.push(r); }
+  }
+}
+/** Second passage, une fois toutes les rampes posées (celles des rues voisines comprises) : les ressauts qui restent, vus dans les deux sens, deviennent des pentes de 16 % au plus. */
+export function lisseTroncon(W, e) {
+  const t = [0, 0, 0, 0], out = []; if (e.t > 7 || e.len < 3 || e.tunnel) return out; const n = Math.max(2, Math.ceil(e.len / 0.5)), pas = e.len / n;
+  const profil = (sens) => { const P = new Array(n + 1); let y; for (let k = 0; k <= n; k++) { const i = sens > 0 ? k : n - k; pointSur(e.pts, e.cum, pas * i, t); if (!k) { const p = W.relief.pontAt(t[0], t[1]); y = p !== null ? p : W.h(t[0], t[1]); } else y = W.h(t[0], t[1], y); P[i] = [t[0], t[1], y]; } return P; };
+  const A = profil(1), B = profil(-1);
+  for (let i = 1; i <= n; i++) {
+    const d = A[i][2] - A[i - 1][2]; if (Math.abs(d) < 0.27) continue; let vu = false; for (let k = Math.max(1, i - 3); k <= Math.min(n, i + 3); k++) if (Math.abs(B[k][2] - B[k - 1][2]) > 0.2 && Math.sign(B[k][2] - B[k - 1][2]) === Math.sign(d)) vu = true; if (!vu) continue;
+    let a = i - 1, b = i; const bon = () => Math.abs(A[b][2] - A[a][2]) <= 0.16 * (b - a) * pas + 0.05 && b - a >= 6; while (!bon() && (a > 0 || b < n) && b - a < 90) { if (a > 0) a--; if (b < n) b++; } poseRampe(W, e, A, a, b, 12, e.t - 0.5, out); i = b;
+  } return out;
 }

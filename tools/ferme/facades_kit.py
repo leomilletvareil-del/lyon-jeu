@@ -28,6 +28,13 @@ def photos():
             for s in b['surfs']:
                 if s['tex']: D[a][f'{I}_{J}'].add(os.path.basename(s['tex']))
     D = {a: {s: sorted(v) for s, v in sorted(q.items())} for a, q in sorted(D.items())}; json.dump(D, open(p + '.tmp', 'w'), separators=(',', ':')); os.replace(p + '.tmp', p); open(m, 'w').write(e); return D
+def besoins(seuil=.9):
+    """{I_J: [immeuble/façade]} : façades sur rue que l'avion voit mal, d'après les paquets en place"""
+    sys.path.insert(0, R + '/tools/ville'); from paquet import lit; D = {}
+    for f in sorted(glob.glob(R + '/public/ville/facades/s_*.pk')):
+        L = [f"{b['id']}/{j}" for k, v in lit(f).items() if k.startswith('t_') for b in v['im'] for j, x in enumerate(b['f']) if x['c'] == 0 and x['L'] > 2 and (x.get('syn') or (x.get('q') or 0) < seuil) and max(p[1] for p in x['p']) - min(p[1] for p in x['p']) > 4]
+        if L: D[os.path.basename(f)[2:-3]] = L
+    return D
 def kit():
     os.makedirs(KIT, exist_ok=True); G = collections.defaultdict(list)
     for f in sorted(glob.glob(SRC + 'bati/b_*.pkl')): G[f[-5]].append(f)
@@ -40,6 +47,7 @@ def kit():
     b = io.BytesIO(); np.savez(b, seuil_c=np.concatenate(c), seuil_o=np.array(o)); archive('seuils', [], extra=[('eq_rues/pcrs/a0.npz', b.getvalue())])
     archive('laser', sorted(glob.glob(RAW + 'laser/neufs/*.pkl') + glob.glob(RAW + 'laser/neufs/*.json') + glob.glob(RAW + 'laser/toits/*.json')))
     archive('lecture', [EQ + 'modeles/cmp3.onnx', EQ + 'modeles_facades.pkl'] + sorted(f for f in glob.glob(EQ + 'calib/*.npy') if 'tmp' not in f))
+    archive('rue', sorted(glob.glob(EQ + 'rue/*.pkl')), extra=[('eq_photo/besoins.json', json.dumps(besoins()).encode())])      # couleurs déjà relevées depuis la rue, façades mal vues d'avion à relire dans les panoramas
     archive('panos', [EQ + 'panos.npz'])                      # index allégé des vues de rue de la Métropole (vraies couleurs, rue.py)
     return photos()
 def commande(nom, choix):
@@ -60,7 +68,11 @@ def commande(nom, choix):
         if l: arr.append(dict(a=int(a), lots=l))
     assert all(len(x['lots']) <= 12 for x in arr), 'plus de 12 lots pour un arrondissement : ajouter des étapes dans facades.yml'
     from traite import VERSION
-    C = dict(nom=nom, version=VERSION, lots=lots, photos=arr); json.dump(C, open(R + '/tools/ferme/commande_facades.json', 'w'), indent=1)
+    E = [s for s in os.environ.get('ESSAI', '').split(',') if s]
+    if E:                                                      # essai : quelques secteurs seulement, avec des planches de contrôle ; les numéros de lots ne changent pas (photos déjà partagées par lot)
+        for x in lots: x['secteurs'] = [s for s in x['secteurs'] if s in E]; x['blocs'] = sorted({f"{int(s.split('_')[0]) // 4},{int(s.split('_')[1]) // 4}" for s in x['secteurs']})
+        lots = [dict(x, essai=1) for x in lots if x['secteurs']]
+    C = dict(nom=nom, version=VERSION, lots=lots, photos=arr, photos_du_travail=os.environ.get('PHOTOS_DU_TRAVAIL', '')); json.dump(C, open(R + '/tools/ferme/commande_facades.json', 'w'), indent=1)
     for x in lots: dit('lot', x['n'], 'blocs', x['blocs'], len(x['secteurs']), 'secteurs', x['photos'], 'immeubles')
     dit('photos :', {x['a']: x['lots'] for x in arr}, '| kit', round(sum(os.path.getsize(KIT + f) for f in os.listdir(KIT)) / 1e6, 1), 'Mo'); return C
 if __name__ == '__main__': commande(sys.argv[1] if len(sys.argv) > 1 else 'essai', sys.argv[2:] or ['tout'])

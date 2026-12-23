@@ -74,7 +74,7 @@ class Vehicule:
             if k in m: m[k] = {a: (f(b) if isinstance(b, (list, tuple)) else b) for a, b in m[k].items()}
         for a in m['pieces'].values(): a['pivot'] = f(a['pivot'])
     # ---- finition
-    def ecrit(s, hero=True, cibles=(13000, 900, 2900, 620), cible_h=(50000, 2600), cible_int=1500, opts=None, tourne=True, n_ao=30):
+    def ecrit(s, hero=True, cibles=(13000, 900, 2900, 620), cible_h=(58000, 2800), cible_int=1500, opts=None, tourne=True, n_ao=30):
         """Écrit l'atelier/<nom>.glb. cibles : triangles de L0 (opaque, vitres), L1, L2 ; cible_h : modèle détaillé (opaque, vitres). Les roues de près viennent de la bibliothèque commune (roues.py)."""
         os.makedirs(TMP, exist_ok=True); O = []; e = getattr(s, 'ech_roue', 1.0)
         if tourne:  # remet à l'endroit les faces des modèles repris à d'autres (les nôtres le sont déjà)
@@ -94,7 +94,7 @@ class Vehicule:
         if s.volant: tout.verse(s.volant, s.M_volant, piece='volant')
         scene = Lot(); scene.verse(tout); scene.verse(placees(1)); f = scene.fond(); R = Rayons(f['P'], f['F']); hors = np.isin(f['C'][:, 4], [PIECES.index('capot'), PIECES.index('coffre')])[f['F'][:, 0]]; ouvert = Rayons(f['P'], f['F'][~hors]) if hors.any() else R; nint = sum(L.n for L in ([s.interieur] if s.interieur else [])); n0 = ext.n
         def ao(d, n=n_ao, dmax=1.5, g=.85, R=R, dedans=None):
-            d = dict(d); d['B'] = d['B'].copy(); o = occlusion(d['P'], d['N'], R, n, dmax)
+            d = dict(d); d['B'] = d['B'].copy(); o = occlusion(d['P'], d['N'], R, n, dmax); lisse_ = np.flatnonzero((d['T'][:, 3] > .78) | (d['B'][:, 1] > .5)); o[lisse_] = np.maximum(o[lisse_], occlusion(d['P'][lisse_], d['N'][lisse_], R, n, dmax, eps=.030))  # tôle et métal : départ des rayons au-delà des baguettes
             if dedans is not None and ouvert is not R: a, b = dedans; o[a:b] = occlusion(d['P'][a:b], d['N'][a:b], ouvert, n, dmax)  # sous le capot et dans le coffre : on calcule la lumière panneaux ouverts
             d['B'][:, 3] = np.maximum(np.clip(o, 0, 1)**g, .05); return d
         if hero: O.append(objet('H', ao(tout.fond(), dedans=(n0, n0+nint)))); vit.n and O.append(objet('H_v', vit))

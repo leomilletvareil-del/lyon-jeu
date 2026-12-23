@@ -1,6 +1,6 @@
 """Relief de toute la ville, secteur par secteur, du centre vers les bords.
 usage : relief.py [--duree 200] [--secteurs="5,2 -2,1"]       code de sortie 3 = pas fini
-Version 2 (calcule2) : points de sol du laser 2018 (sol2018.py, 4 par m2) et points levés des géomètres. Version 1 (calcule) : modèle de terrain 2018 calé sur les points levés ; elle sert encore à boucher les grands trous.
+Version 2 (calcule2) : points de sol du laser 2023 (dalles.py, 20 par m2) s'il est là, sinon 2018 (sol2018.py, 4 par m2), et points levés des géomètres ; toute la ville : tools/ferme/laser.sh. Version 1 (calcule) : modèle de terrain 2018 calé sur les points levés ; elle sert encore à boucher les grands trous.
 Entrées : laser 2023 réduit (dalles/) là où il est là, sinon modèle de terrain 2018 (tin/h_1m.npy), laser 2018 au-delà (ept/h_2m.npy) ; points levés du plan à 10 cm (pcrs/points.npz) ; tabliers des maquettes (ponts/).
 Sorties : /home/claude/raw/laser/relief/r_I_J.npz (1 m : h, p, eau, src ; x0, z0) et relief/pk/r_I_J.pk (2 m), publié par publie.py.
 Au centre (relief.pk de l'équipe RUES), les valeurs sont reprises telles quelles ; le raccord se fait au-dehors, sur 32 m."""
@@ -188,7 +188,13 @@ def dessous(S, G, P, x0, z0):
     if not q: return G
     q = np.array(q); j, i = np.nonzero(trou & ombre); d, k = cKDTree(q[:, :2]).query(np.c_[i, j]); m = d <= q[k, 3]; G = G.copy(); G[j[m], i[m]] = q[k[m], 2]; return G
 def calcule2(S, I, J):
-    ox, oz = origine(I, J); x0, z0 = ox - M, oz - M; t = time.time(); F = S.nuage.fenetre((I, J)); G = noeuds(F['sol'], F['soln'], N, .12); P0 = noeuds(F['pont'], F['pontn'], N, .3); mch, rue = marche(S, I, J, x0, z0); G -= mch
+    ox, oz = origine(I, J); x0, z0 = ox - M, oz - M; t = time.time(); F = S.nuage.fenetre((I, J)); import dalles as DA
+    V = DA.fenetre(x0, z0, N - 1, ('sol', 'soln')); p23 = 0.
+    if V is not None:                                                      # laser 2023, cinq fois plus dense et plus récent : il passe devant, 2018 bouche ses trous
+        m = V['sol'] != DA.RIEN; deux = m & (F['sol'] != DA.RIEN) & (F['soln'] > 1) & (V['soln'] > 2); e = V['sol'].astype(np.int32) - F['sol']; e = e[deux & (np.abs(e) < 40)]; dz = int(np.median(e)) if len(e) > 500 else 0
+        vide = cv2.blur((~m).astype(np.float32), (9, 9)) > .97                # 2018 ne sert que là où 2023 n'a rien sur 4 m (chantiers fermés, nouveaux bâtiments exclus plus loin)
+        F['sol'] = np.where(m, V['sol'], np.where(vide & (F['sol'] != DA.RIEN), F['sol'] + dz, DA.RIEN)).astype(np.int16); F['soln'] = np.where(m, V['soln'], np.where(vide, F['soln'], 0)).astype(np.uint8); p23 = float(m[M * 2:-M * 2, M * 2:-M * 2].mean())
+    G = noeuds(F['sol'], F['soln'], N, .12); P0 = noeuds(F['pont'], F['pontn'], N, .3); mch, rue = marche(S, I, J, x0, z0); G -= mch
     k = np.isfinite(P0); k2 = cv2.morphologyEx(k.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)) > 0; k2 = grandes(k2 & (cv2.blur(k.astype(np.float32), (7, 7)) > .3), 25); P0 = np.where(k2, bouche(np.nan_to_num(P0), ~k, 6, (4, 2)), np.nan) if k.any() else P0      # voitures et lampadaires sur les ponts
     E = eau_fenetre(S, x0, z0); eau = np.isfinite(E); G = np.where(eau & ~(G > np.nan_to_num(E, nan=-99) + .5), E, G); part = float(np.isfinite(G).mean()); G = dessous(S, G, P0, x0, z0); trou = ~np.isfinite(G)
     if trou.mean() > .9: raise LookupError('presque aucun point de sol')
@@ -198,8 +204,8 @@ def calcule2(S, I, J):
         u, v = p[:, 0] - x0, p[:, 1] - z0; d = p[:, 2] - bil(mch, u, v) - bil(H, u, v); k = np.abs(d) < np.where(dd[np.round(v).astype(int), np.round(u).astype(int)] > 2, .8, .3); n = int(k.sum())
         if n > 10: H = H + champ(u[k], v[k], np.clip(d[k], -.6, .6), H.shape, (1.5, 4), .04)
     H, plan = met_eau(H, E); m = np.ones((N, N), np.uint8); m[rue] = 2; m[plan] = 0; H = bilateral(H, m, 2, 1., .1, .6); H = bilateral(H, (m == 2).astype(np.uint8) * 2, 4, 2.2, .09); P = tablier(S, H, E, x0, z0, P0); H, plan = met_eau(H, E); H, P, dedans = raccord(S, H, P, x0, z0)
-    s = slice(M, M + COTE + 1); H, P, E, plan, dedans = (a[s, s] for a in (H, P, E, plan, dedans)); E = np.where(plan | (dedans & (H <= -5.995)), np.where(np.isfinite(E), E, -6.), np.nan).astype(np.float32); src = np.where(dedans, 1, 2).astype(np.uint8)
-    return dict(h=np.round(H, 3).astype(np.float32), p=np.round(P, 3).astype(np.float32), eau=E, src=src, x0=ox, z0=oz, pas=1, part=round(part, 3)), n, time.time() - t
+    s = slice(M, M + COTE + 1); H, P, E, plan, dedans = (a[s, s] for a in (H, P, E, plan, dedans)); E = np.where(plan | (dedans & (H <= -5.995)), np.where(np.isfinite(E), E, -6.), np.nan).astype(np.float32); src = np.where(dedans, 1, 3 if p23 > .1 else 2).astype(np.uint8)
+    return dict(h=np.round(H, 3).astype(np.float32), p=np.round(P, 3).astype(np.float32), eau=E, src=src, x0=ox, z0=oz, pas=1, part=round(part, 3), part23=round(p23, 3)), n, time.time() - t
 def version(I, J):
     f = PK + f'r_{I}_{J}.pk'; t = RAW + f'eq_rues/tk/{I}_{J}.npz'
     if os.path.exists(f) and os.path.exists(t) and os.path.getmtime(t) > os.path.getmtime(f): return 1                  # trottoirs mesurés arrivés depuis : à refaire
@@ -213,8 +219,10 @@ def ecrit_pk(S, I, J, d):
     if b > a and e > c: h[c:e, a:b] = S.ch[c + j:e + j, a + i:b + i]; p[c:e, a:b] = S.cp[c + j:e + j, a + i:b + i]
     f = RAW + f'eq_rues/tk/{I}_{J}.npz'
     if os.path.exists(f): q = np.load(f); it = {'t': (q['t'], 'bin.gz'), 'k': (q['k'], 'bin.gz')}
-    if b - a > 1 and e - c > 1:                                            # trottoirs du centre
-        t = np.full((COTE + 1, COTE + 1), -127, np.int8); k = np.zeros((n, n), np.uint8); t[2 * c:2 * e - 1, 2 * a:2 * b - 1] = S.ct[2 * (c + j):2 * (e + j) - 1, 2 * (a + i):2 * (b + i) - 1]; k[c:e, a:b] = S.ck[c + j:e + j, a + i:b + i]; it = {'t': (t, 'bin.gz'), 'k': (k, 'bin.gz')}
+    g = RAC + f'/public/ville/relief/r_{I}_{J}.pk'
+    if b - a > 1 and e - c > 1 and os.path.exists(g):                       # partie du centre : trottoirs actuellement en service (RUES les change elle-même, tk_relief.py)
+        v = paquet.lit(g)
+        if 't' in v: t = np.frombuffer(v['t'], np.int8).reshape(513, 513).copy(); k = np.frombuffer(v['k'], np.uint8).reshape(n, n).copy(); w = 2 * b - 1; q = it.get('t', (t,))[0], it.get('k', (k,))[0]; t[:, w:] = q[0][:, w:]; k[:, b:] = q[1][:, b:]; it = {'t': (t, 'bin.gz'), 'k': (k, 'bin.gz')}
     e = d['eau'][::2, ::2]; noms = niveaux(S, ox, oz); y = [q[1] for q in noms]
     meta = dict(I=I, J=J, pas=2, n=n, ech=.01, version=VERSION, source=int(np.bincount(d['src'].ravel(), minlength=4).argmax())); 
     if np.isfinite(e).any() and y: meta['eau'] = y[0]; meta['eaux'] = noms

@@ -17,8 +17,11 @@ def emprise(surfs, types=None):
         p = Polygon(s['rings'][0][:, [0, 2]])
         if p.area > 0.02:
             ps.append(p.buffer(0) if not p.is_valid else p)
-    g = unary_union([p.buffer(0.08, join_style=2) for p in ps]).buffer(-0.08, join_style=2)
-    return g
+    from shapely import set_precision
+    for pas in (0, .001, .01):                                                      # contours presque confondus : calcul refait sur une grille fine
+        try: return unary_union([set_precision(p.buffer(0.08, join_style=2), pas) if pas else p.buffer(0.08, join_style=2) for p in ps], **(dict(grid_size=pas) if pas else {})).buffer(-0.08, join_style=2)
+        except Exception as e: x = e
+    raise x
 
 
 def polys(g):
@@ -43,7 +46,9 @@ def main():
             y = np.concatenate([s['rings'][0][:, 1] for s in surfs]) - Y0
             g = emprise(surfs)
             for i in ids:
-                g = g.union(emprise(bati[i]['surfs'], ('R', 'G')))
+                e = emprise(bati[i]['surfs'], ('R', 'G'))
+                try: g = g.union(e)
+                except Exception: from shapely import make_valid, set_precision; g = set_precision(make_valid(g), .01).buffer(0).union(set_precision(make_valid(e), .01).buffer(0), grid_size=.01)
                 y = np.concatenate([y] + [s['rings'][0][:, 1] - Y0 for s in bati[i]['surfs']])
             L = polys(g.buffer(0.05).buffer(-0.05))
             c = L[0].centroid
@@ -52,8 +57,8 @@ def main():
                             polygone=anneau(L[0].exterior), trous=[anneau(h) for h in L[0].interiors],
                             autres=[dict(polygone=anneau(p.exterior), trous=[anneau(h) for h in p.interiors]) for p in L[1:]]))
             print(cle, genre, len(L), round(sum(p.area for p in L)), out[-1]['y0'], out[-1]['hauteur'], len(out[-1]['polygone']), len(out[-1]['trous']))
-    from theatres import SITES; from liste import SITES_NOMS
-    for cle, S in SITES.items(): P = Polygon(S['poly']); out.append(dict(cle=cle, nom=SITES_NOMS[cle], genre='site', ids_batiments=[], y0=88.0, hauteur=22.0, centre=[round(P.centroid.x, 1), round(P.centroid.y, 1)], collision=False, polygone=[list(p) for p in S['poly']], trous=[], autres=[]))
+    from sites import SITES, LIEUX; from liste import SITES_NOMS
+    for cle, S in {**SITES, **LIEUX}.items(): P = Polygon(S['poly']); out.append(dict(cle=cle, nom=SITES_NOMS[cle], genre='site', ids_batiments=[], y0=88.0 if cle in SITES else 25.0, hauteur=22.0, centre=[round(P.centroid.x, 1), round(P.centroid.y, 1)], collision=False, polygone=[list(p) for p in S['poly']], trous=[], autres=[]))
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'emprises_tout.json')
     json.dump(out, open(d + '.part', 'w'), ensure_ascii=False, separators=(',', ':')); os.replace(d + '.part', d)
     print(os.path.getsize(d))

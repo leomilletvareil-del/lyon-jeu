@@ -1,0 +1,109 @@
+"""Églises de la première mission, tirées des immeubles ordinaires (depuis_ordinaire.py) : façades redessinées d'après la photo aérienne 2018, hauteurs et sol au laser 2023.
+La photo est plaquée sur le plan de la corniche : les parties en retrait y paraissent plus hautes d'autant (0,7 à 1,6 m), c'est corrigé ici."""
+from outils import *
+from ville3 import panneau
+
+
+def pilastre(m, f, u, v0, v1, l, e, w=0., ordre='corinthien', n=7, tex='pierre', lc=1.36):
+    """pilastre plat cannelé : base, fût, chapiteau ; v1 = dessus du chapiteau, e = saillie devant le mur (à w), lc = largeur du chapiteau / largeur du fût"""
+    r = l * lc / 2.5; hc = {'corinthien': 2.3, 'ionique': 1.0}[ordre] * r; hb = .42 * l; a, b = v0 + hb, v1 - hc
+    c = colonne(hc + 4 * r, r, 14, ordre); c = c.prend((c.centres()[:, 1] > 4 * r + .02) & (c.P[..., 2].max(1) > -.02)); c = c.bouge(e=(1, 1, (e + .16) / (1.3 * r)), t=(0, -4 * r, 0)); m.ajoute(m.mappe(m.en_place(c, f, u, b, w), tex), 'pierre', L=1)
+    p = [(-l / 2, 0), (-l / 2, e)]; g = l / (n + .35); k = .22 * g
+    for i in range(n): x = -l / 2 + (i + .5 + .175) * g; q = (g - k) / 2; p += [(x - q, e), (x - q * .7, e - q * .62), (x, e - q * .86), (x + q * .7, e - q * .62), (x + q, e)]
+    p = np.array(p + [(l / 2, e), (l / 2, 0)]); G = np.stack([np.stack([p[:, 0], np.full(len(p), y), p[:, 1]], 1) for y in (0, b - a)]); s = grille(G).matiere(A=25.)
+    if (s.normales()[:, 2]).sum() < 0: s.P = s.P[:, ::-1]
+    m.ajoute(m.mappe(m.en_place(s, f, u, a, w), tex), 'pierre', L=0); m.ajoute(m.mappe(m.en_place(boite(-l / 2, 0, 0, l / 2, b - a, e), f, u, a, w), tex), 'pierre', K=1, L=2)
+    for y, h, x in ((0, .2, .13), (.2, .12, .05), (.32, .1, .09)): m.ajoute(m.mappe(m.en_place(boite(-l / 2 - x * l, y * l, 0, l / 2 + x * l, (y + h) * l, e + x * l), f, u, v0, w), tex), 'pierre', L=1 if y == 0 else 0)
+
+
+def facade_nette(m, f, couches):
+    """façade entièrement redessinée : la photo (toits d'en face, passants) disparaît à tous les niveaux"""
+    m.sculpte(f, couches); m.ajouts[-1].L[:] = 2; m.s.K[f.idx] = 9
+
+
+def maisons(m, f, d=28, **k):
+    """murs voisins tournés vers la même rue que f : enduit et fenêtres à la place de la photo masquée par les toits d'en face"""
+    F = [q for q in m.F if q is not f and abs((q.az - f.az + 180) % 360 - 180) < d and q.aire > 12 and q.L > 2 and q.y0 < f.y0 + 3 and not m.s.K[q.idx].any()]
+    n = len(m.ajouts); voisins(m, F, **k)
+    for a in m.ajouts[n:]: a.L[:] = 2                                                  # visibles à tous les niveaux : la photo est retirée partout
+    for q in F: m.s.K[q.idx] = 9
+    return F
+
+
+def piedestal(m, f, u0, u1, v0, v1, e, w=0., tex='pierre', base=.5, corn=.42):
+    """dé à panneau creusé, socle et corniche"""
+    c, l = (u0 + u1) / 2, u1 - u0; q = lambda x0, y0, x1, y1, z, L=1: m.ajoute(m.mappe(m.en_place(boite(x0, y0, 0, x1, y1, z), f, c, v0, w), tex), 'pierre', L=L)
+    h = v1 - v0; q(-l / 2, 0, l / 2, h, e, 2); q(-l / 2 - .14, 0, l / 2 + .14, base, e + .14, 2); q(-l / 2 - .08, base, l / 2 + .08, base + .12, e + .08, 0); q(-l / 2 - .1, h - corn, l / 2 + .1, h - corn * .55, e + .1, 0); q(-l / 2 - .2, h - corn * .55, l / 2 + .2, h, e + .2, 2)
+    b = .22; [q(x0, y0, x1, y1, e + .045, 0) for x0, y0, x1, y1 in ((-l / 2, base + .12, -l / 2 + b, h - corn), (l / 2 - b, base + .12, l / 2, h - corn), (-l / 2 + b, base + .12, l / 2 - b, base + .12 + b), (-l / 2 + b, h - corn - b, l / 2 - b, h - corn))]
+
+
+def cadran(m, nom='cadran'):
+    """cadran d'horloge blanc à chiffres romains"""
+    if nom in m.ech: return m.ech[nom]
+    W = 256; a = np.full((W, W, 3), (228, 234, 236), np.uint8); c = W // 2; cv2.circle(a, (c, c), 126, (60, 62, 64), 3, cv2.LINE_AA); cv2.circle(a, (c, c), 118, (150, 154, 156), 1, cv2.LINE_AA); cv2.circle(a, (c, c), 78, (170, 174, 176), 1, cv2.LINE_AA)
+    for i, t in enumerate(('XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI')):
+        v = np.zeros((44, 64), np.uint8); (l, h), _ = cv2.getTextSize(t, cv2.FONT_HERSHEY_COMPLEX, .72, 2); cv2.putText(v, t, (32 - l // 2, 22 + h // 2), cv2.FONT_HERSHEY_COMPLEX, .72, 255, 2, cv2.LINE_AA); g = i * 30; M = cv2.getRotationMatrix2D((32, 22), -g if g <= 90 or g >= 270 else 180 - g, 1); v = cv2.warpAffine(v, M, (64, 44)); x, y = int(c + 97 * np.sin(np.radians(g))), int(c - 97 * np.cos(np.radians(g))); z = a[y - 22:y + 22, x - 32:x + 32]; k = v[:z.shape[0], :z.shape[1], None] / 255.; z[:] = (z * (1 - k) + np.array((26, 26, 28)) * k).astype(np.uint8)
+    for i in range(60): t = np.radians(i * 6); cv2.line(a, (int(c + 118 * np.sin(t)), int(c - 118 * np.cos(t))), (int(c + (112 if i % 5 else 106) * np.sin(t)), int(c - (112 if i % 5 else 106) * np.cos(t))), (40, 40, 42), 1 if i % 5 else 3, cv2.LINE_AA)
+    for g, l, e in ((52, 60, 8), (138, 90, 5)): t = np.radians(g); cv2.line(a, (int(c - 18 * np.sin(t)), int(c + 18 * np.cos(t))), (int(c + l * np.sin(t)), int(c - l * np.cos(t))), (22, 22, 24), e, cv2.LINE_AA)
+    cv2.circle(a, (c, c), 8, (22, 22, 24), -1, cv2.LINE_AA); m.ech[nom] = enregistre(f'{m.cle}:{nom}', a); return m.ech[nom]
+
+
+def ellipse(u, v, a, b, n=36): t = np.linspace(0, 2 * np.pi, n, endpoint=False); return Polygon(np.stack([u + a * np.cos(t), v + b * np.sin(t)], 1))
+
+
+def fronton_triangle(m, f, u0, um, u1, v, haut, e, w, tex, L=0, dent=.55, retrait=0.):
+    """corniche horizontale à modillons et deux rampants"""
+    modillons(m, f, u0 + .25, u1 - .25, v - .36, .3, e * .75, .24, dent, tex=tex, w=w, L=0); m.corniche(f, u0, u1, v - .1, .62, e, w=w, tex=tex, L=2)
+    for a in (u0, u1): m.rampant(f, (a, v + .42), (um, haut), .55, e, w, tex=tex, L=2)
+
+
+# ===================================================================== Saint-Polycarpe (façade de 1756), rue René-Leynaud
+def saint_polycarpe(m):
+    m.taille = 2048; m.dens_mur = 34; m.dens_toit = 10; m.cible = 205; m.nuit = dict(bas=(1.0, .72, .42), haut=(1.0, .7, .4), force=.95)
+    f = [q for q in m.F if abs(q.az - 167) < 3 and q.L > 20][0]; m.echantillon('pierre', f, 7.7, 31.6, 9.3, 34.6); s0 = 16.0; b = f.y0; w = -.55; A, B, C_, D, X = 4.04, 6.65, 15.4, 18.0, 11.03
+    porte = image_porte(m, 'porte', (92, 66, 46), 2, 4, 1, imposte=0.); fen = image_fenetre(m, 'fen', (206, 200, 186), 2, 5); m.uni('ardoise_', (104, 108, 112), 6); panneau(m, 'bardage', 2.6, 3., (150, 156, 150), 60, (tuple(i / 9 for i in range(10)), ()), 4.)
+    P = lambda a, c: rect(a, b, c, 41.)
+    aile = [Polygon([(-.1, 41.), (-.1, 30.6), *[(.1 + 2.75 * t, 30.6 + 4.6 * t ** 2.6) for t in np.linspace(0, 1, 9)], (2.85, 41.)]), Polygon([(f.L + .1, 41.), (f.L + .1, 30.6), *[(f.L - .1 - 2.4 * t, 30.6 + 4.6 * t ** 2.6) for t in np.linspace(0, 1, 9)], (f.L - 2.5, 41.)])]
+    Z = lambda d: w + d; pi = dict(tex='pierre', mat='taille')
+    K = [R(rect(X - 1.9, 31.0, X + 1.9, 36.35), Z(.14), [R(rect(X - 1.18, 31.7, X + 1.18, 35.75), Z(-.42), [R(rond(X, 34.15, 1.0, 36), Z(.10), img=cadran(m), mat='enduit', cadre=(X - 1.0, 33.15, X + 1.0, 35.15), tex='pierre')], img=fen, mat='verre', tex='pierre')], **pi),
+         R(rect(X - 2.55, b, X + 2.55, 24.6), Z(.16), [R(rect(X - 1.35, b, X + 1.35, 23.2), Z(-.75), img=porte, mat='bois', tex='pierre')], **pi)]
+    for c, l in (((A + B) / 2, 4.6), ((C_ + D) / 2, 4.6)): K.append(R(rect(c - l / 2, b, c + l / 2, 39.), Z(.12), **pi))
+    facade_nette(m, f, [R(f.union.buffer(.05), w, K + [R(z, Z(-2.2), tex='ardoise_', mat='ardoise') for z in aile] + [R(poly((2.4, 40.55), (19.75, 40.55), (X, 44.35)), Z(.1), tex='bardage', mat='bois')], **pi)])
+    for u in (A, B, C_, D): pilastre(m, f, u, 20.0, 37.0, 1.65, .34, w + .12); piedestal(m, f, u - 1.05, u + 1.05, s0 - .3, 20.0, .62, w)
+    # entablement : architrave à deux bandes, frise, corniche, fronton
+    c0, c1 = 2.75, 19.35
+    for v, h, e in ((37.0, .42, .52), (37.42, .42, .60)): m.ajoute(m.mappe(m.en_place(boite(c0 - f.L / 2, 0, 0, c1 - f.L / 2, h, e), f, f.L / 2, v, w), 'pierre'), 'pierre', L=2)
+    m.corniche(f, c0, c1, 37.84, .26, .72, bandeau, w, tex='pierre', L=1); m.ajoute(m.mappe(m.en_place(boite(c0 - f.L / 2, 0, 0, c1 - f.L / 2, 1.2, .5), f, f.L / 2, 38.1, w), 'pierre'), 'pierre', L=2); fronton_triangle(m, f, c0 - .25, X, c1 + .25, 39.85, 44.6, 1.25, w, 'pierre')
+    # bandeau à mi-hauteur, fenêtre de l'horloge, portail
+    for a, c in ((-.05, A - 1.0), (B + 1.0, X - 2.7), (X + 2.7, C_ - 1.0), (D + 1.0, f.L + .05), (A + 1.0, B - 1.0), (C_ + 1.0, D - 1.0)):
+        if c - a > .3: m.corniche(f, a, c, 29.55, .55, .34, bandeau, w, tex='pierre')
+    m.corniche(f, X - 2.05, X + 2.05, 36.3, .34, .5, w=w, tex='pierre', L=1); m.corniche(f, X - 1.75, X + 1.75, 31.05, .28, .55, bandeau, w, tex='pierre', L=1); [m.ajoute(m.mappe(m.en_place(boite(-.16, 0, 0, .16, .55, .42), f, u, 30.5, w), 'pierre'), 'pierre', L=0) for u in (X - 1.35, X + 1.35)]
+    m.corniche(f, X - 2.7, X + 2.7, 23.65, .3, .3, bandeau, w, tex='pierre', L=1); fronton(m, f, X, 2.95, 25.0, 1.15, .95, w, arrondi=True, L=1, ep=.34, tex='pierre'); [m.ajoute(m.mappe(m.en_place(boite(-.2, 0, 0, .2, .85, .62), f, u, 23.8, w), 'pierre'), 'pierre', L=0) for u in (X - 1.95, X + 1.95)]
+    for s_, mi in ((-1, False), (1, True)): statue_facade(m, 'ange', f, X + s_ * 1.25, 26.1, 1.7, w + .45, 'pierre', 900, tourne=s_ * 12, miroir=mi)
+    m.ajoute(m.mappe(m.en_place(tour([(0, 0), (.62, .05), (.78, .3), (.7, .62), (.3, .8), (0, .84)], 20).bouge(np.array([[1, 0, 0], [0, 0, 1], [0, 1, 0.]])).bouge(e=(1, 1.35, .5)), f, X, 28.0, w + .1), 'pierre'), 'pierre', L=0)
+    # trois marches relevées au laser
+    d = f.n[[0, 2]]; m.ajoute(m.mappe(marches(f.p3([X - 3.9, 0], 0)[[0, 2]], f.p3([X + 3.9, 0], 0)[[0, 2]], d, 4, .17, .40, s0 + .02), 'pierre'), 'taille', L=2)
+    autres(m, [f, *maisons(m, f)], 30, seuil=.45, amin=.5, simp=.12)
+
+
+# ===================================================================== Saint-Just (façade du début du XVIIIe siècle), rue des Farges
+def saint_just(m):
+    m.taille = 2048; m.dens_mur = 34; m.dens_toit = 10; m.cible = 200; m.nuit = dict(bas=(1.0, .72, .42), haut=(1.0, .7, .4), force=.9)
+    f = [q for q in m.F if abs(q.az - 327) < 3 and q.L > 14 and q.y0 < 83][0]; m.uni('pierre', (214, 200, 176), 7); b, s0, w, X = f.y0, 83.28, -.35, 7.38; U = (1.96, 3.72, 11.06, 12.84)
+    porte = image_porte(m, 'porte', (84, 112, 128), 2, 4, 1, imposte=.16); ver = verriere_img(m, 'oculus', (46, 48, 50), 7, 9); m.uni('zinc_', (142, 146, 150), 5)
+    Z = lambda d: w + d; pi = dict(tex='pierre', mat='taille')
+    K = [R(ellipse(X, 96.15, 2.2, 2.68), Z(.16), [R(ellipse(X, 96.15, 1.98, 2.46), Z(.05), [R(ellipse(X, 96.15, 1.78, 2.26), Z(-.55), img=ver, mat='verre', cadre=(X - 1.8, 93.85, X + 1.8, 98.45), tex='pierre')], **pi)], **pi),
+         R(rect(5.0, b, 9.76, 90.1), Z(.22), [R(rect(5.75, b, 9.0, 88.9), Z(.06), [R(rect(5.98, b, 8.78, 88.65), Z(-.62), img=porte, mat='bois', cadre=(5.98, 83.3, 8.78, 88.65), tex='pierre')], **pi)], **pi),
+         R(rect(.95, b, 4.75, 99.9), Z(.12), **pi), R(rect(10.05, b, 13.85, 99.9), Z(.12), **pi)]
+    facade_nette(m, f, [R(f.union.buffer(.05), w, K, **pi)])
+    for u in U: pilastre(m, f, u, 88.55, 99.7, 1.2, .26, w + .12, 'ionique', 7, lc=1.2)
+    for a, c in ((1.1, 4.6), (10.2, 13.7)): piedestal(m, f, a, c, s0 - .4, 88.55, .62, w, base=1.15, corn=.95)
+    l = f.L / 2
+    for v, h, e in ((99.7, .32, .50), (100.02, .36, .44)): m.ajoute(m.mappe(m.en_place(boite(-l + .7, 0, 0, l - .7, h, e), f, l, v, w), 'pierre'), 'pierre', L=2)
+    m.corniche(f, .55, f.L - .55, 100.38, .62, .95, w=w, tex='pierre', L=2)
+    for a in (.55, f.L - .55): m.rampant(f, (a, 100.95), (7.74, 102.75), .3, .8, w, tex='zinc_', L=2)
+    # auvent de la porte sur consoles, clef sculptée
+    m.corniche(f, 4.75, 10.0, 90.15, .95, 1.0, w=w, tex='pierre', L=2)
+    for u in (5.4, 9.35): m.ajoute(m.mappe(m.en_place(joint([boite(-.2, 0, 0, .2, 1.35, .3), boite(-.2, .75, .3, .2, 1.35, .72), boite(-.26, 1.28, 0, .26, 1.42, .8)]), f, u, 88.75, w + .2), 'pierre'), 'pierre', L=0)
+    m.ajoute(m.mappe(m.en_place(tour([(0, 0), (.42, .05), (.5, .22), (.3, .45), (0, .5)], 16).bouge(np.array([[1, 0, 0], [0, 0, 1], [0, 1, 0.]])).bouge(e=(1.1, .9, .7)), f, X, 89.45, w + .2), 'pierre'), 'pierre', L=0)
+    autres(m, [f, *maisons(m, f)], 25, seuil=.45, amin=.5, simp=.12)

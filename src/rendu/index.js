@@ -20,7 +20,7 @@ import { creerCadence } from './cadence.js';
 import { EXPLOSION } from './effets/recettes.js';
 import * as glsl from './glsl.js';
 
-export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmidi', base = '', ultra = /[?&]ultra/.test(globalThis.location?.search || '') }) {
+export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmidi', base = '', mobile = false, ultra = /[?&]ultra/.test(globalThis.location?.search || '') }) {
   ultra = ultra && niveau === 'haute'; // « ultra » : le niveau haut, plus les reflets d'écran sur toutes les matières lisses, les ombres de contact, des pénombres et des rais plus fins
   const legere = niveau === 'legere'; if (legere) toneDansMateriaux();
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: legere, preserveDrawingBuffer: true, powerPreference: 'high-performance', reversedDepthBuffer: true, stencil: false });
@@ -29,7 +29,7 @@ export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmi
   const U = creerUniformes(); U.lyBruit.value = creerBruit();
   /** R : tout ce que le jeu et les autres équipes utilisent */
   const R = {
-    renderer, scene, camera, niveau, ultra, inverse, glsl, uniformes: U,
+    renderer, scene, camera, niveau, ultra, mobile, inverse, glsl, uniformes: U,
     /** ce qui se dessine après la scène, sur l'image réunie (décalques, particules) : voir docs, « Effets » */ apres: new THREE.Scene(),
     ambiance: { nom: ambiance, nuit: 0, mouille: 0, pluie: 0, soleil: new THREE.Vector3(0, 1, 0) },
     /** vent au sol, en m/s (x est, z sud) */ vent: new THREE.Vector3(1.1, 0, .5),
@@ -38,7 +38,7 @@ export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmi
   };
   R.apres.matrixWorldAutoUpdate = true;
   R.ombres = creerOmbres(renderer, niveau, U, inverse); R.filtres = creerFiltres(R, U);
-  [R.mat, R.ciel] = await Promise.all([creerMateriaux({ renderer, niveau, base, U, inverse, reflets: niveau === 'haute', ultra }), creerCiel(R, U, { base, niveau, inverse, nom: ambiance })]);
+  [R.mat, R.ciel] = await Promise.all([creerMateriaux({ renderer, niveau, base, U, inverse, reflets: niveau === 'haute', ultra, mobile }), creerCiel(R, U, { base, niveau, inverse, nom: ambiance })]);
   R.glsl = { ...glsl, DEFS: R.mat.prepare.defs.join('\n') + '\n' };
   R.lampes = creerLampes(R, U, niveau); R.voute = creerVoute(R, U, niveau); R.pluie = creerPluie(R, U, niveau); R.post = creerImage(R, U, niveau, inverse);
 
