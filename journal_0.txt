@@ -1,0 +1,46 @@
+     2 s kit déballé 6 secteurs
+   179 s photo aérienne 148 sur 148
+   179 s réseau des véhicules True
+   399 s INCOMPLET 1_3 ['t', 'm', 'v', 'p']
+   399 s INCOMPLET 1_4 ['t', 'm', 'v', 'p']
+   399 s INCOMPLET 2_2 ['t', 'm', 'v', 'p']
+   399 s INCOMPLET 2_3 ['t', 'm', 'v', 'p']
+   399 s fini 2 secteurs sur 6
+1_3 plan 59 s, processeur 58 s
+1_3 peinture 63 s, processeur 62 s
+1_3 tk 0 s, processeur 0 s
+ÉCHEC tuiles 1_3 .13/site-packages/shapely/constructive.py", line 1084, in segmentize |     return lib.segmentize(geometry, max_segment_length, **kwargs) |            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | shapely.errors.GEOSException: IllegalArgumentException: point array must contain 0 or >1 elements |  | 
+2_4 plan 36 s, processeur 35 s
+2_4 peinture 39 s, processeur 54 s
+2_4 tk 0 s, processeur 0 s
+2_4 tuiles 16 s, processeur 16 s
+2_4 mobilier 1 s, processeur 1 s
+2_4 arbres 0 s, processeur 0 s
+2_4 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 1 reste 5 219 s
+
+1_4 plan 55 s, processeur 53 s
+1_4 peinture 67 s, processeur 65 s
+1_4 tk 0 s, processeur 0 s
+ÉCHEC tuiles 1_4 .13/site-packages/shapely/constructive.py", line 1084, in segmentize |     return lib.segmentize(geometry, max_segment_length, **kwargs) |            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | shapely.errors.GEOSException: IllegalArgumentException: point array must contain 0 or >1 elements |  | 
+3_3 plan 33 s, processeur 33 s
+3_3 peinture 37 s, processeur 50 s
+3_3 tk 0 s, processeur 0 s
+3_3 tuiles 17 s, processeur 17 s
+3_3 mobilier 1 s, processeur 1 s
+3_3 arbres 0 s, processeur 0 s
+3_3 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 1 reste 5 216 s
+
+2_2 plan 64 s, processeur 62 s
+2_2 peinture 71 s, processeur 72 s
+2_2 tk 0 s, processeur 0 s
+ÉCHEC tuiles 2_2 .13/site-packages/shapely/constructive.py", line 1084, in segmentize |     return lib.segmentize(geometry, max_segment_length, **kwargs) |            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | shapely.errors.GEOSException: IllegalArgumentException: point array must contain 0 or >1 elements |  | 
+secteurs finis dans cette tranche 0 reste 6 138 s
+
+2_3 plan 60 s, processeur 58 s
+2_3 peinture 74 s, processeur 74 s
+2_3 tk 0 s, processeur 0 s
+ÉCHEC tuiles 2_3 .13/site-packages/shapely/constructive.py", line 1084, in segmentize |     return lib.segmentize(geometry, max_segment_length, **kwargs) |            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | shapely.errors.GEOSException: IllegalArgumentException: point array must contain 0 or >1 elements |  | 
+secteurs finis dans cette tranche 0 reste 6 137 s
+
