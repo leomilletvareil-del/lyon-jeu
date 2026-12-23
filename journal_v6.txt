@@ -1,0 +1,62 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:39:37 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "v6", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 3, "minutes": 38, "voix": ["gaston", "helene", "zelie", "loire", "dede", "pub", "passant.7", "agent.0", "mariniere.1", "portegant.2"]}
+[0;93m2026-12-23 21:44:11.029669217 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+gaston~vox50 0.973 {'duree': np.float64(8.1), 'per': 0.022, 'mos': 3.67, 'f0': 261.4, 'f0_etendue': 12.2, 'voise': 0.67, 'trou': 0.22} Entre eux, entre eux, reste pas sur la passerelle, elle mord. J'ai du vin blanc, du broche
+gaston~vox51 -0.349 {'duree': np.float64(9.36), 'per': 0.043, 'mos': 2.94, 'f0': 297.0, 'f0_etendue': 11.1, 'voise': 0.48, 'trou': 0.16} Entre, entre, rêve, rêve pas sur la passerelle, elle mord, j'ai du vin blanc, du brochet e
+gaston~vox52 0.537 {'duree': np.float64(9.93), 'per': 0.098, 'mos': 3.52, 'f0': 255.0, 'f0_etendue': 11.0, 'voise': 0.56, 'trou': 0.58} Entre, entre la passerelle, elle mord. J'ai du vin blanc, du brochet et trois filles qui v
+helene~vox50 4.812 {'duree': np.float64(7.48), 'per': 0.0, 'mos': 4.56, 'f0': 204.0, 'f0_etendue': 4.2, 'voise': 0.52, 'trou': 0.55} J'ai enseigné le piano pendant quarante ans, monsieur, j'ai entendu bien des fausses notes
+helene~vox51 5.039 {'duree': np.float64(9.23), 'per': 0.0, 'mos': 4.7, 'f0': 249.1, 'f0_etendue': 10.4, 'voise': 0.53, 'trou': 1.13} J'ai enseigné le piano pendant 40 ans, monsieur. J'ai entendu bien des fausses notes. La v
+helene~vox52 5.083 {'duree': np.float64(8.82), 'per': 0.0, 'mos': 4.61, 'f0': 182.9, 'f0_etendue': 10.7, 'voise': 0.49, 'trou': 0.94} J'ai enseigné le piano pendant quarante ans, monsieur. J'ai entendu bien des fausses notes
+zelie~vox50 3.882 {'duree': np.float64(6.31), 'per': 0.09, 'mos': 3.96, 'f0': 258.8, 'f0_etendue': 7.0, 'voise': 0.66, 'trou': 0.1} Le vote, je t'entends pas, j'ai tissé 60 ans moi, dans un bruit que tu peux pas imaginer. 
+zelie~vox51 4.52 {'duree': np.float64(8.76), 'per': 0.0, 'mos': 3.98, 'f0': 259.9, 'f0_etendue': 11.6, 'voise': 0.63, 'trou': 0.36} Parle plus fort, je t'entends pas. J'ai tissé soixante ans, moi, dans un bruit que tu peux
+zelie~vox52 4.251 {'duree': np.float64(5.99), 'per': 0.0, 'mos': 4.26, 'f0': 333.4, 'f0_etendue': 8.1, 'voise': 0.82, 'trou': 0.08} Parle plus fort, je t'entends pas, j'ai tissé 60 ans moi dans un bruit que tu peux pas ima
+loire~vox50 4.035 {'duree': np.float64(8.8), 'per': 0.0, 'mos': 4.13, 'f0': 221.5, 'f0_etendue': 4.9, 'voise': 0.44, 'trou': 0.63} Je dors pas, je flotte. C'est pas pareil. Continue de parler, je t'écoute avec les pieds, 
+loire~vox51 4.341 {'duree': np.float64(6.8), 'per': 0.0, 'mos': 4.12, 'f0': 210.7, 'f0_etendue': 7.0, 'voise': 0.58, 'trou': 0.4} Je dors pas, je flotte, c'est pas pareil. Continue de parler, je t'écoute avec les pieds. 
+loire~vox52 4.711 {'duree': np.float64(9.61), 'per': 0.0, 'mos': 4.3, 'f0': 201.4, 'f0_etendue': 7.3, 'voise': 0.46, 'trou': 0.32} Je dors pas, je flotte, c'est pas pareil. Continue de parler, je t'écoute avec les pieds, 
+dede~vox50 0.862 {'duree': np.float64(6.48), 'per': 0.013, 'mos': 3.99, 'f0': 349.8, 'f0_etendue': 7.3, 'voise': 0.66, 'trou': 0.12} J'ai plus de voix, j'ai plus de genoux, j'ai plus de femme, mais j'ai mon écharpe ! 40 ans
+dede~vox51 2.576 {'duree': np.float64(8.09), 'per': 0.0, 'mos': 4.08, 'f0': 224.8, 'f0_etendue': 5.0, 'voise': 0.59, 'trou': 0.36} J'ai plus de voix, j'ai plus de genoux, j'ai plus de femme, mais j'ai mon écharpe, car en 
+dede~vox52 2.396 {'duree': np.float64(6.58), 'per': 0.013, 'mos': 3.72, 'f0': 224.5, 'f0_etendue': 9.8, 'voise': 0.69, 'trou': 0.36} J'ai plus de voix, j'ai plus de genoux, j'ai plus de femmes, mais j'ai mon écharpe quarant
+pub~vox50 0.841 {'duree': np.float64(7.59), 'per': 0.0, 'mos': 4.05, 'f0': 434.2, 'f0_etendue': 4.2, 'voise': 0.67, 'trou': 0.15} Fatiguez des murs trop vieux, des voisins trop vivants ! Offrez-vous le silence avec vue !
+pub~vox51 1.982 {'duree': np.float64(6.99), 'per': 0.0, 'mos': 3.67, 'f0': 314.1, 'f0_etendue': 12.6, 'voise': 0.66, 'trou': 0.25} Fatiguez des murs trop vieux ? Des voisins trop vivants ? Offrez-vous le silence avec vue 
+pub~vox52 2.904 {'duree': np.float64(7.17), 'per': 0.0, 'mos': 4.26, 'f0': 287.9, 'f0_etendue': 9.6, 'voise': 0.6, 'trou': 0.35} Fatigué des murs trop vieux, des voisins trop vivants, offrez vous le silence avec vue, of
+passant.7~vox50 3.166 {'duree': np.float64(6.4), 'per': 0.118, 'mos': 3.42, 'f0': 142.3, 'f0_etendue': 5.6, 'voise': 0.58, 'trou': 0.22} C'est pas normal, vous avez entendu, moi j'ai entendu, on devrait appeler quelqu'un en... 
+passant.7~vox51 4.183 {'duree': np.float64(4.5), 'per': 0.0, 'mos': 3.87, 'f0': 146.3, 'f0_etendue': 11.4, 'voise': 0.88, 'trou': 0.0} Non mais là, c'est pas normal, vous avez entendu, moi j'ai entendu, on devrait appeler que
+passant.7~vox52 2.829 {'duree': np.float64(4.64), 'per': 0.0, 'mos': 3.33, 'f0': 211.7, 'f0_etendue': 9.9, 'voise': 0.64, 'trou': 0.03} Non mais là c'est pas normal, vous avez entendu, moi j'ai entendu, on devrait appeler quel
+agent.0~vox50 1.857 {'duree': np.float64(11.02), 'per': 0.082, 'mos': 3.94, 'f0': 217.9, 'f0_etendue': 5.1, 'voise': 0.34, 'trou': 1.39} Vous restez où vous êtes et vous me montrez vos mains. Doucement. Voilà. On va discuter tr
+agent.0~vox51 1.846 {'duree': np.float64(4.96), 'per': 0.027, 'mos': 3.53, 'f0': 238.8, 'f0_etendue': 8.7, 'voise': 0.64, 'trou': 0.34} Police, vous restez où vous êtes et vous montrez vos mains. Doucement. Voilà, on va discut
+agent.0~vox52 1.829 {'duree': np.float64(4.9), 'per': 0.068, 'mos': 3.98, 'f0': 252.7, 'f0_etendue': 8.1, 'voise': 0.7, 'trou': 0.48} Je laisse vous rester où vous êtes et vous me montrez vos mains doucement. Voilà, on va di
+mariniere.1~vox50 2.558 {'duree': np.float64(4.6), 'per': 0.059, 'mos': 3.86, 'f0': 285.2, 'f0_etendue': 13.2, 'voise': 0.73, 'trou': 0.15} Oh largue, dès que je vois personne avec les mains dans les poches. Le rôde il a pas de po
+mariniere.1~vox51 3.591 {'duree': np.float64(6.56), 'per': 0.02, 'mos': 4.02, 'f0': 238.7, 'f0_etendue': 11.3, 'voise': 0.43, 'trou': 0.85} En largue ? Et que je vois personne avec les mains dans les poches ? Le Rhône, il a pas de
+mariniere.1~vox52 1.322 {'duree': np.float64(4.58), 'per': 0.059, 'mos': 3.49, 'f0': 358.0, 'f0_etendue': 9.7, 'voise': 0.67, 'trou': 0.13} Oh la langue ! Et que je vois personne avec les mains dans les poches ! Le Rhône il a pas 
+portegant.2~vox50 4.576 {'duree': np.float64(4.35), 'per': 0.0, 'mos': 4.39, 'f0': 109.6, 'f0_etendue': 3.1, 'voise': 0.47, 'trou': 0.69} On m'a demandé d'être courtois. Je le suis. On ne m'a pas demandé d'être patient.
+portegant.2~vox51 3.452 {'duree': np.float64(3.73), 'per': 0.062, 'mos': 3.39, 'f0': 102.5, 'f0_etendue': 6.2, 'voise': 0.61, 'trou': 0.0} On leur m'a demandé d'être courtois, je le suis, on ne m'a pas demandé d'être patient.
+portegant.2~vox52 4.283 {'duree': np.float64(3.07), 'per': 0.0, 'mos': 3.88, 'f0': 101.8, 'f0_etendue': 8.0, 'voise': 0.56, 'trou': 0.16} On m'a demandé d'être courtois, je le suis. On ne m'a pas demandé d'être patient.
+fini en 1815 s
+Wed Dec 23 22:14:27 UTC 2026
