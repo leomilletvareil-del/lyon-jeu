@@ -1,0 +1,41 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:19:26 UTC 2026
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      134%
+avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=bruits
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'transformers<5'
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "b7", "etape": "bruits", "faire": "bruits.ferme:trie", "minutes": 36, "sons": ["amb_fleuve", "amb_gouttes", "amb_foret_nuit", "klaxon", "pas_metal", "porte_claque", "tiroir", "fermeture", "telephone", "souffle_air", "moteur_moto", "velo", "train_passe", "cygne", "effort_femme", "coup_feu_pompe", "radio_brouille"]}
+amb_fleuve 41 écoutés ; 0.567 Water_creek_fast_SilverFalls_May2016.a (marcuspun, CC0, 30.0 s) | 0.566 Rushing Water (bruce965, CC-BY 3.0, 10.0 s) | 0.543 Wild Water 4.wav (worthahep88, CC0, 21.41 s) | 0.531 grasmere weir.wav (PapercutterJohn, CC0, 12.43 s)
+amb_gouttes 37 écoutés ; 0.63 Dripping Water.wav (spookymodem, CC0, 3.68 s) | 0.607 Water dripping in cave (lebcraftlp, CC-BY 3.0, 23.39 s) | 0.594 water_drip-echo2.wav (roscoetoon, CC-BY 3.0, 29.72 s) | 0.565 Water Echo.wav (eeriedescence, CC0, 25.68 s)
+amb_foret_nuit 45 écoutés ; 0.308 screech owl.wav (eltenjohn, CC0, 18.18 s) | 0.307 Forest_Bird (loop) 01 (VKProduktion, CC0, 29.21 s) | 0.294 Autumn leaves falling on forest floor, (Mjeno, CC0, 19.46 s) | 0.293 Autumn forest - leaves falling close t (Mjeno, CC0, 14.87 s)
+klaxon 45 écoutés ; 0.519 Car_horn_long.wav (Adam_N, CC0, 2.46 s) | 0.504 Car_horn_mid.wav (Adam_N, CC0, 2.79 s) | 0.501 Car Horn.wav (bsumusictech, CC0, 4.51 s) | 0.459 Car honk.wav (BiblicalBricksProductions, CC0, 4.74 s)
+pas_metal 43 écoutés ; 0.459 spesna_chuze_po_schodech_cinzovniho_do (13FPanska_Kamm_Oliver, CC0, 24.77 s) | 0.423 Stairs footsteps (peasoperro, CC-BY 3.0, 9.71 s) | 0.419 Running Down Stairs (qubodup, CC-BY 3.0, 10.25 s) | 0.41 Indoor stairway footsteps (mario81, CC0, 4.12 s)
+porte_claque 45 écoutés ; 0.293 Door Slam.wav (sKydran, CC0, 1.15 s) | 0.252 Bathroom door slam open_inbetween hit. (tlcolbe, CC0, 3.07 s) | 0.229 Large Door Slam (cargio0003, CC0, 2.88 s) | 0.226 doorslamm_1-2.aif (wogelife, CC0, 3.3 s)
+tiroir 45 écoutés ; 0.352 Office drawer open & close.mp3 (Caitlin_100, CC0, 4.44 s) | 0.344 B7_drawer.mp3 (Iamgiorgio, CC0, 3.7 s) | 0.339 Tons of drawers and ambries being open (Mafon2, CC0, 16.65 s) | 0.322 Opening/Closing Drawer #1.MP3 (SoundsForHim, CC0, 7.0 s)
+fermeture 45 écoutés ; 0.555 zipper H2 recorder bag.wav (Kyodon, CC0, 12.87 s) | 0.528 Bag Zipper (OwlStorm, CC-BY 3.0, 7.33 s) | 0.517 Put in bag and zip up.mp3 (Caitlin_100, CC0, 9.09 s) | 0.469 Unzipping Bag.aif (ftpalad, CC0, 3.37 s)
+telephone 45 écoutés ; 0.676 Celular vibrando-Phone vibrate (beatrizabade, CC0, 2.05 s) | 0.674 Cell phone vibration - long pulses (MrAuralization, CC-BY 3.0, 11.3 s) | 0.659 Cellphone Vibrating Handheld (albertofcasuso, CC-BY 3.0, 16.06 s) | 0.656 Cell phone vibration - short pulses (MrAuralization, CC-BY 3.0, 5.69 s)
+souffle_air 45 écoutés ; 0.585 Whoosh #1 (Kinoton, CC0, 0.8 s) | 0.515 Swish 5 (ihitokage, CC0, 0.3 s) | 0.508 Bamboo Swing, B1.wav (InspectorJ, CC-BY 3.0, 1.09 s) | 0.505 whoosh 24 (qubodup, CC0, 0.71 s)
+moteur_moto 44 écoutés ; 0.522 Motorcycle2.aif (bsumusictech, CC0, 5.13 s) | 0.485 motorbike crm 250cc kick start rev eng (martian, CC-BY 3.0, 26.78 s) | 0.478 hayabusa1.aif (Heigh-hoo, CC0, 22.49 s) | 0.468 KawasakiZX6RStart.wav (Sclolex, CC0, 16.89 s)
+velo 44 écoutés ; 0.641 Spinning bicycle wheel (13GPanska_Lakota_Jan, CC0, 28.68 s) | 0.628 51. Bicycle chain and cogs.wav (btherad2000, CC-BY 3.0, 27.81 s) | 0.599 Bicycle wheel turning (13GPanska_Lakota_Jan, CC0, 6.36 s) | 0.595 Bike wheel 3 (mboscolo, CC-BY 3.0, 25.25 s)
+train_passe 43 écoutés ; 0.47 train_passing.wav (AP., CC0, 20.0 s) | 0.396 S-Bahn Train passing close 1 (simgo, CC0, 16.0 s) | 0.371 S-Bahn Train passing close 2 (simgo, CC0, 16.0 s) | 0.351 Train going Past Outside Hyatt Hotel (IESP, CC-BY 3.0, 15.0 s)
+cygne 44 écoutés ; 0.42 At the Park.wav (chatlag, CC0, 29.31 s) | 0.397 Duckpond.wav (sniperous, CC0, 18.15 s) | 0.353 Australian-WoodDuck2.wav (digifishmusic, CC-BY 3.0, 15.4 s) | 0.346 Ducks (Zandtekenaar, CC0, 21.18 s)
+effort_femme 45 écoutés ; 0.487 female_vocal.wav (slimclic, CC0, 9.04 s) | 0.385 pain: ouch (11linda, CC-BY 3.0, 8.16 s) | 0.342 grunt2.wav (Reitanna, CC0, 0.43 s) | 0.321 Sigh_3_Female (Drkvixn91, CC0, 2.67 s)
+coup_feu_pompe 45 écoutés ; 0.498 UTS-15 Shotgun with pump action 4takes (klangfabrik, CC0, 6.62 s) | 0.454 Shotgun Shots.flac (qubodup, CC0, 7.0 s) | 0.444 12gauge gunside.mp3 (cedarstudios, CC0, 6.48 s) | 0.416 SPAS-12 (duesto, CC0, 1.45 s)
+radio_brouille 28 écoutés ; 0.287 sw sounds 4.wav (kwahmah_02, CC-BY 3.0, 7.5 s) | 0.262 record static.wav (Cambra, CC0, 7.81 s) | 0.259 record static 2.wav (Cambra, CC0, 14.54 s) | 0.244 MobilePhoneRadio.wav (HerbertBoland, CC-BY 3.0, 3.65 s)
+fini en 315 s
+Wed Dec 23 21:25:12 UTC 2026
