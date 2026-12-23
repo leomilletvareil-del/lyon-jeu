@@ -1,0 +1,15 @@
+[    0s] lot 1 ['2,1', '3,1'] 20 secteurs 3506 immeubles, 4 cœurs
+[    4s] kit en place
+[    2s] bloc (3, 1) 583 immeubles dont 0 neufs, 0 disparus
+[    2s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[    4s] bloc (2, 1) 4195 immeubles dont 0 neufs, 0 disparus
+[    5s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[    5s] façades {'rue': 2102, 'pignon': 497, 'cour': 1106}
+[    5s] 10 commerces 255 numéros 138 seuils placés
+[    5s] bloc (3, 1) 250 immeubles 4 secteurs dont 4 nouveaux ou changés
+[   42s] façades {'rue': 26647, 'pignon': 6662, 'cour': 19284}
+[   44s] 697 commerces 3655 numéros 2264 seuils placés
+[   45s] bloc (2, 1) 3256 immeubles 16 secteurs dont 16 nouveaux ou changés
+[   49s] blocs assemblés
+[   49s] photos : 3506 fichiers 
+[   57s] outils compilés
