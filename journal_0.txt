@@ -1,0 +1,9 @@
+(2, 3) 474 façades à commerces, 1882 panoramas utiles, 1882 à recaler
+307 / 1882 150 s
+691 / 1882 343 s
+1047 / 1882 475 s
+1354 / 1882 569 s
+1694 / 1882 688 s
+1882 / 1882 752 s
+1882 panoramas, 698 du relevé de la Métropole ; 1332 recalés à moins de 11 cm ; 478 douteux ; {'pas assez de murs connus autour': 40, 'position au milieu des immeubles': 28, 'pas de mur connu autour': 4} 752 s
+  poses 752 s
