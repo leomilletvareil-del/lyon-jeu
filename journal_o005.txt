@@ -1,0 +1,78 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 22:17:48 UTC 2026
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      139%
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o005", "etape": "vox", "faire": "voix.prod:ouvrier"}
+4712 répliques restent, ce lot en prend 42
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-23 22:19:21.299395781 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 83
+h00_46_clarisse BON 4.221 {'prises': 3, 'duree': np.float64(3.13), 'per': 0.0, 'mos': 4.38, 'sim': 0.61, 'f0': 283.3, 's': 96.7} 
+h00_47_loic BON 4.317 {'prises': 3, 'duree': np.float64(4.44), 'per': 0.0, 'mos': 4.06, 'sim': 0.72, 'f0': 200.2, 's': 63.2} 
+h00_48_lucien BON 3.828 {'prises': 3, 'duree': np.float64(1.34), 'per': 0.062, 'mos': 4.22, 'sim': 0.627, 'f0': 110.7, 's': 41.5} Le AXA s'écrit comment ?
+h00_49_loic BON 4.269 {'prises': 3, 'duree': np.float64(0.93), 'per': 0.0, 'mos': 4.34, 'sim': 0.628, 'f0': 180.5, 's': 16.7} 
+h00_50_lucien BON 4.0 {'prises': 3, 'duree': np.float64(2.84), 'per': 0.0, 'mos': 4.0, 'sim': 0.666, 'f0': 86.9, 's': 37.3} 
+h00_51_clarisse BON 4.213 {'prises': 3, 'duree': np.float64(1.94), 'per': 0.0, 'mos': 3.99, 'sim': 0.69, 'f0': 228.7, 's': 25.4} 
+h00_52_lucien BON 3.275 {'prises': 3, 'duree': np.float64(1.56), 'per': 0.0, 'mos': 3.16, 'sim': 0.592, 'f0': 94.4, 's': 33.0} 
+h00_53_gaston BON 3.429 {'prises': 3, 'duree': np.float64(3.35), 'per': 0.0, 'mos': 2.61, 'sim': 0.706, 'f0': 164.0, 's': 54.4} 
+h00_54_lucien BON 4.011 {'prises': 3, 'duree': np.float64(2.17), 'per': 0.0, 'mos': 4.03, 'sim': 0.709, 'f0': 76.7, 's': 38.8} 
+h00_55_gaston BON 3.271 {'prises': 3, 'duree': np.float64(2.56), 'per': 0.0, 'mos': 2.82, 'sim': 0.607, 'f0': 280.9, 's': 40.7} 
+h00_56_lucien BON 3.006 {'prises': 3, 'duree': np.float64(1.04), 'per': 0.0, 'mos': 2.8, 'sim': 0.439, 'f0': 121.0, 's': 27.1} 
+h00_57_gaston BON 4.325 {'prises': 3, 'duree': np.float64(4.09), 'per': 0.0, 'mos': 4.49, 'sim': 0.616, 'f0': 343.2, 's': 54.0} 
+h00_58_gaston BON 3.839 {'prises': 3, 'duree': np.float64(3.26), 'per': 0.05, 'mos': 4.06, 'sim': 0.639, 'f0': 225.3, 's': 42.0} 
+h00_59_lucien BON 3.478 {'prises': 3, 'duree': np.float64(1.22), 'per': 0.0, 'mos': 3.31, 'sim': 0.635, 'f0': 79.5, 's': 20.8} 
+h00_60_gaston BON 3.433 {'prises': 3, 'duree': np.float64(3.1), 'per': 0.0, 'mos': 3.5, 'sim': 0.458, 'f0': 172.5, 's': 41.5} 
+h00_61_gaston BON 2.739 {'prises': 3, 'duree': np.float64(1.23), 'per': 0.0, 'mos': 2.69, 'sim': 0.545, 'f0': 408.5, 's': 22.7} 
+h00_89_lucien BON 3.833 {'prises': 3, 'duree': np.float64(3.08), 'per': 0.069, 'mos': 4.19, 'sim': 0.76, 'f0': 90.2, 's': 52.7} On ne façadier à dix heures moins le quart du soir.
+h00_90_lucien BON 4.188 {'prises': 3, 'duree': np.float64(4.71), 'per': 0.0, 'mos': 4.4, 'sim': 0.649, 'f0': 114.7, 's': 77.3} 
+h00_91_lucien BON 3.673 {'prises': 3, 'duree': np.float64(1.44), 'per': 0.0, 'mos': 3.91, 'sim': 0.624, 'f0': 95.1, 's': 32.2} 
+h00_92_lucien BON 3.166 {'prises': 3, 'duree': np.float64(1.57), 'per': 0.0, 'mos': 3.17, 'sim': 0.533, 'f0': 87.8, 's': 31.3} 
+h00_93_lucien BON 4.023 {'prises': 3, 'duree': np.float64(2.97), 'per': 0.0, 'mos': 4.29, 'sim': 0.529, 'f0': 87.2, 's': 41.1} 
+h00_94_lucien BON 4.296 {'prises': 3, 'duree': np.float64(4.9), 'per': 0.0, 'mos': 4.38, 'sim': 0.71, 'f0': 82.3, 's': 61.1} 
+h00_95_lucien BON 4.065 {'prises': 3, 'duree': np.float64(4.36), 'per': 0.0, 'mos': 4.25, 'sim': 0.558, 'f0': 108.4, 's': 55.0} 
+h00_96_lucien BON 3.669 {'prises': 3, 'duree': np.float64(2.77), 'per': 0.0, 'mos': 3.53, 'sim': 0.742, 'f0': 85.4, 's': 39.5} 
+h00_97_lucien BON 4.27 {'prises': 3, 'duree': np.float64(3.51), 'per': 0.0, 'mos': 4.25, 'sim': 0.76, 'f0': 81.3, 's': 43.1} 
+h00_98_lucien BON 3.824 {'prises': 3, 'duree': np.float64(2.47), 'per': 0.0, 'mos': 3.46, 'sim': 0.646, 'f0': 93.5, 's': 31.4} 
+h00_99_lucien BON 3.989 {'prises': 3, 'duree': np.float64(2.3), 'per': 0.042, 'mos': 3.87, 'sim': 0.733, 'f0': 86.7, 's': 44.0} 
+h00_100_edmond BON 3.526 {'prises': 3, 'duree': np.float64(1.43), 'per': 0.0, 'mos': 3.74, 'sim': 0.511, 'f0': 101.3, 's': 35.9} 
+h00_101_lucien BON 3.122 {'prises': 3, 'duree': np.float64(1.03), 'per': 0.0, 'mos': 2.67, 'sim': 0.629, 'f0': 94.7, 's': 23.1} 
+h00_62_edmond BON 3.88 {'prises': 3, 'duree': np.float64(2.21), 'per': 0.0, 'mos': 4.06, 'sim': 0.56, 'f0': 89.9, 's': 30.4} 
+h00_63_lucien BON 3.123 {'prises': 3, 'duree': np.float64(1.0), 'per': 0.0, 'mos': 2.72, 'sim': 0.644, 'f0': 84.6, 's': 24.0} 
+h00_64_edmond BON 3.865 {'prises': 3, 'duree': np.float64(2.63), 'per': 0.0, 'mos': 4.03, 'sim': 0.606, 'f0': 75.5, 's': 36.9} 
+h00_65_lucien BON 3.198 {'prises': 3, 'duree': np.float64(0.84), 'per': 0.0, 'mos': 3.5, 'sim': 0.499, 'f0': 84.5, 's': 17.9} 
+h00_66_edmond BON 3.554 {'prises': 3, 'duree': np.float64(2.57), 'per': 0.0, 'mos': 3.42, 'sim': 0.533, 'f0': 102.3, 's': 34.8} 
+h00_67_lucien BON 4.054 {'prises': 3, 'duree': np.float64(0.85), 'per': 0.0, 'mos': 4.01, 'sim': 0.646, 'f0': 123.7, 's': 26.8} 
+h00_68_edmond BON 3.898 {'prises': 3, 'duree': np.float64(2.01), 'per': 0.0, 'mos': 3.99, 'sim': 0.547, 'f0': 86.3, 's': 27.5} 
+h00_69_lucien BON 1.341 {'prises': 3, 'duree': np.float64(1.74), 'per': 0.2, 'mos': 2.8, 'sim': 0.399, 'f0': 76.8, 's': 38.4} La Doors.
+h00_70_lucien BON 4.24 {'prises': 3, 'duree': np.float64(4.55), 'per': 0.0, 'mos': 4.25, 'sim': 0.765, 'f0': 91.4, 's': 54.1} 
+h00_71_lucien BON 2.561 {'prises': 3, 'duree': np.float64(1.08), 'per': 0.077, 'mos': 2.6, 'sim': 0.497, 'f0': 127.4, 's': 18.1} Elle n'a jamais demandé.
+h00_72_lucien BON 4.163 {'prises': 3, 'duree': np.float64(4.67), 'per': 0.0, 'mos': 4.02, 'sim': 0.66, 'f0': 79.9, 's': 64.3} 
+h00_73_lucien BON 3.456 {'prises': 3, 'duree': np.float64(2.71), 'per': 0.053, 'mos': 3.78, 'sim': 0.725, 'f0': 99.1, 's': 36.0} J'ai pris une tarte. On ne sait jamais.
+h00_74_fine BON 3.95 {'prises': 3, 'duree': np.float64(0.73), 'per': 0.0, 'mos': 4.45, 'sim': 0.567, 'f0': 179.4, 's': 22.4} 
+temps moteur {'langue': 427, 'dit': 958, 'vae': 80} audio 109 s
+fini en 1742 s
+Wed Dec 23 22:47:17 UTC 2026
