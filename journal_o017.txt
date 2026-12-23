@@ -1,0 +1,61 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 23:07:13 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o017", "etape": "vox", "faire": "voix.prod:ouvrier"}
+4059 répliques restent, ce lot en prend 42
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-23 23:08:25.185234226 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 59
+h07_15_grenaille BON 4.35 {'prises': 3, 'duree': np.float64(4.41), 'per': 0.0, 'mos': 4.15, 'sim': 0.742, 'f0': 168.5, 's': 202.1} 
+h07_16_grenaille BON 4.818 {'prises': 3, 'duree': np.float64(5.25), 'per': 0.0, 'mos': 4.65, 'sim': 0.804, 'f0': 198.2, 's': 130.0} 
+h07_17_grenaille BON 4.465 {'prises': 3, 'duree': np.float64(5.61), 'per': 0.018, 'mos': 4.35, 'sim': 0.83, 'f0': 191.2, 's': 168.4} 
+h07_18_grenaille BON 4.367 {'prises': 3, 'duree': np.float64(3.66), 'per': 0.0, 'mos': 3.99, 'sim': 0.776, 'f0': 296.9, 's': 97.4} 
+h07_19_grenaille FAIBLE 2.579 {'prises': 6, 'duree': np.float64(0.72), 'per': 0.0, 'mos': 3.53, 'sim': 0.215, 'f0': 246.3, 's': 67.0} 
+h07_20_grenaille BON 3.645 {'prises': 3, 'duree': np.float64(2.21), 'per': 0.071, 'mos': 3.86, 'sim': 0.697, 'f0': 224.5, 's': 53.2} Je messe le au four, celui-là.
+h07_21_grenaille BON 4.083 {'prises': 3, 'duree': np.float64(1.2), 'per': 0.0, 'mos': 4.17, 'sim': 0.67, 'f0': 213.7, 's': 42.0} 
+h07_22_grenaille FAIBLE 2.653 {'prises': 6, 'duree': np.float64(1.52), 'per': 0.0, 'mos': 2.86, 'sim': 0.281, 'f0': 388.3, 's': 133.4} 
+h07_23_grenaille BON 3.845 {'prises': 3, 'duree': np.float64(1.49), 'per': 0.0, 'mos': 3.79, 'sim': 0.623, 'f0': 201.3, 's': 56.9} 
+h07_24_grenaille BON 3.929 {'prises': 3, 'duree': np.float64(2.46), 'per': 0.0, 'mos': 3.77, 'sim': 0.714, 'f0': 180.0, 's': 56.2} 
+h07_25_grenaille BON 3.651 {'prises': 3, 'duree': np.float64(2.11), 'per': 0.087, 'mos': 3.85, 'sim': 0.707, 'f0': 280.8, 's': 48.9} Trop cuine, mon petit, y'a plus d'assiettes.
+h07_26_grenaille BON 3.841 {'prises': 3, 'duree': np.float64(2.97), 'per': 0.0, 'mos': 3.53, 'sim': 0.645, 'f0': 225.3, 's': 72.9} 
+h07_27_grenaille BON 4.248 {'prises': 3, 'duree': np.float64(3.74), 'per': 0.0, 'mos': 4.17, 'sim': 0.775, 'f0': 183.3, 's': 81.5} 
+h07_28_grenaille BON 4.211 {'prises': 3, 'duree': np.float64(3.88), 'per': 0.0, 'mos': 3.86, 'sim': 0.722, 'f0': 261.5, 's': 109.6} 
+h07_29_foulques BON 4.152 {'prises': 3, 'duree': np.float64(2.41), 'per': 0.0, 'mos': 3.86, 'sim': 0.695, 'f0': 181.9, 's': 69.0} 
+h07_30_grenaille BON 3.491 {'prises': 3, 'duree': np.float64(1.71), 'per': 0.0, 'mos': 3.58, 'sim': 0.592, 'f0': 284.9, 's': 48.1} 
+h07_31_foulques BON 3.536 {'prises': 3, 'duree': np.float64(0.94), 'per': 0.0, 'mos': 3.73, 'sim': 0.477, 'f0': 233.7, 's': 40.9} 
+h07_32_grenaille BON 3.437 {'prises': 6, 'duree': np.float64(1.45), 'per': 0.0, 'mos': 3.3, 'sim': 0.51, 'f0': 298.0, 's': 84.8} 
+h07_33_foulques BON 3.826 {'prises': 3, 'duree': np.float64(4.71), 'per': 0.023, 'mos': 3.39, 'sim': 0.727, 'f0': 184.1, 's': 129.8} 
+h07_34_grenaille BON 3.065 {'prises': 3, 'duree': np.float64(0.86), 'per': 0.0, 'mos': 2.94, 'sim': 0.431, 'f0': 204.8, 's': 70.7} 
+h07_35_foulques BON 3.584 {'prises': 3, 'duree': np.float64(2.3), 'per': 0.056, 'mos': 3.4, 'sim': 0.707, 'f0': 133.8, 's': 52.9} Toi, tu serais ambassadrice?
+h07_36_grenaille BON 3.184 {'prises': 3, 'duree': np.float64(0.88), 'per': 0.0, 'mos': 3.26, 'sim': 0.521, 'f0': 168.7, 's': 44.5} 
+h07_37_foulques BON 3.69 {'prises': 3, 'duree': np.float64(2.42), 'per': 0.0, 'mos': 3.46, 'sim': 0.585, 'f0': 175.5, 's': 55.9} 
+h07_38_grenaille BON 4.071 {'prises': 3, 'duree': np.float64(2.38), 'per': 0.0, 'mos': 4.02, 'sim': 0.618, 'f0': 193.3, 's': 59.5} 
+h07_39_foulques BON 3.913 {'prises': 3, 'duree': np.float64(1.51), 'per': 0.0, 'mos': 3.75, 'sim': 0.614, 'f0': 169.9, 's': 38.0} 
+temps écoulé
+temps moteur {'langue': 625, 'dit': 1189, 'vae': 96} audio 66 s
+fini en 2075 s
+Wed Dec 23 23:42:14 UTC 2026
