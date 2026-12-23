@@ -1,0 +1,37 @@
+     3 s kit déballé 4 secteurs
+    18 s dalle 18400_51770 28.8 Mpoints 9 + 6 s
+    21 s dalle 18400_51765 29.4 Mpoints 14 + 4 s
+    42 s dalle 18405_51755 32.3 Mpoints 34 + 4 s
+    45 s dalle 18405_51760 25.0 Mpoints 24 + 3 s
+    50 s dalle 18405_51770 20.5 Mpoints 6 + 2 s
+    56 s dalle 18410_51755 20.9 Mpoints 8 + 3 s
+    70 s dalle 18435_51745 24.3 Mpoints 11 + 3 s
+    75 s dalle 18410_51760 27.1 Mpoints 21 + 3 s
+    87 s dalle 18440_51745 25.1 Mpoints 10 + 3 s
+    94 s dalle 18435_51750 24.3 Mpoints 21 + 3 s
+   106 s dalle 18405_51765 24.4 Mpoints 82 + 3 s
+   112 s dalle 18440_51750 24.1 Mpoints 23 + 2 s
+   142 s dalle 18445_51745 23.9 Mpoints 45 + 3 s
+   177 s dalle 18445_51750 23.5 Mpoints 68 + 3 s
+   177 s 14 dalles sur 14
+   185 s relief (6, 3) h -6.6 6.7 sol vu 0.753 dont 2023 0.6 points levés 0 8 s
+   185 s relief (-2, -1) h -6.0 6.1 sol vu 0.804 dont 2023 0.578 points levés 0 8 s
+   185 s relief (5, 3) h -5.9 9.4 sol vu 0.676 dont 2023 0.571 points levés 0 8 s
+   185 s relief (-1, 1) h -6.0 66.9 sol vu 0.898 dont 2023 0.576 points levés 0 8 s
+   185 s 4 reliefs sur 4
+   188 s arbres (6, 3) 507 arbres [154, 50, 158, 145] 201 buissons 10 haies 2 s
+   188 s arbres (5, 3) 1112 arbres [368, 108, 602, 34] 933 buissons 29 haies 2 s
+   188 s arbres (-2, -1) 1206 arbres [188, 145, 848, 25] 1053 buissons 48 haies 2 s
+   188 s arbres (-1, 1) 1614 arbres [152, 46, 1409, 7] 2008 buissons 61 haies 3 s
+   188 s arbres 4 sur 4
+   190 s toits (-1, 1) 52 immeubles, souches 415, lucarnes 13, édicules 19, démolis 0, refaits 0, écart médian 0.17 m 2 s
+   190 s toits (-2, -1) 113 immeubles, souches 736, lucarnes 46, édicules 57, démolis 0, refaits 0, écart médian 0.06 m 2 s
+   190 s toits (6, 3) 31 immeubles, souches 403, lucarnes 0, édicules 112, démolis 5, refaits 8, écart médian 0.12 m 2 s
+   190 s toits (5, 3) 117 immeubles, souches 904, lucarnes 73, édicules 144, démolis 0, refaits 4, écart médian 0.07 m 2 s
+   190 s toits 4 sur 4
+   191 s neufs (-1, 1) 3 neufs (les plus hauts : [('', 16.2, 56), ('', 4.3, 62), ('', 3.7, 59)]), 0 à retirer 1 s
+   191 s neufs (-2, -1) 5 neufs (les plus hauts : [('', 24.5, 418), ('', 20.1, 349), ('', 18.8, 735), ('', 6.3, 138)]), 0 à retirer 1 s
+   192 s neufs (5, 3) 4 neufs (les plus hauts : [("Cité Administrative d'État", 28.6, 2999), ('', 18.3, 141), ('', 7.8, 725), ('', 4.2, 196)]), 4 à retirer 1 s
+   192 s neufs (6, 3) 11 neufs (les plus hauts : [('Tour To-Lyon', 170.4, 1810), ('Tour Silex 2', 36.0, 3326), ('Hôtel Pullman', 34.9, 2002), ('', 34.4, 216)]), 13 à retirer 1 s
+   192 s neufs 4 sur 4
+   192 s fini
