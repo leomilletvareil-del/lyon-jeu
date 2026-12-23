@@ -1,0 +1,83 @@
+outils à jour : outils du son 23/12 21:40
+Wed Dec 23 20:41:27 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=qwen
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops 'onnx-asr[cpu,hub]' praat-parselmouth pyloudnorm huggingface_hub safetensors soxr
++ uv pip install --system -q distillmos
++ case "$E" in
++ uv pip install --system -q transformers==4.57.3 accelerate==1.12.0 onnxruntime sox
++ uv pip install --system -q --no-deps qwen-tts==0.1.1
++ sudo apt-get install -y -qq sox
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "q1", "etape": "qwen", "faire": "voix.prod:casting", "moteur": "qwen", "B": 4, "minutes": 45, "voix": ["mado", "loic", "karim", "leon", "loire", "philomene", "q4", "passant.4", "passante.4", "agente.1", "mutualiste.2", "ravaleur.1"]}
+[0;93m2026-12-23 20:42:02.334732551 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+mado~qwen50 3.34 {'duree': np.float64(8.5), 'per': 0.037, 'mos': 4.3, 'f0': 275.4, 'f0_etendue': 9.1, 'voise': 0.58, 'trou': 0.45} Assieds-toi, tu me donnes le tourni. J'ai du saucisson chaud, des quenelles, and si tu con
+mado~qwen51 5.0 {'duree': np.float64(9.19), 'per': 0.0, 'mos': 4.46, 'f0': 194.7, 'f0_etendue': 9.8, 'voise': 0.48, 'trou': 0.49} Assieds-toi, tu me donnes le tournis. J'ai du saucisson chaud des quenelles. Et si tu cont
+mado~qwen52 3.532 {'duree': np.float64(9.93), 'per': 0.0, 'mos': 4.09, 'f0': 250.9, 'f0_etendue': 6.7, 'voise': 0.65, 'trou': 0.58} Assieds-toi, tu me donnes le tournis. J'ai du saucisson chaud, des quenelles. Et si tu con
+mado~qwen53 2.371 {'duree': np.float64(14.32), 'per': 0.073, 'mos': 4.18, 'f0': 313.6, 'f0_etendue': 12.0, 'voise': 0.4, 'trou': 1.19} Assez toi. Tu me donnes le tournis. J'ai du saucisson chaud, des quenelles. Et si tu conti
+loic~qwen50 3.627 {'duree': np.float64(13.69), 'per': 0.009, 'mos': 4.15, 'f0': 241.7, 'f0_etendue': 13.3, 'voise': 0.6, 'trou': 0.48} Oui, pardon, j'arrive. J'ai imprimé le document en trois exemplaires, enfin en quatre, mai
+loic~qwen51 4.995 {'duree': np.float64(11.95), 'per': 0.009, 'mos': 4.5, 'f0': 169.0, 'f0_etendue': 12.0, 'voise': 0.56, 'trou': 0.72} Oui, pardon, j'arrive. J'ai imprimé le document en trois exemplaires, enfin en quatre, mai
+loic~qwen52 5.095 {'duree': np.float64(11.04), 'per': 0.009, 'mos': 4.6, 'f0': 169.1, 'f0_etendue': 12.8, 'voise': 0.57, 'trou': 0.57} Oui, pardon, j'arrive. J'ai imprimé le document en trois exemplaires, enfin en quatre, mai
+loic~qwen53 4.965 {'duree': np.float64(12.4), 'per': 0.009, 'mos': 4.56, 'f0': 150.4, 'f0_etendue': 11.7, 'voise': 0.54, 'trou': 1.05} Oui, pardon, j'arrive. J'ai imprimé le document en trois exemplaires, enfin en quatre, mai
+karim~qwen50 5.13 {'duree': np.float64(11.95), 'per': 0.0, 'mos': 4.59, 'f0': 109.6, 'f0_etendue': 9.0, 'voise': 0.66, 'trou': 0.27} Allô la colline, bonsoir. Le pont est fluide, le quai est calme, et la lune est exactement
+karim~qwen51 4.634 {'duree': np.float64(13.31), 'per': 0.0, 'mos': 4.68, 'f0': 72.7, 'f0_etendue': 6.0, 'voise': 0.52, 'trou': 0.97} Allô la colline, bonsoir. Le pont est fluide, le quai est calme, et la lune est exactement
+karim~qwen52 5.13 {'duree': np.float64(12.08), 'per': 0.0, 'mos': 4.65, 'f0': 90.6, 'f0_etendue': 9.0, 'voise': 0.43, 'trou': 1.0} Allô la colline, bonsoir. Le pont est fluide, le quai est calme, et la lune est exactement
+karim~qwen53 5.09 {'duree': np.float64(13.35), 'per': 0.0, 'mos': 4.55, 'f0': 94.5, 'f0_etendue': 11.4, 'voise': 0.58, 'trou': 0.49} Allô la colline, bonsoir. Le pont est fluide, le quai est calme, et la lune est exactement
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+leon~qwen50 5.02 {'duree': np.float64(10.83), 'per': 0.0, 'mos': 4.69, 'f0': 123.5, 'f0_etendue': 13.6, 'voise': 0.53, 'trou': 1.25} Je vous demande pardon, je ne voudrais pas déranger. J'ai distribué le courrier dans cette
+leon~qwen51 4.396 {'duree': np.float64(10.01), 'per': 0.0, 'mos': 4.66, 'f0': 86.1, 'f0_etendue': 8.2, 'voise': 0.46, 'trou': 0.73} Je vous demande pardon, je ne voudrais pas déranger. J'ai distribué le courrier dans cette
+leon~qwen52 4.822 {'duree': np.float64(9.61), 'per': 0.0, 'mos': 4.63, 'f0': 97.2, 'f0_etendue': 8.1, 'voise': 0.58, 'trou': 0.88} Je vous demande pardon. Je ne voudrais pas déranger. J'ai distribué le courrier dans cette
+leon~qwen53 5.23 {'duree': np.float64(9.03), 'per': 0.0, 'mos': 4.75, 'f0': 107.8, 'f0_etendue': 8.6, 'voise': 0.55, 'trou': 0.96} Je vous demande pardon, je ne voudrais pas déranger. J'ai distribué le courrier dans cette
+loire~qwen50 4.602 {'duree': np.float64(12.7), 'per': 0.0, 'mos': 4.53, 'f0': 160.1, 'f0_etendue': 5.9, 'voise': 0.32, 'trou': 1.37} Je dors pas, je flotte, c'est pas pareil. Continue de parler, je t'écoute avec les pieds. 
+loire~qwen51 4.731 {'duree': np.float64(15.84), 'per': 0.012, 'mos': 4.56, 'f0': 186.8, 'f0_etendue': 6.1, 'voise': 0.45, 'trou': 1.04} Je dors pas je flotte c'est pas pareil continue de parler Je t'écoute avec les pieds et qu
+loire~qwen52 4.582 {'duree': np.float64(13.24), 'per': 0.0, 'mos': 4.66, 'f0': 182.7, 'f0_etendue': 5.1, 'voise': 0.35, 'trou': 1.54} Je dors pas. Je flotte. C'est pas pareil. Continue de parler, je t'écoute avec les pieds. 
+loire~qwen53 4.244 {'duree': np.float64(14.14), 'per': 0.0, 'mos': 4.25, 'f0': 213.7, 'f0_etendue': 5.5, 'voise': 0.31, 'trou': 1.04} Je dors pas, je flotte, c'est pas pareil. Continue de parler, je t'écoute avec les pieds, 
+philomene~qwen50 2.885 {'duree': np.float64(9.73), 'per': 0.0, 'mos': 3.88, 'f0': 404.0, 'f0_etendue': 11.2, 'voise': 0.63, 'trou': 0.7} Alors là, attention, coup de cœur ! C'est petit, mais c'est lumineux ! Il n'y a pas de fen
+philomene~qwen51 3.504 {'duree': np.float64(8.75), 'per': 0.0, 'mos': 3.99, 'f0': 353.5, 'f0_etendue': 11.5, 'voise': 0.57, 'trou': 0.52} Alors là, attention, coup de cœur ! C'est petit, mais c'est lumineux. Il n'y a pas de fenê
+philomene~qwen52 3.491 {'duree': np.float64(9.25), 'per': 0.0, 'mos': 4.3, 'f0': 384.8, 'f0_etendue': 9.4, 'voise': 0.57, 'trou': 0.74} Alors là, attention, coup de cœur, c'est petit mais c'est lumineux. Il n'y a pas de fenêtr
+philomene~qwen53 2.425 {'duree': np.float64(9.05), 'per': 0.0, 'mos': 3.55, 'f0': 418.0, 'f0_etendue': 11.0, 'voise': 0.59, 'trou': 0.35} Alors là, attention, coup de cœur, c'est petit, mais c'est lumineux. Il n'y a pas de fenêt
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q4~qwen50 4.63 {'duree': np.float64(13.4), 'per': 0.022, 'mos': 4.66, 'f0': 85.4, 'f0_etendue': 8.1, 'voise': 0.48, 'trou': 0.83} Bonsoir, je suis Q4. J'ai 38 ans et des mains. Ce soir, je ressens de la musique. Vous aus
+q4~qwen51 5.08 {'duree': np.float64(11.66), 'per': 0.022, 'mos': 4.65, 'f0': 118.5, 'f0_etendue': 10.8, 'voise': 0.48, 'trou': 0.7} Bonsoir, je suis Q4. J'ai 38 ans et des mains. Ce soir je ressens de la musique. Vous auss
+q4~qwen52 5.16 {'duree': np.float64(10.28), 'per': 0.022, 'mos': 4.73, 'f0': 135.5, 'f0_etendue': 16.4, 'voise': 0.51, 'trou': 0.68} Bonsoir. I am Q4. I've got 38 ans and demain. This one, I ressented the music. You also, I
+q4~qwen53 3.588 {'duree': np.float64(11.47), 'per': 0.022, 'mos': 4.53, 'f0': 200.7, 'f0_etendue': 9.9, 'voise': 0.52, 'trou': 0.79} Bonsoir, je suis Q4. J'ai 38 ans et des mains. Ce soir je ressens de la musique. Vous auss
+passant.4~qwen50 1.862 {'duree': np.float64(9.31), 'per': 0.013, 'mos': 4.22, 'f0': 284.0, 'f0_etendue': 9.4, 'voise': 0.6, 'trou': 0.54} Allez, on se dépêche, il en reste trois. Bonjour, ma petite dame. Non, c'est pas frais, c'
+passant.4~qwen51 1.913 {'duree': np.float64(8.06), 'per': 0.027, 'mos': 4.27, 'f0': 278.8, 'f0_etendue': 15.8, 'voise': 0.69, 'trou': 0.49} Allez, on se dépêche, il en reste trois. Bonjour, my petite dame. No, c'est pas frais, c'e
+passant.4~qwen52 3.653 {'duree': np.float64(6.8), 'per': 0.013, 'mos': 4.33, 'f0': 182.7, 'f0_etendue': 15.9, 'voise': 0.73, 'trou': 0.29} Allez, on se dépêche, il en reste trois. Bonjour, ma petite dame. Non, c'est pas frais, c'
+passant.4~qwen53 3.402 {'duree': np.float64(9.55), 'per': 0.013, 'mos': 4.28, 'f0': 192.6, 'f0_etendue': 10.4, 'voise': 0.67, 'trou': 0.58} Allez, on se dépêche, il en reste trois. Bonjour, ma petite dame. Non, c'est pas frais, c'
+passante.4~qwen50 2.883 {'duree': np.float64(7.74), 'per': 0.017, 'mos': 4.35, 'f0': 347.8, 'f0_etendue': 12.8, 'voise': 0.59, 'trou': 0.67} Allez, un euro le bouquet. Et je vous mets le sourire. Faites pas cette tête, il va faire 
+passante.4~qwen51 4.097 {'duree': np.float64(6.06), 'per': 0.0, 'mos': 4.42, 'f0': 263.4, 'f0_etendue': 12.6, 'voise': 0.5, 'trou': 0.65} Allez, un euro le bouquet, et je vous mets le sourire. Faites pas cette tête, il va faire 
+passante.4~qwen52 3.051 {'duree': np.float64(6.24), 'per': 0.052, 'mos': 4.54, 'f0': 334.1, 'f0_etendue': 11.6, 'voise': 0.7, 'trou': 0.5} Allez, anneau le bouquet, ishwoomel sourire. Faites pas cette tête, il va faire beau. Enfi
+passante.4~qwen53 4.251 {'duree': np.float64(5.74), 'per': 0.0, 'mos': 4.42, 'f0': 253.0, 'f0_etendue': 10.2, 'voise': 0.54, 'trou': 0.6} Allez, un euro le bouquet, et je vous mets le sourire. Faites pas cette tête, il va faire 
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+agente.1~qwen50 4.904 {'duree': np.float64(9.65), 'per': 0.0, 'mos': 4.37, 'f0': 179.6, 'f0_etendue': 10.0, 'voise': 0.51, 'trou': 0.91} Alors, qu'est-ce qu'on a ? Un scooter sur un banc. D'accord. Et le banc, il a dit quelque 
+agente.1~qwen51 4.554 {'duree': np.float64(10.31), 'per': 0.0, 'mos': 4.68, 'f0': 232.3, 'f0_etendue': 11.8, 'voise': 0.52, 'trou': 1.06} Alors, qu'est-ce qu'on a ? Un scooter sur un banc. D'accord. Et le banc, il a dit quelque 
+agente.1~qwen52 4.819 {'duree': np.float64(13.07), 'per': 0.0, 'mos': 4.57, 'f0': 204.3, 'f0_etendue': 5.6, 'voise': 0.45, 'trou': 0.91} Alors, qu'est-ce qu'on a ? Un scooter sur un banc. D'accord. Et le banc? Il a dit quelque 
+agente.1~qwen53 3.833 {'duree': np.float64(10.64), 'per': 0.014, 'mos': 4.35, 'f0': 242.6, 'f0_etendue': 7.0, 'voise': 0.49, 'trou': 1.12} Alors, qu'est-ce qu'on a ? Un scooter sur un banc ? D'accord. Et le banc, il a dit quelque
+mutualiste.2~qwen50 4.115 {'duree': np.float64(11.04), 'per': 0.0, 'mos': 4.53, 'f0': 163.9, 'f0_etendue': 13.5, 'voise': 0.65, 'trou': 1.02} Ici on partage tout, camarades, le pain, le chauffage et les ennuis, surtout les ennuis. M
+mutualiste.2~qwen51 4.095 {'duree': np.float64(9.45), 'per': 0.0, 'mos': 4.01, 'f0': 146.5, 'f0_etendue': 16.8, 'voise': 0.46, 'trou': 0.89} Ici, on partage tout, camarades. Le pain, le chauffage et les ennuis. Surtout les ennuis. 
+mutualiste.2~qwen52 4.114 {'duree': np.float64(9.19), 'per': 0.0, 'mos': 4.15, 'f0': 147.7, 'f0_etendue': 7.5, 'voise': 0.62, 'trou': 0.43} Ici on partage tout, camarades. Le pain, le chauffage et les ennuis, surtout les ennuis, m
+mutualiste.2~qwen53 4.982 {'duree': np.float64(9.23), 'per': 0.0, 'mos': 4.58, 'f0': 86.8, 'f0_etendue': 6.7, 'voise': 0.46, 'trou': 0.88} Ici on partage tout, camarades. Le pain, le chauffage et les ennuis, surtout les ennuis. M
+ravaleur.1~qwen50 5.109 {'duree': np.float64(5.87), 'per': 0.0, 'mos': 4.64, 'f0': 114.1, 'f0_etendue': 9.9, 'voise': 0.37, 'trou': 0.87} On fait que passer. Une couche, deux couches. Après, on n'en parle plus.
+ravaleur.1~qwen51 4.805 {'duree': np.float64(7.48), 'per': 0.0, 'mos': 4.54, 'f0': 114.7, 'f0_etendue': 10.8, 'voise': 0.33, 'trou': 1.09} On fait que passer? Une couche, deux couches. Après, on n'en parle plus.
+ravaleur.1~qwen52 4.791 {'duree': np.float64(5.17), 'per': 0.029, 'mos': 4.51, 'f0': 100.9, 'f0_etendue': 7.1, 'voise': 0.39, 'trou': 0.71} On fait que passer. Une couche, deux couches. Après on n'en parle plus.
+ravaleur.1~qwen53 4.595 {'duree': np.float64(5.26), 'per': 0.029, 'mos': 4.35, 'f0': 87.1, 'f0_etendue': 6.5, 'voise': 0.32, 'trou': 0.46} On fait que passer. Une couche, deux couches. Après on n'en parle plus.
+fini en 1833 s
+Wed Dec 23 21:12:36 UTC 2026
