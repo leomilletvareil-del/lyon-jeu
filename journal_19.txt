@@ -1,0 +1,48 @@
+(1, 4) 117 façades à commerces, 547 panoramas utiles, 547 à recaler
+337 / 547 131 s
+547 / 547 223 s
+547 panoramas, 148 du relevé de la Métropole ; 382 recalés à moins de 11 cm ; 144 douteux ; {'pas de mur connu autour': 18, 'position au milieu des immeubles': 2, 'pas assez de murs connus autour': 1} 223 s
+  poses 223 s
+  liaisons : 1588 paires, 39288 points ; 0 panoramas repris d’après leurs voisins 34 s
+  liaisons : 1623 paires, 39997 points ; 228 panoramas repris d’après leurs voisins 67 s
+  glissement le long de la rue, séquence 1 : [-7.5, -7.0, -6.5, -6.5] gain 0.456 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 4 : [-5.0, -3.75, -1.25, 0.25, 0.75, 1.75, 1.5, 0.5, 0.0, 0.0, -0.25, 0.25, 0.0, 1.0, -0.25, -0.25] gain 0.093 ; 167 votes du relevé, écart 0.68 m
+  glissement le long de la rue, séquence 5 : [-1.75, -1.75, -1.75, -1.75, -1.75, -1.75, -1.75, -1.75, -3.0, -3.0, -3.0, -3.0, -3.0, -3.25, -3.25, -3.25] gain 0.122 ; 38 votes du relevé, écart 2.36 m
+  glissement le long de la rue, séquence 6 : [0.5, 0.25, 0.0, 0.0, 0.0, -0.25, -0.5, -0.75, -0.75, -0.25, -0.25, -0.25, 0.25] gain 0.038 ; 28 votes du relevé, écart 2.11 m
+  glissement le long de la rue, séquence 7 : [0.5, -0.5, 0.25, 0.5, 1.75, 3.0, 2.0, 0.5, 0.25, 0.25, -0.25, 0.5, 3.0, 2.25] gain 0.022 ; 214 votes du relevé, écart 1.19 m
+  glissement le long de la rue, séquence 8 : [0.75, 0.25, 0.25, 0.25, 0.25, 0.25, 0.0, -0.25, 0.0, 0.25, 0.0, 0.25, 0.25, 4.75] gain 0.095 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 9 : [-2.0, -2.0, -1.25, -1.25, -1.25] gain -0.186 ; 9 votes du relevé, écart 0.83 m
+  glissement le long de la rue, séquence 10 : [-0.25, 0.25, 0.25, 0.25, -1.25, -1.0, -1.0] gain 0.344 ; 13 votes du relevé, écart 0.12 m
+  glissement le long de la rue, séquence 12 : [1.5, 0.5, -0.25, -0.25, -0.25] gain -0.217 ; 9 votes du relevé, écart 0.12 m
+  glissement le long de la rue, séquence 13 : [5.0, 0.0, -0.25, -0.25, -0.5] gain 0.167 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 14 : [-2.0, -2.25, -1.75, -1.75] gain 0.213 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 15 : [0.5, 0.5, 0.5, 0.5, 0.5, 0.75, -0.75, -0.5, -0.5, -0.25, -0.25, -1.25] gain 0.071 ; 19 votes du relevé, écart 2.64 m
+  glissement le long de la rue, séquence 16 : [-3.0, -3.0, -2.75, -2.75, -2.75, 0.5, 0.25, 0.25, 0.25] gain 0.066 ; 8 votes du relevé, écart 1.38 m
+  glissement le long de la rue, séquence 17 : [4.5, 4.5, 4.5, 4.75, 4.75, 5.25, 5.5, 5.75, 5.75] gain 0.469 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 18 : [-0.5, -0.5, -0.5, -0.75, -1.0] gain 0.071 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 19 : [0.5, 1.25, 1.5, 2.0, 2.0, 2.25, 2.25] gain 0.021 ; 16 votes du relevé, écart 1.5 m
+   98 s
+  liaisons : 2778 paires, 66723 points ; 228 panoramas repris d’après leurs voisins 133 s
+  accord entre prises 0.085 m ; vraies fenêtres 0.055 m, tenues à part 0.057 m ( 2239 ) ; relevé de la Métropole déplacé de [0.47, 0.68] m 169 s
+  hauteurs d’appareil {91: 2.31, 520: 2.15, 652: 2.33, 730: 2.45, 760: 1.91, 1076: 2.09, 1081: 2.4, 1626: 2.41, 1718: 2.46, 1763: 2.37, 1867: 1.62, 2553: 2.54, 2689: 1.77, 2733: 2.09, 2746: 1.89, 2747: 2.14, 2774: 2.21, 3161: 2.0, 3169: 2.15, 3184: 1.99}
+  accord 393 s
+[0;93m2026-12-23 23:15:55.407503843 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 23:15:55.407704685 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 23:15:55.413133501 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 23:15:55.417475538 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+40 / 117 façades, 17 photographiées 49 s
+[0;93m2026-12-23 23:16:43.735547923 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 23:16:43.760204577 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 23:16:43.760204605 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 23:16:43.760391068 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+80 / 117 façades, 40 photographiées 118 s
+[0;93m2026-12-23 23:17:53.392451409 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 23:17:53.392451112 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 23:17:53.401047251 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 23:17:53.403696933 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+117 / 117 façades, 74 photographiées 284 s
+  enseignes :  3 façades décalées de 1.4 m, refaites
+[0;93m2026-12-23 23:20:39.606743951 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  après correction, encore décalées : 0
+  photos (1, 4) {'échecs': 0, 'intrus effacés': 39, 'façades mal calées': 5, 'façades recalées': 23, 'refusées : floue': 0, 'mesurées': 106, 'boutiques': 107, 'refusées : autre enseigne': 14, 'refusées : photo ancienne sans enseigne lue': 67, 'livrées': 25, 'façades': 74, 'noms lus': 26, 'refusées : la rue derrière': 5, 'refusées : vitrage introuvable': 1} 2 pages, 0.34 Mo 47 s
+(1, 4) 74 façades photographiées, 4.6 Mo, 736 s ; photos gardées 264M
