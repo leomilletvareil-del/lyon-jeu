@@ -1,0 +1,67 @@
+(4, 4) 342 façades à commerces, 931 panoramas utiles, 931 à recaler
+264 / 931 140 s
+498 / 931 271 s
+829 / 931 455 s
+931 / 931 513 s
+931 panoramas, 123 du relevé de la Métropole ; 646 recalés à moins de 11 cm ; 283 douteux ; {'pas assez de murs connus autour': 2} 513 s
+  poses 513 s
+  liaisons : 3602 paires, 75827 points ; 0 panoramas repris d’après leurs voisins 67 s
+  liaisons : 3740 paires, 78232 points ; 444 panoramas repris d’après leurs voisins 131 s
+  glissement le long de la rue, séquence 0 : [1.5, 1.25, 0.75, 1.0, -0.25, 0.0, 0.25, 0.25, -0.25, -0.5, -0.5] gain 0.112
+  glissement le long de la rue, séquence 1 : [-3.5, -3.75, -3.75, 2.0, 2.0, 3.25, 2.5, -1.5, -1.0, -0.5, -0.5, 0.5, 2.5, 2.5, 2.5, -2.25, -2.25, 1.25, 1.5, 1.5] gain 0.318
+  glissement le long de la rue, séquence 2 : [-2.5, 0.75, 0.0, 0.5, 0.75, 0.25, 0.5, 0.75, 0.0, -0.25, 0.5, 0.25, 1.75] gain 0.159
+  glissement le long de la rue, séquence 3 : [1.25, 1.0, 1.0, 1.25, 1.5, 1.5, 2.0, 0.25, 1.5, 1.25, 0.75, 0.75, 3.0, 3.0, 0.75] gain 0.185
+  glissement le long de la rue, séquence 4 : [0.0, -0.25, -0.25, -0.25, 0.75, 0.75, 1.25, 1.75, 2.0, 2.0] gain 0.292
+  glissement le long de la rue, séquence 5 : [2.5] gain 0.302
+  glissement le long de la rue, séquence 6 : [0.5, 0.5, 0.25, -0.25] gain 0.267
+  glissement le long de la rue, séquence 7 : [-2.5, 0.25, 0.5, 0.25, 0.25] gain 0.151
+  glissement le long de la rue, séquence 8 : [-0.5, -0.5, -0.25, -0.25, 0.0, 0.0, 0.0, 0.0, 0.0, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25] gain 0.034
+  glissement le long de la rue, séquence 9 : [0.25, -0.5, -0.75, -0.75, -0.75, -0.75, -1.0, -1.25, -1.25, -1.0, -0.75, -0.75, -0.75, -0.75, -1.0, -1.0, -1.25, -1.75] gain 0.182
+  glissement le long de la rue, séquence 10 : [-0.5, -0.5, -0.5, 0.25, 0.5, 0.75] gain 0.074
+  glissement le long de la rue, séquence 11 : [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.25, -1.0, -1.0, -1.25, -1.25, -1.5, -1.5, -1.25, -1.0, -0.75, -0.75, -1.0, -1.0, -0.75, -0.25, 0.5] gain 0.275
+  glissement le long de la rue, séquence 12 : [1.0, 1.0, 1.0] gain 0.555
+  glissement le long de la rue, séquence 13 : [-1.25, -1.5, -1.5, -1.5, 1.5, 1.5, -0.75, -0.5, -0.75, -0.5, -0.25, -0.75, -0.75, -1.0, -1.0, -1.25] gain 0.258
+  glissement le long de la rue, séquence 15 : [-0.5, -0.5, -0.5, -0.5, -0.5, -0.25, 0.0, -0.5, -0.5, -0.25, -0.5, -0.5, -0.5, -0.5, -0.5, -0.75, -1.0] gain 0.07
+  glissement le long de la rue, séquence 16 : [-0.5, -1.0, -1.25] gain 0.263
+  glissement le long de la rue, séquence 17 : [-0.5, -0.5, -0.25, 0.25, 0.25, 0.75, 1.0, 1.5, 1.5, 0.75, 0.25, 0.0] gain 0.096
+  glissement le long de la rue, séquence 18 : [2.5, 2.5, 2.75, 2.75, 3.0, 3.25] gain 0.096
+  glissement le long de la rue, séquence 19 : [-0.25, 0.0, 0.5, 0.75, 1.75, 1.75, 0.25] gain 0.431
+  glissement le long de la rue, séquence 20 : [0.5, 0.75, 2.5, 3.0, -2.75, -0.25, 0.0, 0.25, 1.5, 1.25, 1.0, 0.5, 1.75, 2.0] gain 0.112
+  glissement le long de la rue, séquence 21 : [-3.75, -4.0, -4.0] gain 0.681
+  glissement le long de la rue, séquence 23 : [-1.0, -1.0, -0.5, 0.0, 0.25, 0.5, 0.5, 0.5, 0.5] gain 0.385
+  glissement le long de la rue, séquence 24 : [-1.0, -1.0, -1.0, -1.0, -1.0, -0.75, -0.75] gain 0.043
+  glissement le long de la rue, séquence 25 : [-1.0, -0.75, -0.75, -0.5, -0.25, -0.5, -0.75] gain 0.364
+  glissement le long de la rue, séquence 26 : [0.5, 0.5, 0.5, 0.25, 0.5, 1.0, 1.0] gain 0.134
+  glissement le long de la rue, séquence 27 : [0.0, 0.25, 0.5, 0.5, 0.5, 0.5] gain 0.184
+  glissement le long de la rue, séquence 28 : [2.75, 2.25, 1.75, 0.0, -0.25, 0.25, 0.75, -0.25, -0.75, -0.75, -0.5, -0.5, -1.0, 0.0, 0.25] gain 0.23
+  glissement le long de la rue, séquence 29 : [0.25, 0.0, -0.75, 0.25, 0.25, 1.0, 1.5, 1.0, 0.75, 0.5, 0.5, 1.0, 1.0] gain 0.071
+  glissement le long de la rue, séquence 30 : [0.25, 1.5, -1.5, -0.75, 1.75, 0.5, 0.75, 2.25, 1.25, 1.25, -0.25, 1.75, -0.5] gain 0.113
+  glissement le long de la rue, séquence 32 : [3.0, 3.0, 0.0, 0.75, 0.0, -0.5, -0.5, 1.5, 1.75, 1.75, 0.25, 1.0, 1.0, 1.25, 1.0] gain 0.064
+  glissement le long de la rue, séquence 33 : [-0.25, 0.25, 0.5, 0.5, 0.0, 0.0, -0.25, -0.5, -0.75, -0.75, -0.5, -0.5, -1.5, -1.5, -1.0, -0.75, -0.5, -0.25, 0.0, 0.0, -0.25, 0.25] gain 0.114
+  glissement le long de la rue, séquence 34 : [-2.75, -2.75, -2.75, 0.75, 0.5, 0.5, 0.75, 0.75, 0.25, 0.25, 0.5, 0.5, 0.25, -0.5, -0.5, -1.0, -1.0, -1.0] gain 0.109
+  glissement le long de la rue, séquence 35 : [1.0, 1.0, 1.0] gain 0.131
+  glissement le long de la rue, séquence 36 : [-0.25, -0.25, -0.25, -1.0, -1.5, -1.75, -1.25, -1.0, -0.75, -0.75, -1.0, 3.0, 3.0, -0.5, -0.75] gain 0.113
+  glissement le long de la rue, séquence 37 : [0.0, 0.0, -0.75, -0.75, -0.75, -0.75, -1.0, -1.0, -1.0] gain 0.133
+  glissement le long de la rue, séquence 39 : [0.75, 0.75, 0.75] gain 0.154
+  glissement le long de la rue, séquence 40 : [3.25, 0.0, 0.0, 0.0] gain 0.082
+  glissement le long de la rue, séquence 41 : [0.5, 0.0, 0.0, 0.0, 0.25, 0.25, 0.0, -0.5] gain 0.068
+  glissement le long de la rue, séquence 42 : [-0.5, -0.25, 0.5] gain 0.164
+  glissement le long de la rue, séquence 43 : [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0, 1.25, 1.25, 1.0] gain 0.119
+  glissement le long de la rue, séquence 44 : [-0.5, -0.5] gain 0.319
+  glissement le long de la rue, séquence 45 : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.25, 1.5, 1.5, 1.5, 1.75, 1.75, 1.75, 1.75, 1.75] gain 0.103
+  glissement le long de la rue, séquence 46 : [0.25, 0.5, 0.5, 0.75, 1.0, 1.0, 1.0, 0.0, 0.25, 0.5, 0.5, 1.5, 1.5] gain 0.307
+  glissement le long de la rue, séquence 47 : [0.5, 0.5] gain 0.145
+   148 s
+  accord entre prises 0.073 m ; vraies fenêtres 0.052 m, tenues à part 0.057 m ( 3703 ) ; relevé de la Métropole déplacé de [1.74, 3.13] m 194 s
+  hauteurs d’appareil {31: 1.91, 161: 2.57, 163: 2.36, 235: 1.8, 282: 2.1, 333: 1.94, 342: 2.35, 345: 2.07, 350: 2.15, 600: 2.14, 711: 2.14, 760: 1.82, 863: 1.75, 925: 2.16, 1025: 2.58, 1179: 2.47, 1196: 2.27, 1200: 2.5, 1201: 2.1, 1300: 2.04, 1324: 2.6, 1400: 2.33, 1541: 2.34, 1597: 2.36, 1606: 2.1, 1682: 1.96, 1737: 2.51, 2066: 2.12, 2235: 2.02, 2270: 2.32, 2363: 2.43, 2373: 2.61, 2374: 2.5, 2412: 2.12, 2444: 2.53, 2469: 2.32, 2473: 2.33, 2482: 2.36, 2484: 2.67, 2578: 2.1, 2605: 2.2, 2847: 1.99, 2914: 2.07, 2973: 2.34, 2979: 2.32, 3048: 2.13, 3210: 2.04, 3321: 2.25}
+  accord 707 s
+40 / 342 façades, 29 photographiées 107 s
+80 / 342 façades, 56 photographiées 214 s
+120 / 342 façades, 81 photographiées 281 s
+160 / 342 façades, 100 photographiées 373 s
+200 / 342 façades, 129 photographiées 508 s
+240 / 342 façades, 165 photographiées 638 s
+280 / 342 façades, 202 photographiées 747 s
+320 / 342 façades, 240 photographiées 886 s
+342 / 342 façades, 259 photographiées 981 s
+(4, 4) 259 façades photographiées, 16.8 Mo, 1688 s ; photos gardées 649M
