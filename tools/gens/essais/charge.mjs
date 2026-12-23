@@ -1,0 +1,4 @@
+// Temps de préparation de la base de mouvements au chargement.
+import fs from 'node:fs'; import { Paquet } from '../../../src/core/paquet.js'; import { Anims } from '../../../src/gens/anim.js'; import { BaseMvt } from '../../../src/gens/allures.js';
+const RAC = process.env.LYON_RAC + '/public/assets/gens/', t = (f) => { const b = fs.readFileSync(RAC + f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); }; const P = new Paquet(t('base.pk')), info = await P.json('info.json'), A = new Anims(info, await P.bin('anims.bin')), Q = new Paquet(t('mouvements.pk')), J = await Q.json('mvt.json'), B = await Q.bin('mvt.bin');
+for (let k = 0; k < 3; k++) { const c0 = process.cpuUsage(), t0 = performance.now(); const b = new BaseMvt(J, B, A); const c = process.cpuUsage(c0); console.log('BaseMvt', (performance.now() - t0).toFixed(0), 'ms horloge,', (c.user / 1000).toFixed(0), 'ms processeur,', b.n, 'images'); }

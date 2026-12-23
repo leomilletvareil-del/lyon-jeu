@@ -1,0 +1,57 @@
+# Journal de l'équipe LUMIÈRE
+
+## 23 décembre, 3 h 55 : reprise
+Lu : REPRISE, CONTRAT, CONTRAT2, VISION, tout src/rendu, tools/rendu, lab, cœur, jeu.js, docs des équipes voisines. Photos témoins « avant » dans `shots/lumiere/avant/`.
+### Plan
+1. Interface des effets écrite et figée dans `docs/equipes/lumiere.md`, « Effets » (fait). Code : `src/rendu/effets/` (eclairs, particules, decalques, filtres), puis `src/rendu/systeme.js` pour les liens avec le jeu (sol, bus).
+2. Ciel en temps réel : atmosphère calculée sur la carte graphique, nuages volumétriques dans un panorama mis à jour par tranches, heure continue, ombre des nuages. Remplace les cinq ciels cuits (`ciels.pk`).
+3. Développement : mesurer les images HDR du vrai jeu, régler la courbe hors ligne sur ces mesures.
+4. Asphalte craquelé, coulures, sol terne.
+
+## 23 décembre, 4 h 05 (serveur redémarré à 4 h)
+### Fait
+- Effets écrits : `src/rendu/effets/` (eclairs, recettes, particules, planches, decalques, filtres), branchés dans `index.js` et `image.js` (second dessin `R.apres` sur l'image réunie, par un framebuffer posé sur la même texture). Vues d'essai `fx_*`, `filtre_*`, `interieur` dans `lab/lumiere.js`.
+- `tools/rendu/effets.py` : planches (fumée, poussière, feu en volume ; vignettes ; traces) -> `public/assets/mat/effets.pk`. Vignettes et traces faites ; fumée, poussière, feu à calculer (dans la file).
+- Nouveau ciel : `atmosphere.js` (tables sur la carte graphique + tableau JS), `nuages.js` (panorama volumétrique par tranches, ombre au sol), `environnement.js` (reflets filtrés étage par étage), `ambiances.js` (TEMPS, AMBIANCES = heure + temps, JOUR = développement selon la hauteur du soleil), `ciel.js` (heure continue, météo, lune, étoiles). `tools/rendu/nuages.py` -> `public/assets/ciel/nuages.pk` (fait).
+- Cause du ciel trop bleu et sombre : le trouble de l'air était 15 fois trop faible (épaisseur optique 0,0125 au lieu de 0,17). `aod` dans TEMPS est maintenant la vraie épaisseur optique.
+### En cours
+Premières photos des ciels (`ciel_*`), puis vrai jeu, puis réglage du développement sur des images HDR.
+### Pièges
+- `materiaux.py` efface tous les `.pk` de `public/assets/mat` : à corriger avant de le relancer (il effacerait `effets.pk`).
+- `#define` dans un shader JS : toujours en début de ligne.
+
+## 23 décembre, 10 h 15 (reprise après coupure ; serveur redémarré à 10 h)
+### Fait depuis 4 h
+- `tools/rendu/verifie_glsl.mjs` : tous les shaders et le code du rendu essayés en 5 s sans navigateur. **À lancer avant chaque photo.** `tools/rendu/essai_ciel.mjs` : aperçu du ciel sans navigateur. `tools/rendu/developpe.py` : courbe réglée hors ligne sur les images HDR (`photo.mjs --brut`).
+- Nouveau ciel validé dans le jeu (chef content de l'après-midi). `moment.js` (calcul pur), Alpes réelles (`alpes.py`), foudre, rais de lumière (`rayons.js`), intérieurs par boîte (`R.interieur({ boite })`, `mat.prepare(m, { interieur: true })`), `systeme.js` monté par JEU (l'horloge du jeu entraîne le ciel).
+### Retours du chef, traités dans le code, à vérifier en image
+1. brume trop épaisse face au soleil : `rais` divisé par 3 (TEMPS). 2. murs qui brûlent, image délavée : référence d'exposition sur les murs au soleil bas, exposition locale (`JOUR.local`), plafond `JOUR.monte`, contraste et couleur remontés. 3. liseré clair sous la voiture : les surfaces proches du sol voient leur propre ombre (`lyRas`, AMBIANTE dans branche.js) ; à confirmer. 4. pâté noir des deux-roues = ombre de contact de VÉHICULES (`effets.js`) : demande faite. 5. feux en plein jour : plafond d'émission (`lyJourC`, OCCLUSION). 6. éclairs dosés (`eclairs.maj(…, dose)`).
+### En cours
+Lots en file (`/home/claude/raw/eq_lumiere/tmp/suite.sh`) : bruit des nuages (cirrus sans points parasites), photos `shots/lumiere/jeu/`, planches fumée, poussière, feu.
+### Ensuite
+Heure dorée à Fourvière, puis échelle de la ville (ombres lointaines, profondeur, brume), heure continue, nuit de grande ville, performance.
+
+## 23 décembre, 10 h 35
+### Fait (code ; images en attente du verrou)
+- Liseré clair de la voiture : cause trouvée par VÉHICULES, l'occlusion rendait « 1 » là où le sol vient d'être découvert. `lyAo` interroge maintenant 16 voisins de même profondeur (`lyAoPres`), et une valeur moyenne à défaut ; même chose au bord de l'écran.
+- Grain des matières tout près (moins de 5 m) dans toute la bibliothèque (demande de FAÇADES-3D).
+- Ombre de la ville entière (4,2 km) : refaite quand le nombre de géométries change ; les objets plus petits que deux texels ne sont plus dessinés dans les cascades.
+- `lueurs.js` + `tools/rendu/lueurs.py` : lampadaires de toute la ville en points, circulation lointaine, clarté au sol (troisième étage de la texture de la voûte : aucune texture de plus).
+- `cadence.js` : temps de la carte graphique par étape, définition automatique, allègement en deux paliers. `ultra` : ombres de contact, reflets partout.
+- Neige (flocons, neige posée), flaques qui sèchent après le reste, brume de Saône à l'aube. Sang plus sombre.
+- `tools/rendu/vues.js` : vues à caméra libre du vrai jeu (Fourvière, toits, quais) + bilan des textures par programme.
+### File d'attente de l'équipe
+`/home/claude/raw/eq_lumiere/file.sh` (un seul passage sous verrou à la fois, 5 min au plus) : déposer `NN_nom.sh` dans `/home/claude/raw/eq_lumiere/file/`, lire `file/log/`. À relancer après un redémarrage : `nohup setsid bash /home/claude/raw/eq_lumiere/file.sh &`.
+
+## 23 décembre, 11 h 10
+### Fait
+- Demande du chef (explosion de la rue Gentil : boule petite et pâle, rue orange). Boule de feu refaite (chaleur de la planche, rampe de couleur du feu, gonflement en 0,1 s), poussière, brandons à sillage, colonne de fumée ; éclairs ramenés à 4,5 % de jour ; `R.explosion` unique pour tous (ARMES l'utilise déjà). Aperçu hors ligne : `tools/rendu/essai_feu.py` (images `tmp/feu3.jpg`).
+- Tache claire sous la voiture : c'était bien l'occlusion d'écran (vieille image relue). Corrigée (`lyAoPres`) et, après plus de 0,3 s sans dessin, `R.rend` dessine une image pour rien avant la vraie.
+- Vu dans le vrai jeu (10 h 50) : Bellecour après-midi et rue Saint-Jean le matin bien (contraste, couleur, plus de liseré). Jacobins à l'heure dorée encore voilé : l'air au fond des rues est maintenant à l'ombre des immeubles (`li` dans `lyBrumes`), rais divisés.
+- Faute réelle trouvée sur `eau_vive` (MeshLambertMaterial, fontaine) : `material.roughness` n'existe pas ; corrigée, et `verifie_glsl.mjs` essaie maintenant Lambert, Phong, Toon et Basic.
+- Les collines font de l'ombre (cascade de la ville + `lyColline`). Émissions de jour réduites (feux arrière). Saturation ramenée de 1,30 à 1,22.
+- Bilan réel : 66 à 71 programmes, 14 textures au plus par programme (limite 16).
+### Règles nouvelles du chef (11 h)
+Ne plus photographier `lab/jeu.js` soi-même : vues à mettre dans `shots/tour/vues.json` (les miennes : `lum_*`). Deux files (images, calculs) : ma file `file.sh p` et `file.sh c`, travaux `NN_p_*.sh`, `NN_c_*.sh`.
+### Ensuite
+Voir les explosions (`lab/lumiere.js boum_*`), l'affiche de Fourvière et la nuit (tour), puis nuages/heure continue en accéléré, puis performance.

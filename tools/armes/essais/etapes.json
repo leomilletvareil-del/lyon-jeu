@@ -1,0 +1,16 @@
+[
+ {"nom": "prepare", "js": "const j = __game.jeu, S = j.armes; j.loi.muet = true; j.cycle = false; await j.tp(276, -470, 3.12, { pied: true }); for (const k of ['pistolet', 'revolver', 'pm', 'pompe', 'precision', 'batte']) S.donne(k); S.donne('grenade', { munitions: 4 }); S.donne('assaut', { munitions: 120, prend: true }); S.sac.trousses = 2; j.save.money = 4200; __game.avance(1.2); return [S.courante, S.image, !!S.arsenal, S.vue && S.vue.cle]"},
+ {"avance": 0.3, "photo": "arme_repos"},
+ {"nom": "vise", "js": "__game.En.appuie('viser', true); __game.avance(0.8); return __game.jeu.armes.visee.k"},
+ {"avance": 0.1, "photo": "arme_vise"},
+ {"nom": "tire", "js": "__game.En.appuie('tirer', true); __game.avance(0.35); __game.En.appuie('tirer', false); return [__game.jeu.armes.etat.chargeur, __game.jeu.armes.stats.tirs]"},
+ {"js": "__game.jeu.armes.affichage.touche(false, false)", "avance": 0.02, "photo": "arme_tir"},
+ {"nom": "roue", "js": "__game.En.appuie('viser', false); __game.action('roue', true); return !!__game.jeu.armes.roue", "attend": 300, "photo": "arme_roue"},
+ {"nom": "roue fermee", "js": "__game.action('roue', false); return __game.jeu.armes.courante"},
+ {"nom": "boutique", "js": "window.__b = __game.jeu.armes.boutique.ouvre({ titre: 'Quincaillerie Grenaille', sous: 'Neuf rue du Griffon' }); return !!window.__b", "attend": 300, "photo": "arme_boutique"},
+ {"nom": "etabli", "js": "window.__b.ferme(); window.__b = __game.jeu.armes.boutique.etabli('assaut'); return !!window.__b", "attend": 300, "photo": "arme_etabli"},
+ {"nom": "lunette", "js": "window.__b.ferme(); __game.jeu.armes.prend('precision'); __game.avance(1); __game.En.appuie('viser', true); __game.avance(1); return __game.jeu.armes.visee.lunette"},
+ {"avance": 0.1, "photo": "arme_lunette"},
+ {"nom": "ennemis", "js": "__game.En.appuie('viser', false); const S = __game.jeu.armes; S.prend('pistolet'); const a = __game.jeu.acteurs.cree({ x: 276, z: -484, cap: 0, camp: 'clan', arme: 'pm', avatar: 'homme' }); S.combat.engage(a, __game.jeu.J.entite); __game.jeu.J.entite.invincible = true; __game.avance(3); return [S.combat.l.length, a.x, a.z]"},
+ {"avance": 0.2, "photo": "arme_ennemi"}
+]

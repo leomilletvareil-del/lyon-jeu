@@ -1,0 +1,161 @@
+@ h03 « Cinq minutes » — Vendredi 6 novembre, 22 h 50. On joue Zef. Deux conversations à la fois : Durance à droite, Fine au haut-parleur.
+
+== cabine | Place Bellevue. Zef monte dans Gisèle. Il fait noir. Il n'est pas seul.
+1 durance (dans le noir) : Elle ferme toujours pas, ta porte.
+2 zef (hurle) : AH !
+3 zef : …Durance. Bonsoir. T'es belle.
+4 durance : Je suis dans le noir.
+5 zef : Justement, ça te… Non. Ça va, toi ?
+6 durance : Neuf mille.
+7 zef : Moi aussi, ça me fait plaisir de te voir.
+8 durance : Neuf mille euros. Et une coque.
+9 zef : Y prenait déjà l'eau, ton bateau.
+10 durance : Depuis que tu l'avais percé.
+11 zef : …Et la famille ?
+12 durance : J'ai mis une caisse derrière. Perrache, vingt-trois heures douze, le train de la marée. Tu livres, je te raye mille.
+13 zef : Y a quoi, dedans ?
+14 durance : Rien.
+15 zef (la caisse bouge) : Elle a bougé.
+16 durance : C'est du rien vivant.
+
+== fine_un [tel:fine] | Fine appelle, à voix très basse.
+17 fine (un souffle) : Monsieur Passot.
+18 zef : Frangine ! J'arrivais, là, je suis presque…
+19 fine : Ils sont revenus.
+20 zef : Qui ça ?
+21 fine : Je n'ai pas demandé. Je suis dans un piano.
+22 zef : Vous jouez du piano ?
+23 fine : Dans. Un. Piano.
+24 zef : Bougez pas. Cinq minutes.
+25 fine : C'est une durée ou une prière ?
+
+== recent | Il pose le téléphone sur le tableau de bord, sans raccrocher.
+26 durance : C'est qui ?
+27 zef : Ma sœur.
+28 durance : T'as pas de sœur.
+29 zef : C'est récent.
+
+== scooters | Trois phares blancs dans le rétroviseur.
+30 durance (dans le rétroviseur) : Trois. Blancs. Doudounes sans manches.
+31 zef : C'est pour toi ou c'est pour moi ?
+32 durance : C'est pour la caisse. Zef, y a un virage.
+33 zef : Je l'ai vu, le virage.
+34 durance : C'est pas un virage, c'est un escalier !
+35 zef (il sourit, c'est plus fort que lui) : Un escalier, c'est une route qui hésite.
+
+== triple_un [route] | Dans la descente. Les trois parlent en même temps, ou presque.
+36 durance : Et elle fait quoi, dans la vie, ta sœur ?
+37 fine (haut-parleur, un souffle) : J'accorde des pianos.
+38 durance (sursaute) : Elle est là ?
+39 zef : Elle est sur le haut-parleur.
+40 fine : Qui est cette dame ?
+41 zef : Une amie.
+42 durance : Une créancière.
+43 fine : Combien vous doit-il ?
+44 durance : Neuf mille. Et une coque.
+45 fine : Monsieur Passot, vous êtes mon seul contact et vous êtes insolvable.
+46 zef : On peut en parler après le… TENEZ-VOUS !
+47 fine (un choc mat) : Je viens de me cogner. C'était un sol.
+48 durance (malgré elle) : Elle est drôle.
+49 zef : Je crois pas qu'elle fasse exprès.
+
+== triple_deux [route] | Sur les quais, pied au plancher.
+50 fine : Ils ouvrent les couvercles. Un par un. Il en reste cinq avant moi.
+51 zef : Vous êtes dans lequel ?
+52 fine : Le droit, au fond. Je doute que cela vous aide.
+53 durance (vers le téléphone) : Respirez pas.
+54 fine : Je n'y avais pas songé, madame. Merci.
+55 zef : Vous voyez, tout le monde vous aide !
+56 fine : Il en reste quatre.
+57 durance : Et tu la connais depuis quand ?
+58 zef : Ce matin. Mais j'ai l'impression que ça fait plus longtemps.
+59 fine : Moi aussi. Hélas.
+
+== chrono [variantes] | Durance regarde l'heure à la place de Zef.
+60 durance : Quatre minutes.
+61 durance : C'est pas une opinion, Zef, c'est un horaire.
+62 durance : Le train, lui, il dit pas « cinq minutes ».
+63 durance : Une minute. Fais-moi honte plus vite.
+
+== scooter_tombe [variantes] | Un scooter blanc part dans le décor.
+64 durance : Un de moins. Y va laisser un avis.
+65 zef : Désolé ! Bon rétablissement !
+66 durance : Celui-là, y va devoir accueillir sa douleur.
+
+== marche [variantes] | Gisèle prend un escalier.
+67 zef : Elle adore ça !
+68 durance : Mes dents, Zef !
+69 zef : C'est écrit nulle part que c'est interdit !
+70 durance : C'est écrit. En bas. Sur le panneau.
+
+== livraison | Place Carnot, contre la gare de Perrache. Un homme en blouse attend avec un diable. Durance fait sauter le couvercle.
+71 durance : Vas-y. Regarde.
+72 zef (se penche) : C'est… des spaghettis ?
+73 durance : Des civelles. Des bébés anguilles. Soixante mille euros.
+74 zef : Y a des gens qui mangent ça ?
+75 durance : Y mangent pas l'anguille. Y mangent le prix.
+76 durance (referme) : Tu me dois plus que huit mille.
+77 zef : On avait dit…
+78 durance : Huit mille, et une coque.
+79 durance (descend, se penche à la vitre) : Tu conduis toujours pareil.
+80 zef : C'est bien ?
+81 durance : C'est pareil.
+
+== fine_deux [tel:fine] | Fine, encore plus bas.
+82 fine : Ils en sont au voisin.
+83 zef : J'arrive !
+84 fine : Vous l'avez dit il y a onze minutes.
+85 zef : Ben oui. Cinq minutes.
+
+== fine_trois [route] | Il retraverse la Saône. Le téléphone est toujours allumé sur le tableau de bord.
+86 fine : L'un d'eux éternue.
+87 fine : C'est le feutre. Les marteaux sont en feutre.
+88 fine (après un silence) : Ils s'en vont.
+89 zef : Vous avez gagné !
+90 fine : J'ai gagné contre un allergique. Conduisez.
+
+== tabouret | Rue Saint-Georges. Fine, au bord du trottoir, assise sur un tabouret de piano, sa mallette sur les genoux.
+91 zef (la vitre coincée à moitié) : Ça va ?
+92 fine (montre son poignet) : Vous aviez dit cinq minutes.
+93 zef : Ouais.
+94 fine : Il s'en est écoulé vingt-sept.
+95 zef : À Lyon, cinq minutes, c'est une politesse.
+96 fine (monte, garde le tabouret sur ses genoux) : Où allons-nous ?
+97 zef : Chez ma mère, y a un canapé.
+98 fine : Non.
+99 zef : Chez la vôtre ?
+100 fine : Non plus.
+101 zef : …Y a Gisèle.
+102 fine : Qui est Gisèle ?
+103 zef (tapote le tableau de bord) : Dis bonjour, Gisèle.
+
+== nuit | Gisèle, garée face à la Saône. Chacun son bout de banquette, le tabouret entre eux deux. Les reflets sur le plafond.
+104 fine : Elle ferme mal, votre porte.
+105 zef : On me l'a dit.
+106 zef (après un silence) : Vous saviez ?
+107 fine : Quoi donc ?
+108 zef : Pour lui. Pour nous.
+109 fine (elle ment, un quart de ton trop haut) : Non.
+110 zef (il ment aussi, il regarde dehors) : Moi non plus.
+111 fine : Bonne nuit, monsieur Passot.
+112 zef : Zef.
+113 fine : Bonne nuit, Joseph.
+
+== echec_train [variantes] | Un coup de sifflet. Le train s'en va.
+114 durance : Y en a un autre.
+115 zef : Quand ?
+116 durance : Lundi. Lundi, ce seront des anguilles.
+
+== echec_caisse [variantes] | La caisse s'est ouverte. Il y a des civelles dans la boîte à gants.
+117 durance (très calme) : Soixante-neuf mille, Zef. On arrondit.
+118 zef : Elles vont où ? Elles vont OÙ ?
+119 durance : Vers la mer. Elles ont le sens de l'orientation, elles.
+
+== echec_fine [variantes] | Le haut-parleur : un couvercle qui se soulève, une lumière.
+120 fine (très digne) : Bonsoir, messieurs. Le la est à refaire.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+121 basile : Soixante mille euros de petits serpents, livrés à l'heure. Une sœur, livrée en retard.
+
+== apres_durance [sms:durance] | Un message de Durance, deux heures du matin.
+122 durance : 8 000. Dors bien.

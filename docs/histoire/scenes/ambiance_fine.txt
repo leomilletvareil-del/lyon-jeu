@@ -1,0 +1,117 @@
+@ ambiance_fine — Fine, seule. Elle pense tout haut, une phrase à la fois, et la phrase est finie.
+
+== seul [variantes] | Elle marche, elle écoute.
+1 fine : Mille deux cent quatre. J'aurais dû m'arrêter à mille.
+2 fine : Un frère. C'est un drôle d'intervalle.
+3 fine : Il me faut des cordes, du feutre, et une explication.
+4 fine : Cette porte ment. Les charnières sont neuves, le bois est vieux.
+5 fine : On m'a dit « tu ». Je n'ai pas protesté. C'est inquiétant.
+6 fine : Deux heures sans mentir. Un record.
+7 fine : Elle fait des quenelles sans colère. Je ne comprends pas cette femme.
+8 fine : Quelqu'un siffle, trois rues plus loin. Ce n'est plus lui. Ce ne sera plus jamais lui.
+
+== fourviere [variantes] | La basilique, au loin ou au-dessus.
+9 fine : Les cloches de Fourvière sont en fa. Presque.
+10 fine : Je la voyais de ma chambre. Je croyais que tout le monde l'avait de face.
+11 fine : D'ici, on dirait qu'elle garde quelque chose. Nous, sans doute.
+12 fine : Il disait : « Regarde en face, Jo, c'est joli aussi. » Je n'ai jamais demandé pourquoi.
+13 fine : Elle a l'air d'attendre une réponse.
+
+== pluie [variantes] | Il pleut.
+14 fine : La pluie sur l'ardoise. Un la qui hésite.
+15 fine : J'ai un parapluie. C'est une philosophie.
+16 fine : Il pleuvait. Le reste est une question de point de vue.
+17 fine : Les gouttières de cette rue ne sont pas d'accord entre elles.
+
+== nuit [variantes] | Tard.
+18 fine : La nuit, on entend mieux ce que les gens ne disent pas.
+19 fine : Un métro, deux chats, une dispute au quatrième. La ville est en ordre.
+20 fine : Je devrais dormir. Je devrais beaucoup de choses.
+21 fine : À vingt-deux heures quarante-cinq, le noir. Il aura entendu les cloches.
+
+== matin [variantes] | Tôt.
+22 fine : Six rideaux de fer. Un seul est graissé.
+23 fine : Le jour se lève en si bémol. Je n'y peux rien.
+24 fine : Il fait un temps de lettre qu'on n'enverra pas.
+
+== coin_pentes [variantes] | Chez Zef.
+25 fine : Ils se disent bonjour d'un trottoir à l'autre. Avec les prénoms. Quelle indiscrétion.
+26 fine : C'est donc là qu'il était, le lundi.
+27 fine : Le bistanclaque, au troisième. Quatre temps. Comme un cœur très têtu.
+
+== coin_vieux [variantes] | Chez elle.
+28 fine : Quarante-deux pas jusqu'au puits. Trente-neuf quand j'ai peur.
+29 fine : Cette cour garde la fraîcheur et les secrets. Elle ne trie pas.
+30 fine : Un touriste photographie ma porte. Elle déteste ça.
+
+== coin_presquile [variantes] | Presqu'île.
+31 fine : Trop d'échos. Les façades se répètent.
+32 fine : L'Opéra répète le deuxième acte. La contrebasse s'ennuie.
+33 fine : Entre deux eaux. Je n'aime pas cette expression, elle est exacte.
+
+== choc [variantes] | Elle vient de heurter quelque chose.
+34 fine : C'était un sol dièse. Et un pare-chocs.
+35 fine : J'ai signalé ma présence.
+36 fine : Je conduis comme j'accorde. Jusqu'à ce que ça cède.
+37 fine : Il était dans le mauvais ton.
+38 fine : Pardon. Ou pas.
+39 fine : Je n'ai pas vu ce mur. Je l'ai entendu trop tard.
+
+== blesse [variantes] | Elle est touchée.
+40 fine : Ah. C'est désagréable.
+41 fine : Mes mains. Pas les mains.
+42 fine : Je saigne sur un manteau de bonne qualité.
+43 fine : Restez calme, Joséphine. Calme.
+44 fine : C'est… extrêmement regrettable.
+45 fine : Une côte. La sixième. Elle sonne creux.
+
+== vole [variantes] | Elle prend un véhicule qui n'est pas à elle.
+46 fine : Je vous l'emprunte. Le verbe est faible, je sais.
+47 fine : Descendez, je vous prie. Merci. C'est très aimable.
+48 fine : Le moteur a deux cylindres fatigués. Je les ménagerai.
+49 fine : N'y voyez rien de personnel.
+50 fine : Votre radio est mal réglée. Je m'en occupe.
+
+== explosion [variantes] | Quelque chose a sauté, tout près.
+51 fine : Ré grave. Suivi de verre.
+52 fine : J'entends un sifflement. C'est moi, ou c'est le monde ?
+53 fine : C'était inutile, et très mal accordé.
+54 fine : Personne n'a crié. C'est pire.
+
+== vitesse [variantes] | Très vite, depuis un moment.
+55 fine : Cent dix. Le moteur est en mi. Restons en mi.
+56 fine : Je n'aime pas cela. Je n'aime pas que j'aime cela.
+57 fine : Zef dirait quelque chose de stupide. Il aurait raison.
+58 fine : Le vent est faux.
+
+== attente [variantes] | Elle ne bouge plus depuis longtemps.
+59 fine : J'écoute. Ce n'est pas la même chose que ne rien faire.
+60 fine : Une fontaine, un réfrigérateur, quelqu'un qui pleure doucement. Deuxième étage.
+61 fine : Je peux attendre très longtemps. J'ai appris au piano.
+62 fine : On me regarde. À gauche. Il respire par la bouche.
+
+== vu [variantes] | Elle repère l'ennemi.
+63 fine : Deux derrière la porte. Un troisième qui se croit discret.
+64 fine : À gauche. Il a mal au genou.
+65 fine : Ils sont là. Ils respirent faux.
+
+== recharge [variantes] | Elle recharge.
+66 fine : Un instant.
+67 fine : Je recharge. Ne m'attendez pas.
+68 fine : Il me reste… rien.
+
+== flanc [variantes] | Elle contourne.
+69 fine : Je fais le tour. Faites du bruit.
+70 fine : Par la cour. J'entends un courant d'air.
+
+== perdu [variantes] | Elle ne les entend plus.
+71 fine : Silence. Je n'aime pas ce silence.
+
+== repli [variantes] | Elle recule.
+72 fine : Partons. Avec tout ce que nous avons encore.
+
+== esquive [variantes] | On lui lance quelque chose.
+73 fine : Cela roule. Cela roule vers nous !
+
+== grenade [variantes] | Elle lance.
+74 fine : Bouchez-vous les oreilles.

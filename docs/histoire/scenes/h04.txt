@@ -1,0 +1,107 @@
+@ h04 « L'accordeuse » — Dimanche 8 novembre, 15 h, soleil froid. On joue Fine. Hôtel Aubépin, 4, place d'Ainay.
+
+== arrivee | Une porte cochère. Edmond ouvre avant qu'elle ne sonne.
+1 edmond : Quinze heures. Vous êtes exacte.
+2 fine : C'est mon métier.
+3 edmond : C'était aussi celui de votre père. À un quart d'heure près.
+4 edmond (s'efface) : Madame vous prierait de vous essuyer les pieds. Et de ne rien entendre.
+
+== salon | Le grand salon du premier. Vingt invités, des tasses, un grand queue noir. Hortense Aubépin dans un fauteuil droit, un appareil à chaque oreille.
+5 hortense (tend une main de porcelaine) : La petite Passot. Approchez, mon petit. Vous avez ses oreilles.
+6 fine : On me l'a déjà dit, madame.
+7 hortense : Mon mari jouait tous les soirs. Il est mort il y a neuf ans. On ne l'a pas accordé depuis.
+8 fine : Par fidélité ?
+9 hortense : Par économie.
+10 hortense : Il jouait faux, mon petit, mais il jouait. Rendez-moi ça juste. Et doucement : je reçois.
+
+== supplique | Un monsieur en costume fatigué s'est approché du fauteuil. Fine a la tête dans le piano. Elle entend.
+11 passant~Un monsieur (chapeau à la main) : Madame, quinze jours. Je vous en supplie. La maison est dans la famille depuis…
+12 hortense (très aimable) : Vous criez, mon petit.
+13 passant~Un monsieur : Je ne crie pas, madame, je vous demande seulement…
+14 hortense (porte la main à son oreille droite, puis à la gauche) : Excusez-moi. Je vous éteins.
+15 passant~Un monsieur (il continue ; elle lui sourit ; elle n'entend plus rien) : …Madame ?
+
+== invites [fond] | Les invités, une tasse à la main, pendant que Fine travaille. Ils parlent d'argent sans jamais dire le mot.
+16 passante~Une invitée : Ils ont tout revendu. Même le caveau.
+17 passant~Un invité : Avec vue ?
+18 passante~Une invitée : Traversant.
+19 passant~Un invité : On ne trouve plus de personnel. Le dernier m'a demandé un contrat.
+20 passante~Une autre invitée : Leur fille habite dans les pentes. Oui. Exprès.
+21 passant~Un invité : Nous avons gardé la façade. Derrière, c'est un dentiste.
+22 passante~Une invitée : Il est artiste. Enfin, il ne fait rien, mais avec les mains.
+23 passant~Un autre invité : On ne dit pas « riche ». On dit « installé ».
+24 passante~Une autre invitée : Elle a repris un éclair. Je ne juge pas, je compte.
+25 passant~Un invité : Les Passot ? Le père portait des plis. Très discret. Trop, à la fin.
+
+== silence [variantes] | Le piano s'est tu trop longtemps. On commence à écouter.
+26 passante~Une invitée : Elle s'est arrêtée, non ?
+27 hortense (de loin) : Mademoiselle s'est-elle endormie ?
+28 passant~Un invité : C'est fini ? Ah non. C'est un soupir.
+29 passante~Une autre invitée : J'entends l'horloge. C'est très déplaisant.
+
+== travail [variantes] | Elle reprend sa place, frappe une note, tend une corde.
+30 fine : Là. Un la qui tient debout.
+31 fine : Cette octave a vu des choses.
+32 fine : Quelqu'un a pleuré dans ces aigus.
+33 fine : Encore un quart de tour. Ne casse pas.
+
+== rencontre [variantes] | Quelqu'un la croise dans le couloir.
+34 fine : Je cherche les lavabos.
+35 fine : On m'a demandé du feutre.
+36 fine : Je suivais un courant d'air. Il est faux.
+
+== bureau | Le cabinet de feu Monsieur. Un secrétaire fermé à clé.
+37 fine (à genoux devant la serrure) : Bonjour, vous.
+
+== registre | Le registre des coffres. Elle le photographie, puis elle lit.
+38 fine (lit) : « Soixante-neuf. M. L. P. Payé d'avance jusqu'en 2030. »
+39 fine : Il payait d'avance. Lui.
+
+== cloison | Derrière la cloison, Hortense et Edmond. Fine, l'oreille contre le noyer.
+40 hortense : Montrez-la-moi encore.
+41 edmond : La photographie est arrivée sans lettre, Madame.
+42 hortense : Un bleu de travail. En haut des marches. C'est presque une signature.
+43 edmond : Madame croirait la Mutuelle ?
+44 hortense : Je crois ce qu'on m'envoie, Edmond. C'est pourquoi je demande toujours qui a payé le timbre.
+45 edmond : Il n'y avait pas de timbre, Madame.
+46 hortense (un temps) : Voilà qui m'ennuie plus que tout le reste.
+
+== foulques | Foulques Aubépin, vingt-huit ans, une coupe à la main, lui barre le couloir.
+47 foulques : Hey. C'est toi, le piano ?
+48 fine : C'est moi, l'accordeuse.
+49 foulques : Écoute, je monte un truc. Un écosystème, autour du patrimoine. Il me faut un profil… artisanal.
+50 fine : Voyez un ébéniste.
+51 foulques : T'as de l'humour. C'est rare, chez les…
+52 valfleury (surgit, une assiette à la main) : Foulques, mon ami. Votre grand-mère vous cherche. Elle ne sait plus où elle vous a éteint.
+53 foulques : Ah. OK. On se capte.
+54 valfleury (il attend qu'il soit loin, tend l'assiette) : Goûtez. C'est moi qui l'ai fait.
+55 valfleury : Vous regardiez la porte du cabinet. C'est du noyer. D'habitude, on ne la remarque pas.
+56 fine : J'aime les portes.
+57 valfleury (il fredonne trois mesures, et c'est juste) : Lui aussi.
+
+== sortie | La porte cochère. Edmond lui tend son manteau, puis une enveloppe.
+58 edmond : Votre la était excellent. Vos pas aussi.
+59 fine (immobile) : Mes pas ?
+60 edmond : Du piano au cabinet, onze. Au retour, neuf. Mademoiselle était pressée de revenir.
+61 edmond : Madame vous fait dire ceci. Ce que votre père a caché, d'autres le cherchent sans frapper.
+62 fine : Et elle ?
+63 edmond : Madame frappe toujours.
+64 edmond (l'enveloppe) : Voici pour l'accord. Et une seconde, pour l'autre.
+
+== echec_silence [variantes] | Le salon s'est tu. Vingt visages tournés vers le couloir.
+65 hortense : Edmond. On n'entend plus le piano. On entend le parquet.
+66 edmond : Mademoiselle se serait égarée ? C'est une grande maison. On y reste parfois.
+
+== echec_bureau [variantes] | La porte du cabinet s'ouvre.
+67 edmond : Il manquerait une corde, mademoiselle ? Dans le secrétaire ?
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+68 basile : Un piano juste. Un registre lu. Onze pas aller, neuf pas retour.
+
+== apres_zef [tel:zef] | Zef appelle, le soir.
+69 zef : Alors ? C'était comment, chez les riches ?
+70 fine : On dit « installés ».
+71 zef : Y avait à manger ?
+72 fine : Il y avait un coffre. Le soixante-neuf. Au nom de votre père.
+73 zef : Du nôtre.
+74 fine (un silence) : …Du nôtre.

@@ -1,0 +1,40 @@
+@ ambiance_ravaleurs — Les façadiers. Ils parlent peu. Ils sont pendus là-haut depuis des semaines et ne repeignent rien.
+
+== vu [variantes] | Ils repèrent quelqu'un.
+1 ravaleur : En bas.
+2 ravaleur : C'est lui.
+3 ravaleur : Corde.
+4 ravaleur : On descend.
+
+== recharge [variantes] | Il recharge.
+5 ravaleur : Vide.
+6 ravaleur : Couvre.
+
+== flanc [variantes] | Ils contournent.
+7 ravaleur : Par le toit.
+8 ravaleur : Deuxième corde.
+
+== mort [variantes] | L'un d'eux est tombé.
+9 ravaleur : Un de moins.
+10 ravaleur : Décroche-le.
+
+== perdu [variantes] | Ils l'ont perdu.
+11 ravaleur : Plus de visuel.
+12 ravaleur : Il est dans les murs.
+
+== repli [variantes] | Ils reculent.
+13 ravaleur : On remonte.
+
+== menace [variantes] | On les interpelle depuis le trottoir.
+14 ravaleur : Peinture fraîche.
+15 ravaleur : On finit bientôt.
+16 ravaleur : Restez pas dessous.
+17 ravaleur : C'est pour la façade.
+
+== garde [variantes] | Deux façadiers, suspendus au troisième étage.
+18 ravaleur : Il est rentré ?
+19 ravaleur : Il est rentré.
+20 ravaleur : Ça sèche.
+21 ravaleur : Qu'est-ce qui sèche ?
+22 ravaleur : Rien.
+23 ravaleur : Il a dit : on regarde. Alors on regarde.

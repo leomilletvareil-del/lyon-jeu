@@ -1,0 +1,124 @@
+@ h02 « L'oreille » — Vendredi 6 novembre, 18 h 30. La pluie s'arrête, la nuit tombe. On joue Fine.
+
+== pont | Le pont Bonaparte. Fine marche, la boîte sous le bras. Elle ralentit. Derrière elle, des pas.
+1 fine (pour elle) : Trois.
+2 fine : Un qui boite. Un qui se presse. Un qui… siffle.
+
+== arrache | L'entrée de Saint-Jean. Un jeune homme surgit, attrape la boîte à deux mains.
+3 basile (haletant, poli) : Pardon ! Excusez-moi ! Je prends ça ! Merci !
+4 fine : Ce n'est pas à vous !
+5 basile (déjà loin) : Justement !
+
+== course [route] | Il court dans la foule en s'excusant auprès de tout le monde.
+6 basile : Pardon ! Désolé ! Chaud devant !
+7 passante~Une cliente en terrasse : Dites donc !
+8 basile : C'est pour la bonne cause !
+9 fine (hors d'haleine, vexée) : Il me vole, et il s'excuse.
+10 basile (heurte un chevalet) : Oh, c'est joli ! Pardon !
+
+== trois_portes | Rue Saint-Jean. Trois portes d'allée côte à côte. Personne.
+11 fine (immobile, les yeux fermés) : Trois portes. Une seule respire.
+
+== mauvaise_porte [variantes] | Elle a collé l'oreille à la mauvaise porte.
+12 fine : Non. Celle-ci ronfle.
+13 fine : Un couple. Ils se disputent en fa dièse.
+14 fine : De la soupe.
+15 fine : Rien. Un rien un peu trop appliqué, mais rien.
+
+== bonne_porte | La bonne porte. Derrière, un petit sifflement qu'on retient.
+16 fine (tout bas) : Mi bémol. Vous devriez voir quelqu'un.
+17 basile (derrière le bois, un cri minuscule) : Oh non.
+
+== traboule [route] | La longue traboule, puis la rue du Bœuf. Il perd du souffle à chaque marche.
+18 basile : Vous courez… vachement… bien !
+19 fine : Vous respirez très mal !
+20 basile : C'est… l'humidité !
+
+== cour | Une cour en cul-de-sac, une galerie, un puits. Basile est tombé. Son inhalateur a roulé. Fine a posé le pied dessus.
+21 basile (plus d'air) : C'est… à moi… ça…
+22 fine : Et ceci est à moi.
+23 basile (pousse la boîte vers elle) : Voilà… voilà… Pardon…
+
+== cour_rend | Elle ramasse l'inhalateur et le lui tend.
+24 fine : Deux bouffées. Comptez jusqu'à dix.
+25 basile (il revit) : …Neuf. Dix. Merci.
+26 basile : Vous êtes vachement bien, comme victime.
+
+== cour_laisse | Elle retire son pied et s'en va avec la boîte.
+27 fine : Cherchez-le. Moi, je rentre.
+28 basile (à quatre pattes) : C'est normal… c'est juste… bonne soirée, madame…
+
+== cour_frappe | Un seul coup, net, au bon endroit.
+29 basile (par terre) : Aïe.
+30 basile : C'est mérité. Je le note.
+31 fine : Notez aussi que je recommencerais.
+
+== aveux | Il s'est adossé au puits. Il parle vite, il a honte.
+32 fine : Qui vous envoie ?
+33 basile : C'est voté. Moi, j'étais contre. Mais je suis secrétaire de séance, je peux pas lever la main, je tiens le stylo.
+34 basile : La Mutuelle veut les boîtes. Tout le monde veut les boîtes. Chez vous, y y sont déjà.
+35 fine : Qui ?
+36 basile : Les gants. Des gens en gants. Je devais passer après eux. Y a un ordre, quand même.
+
+== atelier | Rue Saint-Georges. La porte de l'atelier est entrouverte. Dedans, quelqu'un joue du piano. Juste, et mal.
+37 fine (un souffle) : Un accord parfait. Par quelqu'un qui n'y croit pas.
+
+== gants [fond] | Trois hommes en gants fouillent l'atelier. Neuf pianos. Ils se parlent à voix basse.
+38 portegant : T'as regardé dans celui-là ?
+39 portegant : C'est un piano.
+40 portegant : Ben oui, mais dedans ?
+41 portegant : Dedans, c'est encore du piano.
+42 portegant : Pourquoi elles sont toutes arrêtées, les pendules ?
+43 portegant : Touche pas. Il a dit : pas de désordre.
+44 portegant : On en a cassé un, quand même.
+45 portegant : Il était déjà triste.
+
+== assomme [variantes] | Un couvercle de piano se referme. Un homme s'assoit par terre.
+46 fine : Fa majeur.
+47 fine : Ne vous levez pas.
+48 fine : Pardon. C'est l'instrument.
+
+== repere [variantes] | Un des hommes l'a vue.
+49 portegant : Là ! La demoiselle !
+50 portegant : Mademoiselle, on allait partir !
+
+== carnet | Au fond, dans le tabouret à couvercle : le diapason, le carnet.
+51 fine : Le la. Et les mensonges.
+52 fine : Le reste, c'est du bois.
+
+== edmond | Edmond, assis à la Comtesse, le plus vieux des pianos. Il ne se retourne pas.
+53 edmond : Le si bémol grince. J'en suis navré.
+54 fine : C'est vous qui l'avez cassé.
+55 edmond : Mes hommes ont cherché avec plus de soin que de goût.
+56 edmond (se lève, pose une carte sur le clavier) : Madame Aubépin reçoit dimanche. Son grand queue souffre. Il serait heureux que vous vinssiez.
+57 fine : Et si je ne viens pas ?
+58 edmond (remet ses gants, doigt par doigt) : Nous repasserions. Il vous reste huit pianos.
+
+== appel [tel:zef] | Seule, dans l'atelier retourné. Elle compose un numéro. De tête. Elle hésite avant la dernière touche.
+59 zef (un moteur, une radio) : Ouais ?
+60 fine : C'est…
+61 zef : C'est qui ?
+62 fine (avec un effort) : Votre demie.
+63 zef : Ma demie quoi ?
+64 fine : Sœur, monsieur Passot.
+65 zef (radieux) : Frangine !
+66 fine : Non.
+67 zef : Attendez. Comment vous avez eu mon numéro ?
+68 fine : Dans l'annuaire.
+69 zef : Y a plus d'annuaire.
+70 fine (trop vite) : Passons. Il me faudrait une voiture.
+71 zef : J'arrive. Cinq minutes.
+
+== echec_seme [variantes] | Basile a disparu avec la boîte.
+72 basile (de très loin) : Pardon ! Désolé ! Bonne soirée !
+73 fine : Volée par un asthmatique. Je ne le raconterai pas.
+
+== echec_repere [variantes] | Trois hommes autour d'elle. Edmond referme le clavier.
+74 edmond : Vous tombâtes mal, mademoiselle.
+75 edmond : Il eût été plus simple que vous sonnassiez.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+76 basile : Une boîte volée, une boîte rendue, un piano blessé. Le secrétaire de séance présente ses excuses.
+
+== apres_basile [sms:basile] | Plus tard, d'un numéro inconnu, si elle lui a rendu l'inhalateur.
+77 basile : C'est Basile. Le vol de tout à l'heure. Merci encore.

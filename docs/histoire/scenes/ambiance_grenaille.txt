@@ -1,0 +1,18 @@
+@ ambiance_grenaille — La Mère Grenaille au combat, dans sa cuisine.
+
+== vu [variantes] | Elle les voit.
+1 grenaille : Y en a un près des casseroles !
+2 grenaille : Hé ! On s'essuie les pieds !
+
+== recharge [variantes] | Elle recharge.
+3 grenaille : Je remets une tournée !
+4 grenaille : Patience ! Ça vient !
+
+== flanc [variantes] | Elle contourne.
+5 grenaille : Je passe par l'arrière-cuisine !
+
+== perdu [variantes] | Elle ne les voit plus.
+6 grenaille : Il est où, le petit monsieur ?
+
+== repli [variantes] | Elle recule.
+7 grenaille : Je recule pas, je prends de l'élan !

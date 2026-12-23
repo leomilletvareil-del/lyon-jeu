@@ -1,0 +1,87 @@
+# Équipe ARMES : armes, tirs, effets de combat, intelligence des ennemis
+
+Tout est dans `src/armes/`, monté par `src/jeu/systemes.js`. L'objet est `jeu.armes` (= `jeu.systemes.get('armes')`). Noms, formes et chiffres sont inventés ; ce sont des réglages de jeu.
+
+## Les armes (clés)
+`poing` · pistolets : `pistolet` (Traboule 9), `gros_pistolet` (Gros Caillou), `revolver` (Le Soyeux), `impulsion` (Lumignon) · `pm` (Bistanclaque) · `pompe` (Le Bouchon) · fusils : `assaut` (Canut), `carabine` (Brotteaux) · `precision` (Belvédère) · lourdes : `mitrailleuse` (Mâchefer), `lance_grenades` (Cochonnet), `lance_roquettes` (La Ficelle) · mêlée : `couteau`, `batte`, `cle`, `matraque`, `pied_de_biche`, `bouteille` · à lancer : `grenade` (Gratton), `fumigene` (Brouillard), `cocktail` (Vin chaud), `bombe` (Praline). Les noms courants (`fusil_a_pompe`, `taser`, `molotov`…) sont acceptés : table `ALIAS` du catalogue.
+Accessoires : `point_rouge`, `lunette`, `silencieux`, `chargeur_long`, `lampe`, `laser`. Finitions : `sable`, `olive`, `ardoise`, `brique`, `soie`, `nuit`, `or`.
+
+## Pour les autres équipes
+```js
+const A = jeu.armes;
+A.donne('pistolet', { munitions: 45, accessoires: ['silencieux'], teinte: 'soie', prend: true });   // mission, boutique, cadeau
+A.possede(cle); A.retire(cle); A.munitions('fusil' | cle, n); A.prend(cle); A.courante; A.range(true|false);   // range : sans la perdre (cinématique, intérieur)
+A.armeVisible();                                                  // témoins (loi)
+A.sac.trousses++; A.soigne(); A.lanceVite();                      // trousse de secours (roue), grenade sans ranger l'arme (touche G)
+A.instantane(); A.restaure(o);                                    // points de reprise
+A.tireDe(acteur); A.rechargeDe(acteur); A.meleeDe(acteur, cle);   // appelés par MOUVEMENT
+A.lanceVers('grenade', de, vers, entite);                         // projectile en cloche ; A.projectiles.lance({...}) pour le reste
+A.feu(equipe(cle), origine, direction, cone, { de });             // un coup sans acteur (hélicoptère, tourelle)
+A.feux.flaque(x, y, z, rayon, secondes, de); A.feux.foyer(…);     // feu qui se propage, blesse, s'éteint (pluie, eau)
+A.vitres.touche({ x, y, z, nx, nz, objet?: { L, H, x, y, z } }, force);   // étoile puis effondrement ; force >= 3 : tout de suite
+A.combat.engage(acteur, cible, { sait, poste: { x, z, r }, profil: 'police'|'assaut'|'garde'|'clan' }); A.combat.arrete(acteur);
+A.boutique.ouvre({ titre }); A.boutique.etabli(cle?); A.boutique.coffre(vehicule); A.boutique.epreuves; A.boutique.note(cle, points);
+```
+- Une explosion : `jeu.bus.emet('explosion', { x, y, z, rayon, force, de })`. Souffle, dégâts, vitres, voitures poussées, feu, image, son : tout en découle. Rayon 7 = grenade, 9 = voiture ou roquette.
+- Événements émis : `tir {de, arme, x,y,z, dx,dy,dz, bruit, sourd}` · `recharge {de, arme, duree, vide}` · `arme {cle}` · `lance {de, arme}` · `vitre {x,y,z, L,H, nx,nz}` · `fele {x,y,z}` · `feu {x,y,z, rayon, de}` · `cri {de, texte, quoi, x, z}` · `reddition {qui, a}`.
+- Reçus : `impact` (d'une autre équipe : dessiné), `mort`, `degats`, `arrete` (armes confisquées), `monte`, `touche`.
+- Difficulté : `jeu.reglages.difficulte` = `'doux' | 'normal' | 'dur'` ; aide à la visée : `jeu.reglages.aideVisee` 0..1 (forte au doigt et à la manette, presque nulle à la souris).
+- Pour une arme en main, MOUVEMENT lit `src/armes/prises.js` ; je pose l'arme avec `corps.attache('mainD')` juste après `gens.maj`.
+
+## Fichiers
+| Fichier | Rôle |
+|---|---|
+| `catalogue.js` | **les réglages à toucher en premier** : dégâts, cadence, dispersion, recul, portée, prix, accessoires |
+| `balistique.js`, `matieres.js` | balles (dispersion, chute, traversées, ricochets), matières du décor ; calcul pur |
+| `projectiles.js`, `feu.js`, `vitres.js` | grenades et roquettes, souffle, feu, vitres brisées (éclats animés par la carte graphique) |
+| `combat.js`, `couverts.js` | intelligence : sens, mémoire, abris (murs, voitures, poteaux), jetons de tir, contournement, grenade, moral, reddition |
+| `sac.js`, `visee.js`, `affichage.js`, `boutique.js` | inventaire, visée et recul, viseur et munitions, écrans de vente |
+| `modele.js`, `matiere.js` | modèles et pièces mobiles, seize matières dans un seul programme |
+| `effets/` | choix et doses des effets de LUMIÈRE (`R.particules`, `R.decalques`, `R.eclair`), traits de balles |
+| `son.js` | synthèse provisoire ; se tait dès que `jeu.son.armes` ou `jeu.systemes.get('son').armes` existe |
+
+## Fabriquer les modèles
+Une fonction par arme dans `tools/armes/modeles.py` (Blender sans écran, outils dans `forge.py`).
+```bash
+python3 tools/armes/modeles.py pistolet --brut && python3 tools/armes/vite.py /tmp/a.jpg pistolet    # aperçu en 10 s, sans navigateur
+tools/verrou.sh --fond tools/armes/tout.sh pistolet,revolver                                          # définitif : masque cuit, version de loin, compression, points.js
+python3 tools/armes/silhouettes.py                                                                    # dessins de la roue
+node tools/photo.mjs lab/armes.js pistolet,ratelier_long --t 960x540 --n 3                            # dans le moteur
+node tools/photo.mjs lab/armes_rue.js tir_nuit,fusillade_jour,explosion_3,vitrine_2 --t 960x540       # dans le vrai jeu
+```
+Explosion et flammes : simulation de fluide maison, `tools/armes/simule.py` (long, par `--fond`), puis `planches.py` -> `public/assets/armes/effets.pk`.
+
+## Essais (sans navigateur, moins d'une minute)
+```bash
+node tools/armes/essais/balles.mjs && node tools/armes/essais/projectiles.mjs && node tools/armes/essais/sac.mjs     # calculs purs, 1 s
+node tools/armes/essais/combat.mjs [1..6]              # intelligence dans une rue simulée (partie 2 : quatorze fusillades)
+node tools/armes/essais/jeu.mjs ; node tools/armes/essais/route.mjs       # vrai jeu, vrais corps : tir, clan contre police, voiture, coffre, mort
+node tools/armes/essais/rue.mjs 274 -500 60            # fusillade dans la vraie rue, vue de dessus toutes les 4 s -> shots/armes/film/rue.jpg
+node tools/armes/studio.mjs mains tenue pistolet,pompe # les vraies armes dans les vraies mains (aussi : tir, recharge, premiere, joueur, pas) -> shots/armes/film/
+node tools/armes/studio.mjs vues                       # joue toutes les vues de lab/armes_rue.js avec un moteur d'effets qui vérifie chaque appel ; À LANCER AVANT CHAQUE PHOTO
+```
+`essais/vraijeu.mjs` (vrai jeu sous Node avec les corps de MOUVEMENT), `essais/faux_rendu.mjs` (effets vérifiés et comptés) et `essais/minidom.mjs` (page minuscule) peuvent servir aux autres équipes.
+
+## Sons voulus (équipe SON)
+Règle commune à un coup de feu, quatre couches à mélanger selon la distance : **attaque** (claquement sec, moins de 5 ms, disparaît au-delà de 80 m), **corps** (souffle grave, donne le calibre), **mécanique** (culasse, douille : audible à moins de 15 m, surtout pour le tireur), **queue** (l'écho : court et dense dans une rue étroite, roulement long sur les quais et les places, étouffé dans une traboule, presque rien en intérieur mais une compression brutale). Au loin (plus de 120 m) il ne reste qu'un « poum » sourd en retard (343 m/s) et la queue. Quatre à six variantes par arme, jamais deux fois la même à la suite. Tir du joueur : au centre, un peu plus de grave.
+| Arme | Attaque et corps | Mécanique et particularités |
+|---|---|---|
+| Traboule 9 | claquement clair, court (90 ms), nerveux | glissière fine et sèche ; douille légère qui tinte |
+| Gros Caillou | plus lent, large, on le sent dans la poitrine (160 ms) | glissière lourde, « tchac » grave |
+| Le Soyeux | détonation ronde, belle queue | aucun bruit de culasse ; chien qu'on arme, barillet qui tourne en cliquetant ; recharge : cartouches qui tombent, puis glissent une par une |
+| Lumignon | claquement électrique, grésillement de 0,4 s, puis bourdonnement tant que la cible est au sol | |
+| Bistanclaque | rafale serrée, coups secs et boisés, un métier à tisser : « bistanclaque-pan » au dernier coup | culasse très présente |
+| Le Bouchon | énorme, ouvert, grave (300 ms) ; pluie de plombs sur le décor | pompe en deux temps bien séparés, étui plastique creux qui tombe |
+| Canut | claquement dur, corps moyen, métallique ; en rafale, les queues se mélangent | culasse qui claque derrière chaque coup |
+| Brotteaux | plus noble, plus profond, un seul coup propre | bois et acier, culasse souple |
+| Belvédère | fouet sonore de la balle, puis l'explosion grave, écho de colline à colline (3 s) | verrou en quatre temps : lève, tire, pousse, baisse |
+| Mâchefer | martèlement lent et lourd, boîte de tôle qui vibre | bande qui cliquette, maillons qui tombent |
+| Cochonnet | « tchoup » creux de tube, presque doux | ressort du barillet ; l'obus siffle à peine |
+| La Ficelle | souffle énorme derrière, puis moteur de fusée qui s'éloigne (glissement de hauteur) | |
+| Silencieux | attaque supprimée, « pfft » court et mat, la culasse devient le son principal | inaudible à 25 m |
+| Vide | petit « tic » sec, jamais répété plus de deux fois par seconde | |
+Impacts : pierre et béton (éclat sec, gravier qui retombe) ; enduit (mat, poudreux) ; bois (coup sourd, fibre) ; tôle (résonance courte, différente selon la pièce) ; verrière et vitrine (étoile : craquement ; effondrement : cascade de 1 à 2 s, gros morceaux d'abord, puis grésil au sol) ; terre (étouffé) ; eau (plouf bref, gouttes) ; corps (mat, tissu, discret). Ricochet : miaulement qui descend, 0,4 s. Balle qui passe près : fouet bref (« tchic »), panoramique rapide.
+Explosion : coup de poitrine à 30 Hz, déchirure large, débris qui retombent 2 s, alarmes de voitures, puis 1,5 s d'oreilles qui sifflent si l'on est à moins de 8 m. Feu : ronflement plus craquements, plus ample avec le nombre de foyers. Fumigène : sifflement de gaz de 2 s. Grenade : goupille (deux petits « ting »), rebonds selon la matière.
+
+## Limites
+Voir la fin du journal `docs/journal/armes.md`.

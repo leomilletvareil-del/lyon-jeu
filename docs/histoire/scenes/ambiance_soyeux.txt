@@ -1,0 +1,133 @@
+@ ambiance_soyeux — Les gens de maison des Aubépin. Des gants, des formules, des conditionnels.
+
+== vu [variantes] | Ils repèrent quelqu'un.
+1 portegant : Monsieur n'est pas attendu.
+2 portegant : Le voici. Avec ses chaussures.
+3 portegant : Je crois que nous avons un visiteur.
+4 portegant : Messieurs, à vos gants.
+5 portegant : Là. Sous le porche. Quelle tenue.
+6 portegant : Il serait regrettable que vous restassiez.
+7 portegant : Madame ne reçoit pas le… Tirez.
+8 portegant : Je vous prierais de lever les mains.
+
+== recharge [variantes] | Il recharge.
+9 portegant : Un instant, je vous prie.
+10 portegant : Je me ressers.
+11 portegant : Veuillez patienter.
+12 portegant : Tenez-le occupé, je change de service.
+13 portegant : Plus une balle. C'est très gênant.
+
+== flanc [variantes] | Ils contournent.
+14 portegant : Je passe par l'office.
+15 portegant : L'escalier de service, vite.
+16 portegant : Contournons-le avec tact.
+17 portegant : Par les jardins, messieurs.
+18 portegant : Je me permets d'arriver par la gauche.
+
+== mort [variantes] | L'un d'eux est tombé.
+19 portegant : Ils ont eu Honoré. Il tenait si bien les portes.
+20 portegant : Quelqu'un préviendra sa mère. Par écrit.
+21 portegant : Ne le laissez pas sur les pavés. C'est indécent.
+22 portegant : Il avait vingt ans de maison.
+23 portegant : Mes condoléances. Continuons.
+
+== perdu [variantes] | Ils l'ont perdu.
+24 portegant : Il se sera éclipsé.
+25 portegant : Je ne le vois plus. Et je n'en suis pas fier.
+26 portegant : Il ne peut être qu'à l'entresol.
+27 portegant : Fouillez les tentures.
+28 portegant : Monsieur ? …Non. Une statue.
+29 portegant : Il est parti sans prendre congé.
+
+== repli [variantes] | Ils reculent.
+30 portegant : Retirons-nous. Avec dignité, mais vite.
+31 portegant : Madame désapprouverait. Reculez tout de même.
+32 portegant : Nous étions sur le départ.
+33 portegant : Laissez l'argenterie !
+
+== grenade [variantes] | Il lance.
+34 portegant : Avec les compliments de Madame.
+35 portegant : Un petit présent.
+
+== esquive [variantes] | On leur lance quelque chose.
+36 portegant : Attention à la verrerie !
+37 portegant : À couvert, messieurs. Plus vite que cela.
+
+== rend [variantes] | Il se rend.
+38 portegant : Je ne suis que l'extra !
+39 portegant : Je vous remets mes gants.
+40 portegant : Il me semble que nous pourrions en rester là.
+
+== menace [variantes] | Il s'approche un peu trop.
+41 portegant : Vous seriez aimable de circuler.
+42 portegant : Cette rue est très calme. Aidez-nous à la garder ainsi.
+43 portegant : Vous vous êtes trompé de porte. Cela arrive une fois.
+44 portegant : Ici, on sonne. Puis on repart.
+45 portegant : Vos chaussures font du bruit.
+46 portegant : Avez-vous une lettre ? Une carte ? Un avenir ?
+47 portegant : Madame observe depuis la fenêtre. Souriez en partant.
+
+== garde [variantes] | Deux hommes en gants, devant une porte cochère.
+48 portegant : Elle a renvoyé le potage. Trop bavard.
+49 portegant : J'ai repassé le journal ce matin. Les nouvelles étaient froissées.
+50 portegant : Monsieur Foulques veut une salle de sport. Dans la chapelle.
+51 portegant : On m'a demandé un sourire. J'ai dit que ce n'était pas dans mon contrat.
+52 portegant : Edmond a encore réparé un parapluie cette nuit. C'est son troisième. Ne lui en parlez pas.
+53 portegant : Vingt ans que je tiens cette porte. Elle ne m'a jamais remercié.
+54 portegant : Le dernier qui a élevé la voix ici habite maintenant Grenoble.
+55 portegant : Il est de bon ton de ne rien savoir. J'ignore donc tout.
+56 portegant : On ne dit pas « tuer ». On dit « raccompagner ».
+57 portegant : J'ai trouvé une cuillère dans ma poche. Je l'ai rendue. J'en tremble encore.
+58 portegant : Monsieur Lucien passait toujours à la même heure. À un quart d'heure près.
+59 portegant : Le pain a été livré par la grande porte. On a brûlé le pain.
+60 portegant : Ils appellent ça une trêve. J'appelle ça un entracte.
+61 portegant : Madame s'éteint à vingt-deux heures. Je veux dire : ses appareils.
+62 portegant : La nièce s'est mariée avec un ingénieur. On a dit « tant mieux », très longtemps.
+63 portegant : Mon père était gant. Mon grand-père était gant.
+64 portegant : Ces gens des pentes n'ont pas de rideaux. Pas un seul.
+65 portegant : Je n'ai pas froid. Je désapprouve la température.
+
+== cris [variantes] | Pendant l'affrontement.
+66 portegant : Visez bas, il y a un tapis !
+67 portegant : Quelle vulgarité.
+68 portegant : Nous ne sommes pas du même arrondissement !
+69 portegant : Vous abîmez la façade ! Elle est classée !
+70 portegant : Cessez de bouger, c'est très inconvenant !
+71 portegant : Il a taché mon plastron !
+72 portegant : Je vous ferai envoyer la note !
+73 portegant : On ne court pas dans une cour d'honneur !
+74 portegant : Tenez la porte ! Tenez-la donc !
+75 portegant : Monsieur, vous tirez comme un locataire !
+
+== foulques [variantes] | Quand l'héritier est là.
+76 portegant : Monsieur Foulques dirige l'opération. Restez groupés.
+77 portegant : Il a dit « on y va full power ». Quelqu'un a compris ?
+78 portegant : Protégez Monsieur Foulques. Oui, je sais.
+79 portegant : Monsieur Foulques, l'arme est dans l'autre sens.
+
+== ami [variantes] | Le joueur est bien vu de la maison.
+80 portegant : Monsieur. Mademoiselle. La maison est à vous. Pas l'étage.
+81 portegant : Madame a prononcé votre nom sans soupirer.
+82 portegant : Entrez donc. Je n'ai rien vu, avec beaucoup de respect.
+83 portegant : Je vous ai gardé la place à l'ombre.
+84 portegant : Il reste du pain. Le bon. N'en parlez pas.
+85 portegant : Vos chaussures sont propres. On progresse.
+86 portegant : Madame vous fait dire qu'elle ne vous fait rien dire. C'est un compliment.
+
+== froid [variantes] | On ne tire pas. On regarde, c'est pire.
+87 portegant : Nous savons qui vous êtes. C'est regrettable pour nous deux.
+88 portegant : Je ne vous salue pas. Je vous constate.
+89 portegant : Votre dernier passage a laissé une odeur.
+90 portegant : On a compté l'argenterie après vous.
+91 portegant : Restez sur le trottoir. Il est public, lui.
+92 portegant : Je n'ai pas d'ordre vous concernant. J'attends.
+93 portegant : Tiens. La dette se promène.
+
+== nuit [variantes] | Tard, une porte cochère entrouverte.
+94 portegant : Toutes les fenêtres sont éteintes. On ne dort pas, on éteint.
+95 portegant : J'entends la glace fondre dans le bureau de Madame.
+96 portegant : Autrefois, on veillait un coffre. À présent, on veille une légende.
+97 portegant : Edmond est encore debout. Il parle à ses parapluies.
+98 portegant : La lune est du côté des pentes. Naturellement.
+99 portegant : Une voiture en double file. La mienne, je crois. Je vais devoir me verbaliser.
+100 portegant : Il est l'heure où les gens bien rentrent par derrière.

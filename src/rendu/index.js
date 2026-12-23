@@ -1,0 +1,90 @@
+// Rendu du jeu : matériaux, lumière, ciel, ombres, nuit, pluie, effets, image finale. Voir docs/equipes/lumiere.md
+import * as THREE from 'three';
+import { creerUniformes } from './branche.js';
+import { creerBruit } from './bruit.js';
+import { creerMateriaux } from './materiaux.js';
+import { creerOmbres } from './ombres.js';
+import { creerLampes } from './lampes.js';
+import { creerVoute } from './voute.js';
+import { creerLueurs } from './lueurs.js';
+import { creerCiel } from './ciel.js';
+import { creerImage } from './image.js';
+import { creerPluie } from './pluie.js';
+import { toneDansMateriaux } from './developpe.js';
+import { creerEclairs } from './effets/eclairs.js';
+import { creerPlanches } from './effets/planches.js';
+import { creerParticules } from './effets/particules.js';
+import { creerDecalques } from './effets/decalques.js';
+import { creerFiltres } from './effets/filtres.js';
+import { creerCadence } from './cadence.js';
+import { EXPLOSION } from './effets/recettes.js';
+import * as glsl from './glsl.js';
+
+export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmidi', base = '', ultra = /[?&]ultra/.test(globalThis.location?.search || '') }) {
+  ultra = ultra && niveau === 'haute'; // « ultra » : le niveau haut, plus les reflets d'écran sur toutes les matières lisses, les ombres de contact, des pénombres et des rais plus fins
+  const legere = niveau === 'legere'; if (legere) toneDansMateriaux();
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: legere, preserveDrawingBuffer: true, powerPreference: 'high-performance', reversedDepthBuffer: true, stencil: false });
+  const inverse = renderer.capabilities.reversedDepthBuffer === true; renderer.info.autoReset = false; renderer.toneMapping = legere ? THREE.CustomToneMapping : THREE.NoToneMapping; renderer.setClearColor(0x000000, 1);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 16 / 9, inverse ? .12 : .2, 8000); camera.layers.enable(1);
+  const U = creerUniformes(); U.lyBruit.value = creerBruit();
+  /** R : tout ce que le jeu et les autres équipes utilisent */
+  const R = {
+    renderer, scene, camera, niveau, ultra, inverse, glsl, uniformes: U,
+    /** ce qui se dessine après la scène, sur l'image réunie (décalques, particules) : voir docs, « Effets » */ apres: new THREE.Scene(),
+    ambiance: { nom: ambiance, nuit: 0, mouille: 0, pluie: 0, soleil: new THREE.Vector3(0, 1, 0) },
+    /** vent au sol, en m/s (x est, z sud) */ vent: new THREE.Vector3(1.1, 0, .5),
+    image: {}, echelle: niveau === 'haute' ? 1 : niveau === 'moyenne' ? .85 : 1, echelleMin: .6, dynamique: !/[?&]photo/.test(globalThis.location?.search || ''), vitesse: 0, temps: 0,
+    /** relief du monde (monde.hAt), donné par le jeu : R.monde = W */ monde: null,
+  };
+  R.apres.matrixWorldAutoUpdate = true;
+  R.ombres = creerOmbres(renderer, niveau, U, inverse); R.filtres = creerFiltres(R, U);
+  [R.mat, R.ciel] = await Promise.all([creerMateriaux({ renderer, niveau, base, U, inverse, reflets: niveau === 'haute', ultra }), creerCiel(R, U, { base, niveau, inverse, nom: ambiance })]);
+  R.glsl = { ...glsl, DEFS: R.mat.prepare.defs.join('\n') + '\n' };
+  R.lampes = creerLampes(R, U, niveau); R.voute = creerVoute(R, U, niveau); R.pluie = creerPluie(R, U, niveau); R.post = creerImage(R, U, niveau, inverse);
+
+  R.lueurs = { maj() {} }; R.lueursPretes = creerLueurs(R, U, { base, niveau }).then((l) => { R.lueurs = l; if (l.n) { R.lampes.relais.value = 1; R.voute.clarte(); } }).catch((e) => console.warn('[rendu] lumières lointaines', e.message)); // arrivent quand elles arrivent : la partie n'attend pas
+
+  // ---------- effets
+  const eclairs = creerEclairs(U, niveau, () => R.temps), planches = creerPlanches(R, base, niveau), P = (R.particules = creerParticules(R, U, niveau, planches, R.post.profondeur || {})), Dq = (R.decalques = creerDecalques(R, U, niveau, R.post.profondeur || {})); P.decalques = Dq; R.eclairs = eclairs;
+  P.sol = (x, z, y) => (R.monde?.hAt ? R.monde.hAt(x, z, y) : 0);
+  planches.pret.then(async (ok) => { if (!ok || !planches.decalques) return; const [a, b] = await Promise.all([planches.pk.image('decalques.a', { imageOrientation: 'flipY' }), planches.pk.image('decalques.b', { imageOrientation: 'flipY' })]); Dq.planche(a, b); planches.pk = null; }).catch((e) => console.warn('[rendu] planches d’effets', e.message)); R.effetsPrets = planches.pret;
+  R.eclair = eclairs.eclair; R.filtre = R.filtres.regle; R.chaleur = R.filtres.chaleur;
+  R.impact = (matiere, o) => { P.impact(matiere, o); return Dq.impact(matiere, o); };
+  /** explosion toute faite : { x, y, z, rayon (m), force } ; éclair, boule de feu, poussière au ras du sol, brandons, colonne de fumée, brûlure, air chaud. Deux appels au même endroit en moins d'un quart de seconde n'en font qu'une. */
+  const boums = []; R.explosion = (o) => {
+    const r = Math.max(o.rayon ?? 5, 1), k = Math.min(r / 5, 2.4) * Math.sqrt(Math.min(o.force ?? 1, 2)), h = R.monde?.hAt ? R.monde.hAt(o.x, o.z, (o.y ?? 0) + 1) : 0, y = Math.max(o.y ?? h, h + .3 * k), bas = y - h < 2.2 * k + .6, q = Math.min(1.6, .55 + .45 * k); if (boums.some((b) => R.temps - b.t < .25 && Math.hypot(b.x - o.x, b.z - o.z) < 3)) return; boums.push({ x: o.x, z: o.z, t: R.temps }); if (boums.length > 8) boums.shift();
+    R.eclair({ x: o.x, y: y + .9 * k, z: o.z, couleur: 0xffe2b0, rayon: 5.5 * r, intensite: 9 * k, duree: .13 }); R.eclair({ x: o.x, y: y + 1.8 * k, z: o.z, couleur: 0xff7a34, rayon: 4.6 * r, intensite: 4.2 * k, montee: .04, duree: .95, vacille: .3 });
+    for (const [nom, e] of EXPLOSION) { if (!bas && nom === 'souffle') continue; const f = () => P.emet(nom, { x: o.x, y: (nom === 'souffle' ? h : y) + e.y * k, z: o.z, sol: h, n: (e.n ?? 1) * q, taille: (e.taille ?? 1) * k, force: (e.force ?? 1) * Math.sqrt(k), opacite: e.opacite }); if (e.t0) P.plusTard(e.t0, f); else f(); }
+    if (bas) Dq.pose({ x: o.x, y: h, z: o.z, type: 'brulure', taille: 1.05 * r }); R.chaleur({ x: o.x, y, z: o.z, rayon: 1.6 * k, force: 1.2, duree: 5 }); };
+  // --- intérieur : plus de ciel, une lumière d'ambiance, une exposition à soi
+  const int = { k: 0, but: 0, vit: 2, coul: new THREE.Color(1, .95, .86), lum: .35, jour: 0, expo: 1 }; R.piece = int;
+  R.interieur = (oui, o = {}) => { int.but = oui ? 1 : 0; int.vit = 1 / Math.max(o.duree ?? .5, 1e-3); if (oui) { const c = o.couleur ?? 0xfff0dc; if (Array.isArray(c)) int.coul.fromArray(c); else int.coul.set(c); int.lum = o.lumiere ?? .35; int.jour = o.jour ?? 0; int.expo = o.expo ?? 1; const b = o.boite || [-1e6, -1e6, -1e6, 1e6, 1e6, 1e6]; U.lyBoiteA.value.set(b[0], b[1], b[2]); U.lyBoiteB.value.set(b[3], b[4], b[5]); } if ((o.duree ?? .5) <= 0) int.k = int.but; };
+  Object.defineProperty(R, 'dedans', { get: () => int.k });
+
+  if (legere) renderer.setPixelRatio(1);
+  let W = 1, H = 1, cumul = .016; const pos = new THREE.Vector3(1e9, 0, 0);
+  /** change d'ambiance en `duree` secondes (0 = tout de suite). Rend une promesse : le ciel doit parfois être décodé. */
+  R.regle = (nom, duree = 0) => R.ciel.regle(nom, duree);
+  R.maj = (dt, cible) => {
+    R.cadence.debut(); R.cadence.marque('ciel'); R.temps += dt; R.ciel.maj(dt, cible || camera.position); if (int.k !== int.but) int.k += Math.sign(int.but - int.k) * Math.min(Math.abs(int.but - int.k), int.vit * dt);
+    const a = R.ambiance; U.lyTemps.value.set(R.temps, a.nuit, a.mouille, a.pluie); { const k = int.k * int.k * (3 - 2 * int.k), l = int.lum * .9; U.lyDedans.value.set(int.coul.r * l, int.coul.g * l, int.coul.b * l, k * (1 - int.jour)); R.image.expo *= 1 + (int.expo - 1) * k; }
+    R.pluie.maj(dt); cumul += dt; P.avance(dt); 
+  };
+  R.rend = () => {
+    const dt = Math.min(cumul, 6), t = performance.now(); cumul = 0; if (derniere && t - derniere > 2) R.cadence.regle((t - derniere) / 1000); derniere = t; renderer.info.reset(); camera.updateMatrixWorld(); const saut = pos.distanceToSquared(camera.position) > 400; pos.copy(camera.position); if (saut) { R.post.oublie?.(); R.ombres.toutRefaire(); }
+    { const n = Math.min(1, R.ambiance.nuit / .8), k = Math.max(n * n * (3 - 2 * n), int.k * .8); eclairs.maj(dt, camera.position, .045 + .955 * k); /* en plein jour, un tir ou une explosion n'ajoutent au mur d'en face qu'une à deux fois la lumière de l'ombre */ U.lyJourC.value = .14 + .86 * k; } P.remplit(); Dq.maj(dt, camera); R.filtres.maj(dt, camera);
+    R.voute.maj(dt, camera, saut); R.lampes.maj(camera, R.ambiance.nuit); R.lueurs.maj(); R.ombres.prepare(camera, R.ambiance.soleil, false, dt); R.ombres.actif = true;
+    // rien n'a été dessiné depuis un moment (chargement, saut, essai sans image) : l'occlusion et les reflets lisent l'image d'avant, on en dessine donc une première pour rien
+    if (!legere && (saut || dt > .3)) { R.post.oublie(); R.post.rend(0); R.ombres.liste = []; }
+    R.post.rend(dt); R.ombres.actif = false; R.cadence.fin();
+  };
+  R.taille = (w, h) => { W = w; H = h; renderer.setSize(legere ? Math.round(w * R.echelle) : w, legere ? Math.round(h * R.echelle) : h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); R.post.taille(w, h); R.ombres.toutRefaire(); };
+  // --- définition dynamique (voir cadence.js)
+  R.echelleMax = R.echelle; const regleEchelle = (e) => { R.echelle = Math.round(e * 50) / 50; if (legere) renderer.setSize(Math.round(W * R.echelle), Math.round(H * R.echelle), false); else R.post.redim(); };
+  let derniere = 0; R.cadence = creerCadence(R, regleEchelle);
+  /** 0 : tout ; 1 : rais de lumière coupés, ciel et ombres lointaines plus lents ; 2 : MSAA x2, deuxième cascade une image sur deux */
+  R.allege = (k) => { R.ombres.lenteur = k; R.ciel.lenteur = k; if (R.post.rayons) R.post.rayons.coupe = k > 0; R.post.echantillons?.(k > 1 ? 2 : 4); };
+  /** compile à l'avance tous les programmes de la scène (à appeler après avoir ajouté des objets, évite les à-coups) */
+  R.precompile = async () => { const c = renderer.getRenderTarget(); renderer.setRenderTarget(R.post.cibleScene); try { await renderer.compileAsync(scene, camera); await renderer.compileAsync(R.apres, camera); await R.post.precompile?.(); } finally { renderer.setRenderTarget(c); } };
+  return R;
+}

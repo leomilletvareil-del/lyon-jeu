@@ -1,0 +1,34 @@
+@ h11b « Le 69 : le corbillard » — Samedi 14 novembre, 15 h. Zef. La fourrière, quai Fulchiron.
+
+== guerite | La fourrière. Une barrière, une guérite, un gardien, des mots croisés. Zef, cravate noire, une couronne à la main.
+1 passant~Le gardien (sans lever les yeux) : C'est pour quoi ?
+2 zef : Un enterrement.
+3 passant~Le gardien : De qui ?
+4 zef (montre, au fond, le corbillard) : D'elle.
+5 passant~Le gardien (retire ses lunettes) : …Je savais pas qu'on faisait ça.
+6 zef : Vingt-deux ans de service. Jamais un mot plus haut que l'autre.
+7 passant~Le gardien (lève la barrière) : Je vous laisse. Prenez votre temps.
+
+== corbillard | Au volant du corbillard. Il sent la cire et la menthe.
+8 zef : Bon. C'est encore moi.
+9 zef : La dernière fois, on a dû te laisser. Cette fois, c'est toi qui nous emmènes.
+
+== route [route] | Zef ramène le corbillard au garage de Paulo.
+10 zef : Y a des gens qui se découvrent. C'est gentil.
+11 zef : Personne me klaxonne. Personne. Faudrait tout livrer en corbillard.
+12 zef : Une pizza, un canapé, y te feraient la haie d'honneur.
+
+== alarme [variantes] | Le gardien a relu son registre.
+13 passant~Le gardien : Attendez ! Y a pas de cérémonie de prévue, le samedi !
+14 passant~Le gardien : Monsieur ! Elle a pas de famille !
+
+== paulo | Au garage. Paulo tourne autour du corbillard, l'œil humide.
+15 paulo : Elle a la… t'as vu la… Oh là là.
+16 zef : Tu peux lui faire quoi ?
+17 paulo : Le moteur, je peux… et derrière, y a la place pour… et le toit, si jamais on nous…
+18 paulo (tapote l'aile) : Voilà.
+19 zef : Elle fera du combien ?
+20 paulo (un sourire d'ange) : Du trop.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+21 basile : Une couronne déposée. Une disparue retrouvée. Le gardien a demandé où envoyer des fleurs.

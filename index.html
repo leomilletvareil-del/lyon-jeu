@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lyon">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="assets/jeu/jeu.webmanifest">
+<link rel="icon" href="assets/jeu/icone_180.png">
+<link rel="apple-touch-icon" href="assets/jeu/icone_180.png">
+<title>Lyon entre deux collines</title>
+<meta name="claude:search" content="Jeu de conduite et de balade en monde ouvert dans le vrai centre de Lyon : Presqu'île, Vieux Lyon, Fourvière, Croix-Rousse. On roule, on marche, on fait le taxi, on livre, on prend les traboules, on photographie la ville. Jeu 3D dans le navigateur, façades réelles, jour, nuit et pluie.">
+<meta name="description" content="Conduis et marche dans le vrai centre de Lyon, de Bellecour à la Croix-Rousse et à Fourvière.">
+<style>html,body{margin:0;height:100%;background:#0d1117;color:#f5f1e8;overflow:hidden}#vue{position:fixed;inset:0;width:100%;height:100%}</style>
+</head>
+<body>
+<canvas id="vue" tabindex="0" aria-label="Vue du jeu"></canvas>
+<div id="interface"></div>
+<main id="accueil" style="background-image:url(assets/jeu/accueil.webp)">
+  <h1><b>Lyon</b><span>entre deux collines</span></h1>
+  <div class="bas">
+    <div id="boutons" class="bas" style="padding:0;min-height:0">
+      <button id="jouer" class="jouer" disabled>Jouer</button>
+      <button id="neuve" class="lien">Nouvelle partie</button>
+      <button id="bReglages" class="lien">Réglages</button>
+      <button id="bCommandes" class="lien">Commandes</button>
+      <button id="bSources" class="lien">Crédits et sources</button>
+    </div>
+    <div id="avance" hidden><p></p><u><i></i></u></div>
+    <div id="astuce" class="astuce">De Bellecour à la Croix-Rousse et à Fourvière : les vraies rues, les vrais immeubles, le vrai relief.</div>
+  </div>
+</main>
+<noscript>Ce jeu a besoin de JavaScript et de WebGL 2.</noscript>
+<!--LYON_JS-->
+</body>
+</html>

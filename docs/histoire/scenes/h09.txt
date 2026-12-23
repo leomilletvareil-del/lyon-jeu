@@ -1,0 +1,162 @@
+@ h09 « Version officielle » — Vendredi 13 novembre, 9 h. Zef, la capitaine Vallon, le brigadier Mouton.
+# On joue ce que Zef raconte. Les voix de la salle d'interrogatoire tombent du ciel (réverbération sèche, pas de rue). Quand elle le corrige, le monde change d'un coup.
+
+== salle | Une salle, une table, deux chaises. Mouton, dans un coin, devant un clavier. La capitaine Vallon n'a pas encore parlé.
+1 jo (après un long silence) : Monsieur Passot.
+2 zef : Madame.
+3 jo : Capitaine.
+4 zef : Monsieur le… Madame la… Bonjour.
+5 jo : Mercredi. Dix-neuf heures trente. Où étiez-vous ?
+6 zef : Moi ?
+7 mouton (tape, lentement) : « Moi. » C'est noté.
+
+== choix_lieu | Trois réponses possibles.
+8 zef : À Bellecour. Je me promenais.
+9 zef : Sur les quais. Je regardais l'eau.
+10 zef : Chez ma mère.
+
+== mere | S'il répond : chez ma mère.
+11 jo : Votre mère dit que non.
+12 zef : Vous avez appelé ma mère ?
+13 jo : Elle m'a demandé si j'avais mangé.
+14 jo : On recommence. Mercredi.
+
+== promenade | On joue. Il fait un temps superbe. Les gens sont souriants. Tout le monde le connaît.
+15 zef (voix de la salle) : Il faisait beau. Je marchais. Tranquille.
+16 passante~Une passante radieuse : Bonjour, monsieur Passot ! Toujours aussi honnête !
+17 passant~Un passant ému : C'est lui ! Celui qui rend les portefeuilles !
+18 zef (voix de la salle) : Les gens me disaient bonjour.
+19 jo (voix de la salle) : Il pleuvait.
+
+== pluie | Il se met à pleuvoir d'un seul coup.
+20 zef : Voilà. Une pluie… superbe.
+21 jo : Et il faisait nuit.
+22 zef (la nuit tombe comme un rideau) : Une promenade de nuit. J'avais pas précisé ?
+23 mouton : J'ai noté « il faisait beau ». Je raye ?
+24 jo : Laissez. C'est joli.
+
+== camionnette | Gisèle attend au bord du trottoir. Lavée, brillante, comme neuve.
+25 zef : Donc je monte dans ma camionnette…
+26 jo : Elle était à la fourrière. Depuis le matin.
+27 zef (la camionnette disparaît sous lui) : …mon vélo. J'ai dit « camionnette » ? C'est comme ça que je l'appelle, mon vélo.
+28 mouton : Comment ça s'écrit ?
+
+== vitesse | Il pédale à soixante-dix à l'heure, sans effort.
+29 jo : Vous rouliez vite ?
+30 zef : Normal.
+31 jo : Un radar a flashé un vélo. Soixante-dix kilomètres à l'heure.
+32 zef : Y avait du vent.
+33 jo : Dans quel sens ?
+34 zef : Le mien.
+
+== attaque | Des silhouettes sortent de partout. Énormes.
+35 zef : Et là, y m'attaquent. Douze types.
+36 jo : Douze.
+37 zef : …Quatre.
+38 mouton (huit silhouettes s'effacent) : Je mets « environ quatre » ?
+39 jo : Armés de quoi ?
+
+== choix_armes | Trois réponses possibles.
+40 zef : De parapluies.
+41 zef : De baguettes. De pain.
+42 zef : De fusils.
+
+== parapluies | Quatre hommes ouvrent quatre parapluies.
+43 zef : De parapluies. Il pleuvait.
+44 jo : C'est la première chose cohérente que vous dites.
+
+== baguettes | Quatre hommes brandissent quatre baguettes.
+45 zef : De baguettes. Très cuites.
+46 mouton (sincère) : Ça peut faire mal.
+
+== fusils | Un silence.
+47 jo : On a ramassé des douilles rue du Griffon. Je ne vous avais pas parlé de fusils.
+48 zef : …De parapluies. J'ai dit « parapluies ».
+
+== soeur | Une silhouette familière sort de l'ombre et assomme un homme d'un geste.
+49 zef : Heureusement, ma sœur est arrivée.
+50 fine~La Fine de son récit (héroïque, pas du tout elle) : Tiens bon, mon frère adoré !
+51 jo : Vous n'avez pas de sœur.
+52 fine~La Fine de son récit : Je serai toujours l…
+53 zef (elle a disparu au milieu du mot) : Ah si ! J'ai une sœur !
+54 jo : J'ai une fiche. Passot, J., mars 1993. Une seule. Vous n'existez qu'une fois, monsieur Passot.
+55 zef (réfléchit) : …Alors c'était moi. Je me suis aidé.
+
+== double | Un second Zef, identique, sort de l'ombre.
+56 zef~L'autre Zef : Laisse, je m'en occupe.
+57 mouton : Il était donc deux.
+58 jo : Non, Mouton. Il était seul. Il a toujours été seul, d'après la fiche.
+59 zef : On se débrouille très bien, seul.
+
+== choix_fin | Comment ça s'est terminé ? Trois réponses possibles.
+60 zef : La police est arrivée. Impeccable.
+61 zef : Ils se sont excusés.
+62 zef : Une voiture a explosé. Toute seule.
+
+== fin_police | Trois agents arrivent au ralenti, magnifiques.
+63 zef : La police est arrivée. Très vite. Très belle.
+64 agent~Un agent superbe : Tout va bien, citoyen !
+65 jo : Personne n'est venu, mercredi. Il n'y a pas eu d'appel.
+66 zef : C'est dire s'ils étaient discrets.
+
+== fin_excuses | Les quatre hommes posent leurs armes et inclinent la tête.
+67 zef : Ils se sont excusés.
+68 portegant~Un agresseur : On s'est laissés emporter.
+69 portegant~Un autre : Bien le bonjour à votre maman.
+70 mouton : C'est rare, ça.
+
+== fin_explosion | Une voiture garée explose. Personne n'y a touché.
+71 zef : Une voiture a explosé.
+72 jo : Toute seule.
+73 zef : Elle était triste.
+74 mouton (tape) : « Triste. »
+
+== erreur [variantes] | Une contradiction de trop. Le décor tremble, se fige.
+75 jo : Je reprends. Mercredi.
+76 jo : Non. Avant.
+77 jo : Vous venez de traverser la Saône à pied, monsieur Passot.
+78 jo : Recommencez. Avec moins d'enthousiasme.
+
+== verdict | La salle. Elle referme le dossier.
+79 jo : C'est tout ?
+80 zef : C'est déjà pas mal.
+81 jo (sort une petite boîte en fer, la pousse sur la table) : Pastille ?
+82 zef (en prend une, s'arrête) : …À la violette.
+83 jo : Vous connaissez ?
+84 zef : Mon père avait les mêmes.
+85 jo (referme la boîte) : C'est une marque courante.
+86 jo : Il sifflait toujours, dans les escaliers ?
+87 zef : Toujours.
+88 zef : …Comment vous savez qu'il sifflait ?
+89 jo : Les voisins.
+
+== message | Mouton a cessé de taper.
+90 jo : Je ne crois pas un mot de ce que vous avez dit. Mais on va pas en faire une soierie.
+91 zef (quelque chose l'a fait sourire, il ne sait pas quoi) : Vous êtes de Lyon, vous.
+92 jo : On est toujours de quelque part.
+93 jo (plus bas) : Il vous a laissé un message. Une minute douze.
+94 zef : …
+95 jo : Qu'est-ce qu'il dit ?
+96 zef : Je l'ai pas écouté.
+97 jo : Vous devriez.
+98 zef : Vous l'écouteriez, vous ?
+99 jo (très longtemps) : Non.
+100 jo (se lève) : Sortez, monsieur Passot.
+101 mouton : Je mets quoi, en conclusion ?
+102 jo (la main sur la poignée, de dos) : Mettez qu'il pleuvait.
+
+== echec_trois [variantes] | Trop de contradictions. On entend une porte, une clé.
+103 jo : Vous dormirez là. Ça vous donnera des idées.
+104 mouton : Je note qu'il a pas mangé.
+
+== bilan [variantes] | Procès-verbal, B. Mermet, d'après témoin.
+105 basile : Version officielle : il pleuvait.
+
+== apres_jo [tel:jo] | Une heure plus tard. Derrière la voix de la capitaine, très bas, un oiseau siffle deux notes.
+106 jo : Vous avez oublié votre bonnet, monsieur Passot.
+107 zef : Ah. Merci. C'est mon père qui…
+108 jo : Je sais. Je veux dire : ça se voit. Il y a un trou.
+109 zef : Vous avez un oiseau ?
+110 jo : Non.
+111 zef : J'entends un oiseau.
+112 jo : C'est la bouilloire.

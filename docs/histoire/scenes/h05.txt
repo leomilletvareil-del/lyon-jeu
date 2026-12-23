@@ -1,0 +1,161 @@
+@ h05 « Assemblée générale » — Lundi 9 novembre, 17 h. On joue Zef. Cour des Voraces et pentes.
+
+== convocation [sms:solene] | Un message, l'après-midi.
+1 solene : Assemblée générale extraordinaire, 17 h, cour des Voraces. Point trois : toi.
+2 solene : Présence souhaitée. L'absence vaut aveu.
+
+== ouverture | Cour des Voraces. Vingt-trois sociétaires, des chaises dépareillées, une marmite. Solène préside.
+3 solene : Quorum atteint. Point un, la fuite du toit.
+4 bebert (debout, tonitruant) : Motion ! Que la fuite soit reconnue bien commun !
+5 solene : Rejetée. Point deux, le pot-au-feu.
+6 ludivine : Quatre euros douze par tête. Il manque Claudius.
+7 claudius (de très loin, très lentement) : Je paierai… en nature.
+8 ludivine : Non.
+9 solene : Point trois. Le cas Passot.
+10 zef (toutes les têtes se tournent) : Bonsoir. Je peux dire un mot ?
+11 solene : Non. Tu es l'objet du débat.
+12 bebert (lit) : « Considérant que le père avait la Caution. Considérant que le père est mort. Considérant que le fils est là. Motion trois : passage par la fenêtre. »
+13 zef : Quelle fenêtre ?
+14 bebert : Amendement ! Troisième étage !
+15 solene : On ne vote pas l'étage avant le principe, Bébert.
+16 basile (il tient le stylo) : Je note « troisième » au crayon.
+17 solene : Vote indicatif. Pour ? Quatorze. Contre ? Neuf. Suspension de séance, douze minutes. Le pot-au-feu est servi.
+
+== couloir | Dans le brouhaha, Basile tire Zef par la manche.
+18 zef : Douze minutes ? Pour quoi faire ?
+19 basile (à voix basse) : Ben, pour convaincre. C'est dans les statuts.
+20 basile : Il vous faut trois voix. Bébert, Claudius, madame Ferlay, Ludivine. Et moi. Y en a pas un qui demande la même chose.
+
+== basile_rendu | Si Fine lui a rendu son inhalateur.
+21 basile : Moi, c'est fait. Votre sœur m'a rendu mon souffle.
+22 zef : Elle a fait ça ?
+23 basile : Deux bouffées. Elle a même compté.
+
+== basile_vide | Sinon.
+24 basile : Moi, mon inhalateur est vide. La pharmacie ferme dans quatre minutes. J'ai l'ordonnance. J'ai pas le souffle.
+
+== basile_frappe | Si Fine l'a frappé.
+25 basile : Votre sœur m'a tapé, l'autre soir. Très bien, d'ailleurs. Mais du coup, je vote avec ma mâchoire.
+
+== pharmacie | Une pharmacie des pentes, la grille à moitié baissée.
+26 passante~La pharmacienne : On ferme.
+27 zef : C'est pour un ami. Il siffle.
+28 passante~La pharmacienne : Juste ?
+29 zef : Pas du tout.
+30 passante~La pharmacienne (relève la grille) : Alors c'est urgent.
+
+== basile_merci | Il respire.
+31 basile (inspire, se tait, inspire encore) : …On entend mieux les gens, quand on respire.
+
+== ferlay | Madame Ferlay, sur le pas de sa porte. Un vélo-cargo, un fauteuil Voltaire arrimé dessus.
+32 ferlay : Mon fauteuil. Faut le descendre chez ma sœur, place Sathonay. Elle reçoit à six heures.
+33 zef : Maintenant ?
+34 ferlay : Et doucement, hein. Y a mon mari dedans.
+35 zef : DEDANS ?
+36 ferlay : Y s'est endormi. Je vais pas le réveiller pour ça.
+
+== ferlay_route [variantes] | Le vélo-cargo saute sur un pavé. Dans le fauteuil, on ronfle.
+37 zef : Pardon, monsieur Ferlay.
+38 zef : Y dort. Y dort vraiment. Comment y fait ?
+39 zef : Excusez-nous ! Fauteuil prioritaire !
+
+== ferlay_fin | Place Sathonay. La sœur de madame Ferlay, sur le trottoir.
+40 passante~La sœur : Il s'est réveillé ?
+41 zef : Non.
+42 passante~La sœur : C'est bien. Laissez-les là tous les deux.
+
+== ferlay_echec [variantes] | Le fauteuil a versé.
+43 zef : Monsieur Ferlay ? …Y dort toujours.
+
+== bebert | Bébert, bras croisés devant un anneau vide.
+44 bebert : On m'a volé mon vélo ! Un cargo bleu, avec un autocollant « Non à tout » !
+45 zef : Si je te le ramène, tu votes pour moi ?
+46 bebert (la main sur le cœur) : Si tu me le ramènes, je dépose une motion de gratitude.
+
+== beaufrere | Place Sathonay. Un homme attache un vélo bleu, sans se presser.
+47 passant~Le beau-frère : Ah. Vous venez pour le vélo.
+48 zef : C'est celui de Bébert.
+49 passant~Le beau-frère : C'est mon beau-frère. Il me l'avait prêté en 2019. Enfin, il l'avait voté.
+50 passant~Le beau-frère : Dites-lui pas que c'est moi. Il va m'écrire une motion.
+
+== bebert_fin | Bébert serre son guidon contre lui.
+51 bebert : Qui ? Dis-moi qui !
+52 zef : Un inconnu. Moustache. Très rapide.
+53 bebert (menton haut) : Le capital.
+
+== ludivine | Ludivine, trésorière, un cahier d'écolier plein de colonnes.
+54 ludivine : Les boulistes de la place Sathonay. Trois ans de cotisation. Deux cent quatorze euros.
+55 ludivine : J'y suis allée avec la politesse. J'y suis allée avec les statuts.
+56 zef : Et moi, j'y vais avec quoi ?
+57 ludivine : Avec vos épaules.
+
+== bar | Place Sathonay, sous les platanes. Une table pliante, une caisse en fer, trois chaises. Le président essuie une boule très propre.
+58 passant~Le président des boules : La Mutuelle ? J'ai déjà cotisé. C'est même pour ça que je cotise plus.
+59 zef : Deux cent quatorze euros.
+60 passant~Le président des boules : Et si je paie pas ?
+
+== bar_paie | Zef sort l'argent de sa poche.
+61 zef : Tenez. Vous direz que c'est vous.
+62 passant~Le président des boules : …Vous êtes le fils à Lucien, vous.
+
+== bar_parle | Zef s'assoit sur une chaise pliante.
+63 zef : Si tu paies pas, ils votent. Et quand ils votent, ça dure.
+64 zef : Y viendront tous. Ils apporteront à manger. Y chanteront.
+65 passant~Le président des boules (pâlit, ouvre la caisse) : Deux cent quatorze, vous disiez.
+
+== bar_casse | Une chaise pliante s'est cassée. Peut-être toute seule.
+66 zef : Elle était fragile.
+67 passant~Le président des boules : Elle avait douze ans.
+68 zef : C'est ce que je dis.
+
+== claudius | Le Grand Claudius, deux mètres, une écharpe interminable, devant le Gros Caillou. Il parle comme pousse une montagne.
+69 claudius : Asseyez-vous… jeune homme. On dit qu'il est venu… avec le glacier.
+70 zef : C'est pas ça ?
+71 claudius : C'est ce qu'il veut… qu'on croie.
+72 claudius : On creusait pour la ficelle. Et il était là. Il attendait.
+73 claudius : Un caillou… qui attend, jeune homme… ce n'est plus un caillou.
+74 claudius : Combien pèse-t-il… à votre avis ? Non. Ne répondez pas. Personne… ne l'a jamais pesé. Demandez-vous… pourquoi.
+75 claudius : En douze ans… il a bougé de quatre centimètres.
+76 claudius (se penche) : Vers la mairie.
+
+== claudius_fin | Zef est resté jusqu'au bout. Claudius a les yeux humides.
+77 claudius : Vous êtes… le premier.
+78 zef : Le premier quoi ?
+79 claudius : À rester.
+
+== distractions [sms:fine] | Pendant que Claudius parle, le téléphone n'arrête pas.
+80 fine : Où êtes-vous ?
+81 fine : Votre porte s'est ouverte toute seule. Un pigeon est entré.
+82 fine : Il a l'air chez lui.
+
+== retour | La séance reprend. Les bols sont vides, les esprits moins.
+83 solene : Reprise. Le principe de la fenêtre. Pour ? Contre ?
+
+== vote_large | Trois voix retournées, ou plus.
+84 basile (il recompte, il rayonne) : Onze pour. Douze contre.
+85 solene : Rejeté. Le Passot est reconnu d'utilité publique.
+86 bebert (grand seigneur) : Je dépose une motion de bienvenue !
+87 solene : Adoptée. Assieds-toi, Zef. Il reste du chou.
+
+== vote_juste | Deux voix retournées.
+88 basile : Douze pour, douze contre. Y en a un qui a levé les deux mains.
+89 claudius : Je m'étirais.
+90 solene : À égalité, c'est l'accusé qui fait la vaisselle. Article quatorze.
+
+== vote_non | Moins de deux.
+91 bebert : Adopté ! Rez-de-chaussée, par mesure de clémence !
+92 zef (il passe par la fenêtre) : C'est bas ! Merci !
+
+== confidence | Plus tard. Solène et Zef sur les marches de la cour, deux bols vides.
+93 solene : Ton père avait une cave, rue Burdeau. Depuis 1999. Il payait ses charges, lui.
+94 zef : Une cave de quoi ?
+95 solene : On n'a jamais su. Il descendait avec une lampe. Il remontait les mains vides.
+96 solene : On a mis au vote d'aller voir.
+97 zef : Et ?
+98 solene (regarde la cour) : On a voté non. On l'aimait bien.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+99 basile : Point trois, le cas Passot : clos. Point un, le toit : fuit toujours.
+
+== apres_basile [sms:basile] | Le lendemain.
+100 basile : Je vous ai mis au propre. Vous faites deux pages et demie.

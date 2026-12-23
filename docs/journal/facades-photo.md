@@ -1,0 +1,32 @@
+# Journal de l'équipe FAÇADES-PHOTO
+
+**Pour reprendre** : `cd /home/claude/raw/eq_photo && nohup setsid ./boucle.sh >> boucle.log 2>&1 &` : le centre (30 secteurs, le plus vu d'abord) puis toute la ville, tout seul ; une seconde boucle s'arrête d'elle-même. État : `eq_photo/etat.json` (par secteur : version, secondes de processeur, Mo). Après toute modification validée des outils : `./fige.sh` (la boucle travaille sur la copie figée `eq_photo/chaine/`).
+
+## 23 décembre, 11 h
+**Fait**
+- Boucle prioritaire (le chef l'a passée devant tout) : un secteur du centre toutes les 2 à 3 minutes. Centre en version 7 : 1_1 1_2 1_5 2_0 2_1 2_5 3_1 3_2 3_3 3_4 3_5 (et 1_0 en cours). Restent 3_0, 0_*, 4_*, puis les anciens 1_3 1_4 2_2 2_3 2_4 ; tout repasse ensuite en version 8.
+- Version 8 (figée 10 h 57) : rangs coupés par un toit voisin rétablis, travées entières cachées par un voisin ajoutées, une baie par travée au rez-de-chaussée d'habitation, façades modèles triées (`exemplaire` : une fenêtre par case, vitres nettes, mur uni) et plus d'étage écrasé dans les façades composées.
+- Souches, lucarnes et édicules du LASER pris à l'export (`ch`, `lu`, `ed`). Immeubles neufs et démolis (`raw/laser/neufs/`) : prévus dans `tools/ville/immeubles.py` ; la boucle réassemble les blocs quand le laser livre, et ne refait que les immeubles changés (`signature`).
+- `tools/facades/locaux.py --sol I,J` : remet le pied des façades au relief du moment (4 s) ; la boucle le fait seule en fin de ville quand `relief/r_I_J.pk` est plus récent que le paquet.
+- Quand tout est fini, la boucle veille (un passage toutes les dix minutes) au lieu de s'arrêter.
+
+**Prochain pas** : comptage honnête sur 60 façades quand le centre est en version 8, à reporter dans `docs/EXACTITUDE.md` ; vues de rue redressées de DEVANTURES (`raw/eq_devantures/murs/`) pour les étages « partiel » et « synthèse » ; `volumes.py horizon` quand un arrondissement est fini.
+
+**Pièges**
+- Un bloc assemblé avant le relief a des sols faux (`sol` = pied du mur + 0,3) : effacer `raw/ville/blocs/fait_A_B.json`, la boucle le refait. Fait pour 0,0 et 2,2.
+- Mesures sur plusieurs blocs : rappeler `secteur(I, J)` avant chaque façade (la carte des toits est celle du dernier secteur ouvert).
+
+## 23 décembre, 10 h 25
+**Fait**
+- Version 6 de la chaîne (`tools/facades/`) : `propre.py` = mur propre (couleur par zone × détails bornés ; ni tache ni trace de fenêtre), `couleurs.py` = étalonnage des couleurs par quartier et orientation, `harmonise()` (synthese.py), portes d'allée aux vrais numéros et seuils (`portes_vraies`), murs peints gardés en photo (`mp`), réserve de façades modèles, réseau réécrit (`cmp3.onnx`, mêmes résultats), photos à la demande (`photos.py`).
+- Temps : 0,5 s de processeur par immeuble du centre (1,5 s avant) ; 0,27 s dans le 8e.
+- Toute la ville : `tools/ville/sources.py` (fait), `tools/ville/immeubles.py A,B` (blocs de 2 km ; faits : 0,0 et 2,2 ; les autres se font tout seuls), `tools/ville/relief.py` (sol du jeu : relief laser par secteur).
+- 2_3 en version 6 (s 1,48 Mo, p 0,76 Mo). 1_3, 1_4, 2_2, 2_4 encore en version 5.
+
+**En cours** : boucle de fond (attend son tour dans la file).
+
+**Prochain pas** : regarder 2_3 dans le jeu assemblé ; balcons modernes et murs-rideaux (demandés par FAÇADES-3D : clé `mr`, 7e champ de `li`) ; comptage honnête sur 60 façades ; `teintes_ville.pkl` -> horizon.
+
+**Pièges**
+- Changer `VERSION` (traite.py) refait tout ; `seg/` (sorties du réseau du centre) reste valable tant que la géométrie ne bouge pas.
+- `fige.sh` change la date des fichiers : la première tranche recompile numba (30 s).

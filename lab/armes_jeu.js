@@ -1,0 +1,18 @@
+// L'équipe ARMES dans le vrai jeu : tir, fusillade police contre clan, explosion, vitrine, rue de la République. Les scènes sont dans src/armes/scenes.js (le tour permanent peut aussi les prendre).
+//   node tools/photo.mjs lab/armes_jeu.js tir_jour,fusillade_nuit,explosion_3 --t 960x540 --q moyenne --n 2 [--p "sans=monuments,eau&arme=assaut"]
+import { creerRendu } from '../src/rendu/index.js';
+import { creerJeu } from '../src/jeu/jeu.js';
+const q = new URLSearchParams(location.search), niveau = q.get('q') || 'haute', [LA, HA] = (q.get('t') || '960x540').split('x').map(Number); document.body.style.cssText = 'margin:0;background:#000;overflow:hidden'; const canvas = document.createElement('canvas'); document.body.append(canvas);
+const choix = {}; for (const n of (q.get('sans') || '').split(',').filter(Boolean)) choix[n] = false; for (const n of (q.get('secours') || '').split(',').filter(Boolean)) choix[n] = 'secours';
+const R = await creerRendu({ canvas, niveau, ambiance: 'apresmidi', base: '/' }); R.taille(LA, HA); const t0 = performance.now(), jeu = await creerJeu({ R, base: '/', niveau, ouvrier: (c) => new Worker('/__w/' + c, { type: 'module' }), choix, reglages: { histoire: false }, limite: 400000 }); console.log('modules', JSON.stringify(jeu.M.etat), 'systèmes', JSON.stringify(jeu.systemes.etat), Math.round(performance.now() - t0), 'ms'); jeu.cycle = false; jeu.partie.muet = true; window.__jeu = jeu; await R.effetsPrets;
+const S = jeu.systemes.get('armes'), J = jeu.J, W = jeu.W, arme = q.get('arme'); window.__S = S; if (q.get('js')) await (0, eval)(q.get('js')); const pas = (s) => { for (let i = 0; i < Math.round(s * 60); i++) jeu.pas(1 / 60); };
+// nom : [scène, x, z, vers x, vers z, ambiance, options]
+const X = 276, Z = -470, VUES = {
+  tir_jour: ['tir', X, Z, X + 1, Z - 60, 'apresmidi', { arme }], tir_nuit: ['tir', X, Z, X + 1, Z - 60, 'nuit', { arme }], premiere: ['premiere', X, Z, X + 1, Z - 60, 'apresmidi', { arme }], recharge: ['recharge', X, Z, X + 1, Z - 60, 'apresmidi', { arme }], marche: ['marche', X, Z, X + 1, Z - 60, 'matin', { arme }],
+  fusillade_jour: ['fusillade', X - 3, Z + 34, X, Z - 60, 'heuredoree'], fusillade_nuit: ['fusillade', X - 3, Z + 34, X, Z - 60, 'nuit'], impacts: ['impacts', X, Z, X + 20, Z, 'apresmidi'], incendie: ['incendie', X - 4, Z + 14, X, Z - 60, 'nuit'], ennemi: ['ennemi', X, Z, X + 1, Z - 60, 'apresmidi', { arme }], ennemi_clan: ['ennemi', X, Z, X + 1, Z - 60, 'heuredoree', { arme: arme || 'pm', camp: 'clan' }],
+}; [0.05, 0.15, 0.35, 0.8, 1.6, 3].forEach((t, i) => { VUES['explosion_' + (i + 1)] = ['explosion', X - 4, Z + 20, X, Z - 60, 'heuredoree', { t }]; }); [0.12, 0.55, 2.5].forEach((t, i) => { VUES['vitrine_' + (i + 1)] = ['vitrine', X, Z, X, Z - 40, 'matin', { t }]; });
+window.__vues = Object.keys(VUES); let lieu = null;
+window.__photo = async (nom, n = 2) => {
+  let [scene, x, z, vx, vz, amb, o] = VUES[nom]; const cap = Math.atan2(vx - x, vz - z); if (W.batimentA(x, z)) { const a = jeu.partie.accroche(x, z, true); x = a.x; z = a.z; } await jeu.tp(x, z, cap, { pied: true }); jeu.regleAmbiance(amb, 0); const k = `${x}_${z}_${amb}`; pas(0.6); if (lieu !== k) { await jeu.force(J); lieu = k; } pas(0.4); const s = (await S.essai(scene, o || {})) || {}; jeu.cam.saut = !s.avant;
+  let i; for (let k = 0; k < n; k++) { if (k === n - 1) s.avant?.(0); else jeu.pas(1 / 60); if (s.de) { const c = R.camera, h = W.h(s.de[0], s.de[1]); c.position.set(s.de[0], h + s.de[2], s.de[1]); c.fov = s.fov; c.updateProjectionMatrix(); c.lookAt(s.vers[0], h + s.vers[2], s.vers[1]); c.updateMatrixWorld(true); } jeu.rend(); i = R.renderer.info.render; } return { url: canvas.toDataURL('image/jpeg', 0.92), triangles: i.triangles, appels: i.calls };
+}; window.__pret = true;

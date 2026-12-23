@@ -1,0 +1,133 @@
+@ ambiance_bienveillance — Bienveillance. Des référents Sérénité, des doudounes sans manches, des mots qui sourient.
+
+== vu [variantes] | Ils repèrent quelqu'un.
+1 collaborateur : Je t'ai vu ! Et je t'accueille !
+2 collaborateur : Bonjour ! On va passer un moment compliqué ensemble !
+3 collaborateur : Il est là ! Je partage la position !
+4 collaborateur : Hello ! Tu bouges plus, s'il te plaît ?
+5 collaborateur : J'ai un visuel ! C'est hyper positif !
+6 collaborateur : L'équipe, on a un irritant côté rue !
+7 collaborateur : On se respecte, et on tire !
+8 collaborateur : Attention, énergie hostile !
+
+== recharge [variantes] | Il recharge.
+9 collaborateur : Je me ressource !
+10 collaborateur : Petite pause, je recharge mes batteries !
+11 collaborateur : Je suis en déficit de munitions !
+12 collaborateur : Quelqu'un peut prendre le lead ? Je recharge !
+13 collaborateur : Micro-coupure ! Je reviens vers toi !
+
+== flanc [variantes] | Ils contournent.
+14 collaborateur : Je fais un pas de côté !
+15 collaborateur : On sort du cadre ! Par la droite !
+16 collaborateur : J'explore une autre approche !
+17 collaborateur : On se met en intelligence collective ! Toi à gauche !
+18 collaborateur : Je pivote ! Je pivote !
+
+== mort [variantes] | L'un d'eux est tombé.
+19 collaborateur : On a perdu Kévin. C'était notre meilleur référent.
+20 collaborateur : Il faut accueillir ça. J'arrive pas à accueillir ça.
+21 collaborateur : On lui dédiera un atelier !
+22 collaborateur : Il quitte l'aventure ! IL QUITTE L'AVENTURE !
+23 collaborateur : Prends le temps de ton deuil ! Non, TIRE !
+
+== perdu [variantes] | Ils l'ont perdu.
+24 collaborateur : Il s'est désengagé.
+25 collaborateur : J'ai plus le lien avec lui.
+26 collaborateur : Il est dans l'évitement.
+27 collaborateur : On a perdu l'alignement !
+28 collaborateur : Il a coupé sa géolocalisation. C'est blessant.
+29 collaborateur : Relance-le. Trois fois. Après, on passe en voisinage.
+
+== repli [variantes] | Ils reculent.
+30 collaborateur : On sort de notre zone de confort ! Par derrière !
+31 collaborateur : Je pose une limite ! Je pars !
+32 collaborateur : On se recentre ! Loin !
+33 collaborateur : C'est pas un échec, c'est un recul !
+
+== grenade [variantes] | Il lance.
+34 collaborateur : Je dépose quelque chose dans l'espace !
+35 collaborateur : Feedback !
+
+== esquive [variantes] | On leur lance quelque chose.
+36 collaborateur : C'est hyper anxiogène, ça !
+37 collaborateur : On lâche prise ! ON LÂCHE PRISE !
+
+== rend [variantes] | Il se rend.
+38 collaborateur : Je suis en stage ! JE SUIS EN STAGE !
+39 collaborateur : J'entends ta colère ! Je l'entends très bien !
+40 collaborateur : Je me rends, et je te remercie pour cette expérience !
+
+== menace [variantes] | Il s'approche un peu trop.
+41 collaborateur : On te propose de reculer. C'est une invitation.
+42 collaborateur : Tu es dans un espace de Sérénité, là. Tu le sens ?
+43 collaborateur : On t'a envoyé un questionnaire. Tu ne l'as pas rempli. On est un peu tristes.
+44 collaborateur : Tu as de très jolies vitres. Tu les aimes ?
+45 collaborateur : On n'est pas là pour te juger. On est là pour la suite.
+46 collaborateur : Respire. Encore. Voilà. Maintenant, pars.
+47 collaborateur : C'est important que tu saches qu'on sait où tu habites.
+
+== garde [variantes] | Deux collaborateurs devant un cube de verre.
+48 collaborateur : J'ai recouvré une dame de quatre-vingts ans. Elle m'a donné des biscuits. Je les ai déclarés.
+49 collaborateur : On fait un atelier câlin à seize heures. Prends ton gilet pare-balles.
+50 collaborateur : J'ai eu quatre étoiles. Le monsieur a dit que je tapais avec empathie.
+51 collaborateur : Côme a dit « on est une famille ». Il a viré son frère.
+52 collaborateur : Loïc demande si quelqu'un peut signer sa convention. Personne ne répond au message.
+53 collaborateur : Mon objectif du trimestre, c'est « moins de sang, plus de sens ».
+54 collaborateur : Clarisse m'a touché l'épaule. Je dors plus.
+55 collaborateur : La réunion debout a duré deux heures. J'ai pleuré, on m'a félicité.
+56 collaborateur : J'avais postulé pour faire du marketing.
+57 collaborateur : L'appli dit que je suis heureux à soixante-douze pour cent. Je la crois.
+58 collaborateur : Un drone s'est perdu dans les pentes. On l'a retrouvé peint en bleu.
+59 collaborateur : On dit pas « racket », on dit « abonnement de voisinage ».
+60 collaborateur : J'ai signé sans lire. Page quarante, il y a un poème. Il est triste.
+61 collaborateur : Y a eu un départ, au vingt-huitième. On a fait un pot. On sait pas où il est parti.
+62 collaborateur : Le babyfoot est sur réservation.
+63 collaborateur : J'ai rêvé que je notais ma mère. Trois étoiles.
+64 collaborateur : Tu manges quoi ? Moi, c'est une poudre. Goût midi.
+65 collaborateur : On doit appeler les clients « nos courageux ».
+
+== cris [variantes] | Pendant l'affrontement.
+66 collaborateur : Je suis pas d'accord avec ton énergie !
+67 collaborateur : Tu projettes ! TU PROJETTES !
+68 collaborateur : On peut en parler ? Non ? D'accord !
+69 collaborateur : Ma doudoune ! Elle est compensée carbone !
+70 collaborateur : J'ai mal ! Et c'est OK d'avoir mal !
+71 collaborateur : Merci de noter cette fusillade !
+72 collaborateur : C'est pas dans ma fiche de poste !
+73 collaborateur : Je transforme ma peur en élan !
+74 collaborateur : Quelqu'un a prévenu l'assurance ?
+75 collaborateur : On reste souriants ! On reste SOURIANTS !
+
+== clarisse [variantes] | Quand la directrice du Bonheur est là.
+76 collaborateur : Clarisse regarde. Plus de sourires !
+77 collaborateur : Elle a dit « bravo ». C'est mauvais signe.
+78 collaborateur : Clarisse demande qu'on tire avec le cœur.
+79 collaborateur : Protégez Clarisse ! Avec douceur !
+
+== ami [variantes] | Le joueur est bien vu de la maison.
+80 collaborateur : Heureux de te croiser ! C'est sincère, c'est dans la charte !
+81 collaborateur : Tu es passé en statut « rayonnant ». On est tous un peu jaloux.
+82 collaborateur : Je t'ai mis cinq étoiles. Je t'ai mis cinq étoiles sans qu'on me le demande.
+83 collaborateur : Tu veux une boisson ? Elle n'a pas de goût. C'est son point fort.
+84 collaborateur : On a parlé de toi en rituel de gratitude. J'ai eu du mal à passer après.
+85 collaborateur : Clarisse t'a cité. Souris pas, elle voit.
+86 collaborateur : Si tu as besoin d'écoute, on t'écoute. On t'écoute déjà, en fait.
+
+== froid [variantes] | On ne tire pas. On regarde, c'est pire.
+87 collaborateur : On ressent un petit désalignement avec toi.
+88 collaborateur : Ton score a baissé. On a eu une pensée pour tes fenêtres.
+89 collaborateur : Je dis ça avec bienveillance : cours.
+90 collaborateur : On ne t'en veut pas. On a un service pour ça.
+91 collaborateur : Tu n'as pas ouvert nos douze derniers messages. On voit quand tu ne les ouvres pas.
+92 collaborateur : Ce n'est pas une menace, c'est un parcours.
+93 collaborateur : On va te laisser du temps. Quarante secondes.
+
+== nuit [variantes] | Tard, devant le cube de verre encore allumé.
+94 collaborateur : On est pas obligés de rester. On est juste les seuls à partir quand on part.
+95 collaborateur : La lumière s'éteint toute seule si on bouge plus. J'ai essayé. C'était bien.
+96 collaborateur : Il y a un serveur, au sous-sol, qui chauffe plus que nous.
+97 collaborateur : J'ai vu un monsieur siffler, la nuit, dans une vidéo. En boucle. On n'est pas censés la voir.
+98 collaborateur : L'appli m'a dit d'aller dormir. Le manager m'a dit d'ignorer l'appli.
+99 collaborateur : À force de sourire, j'ai mal là. Et là. C'est quoi, là ?
+100 collaborateur : Loïc dort sous le bureau. Ça compte comme une présence.

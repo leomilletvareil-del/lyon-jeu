@@ -1,0 +1,112 @@
+"""Écrit public/assets/gens/ : base.pk (squelettes, animations, niveaux lointains, textures 512) et pres_<n>.pk (maillages fins et textures 1024, 4 avatars par paquet).
+usage : python3 tools/gens/emballe.py [base] [pres]"""
+from commun import *
+from garde_robe import *
+from anims_choix import CLIPS, prepare, squelette, NB, longueurs
+from textures import F, vlin
+from PIL import Image
+import io, paquet
+S_ = RAC + '/public/assets/gens/'; PAR = 4
+FEM = {'h': 'h', 'f': 'f'}; TYPE = {'h': 'male-adult-07', 'f': 'female-adult-05'}
+def webp(im, q, qa=80, taille=None, plancher=False):
+    """plancher : masque de teinte ramené dans 64..255 (un alpha nul ferait perdre la couleur au redimensionnement)."""
+    if not isinstance(im, Image.Image): im = Image.open(im)
+    if plancher: a = np.array(im); a[..., 3] = 64 + a[..., 3].astype(int) * 191 // 255; im = Image.fromarray(a, 'RGBA')
+    if taille: a = np.array(im); im = Image.fromarray(np.dstack([cv2.resize(a[..., k], (taille, taille), interpolation=cv2.INTER_AREA) for k in range(a.shape[2])]), im.mode)
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=q, method=6, alpha_quality=qa, exact=True); return b.getvalue()
+u16 = lambda x, a, b: np.clip(np.round((x - a) / (b - a) * 65535), 0, 65535).astype(np.uint32)
+def octa(N, bits):
+    n = N / (np.abs(N).sum(1, keepdims=True) + 1e-12); xy = np.where(n[:, 2:] < 0, (1 - np.abs(n[:, [1, 0]])) * np.where(n[:, :2] >= 0, 1, -1), n[:, :2]); m = 2 ** bits - 1; return np.clip(np.round((xy * .5 + .5) * m), 0, m).astype(np.uint32)
+
+def drapeaux(i, b):
+    cfg = GARDE_ROBE[i]; tex = json.load(open(BRUT + f'etape/{i}.tex.json')); n = len(b['P']); fem = 'female' in i
+    corps = np.array(Image.open(F + f'{i}_corps.png')); tete = np.array(Image.open(F + f'{i}_tete.png').convert('RGB')); px = np.clip((b['uv'] * 1024).astype(int), 0, 1023); pg = b['page']; zone = np.zeros(n, int)
+    bo = cfg.get('bas_boite', F_BAS if fem else H_BAS); bas = np.zeros(n, bool)
+    for x0, y0, x1, y1 in bo: bas |= (b['uv'][:, 0] >= x0) & (b['uv'][:, 0] <= x1) & (b['uv'][:, 1] >= y0) & (b['uv'][:, 1] <= y1)
+    zone[pg == 0] = np.where(bas[pg == 0] & bool(cfg.get('bas')), 2, 1)
+    lab = lambda c: cv2.cvtColor(np.asarray(c, np.uint8).reshape(1, -1, 3), cv2.COLOR_RGB2LAB)[0].astype(float); ref = lab([tex['peau']])[0]; peau = np.zeros(n, int)
+    for p, im in ((0, corps), (1, tete)):
+        s = pg == p; c = lab(im[px[s, 1], px[s, 0], :3]); d = np.hypot(c[:, 1] - ref[1], c[:, 2] - ref[2]); ok = (d < 13) & (np.abs(c[:, 0] - ref[0]) < 75); ok &= (corps[px[s, 1], px[s, 0], 3] < 100) if p == 0 else True; peau[s] = ok
+    mains = np.isin(b['B'][:, 0], [k for k, o in enumerate(OS) if 'Hand' in o or 'Finger' in o]) & (pg == 0); peau[mains] = 1
+    ox, oy = cfg.get('oeil', (.262, .932)); oeil = (pg == 1) & (np.hypot(b['uv'][:, 0] - ox, b['uv'][:, 1] - oy) < .068); peau[oeil] = 0
+    return pg, zone, peau, oeil.astype(int)
+
+def segments(tri, b):
+    """Range les triangles par segment : 0 toujours, 1 caché sous le manteau, 2 caché sous le bonnet, 3.. options 1..7."""
+    op = b['opt'][tri[:, 0]]; ca = np.bitwise_and.reduce(b['cache'][tri], 1); s = np.where(op > 0, op + 2, np.where(ca & 1, 1, np.where(ca & 2, 2, 0))); o = np.argsort(s, kind='stable'); return tri[o], [int((s == k).sum()) for k in range(10)], s[o]
+def separe(tri, sg, n):
+    """Un sommet n'appartient qu'à un segment : renvoie (triangles renumérotés, sommet d'origine, segment du sommet)."""
+    c, inv = np.unique(tri.ravel() * 16 + np.repeat(sg, 3), return_inverse=True); return inv.reshape(-1, 3), c // 16, c % 16
+drap = lambda fl, src, sg: (fl[0][src] | sg << 3 | fl[1][src] << 7 | fl[2][src] << 9 | fl[3][src] << 10).astype(np.uint32)
+
+def doigts_poses(b, R, sexe):
+    """Positions des doigts légèrement repliés, collées à l'os de la main (niveaux lointains)."""
+    q = np.load(BRUT + f"npz/{CLIPS['marche'][FEM[sexe]]}.npz")['q'].mean(0); q /= np.linalg.norm(q, axis=1, keepdims=True); P = b['P'].copy(); N = b['N'].copy(); G = {}
+    for k in range(NB):
+        o = OS[k]
+        if 'Hand' in o: G[k] = R[o]
+        elif 'Finger' in o: l = np.linalg.inv(R[OS[IP[k]]]) @ R[o]; l[:3, :3] = q2m(q[k]); G[k] = G[IP[k]] @ l
+    D = {k: G[k] @ np.linalg.inv(R[OS[k]]) for k in G}; out = np.zeros_like(P); on = np.zeros_like(N); s = np.isin(b['B'], list(D)).any(1)
+    for e in range(4):
+        for k in D: m = (b['B'][:, e] == k); w = b['W'][m, e:e + 1]; out[m] += w * (P[m] @ D[k][:3, :3].T + D[k][:3, 3]); on[m] += w * (N[m] @ D[k][:3, :3].T)
+        m = ~np.isin(b['B'][:, e], list(D)); out[m] += b['W'][m, e:e + 1] * P[m]; on[m] += b['W'][m, e:e + 1] * N[m]
+    P[s] = out[s]; N[s] = on[s] / (np.linalg.norm(on[s], axis=1, keepdims=True) + 1e-9); return P, N
+
+def proche(i):
+    b = dict(np.load(BRUT + f'etape/{i}.npz')); fl = drapeaux(i, b); tri, seg, sg = segments(b['tri'], b); tri, src, sv = separe(tri, sg, len(b['P'])); d_ = drap(fl, src, sv); P, N, uv = b['P'][src], b['N'][src], b['uv'][src]; n = len(P); A = np.zeros((n, 8), np.uint32); x = u16(P, np.array([-1.4, -.3, -1.4]), np.array([1.4, 2.5, 1.4])); t = u16(uv, -.25, 1.75); o = octa(N, 16)
+    A[:, 0] = x[:, 0] | x[:, 1] << 16; A[:, 1] = x[:, 2] | d_ << 16; A[:, 2] = t[:, 0] | t[:, 1] << 16; A[:, 3] = o[:, 0] | o[:, 1] << 16; w = np.round(b['W'][src] * 255).astype(int); w[:, 0] += 255 - w.sum(1); B = b['B'][src].astype(np.uint32); w = w.astype(np.uint32)
+    A[:, 4] = B[:, 0] | B[:, 1] << 8 | B[:, 2] << 16 | B[:, 3] << 24; A[:, 5] = w[:, 0] | w[:, 1] << 8 | w[:, 2] << 16 | w[:, 3] << 24
+    m = b['mim'][src]; d = np.clip(np.round(m / .016 * 511), -511, 511).astype(int) + 512; A[:, 6] = d[:, 0] | d[:, 1] << 10 | d[:, 2] << 20; A[:, 7] = d[:, 3] | d[:, 4] << 10 | d[:, 5] << 20      # mimiques : sourire, sourcils
+    return A, tri, seg, b, fl
+
+def loin(i, b, fl, sexe, R):
+    P, N = doigts_poses(b, R, sexe); W = np.zeros((len(P), 22)); vers = np.arange(56)
+    for k in range(22, 56): vers[k] = OS.index('L Hand') if OS[k].startswith('L F') else OS.index('R Hand') if OS[k].startswith('R F') else OS.index('Head')
+    for e in range(4): np.add.at(W, (np.arange(len(P)), vers[b['B'][:, e]]), b['W'][:, e])
+    B = np.argsort(-W, 1)[:, :2]; w = np.take_along_axis(W, B, 1); w0 = np.round(w[:, 0] / w.sum(1) * 63).astype(np.uint32); x = u16(P, np.array([-1.4, -.3, -1.4]), np.array([1.4, 2.5, 1.4])); uv = b['uv'].copy(); pg = b['page']
+    uv[pg == 1] = uv[pg == 1] * [1, .625]; uv[pg == 2] = np.clip(uv[pg == 2], .004, .996) * [1, .375] + [0, .625]; t = u16(uv, -.25, 1.75); o = octa(N, 8); A = np.zeros((len(P), 4), np.uint32)
+    A[:, 0] = x[:, 0] | x[:, 1] << 16; A[:, 1] = x[:, 2] | o[:, 0] << 16 | o[:, 1] << 24; A[:, 2] = t[:, 0] | t[:, 1] << 16; A[:, 3] = B[:, 0].astype(np.uint32) | B[:, 1].astype(np.uint32) << 5 | w0 << 10
+    out = []
+    for k in (1, 2):
+        tri = np.fromfile(BRUT + f'etape/{i}.lod{k}.bin', '<u4').reshape(-1, 3).astype(int); tri, seg, sg = segments(tri, b); tri, src, sv = separe(tri, sg, len(A)); V = A[src].copy(); V[:, 3] |= drap(fl, src, sv) << 16; out.append((V, tri, seg))
+    return out
+
+ecarts = lambda T: np.diff(T.ravel().astype('<u2'), prepend=np.uint16(0)).astype('<u2').view(np.uint8).reshape(-1, 2).T.tobytes()      # indices : différences, octets séparés
+colonnes = lambda A: np.ascontiguousarray(A.T).astype('<u4').view(np.uint8).reshape(A.shape[1], len(A), 4).transpose(0, 2, 1).tobytes()      # octets rangés par poids : se compresse mieux
+
+def base():
+    it = {}; sq = {}
+    for s, i in TYPE.items():
+        _, R, _ = lit_brut(i); oe = (R['LEye'][:3, 3] + R['REye'][:3, 3]) / 2; R['Paupieres'] = np.eye(4); R['Paupieres'][:3, 3] = oe
+        for e in ('LEye', 'REye'): m = np.eye(4); m[:3, 3] = R[e][:3, 3]; R[e] = m
+        sq[s] = dict(pos=[np.round(R[o][:3, 3], 5).tolist() for o in OS], rot=[np.round(m2q(R[o]), 6).tolist() for o in OS])
+    clips = {}; B = []; off = 0
+    for s in 'hf':
+        R = squelette(TYPE[s])
+        for nom, c in CLIPS.items():
+            q, t, inf = prepare(nom, s, R); n = len(q); Q = np.round(q * 32767).astype(np.int16); D = Q.copy(); D[1:] = Q[1:] - Q[:-1]; B.append(D.transpose(1, 2, 0).astype('<i2').tobytes()); clips.setdefault(nom, {})[s] = dict(n=n, off=off, t=np.round(t, 4).ravel().tolist(), **{k: (float(v) if k in ('vitesse', 'orteil') else v) for k, v in inf.items()}); off += n * NB * 4
+    it['anims.bin'] = (b''.join(B), 'bin.gz'); av = []; geo = []; io_ = 0
+    for k, i in enumerate(CHOISIS):
+        A, tri, seg, b, fl = proche(i); inf = json.load(open(BRUT + f'etape/{i}.json')); tex = json.load(open(BRUT + f'etape/{i}.tex.json')); cfg = GARDE_ROBE[i]; R = {o: np.array(m) for o, m in inf['repos'].items()}; L = loin(i, b, fl, inf['sexe'], R); lo = []
+        for V, T, sg in L: geo += [colonnes(V), ecarts(T)]; lo.append(dict(v=len(V), t=len(T), seg=sg))
+        ops = [bool(x) for x in seg[3:]]; av.append(dict(id=i, sexe=inf['sexe'], role=cfg.get('role'), age=cfg.get('age'), paupiere=round(inf['paupiere'], 3), genre=cfg.get('manteau'), couvert=bool(cfg.get('manteau_toujours')), bonnet=cfg.get('bonnet', 0), options=ops, teintes={z: tex[z] for z in ('haut', 'bas') if z in tex}, loin=lo, pres=k // PAR, tri=len(tri)))
+        it[f'{i}.corps'] = (webp(F + f'{i}_loin_corps.png', 78, plancher=True), 'webp'); it[f'{i}.tete'] = (webp(F + f'{i}_loin_tete.png', 80), 'webp')
+    it['loin.bin'] = (b''.join(geo), 'bin.gz')
+    for n in ('acc', 'manteau', 'doudoune', 'parka'):
+        it[f'commun.{n}'] = (webp(F + f'commun_{n}.png', 80, 90, plancher=True), 'webp'); it[f'commun.{n}_n'] = (webp(F + f'commun_{n}_n.png', 82), 'webp')
+    it['info.json'] = (dict(os=OS, parents=IP, nb=NB, squelettes=sq, clips=clips, avatars=av, par=PAR), 'json.gz'); os.makedirs(S_, exist_ok=True); paquet.ecrit(S_ + 'base.pk', it); print('base.pk', os.path.getsize(S_ + 'base.pk') // 1024, 'Ko ; anims', {k: len(v[0]) // 1024 for k, v in it.items() if k in ('anims.bin', 'loin.bin')}, 'Ko bruts')
+
+def pres():
+    tot = 0
+    for g in range(0, len(CHOISIS), PAR):
+        it = {}
+        for i in CHOISIS[g:g + PAR]:
+            A, tri, seg, b, fl = proche(i); j = GARDE_ROBE[i].get('role') == 'joueur'; it[f'{i}.v'] = (colonnes(A), 'bin.gz'); it[f'{i}.i'] = (ecarts(tri), 'bin.gz'); it[f'{i}.json'] = (dict(v=len(A), t=len(tri), seg=seg), 'json')
+            it[f'{i}.corps'] = (webp(F + f'{i}_corps.png', 86, 85, plancher=True), 'webp'); it[f'{i}.tete'] = (webp(F + f'{i}_tete.png', 88), 'webp'); it[f'{i}.cheveux'] = (webp(F + f'{i}_cheveux.png', 64, 65, taille=768), 'webp'); it[f'{i}.corps_n'] = (webp(F + f'{i}_corps_n.png', 74), 'webp'); it[f'{i}.tete_n'] = (webp(F + f'{i}_tete_n.png', 70), 'webp')
+        n = S_ + f'pres_{g // PAR}.pk'; paquet.ecrit(n, it); tot += os.path.getsize(n)
+    print('pres', tot // 1024, 'Ko')
+
+if __name__ == '__main__':
+    q = sys.argv[1:] or ['base', 'pres']
+    if 'base' in q: base()
+    if 'pres' in q: pres()

@@ -1,0 +1,117 @@
+@ ambiance_zef — Zef, quand personne n'écoute. Et quand ça chauffe.
+
+== seul [variantes] | Il marche, il conduit, il se parle.
+1 zef : Bon. Qu'est-ce que je faisais, moi ?
+2 zef : Faudrait que je rappelle. Je sais plus qui. Tout le monde.
+3 zef : Huit mille. C'est rien, huit mille. C'est énorme.
+4 zef : J'ai pas faim. J'ai jamais dit que j'avais pas faim.
+5 zef : Ma mère dirait : tiens-toi droit. L'autre aussi, d'ailleurs.
+6 zef : Trente-trois ans, une camionnette. Y en a qui ont moins.
+7 zef : J'ai une sœur. J'ai une SŒUR. Faut que je m'habitue.
+8 zef : Il est où, le mardi ? Il est où, le mardi, papa ?
+
+== fourviere [variantes] | La colline d'en face, la basilique, au bout d'une rue.
+9 zef : Elle est toujours là, celle-là. Elle nous regarde manger.
+10 zef : Un éléphant à l'envers, y disent. Moi, je trouve qu'elle a l'air bien assise.
+11 zef : Il était là-haut. En face. Tout le temps. Et moi je faisais coucou au funiculaire.
+12 zef : La colline qui prie. Nous, on est celle qui rouspète.
+13 zef : Quand y a de la lumière en haut, je me demande chez qui.
+
+== pluie [variantes] | Il pleut.
+14 zef : Allez, vas-y. Rince-moi.
+15 zef : Y pleuvait, y pleut. C'est la version officielle.
+16 zef : Bonnet mouillé, moral mouillé.
+17 zef : Dans Gisèle, il pleut aussi. Mais assis.
+
+== nuit [variantes] | Tard.
+18 zef : Deux heures. L'heure des boulangers et des andouilles. Je fais pas de pain.
+19 zef : J'aime bien quand la ville ronfle.
+20 zef : Un réverbère sur deux. Celui-là, je te jure, il attend que je passe.
+21 zef : Je vais dormir. Après. Juste après.
+
+== matin [variantes] | Tôt.
+22 zef : Qui a inventé le matin ? Qu'il se dénonce.
+23 zef : Un croissant et je suis un homme. Deux, et je suis à l'heure.
+24 zef : Le brouillard. On voit pas les ennuis arriver, c'est reposant.
+
+== coin_pentes [variantes] | Chez lui.
+25 zef : Deux cent trente marches. Je les connais toutes. Y en a deux qui m'aiment pas.
+26 zef : Là, j'ai embrassé quelqu'un. Là, je suis tombé. C'était le même jour.
+27 zef : Ça sent l'ail. Ça sent la maison.
+
+== coin_vieux [variantes] | Vieux Lyon.
+28 zef : Ici, je baisse la voix. Je sais pas pourquoi. C'est les murs.
+29 zef : Des touristes. Bonjour ! Welcome ! La vraie, elle est derrière !
+30 zef : Il montait ces marches-là. Le jeudi. Avec les mêmes chaussures.
+
+== coin_presquile [variantes] | Presqu'île.
+31 zef : Bellecour. Trop grand. On dirait qu'ils ont oublié de mettre la ville.
+32 zef : Entre les deux. On est toujours entre les deux, ici.
+33 zef : Je me gare deux minutes. Lyonnaises, les minutes.
+
+== choc [variantes] | Il vient de heurter quelque chose.
+34 zef : C'est rien, c'est de la tôle !
+35 zef : Il était garé où, celui-là ? Sur MON trottoir ?
+36 zef : Désolé ! On fait un constat ? Non ? D'accord !
+37 zef : Gisèle a eu pire. Gisèle A FAIT pire.
+38 zef : Ça, c'était un poteau. Il a surgi.
+39 zef : Doucement ! Doucement, moi !
+
+== blesse [variantes] | Il est touché.
+40 zef : Aïe ! Mais aïe !
+41 zef : Ça pique. Ça pique beaucoup.
+42 zef : C'est du sang, ça ? C'est à moi ?
+43 zef : Maman va me tuer.
+44 zef : D'accord. Ça, c'est pas bon.
+45 zef : Je vais m'asseoir deux minutes. Non. Pas maintenant.
+
+== vole [variantes] | Il prend un véhicule qui n'est pas à lui.
+46 zef : Je vous la rends ! Un jour !
+47 zef : Elle démarre bien, dites donc !
+48 zef : C'est une urgence ! C'est toujours une urgence !
+49 zef : Pardon, hein. Y a du chauffage ? Oh, y a du chauffage.
+50 zef : J'emprunte ! Emprunter, c'est pas voler, c'est… Allez.
+
+== explosion [variantes] | Quelque chose a sauté, tout près.
+51 zef : Oh la. OH LA.
+52 zef : C'est pas moi. C'est un peu moi.
+53 zef : Elle était triste, je vous dis !
+54 zef : Bon. Ben on va marcher.
+
+== vitesse [variantes] | Très vite, depuis un moment.
+55 zef : Accroche-toi, Gisèle ! Ah non. C'est pas Gisèle.
+56 zef : Yaaa… pardon, madame !
+57 zef : Ça passe. Ça passe. Ça PASSE !
+58 zef : Papa disait que je conduisais comme on fuit. Ben ouais.
+
+== attente [variantes] | Il ne bouge plus depuis longtemps.
+59 zef : Je réfléchis. C'est pas une panne.
+60 zef : On y va ? Moi, j'attends personne, hein.
+61 zef : Le téléphone. Un point rouge. Je sais, je sais.
+62 zef : Si je reste là, quelqu'un va me mettre un lampadaire dessus.
+
+== vu [variantes] | Il voit l'ennemi.
+63 zef : Y en a un, là ! Y en a deux ! Y en a… On s'en va ?
+64 zef : Ils sont là ! Bonjour !
+65 zef : Je les vois ! Y me voient aussi !
+
+== recharge [variantes] | Il recharge.
+66 zef : Je recharge ! Tirez pas ! Non ? Bon !
+67 zef : Attends, attends, attends… voilà !
+68 zef : Elle est où, la fente ? Elle est où, la FENTE ?
+
+== flanc [variantes] | Il contourne.
+69 zef : Je passe par la cuisine !
+70 zef : Par derrière ! C'est ma spécialité !
+
+== perdu [variantes] | Il ne les voit plus.
+71 zef : Y sont passés où ? J'aime pas quand y sont passés.
+
+== repli [variantes] | Il recule.
+72 zef : On s'en va ! On s'en va très vite !
+
+== esquive [variantes] | On lui lance quelque chose.
+73 zef : C'est quoi, ça ? C'est QUOI, ÇA ?
+
+== grenade [variantes] | Il lance.
+74 zef : Attention, c'est chaud !

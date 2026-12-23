@@ -1,0 +1,14 @@
+// Scènes de l'histoire, en décor simple (façades, sol et mobilier de secours) mais avec les vrais personnages, véhicules et intérieurs :
+//   node tools/photo.mjs lab/histoire.js h00-3,h00-21 --q moyenne      vue = mission-numéro de réplique (docs/histoire/scenes/*.txt)
+import { creerRendu } from '../src/rendu/index.js';
+import { creerJeu } from '../src/jeu/jeu.js';
+const q = new URLSearchParams(location.search), niveau = q.get('q') || 'legere', [LA, HA] = (q.get('t') || '960x540').split('x').map(Number); document.body.style.cssText = 'margin:0;background:#000;overflow:hidden'; const canvas = document.createElement('canvas'); document.body.append(canvas);
+const sous = document.createElement('div'); sous.style.cssText = 'position:fixed;left:0;right:0;bottom:6%;text-align:center;font:600 22px sans-serif;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none'; document.body.append(sous);
+const R = await creerRendu({ canvas, niveau, ambiance: 'nuit', base: '/' }); R.taille(LA, HA); const ouvrier = (c) => new Worker('/__w/' + c, { type: 'module' }), choix = { boutiques: false, vegetation: false, mobilier: false, monuments: false, facades: q.get('vrai') ? undefined : 'secours', sol: q.get('vrai') ? undefined : 'secours' };
+const jeu = await creerJeu({ R, base: '/', niveau, ouvrier, choix, reglages: { histoire: false }, limite: 400000 }); console.log('modules :', JSON.stringify(jeu.M.etat), JSON.stringify(jeu.systemes.etat)); window.__jeu = jeu; let dernier = ''; jeu.bus.on('parle', (e) => { dernier = (e.nom ? e.nom + ' : ' : '') + e.texte; });
+window.__vues = (q.get('vues') || 'h00-3').split(','); const [n0] = window.__vues; void n0; let courante = null;
+window.__photo = async (nom, images = 2) => {
+  const [id, n] = nom.split('-'); let r = null; if (courante !== id || !jeu.partie.m) { if (jeu.partie.m) jeu.partie.termine(null); delete jeu.save.done?.[id]; courante = id; } r = await jeu.systemes.get('histoire').essai(id, +n, { choix: (q.get('choix') || '').split(',').filter(Boolean), recit: JSON.parse(q.get('recit') || '{}') }); console.log(nom, JSON.stringify(r), 'cam', R.camera.position.toArray().map((v) => +v.toFixed(1)).join(','));
+  await jeu.force(jeu.J); let i; for (let k = 0; k < images; k++) { jeu.pas(1 / 60); jeu.rend(); i = R.renderer.info.render; } sous.textContent = dernier; const c2 = document.createElement('canvas'); c2.width = canvas.width; c2.height = canvas.height; const g = c2.getContext('2d'); g.drawImage(canvas, 0, 0); g.font = `600 ${Math.round(canvas.height * 0.036)}px sans-serif`; g.textAlign = 'center'; g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, canvas.height * 0.9, canvas.width, canvas.height * 0.07); g.fillStyle = '#fff'; g.fillText(dernier.slice(0, 95), canvas.width / 2, canvas.height * 0.947); return { url: c2.toDataURL('image/jpeg', 0.9), triangles: i.triangles, appels: i.calls };
+};
+window.__pret = true;

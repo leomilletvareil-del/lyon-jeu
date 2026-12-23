@@ -1,0 +1,71 @@
+// Bibliothèque de matériaux : toutes les photos sont rangées dans deux tableaux de textures (2 unités de texture en tout, un seul programme).
+//   A = couleur sRGB + hauteur ; B = normale x, y + rugosité + occlusion.   Image droite : v monte vers le haut du mur, ou vers le faîtage d'un toit.
+import * as THREE from 'three';
+import { chargePaquet, oublie } from '../core/paquet.js';
+import { creerBranche } from './branche.js';
+import { Quad } from './quad.js';
+/** clarté des sols secs au soleil : l'enrobé vieilli d'une rue renvoie 10 à 15 % de la lumière, plus que la photo d'origine */
+const CLARTE = { asphalte: 1.42, asphalte_use: 1.32, trottoir: 1.12 };
+export async function creerMateriaux({ renderer, niveau, base = '', U, inverse, reflets, ultra }) {
+  const nomPk = niveau === 'legere' ? 'legere' : 'haute', url = (k) => `${base}assets/mat/${nomPk}_${k}.pk`;
+  const p0 = await chargePaquet(url(0)), meta = await p0.json('meta'), Ns = meta.cote, N = niveau === 'moyenne' ? Ns / 2 : Ns /* moitié de la photo : 95 Mo au lieu de 380 sur la carte graphique */, noms = meta.noms, D = noms.length;
+  const table = noms.map((n) => { const t = meta.table[n]; const l = .2126 * t.moy[0] + .7152 * t.moy[1] + .0722 * t.moy[2]; return { nom: n, ...t, gain: t.neutre ? .92 / l : CLARTE[n] || 1 }; });
+  const cible = (srgb) => { const c = new THREE.WebGLArrayRenderTarget(N, N, D, { depthBuffer: false, type: THREE.UnsignedByteType, format: THREE.RGBAFormat, colorSpace: srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+    const t = c.texture; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), niveau === 'haute' ? 8 : niveau === 'moyenne' ? 4 : 2); t.mipmapsAutoUpdate = false; return c; };
+  const A = cible(true), B = cible(false), lib = { A: { value: A.texture }, B: { value: B.texture } };
+  const u = { c: { value: null }, n: { value: null }, r: { value: null } };
+  const vert = 'varying vec2 vUv; void main(){ vUv = vec2( uv.x, 1. - uv.y ); gl_Position = vec4( position.xy, 0., 1. ); }';
+  // chaque plan est une vignette d'une image grise : on reste à un demi-pixel du bord
+  const pl = (t, k, n) => `texture2D( ${t}, vec2( ( clamp( vUv.x, .5 / ${(n === 3 ? Ns / 2 : Ns).toFixed(1)}, 1. - .5 / ${(n === 3 ? Ns / 2 : Ns).toFixed(1)} ) + ${k}. ) / ${n}., vUv.y ) ).r`;
+  const qa = new Quad(`uniform sampler2D c, r; varying vec2 vUv; void main(){ gl_FragColor = vec4( texture2D( c, vUv ).rgb, ${pl('r', 2, 3)} ); }`, u, vert), qb = new Quad(`uniform sampler2D n, r; varying vec2 vUv; void main(){ gl_FragColor = vec4( ${pl('n', 0, 2)}, ${pl('n', 1, 2)}, ${pl('r', 0, 3)}, ${pl('r', 1, 3)} ); }`, u, vert);
+  const avant = renderer.getRenderTarget(), prop = (t) => renderer.properties.get(t);
+  const texture = (b, srgb) => { const t = new THREE.Texture(b); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.needsUpdate = true; return t; };
+  let faits = 0; const pose = async (pk, i) => {
+    const [c, n, r] = await Promise.all(['c', 'n', 'r'].map((q) => pk.image(`${noms[i]}.${q}`))); const t = [texture(c, true), texture(n), texture(r)]; u.c.value = t[0]; u.n.value = t[1]; u.r.value = t[2];
+    const rt = renderer.getRenderTarget(); renderer.setRenderTarget(A, i); qa.rend(renderer); renderer.setRenderTarget(B, i); faits++; qb.rend(renderer); renderer.setRenderTarget(rt); for (const x of t) { x.dispose(); x.image.close?.(); }
+  };
+  await Promise.all(Array.from({ length: meta.lots }, async (_, k) => { const pk = await chargePaquet(url(k)); for (const nom in pk.index) if (nom.endsWith('.c')) await pose(pk, noms.indexOf(nom.slice(0, -2))); oublie(url(k)); }));
+  const gl = renderer.getContext(); for (const c of [A, B]) { renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, prop(c.texture).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); renderer.state.unbindTexture(); }
+  renderer.setRenderTarget(avant); qa.dispose(); qb.dispose();
+
+  const prepare = creerBranche({ U, niveau, table, lib, inverse, reflets, ultra }), cache = new Map(), SOLS = /^(asphalte|asphalte_use|trottoir|dalle_granit|pave|pave_vieux|bordure|gore_rouge|terre|gravier|quai)$/;
+  const fabrique = (nom, multi) => {
+    const i = noms.indexOf(nom), t = multi ? { r: 1, me: 0 } : table[i];
+    const m = new THREE.MeshStandardMaterial({ name: nom, color: 0xffffff, roughness: t.r, metalness: t.me, vertexColors: true });
+    m.defaultAttributeValues = { color: [1, 1, 1], uv: [0, 0], aMat: [0] }; // sans couleur de sommet : blanc
+    prepare(m, multi ? { biblio: {}, multi: true, sol: multi === 'sol' } : { biblio: { lyMi: { value: i }, lyMa: { value: new THREE.Vector4(1 / t.t, t.r, t.me, t.al) }, lyMb: { value: new THREE.Vector4(t.ma, t.pa, t.ro, t.gain) } }, sol: SOLS.test(nom), route: t.ro > 0 });
+    return m;
+  };
+  const sans = { // matériaux sans photo
+    verre: () => new THREE.MeshStandardMaterial({ color: 0x0b0f12, roughness: .06, metalness: 0, transparent: true, opacity: .55, envMapIntensity: 1.3 }),
+    vitre_sombre: () => new THREE.MeshStandardMaterial({ color: 0x11161b, roughness: .05, metalness: 0, envMapIntensity: 1.4 }),
+    chrome: () => new THREE.MeshStandardMaterial({ color: 0xd8dadd, roughness: .08, metalness: 1 }),
+    laiton: () => new THREE.MeshStandardMaterial({ color: 0xc9a25a, roughness: .28, metalness: 1 }),
+    caoutchouc: () => new THREE.MeshStandardMaterial({ color: 0x17181a, roughness: .82 }),
+  };
+  const mat = {
+    noms, table: meta.table, prepare, textures: lib, uniformes: U,
+    /** matériau partagé : ne pas le modifier. Inconnu -> magenta et avertissement */
+    get(nom) {
+      if (!cache.has(nom)) {
+        let m; if (noms.includes(nom)) m = fabrique(nom); else if (sans[nom]) { m = prepare(sans[nom]()); m.name = nom; } else { console.warn('matériau inconnu : ' + nom); m = prepare(new THREE.MeshStandardMaterial({ name: nom, color: 0xff00ff })); }
+        cache.set(nom, m);
+      }
+      return cache.get(nom);
+    },
+    /** copie modifiable : color multiplie la photo ; roughness et metalness remplacent les valeurs moyennes ; opts.taille = nouvelle taille réelle de la photo (m) */
+    variante(nom, props = {}) {
+      const { taille, sol, ...reste } = props; let m;
+      if (noms.includes(nom)) {
+        const i = noms.indexOf(nom), t = table[i]; m = new THREE.MeshStandardMaterial({ name: nom, color: 0xffffff, roughness: t.r, metalness: t.me, vertexColors: true }); m.setValues(reste); m.defaultAttributeValues = { color: [1, 1, 1], uv: [0, 0] };
+        prepare(m, { biblio: { lyMi: { value: i }, lyMa: { value: new THREE.Vector4(1 / (taille || t.t), t.r, t.me, t.al) }, lyMb: { value: new THREE.Vector4(t.ma, t.pa, t.ro, t.gain) } }, sol: sol ?? SOLS.test(nom), route: t.ro > 0 });
+      } else { m = mat.get(nom).clone(); m.setValues(reste); }
+      return m;
+    },
+    /** numéro d'un matériau pour l'attribut de sommet `aMat` */
+    indice: (nom) => noms.indexOf(nom),
+    /** UN matériau pour toute la bibliothèque : la géométrie porte un attribut `aMat` (1 nombre par sommet, constant par face) = mat.indice(nom). Un seul appel de dessin pour tout un immeuble. */
+    multi(sol = false) { const k = sol ? '*sol' : '*'; if (!cache.has(k)) cache.set(k, fabrique(k, sol ? 'sol' : 'mur')); return cache.get(k); },
+  };
+  return mat;
+}

@@ -1,0 +1,245 @@
+// Couche d'écriture des missions de l'histoire, au-dessus des verbes de src/jeu/recit/ (docs/equipes/jeu.md, § 8).
+//   const h = aide(m, 'h01');     h.joue('bloc')  h.cause('bavardage')  yield* h.scene('bloc', …)  yield* h.agit('bouchon:comptoir', 'Servir')
+// Règles : les textes viennent des scènes écrites (textes.js), les lieux de lieux.js (« cle », « cle@auto », « interieur:point »), jamais de coordonnées ici.
+// Tout reste sans effet pendant une reprise accélérée (m.rapide), et rien ne plante si un intérieur, un corps ou une arme manque.
+import { bloc, existe } from './textes.js';
+import { LIEUX, PORTES_INTERIEURS, INTERIEURS } from './lieux.js';
+import { PERSONNAGES } from './personnages.js';
+import { Discretion, ronde } from './discretion.js';
+
+const attente = (fini) => ({ get fini() { return fini(); }, arrete() {}, *[Symbol.iterator]() { while (!fini()) yield; } }), FINI = attente(() => true);
+const ecart = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+/** à la place d'un personnage que le jeu n'a pas pu créer : tout existe, rien ne bouge */
+const fantome = (o) => ({ ...o, fantome: true, x: o.x, z: o.z, y: o.y || 0, cap: o.cap || 0, v: 0, qui: o.qui, nom: o.nom || '', entite: { x: o.x, y: 0, z: o.z, h: 1.75, vie: 100, mort: false }, va: async () => true, suit() {}, fuit: async () => true, arrete() {}, regarde() {}, vise() {}, tire: () => false, frappe() {}, joue: async () => true, finGeste() {}, parle() {}, monte: async () => true, descend() {}, place(x, z, c) { this.x = this.entite.x = x; this.z = this.entite.z = z; this.cap = c ?? this.cap; }, retire() {}, sur() { return this; }, tombe() {} });
+/** le même acteur, dont parle() ne fait que bouger les lèvres (la réplique est déjà dite) */
+const muets = new WeakMap(), levres = (a) => { if (!a || a.joueur || !a.parle) return a; let q = muets.get(a); if (!q) muets.set(a, (q = Object.create(a, { parle: { value: (t, o) => a.parle(t, { ...o, muet: true }) } }))); return q; };
+export const aide = (m, fichier) => (m.aide ||= new Aide(m, fichier));
+
+export class Aide {
+  constructor(m, fichier) { this.m = m; this.jeu = m.jeu; this.f = fichier; this.vus = new Map(); this.dedans = null; this.guets = []; this.tChoc = 9; this.a = {}; this.rues = new Map(); if (existe(fichier, 'echec_mort')) m.defait.push(m.jeu.bus.on('mort', (e) => { if (e.cible === m.jeu.J.entite && m.jeu.partie.m === m) m.jeu.partie.termine({ ok: false, texte: this.texte('echec_mort') }); }, -5)); this.chaque((dt) => { this.tChoc = (m.choc || 0) > 4 ? 0 : this.tChoc + dt; }); }
+  get I() { return this.jeu.systemes?.get('interieurs') || null; }
+  get J() { return this.jeu.J; }
+  get rapide() { return this.m.rapide; }
+  get D() { return this.jeu.dialogues; }
+
+  // ---------- plusieurs surveillances à la fois ; renvoie de quoi l'arrêter
+  chaque(f) { const m = this.m, l = this.guets; l.push(f); m.chaque = (dt) => { for (let i = l.length - 1; i >= 0; i--) l[i](dt); }; return () => { const i = l.indexOf(f); if (i >= 0) l.splice(i, 1); }; }
+  /** fil parallèle : une fonction génératrice qui avance à chaque image pendant que le récit continue */
+  fil(g) { if (this.rapide) return FINI; const it = g.call(this); let fini = false; const f = { get fini() { return fini; }, arrete() { fini = true; }, *[Symbol.iterator]() { while (!fini) yield; } }; this.m.suivis.push(() => { if (!fini && it.next().done) fini = true; return fini; }); return f; }
+
+  // ---------- textes
+  l(b, { de = 0, a = Infinity, si = null } = {}) { const q = typeof b === 'string' ? bloc(this.f, b) : b; return (q?.l || []).filter((r, i) => i >= de && i < a && (!si || si(r, i))); }
+  bloc(b) { return bloc(this.f, b); }
+  /** une variante au hasard, pas deux fois de suite la même */
+  tire(b) { const L = this.l(b); if (!L.length) return null; let v = this.vus.get(b); if (!v || v.length >= L.length) this.vus.set(b, (v = v?.length > 1 ? [v[v.length - 1]] : [])); const R = L.filter((r) => !v.includes(r.cle)), r = R[Math.floor(Math.random() * R.length)] || L[0]; v.push(r.cle); return r; }
+  texte(b) { return this.tire(b)?.texte || ''; }
+
+  // ---------- parler
+  /** le joueur, vu comme un acteur : pour la caméra et les lèvres */
+  moi() { if (this.moi_) return this.moi_; const j = this.jeu, J = j.J, C = () => j.marcheur?.r, ess = (f) => { try { return f(); } catch { /* corps absent ou geste inconnu */ } }; return (this.moi_ = { joueur: true, get qui() { return j.personnages?.courant?.cle; }, get x() { return J.x; }, get y() { return J.y; }, get z() { return J.z; }, get cap() { return J.cap; }, get entite() { return J.entite; }, h: 1.76, parle: (t, o) => ess(() => C()?.parle?.(t, o)), joue: (n, o) => ess(() => C()?.joue?.(n, o)), regarde: (p) => ess(() => C()?.regarde?.(p)) }); }
+  /** le corps de quelqu'un : acteur présent, joueur, ou null (voix seule) */
+  corps(cle, nom = null) { if (cle && typeof cle === 'object') return cle; if (this.jeu.personnages?.courant?.cle === cle) return this.moi(); const L = this.m.acteurs.filter((q) => q.qui === cle && !q.entite?.mort); return (nom && L.find((q) => q.role === nom)) || L[0] || null; }
+  voix(r) { const p = PERSONNAGES[r.qui] || {}; return { cle: r.qui, nom: r.nom || p.nom || r.qui, couleur: p.couleur || '#5a6272', voix: r.qui, acteur: levres(this.corps(r.qui, r.nom)) }; }
+  dis(r, o = {}) { if (this.rapide || !r) return FINI; const q = this.D.dis(this.voix(r), r.texte, { voix: r.qui, cle: r.cle, ...o }); return attente(() => q.fini); }
+  *suite(L, fn = null) { let i = 0; for (const r of L) { if (r.silence) yield* this.m.attend(r.silence); fn?.[i++]?.(); yield* this.dis(r); } }
+  /** ° toutes les répliques d'un bloc, l'une après l'autre ; yield* pour attendre la dernière. fn : { 2: () => … } exécutée quand commence la troisième (faite aussi en reprise) */
+  joue(b, o) { const L = this.l(b, o), fn = o?.fn; if (this.rapide) { for (const k in fn || {}) fn[k](); return FINI; } return this.fil(function* () { yield* this.suite(L, fn); }); }
+  /** ° une variante au hasard ; repos : secondes minimum entre deux ; urgent : coupe la parole */
+  un(b, { repos = 0, urgent = false } = {}) { if (this.rapide) return FINI; const t = this.jeu.temps, k = 'r:' + b; if (repos && t - (this.vus.get(k) ?? -1e9) < repos) return FINI; if (!urgent && repos && this.D.occupe) return FINI; this.vus.set(k, t); return this.dis(this.tire(b), { urgent }); }
+  /** le moment se prête-t-il à une conversation ? */
+  get tranquille() { const j = this.jeu; return !j.sceneActive && !(j.police?.etoiles > 0) && this.tChoc > 2.2 && !j.figeUi; }
+  /** ° bavardage : avance quand tout est calme, se tait dès que ça chauffe, reprend avec un mot de liaison. Un nouveau bavardage remplace le précédent. */
+  cause(b, { apres = 1, ecart: gap = 0.45, si = null, de, a, avec = null } = {}) {
+    if (this.rapide) return FINI; this.bavarde?.arrete(); const L = this.l(b, { de, a }), ok = () => this.tranquille && (!si || si()) && (!avec || this.avec(avec)); let n = 0;
+    const f = this.fil(function* () {
+      yield* this.m.attend(apres); let coupe = 0;
+      for (let i = 0; i < L.length; i++) {
+        n = i; let t = 0; while (!ok() || this.D.occupe) { t += this.m.dt; if (!ok()) coupe = Math.max(coupe, t); yield; }
+        if (coupe > 2.5 && i > 0 && existe('joueurs', 'reprise_' + L[i].qui)) yield* this.dis(this.tireDe('joueurs', 'reprise_' + L[i].qui)); coupe = 0;
+        if (L[i].silence) yield* this.m.attend(L[i].silence); const q = this.dis(L[i]); while (!q.fini) { if (this.tChoc < 0.2) { this.D.coupe(); coupe = 3; } yield; } yield* this.m.attend(gap);
+      } n = L.length;
+    }); Object.defineProperty(f, 'reste', { get: () => (f.fini ? 0 : L.length - n) }); return (this.bavarde = f);
+  }
+  /** arrivé trop tôt : laisse finir la conversation s'il n'en reste presque rien, sinon la coupe */
+  *finit(f = this.bavarde, max = 5) { if (!f || this.rapide) return; if ((f.reste ?? 0) > max) { f.arrete(); return; } let t = 0; while (!f.fini && t < 40) { t += this.m.dt; yield; } f.arrete(); }
+  tireDe(f, b) { const s = this.f; this.f = f; try { return this.tire(b); } finally { this.f = s; } }
+  /** ° appel : la partie continue */
+  tel(b) { if (this.rapide) return FINI; const B = this.bloc(b); if (!B) return FINI; const moi = this.jeu.personnages?.courant?.cle; return this.m.appel(B.avec || B.l.find((r) => r.qui !== moi)?.qui || 'inconnu', B.l.map((r) => [r.qui === moi ? 'moi' : r.qui, r.texte, { cle: r.cle, voix: r.qui }])); }
+  /** ° messages écrits, l'un après l'autre */
+  sms(b, delai = 0.4) { const L = this.l(b); return this.fil(function* () { yield* this.m.attend(delai); for (const r of L) { this.m.dit(r.qui, r.texte); yield* this.m.attend(1.6); } }); }
+  /** ° conversations d'ambiance, dans le désordre, tant que le fil n'est pas arrêté */
+  fond(b, { ecart: gap = 4, r = 30 } = {}) { return this.fil(function* () { for (;;) { yield* this.m.attend(gap * (0.6 + Math.random() * 0.8)); if (this.jeu.sceneActive || this.D.occupe) continue; const q = this.tire(b); if (!q) return; const a = this.corps(q.qui); if (a && !a.joueur && ecart(a, this.J) > r) continue; yield* this.dis(q); } }); }
+  /** au grand coup : pendant que l'une perce, l'autre vend des obsèques, à l'étage */
+  *scene_b() { yield* this.joue('b_zef'); yield* this.cause('b_conversation', { apres: 2, ecart: 1.6 }); }
+  *echec(b) { this.m.echec(this.texte(b)); yield; }
+  rate(b) { this.m.echec(this.texte(b)); }
+  /** résultat de la mission : le procès-verbal de Basile */
+  fin(gain = 0, b = 'bilan', o = {}) { return { gain, texte: this.texte(b), ...o }; }
+
+  // ---------- lieux
+  /** « cle » (à pied), « cle@auto » (garé), « interieur:point », [x, z, cap] ou { x, z } -> { x, z, y?, cap } */
+  pt(ref) {
+    if (!ref) return { x: this.J.x, z: this.J.z, cap: this.J.cap }; if (Array.isArray(ref)) return { x: ref[0], z: ref[1], cap: ref[2] || 0 }; if (typeof ref === 'object') return ref;
+    if (ref.includes(':')) { const [c, p] = ref.split(':'), q = this.I && (this.I.point || this.I.ancre)?.call(this.I, c, p); return q ? { x: q.x, y: q.y, z: q.z, cap: q.cap ?? 0, dedans: c } : this.dehors(c, p); }
+    const [c, mode] = ref.split('@'), L = LIEUX[c]; if (!L) { console.warn(`[histoire] lieu inconnu : ${ref}`); return { x: this.J.x, z: this.J.z, cap: 0 }; } if (mode === 'auto') { const a = L.auto || [L.x, L.z, L.cap]; return { x: a[0], z: a[1], cap: a[2] || 0, cle: c }; } return { x: L.x, z: L.z, cap: L.cap, cle: c };
+  }
+  /** sans l'équipe INTÉRIEURS : les points d'un intérieur sont rangés dans la rue, devant la porte */
+  dehors(cle, nom) {
+    const k = cle + ':' + nom, v = this.rues.get(k); if (v) return v; const W = this.jeu.W, [x, z, c] = PORTES_INTERIEURS[cle] || PORTES_INTERIEURS.bouchon, L = INTERIEURS[cle] || [], n = Math.max(0, L.indexOf(nom)), sx = Math.sin(c), sz = Math.cos(c); let b = null;
+    for (let t = 0; t < 30 && !b; t++) { const u = (((n + t) % 9) - 4) * 1.7, w = 2.2 + Math.floor(((n + t) % 18) / 9) * 1.5, X = x + sx * w + sz * u, Z = z + sz * w - sx * u; if (!W.batimentA(X, Z) && !W.surEau?.(X, Z) && W.murs.rayon(x + sx * 2, z + sz * 2, X, Z) > 0.99) b = { x: X, z: Z, cap: c + Math.PI, dehors: true }; }
+    b ||= { x: x + sx * 2.2, z: z + sz * 2.2, cap: c + Math.PI, dehors: true }; this.rues.set(k, b); return b;
+  }
+  /** un point libre à d mètres de ref, dans la direction a (relative au cap de ref) ou la plus proche possible ; tourné vers ref */
+  pres(ref, d = 1.6, a = 0) { const p = this.pt(ref), W = this.jeu.W; for (let i = 0; i < 16; i++) { const g = (p.cap || 0) + a + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.39, x = p.x + Math.sin(g) * d, z = p.z + Math.cos(g) * d; const S = p.dedans && W.salle?.dans(p.x, p.z, p.y) ? W.salle : null; if (S ? S.dans(x, z, p.y) && S.murs.rayon(p.x, p.z, x, z) > 0.98 : p.dedans || (!W.batimentA(x, z) && W.murs.rayon(p.x, p.z, x, z) > 0.98)) return { x, z, y: p.y, cap: g + Math.PI, dedans: p.dedans }; } return { ...p, cap: (p.cap || 0) + Math.PI }; }
+  d(ref) { return ecart(this.pt(ref), this.J); }
+  nomDe(cle) { return LIEUX[cle]?.nom || cle; }
+
+  // ---------- se déplacer
+  /** ° va la voiture : jusqu'au lieu, garé */
+  *roule(ref, texte, o = {}) { yield* this.m.va(this.pt(typeof ref === 'string' && !ref.includes('@') && !ref.includes(':') ? ref + '@auto' : ref), { rayon: 12, texte, ...o }); }
+  /** un trajet en voiture qui raconte quelque chose. cause : bavardage ; coupe : une fois la conversation finie et ces secondes passées, le reste se fait dans un fondu ; sinon le joueur peut l'écourter (E) */
+  *trajet(ref, texte, { cause = null, fil = null, coupe = 0, titre = '', heure, avec = null, apres = 2.5, ecart: gap = 0.9, reste = 5, ...o } = {}) {
+    const m = this.m, j = this.jeu, J = this.J, p = this.pt(typeof ref === 'string' && !ref.includes('@') ? ref + '@auto' : ref); if (this.rapide) { if (texte) m.ligne = texte; return; }
+    const f = fil || (cause ? this.cause(cause, { apres, ecart: gap, avec }) : null); let t = 0, saute = false; const libre = () => (!f || f.fini) && ecart(p, J) > 320 && J.vehicule && !(j.police?.etoiles > 0) && !j.sceneActive;
+    const inv = j.invites.point({ x: J.x, z: J.z, r: 1e7, voiture: true, priorite: 3, texte: 'Passer le trajet', si: () => !J.pied && t > 12 && j.V.vitesse > 4 && libre(), action: () => (saute = true) }), otes = () => inv.retire(); m.defait.push(otes);
+    const va = m.va(p, { rayon: 12, texte, ...o }); while (!va.next().done) { t += m.dt; if ((saute || (coupe && t > coupe)) && libre()) { m.P.but(null); yield* m.promesse(j.ui.fondu(titre, async () => { if (heure !== undefined) j.regleHeure(heure, 0); await j.tp(p.x, p.z, p.cap || 0); j.cam.saut = true; }, 0.6)); break; } yield; } otes(); if (texte) m.ligne = texte; if (f) yield* this.finit(fil ? this.bavarde : f, reste);
+  }
+  *marche(ref, texte, o = {}) { yield* this.m.va(this.pt(ref), { pied: true, libre: true, rayon: 2.6, texte, ...o }); }
+  /** joue une suite, mais l'abandonne (rend null) dès que fini() est vrai */
+  *limite(g, fini) { for (;;) { if (fini()) { g.return?.(); this.m.P.but(null); this.D.vide(); return null; } const r = g.next(); if (r.done) return r.value; yield; } }
+  /** attendre un appui sur E à cet endroit. maintien : secondes à rester */
+  *agit(ref, texte, { ligne = null, r = 2, si = null, maintien = 0, geste = null, but = true } = {}) {
+    const m = this.m; if (ligne) m.ligne = ligne; if (this.rapide) return; const c = ref?.entite ? ref : this.pt(ref); let fait = false; const inv = this.jeu.invites.point({ x: c.x, z: c.z, y: c.y, r, priorite: 3, texte, si, action: () => (fait = true) }), otes = () => inv.retire(); m.defait.push(otes); if (but) m.P.but(c, { pied: true, libre: true });
+    while (!fait) { inv.x = c.x; inv.z = c.z; inv.y = c.y; yield; } otes(); m.P.but(null); if (geste) this.moi().joue(geste, { duree: Math.max(1.2, maintien) });
+    if (maintien) { let t = 0; while (t < maintien) { t += m.dt; m.jauge('action', { valeur: t / maintien, texte }); yield; } m.jauge('action', null); }
+  }
+  /** plusieurs gestes possibles : { cle: { ref, texte, si } } -> la clé choisie (retenue en cas de reprise) */
+  *agitUn(choix, { ligne = null, r = 2 } = {}) { if (ligne) this.m.ligne = ligne; return yield* this.m.note(this.agitUn_(choix, r), Object.keys(choix)[0]); }
+  *agitUn_(choix, r) {
+    const m = this.m; if (this.jeu.faux) { yield; const l = Object.keys(choix).filter((k) => !choix[k].si || choix[k].si()), k = this.jeu.prefere(l) || l[0], c = this.pt(choix[k].ref); this.J.x = c.x; this.J.z = c.z; return k; } let fait = null; const P = Object.entries(choix).map(([k, o]) => { const c = o.ref?.entite ? o.ref : this.pt(o.ref); return { k, c, inv: this.jeu.invites.point({ x: c.x, z: c.z, y: c.y, r: o.r || r, priorite: 3, texte: o.texte, si: o.si, action: () => (fait = k) }) }; }), otes = () => { for (const p of P) p.inv.retire(); }; m.defait.push(otes); let v = null, t = 0;
+    while (!fait) { if ((t -= m.dt) <= 0) { t = 0.5; const b = P.filter((p) => !choix[p.k].si || choix[p.k].si()).reduce((x, p) => (!x || ecart(p.c, this.J) < ecart(x.c, this.J) ? p : x), null); if (b && b !== v) { v = b; m.P.but(b.c, { pied: true, libre: true }); } } for (const p of P) { p.inv.x = p.c.x; p.inv.z = p.c.z; } yield; } otes(); m.P.but(null); return fait;
+  }
+
+  // ---------- intérieurs
+  /** aller à la porte et entrer */
+  *entre(cle, texte = null, { par, porte = true } = {}) {
+    const m = this.m, L = Object.values(LIEUX).find((l) => l.interieur === cle); if (porte && L && !this.estDans(cle)) yield* this.marche(L.cle, texte || `Entre : ${L.nom}`, { rayon: 5 }); this.dedans = cle; if (this.rapide || !this.I?.entre) return; this.chezNous(cle); if (!this.estDans(cle)) yield* m.interieur(cle, { texte: texte || undefined, par });
+  }
+  estDans(cle) { const c = this.I?.courant; return !!c && (c === cle || this.I.lieu?.(cle)?.cle === c); }
+  *sort(o) { this.dedans = null; this.jeu.partie.sansSortie = false; if (this.rapide || !this.I?.courant) return; yield* this.m.sort(o); }
+  /** dans le noir d'un fondu : poser le joueur quelque part, dedans ou dehors */
+  async met(ref, { cap } = {}) {
+    const I = this.I, j = this.jeu, dedans = typeof ref === 'string' && ref.includes(':'); if (dedans && I?.entre) { const [c, q] = ref.split(':'); this.chezNous(c); this.dedans = c; await I.entre(c, { fondu: false, par: q }); if (cap !== undefined && j.marcheur) { j.marcheur.lacet = cap; } return; }
+    if (I?.courant) await I.sort?.({ fondu: false }); this.dedans = dedans ? ref.split(':')[0] : null; j.partie.sansSortie = false; const p = this.pt(ref); await j.tp(p.x, p.z, cap ?? p.cap ?? 0, { pied: true });
+  }
+  /** le lieu est à nous : ouvert, sans ses employés ni ses clients habituels, et l'on n'en sort pas par mégarde */
+  chezNous(cle) { const I = this.I, P = this.jeu.partie; this.lieux ||= new Set(); if (!I || this.rapide) return; P.sansSortie = true; if (this.lieux.has(cle)) return; this.lieux.add(cle); I.ouvre?.(cle); I.peuple?.(cle, false); this.m.defait.push(() => { P.sansSortie = false; I.peuple?.(cle, undefined); }); }
+
+  // ---------- personnages présents
+  /** { qui, x, z… } : tenue et corps viennent de personnages.js ; invincible sauf o.mortel */
+  acteur(cle, ref, o = {}) {
+    const p = this.pt(ref), P = PERSONNAGES[cle] || {}, d = { qui: cle, x: p.x, z: p.z, cap: o.cap ?? p.cap ?? 0, invincible: !o.mortel, camp: 'civil', ...(p.y !== undefined ? { y: p.y } : {}), ...o }; delete d.mortel; for (const k in d) if (d[k] === undefined) delete d[k]; const a = this.m.acteur(d) || fantome({ ...d, nom: P.nom }); a.role = o.role || null; this.a[cle] = a; return a;
+  }
+  /** { mado: 'bouchon:comptoir', fine: [x, z] } -> les acteurs, par clé */
+  troupe(l, o = {}) { const r = {}; for (const k in l) r[k] = this.acteur(k, l[k], o); return r; }
+  /** n inconnus autour d'un point ; ils regardent vers le point */
+  figurants(n, ref, { rayon = 4, qui = null, ...o } = {}) { const out = []; for (let i = 0; i < n; i++) { const p = this.pres(ref, rayon * (0.6 + 0.4 * ((i * 7) % 5) / 4), (i / n) * Math.PI * 2); out.push(this.acteur(qui || (i % 2 ? 'passant' : 'passante'), p, { avatar: i % 2 ? 'homme' : 'femme', ...o })); } return out; }
+  /** quelqu'un qui reste avec le joueur : suit à pied, monte et descend tout seul */
+  compagnon(a, { d = 2 } = {}) { if (!a || a.fantome) return a; let dans = null, sort = 0; const J = this.J; if (!this.rapide) a.suit?.(J, d); const fin = this.chaque((dt) => { if (a.entite?.mort || a.libre) return; const v = J.vehicule; if (v && !dans) { const e = ecart(a, v); if (e < 7 && v.v < 2.5) { dans = v; a.monte?.(v, 'passager'); } else if (e > 45) { dans = v; a.monte?.(v, 'passager', { vite: true }); if (!a.vehicule) { a.place?.(v.x, v.z); a.monte?.(v, 'passager', { vite: true }); } } } else if (!v && dans) { if ((sort += dt) > 0.3) { sort = 0; dans = null; a.descend?.(); a.suit?.(J, d); } } else if (!v && ecart(a, J) > 60) { const p = this.pres(J, 6, Math.PI); a.place?.(p.x, p.z, p.cap); a.suit?.(J, d); } }); a.quitte = () => { fin(); if (a.vehicule) a.descend?.(); a.arrete?.(); }; return a; }
+  /** où en est un compagnon : dans la voiture avec moi, ou à portée de voix */
+  avec(a, r = 9) { return a.fantome || a.vehicule === this.J.vehicule || ecart(a, this.J) < r; }
+  modele(...l) { const M = this.jeu.M?.vehicules?.modeles || {}; return l.find((k) => M[k]) || l[l.length - 1]; }
+  /** un véhicule posé exactement à la place de stationnement d'un lieu */
+  voiture(ref, { modele = 'berline', couleur, cap, ...o } = {}) { const p = this.pt(typeof ref === 'string' && !ref.includes('@') ? ref + '@auto' : ref); return this.m.vehicule({ route: false, modele: Array.isArray(modele) ? this.modele(...modele) : modele, couleur, x: p.x, z: p.z, cap: cap ?? p.cap ?? 0, garde: true, ...o }); }
+
+  // ---------- se cacher, suivre, courir après
+  discret(o) { return new Discretion(this, o); }
+  ronde(a, points, o) { return ronde(this, a, points, o); }
+  /** quelqu'un court le long d'étapes et règle sa vitesse sur le joueur : toujours devant, jamais trop loin. Rend 'arrive' ou 'attrape'. */
+  *talonne(a, etapes, { ligne = null, max = 48, patience = 6, perdu = 'echec_seme', prise = 0, touche = null, lent = 1 } = {}) {
+    const m = this.m, J = this.J; if (ligne) m.ligne = ligne; if (this.rapide) { const f = this.pt(etapes[etapes.length - 1]); a.place?.(f.x, f.z, f.cap); return 'arrive'; } m.P.but(a, { pied: true, libre: true, icone: 'cible' }); let loin = 0, i = 0, r = null, sec = 0;
+    const P = etapes.map((p) => this.pt(p)), va = (v) => { const p = P[i]; r = { fini: false, v }; const q = r; Promise.resolve(a.va?.(p.x, p.z, { allure: this.jeu.acteurs.secours ? 'course' : v, arrive: 1 })).then((ok) => { q.fini = true; q.ok = ok; }); };
+    while (i < P.length) {
+      const d = ecart(a, J), v = (d < 6 ? 5.6 : d < 14 ? 4.7 : d < 26 ? 3.9 : 3.1) * lent; if (!r || (Math.abs(v - r.v) > 0.5 && !this.jeu.acteurs.secours && (sec += m.dt) > 0.7)) { sec = 0; va(v); } if (r.fini) { if (r.ok === false && ecart(a, P[i]) > 3) { if (++a.essais > 4) a.place?.(P[i].x, P[i].z); else a.essais = (a.essais || 0) + 1; va(v); } else { i++; r = null; continue; } }
+      if (a.entite?.mort) m.echec(touche || 'Il ne dira plus rien'); if (prise && d < prise) { m.P.but(null); return 'attrape'; } loin = d > max ? loin + m.dt : 0; m.extra = loin > 1 ? 'Tu le perds de vue' : `${Math.round(d)} m`; if (loin > patience) this.rate(perdu); yield;
+    } m.extra = ''; m.P.but(null); return 'arrive';
+  }
+
+  // ---------- scènes
+  /** cadrage automatique : large pour poser, puis champ et contrechamp du même côté, un plan sur celui qui écoute à chaque silence */
+  plans(L, o = {}) {
+    const P = [], C = L.map((r) => this.corps(r.qui, r.nom)), premier = C.find(Boolean) || this.moi(); let k = 0, dern = null;
+    const autre = (i) => { for (const [d, n] of [[-1, i], [1, L.length - i]]) for (let j = 1; j <= n; j++) { const q = C[i + d * j]; if (q && q !== C[i]) return q; } return C[i] !== this.moi() ? this.moi() : this.m.acteurs.find((a) => a !== C[i]) || null; };
+    L.forEach((r, i) => {
+      const S = C[i], T = o.vers || autre(i), cote = S === premier ? 1 : -1, w = this.voix(r), qui = { qui: r.qui, nom: w.nom, voix: r.qui, couleur: w.couleur, parle: (t, q) => S?.parle?.(t, { ...q, muet: true }) }, texte = [qui, r.texte, { cle: r.cle, voix: r.qui }], perso = o.plans?.[i] || o.plans?.[r.n];
+      if (r.silence && !perso) P.push({ camera: T && S ? { cadre: 'face', sur: T, avec: S, cote: -cote } : dern, duree: Math.min(2.4, r.silence) });
+      let cam; if (perso) cam = perso.camera || perso; else if (o.camera) cam = o.camera; else if (!S) cam = dern || { cadre: 'large', sur: premier }; else if (i === 0) cam = T ? { cadre: ecart(S, T) > 5 ? 'large' : 'duo', sur: S, avec: T, cote: 1 } : { cadre: 'large', sur: S }; else if (S === P.dernier && k % 3) cam = dern; else cam = ++k % 5 === 4 && T ? { cadre: 'duo', sur: premier, avec: S === premier ? T : S, cote: 1 } : { cadre: k % 2 || !T ? 'face' : 'epaule', sur: S, avec: T, cote };
+      const av = P[P.length - 1]; if (av && cam === dern && av.texte && !perso?.action) av.texte.push(texte); else P.push({ camera: cam, texte: [texte], action: perso?.action, duree: perso?.duree }); dern = cam; P.dernier = S;
+    });
+    if (o.action) { const a = P[0]?.action; if (P[0]) P[0].action = (m, passe) => { a?.(m, passe); return o.action(m, passe); }; else P.push({ camera: o.camera, action: o.action, duree: 1.5 }); } if (o.fin) P.push(o.fin); return P;
+  }
+  /** scène jouée devant la caméra. o : { plans: { i: {…} }, camera, vers, action, fin, de, a, si, passable } */
+  *scene(b, o = {}) { const L = this.l(b, o); this.bavarde?.arrete(); if (!this.rapide) this.face(L); yield* this.m.scene(this.plans(L, o), { passable: o.passable !== false }); }
+  /** ceux qui se parlent se tournent les uns vers les autres ; ceux qui sont assis ne tournent que la tête */
+  face(L) {
+    const m = this.m, J = this.J, C = this.jeu.marcheur?.r, parlent = new Set(L.map((r) => r.qui)), A = m.acteurs.filter((a) => !a.vehicule && !a.entite?.mort && !a.fantome && parlent.has(a.qui) && ecart(a, this.J) < 9); let b = null, bd = 9;
+    for (const a of A) { const d = ecart(a, J); if (d < bd) { bd = d; b = a; } } for (const a of A) { const v = a === b || !b ? J : ecart(a, J) < 3.2 ? J : b; a.regarde?.(v); if (a.posture === 'assis' || a.libre) continue; try { a.tourne?.(v); } catch { /* corps simple */ } }
+    if (b && J.pied && C && !C.geste) { const c = Math.atan2(b.x - J.x, b.z - J.z); C.cap = c; C.camCap = c; J.cap = c; }
+  }
+  /** caméra posée devant le pare-brise d'un véhicule : on voit les deux de face */
+  cabine(v, { cote = 1, d = 2.9, h = 1.5, fov = 34 } = {}) { const s = Math.sin(v.cap), c = Math.cos(v.cap), k = (v.L || 4.6) / 2 + d - 1; return { de: [v.x + s * k + c * 0.9 * cote, h, v.z + c * k - s * 0.9 * cote], vers: [v.x + s * 0.35, 1.18, v.z + c * 0.35], fov }; }
+  /** scène entendue derrière une façade : la caméra regarde la fenêtre et s'approche très lentement */
+  *facade(b, { porte, h = 4.6, recul = 9, ...o } = {}) {
+    this.bavarde?.arrete();
+    const [x, z, c] = Array.isArray(porte) ? porte : PORTES_INTERIEURS[porte] || [this.J.x, this.J.z, 0], sx = Math.sin(c), sz = Math.cos(c), W = this.jeu.W, lib = W.murs.rayon(x + sx * 0.6, z + sz * 0.6, x + sx * recul, z + sz * recul), d = Math.max(3.4, Math.min(recul, recul * lib * 0.92)), u = 2.2;
+    const lat = W.murs.rayon(x + sx * d, z + sz * d, x + sx * d + sz * u, z + sz * d - sx * u) > 0.98 ? u : 0; yield* this.m.scene(this.plans(this.l(b, o), { ...o, camera: { de: [x + sx * d + sz * lat, 1.7, z + sz * d - sx * lat], a: [x + sx * (d - 0.9) + sz * lat * 0.6, 1.9, z + sz * (d - 0.9) - sx * lat * 0.6], vers: [x, h, z], fov: 40 } }), { passable: true });
+  }
+  /** fondu au noir : le temps passe, on se retrouve ailleurs. { lieu, heure, ambiance, qui, fn } */
+  *ellipse(texte = '', { lieu = null, heure, ambiance, qui = null, fn = null, cap } = {}) {
+    const m = this.m, j = this.jeu; if (heure !== undefined || ambiance) m.decor({ heure, ambiance }); if (this.rapide) { if (qui) j.personnages?.impose?.(qui); if (typeof lieu === 'string' && lieu.includes(':')) this.dedans = lieu.split(':')[0]; else if (lieu) this.dedans = null; fn?.(true); return; }
+    yield* m.promesse(j.ui.fondu(texte, async () => { if (qui) j.personnages?.impose?.(qui); if (heure !== undefined) j.regleHeure(heure, 0); if (ambiance) j.regleAmbiance(ambiance, 0); if (lieu) await this.met(lieu, { cap }); await fn?.(false); j.cam.saut = true; }, 0.6));
+  }
+  /** passer à l'autre personnage */
+  *devient(qui, o = {}) { yield* this.ellipse(o.texte ?? PERSONNAGES[qui]?.nom ?? '', { ...o, qui }); }
+  /** point de reprise ; remet() est appelée si l'on repart d'ici après un échec */
+  *point(nom, remet = null) {
+    const avant = this.rapide; this.m.point(nom); if (!avant || this.rapide) return; yield; yield; const c = this.dedans, I = this.I; if (c && I?.entre && !this.estDans(c)) yield* this.m.promesse(I.entre(c, { fondu: false })); this.D.vide(); await_(remet?.());
+  }
+
+  /** passer une vraie traboule du jeu (invite de JEU) ; b : de l'autre côté vers celui-ci */
+  *traboule(id, texte, { sens = 'a' } = {}) {
+    const m = this.m, t = m.P.traboules.find((q) => q.id === id); if (texte) m.ligne = texte; if (this.rapide || !t) return; const A = sens === 'b' ? t.b : t.a, B = sens === 'b' ? t.a : t.b; m.P.but(A, { pied: true, libre: true }); this.passage = { de: A, vers: B }; while (ecart(B, this.J) > 7 || !this.J.pied) yield; this.passage = null; m.P.but(null);
+  }
+  /** la façade la plus proche d'un point de rue : [x, z, cap vers la rue] */
+  mur(ref, r = 14) { const p = this.pt(ref), W = this.jeu.W; let b = null, bd = 9; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r, l = W.murs.rayon(p.x, p.z, x, z) * r; if (l < bd && l > 0.8) { bd = l; b = [p.x + Math.sin(a) * l, p.z + Math.cos(a) * l, a + Math.PI]; } } return b || [p.x, p.z + 3, Math.PI]; }
+
+  // ---------- armes, combats, jeux d'adresse
+  /** ° donne une arme au joueur, chargée ; retirée à la fin de la mission si prete */
+  arme(cle, munitions = 24, { prend = true, prete = false } = {}) { if (this.rapide) return; const A = this.jeu.armes; if (!A?.donne) return; const avait = A.possede?.(cle); try { A.donne(cle, { munitions, prend }); if (prete && !avait) this.m.defait.push(() => A.retire?.(cle)); } catch (e) { console.error('[histoire] arme', e.stack || e); } }
+  range() { try { this.jeu.armes?.prend?.('poing'); } catch { /* sans armes */ } }
+  /** fiche d'adversaire pour m.combat */
+  ennemi(qui, ref, o = {}) { const p = this.pt(ref), P = PERSONNAGES[qui] || {}; return { qui, x: p.x, z: p.z, cap: p.cap || 0, camp: P.camp, arme: 'pistolet', vie: 70, precision: 0.4, ...(p.y !== undefined ? { y: p.y } : {}), ...o }; }
+  /** pendant une bagarre voulue par l'histoire, personne n'appelle la police */
+  huisClos(oui = true) { const L = this.jeu.loi; if (!L) return; if (oui && !this.muetNote) { this.muetNote = true; this.m.defait.push(() => { L.muet = false; }); } L.muet = oui; }
+  /** jeu d'adresse (epreuves.js) : f() ouvre et rend une promesse ; le résultat est retenu pour les reprises */
+  *epreuve(f, defaut = true) { const m = this.m; return yield* m.note((function* () { return yield* m.promesse(f()); })(), defaut); }
+
+  /** même chose pour une épreuve jouée dans la ville (fonction génératrice) */
+  *epreuve2(g, defaut = 0) { return yield* this.m.note(g, defaut); }
+
+  // ---------- circonstances
+  /** ° temps qu'il fait, au-delà des ambiances du jeu : 'brouillard', 'couvert', 'neige', 'orage', 'pluie', 'beau' */
+  meteo(nom, s = 4) { const c = this.jeu.R?.ciel; if (!c?.meteo) return; if (!this.meteoNotee) { this.meteoNotee = true; this.m.defait.push(() => c.meteo('beau', 20)); } c.meteo(nom, this.rapide ? 0 : s); }
+  /** ° heure, temps, foule, circulation : rendus à la fin de la mission */
+  decor(o) { return this.m.decor(o); }
+  /** ° joueur témoin d'un accrochage : f(force) à chaque choc du véhicule */
+  surChoc(f, seuil = 3.5) { let t = 0; return this.chaque((dt) => { t -= dt; if ((this.m.choc || 0) > seuil && t <= 0) { t = 0.8; f(this.m.choc); } }); }
+  /** ° police sur le dos */
+  etoiles(n) { return this.m.etoiles(n); }
+  /** vrai dans les essais sans écran */
+  get muet() { return this.jeu.ui.actif === false; }
+  /** ° quelque temps après la mission : message ou appel (bloc sms ou tel) */
+  apres(b, delai = 20) { if (!this.rapide) this.jeu.histoire?.apres?.(this.f, b, delai); }
+  save(cle, v) { const S = (this.jeu.save.recit ||= {}); if (v !== undefined && !this.rapide) S[cle] = v; return S[cle]; }
+}
+function await_(p) { p?.catch?.((e) => console.error('[histoire]', e.stack || e)); }

@@ -1,0 +1,36 @@
+# Journal de l'équipe RUES
+
+## 23 décembre, 4 h 10 (deuxième équipe)
+**Constat** : le centre d'avant (30 secteurs, chaîne `surfaces.py` -> `classes.py` -> `maillage.py`) est complet et marche. Je refais la chaîne sur le plan officiel, secteur par secteur, pour toute la ville ; l'ancienne reste en place tant que la nouvelle n'est pas meilleure.
+
+**Nouvelle chaîne** (`tools/sol/`)
+| Étape | Commande | Sortie |
+|---|---|---|
+| plan topographique officiel lu une fois | `pcrs.py 1 2 … 9` (1 min par arrondissement, 1er par WFS) | `raw/eq_rues/pcrs/a<n>.npz` |
+| tout rangé par secteur | `sources.py osm bati pcrs couches` (1 min chacun) | `raw/eq_rues/src/*_I_J.*`, `secteurs.json` (234 secteurs, du centre vers les bords) |
+| photo 2023 à 5 cm | `ortho5.py centre` ou `I_J …` (20 s par dalle, 30 Mo) | `raw/eq_rues/ortho/*.jpg` (à effacer après usage) |
+| plan exact d'un secteur | `plan.py [--image] I_J` (30 à 60 s) | `raw/eq_rues/plan/I_J.pkl` |
+| véhicules sur la photo | `autos.py` (réseau YOLO11-OBB, outil) | sert à écarter les voitures des marquages |
+
+**Pièges** : les polygones de `plan.py` viennent de `polygonize` ; toujours `grid_size=.01` dans les unions. Altitude 0 dans le PCRS = inconnue : les vraies altitudes sont dans les points levés (`leve`, un point par sommet). Les cercles `habe` de thème 3 (0,3 à 0,5 m) sont des potelets et des bornes. `affe / affp` : nature 1 avaloir, 2 coffret, 3 regard, 4 bouche à clé, 5 incendie, 6 poteau de feu ou de réseau, 7 candélabre.
+
+**Prochain pas** : marquages lus sur la photo (`peinture.py`), nouveau maillage par secteur (matière du sol à moi, carte de teinte), puis mobilier et arbres par secteur.
+
+## 23 décembre, 11 h 20
+**État** : la nouvelle chaîne est complète et tourne de bout en bout sur un secteur (2_3, quai Saint-Antoine et Jacobins). Le calcul des 30 secteurs du centre est lancé dans la place réservée par le chef.
+
+| Fait depuis 4 h 10 | Où |
+|---|---|
+| marquages relevés sur la photo 2023 : lignes, passages complétés, BUS, vélos, flèches, même à l'ombre ; véhicules et reflets écartés | `peinture.py`, `autos.py` |
+| nouveau maillage du sol, cartes de teinte, de creux, de feuilles mortes et de matières ; murets et garde-corps exportés | `tuiles.py`, `trottoir_secteur.py`, `litiere.py` |
+| mobilier et arbres par secteur, chacun avec sa source comptée | `mobilier_secteur.py`, `arbres_secteur.py`, `exactitude.py` |
+| réseau à pied, vraies places de stationnement (véhicules vus), arrêts | `pietons_secteur.py`, `src/sol/pietons.js` |
+| 22 modèles d'arbres, 6 modèles de mobilier de plus (grands mâts de Bellecour compris), panneaux de zone | `arbres2.py`, `modeles.py`, `panneaux.py` |
+| fond lointain et eau de toute la ville | `loin.py`, `src/sol/loin.js` (24 blocs faits) |
+| moteur : sol, mobilier, végétation par secteur, libération complète | `src/{sol,mobilier,vegetation}/ville.js` |
+| bascule automatique quand les 30 secteurs existent ; `?rues=2` pour essayer avant | `src/sol/bascule.js` |
+| Rhône et Saône entiers, aussi dans l'ancien sol (plus d'aplat blanc à l'est) | `src/sol/index.js` |
+
+**Commandes** : `nohup setsid tools/sol/atelier.sh fond &` et `… court &` (files `raw/eq_rues/liste_fond`, `liste_court` ; `raw/eq_rues/VILLE` = options de `ville_entiere.py` ; arrêt : `raw/eq_rues/STOP`). Suivi : `tail raw/eq_rues/log/atelier.log`, état des secteurs dans `raw/eq_rues/etat.json`.
+
+**Pas encore vu** : aucune image du nouveau moteur (file des images longue). **Prochain pas** : regarder 2_3, corriger, puis `tuiles mobilier arbres pietons` sur les 30 secteurs, prévenir LASER pour `t` et `k`, bascule.

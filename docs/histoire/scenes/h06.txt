@@ -1,0 +1,105 @@
+@ h06 « Période d'essai » — Mardi 10 novembre, 12 h 30, temps clair. Fine, puis Zef. Chez Mado.
+
+== entree | Chez Mado, en plein coup de feu. Fine pousse la porte, fait un pas, s'arrête.
+1 mado (sans lever la tête) : On est comp…
+2 mado (elle l'a vue) : Table six.
+3 fine : Je ne reste pas. Je cherche votre fils.
+4 mado (tire la chaise) : Assieds-toi.
+5 fine : Madame, je ne crois pas que ce soit…
+6 mado : Je t'ai pas demandé ce que tu crois. J'ai fait des quenelles.
+
+== quenelle | Fine a une fourchette à la main. Elle a goûté. Elle ne dit rien pendant un moment.
+7 fine : C'est…
+8 mado : Je sais.
+9 fine (cherche son porte-monnaie) : Combien vous dois-je ?
+10 mado : Range ça. Chez moi, on paie pas quand on a ses oreilles.
+11 fine (après un long silence) : Vous n'êtes pas en colère ?
+12 mado (elle essuie un verre déjà sec) : Contre toi ? T'as choisi ton père, toi ?
+13 mado : Moi, je l'ai choisi. Deux fois, même. C'est à moi que je gueule dessus, la nuit.
+
+== offre | La porte s'ouvre. Clarisse, Loïc, quatre collaborateurs. Doudounes sans manches, badges, sourires.
+14 clarisse : Bonjour ! On adore l'endroit. C'est tellement… vrai.
+15 mado : On est complet.
+16 clarisse : On vient vous offrir trente jours de Sérénité. Sans engagement. De notre part.
+17 mado : C'est quoi, la Sérénité ?
+18 clarisse : C'est quand il n'arrive rien à vos vitres.
+19 loic (tend une tablette) : Vous pouvez noter ! « Comment s'est passée votre menace ? » De un à cinq.
+20 mado (appuie) : Zéro.
+21 loic : Y a pas de zéro, madame.
+22 mado (décroche une poêle) : Y en a un, maintenant.
+23 clarisse (lève son téléphone vers le mur, au-dessus du comptoir) : Oh, ce cadre ! C'est une communion ?
+24 mado : C'est une nappe.
+25 clarisse (prend la photo) : J'adore.
+26 zef (entre, un cageot dans les bras) : Maman, y avait plus de poireaux, alors j'ai…
+27 zef (regarde les uns, les autres, la poêle) : Ah.
+
+== bagarre [fond] | La bagarre. Chacun a son avis.
+28 mado : Pas les assiettes ! Les assiettes sont à ma mère !
+29 clarisse : On respire dans la douleur ! On l'accueille !
+30 zef : Frangine, derrière !
+31 fine : Je l'avais entendu.
+32 mado : La fonte, Zef ! Prends la fonte !
+33 collaborateur : C'est pas dans ma fiche de poste !
+34 collaborateur : Je sens que tu es dans l'émotion !
+35 fine : Le nerf ulnaire. Vous ne sentirez plus rien. C'est l'inconvénient.
+36 zef : Table quatre, baissez-vous ! Merci ! Bon appétit !
+37 mado : Celui-là a pas payé son café !
+
+== cahier | Loïc file par la porte avec un cahier graisseux.
+38 mado (un cri) : Le cahier ! LE CAHIER DE MA MÈRE !
+39 zef : Les quenelles ?
+40 mado : Quatre générations de quenelles !
+41 zef (enfourche le scooter du livreur) : Je te le ramène !
+42 mado : Et ramène le petit aussi ! Je veux lui parler !
+
+== poursuite [route] | Les quais, trois trottinettes, un scooter de livraison. On s'entend crier.
+43 loic (se retourne) : C'est une garantie ! C'est la procédure !
+44 zef : Rends les quenelles !
+45 loic : Je peux pas ! C'est mon évaluation !
+46 passante~Une bouquiniste : Attention aux poètes !
+47 zef : Pardon, madame ! Je les relirai !
+48 loic : Vous roulez trop vite pour une zone apaisée !
+
+== rendu | La trottinette est par terre, Loïc a les mains en l'air.
+49 loic : Je me rends. Je me rends. Vous pourriez juste…
+50 loic (sort une chemise cartonnée) : …signer là ?
+51 zef : C'est quoi ?
+52 loic : Ma convention de stage. Personne veut la signer. Sans ça, je valide pas mon semestre.
+53 zef : Tu fais du racket en stage ?
+54 loic : « Relation client. » C'est non rémunéré, mais c'est formateur.
+
+== loic_signe | Zef a pris le stylo.
+55 zef (signe) : Passot, Joseph. Fonction ?
+56 loic : Mettez « tuteur ».
+57 zef : …Tuteur. T'as mangé ?
+58 loic (la voix qui tremble un peu) : Non.
+
+== loic_non | Zef lui rend la chemise.
+59 zef : Change de filière.
+60 loic : C'était ça ou les assurances.
+
+== loic_faux | Zef s'applique, la langue entre les dents.
+61 zef (en écrivant) : « Clarisse Doucet, directrice du Bonheur. » Ça ira ?
+62 loic (ébloui) : Vous avez même fait le petit cœur sur le i.
+
+== vaisselle | Chez Mado. La vitre est scotchée, une chaise manque. Fine, un torchon à la main, essuie les verres.
+63 mado (le cahier serré contre elle) : Elle essuie comme lui. En sifflant.
+64 fine : Je ne siffle pas.
+65 mado : Deux notes. Et après, y en manque une.
+66 fine (s'arrête net) : …
+67 mado (sans la regarder) : Reviens jeudi. Y aura du gratin.
+68 fine : Jeudi, je ne sais pas si…
+69 mado : Le jeudi, c'était votre jour. Faut bien que quelqu'un mange.
+
+== echec_mado [variantes] | Un coup de fusil au plafond. Tout s'arrête.
+70 mado : Bon. Vous m'avez énervée. On ferme.
+
+== echec_cahier [variantes] | Le cahier flotte un moment sur la Saône. Puis non.
+71 zef : Je vais lui dire que c'est moi qui l'ai mangé.
+72 mado (au téléphone, un silence terrible) : Quatre générations, Zef.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+73 basile : Mobilier : trois cent quarante euros. Honneur : sauf. Note attribuée : une étoile.
+
+== apres_loic [sms:loic] | Le soir, si la convention est signée.
+74 loic : Bonjour monsieur Passot. Je dois noter ce que j'ai appris cette semaine. Vous auriez une idée ?

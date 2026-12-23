@@ -1,0 +1,243 @@
+@ h12 « Le mâchon » — Jeudi 19 novembre, 9 h du matin, jour du beaujolais nouveau. Vingt-huit ans, jour pour jour, après la Trêve. Zef et Fine. Chez Mado.
+
+== consigne | Chez Mado, huit heures et demie. La grande table est mise. Huit chaises, huit cartons blancs. Mado tient une assiette dans chaque main.
+1 mado : Huit. Quatre qui commandent, quatre qui obéissent. Et y en a pas deux qui se supportent.
+2 zef : On les met où ?
+3 mado : C'est ton père qui faisait le plan. Y passait la nuit dessus.
+
+== regles | Les règles de la table. Mado les récite en posant les verres.
+4 mado : Hortense, jamais à côté de Solène. La dernière fois, on a perdu une soupière.
+5 mado : Gaston, face à la fenêtre. Il a le mal de terre.
+6 mado : Edmond, en bout de table. Personne mange bien avec Edmond dans le dos.
+7 mado : Bébert, loin des couteaux. Donc loin d'Edmond.
+8 mado : Clarisse, pas à côté de Durance. Une qui touche les gens, une qui les mord.
+9 mado : Le petit chef, là, Côme : y mange pas. Mets-le où ça gêne personne.
+
+== plan_bon | Le plan tient.
+10 mado (recule d'un pas, longtemps) : C'est le sien. À une chaise près.
+
+== plan_faux [variantes] | Le plan ne tient pas.
+11 mado : Non. Là, on enterre quelqu'un avant le fromage.
+12 mado : Ça, c'est une guerre avec des serviettes.
+13 mado : Recommence. Pense comme lui : qui a peur de qui ?
+
+== arrivees | Ils entrent un par un. On accroche les manteaux loin les uns des autres.
+14 gaston (il remplit la porte) : MADO ! Ça sent le bonheur et l'ail !
+15 hortense (la main dans celle de Mado) : Toujours aussi charmant, mon petit. On se croirait en 1998. Rien n'a été nettoyé.
+16 bebert : Je dépose mon manteau ! Et une réserve de principe !
+17 come : Moi je prendrai juste une eau tiède, je suis en pleine conscience.
+18 mado : T'auras de l'eau froide et une tranche de rosette.
+19 edmond (s'incline) : Madame Berthet. Mes hommages, et mon revolver.
+20 mado (prend le revolver, le range avec les autres dans la soupière) : Merci, Edmond. Le parapluie aussi.
+
+== brindille | Durance s'assoit. Zef sert le vin.
+21 durance : Sept mille cinq cents.
+22 zef : Tiens, ça a baissé ?
+23 durance : C'est férié, le beaujolais.
+
+# ---------- voisins de table : on joue ceux que le plan a rapprochés ----------
+== v_hortense_bebert | Voisins : Hortense et Bébert.
+24 bebert : Madame, l'argenterie, au départ, c'est du travail ouvrier.
+25 hortense : Et la vôtre, mon petit, au départ, c'est la mienne.
+
+== v_hortense_gaston | Voisins : Hortense et Gaston.
+26 gaston : Vous mangez rien, Hortense !
+27 hortense : Je vous regarde, Gaston. Cela me nourrit pour la semaine.
+
+== v_hortense_come | Voisins : Hortense et Côme.
+28 come : On peut se tutoyer, Hortense ?
+29 hortense (la main à l'oreille) : Excusez-moi. Je vous éteins.
+
+== v_hortense_clarisse | Voisins : Hortense et Clarisse.
+30 clarisse : Vous avez une très belle posture, madame. Vous portez quoi, dans vos épaules ?
+31 hortense : Mon nom, mon petit.
+
+== v_hortense_durance | Voisins : Hortense et Durance.
+32 hortense : Quel prénom charmant. Il inonde.
+33 durance : Il emporte aussi les vieux ponts.
+
+== v_solene_come | Voisins : Solène et Côme.
+34 come : Une coopérative, j'adore. C'est comme une start-up, mais triste.
+35 solene : Une start-up, c'est comme un braquage, mais avec des poufs.
+
+== v_solene_gaston | Voisins : Solène et Gaston.
+36 gaston : Tu votes toujours tout, Solène ?
+37 solene : Tu tapes toujours sur tout, Gaston ?
+38 gaston (ravi) : Santé !
+
+== v_solene_edmond | Voisins : Solène et Edmond.
+39 edmond : Madame la présidente prendrait-elle du sel ?
+40 solene : Goûtez-le d'abord.
+
+== v_solene_clarisse | Voisins : Solène et Clarisse.
+41 clarisse : Il y a beaucoup de colère, dans la Croix-Rousse. C'est le foie.
+42 solene : C'est le loyer.
+
+== v_solene_durance | Voisins : Solène et Durance.
+43 solene : Votre péniche bloque la halte de quartier.
+44 durance : Votre quartier bloque ma péniche.
+
+== v_bebert_come | Voisins : Bébert et Côme.
+45 bebert : Motion ! Qu'on rende le mot « collaborateur » à l'Histoire !
+46 come : Merci pour ton partage.
+
+== v_bebert_gaston | Voisins : Bébert et Gaston.
+47 bebert : Gaston, le fleuve, il est à tout le monde.
+48 gaston : Ben va le chercher, petit.
+
+== v_bebert_clarisse | Voisins : Bébert et Clarisse.
+49 clarisse (une main sur son avant-bras) : Là, c'est la mâchoire qui descend dans le coude.
+50 bebert (soudain très doux) : …Un peu plus haut.
+
+== v_bebert_durance | Voisins : Bébert et Durance.
+51 durance : Si tu déposes une motion, je dépose autre chose.
+52 bebert : Je retire.
+
+== v_gaston_come | Voisins : Gaston et Côme.
+53 gaston : Tu manges pas ? T'es malade ?
+54 come : Je jeûne. C'est un voyage.
+55 gaston : Ben bon voyage ! Passe-moi son assiette !
+
+== v_gaston_edmond | Voisins : Gaston et Edmond.
+56 gaston : Edmond ! Combien, cette année ?
+57 edmond : Moins qu'on ne le dirait, monsieur Ravat.
+
+== v_gaston_clarisse | Voisins : Gaston et Clarisse.
+58 clarisse : Votre cœur bat très vite.
+59 gaston : C'est la cervelle de canut. Y a de la ciboulette.
+
+== v_come_edmond | Voisins : Côme et Edmond.
+60 come : Tu fais quoi, toi, exactement ? Ta mission ?
+61 edmond : Je répare des parapluies.
+
+== v_come_durance | Voisins : Côme et Durance.
+62 come : Tu es dans quelle énergie, là ?
+63 durance : La houille blanche.
+
+== v_clarisse_edmond | Voisins : Clarisse et Edmond.
+64 clarisse : Vous avez des mains magnifiques.
+65 edmond : Elles ne m'appartiennent pas, mademoiselle.
+
+== v_durance_edmond | Voisins : Durance et Edmond.
+66 durance : On vous a déjà raté ?
+67 edmond : Une fois. Un monsieur très bien.
+
+== paiement | L'argent passe de main en main, dans le saladier.
+68 fine : Première échéance. Deux cent mille.
+69 solene (fait passer le saladier) : Y a de l'ail.
+70 gaston : Y a surtout de l'honneur ! Lucien avait des enfants qui paient !
+71 come (ne touche pas les billets) : Il n'y a pas moyen de le faire en virement ?
+72 edmond : Il manquerait onze millions.
+73 fine : Il est neuf heures vingt. Nous avons jusqu'au 8 décembre.
+
+== photographies | Le ton a baissé. On ne regarde plus les assiettes.
+74 hortense : Puisque nous sommes entre nous. J'ai reçu une photographie.
+75 solene (pose sa fourchette) : Moi aussi.
+76 come : Attends. Une photo d'escalier ?
+77 gaston : Tiens. Moi aussi.
+78 zef : Une photo de quoi ?
+79 hortense (très douce) : De celui qui a poussé votre père, mon petit.
+80 fine : Montrez-les.
+81 solene : Que chacun montre la sienne. En même temps.
+82 hortense : Après vous.
+83 come : Non, mais après vous.
+
+== nappe | Mado a décroché le cadre. Elle le pose au milieu, entre la rosette et le pain. Du papier jauni, des taches, quatre signatures.
+84 mado : Bon. Vingt-huit ans qu'elle vous regarde manger. Lisez-la, votre nappe.
+85 fine (lit) : « Un. On ne tue personne le dimanche. Ni pendant le service. »
+86 mado : Merci.
+87 fine (lit) : « Cinq. Chacun verse la Caution, à la Navette. » « Sept. Qui rompt la trêve perd sa part. »
+88 fine : « Huit. En cas de mort de la Navette, la Caution revient… »
+89 fine (approche le cadre de la lampe) : Il manque un coin.
+90 hortense (elle beurre un radis) : C'est dommage, n'est-ce pas.
+91 solene : J'étais pas née à tout ça. Revient à qui ?
+92 mado : Moi, j'étais en cuisine.
+93 gaston (la bouche pleine, tout content) : Mais je m'en rappelle, moi, de l'article huit !
+94 hortense : Gaston.
+95 gaston : Si, si ! C'est même Léon qui l'a écrit ! Il avait mis trois heures, y dit que…
+
+== vitre | La vitre fait un bruit très petit. Gaston regarde sa serviette. Elle est rouge.
+96 gaston (étonné, à Mado) : C'est pas le vin, ça.
+97 durance (très bas, puis pas) : Papa. … PAPA !
+
+== explosion [fond] | Tout le monde est debout. Les armes sortent de la soupière, puis de plus loin.
+98 durance : C'est vous ! C'est LUI, sur la photo ! Le manteau !
+99 solene : Personne tire ! On vote ! ON VOTE !
+100 bebert : Ma motion ! Où est ma motion ?
+101 come : Clarisse ! On sort de la conversation !
+102 edmond : Madame, il conviendrait que vous vous baissassiez.
+103 hortense : Je n'ai plus l'âge, Edmond. Faites écran.
+104 mado : PAS PENDANT LE SERVICE !
+
+== toit | Zef a vu le reflet, sur le toit d'en face.
+105 zef : Là-haut ! En face !
+106 fine : J'ai votre mère. Allez !
+
+== froid [dehors] | La chambre froide. Une porte épaisse, un jambon, deux femmes qui ne se sont jamais parlé.
+107 helene : Pardonnez-moi, madame. J'ai reçu une invitation. Je crois que je suis arrivée par la mauvaise porte.
+108 mado : Y en a pas de bonne, ce matin. Poussez-vous, vous êtes sur les saint-marcellin.
+109 helene : C'est donc vous.
+110 mado : C'est donc vous.
+111 helene (longtemps, on tire derrière la porte) : Je vous imaginais plus grande.
+112 mado : Moi, plus conne.
+113 helene : …C'est extrêmement délicat de votre part.
+114 mado : Il ronflait, chez vous ?
+115 helene : Le jeudi.
+
+== cave | Fine a tiré la lourde porte. Derrière elle, la fumée.
+116 fine : Maman. Madame. Il faut partir.
+117 helene : Joséphine, tenez-vous droite.
+118 mado : Par la cave ! Y a une porte, au fond, qu'on a jamais su ouvrir !
+119 fine (l'anneau de fer, les clés ; elle essaie, une, deux ; ça tourne) : La septième. Évidemment. Il comptait en gammes.
+120 mado (devant le couloir noir qui s'ouvre) : …Il passait par là ? Le mercredi matin, il avait pas les pieds mouillés. J'ai jamais compris.
+
+== toits [route] | Rue René-Leynaud. Zef court dans la rue. Là-haut, au bord des toits, un homme en combinaison blanche court aussi, sans se presser. Des tuiles tombent.
+121 zef : Hé ! HÉ ! Tu l'as tué au milieu d'une phrase !
+122 zef : Tu sais ce que c'est, pour des Lyonnais, un repas pas fini ?
+123 zef : Combien, y t'ont payé ? COMBIEN ?
+124 crepi (sans se retourner) : Ça glisse.
+
+== crepi | Le bout de la rue. L'homme en blanc s'est arrêté au bord du dernier toit. Il accroche une corde à une cheminée, tire dessus deux fois. Il lui manque deux doigts. Zef a commencé à grimper par la gouttière.
+125 zef (à bout de souffle, la tête en l'air) : T'es qui ?
+126 crepi (teste le nœud) : Ça tient.
+127 crepi (bascule de l'autre côté du toit, disparaît) : …
+128 zef (au deuxième étage, accroché à la gouttière, qui plie) : Ça tient pas ! Ça TIENT PAS !
+
+== jo | La rue, plus tard. Des bandes de papier jaune, le corps sous une nappe propre. La capitaine Vallon s'est arrêtée devant Zef, qui saigne.
+129 mouton : J'ai compté cent quatorze douilles et un rôti.
+130 jo (à Zef) : Vous n'étiez pas là.
+131 zef : Si, j'étais…
+132 jo : Vous n'étiez pas là, monsieur Passot. Et votre sœur non plus.
+133 zef : …J'ai une sœur, maintenant ?
+134 jo (elle a un temps de retard) : C'est ce que tout le monde me dit. Rentrez.
+
+== marches | La nuit. Les marches du passage Thiaffait. Zef, assis, la manche ouverte. Fine descend, un torchon et une bouteille à la main.
+135 zef : Les mères ?
+136 fine : Elles font la vaisselle. Ensemble. C'est très inquiétant.
+137 zef : Il allait le dire, Gaston. Il avait la bouche ouverte.
+138 fine : Tu saignes.
+139 zef (relève la tête) : Tu m'as dit tu.
+140 fine (elle serre le torchon, un peu trop fort) : J'étais pressée.
+141 zef : Redis-y.
+142 fine : Tiens-toi tranquille, Joseph.
+143 zef (il sourit, il a mal) : …Ouais. Ça compte.
+
+== radio | En bas, une radio dans une cuisine ouverte.
+144 greffe~Radio Gongon : …toujours aucune explication après la fusillade de ce matin dans les pentes. Les riverains se plaignent du bruit.
+145 greffe~Radio Gongon : La police recherche deux individus, un conducteur et une personne, disons, plus fine. Dans le milieu, on les appelle déjà la fine équipe.
+146 fine : Oh non.
+147 zef : La FINE équipe !
+148 fine : Oh, non.
+
+== echec_mere [variantes] | On n'a pas été assez vite.
+149 mado : Pas elle. Elle a rien fait, elle.
+150 helene : C'est… extrêmement… regrettable.
+
+== echec_toit [variantes] | La gouttière cède.
+151 zef : Dis à ma mère que j'ai mang…
+
+== echec_seme [variantes] | L'homme en blanc a disparu derrière une cheminée.
+152 zef : Un mec tout blanc. Sur un toit. Et je l'ai perdu.
+
+== bilan [variantes] | Procès-verbal, B. Mermet. L'écriture tremble.
+153 basile : Présents à l'ouverture : huit. À la clôture : sept. L'article huit reste à l'ordre du jour.

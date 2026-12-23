@@ -1,0 +1,89 @@
+@ h08 « Bistanclaque » — Jeudi 12 novembre, 16 h 30, heure dorée. Zef et Fine. Plateau de la Croix-Rousse.
+
+== leon | Rue Lebrun, devant une allée de canuts. Monsieur Léon, casquette et sacoche, les attend au garde-à-vous.
+1 leon : Monsieur Joseph. Mademoiselle Joséphine. Léon Fayolle. J'ai distribué votre courrier pendant trente ans.
+2 zef : À moi ?
+3 leon : À tous les deux. Ça faisait deux tournées. J'avais demandé à faire les deux.
+4 fine (elle le regarde fixement) : Nous nous connaissons.
+5 leon : Oui, mademoiselle.
+6 fine : Vous aviez une écharpe.
+7 leon (ôte sa casquette) : Une belle écharpe. Je l'avais louée chez un costumier.
+8 leon : Je vous demande pardon. Il m'avait demandé ça comme on demande un timbre.
+9 fine : Ma mère a encore la photographie.
+10 leon (très bas) : Je sais. C'est moi qui ai porté l'enveloppe.
+11 leon (remet sa casquette) : Troisième étage, la porte qui crie. Ce n'est pas la porte qui crie.
+
+== zelie | Chez Zélie Brossard. Quatre mètres sous plafond. Un métier à tisser grand comme une chapelle.
+12 zelie (hurle) : C'EST QUI ?
+13 leon (articule) : Les petits de Lucien.
+14 zelie (les attrape par le menton, l'un, puis l'autre) : OH ! Y sont affreux ! Viens là que je t'embrasse !
+15 zelie (palpe les cartons, les yeux fermés) : C'est moi qui les ai percés ! Trois nuits ! Il tenait la lampe, y racontait des bêtises !
+16 fine : Qu'est-ce que c'est ?
+17 zelie : QUOI ?
+18 fine (crie) : QU'EST-CE QUE C'EST ?
+19 zelie : Crie pas, je suis pas sourde ! C'est de la musique ! Pour le métier ! Un trou, un fil !
+20 zelie (cherche sur l'établi) : Manque la navette. On m'a pris ma navette !
+21 zef : C'est quoi, une navette ?
+22 zelie : Un bout de bois ! Pointu des deux côtés ! Ça va, ça vient, ça dort jamais chez soi !
+
+== navette | Un silence. Fine ouvre sa mallette, en sort un morceau de buis poli par les doigts.
+23 fine : C'est mon presse-papiers.
+24 leon (pour lui) : Ah, Lucien.
+25 fine : Il me l'a offert pour mes dix ans. Je voulais un vélo.
+26 zef : Moi, j'ai eu le vélo.
+27 zef (après un temps) : Livré.
+
+== lecon [variantes] | Zef aux pédales, Fine à la navette. Zélie, la main à plat sur le bâti, pour entendre.
+28 zelie : Bis ! Tan ! Claque ! Pan ! Le pied ! LE PIED !
+29 zelie : Plus lent ! C'est de la soie, c'est pas un tapis de voiture !
+30 zelie : Là ! Là, ça chante !
+31 zelie : Pas toi ! Lui !
+32 zelie : Tu casses mon fil, je te casse un doigt ! Le petit, y sert à rien !
+33 zelie : C'est bien ! Ton grand-père faisait pire !
+
+== laize | Deux bandes de soie, posées côte à côte sur le lit.
+34 zef : C'est… des collines ?
+35 fine : Fourvière. Et la Croix-Rousse.
+36 zef : Et le fil jaune ?
+37 zelie : C'est de l'OR, grand dépendeur d'andouilles !
+38 fine (suit du doigt) : Il part d'ici. Il descend. Il descend… Il s'arrête au bord.
+39 zef : L'autre aussi. Y se touchent pas.
+40 zelie (passe la main entre les deux bandes) : Y en manque un bout ! Un tissu à deux bords sans milieu, vous savez comment ça s'appelle ?
+41 zef : Non ?
+42 zelie : UNE ERREUR !
+43 fine (à Léon) : Vous savez où est le reste.
+44 leon (regarde le plafond) : Je ne dis rien. Je transmets.
+
+== banc | Le Gros Caillou. Un banc, la ville en bas, tout est orange. Ils ont chacun leur bande de soie sur les genoux.
+45 zef : Par temps clair, on voit le mont Blanc.
+46 fine : Et aujourd'hui ?
+47 zef : Aujourd'hui, on voit Villeurbanne.
+48 fine (après un temps) : Quels jours était-il chez vous ?
+49 zef : Lundi, mercredi, vendredi. Et vous ?
+50 fine : Jeudi. Samedi. Dimanche.
+51 zef : Le dimanche ! Ben voilà. Nous, y avait jamais personne pour découper le poulet.
+52 fine : Il le découpait très mal.
+53 zef : Et le mardi, vous l'aviez aussi. Ma mère disait : Roanne, c'est loin.
+54 fine : Non.
+55 zef : Non quoi ?
+56 fine : Le mardi, il était chez vous.
+57 zef : Non. Le mardi, il était chez vous.
+58 fine (le vent, longtemps) : Chaque mardi. Depuis toujours.
+59 zef : …Ben alors, il était où, le mardi ?
+
+== message | Le téléphone de Zef s'est allumé sur le banc, entre eux. Un point rouge.
+60 fine : Vous avez un message.
+61 zef : Ouais.
+62 fine : Il est du trois novembre.
+63 zef (retourne le téléphone, écran contre le bois) : Vingt-deux heures quarante-quatre.
+64 fine : …Qu'est-ce qu'il dit ?
+65 zef : Je l'ai pas écouté.
+66 fine : Pourquoi ?
+67 zef : Tant que je l'écoute pas, il a encore un truc à me dire.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+68 basile : Tissé : deux collines. Manque : le milieu.
+
+== convocation [sms:jo] | Un message officiel, le soir même.
+69 jo~Sûreté urbaine : M. PASSOT J. est prié de se présenter demain vendredi, 9 h.
+70 jo~Sûreté urbaine : Un seul suffira.

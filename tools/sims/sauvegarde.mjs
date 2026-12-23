@@ -1,0 +1,15 @@
+// Sauvegarde et reprise, sous Node : on joue un peu, on sauve, on relance une partie avec le texte sauvé, on compare.
+//   node tools/sims/sauvegarde.mjs
+import { jeuSansImage } from './jeu.mjs';
+const erreurs = []; const ce = console.error; console.error = (...a) => { erreurs.push(a.map((x) => x?.stack || String(x)).join(' ').slice(0, 400)); ce(...a); };
+const vit = async (j, s) => { for (let t = 0; t < s; t += 1 / 30) { j.pas(1 / 30); if (Math.round(t * 30) % 20 === 0) await new Promise((r) => setTimeout(r)); } };
+const etat = (j) => { const S = j.save, A = j.systemes.get('armes'); return { argent: S.money, faites: Object.keys(S.done || {}).sort().join(','), lieux: (S.found || []).length, voiture: S.car, couleur: S.color, heure: +j.heure.toFixed(1), jour: j.jour, gilet: Math.round(j.J.entite.gilet), armes: A ? A.sac.liste().join(',') : '', courante: A?.courante, mun: A ? JSON.stringify(A.sac.mun) : '', trousses: A?.sac.trousses, perso: j.personnages?.cle, pied: j.J.pied, x: Math.round(j.J.x), z: Math.round(j.J.z), vols: S.stats?.vols, succes: Object.keys(S.succes || {}).length }; };
+const reprend = async (texte) => { const save = JSON.parse(texte), j = await jeuSansImage({ save }); if (save.heure !== undefined) j.regleHeure(save.heure, 0); if (save.gilet) j.J.entite.gilet = save.gilet; await vit(j, 0.5); return j; };
+
+const a = await jeuSansImage({}); a.partie.muet = true; await vit(a, 1); a.partie.paye?.(1234, 'essai'); if (!(a.save.money > 0)) a.save.money = 1234; a.save.done = { ...(a.save.done || {}), h00: 1 }; const A = a.systemes.get('armes'); if (A) { A.donne('pompe', { munitions: 17 }); A.sac.trousses = 2; A.prend('pompe', true); } a.J.entite.gilet = 40; a.regleHeure(21.5, 0);
+const tours = [['à pied, place des Jacobins', () => a.tp(100, -300, 1.2, { pied: true })], ['en voiture, quai Saint-Antoine', () => a.tp(-52, -520, 0.3, { pied: false })], ['à pied, dans un immeuble (position fausse)', async () => { await a.tp(100, -300, 0, { pied: true }); }]]; let k = 0, faux = 0;
+for (const [nom, f] of tours) {
+  await f(); await vit(a, 0.6); a.sauve(); a.save.pos = [a.J.x, a.J.z, a.J.cap]; a.save.pied = a.J.pied ? 1 : 0; if (k === 2) { const I = a.W; let x = 100, z = -300; for (let r = 5; r < 80 && !I.batimentA(x, z); r += 3) { x = 100 + r; } a.save.pos = [x, z, 0]; } const t = JSON.stringify(a.save), b = await reprend(t), u = etat(a), v = etat(b); const d = Object.keys(u).filter((c) => String(u[c]) !== String(v[c]) && !(['x', 'z', 'pied'].includes(c) && k === 2) && !(['x', 'z'].includes(c) && Math.abs(u[c] - v[c]) < 3) && !(c === 'heure' && Math.abs(u[c] - v[c]) < 0.3)); const dedans = b.W.batimentA(b.J.x, b.J.z);
+  console.log(`${d.length || dedans ? 'FAUX' : 'bon '}  ${nom} : ${(t.length / 1024).toFixed(1)} Ko${d.length ? ' ; diffère : ' + d.map((c) => `${c} ${u[c]} -> ${v[c]}`).join(', ') : ''}${dedans ? ' ; joueur dans un mur' : ''}`); if (d.length || dedans) faux++; b.dispose(); k++;
+}
+console.log(erreurs.length ? `${erreurs.length} erreur(s)` : 'aucune erreur', faux ? `${faux} reprise(s) fausse(s)` : 'toutes les reprises sont justes'); process.exit(faux || erreurs.length ? 1 : 0);

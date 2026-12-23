@@ -1,0 +1,132 @@
+@ radio_gongon — Radio Gongon, « la radio où vous avez raison ». Parole. Josiane Gongon, soixante et un ans, trente ans d'antenne, une voix qui a tout entendu.
+
+== jingle [variantes] | Trois notes de cuivre fatigué, Josiane par-dessus.
+1 josiane : Radio Gongon. Appelez-nous, on décroche.
+2 josiane : Radio Gongon. Vous avez raison, dites-nous sur quoi.
+3 josiane : Radio Gongon. On ne vérifie rien, mais on écoute tout.
+4 josiane : Gongon. Le matin, le midi, et quand ça va pas.
+
+== ouverture [variantes] | Elle ouvre l'antenne.
+5 josiane : Bonjour à tous, bonjour surtout aux autres. Aujourd'hui, on se demande si c'était mieux avant. Et avant quoi.
+6 josiane : Il est l'heure qu'il est. Le thème du jour : le bruit. Pour ou contre. Je vous préviens, le standard est déjà très bruyant.
+7 josiane : On m'écrit que je parle trop. Je vais répondre longuement.
+8 josiane : Le thème du jour : les voisins. Si vous êtes voisin de quelqu'un, appelez. Si vous ne l'êtes pas, dites-nous où vous habitez, ça m'intéresse.
+
+== appel_gerard | Un auditeur. Il est très en colère, on ne sait pas contre quoi.
+9 josiane : Gérard, de Caluire. On vous écoute, Gérard.
+10 auditeur~Gérard : Je suis scandalisé.
+11 josiane : Par quoi, Gérard ?
+12 auditeur~Gérard : Par principe.
+13 josiane : C'est le meilleur moment. Merci, Gérard.
+
+== appel_banc | Une auditrice, à propos du banc des Terreaux.
+14 josiane : Madame Lucette, des Terreaux.
+15 auditrice~Lucette : Bonjour. Je voudrais parler du banc.
+16 josiane : Le banc connecté ?
+17 auditrice~Lucette : Il m'a demandé mon avis. Je me suis assise, il m'a demandé mon avis. Je lui ai donné. Il s'est éteint.
+
+== appel_claudius | Un habitué. Il parle comme pousse une montagne.
+18 josiane : Claudius. Bonjour, Claudius. On a deux minutes.
+19 claudius : Le caillou…
+20 josiane : Une minute trente.
+21 claudius : …a bougé.
+22 josiane : Merci, Claudius. On se rappelle demain.
+
+== appel_volets | Un homme chuchote.
+23 josiane : Un auditeur anonyme. Parlez plus fort.
+24 auditeur~Un anonyme : Je peux pas. Y a des gens en blanc pendus à ma fenêtre depuis trois semaines.
+25 josiane : Des laveurs de carreaux ?
+26 auditeur~Un anonyme : Y lavent rien. Y me font coucou.
+
+== appel_couple | Un couple, sur deux lignes.
+27 josiane : Nous avons Martine et Jean-Pierre, chacun dans une pièce.
+28 auditrice~Martine : Il dit que je l'écoute jamais.
+29 auditeur~Jean-Pierre : J'ai pas dit ça !
+30 auditrice~Martine : Tu vois ?
+
+== meteo [variantes] | La météo, lue de mauvaise grâce.
+31 josiane : La météo. Brouillard ce matin, puis disparition du brouillard. On me demande d'ajouter qu'il fera un temps de saison. Laquelle, on ne me dit pas.
+32 josiane : La météo. De la pluie sur la Saône, de la pluie sur le Rhône. Entre les deux, vous êtes prévenus.
+33 josiane : La météo : vent du sud. Les gens vont être désagréables. Moi la première.
+34 josiane : La météo. Beau temps. Je répète, beau temps. Restez chez vous, ça ne va pas durer.
+
+== trafic [variantes] | Karim, du central des taxis, prête sa voix.
+35 karim : Allô la Colline, point de circulation. Le tunnel est fermé. Il se repose. On devrait tous faire comme lui.
+36 karim : Quai Saint-Antoine, une voiture en double file depuis huit heures. Je crois qu'elle attend quelqu'un. J'aimerais bien qu'on m'attende comme ça.
+37 karim : Place Bellecour, ça tourne. Ça tourne depuis Louis XIV. Prenez votre temps.
+38 karim : Dans les pentes, une camionnette blanche descend un escalier. Je le dis sans juger.
+39 karim : Le pont Bonaparte est fluide, mademoiselle. Si vous m'écoutez. Vous ne m'écoutez pas. C'est fluide quand même.
+
+== pub_entredeux | Publicité. Une voix ronde, de la soie.
+40 valfleury : Lyon a deux collines. Et si vous habitiez entre les deux ? Entre-Deux, par le Groupe Valfleury. On garde la façade. On s'occupe du reste.
+
+== pub_serenite | Publicité. Musique de massage.
+41 clarisse : Vous dormez mal ? Vous pensez à vos vitres ? Avec Sérénité, il ne vous arrive plus rien. Trente jours offerts. Le trente et unième, on vient vous voir.
+
+== pub_quenelle | Publicité locale, enregistrée dans une cuisine.
+42 pub : Le distributeur de quenelles. Vingt-quatre heures sur vingt-quatre. Tiède quand vous êtes seul, chaud quand vous êtes deux. Nous ne savons pas comment il le sait.
+
+== pub_pigeonnier | Publicité, débit de mitraillette.
+43 pub : Neuf mètres carrés, atypique, charmant, à rafraîchir, idéal personne debout ! Pigeonnier : votre prochain nid est plus petit que vous ne le pensez !
+
+== pub_clappier | Message d'intérêt général.
+44 clappier : Florimond Clappier, adjoint aux Perspectives. Ensemble, inaugurons. Un banc aujourd'hui, une assise demain. Et après-demain, qui sait, une chaise.
+
+== pub_zou | Publicité, une voix très détendue.
+45 pub : Zou. On vous emmène. Où, ça dépend du chauffeur. Zou : c'est vous qui montez, c'est lui qui décide.
+
+== flash_h01 | Bulletin, vendredi 6 novembre.
+46 greffe~Radio Gongon : À Saint-Just, on a enterré ce matin un représentant en mercerie. Deux familles se sont présentées. Il y avait une troisième couronne. Le fleuriste refuse de commenter.
+
+== flash_h03 | Bulletin, samedi 7 novembre.
+47 greffe~Radio Gongon : Un utilitaire blanc a descendu cette nuit la moitié des escaliers de la ville. L'autre moitié est soulagée. Il aurait livré quelque chose de vivant à la gare de Perrache.
+
+== flash_h05 | Bulletin, mardi 10 novembre.
+48 greffe~Radio Gongon : La Mutuelle des Pentes a tenu une assemblée générale. Le toit fuit toujours. Un homme a été reconnu d'utilité publique. Il demande si c'est payé.
+
+== flash_h06 | Bulletin, mercredi 11 novembre.
+49 greffe~Radio Gongon : Échauffourée dans un bouchon des pentes : quatre blessés par poêle. La patronne assure que la poêle n'a rien.
+
+== flash_h07 | Bulletin, jeudi 12 novembre.
+50 greffe~Radio Gongon : Des détonations rue du Griffon hier soir. La Sûreté évoque une « dégustation ». On n'en saura pas plus.
+
+== flash_h09 | Bulletin, vendredi 13 novembre.
+51 greffe~Radio Gongon : Un témoin entendu ce matin à la Sûreté aurait déclaré avoir été attaqué par douze hommes, puis quatre, puis aucun. Il est libre. Il pleuvait.
+
+== flash_h10 | Bulletin, samedi 14 novembre.
+52 greffe~Radio Gongon : Un banc a été inauguré ce matin aux Terreaux. Sa marraine est sortie du sol. L'adjoint parle d'un geste fort.
+
+== flash_h11 | Bulletin, dimanche 15 novembre.
+53 greffe~Radio Gongon : Braquage à la banque Aubépin, à l'heure de la messe. Aucun blessé, un rôti sauvé. La maison Aubépin dément posséder un coffre soixante-neuf. Personne n'avait posé la question.
+
+== flash_h11_mort | Le même bulletin, si quelqu'un est mort.
+54 greffe~Radio Gongon : Braquage à la banque Aubépin. Il y a eu un mort. Un dimanche. On ne dit rien, mais on n'aime pas ça, ici, le dimanche.
+
+== flash_h12 | Bulletin, jeudi 19 novembre.
+55 greffe~Radio Gongon : Fusillade dans les pentes, à l'heure du mâchon. Gaston Ravat, batelier, est mort au milieu d'une phrase. On cherche la fin de la phrase.
+
+== acte_fusillade [variantes] | Après une fusillade du joueur, hors mission.
+56 greffe~Radio Gongon : Des coups de feu cet après-midi. Les riverains se disent choqués, et demandent si c'est bientôt fini, il y a un match.
+57 greffe~Radio Gongon : Encore une fusillade. Un kiosque a perdu sa vitrine. Le kiosquier a perdu patience.
+58 greffe~Radio Gongon : Ça a tiré. On ne sait pas qui, on sait sur quoi : tout.
+
+== acte_poursuite [variantes] | Après une poursuite.
+59 greffe~Radio Gongon : Poursuite de police sur les quais. Le véhicule a été perdu dans les pentes. La police aussi.
+60 greffe~Radio Gongon : Trois voitures de police hors d'usage ce soir. Le brigadier Mouton parle d'« usure ».
+61 greffe~Radio Gongon : Un automobiliste a semé la police. On ne félicite pas. On note.
+
+== acte_explosion [variantes] | Après une explosion.
+62 greffe~Radio Gongon : Une voiture a explosé. Toute seule, d'après un témoin. Elle était triste.
+63 greffe~Radio Gongon : Forte détonation en Presqu'île. Ce n'étaient pas les travaux. C'est bien la première fois.
+
+== acte_accident [variantes] | Après des accrochages en série.
+64 greffe~Radio Gongon : Onze rétroviseurs en vingt minutes. Un record, selon les rétroviseurs.
+65 greffe~Radio Gongon : Un conducteur a parcouru la rue de la République sur le trottoir. Il était en retard, semble-t-il, depuis très longtemps.
+
+== acte_calme [variantes] | Il ne s'est rien passé.
+66 greffe~Radio Gongon : Il ne s'est rien passé aujourd'hui. Nous restons vigilants.
+67 greffe~Radio Gongon : Rien. Je répète : rien. Profitez-en, ça ne se reproduira pas.
+
+== fermeture [variantes] | Elle rend l'antenne.
+68 josiane : On se retrouve demain. Si vous n'êtes pas d'accord, on se retrouve quand même.
+69 josiane : C'était Josiane Gongon. Mangez quelque chose.

@@ -1,0 +1,207 @@
+@ h01 « Deux fois la même fiche » — Vendredi 6 novembre, 9 h 40, pluie fine. On joue Zef.
+
+== garage | Devant le garage de Paulo, plateau de la Croix-Rousse. Un corbillard, capot ouvert. Deux employés des pompes funèbres fument sous l'auvent.
+1 paulo (la tête dans le moteur) : C'est pas la… Non. C'est l'autre. Le… Voilà.
+2 zef (cravate de travers) : Ça se répare ?
+3 paulo : Tout se répare. Lundi.
+4 zef : Paulo. On l'enterre à dix heures.
+5 paulo (regarde la camionnette blanche, ne dit rien) : …
+6 zef : Non.
+7 paulo : Y a la place. Faut juste pousser la…
+8 zef : La machine à café.
+9 paulo : Et le pneu.
+10 zef (longtemps après) : Ma mère a toujours dit qu'il finirait dans un fourgon.
+
+== depart | Le cercueil est chargé, calé entre un pneu et une machine à café. Zef au volant, il règle le rétroviseur.
+11 zef (au rétroviseur) : Bon. Attache-toi.
+12 zef (démarre) : Je rigole.
+
+== trajet [route] | Zef traverse la ville avec son père à l'arrière. Il lui parle, comme si de rien n'était.
+13 zef : Je te préviens, elle tire à gauche.
+14 zef : La suspension est d'époque. Laquelle, on sait pas.
+15 zef : C'est la première fois que tu montes dans Gisèle. T'as toujours eu une excuse.
+16 zef : Le type des pompes funèbres m'a demandé ce que t'aimais. J'ai dit : partir.
+17 zef : Tu m'as fait attendre partout. À la gare, au match, à mon permis.
+18 zef : Et le seul jour où c'est moi qui te conduis, c'est moi qui suis en retard.
+19 zef : Tu prendrais les quais, toi ? Ouais. Moi non plus.
+20 zef (il siffle deux notes, un klaxon mange la troisième) : …Ben voilà, on y voit rien.
+
+== mado_un [tel:mado] | Mado est déjà là-bas.
+21 mado : Tu es où ?
+22 zef : J'arrive. Cinq minutes.
+23 mado : Il est bien ?
+24 zef (un œil derrière) : Il dit rien.
+25 mado : Évite les pavés. Il a le dos en miettes.
+
+== karim [tel:karim] | La radio du central des taxis, « Allô la Colline ».
+26 karim (velours) : Allô la Colline. À tous les chauffeurs. Une camionnette blanche descend vers la Saône. Elle roule doucement, elle a ses raisons.
+27 karim : On la laisse passer. On coupe la musique. Merci.
+
+== mado_deux [tel:mado] | Mado rappelle. Sa voix est bizarre.
+28 mado : Zef. Y a des gens.
+29 zef : C'est un enterrement, maman.
+30 mado : Non. Y a DES gens. De l'autre côté de l'allée. Que je connais pas. Y pleurent pareil.
+31 zef : …Y se sont trompés de mort ?
+32 mado (très bas) : C'est ce que je me dis.
+
+== secousse [variantes] | Un choc. Quelque chose a bougé à l'arrière.
+33 zef : Pardon. Pardon.
+34 zef : Papa, je te jure, c'est le dos-d'âne.
+35 zef : Je sais. Je SAIS.
+36 zef : Ça, c'était un pavé. C'est la faute à personne, c'est Lyon.
+37 zef : Tu disais que je conduisais comme on fuit. Bon.
+
+== controle [variantes] | Un agent se penche à la vitre.
+38 agent : Vous transportez quoi ?
+39 zef : Mon père.
+40 agent (après avoir regardé) : …Circulez. Doucement.
+
+== parvis | Place devant l'église Saint-Just. Trois mètres de pluie entre deux groupes. D'un côté Mado et les gens des pentes. De l'autre Hélène, très droite, et des parapluies de bonne maison. Fine marche vers la camionnette.
+41 fine (froide, sous un parapluie noir) : Vous êtes en retard. Vous êtes les pompes funèbres ?
+42 zef (descend, la cravate prise dans la portière) : Non. Moi, je suis le fils.
+43 fine : Le fils de qui ?
+44 zef (montre l'arrière) : Ben… de lui.
+45 fine (un très léger temps) : C'est impossible.
+46 zef : Pourquoi, impossible ?
+47 fine : Parce que c'est moi.
+48 zef : Vous êtes le fils ?
+49 fine : La fille. Unique.
+50 zef (poli) : Ah non. Unique, c'est moi.
+51 mado (de loin) : Zef ? Y a un problème ?
+52 helene (de loin, à la même seconde) : Joséphine ? Y a-t-il une difficulté ?
+53 zef : …Joséphine ?
+54 fine : Et vous ?
+55 zef : Joseph.
+56 fine (ferme les yeux) : Il ne s'est pas foulé.
+
+== couronnes | Deux couronnes posées contre la camionnette. Même fleuriste, même ruban.
+57 fine (lit) : « À mon mari. »
+58 zef (lit l'autre) : « À mon mari. »
+59 zef : C'est peut-être un tarif de groupe.
+60 fine : Ne soyez pas drôle.
+61 zef : Je fais pas exprès, c'est nerveux.
+62 zef (en découvre une troisième, minuscule, à l'écart) : Et celle-là ? « Mardi. » C'est qui, Mardi ?
+63 fine (sans regarder) : Un collègue, sans doute.
+
+== eloge | Anthelme Valfleury, grand manteau, grand parapluie, devant les deux familles. Il ne lit pas. Il est sincère.
+64 valfleury : Lucien détestait les discours. Il disait : un discours, c'est quelqu'un qui cherche la sortie.
+65 valfleury : Nous avons appris à marcher dans le même escalier, lui et moi. Il descendait plus vite.
+66 valfleury : Il connaissait toutes les portes de cette ville. Je ne l'ai jamais entendu en claquer une.
+67 valfleury (regarde les deux groupes, avec une vraie tendresse) : Il nous laisse… plus nombreux que prévu.
+
+== valfleury | Valfleury s'approche de Zef et de Fine.
+68 valfleury : Anthelme Valfleury. J'ai mangé mes premières bugnes avec votre père. Avec vos… enfin. Avec lui.
+69 valfleury : Venez me voir. Je cuisine.
+70 zef : Merci, monsieur.
+71 fine (l'écoute comme on écoute une corde) : Vous chantez ?
+72 valfleury (charmé) : Mal. Pourquoi ?
+73 fine : Pour rien. Vous parlez juste.
+
+== meres | On se disperse. Hélène ajuste ses gants. Mado, vingt mètres plus loin, plie son mouchoir en quatre.
+74 helene (à Fine, sans la regarder) : Rentrez sans moi, Joséphine. Je souhaite être seule.
+75 helene : Il paraît que j'en ai l'habitude.
+76 grandclement (surgit, dossier sous le bras) : Monsieur Passot. Mademoiselle Passot. Onze heures trente, à l'étude. Vous êtes attendus tous les deux. Séparément, si possible. Ensemble, hélas.
+
+== route_notaire [route] | Dans Gisèle. Fine a gardé son parapluie ouvert : ça goutte du toit.
+77 fine : Il pleut à l'intérieur.
+78 zef : C'est le joint. Faut pas le prendre personnellement.
+79 fine (longtemps après) : Quel jour êtes-vous né ?
+80 zef : Le neuf mars. Quatre-vingt-treize.
+81 fine : Le vingt.
+82 zef : De mars ?
+83 fine : Quatre-vingt-treize.
+84 zef (compte sur le volant) : …Onze jours.
+85 fine : Il a dû beaucoup marcher.
+86 zef : Y paraît qu'il est arrivé à la maternité avec un tout petit bouquet.
+87 fine (regarde la pluie) : Oui. Nous aussi.
+88 zef : Il vous disait quoi, quand il partait ?
+89 fine : « Je vais à Bourg-en-Bresse. »
+90 zef : Nous, c'était Roanne.
+91 fine : Y êtes-vous déjà allé ?
+92 zef : À Roanne ? Non. Pourquoi, c'est bien ?
+93 zef : Et il vous appelait comment ?
+94 fine : Jo.
+95 zef (les deux mains sur le volant) : Ah ouais. Quand même.
+
+== feu | Au feu rouge, une dame en voiture baisse sa vitre et leur sourit.
+96 passante~La dame du feu (attendrie) : C'est beau, un jeune couple !
+97 zef : C'est ma sœur.
+98 passante~La dame du feu : Ah ! Depuis longtemps ?
+99 zef (regarde l'heure) : Une heure et quart.
+
+== etude [dehors] | L'étude de Maître Grandclément, rue des Remparts-d'Ainay. On reste dans la rue : une fenêtre du premier, un rideau, une lampe verte. On entend.
+100 grandclement : Asseyez-vous. Non, pas là.
+101 zef (bruit de chaise) : Y en a une de trop.
+102 grandclement : Il y en a trois.
+103 fine : Vous attendez quelqu'un ?
+104 grandclement (un froissement de papier) : Je n'attends plus.
+105 grandclement : Passot, Joseph, mars 1993. Passot, Joséphine, mars 1993. L'administration m'a envoyé deux fois la même fiche. J'ai téléphoné. On m'a répondu que c'était impossible.
+106 zef : On nous l'a déjà faite.
+107 grandclement : Votre père n'avait qu'une épouse, au regard de la loi. Madame Berthet.
+108 fine (blanche) : Et ma mère ?
+109 grandclement : Votre mère a été mariée le 6 juin 1992 par un adjoint au maire. J'ai cherché cet adjoint. Il n'a jamais existé.
+110 fine : Il portait une écharpe.
+111 grandclement : N'importe qui peut porter une écharpe, mademoiselle.
+112 grandclement (plus bas) : Je suis navrée. C'est une phrase que je n'écris jamais.
+
+== succession [dehors] | La même fenêtre. Un des deux s'est levé, puis s'est rassis.
+113 grandclement : Vous pouvez accepter la succession, ou y renoncer. Si vous acceptez, vous héritez de l'actif. Et du passif. Surtout.
+114 zef : C'est quoi, l'actif ?
+115 grandclement : Deux boîtes.
+116 fine : Et le passif ?
+117 grandclement : Il vous attend en bas.
+118 grandclement : Je suis également tenue de vous signaler qu'il existe un tiers.
+119 zef : Un tiers de quoi ?
+120 grandclement : Je ne peux pas vous le dire.
+121 zef : Un tiers de la somme ?
+122 grandclement : Je peux vous dire que je ne peux pas vous le dire. C'est déjà une indication.
+123 fine : Je renonce.
+124 zef : Moi aussi.
+125 fine (méfiante) : Vous renoncez parce que je renonce ?
+126 zef : Non ! Je renonce parce que… Attendez. Si vous renoncez, c'est moi qui ai les deux boîtes ?
+127 fine (un stylo) : J'accepte.
+128 zef (un autre stylo) : J'accepte aussi !
+129 grandclement (deux coups de tampon) : Voilà. C'est toujours comme ça que ça se passe.
+
+== quatre | Sur le trottoir. Quatre personnes qui se détestent, serrées sous un seul grand parapluie, celui d'Edmond : Solène, Isère Ravat, Clarisse.
+130 edmond : Mademoiselle. Monsieur. Nous vous présentons nos condoléances.
+131 clarisse (tendre) : C'est important d'accueillir la perte. La vôtre. Et la nôtre.
+132 zef : Vous avez perdu quoi, vous ?
+133 isere : Onze millions deux cent mille.
+134 solene : La Caution. Vingt-huit ans, quatre maisons, une enveloppe chacune, le premier mardi du mois. Ton père la gardait.
+135 zef : La caution de quoi ?
+136 solene : De la paix.
+137 fine : Et où est-elle ?
+138 edmond : C'est précisément ce que nous eussions aimé lui demander.
+139 isere : Vous avez les boîtes. Vous avez jusqu'au 8 décembre.
+140 clarisse : On vous envoie un petit questionnaire de satisfaction !
+141 edmond (met le parapluie dans la main de Fine, laisse les trois autres sous la pluie) : Je vous en prie, mademoiselle. Il pleut.
+
+== trottoir | Zef et Fine, seuls, chacun sa boîte sous le bras, sous le même parapluie.
+142 zef : Onze millions.
+143 fine : Deux cent mille.
+144 zef : Je vous dépose ?
+145 fine : Je rentre à pied.
+146 zef : Il pleut.
+147 fine : J'ai un parapluie.
+148 fine (s'éloigne, s'arrête) : Monsieur Passot.
+149 zef : Ouais ?
+150 fine : Ne me téléphonez pas.
+151 zef : J'ai pas votre numéro !
+152 fine (de dos) : Très bien.
+
+== echec_secousse [variantes] | La jauge est vide. Quelque chose est tombé à l'arrière, puis autre chose, puis la machine à café.
+153 zef : On va dire que t'étais déjà comme ça.
+154 zef : Maman va me tuer. Et je monterai derrière, à côté.
+155 zef : La machine à café. Il est mort sous une machine à café.
+
+== echec_retard [variantes] | Trop tard. Les cloches, puis plus rien.
+156 mado (au téléphone, calme, ce qui est terrible) : Y sont rentrés chez eux, Zef. Même l'autre famille.
+157 zef : Il aura attendu une fois. Une.
+
+== bilan [variantes] | Procès-verbal de la mission, rédigé par Basile Mermet, secrétaire de séance.
+158 basile : Procès-verbal du vendredi 6. Présents : beaucoup. Excusé : un. Décédé : le même.
+
+== apres_mado [sms:mado] | Un message, le soir.
+159 mado : Tu as mangé ?
+160 mado : C'est pas une question.

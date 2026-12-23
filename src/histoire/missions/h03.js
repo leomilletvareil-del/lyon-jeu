@@ -1,0 +1,34 @@
+// h03 « Cinq minutes » — Zef, une caisse qui bouge à livrer à l'heure, trois scooters blancs, et sa sœur cachée dans un piano, au haut-parleur.
+import { aide } from '../recit.js';
+import { GISELE } from './h01.js';
+
+export default {
+  id: 'h03', ossature: 'course contre la montre à deux conversations', titre: 'Cinq minutes', icone: 'C', de: 'durance', genre: 'histoire', une: true, apres: ['h02'], desc: 'Durance a une caisse, Zef a une dette, et le train de la marée part à vingt-trois heures douze.',
+  *recit(m) {
+    const h = aide(m, 'h03'), J = m.P.J; yield* h.devient('zef', { texte: '22 h 50', lieu: 'bellevue', heure: 22.83, ambiance: 'nuit' }); m.decor({ foule: 0.4, circulation: 0.7 }); const gi = h.voiture('bellevue@auto', GISELE), durance = h.acteur('durance', h.pres('bellevue', 3)); durance.monte?.(gi, 'passager', { vite: true });
+    yield* m.vole(gi, { texte: 'Prends Gisèle' }); durance.monte?.(gi, 'passager', { vite: true }); const cab = h.cabine(gi); yield* h.scene('cabine', { camera: cab, plans: { 14: { cadre: 'large', sur: h.moi(), dist: 5 } } }); yield* h.point('caisse', () => { m.jeu.joueur.attache?.(gi); durance.monte?.(gi, 'passager', { vite: true }); });
+
+    // Perrache avant 23 h 12, trois scooters aux trousses, deux conversations à la fois
+    let caisse = 1, bas = 9; const L = m.longueur(h.pt('perrache_quai@auto')), choc = h.chaque((dt) => { if (m.choc > 2.2) { caisse = m.borne(caisse - (m.choc - 1.4) * 0.035, 0, 1); } m.jauge('caisse', { valeur: caisse, texte: 'La caisse', couleur: caisse < 0.3 ? 'var(--rouge)' : '' }); if (caisse <= 0) h.rate('echec_caisse'); const e = m.jeu.W.surRue?.(J.x, J.z, 5)?.e; bas += dt; if (e && e.t >= 8 && J.v > 6 && bas > 9) { bas = 0; h.un('marche'); if (m.tChrono) m.tChrono += 5; } });
+    m.chrono(L / 10.5 + 75, { texte: '23 h 12', echec: h.texte('echec_train') }); const sc = []; let vus = false;
+    const poursuite = h.fil(function* () {
+      yield* this.m.attend(16); for (let i = 0; i < 3; i++) { const p = this.m.accroche(J.x - Math.sin(J.cap) * (34 + i * 9), J.z - Math.cos(J.cap) * (34 + i * 9)), v = this.m.vehicule({ route: false, modele: 'scooter', couleur: '#f2f2ee', x: p.x, z: p.z, cap: J.cap }), a = this.acteur('collaborateur', p, { mortel: true, camp: 'bienveillance' }); a.monte?.(v, 'conducteur', { vite: true }); m.jeu.vehicules.dirige(v, { suit: J, distance: 5, vitesse: 21, style: 'furieux' }); sc.push({ v, a }); } vus = true; yield* this.joue('scooters');
+    });
+    const tombe = h.chaque(() => { for (let i = sc.length - 1; i >= 0; i--) { const { v, a } = sc[i], d = Math.hypot(v.x - J.x, v.z - J.z); if (v.etat === 'epave' || a.entite?.mort || v.vie < 45) { sc.splice(i, 1); m.jeu.vehicules.libere?.(v); h.un('scooter_tombe', { repos: 2 }); if (m.tChrono) m.tChrono += 6; } else if (d > 170) { const p = m.accroche(J.x - Math.sin(J.cap) * 45, J.z - Math.cos(J.cap) * 45); v.x = p.x; v.z = p.z; v.cap = J.cap; } } });
+    const parle = h.fil(function* () { yield* this.m.attend(3); yield* this.tel('fine_un'); yield* this.joue('recent'); while (!vus) yield; yield* poursuite; yield* this.cause('triple_un', { apres: 1.5, ecart: 0.25 }); yield* this.m.attend(4); yield* this.cause('triple_deux', { apres: 0, ecart: 0.3 }); }); let dits = 0; const montre = h.chaque(() => { const t = m.tChrono; if (t === null) return; const k = t < 62 ? 3 : t < 125 ? 2 : t < 190 ? 1 : 0; if (k > dits) { dits = k; h.dis(h.l('chrono')[k === 3 ? 3 : k]); } });
+    yield* h.trajet('perrache_quai', 'Perrache, avant 23 h 12. Les escaliers comptent comme des routes', { fil: parle, coupe: 130, titre: '23 h 11', rayon: 13 }); m.chrono(null); montre(); tombe(); choc(); m.jauge('caisse', null); parle.arrete?.(); for (const { v, a } of sc.splice(0)) { a.descend?.(); m.jeu.vehicules.retire(v); a.retire?.(); }
+
+    // des bébés anguilles
+    const blouse = h.acteur('passant', h.pres('perrache_quai', 2.2, 0.4), { nom: 'Le mareyeur' }); yield* h.point('livraison', () => m.jeu.joueur.attache?.(gi)); durance.descend?.(); const D = h.pres([gi.x - Math.sin(gi.cap) * 3.4, gi.z - Math.cos(gi.cap) * 3.4, gi.cap + Math.PI], 1.2, 0.5); durance.place?.(D.x, D.z, D.cap); blouse.regarde?.(durance); yield* m.va({ x: D.x, z: D.z }, { pied: true, libre: true, rayon: 3, texte: 'Descends et regarde ce que tu transportes' }); yield* h.scene('livraison', { plans: { 0: { cadre: 'duo', sur: durance, avec: h.moi() }, 2: { cadre: 'dessus', sur: durance, dist: 4 }, 8: { cadre: 'face', sur: durance, avec: h.moi(), dist: 1.3 } } });
+    durance.va?.(...xz(h.pt('perrache_quai')));
+
+    // « j'arrive »
+    yield* m.vole(gi, { texte: 'Remonte dans Gisèle' }); h.fil(function* () { yield* this.m.attend(1.5); yield* this.tel('fine_deux'); yield* this.cause('fine_trois', { apres: 4, ecart: 2.5 }); }); m.chrono(m.longueur(h.pt('atelier@auto')) / 8.5 + 60, { texte: 'Elle est dans un piano', echec: h.texte('echec_fine') }); const fine = h.acteur('fine', h.pres('atelier@auto', 2.6, 1.6)); try { fine.posture = 'assis'; } catch { /* corps simple */ } yield* h.roule('atelier', 'Rue Saint-Georges. Tu avais dit cinq minutes'); m.chrono(null); h.bavarde?.arrete();
+    yield* h.point('tabouret', () => m.jeu.joueur.attache?.(gi)); yield* h.scene('tabouret', { plans: { 0: { cadre: 'large', sur: fine, avec: h.moi(), dist: 5 }, 1: { cadre: 'face', sur: fine, avec: h.moi() } } }); fine.monte?.(gi, 'passager', { vite: true });
+
+    // première nuit, face à la Saône
+    yield* h.ellipse('Une heure du matin', { heure: 1, ambiance: 'nuit', fn: async (r) => { if (r) return; const q = h.pt('quai_antoine@auto'); await m.jeu.tp(q.x, q.z, q.cap); } }); yield* h.scene('nuit', { camera: h.cabine(gi, { cote: -1, d: 3.2, fov: 30 }), plans: { 9: { cadre: 'large', sur: h.moi(), dist: 9, h: 3 } } });
+    m.jeu.personnages?.ouvre('fine'); h.save('dette', 8000); h.apres('apres_durance', 12); m.P.ui?.toast?.('Touche K : passer de Zef à Fine, quand tu veux.', 7); return h.fin(200);
+  },
+};
+const xz = (p) => [p.x, p.z, p.cap, p.y];

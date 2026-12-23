@@ -1,0 +1,133 @@
+@ ambiance_mutuelle — La Mutuelle des Pentes. Tout se vote, même la panique.
+
+== vu [variantes] | Ils repèrent quelqu'un.
+1 mutualiste : Il est là ! Proposition : on y va !
+2 mutualiste : Intrus dans la cour ! Qui est pour ?
+3 mutualiste : C'est lui ! Adopté !
+4 mutualiste : Hé ! T'as ta carte de sociétaire ?
+5 mutualiste : Camarades ! Côté escalier !
+6 mutualiste : On l'a repéré à main levée !
+7 mutualiste : Il a pas cotisé, celui-là !
+8 mutualiste : Point un : le voilà !
+
+== recharge [variantes] | Il recharge.
+9 mutualiste : Suspension de séance, je recharge !
+10 mutualiste : Qui a pris mes cartouches ? Elles sont communes, mais quand même !
+11 mutualiste : J'ai plus rien ! Solidarité !
+12 mutualiste : Une minute ! C'est dans les statuts !
+13 mutualiste : Quelqu'un peut me couvrir ? Par roulement ?
+
+== flanc [variantes] | Ils contournent.
+14 mutualiste : Je passe par la buanderie !
+15 mutualiste : Commission de gauche, avec moi !
+16 mutualiste : On se répartit ! Équitablement !
+17 mutualiste : Par le quatrième ! Le vrai quatrième !
+18 mutualiste : Je monte ! Je suis volontaire désigné !
+
+== mort [variantes] | L'un d'eux est tombé.
+19 mutualiste : Marcel ! Il était trésorier adjoint !
+20 mutualiste : On arrête tout ! Non, on continue ! On vote ?
+21 mutualiste : Salauds ! Il avait un potager !
+22 mutualiste : On baptisera une cage d'escalier !
+23 mutualiste : Minute de silence ! Après ! APRÈS !
+
+== perdu [variantes] | Ils l'ont perdu.
+24 mutualiste : Il est plus là. Qui note ?
+25 mutualiste : Je propose qu'on cherche.
+26 mutualiste : Il a pris l'escalier. Lequel ? Y en a six !
+27 mutualiste : Il connaît la cour. C'est un du quartier.
+28 mutualiste : On crée un groupe de travail et on le retrouve.
+29 mutualiste : Absent excusé, tu parles !
+
+== repli [variantes] | Ils reculent.
+30 mutualiste : Repli voté à l'unanimité !
+31 mutualiste : On se retire de la discussion !
+32 mutualiste : Tous à la buanderie !
+33 mutualiste : La lutte continue ! Ailleurs !
+
+== grenade [variantes] | Il lance.
+34 mutualiste : Motion incendiaire !
+35 mutualiste : Cadeau du collectif !
+
+== esquive [variantes] | On leur lance quelque chose.
+36 mutualiste : Vote à couvert ! Vite !
+37 mutualiste : C'est pas à nous, ça ! COUREZ !
+
+== rend [variantes] | Il se rend.
+38 mutualiste : Je dépose les armes et un préavis !
+39 mutualiste : J'étais contre ! C'est noté, j'étais contre !
+40 mutualiste : Je suis observateur ! Sans droit de vote !
+
+== menace [variantes] | Il s'approche un peu trop.
+41 mutualiste : T'habites ici ? Non ? Alors tu visites.
+42 mutualiste : On accueille tout le monde. Tout le monde qui a prévenu.
+43 mutualiste : Tu filmes, je dépose une motion contre ton téléphone.
+44 mutualiste : C'est une cour, ici, pas une vue.
+45 mutualiste : T'es de l'agence ? Il a une tête d'agence.
+46 mutualiste : Doucement. Y a des gens qui réfléchissent, au troisième.
+47 mutualiste : Si t'as rien à porter, tu gênes.
+
+== garde [variantes] | Deux sociétaires sur les marches d'une cour.
+48 mutualiste : On a voté le chauffage. Il est passé. Il chauffe pas, mais il est passé.
+49 mutualiste : Bébert a déposé une motion contre les motions. Elle est à l'étude.
+50 mutualiste : Je suis de garde jusqu'à deux heures. Après, c'est Thérèse. Elle a un sifflet.
+51 mutualiste : T'étais pour ou contre ? Moi, je me suis abstenu, et je le regrette.
+52 mutualiste : La réunion a commencé à dix-huit heures. Le point un, c'était l'ordre du jour.
+53 mutualiste : Il paraît qu'on redistribue les revenus de la banque. Moi, j'ai eu une lampe.
+54 mutualiste : Solène a dit « camarades » avec un point à la fin. Ça sentait mauvais.
+55 mutualiste : Mon four est à tout le monde. Mes gants de four, non.
+56 mutualiste : On braque que les banques qui refusent les crédits. Donc on a l'embarras du choix.
+57 mutualiste : Quand j'étais petit, y avait encore des métiers. Maintenant y a des ateliers de respiration.
+58 mutualiste : Basile a gagné le prix du meilleur compte rendu. Il était seul à concourir.
+59 mutualiste : Le toit fuit sur le seau, le seau fuit sur moi. C'est un cycle court.
+60 mutualiste : On l'aimait bien, la Navette. On a voté qu'on l'aimait bien.
+61 mutualiste : T'as vu les façadiers ? Pendus là-haut. Y repeignent rien.
+62 mutualiste : On partage tout. Sauf les avis.
+63 mutualiste : J'ai fait la soupe pour quarante. On est neuf. C'est politique.
+64 mutualiste : Ludivine a compté les vis. Il en manque une. Elle a dit : « Je sais qui. »
+65 mutualiste : Un drone est passé. Bébert lui a lu un tract.
+
+== cris [variantes] | Pendant l'affrontement.
+66 mutualiste : La propriété, c'est mon genou ! Aïe !
+67 mutualiste : Vous tirez sur des bénévoles !
+68 mutualiste : Protégez la marmite !
+69 mutualiste : Il a cassé la vitre ! Elle était neuve de 1974 !
+70 mutualiste : On est quatorze contre un ! Quatorze pour, un contre !
+71 mutualiste : Qui a la clé du local à fusils ?
+72 mutualiste : C'est la dernière fois qu'on fait ça sans ordre du jour !
+73 mutualiste : À la clé de douze ! Passe-moi la clé de douze !
+74 mutualiste : Personne touche aux vélos !
+75 mutualiste : On vous enverra la facture ! Au tarif solidaire !
+
+== solene [variantes] | Quand la présidente est là.
+76 mutualiste : Écoutez Solène ! Elle a pas levé la voix, mais écoutez-la !
+77 mutualiste : La présidente a dit stop. Elle a dit « stop » avec les sourcils.
+78 mutualiste : Protégez Solène ! Proposition d'urgence !
+79 mutualiste : Chef ! Enfin, pas chef. Solène !
+
+== ami [variantes] | Le joueur est bien vu de la maison.
+80 mutualiste : Hé, c'est lui ! Reconnu d'utilité publique !
+81 mutualiste : Entre, y a de la soupe. Y a toujours de la soupe. Aide-nous.
+82 mutualiste : On t'a mis au tableau des tâches. C'est affectueux.
+83 mutualiste : T'as voté, toi ? Vote. C'est pour le plaisir.
+84 mutualiste : Si on te cherche, t'es à la buanderie. Même si t'y es pas.
+85 mutualiste : On a parlé de toi en réunion. En bien. Douze minutes.
+86 mutualiste : Prends une chaise ! Elle est à tout le monde, mais prends-la !
+
+== froid [variantes] | On ne tire pas. On regarde, c'est pire.
+87 mutualiste : Tiens, v'là l'abstention.
+88 mutualiste : On a un point « divers », à ton sujet. Il est long.
+89 mutualiste : T'es pas exclu. T'es suspendu. Entre deux étages.
+90 mutualiste : Je te parle pas. C'est pas moi, c'est une décision collective.
+91 mutualiste : Y en a qui prennent sans demander. On a un mot pour ça. On le cherche.
+92 mutualiste : La cour, tu la traverses. Tu t'assois pas.
+93 mutualiste : On t'a rayé au crayon. Me fais pas chercher le stylo.
+
+== nuit [variantes] | Tard, une cour, une seule fenêtre.
+94 mutualiste : La réunion est finie. On fait la réunion de la réunion.
+95 mutualiste : Y a encore de la lumière chez Solène. Elle compte les gens qui dorment pas.
+96 mutualiste : J'arrose les tomates de Marcel. La nuit, c'est moins triste.
+97 mutualiste : Écoute. Le métier. C'est au deuxième. Quelqu'un tisse encore.
+98 mutualiste : Ils ont éteint la rue. On a gardé une bougie, on l'a votée.
+99 mutualiste : Thérèse a sifflé. C'était un chat. Le chat a pris une amende.
+100 mutualiste : Un jour, on dormira. Faudra en discuter.

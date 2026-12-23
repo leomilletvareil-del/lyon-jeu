@@ -1,0 +1,20 @@
+@ radio_onde — Onde Fourvière, nappes et cloches. Anselme, voix de grand calme, tient l'antenne la nuit. Il lui arrive de s'endormir.
+
+== jingle [variantes] | Une cloche, loin. Rien. Une autre.
+1 anselme : Onde Fourvière.
+2 anselme : Onde Fourvière. … Oui.
+
+== veille [variantes] | Il parle très peu, et très lentement.
+3 anselme : Vous écoutez Onde Fourvière. Nous n'avons rien à vous vendre.
+4 anselme : La ville, en bas, a encore quelques fenêtres allumées. J'en compte neuf. Huit.
+5 anselme : Respirez, si ce n'est pas déjà fait.
+6 anselme : Ce morceau dure trente et une minutes. Ne faites rien d'autre.
+7 anselme : Il y a deux fleuves. L'un des deux vous attend.
+8 anselme : Nous allons à présent diffuser du silence. Il a été enregistré à l'île Barbe.
+9 anselme : C'était du silence. Merci.
+10 anselme : La brume est montée jusqu'à la terrasse. Je vous la laisse.
+11 anselme : On m'a demandé l'heure. Il est encore tôt, ou déjà tard. Les deux se ressemblent beaucoup.
+12 anselme : À vingt-deux heures quarante-cinq, ils éteignent la moitié des réverbères. Je trouve qu'on voit mieux.
+
+== sommeil | Un silence trop long. Puis un froissement.
+13 anselme : Vous écoutez… … … Pardon. J'étais avec vous. J'étais très avec vous.

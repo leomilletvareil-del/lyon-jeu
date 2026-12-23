@@ -1,0 +1,133 @@
+@ ambiance_mariniers — La Compagnie Ravat. Deux fleuves, des cirés jaunes, des mots courts.
+
+== vu [variantes] | Ils repèrent quelqu'un.
+1 marinier : Homme au quai !
+2 marinier : Là ! Y a un poisson hors de l'eau !
+3 marinier : C'est lui ! Coupe-lui la passerelle !
+4 marinier : Hé, le terrien !
+5 marinier : Ça bouge à bâbord ! Euh, à gauche !
+6 marinier : Toi ! Tu montes ou tu coules ?
+7 marinier : Tiens, de la visite. Sors la gaffe.
+8 marinier : Je l'ai ! Il est ferré !
+
+== recharge [variantes] | Il recharge.
+9 marinier : J'écope !
+10 marinier : À sec ! Un comble !
+11 marinier : Tiens-lui la jambe, je remets de l'appât !
+12 marinier : Deux secondes, j'ai les doigts mouillés !
+13 marinier : Passe-moi une caisse ! Pas celle avec les sandres !
+
+== flanc [variantes] | Ils contournent.
+14 marinier : Prends-le par le bas-port !
+15 marinier : Je remonte le courant !
+16 marinier : Par la péniche ! Il verra rien venir !
+17 marinier : Fais le tour, je lui ouvre l'écluse !
+18 marinier : À l'épervier, les gars ! On resserre !
+
+== mort [variantes] | L'un d'eux est tombé.
+19 marinier : Un homme à l'eau ! Enfin, au sol !
+20 marinier : Gégé ! Il savait même pas nager !
+21 marinier : Le fleuve prend. Je vais te faire rendre, moi !
+22 marinier : Touchez pas à son ciré. On le garde.
+23 marinier : Il devait faire la friture dimanche.
+
+== perdu [variantes] | Ils l'ont perdu.
+24 marinier : Il a plongé ?
+25 marinier : Je vois plus que des berges.
+26 marinier : Il s'est envasé quelque part.
+27 marinier : Regarde sous le pont. Ils vont toujours sous le pont.
+28 marinier : Il a filé avec le courant.
+29 marinier : Laisse. Il remontera.
+
+== repli [variantes] | Ils reculent.
+30 marinier : On largue ! On largue tout !
+31 marinier : Demi-tour, y a trop de houle !
+32 marinier : Au bateau ! Vite !
+33 marinier : Laisse les caisses, sauve la bouteille !
+
+== grenade [variantes] | Il lance.
+34 marinier : Pêche à la dynamite !
+35 marinier : Tiens, goûte la crue !
+
+== esquive [variantes] | On leur lance quelque chose.
+36 marinier : Ça va faire des vagues ! Planque-toi !
+37 marinier : À plat ventre !
+
+== rend [variantes] | Il se rend.
+38 marinier : Bon. J'amène le pavillon.
+39 marinier : Je me rends, mais je garde mes bottes.
+40 marinier : T'as gagné. Me jette pas dans le Rhône, il est froid.
+
+== menace [variantes] | Il s'approche un peu trop.
+41 marinier : C'est un quai privé. Comme le fleuve.
+42 marinier : T'as perdu quelque chose ? Tu veux le perdre plus ?
+43 marinier : Ici, on regarde l'eau et on demande rien.
+44 marinier : Passe ton chemin, ou prends une bouée.
+45 marinier : Le péage, c'est là-bas. Pour les curieux, c'est le double.
+46 marinier : Les caisses ? Quelles caisses ? C'est de la glace. De la glace qui bouge.
+47 marinier : T'as pas le pied marin, toi. Ça s'entend.
+
+== garde [variantes] | Deux mariniers sur un bas-port, un réchaud entre eux.
+48 marinier : Le patron chante depuis ce matin. C'est qu'il a peur.
+49 marinier : L'aînée a dit « on verra ». J'ai vu. J'aurais pas voulu.
+50 marinier : Isère a recompté la caisse. Il manque douze euros. Personne dort, ce soir.
+51 marinier : Durance a cassé une rame. Sur quoi, on sait pas. On demande pas.
+52 marinier : La Saône, tu peux lui parler. Le Rhône, il t'écoute pas.
+53 marinier : J'ai mis une ligne. J'ai sorti un vélo. Il était mieux que le mien.
+54 marinier : Un silure d'un mètre quatre-vingts. On l'a relâché, il ressemblait à mon oncle.
+55 marinier : Le train de la marée est à vingt-trois heures douze. Pas treize. Demande à Zef.
+56 marinier : La Mutuelle nous a commandé quarante litres de soupe de poisson. Ils ont voté la rouille.
+57 marinier : Quand l'eau monte sous le pont, Gaston enlève sa casquette. Je sais pas ce qu'il lui dit.
+58 marinier : J'ai connu la glace sur la Saône. On marchait dessus. On tombait aussi.
+59 marinier : Les Aubépin, ils veulent du caviar. On leur met de la sciure autour, ça les rassure.
+60 marinier : La Navette, il payait toujours son verre. Et le tien.
+61 marinier : Y a un bateau blanc qui passe la nuit, sans feux. Des gars en blanc dessus. Ils pêchent pas.
+62 marinier : Une péniche, c'est une maison qui a pas peur du loyer.
+63 marinier : Faut pas dire « bateau ». Faut dire « La Revanche ». Sinon Gaston se vexe.
+64 marinier : Mets du vin dans la soupe. Non. Plus.
+65 marinier : J'ai eu le mal de terre, dimanche. À Bourgoin.
+
+== cris [variantes] | Pendant l'affrontement.
+66 marinier : Je vais te vider comme une tanche !
+67 marinier : Ramenez-le vivant ou mouillé !
+68 marinier : Lâche pas la corde !
+69 marinier : Attention aux civelles, bon sang, ça vaut une maison !
+70 marinier : Il a troué la coque ! IL A TROUÉ LA COQUE !
+71 marinier : T'auras une plaque au fond du Rhône !
+72 marinier : Tire pas vers l'aval, y a mon beau-frère !
+73 marinier : Ça mord ! Ça mord !
+74 marinier : Fais-lui boire la tasse !
+75 marinier : Pour La Revanche !
+
+== filles [variantes] | Quand l'une des sœurs Ravat est là.
+76 marinier : Durance arrive. Range ce qui casse.
+77 marinier : La petite a dit « je m'en occupe ». Reculez tous.
+78 marinier : Isère prend des notes. Souris pas.
+79 marinier : Loire a rien dit. C'est là que ça devient sérieux.
+
+== ami [variantes] | Le joueur est bien vu de la maison.
+80 marinier : Monte, tu vas prendre froid à rester sec.
+81 marinier : Le patron a chanté pour toi. Faux. C'est qu'il t'aime bien.
+82 marinier : Y a une assiette en trop. Y a jamais d'assiette en trop. Assieds-toi.
+83 marinier : Tu veux un sandre ? Il te regardait déjà.
+84 marinier : Amarre-toi là. Personne touchera. Personne touche deux fois.
+85 marinier : Durance a demandé si t'étais passé. Elle a cassé qu'un verre.
+86 marinier : Tiens, le péage, c'est pour nous.
+
+== froid [variantes] | On ne tire pas. On regarde, c'est pire.
+87 marinier : Tu sais nager ? Garde ça en tête.
+88 marinier : L'eau a baissé. On voit mieux ce qui traîne.
+89 marinier : T'as coulé un bateau, toi. Ça se lave pas.
+90 marinier : Je crache dans la Saône. T'es sur le trajet.
+91 marinier : Isère a une page à ton nom. Elle écrit petit.
+92 marinier : Reste sur les cailloux. Les planches, c'est pour les amis.
+93 marinier : Le fleuve oublie. Nous, on est au bord.
+
+== nuit [variantes] | Tard, sur un bas-port, une lampe-tempête.
+94 marinier : Coupe la lampe. Les civelles, ça a de la pudeur.
+95 marinier : Écoute l'eau. Elle dit « crue ». Ou « cru ». J'ai pas fini mon verre.
+96 marinier : Y a un feu vert, là-bas, sur la Saône. C'est personne de chez nous.
+97 marinier : On dort bien, sur l'eau. C'est le réveil qui tangue.
+98 marinier : La nuit, les deux fleuves se causent, à la pointe. Nous, on fait les sourds.
+99 marinier : Deux heures du matin, douze caisses, un reçu. Isère veut un reçu.
+100 marinier : Gaston est sur le pont. Il chante sans le son.

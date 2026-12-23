@@ -1,0 +1,66 @@
+@ joueurs — Zef et Fine hors mission : mots de liaison, retrouvailles, message qu'on n'écoute pas.
+
+== reprise_zef [variantes] | Une conversation coupée par un choc ou la police. Il reprend où il en était.
+1 zef : Bon. Où j'en étais ?
+2 zef : Je disais. Avant le poteau.
+3 zef : On reprend. Tout va bien. On reprend.
+4 zef : Donc. Voilà. Donc.
+5 zef : T'as vu ? On a rien perdu. Presque.
+
+== reprise_fine [variantes] | Elle reprend exactement à la syllabe près.
+6 fine : Je reprends.
+7 fine : Nous disions, avant d'être interrompus par un mur.
+8 fine : Où en étais-je. Ah. Oui.
+9 fine : Je n'avais pas terminé.
+
+== reprise_lucien [variantes] | Le soir du 3 novembre.
+10 lucien : Pardon, Colette. Je disais.
+11 lucien : Où j'en étais, moi.
+
+== reprise_durance [variantes] | Elle n'a pas bougé d'un cil.
+12 durance : T'as fini ? Je continue.
+13 durance : C'était quoi, ça ? Un avis ?
+
+== reprise_loic [variantes] | En criant par-dessus l'épaule.
+14 loic : Je disais ! Je peux pas !
+
+== reprise_ben [variantes] | À sa caméra.
+15 ben : On est toujours en direct ! Miracle !
+
+== reprise_paulo [variantes] | Au volant.
+16 paulo : Donc la… voilà, la même.
+
+== retrouve_zef [variantes] | On retrouve Zef, là où il traînait.
+17 zef : Ah, c'est à moi.
+18 zef : Je faisais rien. Très bien, d'ailleurs.
+19 zef : Hein ? Quoi ? Je suis réveillé.
+20 zef : J'allais y aller.
+21 zef : Je comptais les marches. Je suis à trois.
+22 zef : Personne m'a vu. Si ? Bon.
+23 zef : J'ai mangé. Enfin, un peu. Enfin, deux fois.
+
+== retrouve_fine [variantes] | On retrouve Fine.
+24 fine : Oui. J'écoutais.
+25 fine : Cette rue est un demi-ton trop bas.
+26 fine : J'attendais que quelqu'un se décide.
+27 fine : Je ne parlais pas toute seule. Je vérifiais.
+28 fine : Un pigeon. En si.
+29 fine : Rien. Un rien assez réussi.
+30 fine : J'étais ailleurs. C'était bien.
+
+== message_plus_tard [variantes] | Le téléphone de Zef : un message non lu, 3 novembre, 22 h 44, une minute douze. Il ne l'écoute pas.
+31 zef : Plus tard.
+32 zef : Je conduis.
+33 zef : C'est sûrement pour du pain.
+34 zef : J'ai pas les bons écouteurs.
+35 zef : Demain. Demain, je l'écoute.
+36 zef : Une minute douze. C'est long, une minute douze.
+37 zef : Il a jamais laissé de message. Jamais.
+38 zef : Pas ici. Y a du bruit.
+39 zef : Pas ici. Y a pas assez de bruit.
+40 zef : S'il disait quelque chose d'important, il aurait rappelé.
+
+== message_apres [variantes] | Pareil, plus tard dans l'histoire, quand il sait pour les mardis.
+41 zef : Je sais qu'il est là. Il sait que je sais.
+42 zef : Quand j'aurai compris le reste.
+43 zef : Fine dit que j'ai peur. Elle entend tout, elle.

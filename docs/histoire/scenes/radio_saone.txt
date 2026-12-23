@@ -1,0 +1,38 @@
+@ radio_saone — Saône FM, house filtrée, vitres ouvertes. Priscilla et Jean-Do. Ils ont divorcé en mars, le contrat court jusqu'en décembre.
+
+== jingle [variantes] | Une vague, un filtre qui s'ouvre, deux sourires.
+1 priscilla : Saône FM ! Vitres ouvertes !
+2 jeando : Saône FM ! Même en novembre !
+
+== duo_un | Le matin, en direct d'une terrasse vide.
+3 priscilla : On est en direct de notre terrasse préférée !
+4 jeando : Il fait quatre degrés, Priscilla !
+5 priscilla : Il fait quatre degrés dans TA tête, Jean-Do !
+6 jeando : On écoute de la musique ?
+7 priscilla : Avec plaisir. Toute seule.
+
+== duo_deux | Le jeu du matin.
+8 jeando : Pour gagner un dîner pour deux, une question : quelle est la capitale des Gaules ?
+9 priscilla : Et pour un dîner pour un, demandez à Jean-Do, il a une bonne adresse.
+10 jeando : C'est chez ma mère.
+11 priscilla : C'est ce que je dis.
+
+== duo_trois | Le conseil du jour.
+12 priscilla : Le conseil bien-être : lâchez ce qui vous retient.
+13 jeando : Le canapé, par exemple.
+14 priscilla : Il est à moi, le canapé, Jean-Do.
+15 jeando : Saône FM, vingt-deux minutes sans publicité !
+
+== liaisons [variantes] | Entre deux morceaux, beaucoup trop d'énergie.
+16 priscilla : Levez les mains ! Pas au volant ! Enfin, une !
+17 jeando : Celle-là, on l'avait passée à notre mariage. Je sais pas pourquoi je dis ça.
+18 priscilla : Il fait beau quelque part ! On en parle !
+19 jeando : Si vous êtes sur les quais, faites un petit coucou à l'eau !
+20 priscilla : On vous aime ! Surtout ceux qui écoutent !
+21 jeando : Un titre qui sent la crème solaire et le chauffage !
+22 priscilla : C'est l'été ! Dans sept mois !
+
+== meteo | Un bulletin de mauvaise foi.
+23 priscilla : Côté ciel, c'est une très belle pluie. Très généreuse.
+24 jeando : C'est une inondation, Priscilla.
+25 priscilla : C'est une plage qui vient à nous.

@@ -1,0 +1,8 @@
+// Le vrai jeu sous Node avec les vrais corps de MOUVEMENT (chemins, postures, corps inertes) : const jeu = await vraiJeu();
+import '../../sims/noyau.mjs';
+globalThis.requestAnimationFrame ||= (f) => setTimeout(() => f(performance.now()), 16); globalThis.createImageBitmap ||= async () => ({ width: 4, height: 4, close() {} });
+export async function vraiJeu({ niveau = 'legere', save, gens = true, choix = {} } = {}) {
+  const THREE = await import('three'), { creerJeu } = await import('../../../src/jeu/jeu.js'), mats = new Map(), mat = { get: (n) => { if (!mats.has(n)) mats.set(n, new THREE.MeshStandardMaterial({ name: n })); return mats.get(n); }, variante: (n, p) => { const m = mat.get(n).clone(); m.setValues(p); return m; }, prepare: (m) => m, noms: [], table: {}, indice: () => 0, uniformes: {}, textures: {} };
+  const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.1, 5000), R = { renderer: { info: { render: { triangles: 0, calls: 0 }, memory: {} }, domElement: { width: 1280, height: 720 }, initTexture() {}, copyTextureToTexture() {}, capabilities: { getMaxAnisotropy: () => 8 } }, scene: new THREE.Scene(), camera, mat, niveau, ambiance: { nom: 'apresmidi', nuit: 0, mouille: 0, pluie: 0, soleil: new THREE.Vector3(0, 1, 0) }, regle(n) { R.ambiance.nom = n; R.ambiance.nuit = n === 'nuit' ? 1 : 0; }, maj() {}, rend() {}, taille() {} };
+  return creerJeu({ R, base: '', niveau, save: save || { money: 0, runs: 0 }, choix: { sol: false, eau: false, facades: false, monuments: false, boutiques: false, vegetation: false, mobilier: false, vehicules: 'secours', gens: gens ? undefined : 'secours', 'systeme:rendu': false, ...choix } });
+}

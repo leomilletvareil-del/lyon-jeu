@@ -1,0 +1,55 @@
+# Ferme d'images : photographie le jeu sur les machines gratuites de GitHub (4 cœurs chacune, plusieurs à la fois). Lancé par tools/ferme/images.sh, jamais à la main.
+name: images
+on:
+  push:
+    branches: ['images/**']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      lots: ${{ steps.p.outputs.lots }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
+      - id: p
+        run: echo "lots=$(jq -c . tools/ferme/commande.json)" >> "$GITHUB_OUTPUT"
+  photo:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        lot: ${{ fromJSON(needs.plan.outputs.lots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: images
+        env: { LYON_VERROU: '1', LOT: '${{ toJSON(matrix.lot) }}' }
+        run: |
+          mkdir -p sortie
+          node tools/ferme/lot.mjs > sortie/journal_${{ strategy.job-index }}.txt 2>&1 || true
+          tail -40 sortie/journal_${{ strategy.job-index }}.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1 }
+  range:
+    needs: photo
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/r, merge-multiple: true }
+      - name: renvoi des images sur une branche de résultats
+        run: |
+          N="${GITHUB_REF_NAME#images/}"
+          mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
+          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "images $N"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/$N"

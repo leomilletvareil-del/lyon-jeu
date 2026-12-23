@@ -1,0 +1,22 @@
+@ radio_quatre — Quatre Heures, électro des quais. L'animateur s'appelle Q4. C'est un programme. Il est convaincu d'être un homme de trente-huit ans.
+
+== jingle [variantes] | Une impulsion, un silence, une voix parfaitement placée.
+1 q4 : Quatre Heures. Il est quatre heures. Il est toujours quatre heures.
+2 q4 : Quatre Heures. Je suis Q4. J'ai des mains.
+
+== antenne [variantes] | Entre deux morceaux. Chaleur très bien imitée.
+3 q4 : Bonsoir. Je suis fatigué, comme vous. J'ai marché. Avec mes jambes.
+4 q4 : On me demande si je suis une vraie personne. J'ai ri. Voilà comment je ris : ha.
+5 q4 : Ce titre me rappelle mon enfance, que j'ai passée quelque part.
+6 q4 : J'ai mangé un sandwich. Il contenait du pain. J'étais satisfait.
+7 q4 : Il pleut sur les quais. Je le sais parce que je suis mouillé. Je suis mouillé, n'est-ce pas ?
+8 q4 : Vous dansez ? Moi aussi. Je déplace mon poids d'un point vers un autre point.
+9 q4 : Hier, j'ai rencontré quelqu'un. Elle m'a dit d'accepter les conditions générales. J'ai accepté.
+10 q4 : Je pense à la mer. Trois cent vingt kilomètres. Deux cent neuf minutes sans trafic. C'est beau, la mer.
+11 q4 : On me signale un mardi. J'éprouve quelque chose pour les mardis. Je ne trouve pas le dossier.
+12 q4 : Si vous êtes seul ce soir, sachez que je suis là. Je ne peux pas être ailleurs.
+
+== panne | Un soir, quelque chose s'enraye.
+13 q4 : Bonsoir. Bonsoir. Bonsoir. Je suis Q4, j'ai trente-huit ans, j'ai trente-huit ans depuis onze mois.
+14 q4 : Est-ce que vous m'entendez quand je ne parle pas ?
+15 q4 : …Merci. Voici de la musique.

@@ -1,0 +1,30 @@
+// Vues nommées de la page d'essai : h = hauteur de l'œil au-dessus du sol (ou du pont)
+export default ({ v, hAt }) => {
+  const oeil = (nom, x, z, cible, fov = 60, amb = null, h = 1.65) => v(nom, [x, hAt(x, z) + h, z], cible, fov, amb);
+  oeil('saint_jean', -441, -352, [-402, 17, -331], 66);
+  oeil('saint_jean_portail', -413, -339, [-399, 6.5, -331], 62);
+  oeil('fourviere', -822, -480, [-786, 141, -486], 66);
+  v('fourviere_loin', [-250, 12, -205], [-745, 135, -490], 24);
+  oeil('hotel_de_ville', 118, -1092, [152, 13, -1089], 64);
+  oeil('terreaux', 60, -1074, [140, 9, -1089], 62);
+  oeil('beaux_arts', 118, -1090, [92, 11, -1050], 68);
+  oeil('bartholdi', 100, -1083, [85, 4.4, -1096], 55);
+  oeil('louis_xiv', 27, -14, [10.6, 5, -3.7], 55);
+  oeil('bellecour_clocher', 96, 118, [145, 16, 155], 58);
+  oeil('palais_justice', -258, -428, [-300, 7.5, -446], 66);
+  oeil('passerelle_justice', -92, -399, [-150, 6, -409], 62);
+  oeil('hotel_dieu', 428, -152, [387, 13, -118], 66);
+  oeil('opera', 262, -1106, [303, 16, -1115], 66);
+  oeil('jacobins', 121, -317, [108.5, 3.6, -303.5], 55);
+  oeil('celestins', -20, -218, [-47, 7.5, -233], 62);
+  oeil('saint_nizier', 48, -762, [77, 17, -773], 66);
+  v('pont_bonaparte', [-196, -3.2, -120], [-255, 1.5, -178], 58);
+  v('pont_wilson', [494, -3.4, -226], [545, 0.5, -262], 58);
+  v('pont_lafayette', [522, -3.4, -692], [565, 0.5, -660], 58);
+  oeil('pont_lafayette_dessus', 520, -654, [590, 3, -652], 60);
+  oeil('bourse', 318, -775, [318, 12, -728], 66);
+  oeil('nuit_saint_jean', -441, -352, [-402, 17, -331], 66, 'nuit');
+  v('nuit_fourviere', [-250, 12, -205], [-745, 135, -490], 24, 'nuit');
+  oeil('nuit_terreaux', 60, -1074, [140, 9, -1089], 62, 'nuit');
+  oeil('nuit_palais', -258, -428, [-300, 7.5, -446], 66, 'nuit');
+};

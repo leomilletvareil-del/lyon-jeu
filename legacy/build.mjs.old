@@ -1,0 +1,17 @@
+// Assemble le jeu en un seul fichier autonome : dist/index.html
+import { build } from 'esbuild';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+
+export async function bundle({ minify = true } = {}) {
+  const r = await build({ entryPoints: ['src/main.js'], bundle: true, minify, format: 'iife', write: false, target: 'es2019', legalComments: 'none' });
+  const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+  const html = readFileSync('index.template.html', 'utf8').replace('/*__BUNDLE__*/', () => js);
+  mkdirSync('dist', { recursive: true });
+  writeFileSync('dist/index.html', html);
+  return html.length;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const n = await bundle();
+  console.log('dist/index.html', (n / 1024).toFixed(0), 'Ko');
+}

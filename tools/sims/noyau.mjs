@@ -1,0 +1,6 @@
+// Charge le monde du jeu sous Node (sans navigateur ni image) pour les essais rapides : node tools/sims/conduite.mjs, circulation.mjs…
+import { readFileSync, existsSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+export const RAC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+globalThis.fetch = async (u) => { const f = path.join(RAC, 'public', String(u)); if (!existsSync(f)) return { ok: false, status: 404 }; const b = readFileSync(f); return { ok: true, status: 200, arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length), json: async () => JSON.parse(b.toString('utf8')), text: async () => b.toString('utf8') }; };
+export async function monde() { const { creerMonde } = await import('../../src/jeu/monde.js'); return creerMonde({ base: '' }); }
+export const parcVide = (modeles = ['citadine', 'berline', 'compacte', 'suv', 'utilitaire', 'sportive', 'taxi', 'bus', 'velo', 'scooter']) => { let n = 1; const p = { modeles, gabarit: (m) => ({ bus: [12, 2.55], velo: [1.75, 0.6], scooter: [1.9, 0.75], utilitaire: [4.95, 1.95] })[m] || [4.4, 1.82], ajoute: () => { p.nb++; return n++; }, pose() {}, retire() { p.nb--; }, nb: 0 }; return p; };

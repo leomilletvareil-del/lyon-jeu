@@ -1,0 +1,60 @@
+// Ouvrier (Web Worker) : ouvre les paquets que la page lui donne, compresse les images, fabrique la géométrie. Aucun accès à la page, aucun téléchargement.
+import { VERSION } from './version.js';
+import { Paquet } from '../core/paquet.js';
+import { reductions, bc1 } from './bc1.js';
+import { lointain, raccords } from './lointain.js';
+import { immeuble, signature } from './proche.js';
+import { tampons } from './maille.js';
+import { tamponsSolides } from './collisions.js';
+import { compose } from './percements.js';
+import { champsMotifs } from './ferronnerie.js';
+import { horizon } from './horizon.js';
+const secteurs = new Map(), lus = new Map(), NIV = 7; let cote = 2048, s3tc = true, boutiques = false, noel = false;
+const lisse = (b) => (b.gen ? compose(b) : b);
+/** page d'images -> réductions prêtes pour la carte graphique, rangée en haut à gauche d'une couche carrée */
+async function page(pk, nom, N) {
+  const im = await pk.image(nom), f = N / cote, c = new OffscreenCanvas(N, N), g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#000'; g.fillRect(0, 0, N, N); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, im.width * f, im.height * f); im.close();
+  const L = reductions(g.getImageData(0, 0, N, N).data, N, N, NIV); return L.map((q) => (s3tc ? bc1(q.d, q.w, q.h) : new Uint8Array(q.d.buffer, q.d.byteOffset, q.d.byteLength).slice()));
+}
+const texte = new TextDecoder(), gunzip = async (b) => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+/** les immeubles d'une tuile, relus quand il faut (les 14 dernières tuiles restent en mémoire) */
+async function tuile(S, nom) { const k = S.cle + '/' + nom; let t = lus.get(k); if (!t) { t = JSON.parse(texte.decode(await gunzip(S.json.get(nom)))).im.map(lisse); if (lus.size > 14) lus.delete(lus.keys().next().value); } else lus.delete(k); lus.set(k, t); return t; }
+const T = {
+  regle(d) { cote = d.cote; s3tc = d.s3tc; boutiques = d.boutiques; noel = !!d.noel; return [{ version: VERSION }]; },
+  /** grain des matières : 4 plans gris côte à côte -> une couche RVBA par matière */
+  async detail(d) {
+    const pk = new Paquet(d.buf), meta = await pk.json('meta'), N = d.cote, tout = new Uint8Array(N * N * 4 * meta.couches.length);
+    for (let k = 0; k < meta.couches.length; k++) {
+      const im = await pk.image('d_' + k), c = new OffscreenCanvas(N * 4, N), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, N * 4, N); im.close();
+      const s = g.getImageData(0, 0, N * 4, N).data, o = k * N * N * 4; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = o + (y * N + x) * 4; for (let q = 0; q < 4; q++) tout[i + q] = s[(y * N * 4 + x + q * N) * 4]; }
+    }
+    const motifs = champsMotifs(256); return [{ meta, tout, motifs }, [tout.buffer, motifs.buffer]];
+  },
+  /** ouvre un secteur : combien d'immeubles, de pages d'images et de morceaux (2 x 2 tuiles) il contient */
+  async ouvre(d) {
+    const pk = new Paquet(d.buf), S = { cle: d.cle, pk, json: new Map(), nlo: 0, m: new Map(), x: new Map(), ou: new Map(), px: null }; secteurs.set(d.cle, S); let n = 0; const tuiles = [];
+    for (const nom of Object.keys(pk.index)) if (nom.startsWith('lo_')) S.nlo++; else if (nom.startsWith('t_')) {
+      S.json.set(nom, pk.brut(nom)); const im = (await pk.json(nom)).im.map(lisse), [, i, j] = nom.split('_').map(Number), m = (i & 3) >> 1 | j & 2; tuiles.push([nom, im]);
+      im.forEach((b, k) => { S.ou.set(n + k, [nom, k]); }); if (!S.m.has(m)) S.m.set(m, []); S.m.get(m).push([nom, im, n]); n += im.length;
+    }
+    raccords(tuiles.flatMap(([, im]) => im.flatMap((b) => b.f))); if (!S.nlo) S.pk = null;
+    return [{ n, nlo: S.nlo, morceaux: [...S.m.keys()] }];
+  },
+  /** image lointaine numéro k ; la dernière servie, le paquet n'est plus gardé */
+  async pageLoin(d) { const S = secteurs.get(d.cle), L = await page(S.pk, 'lo_' + d.k, d.page); S.faites = (S.faites || 0) + 1; if (S.faites === S.nlo) S.pk = null; return [{ L }, L.map((a) => a.buffer)]; },
+  /** un morceau du secteur, vu de loin */
+  morceau(d) {
+    const S = secteurs.get(d.cle), r = lointain(S.m.get(d.m), d.idx0, d.lo, cote, d.sans); S.m.delete(d.m); S.idx0 = d.idx0; S.lo = d.lo; for (const b of r.bats) { S.x.set(b.idx, b.x); delete b.x; }
+    return [r, [...tampons(r.geo), ...tamponsSolides(r.solides)]];
+  },
+  prendProche(d) { const S = secteurs.get(d.cle); if (S) S.px = new Paquet(d.buf); return [{}]; },
+  async pageProche(d) { const S = secteurs.get(d.cle); if (!S?.px?.a('px_' + d.k)) throw new Error(`page proche ${d.cle}/${d.k} absente`); const L = await page(S.px, 'px_' + d.k, d.page); return [{ L }, L.map((a) => a.buffer)]; },
+  oublieProche(d) { const S = secteurs.get(d.cle); if (S) S.px = null; return [{}]; },
+  async immeuble(d) { const S = secteurs.get(d.cle), [t, i] = S.ou.get(d.idx - S.idx0), b = (await tuile(S, t))[i], x = S.x.get(d.idx); b.f.forEach((f, k) => { f._x = x[k]; }); const sign = signature(b, d.niv, d.oeil); if (sign === d.sign) return [{ pareil: true }]; const r = immeuble(b, d.idx, d.niv, { cote, lo: S.lo, px: d.px, boutiques, noel, oeil: d.oeil }); r.sign = sign; return [r, [...tampons(r.mur), ...tampons(r.vitre), ...(r.vitres ? [r.vitres.buffer] : [])]]; },
+  ferme(d) { secteurs.delete(d.cle); for (const k of [...lus.keys()]) if (k.startsWith(d.cle + '/')) lus.delete(k); return [{}]; },
+  async horizon(d) { return horizon(new Paquet(d.buf), d); },
+  bilan() { return [{ secteurs: secteurs.size, tuiles: lus.size, proches: [...secteurs.values()].filter((s) => s.px).length }]; },
+};
+let file = Promise.resolve();
+self.onmessage = (e) => { const d = e.data; file = file.then(async () => { try { const [r, tr] = await T[d.t](d); self.postMessage({ n: d.n, r }, tr || []); } catch (x) { self.postMessage({ n: d.n, erreur: String(x.stack || x) }); } }); };

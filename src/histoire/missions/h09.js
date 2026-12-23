@@ -1,0 +1,39 @@
+// h09 « Version officielle » — on joue ce que Zef raconte. Quand la capitaine le corrige, le monde change d'un coup.
+import { aide } from '../recit.js';
+import { GISELE } from './h01.js';
+
+export default {
+  id: 'h09', ossature: 'récit menteur', titre: 'Version officielle', icone: 'P', de: 'jo', genre: 'histoire', une: true, apres: ['h08'], depart: 'surete', desc: 'La Sûreté, neuf heures. Où était Zef mercredi soir ? Il va falloir une histoire. On va la jouer.',
+  *recit(m) {
+    const h = aide(m, 'h09'), J = m.P.J, S = (p) => 'surete:' + p, V = m.jeu.V; let credit = 3; yield* h.devient('zef', { texte: 'Vendredi 13 novembre, 9 h', lieu: S('chaise_suspect'), heure: 9, ambiance: 'matin' }); h.range(); h.huisClos(); const jo = h.acteur('jo', S('chaise_policier')), mouton = h.acteur('mouton', h.pres(S('miroir'), 0.9)); for (const a of [jo, mouton]) try { a.posture = 'assis'; } catch { /* corps simple */ } h.moi().joue('assis', { duree: 90, boucle: true });
+    const voix = (oui) => m.jeu.bus.emet('recit', { actif: oui }), montre = () => m.jauge('credit', { valeur: credit / 3, texte: 'La capitaine vous croit', couleur: credit < 2 ? 'var(--rouge)' : '' });
+    const faute = function* () { credit--; montre(); m.jeu.cam?.secoue?.(0.6); h.D.vide(); yield* h.un('erreur', { urgent: true }); if (credit <= 0) h.rate('echec_trois'); };
+    yield* h.scene('salle', { plans: { 0: { cadre: 'face', sur: jo, avec: h.moi(), dist: 1.6 }, 6: { cadre: 'face', sur: mouton, avec: h.moi(), dist: 1.8 } } });
+
+    // où étiez-vous ?
+    const O = { bellecour: 'À Bellecour. Je me promenais.', quais: 'Sur les quais. Je regardais l’eau.', mere: 'Chez ma mère.' }, dit = h.l('choix_lieu'); let ou = null; for (const vus = new Set(); !ou;) { const c = yield* m.choix('Mercredi, dix-neuf heures trente. Où étiez-vous ?', Object.entries(O).filter(([k]) => !vus.has(k)).map(([cle, texte]) => ({ cle, texte })), { secondes: 14, defaut: 'bellecour' }); yield* h.dis(dit[{ bellecour: 0, quais: 1, mere: 2 }[c] ?? 0]); if (c === 'mere') { vus.add('mere'); yield* h.scene('mere', { vers: jo }); credit--; } else ou = c || 'bellecour'; } h.save('version', ou);
+
+    // il faisait beau, tout le monde m'aimait
+    const D = ou === 'quais' ? [-52, -430, 0.2] : 'bellecour_ouest', A = h.pt(D); voix(true); yield* h.ellipse('Sa version', { lieu: D, heure: 15, ambiance: 'apresmidi' }); jo.retire?.(); mouton.retire?.(); m.decor({ foule: 1.2 }); montre(); const gens = h.figurants(7, D, { rayon: 11 }); gens.forEach((a, i) => { a.regarde?.(J); a.joue?.(i % 2 ? 'salue' : 'applaudit', { boucle: true }); }); yield* h.point('promenade');
+    const p = h.joue('promenade'), B = h.pres(D, 24, ou === 'quais' ? 0 : 1.2); yield* h.marche(B, 'Tu te promenais. Tranquillement', { rayon: 5 }); yield* p; yield* h.joue('pluie', { fn: { 0: () => m.jeu.regleAmbiance('pluie', 0), 2: () => { m.jeu.regleHeure(20, 0); m.jeu.regleAmbiance('nuit', 0); } } }); for (const a of gens) a.fuit?.(J, 8);
+
+    // la camionnette, non : le vélo
+    const q = m.accroche(J.x, J.z), gi = h.voiture([q.x, q.z, q.cap], GISELE); yield* m.vole(gi, { texte: 'Gisèle t’attend, lavée, brillante' }); yield* h.joue('camionnette', { de: 0, a: 2 }); let velo = null; const change = () => { const o = { route: false, modele: 'velo', couleur: '#e9e6dc', x: gi.x, z: gi.z, cap: gi.cap, garde: true }; velo = m.vehicule(o); if (m.rapide) return; m.jeu.joueur.attache(velo); m.jeu.vehicules.retire(gi); m.jeu.joueur.installe(); m.jeu.cam.saut = true; }; change(); h.joue('camionnette', { de: 2 }); yield* h.point('velo', () => m.jeu.joueur.attache?.(velo));
+    const turbo = h.chaque((dt) => { if (J.vehicule === velo && (m.jeu.entrees?.conduite?.().gaz > 0.1 || m.jeu.ui.actif === false) && V.vf > 1 && V.vf < 19.6) { V.vx += Math.sin(V.cap) * 9 * dt; V.vz += Math.cos(V.cap) * 9 * dt; } }); h.cause('vitesse', { apres: 2.5, ecart: 0.5 }); const F = m.tire(230, 420, J); yield* m.va(F, { rayon: 14, texte: 'Tu rouliez… normalement' }); yield* h.finit(); turbo();
+
+    // douze types. Quatre.
+    const tous = []; for (let i = 0; i < 12; i++) tous.push(h.acteur('portegant', h.pres(F, 6 + (i % 3) * 1.6, (i / 12) * Math.PI * 2), { mortel: true, camp: 'soyeux', vie: 38 })); if (!m.rapide && !J.pied) m.jeu.joueur.sort(); yield* h.joue('attaque', { fn: { 3: () => { for (const a of tous.splice(4)) { a.retire?.(); const i = m.acteurs.indexOf(a); if (i >= 0) m.acteurs.splice(i, 1); } } } }); if (tous.length > 4) for (const a of tous.splice(4)) a.retire?.();
+    const W = h.l('choix_armes'); const c = yield* m.choix('Armés de quoi ?', [{ cle: 'parapluies', texte: W[0].texte }, { cle: 'baguettes', texte: W[1].texte }, { cle: 'fusils', texte: W[2].texte }], { secondes: 10, defaut: 'parapluies' }); yield* h.dis(W[{ parapluies: 0, baguettes: 1, fusils: 2 }[c] ?? 0]); yield* h.joue(c || 'parapluies'); if (c === 'fusils') yield* faute(); yield* h.point('armes');
+    for (const a of tous) m.jeu.combats?.engage(a, J.entite); let n = 0; const fini = () => tous.filter((a) => !a.entite?.mort).length; const renfort = h.fil(function* () { yield* this.m.attend(4); const s = this.acteur('fine', this.pres(J, 2.4, 1.2), { nom: 'La Fine de son récit', role: 'La Fine de son récit', camp: 'joueur' }); const v = tous.find((a) => !a.entite?.mort); if (v) m.jeu.combats?.engage(s, v); yield* this.joue('soeur', { fn: { 4: () => { s.retire?.(); const i = m.acteurs.indexOf(s); if (i >= 0) m.acteurs.splice(i, 1); } } }); const z = this.acteur('zef', this.pres(J, 2, -1.2), { nom: 'L’autre Zef', role: 'L’autre Zef', camp: 'joueur' }); const w = tous.find((a) => !a.entite?.mort); if (w) m.jeu.combats?.engage(z, w); yield* this.joue('double'); m.double = z; });
+    m.ligne = 'Tu t’es défendu'; while (!m.rapide && !(renfort.fini && (n > 3 || fini() < 3))) { n += m.dt; m.extra = `Environ ${fini()}`; J.entite.vie = Math.max(J.entite.vie, 30); yield; } m.extra = '';
+
+    // et comment ça s'est terminé ?
+    const X = h.l('choix_fin'), f = yield* m.choix('Et ça s’est terminé comment ?', [{ cle: 'police', texte: X[0].texte }, { cle: 'excuses', texte: X[1].texte }, { cle: 'explosion', texte: X[2].texte }], { secondes: 10, defaut: 'excuses' }); yield* h.dis(X[{ police: 0, excuses: 1, explosion: 2 }[f] ?? 1]); for (const a of tous) { m.jeu.combats?.arrete?.(a); a.arrete?.(); }
+    if (f === 'police') { const P = [0, 1, 2].map((i) => h.acteur(i % 2 ? 'agente' : 'agent', h.pres(J, 9 + i, 0.5), { role: 'Un agent superbe' })); for (const a of P) a.va?.(J.x + 2, J.z + 1, { allure: 'marche' }); } else if (f === 'explosion') { const e = h.voiture(h.pres(J, 13, 0.4), { modele: 'berline', couleur: '#2f6b4a' }); if (!m.rapide) { yield* m.attend(1.2); m.jeu.vehicules.detruit(e, {}); } } else for (const a of tous) if (!a.entite?.mort) { a.regarde?.(J); a.joue?.('salue', { boucle: true }); }
+    yield* h.joue('fin_' + (f || 'excuses')); if (f !== 'explosion' || credit > 1) { credit = Math.max(1, credit); }
+
+    // la salle, une pastille à la violette
+    voix(false); m.jauge('credit', null); yield* h.ellipse('', { lieu: S('chaise_suspect'), heure: 10.2, ambiance: 'matin' }); h.save('credit', credit); const jo2 = h.acteur('jo', S('chaise_policier')), mo2 = h.acteur('mouton', h.pres(S('miroir'), 0.9)); void mo2; h.moi().joue('assis', { duree: 90, boucle: true }); yield* h.scene('verdict', { plans: { 0: { cadre: 'duo', sur: jo2, avec: h.moi() }, 3: { cadre: 'face', sur: h.moi(), avec: jo2, dist: 1.2 }, 7: { cadre: 'face', sur: jo2, avec: h.moi(), dist: 1.2 }, 10: { cadre: 'face', sur: jo2, avec: h.moi(), dist: 1.05 } } });
+    yield* h.scene('message', { plans: { 0: { cadre: 'face', sur: jo2, avec: h.moi() }, 9: { cadre: 'face', sur: jo2, avec: h.moi(), dist: 0.95 }, 12: { cadre: 'profil', sur: jo2, avec: h.moi() } } }); yield* h.sort(); h.apres('apres_jo', 45); return h.fin(0, 'bilan');
+  },
+};

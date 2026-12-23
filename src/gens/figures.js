@@ -1,0 +1,199 @@
+// Affichage de toutes les personnes. Une seule méthode pour tout le monde : les sommets sont lus dans une texture,
+// la pose dans une autre (une ligne par personne), et chaque niveau de détail est dessiné par instances.
+//   près  : un appel par modèle présent (≤ 12 personnes), textures 1024 chargées à la demande dans des emplacements réutilisés ;
+//   moyen, loin : un appel chacun, tous modèles confondus (textures 512 rangées dans un seul tableau) ;
+//   ombres : deux appels par passe (maillages moyens et lointains).
+import * as THREE from 'three';
+import { chargePaquet } from '../core/paquet.js';
+import { Etat } from './anim.js';
+export const LP = 57 * 3; const LM = 2048, SEG = 10;                   // largeur de la texture des poses, largeur des textures de maillage, segments
+export const NIVEAUX = {
+  haute: { max: 160, pres: 12, dPres: 9, dMoyen: 30, dLoin: 130, taille: 1024, loin: 512, ombre: 70, fin: 28 },
+  moyenne: { max: 90, pres: 6, dPres: 6, dMoyen: 18, dLoin: 85, taille: 512, loin: 512, ombre: 40, fin: 18 },
+  legere: { max: 40, pres: 2, dPres: 3.5, dMoyen: 9, dLoin: 55, taille: 512, loin: 256, ombre: 0, fin: 9 },
+};
+const COMMUN = /* glsl */`
+uniform highp sampler2D uPoses; uniform highp usampler2D uMaille;
+attribute vec4 iPose; attribute vec4 iInfo; attribute uvec4 iCoul;
+#ifdef PRES
+#else
+attribute uvec4 iSegA; attribute uvec4 iSegB;
+#endif
+varying vec2 vUvG; flat varying int vPage; flat varying int vCouche; flat varying vec3 vTeinte; varying float vPeau; flat varying float vOeil; flat varying int vMotif;
+vec3 gPos, gNor; bool gVide;
+vec3 octG(vec2 e){ e = e * 2.0 - 1.0; vec3 v = vec3(e, 1.0 - abs(e.x) - abs(e.y)); if (v.z < 0.0) v.xy = (1.0 - abs(v.yx)) * vec2(v.x >= 0.0 ? 1.0 : -1.0, v.y >= 0.0 ? 1.0 : -1.0); return normalize(v); }
+vec3 coulG(uint c){ return pow(vec3(uvec3(c & 255u, (c >> 8u) & 255u, (c >> 16u) & 255u)) / 255.0, vec3(2.2)); }
+mat3x4 osG(int b, int l){ return mat3x4(texelFetch(uPoses, ivec2(b * 3, l), 0), texelFetch(uPoses, ivec2(b * 3 + 1, l), 0), texelFetch(uPoses, ivec2(b * 3 + 2, l), 0)); }
+vec3 mimG(uint d){ return (vec3(uvec3(d & 1023u, (d >> 10u) & 1023u, (d >> 20u) & 1023u)) - 512.0) / 511.0 * 0.016; }
+void sommetG(){
+  gVide = false; int ligne = int(iInfo.x + .5); uint fl; uvec4 a; mat3x4 m; vec3 p; vec3 n;
+#ifdef PRES
+  int d = gl_VertexID * 2; a = texelFetch(uMaille, ivec2(d % ${LM}, d / ${LM}), 0); uvec4 b = texelFetch(uMaille, ivec2((d + 1) % ${LM}, (d + 1) / ${LM}), 0);
+  fl = a.y >> 16u; uint seg = (fl >> 3u) & 15u, mq = uint(iInfo.w + .5), pj = fl & 7u; if (((mq >> seg) & 1u) == 0u || (mq > 32767u && (pj == 1u || pj == 2u || seg == 5u || seg == 4u))) { /* bit 15 : vue par ses yeux, sans tête */ gVide = true; gPos = vec3(0.0); gNor = vec3(0.0, 1.0, 0.0); return; }
+  uvec4 B = uvec4(b.x & 255u, (b.x >> 8u) & 255u, (b.x >> 16u) & 255u, b.x >> 24u); vec4 w = vec4(uvec4(b.y & 255u, (b.y >> 8u) & 255u, (b.y >> 16u) & 255u, b.y >> 24u)) / 255.0;
+  m = osG(int(B.x), ligne) * w.x; if (w.y > 0.0) m += osG(int(B.y), ligne) * w.y; if (w.z > 0.0) m += osG(int(B.z), ligne) * w.z; if (w.w > 0.0) m += osG(int(B.w), ligne) * w.w;
+  n = octG(vec2(float(a.w & 65535u), float(a.w >> 16u)) / 65535.0);
+#else
+  int c = gl_VertexID, d = -1; for (int k = 0; k < 8; k++) { uint s = k < 4 ? iSegA[k] : iSegB[k - 4]; int t = int(s >> 19u) * 3; if (c < t) { d = int(s & 524287u) + c; break; } c -= t; }
+  if (d < 0) { gVide = true; gPos = vec3(0.0); gNor = vec3(0.0, 1.0, 0.0); return; }
+  a = texelFetch(uMaille, ivec2(d % ${LM}, d / ${LM}), 0); fl = a.w >> 16u; float w = float((a.w >> 10u) & 63u) / 63.0;
+  m = osG(int(a.w & 31u), ligne) * w; if (w < 1.0) m += osG(int((a.w >> 5u) & 31u), ligne) * (1.0 - w);
+  n = octG(vec2(float((a.y >> 16u) & 255u), float(a.y >> 24u)) / 255.0);
+#endif
+  p = vec3(float(a.x & 65535u), float(a.x >> 16u), float(a.y & 65535u)) / 65535.0 * 2.8 - vec3(1.4, 0.3, 1.4);
+#ifdef PRES
+  if ((fl & 7u) == 2u) { vec3 r = normalize(p - vec3(0.0, 1.57, 0.015)); n = normalize(mix(dot(n, r) < 0.0 ? -n : n, r, 0.55)); } // mèches : éclairées comme le volume de la chevelure, jamais par l'envers
+#endif
+  uint sg = (fl >> 3u) & 15u, xt = iCoul.w >> 24u; vec4 vis = texelFetch(uPoses, ivec2(168, ligne), 0); // sourire, sourcils, hauteur du bassin
+#ifdef PRES
+  if ((fl & 7u) == 1u) p += mimG(b.z) * vis.x + mimG(b.w) * vis.y;
+#endif
+  if (sg == 3u) { float h = vis.z * 1.10; if (p.y < h) p.y = h - (h - p.y) * 0.5 * pow(6.0, float(xt >> 3u) / 31.0); } vMotif = int(xt & 7u); // longueur du manteau
+  p = vec4(p, 1.0) * m; n = vec4(n, 0.0) * m; float cs = cos(iPose.w), sn = sin(iPose.w);
+  gPos = vec3(p.x * cs + p.z * sn, p.y, p.z * cs - p.x * sn) + iPose.xyz; gNor = normalize(vec3(n.x * cs + n.z * sn, n.y, n.z * cs - n.x * sn));
+  vUvG = vec2(float(a.z & 65535u), float(a.z >> 16u)) / 65535.0 * 2.0 - 0.25; int pg = int(fl & 7u); vPage = pg; uint zo = (fl >> 7u) & 3u; vPeau = float((fl >> 9u) & 1u); vOeil = float((fl >> 10u) & 1u);
+  vCouche = pg == 0 ? int(iInfo.z) : pg < 3 ? int(iInfo.z) + 1 : int(iInfo.y) + pg - 3;
+  uint k = pg >= 4 ? iCoul.z : pg == 3 ? (sg == 4u ? iCoul.w : ((iCoul.x >> 24u) | ((iCoul.y >> 24u) << 8u) | ((iCoul.z >> 24u) << 16u))) : zo == 2u ? iCoul.y : iCoul.x; vTeinte = coulG(k);
+}`;
+const FRAG = /* glsl */`
+uniform highp sampler2DArray uCouleur;
+#ifdef PRES
+uniform highp sampler2DArray uNormale; uniform highp sampler2DArray uCommun; uniform highp sampler2DArray uCommunN;
+#endif
+varying vec2 vUvG; flat varying int vPage; flat varying int vCouche; flat varying vec3 vTeinte; varying float vPeau; flat varying float vOeil; flat varying int vMotif;
+float gRug, gPeau;
+vec3 releveG(vec3 n, vec3 pos, vec2 uv, vec2 d, float dir){ // normale de détail sans tangentes
+  vec3 q0 = dFdx(pos), q1 = dFdy(pos); vec2 s0 = dFdx(uv), s1 = dFdy(uv); vec3 a = cross(q1, n), b = cross(n, q0); vec3 T = a * s0.x + b * s1.x, B = a * s0.y + b * s1.y;
+  float l = max(dot(T, T), dot(B, B)); float e = l == 0.0 ? 0.0 : dir / sqrt(l); return normalize(T * d.x * e + B * d.y * e + n * sqrt(max(0.05, 1.0 - dot(d, d)))); }
+vec3 motifG(){ // tissus à motifs, fondus au loin pour ne pas scintiller
+  vec2 q = vUvG * (vPage == 3 ? vec2(30.0, 26.0) : vec2(23.0, 38.0)); vec2 l = abs(fract(q) - 0.5) * 2.0; float f = clamp(1.5 - max(fwidth(q.x), fwidth(q.y)) * 1.7, 0.0, 1.0);
+  if (vMotif == 1) { vec2 b = smoothstep(vec2(0.42), vec2(0.58), l); return vec3(1.0 - mix(0.21, 0.21 * (b.x + b.y), f)); }                        // petits carreaux
+  if (vMotif == 2) { vec2 b = smoothstep(vec2(0.86), vec2(0.94), l); return mix(vec3(1.0), vec3(1.7, 1.6, 1.45), 0.35 * f * max(b.x, b.y)); }       // grands carreaux clairs
+  if (vMotif == 3) { float z = abs(fract(q.x * 3.0 + abs(fract(q.y * 1.5) - 0.5) * 2.0) - 0.5) * 2.0; return vec3(1.0 + 0.24 * (z - 0.5) * f); }  // chevrons
+  if (vMotif == 4) return vPage > 3 && vUvG.y < 0.235 ? vec3(0.42) : vec3(1.0);                                                                      // empiècement foncé
+  if (vMotif == 5) { float b = smoothstep(0.35, 0.5, abs(fract(vUvG.x * 14.0) - 0.5) * 2.0); return mix(vec3(1.0), vec3(0.35, 0.38, 0.45), b * f * 0.8); } // rayures
+  return vec3(1.0); }
+void RE_Direct_G(const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight){
+  RE_Direct_Physical(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);
+  float nl = dot(geometryNormal, directLight.direction), e = saturate((nl + 0.32) / 1.32); // peau : la lumière déborde en rouge à la limite de l'ombre
+  reflectedLight.directDiffuse += directLight.color * gPeau * max(0.0, e * e - saturate(nl) * 0.86) * vec3(0.42, 0.14, 0.09) * BRDF_Lambert(material.diffuseColor);
+  reflectedLight.directDiffuse += directLight.color * (1.0 - gPeau) * saturate(nl) * pow(1.0 - saturate(dot(geometryNormal, geometryViewDir)), 3.0) * 0.22 * BRDF_Lambert(material.diffuseColor); // duvet du tissu
+}
+#undef RE_Direct
+#define RE_Direct RE_Direct_G`;
+const CARTE = /* glsl */`
+  vec4 cG; gRug = 0.82;
+#ifdef PRES
+  vec3 nG; if (vPage < 3) { cG = texture(uCouleur, vec3(vUvG, float(vPage))); nG = vPage < 2 ? texture(uNormale, vec3(vUvG, float(vPage))).xyz : vec3(0.5, 0.5, 0.55); } else { cG = texture(uCommun, vec3(vUvG, float(vPage - 3))); nG = texture(uCommunN, vec3(vUvG, float(vPage - 3))).xyz; }
+  gRug = vPage == 2 ? 0.74 : nG.z; if ((vPage == 1 || vPage == 2) && cG.a < 0.42) discard;
+#else
+  cG = texture(uCouleur, vec3(vUvG, float(vCouche))); if ((vPage == 1 || vPage == 2) && cG.a < 0.40) discard; gRug = vPage == 2 ? 0.74 : vPage == 5 ? 0.5 : mix(0.86, 0.55, vPeau);
+#endif
+  gPeau = vPeau * step(0.5, float(3 - vPage)); float mG = (vPage == 0 || vPage > 2) ? saturate(cG.a * 1.3333 - 0.3333) : 0.0; vec3 tG = vTeinte; if (vMotif > 0 && mG > 0.5 && vPage >= 3) tG *= motifG(); cG.rgb = mix(cG.rgb, min(vec3(1.0), tG * cG.rgb * 4.67), mG);
+  gRug = mix(max(gRug, 0.50 * gPeau), 0.08, step(0.5, vOeil)); diffuseColor.rgb *= cG.rgb;`;
+
+function habille(mat, u, pres) { // branche la lecture des sommets sur un matériau standard ou de profondeur
+  mat.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, u); const def = pres ? '#define PRES\n' : '';
+    s.vertexShader = def + s.vertexShader.replace('#include <common>', '#include <common>\n' + COMMUN);
+    if (mat.isMeshStandardMaterial) {
+      s.vertexShader = s.vertexShader.replace('#include <beginnormal_vertex>', 'sommetG(); vec3 objectNormal = gNor;').replace('#include <begin_vertex>', 'vec3 transformed = gPos;').replace('#include <project_vertex>', '#include <project_vertex>\n if (gVide) gl_Position = vec4(0.0, 0.0, -2.0, 1.0);');
+      s.fragmentShader = def + s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + FRAG).replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n { float kG = vPage == 2 ? 0.22 : mix(1.0, 0.62, gPeau); material.specularColor *= kG; material.specularColorBlended *= kG; material.specularF90 *= kG; }').replace('#include <map_fragment>', CARTE).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRug;')
+        .replace('#include <normal_fragment_maps>', `#ifdef DOUBLE_SIDED\n if (vPage == 2) { normal *= faceDirection; nonPerturbedNormal = normal; }\n #endif\n #ifdef PRES\n if (vPage != 2 && vOeil < 0.5) normal = releveG(normal, -vViewPosition, vUvG, nG.xy * 2.0 - 1.0, faceDirection);\n #endif\n#include <normal_fragment_maps>`);
+    } else s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', 'sommetG(); gPos -= gNor * iInfo.w; vec3 transformed = gPos;').replace('#include <project_vertex>', '#include <project_vertex>\n if (gVide) gl_Position = vec4(0.0, 0.0, -2.0, 1.0);');
+  };
+  const cle = (mat.isMeshStandardMaterial ? 'gens' : 'gens-ombre') + (pres ? '-pres' : '-loin'); mat.customProgramCacheKey = () => cle; return mat;
+}
+const tableau = (t, n, srgb) => { const x = new THREE.DataArrayTexture(null, t, t, n); x.format = THREE.RGBAFormat; x.type = THREE.UnsignedByteType; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.minFilter = THREE.LinearMipmapLinearFilter; x.magFilter = THREE.LinearFilter; x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.generateMipmaps = true; x.anisotropy = 4; x.source.dataReady = false; x.needsUpdate = true; return x; };
+const entiers = (d, h) => { const x = new THREE.DataTexture(d, LM, h, THREE.RGBAIntegerFormat, THREE.UnsignedIntType); x.internalFormat = 'RGBA32UI'; x.minFilter = x.magFilter = THREE.NearestFilter; x.needsUpdate = true; return x; };
+function colonnes(buf, o, n, k) { const s = new Uint8Array(buf, o, n * k * 4), r = new Uint32Array(n * k); for (let c = 0; c < k; c++) for (let b = 0; b < 4; b++) { const p = (c * 4 + b) * n, d = b * 8; for (let i = 0; i < n; i++) r[i * k + c] |= s[p + i] << d; } return r; }
+function indices(buf, o, n) { const s = new Uint8Array(buf, o, n * 2), r = new Uint16Array(n); let v = 0; for (let i = 0; i < n; i++) r[i] = v = (v + (s[i] | s[n + i] << 8)) & 65535; return r; }
+export const rgb = (c) => { const x = typeof c === 'string' ? parseInt(c.replace('#', ''), 16) : c; return ((x >> 16) & 255) | (x & 0xff00) | ((x & 255) << 16); };   // 0xRRGGBB -> entier lu par le shader
+
+/** Une personne affichée. Position au sol (x, y, z), cap, échelle, état d'animation (etat), vêtements (seg = segments visibles, coul). */
+class Figure {
+  constructor(F, ligne, av, o) { this.F = F; this.ligne = ligne; this.av = av; this.inf = F.info.avatars[av]; this.sq = F.anims.sq[this.inf.sexe]; this.etat = new Etat(F.anims, this.sq); this.x = this.y = this.z = this.cap = 0; this.ech = o.echelle ?? 1; this.visible = true; this.force = !!o.toujoursPres; this.d2 = 1e9; this.niv = 3; this.tPose = 0; this.tCligne = Math.random() * 4; this.neuf = true; this.habits(o.habits || {}); }
+  /** h = { manteau, echarpe, bonnet, sacados, sac, telephone, parapluie : booléens ; motif 0..5, longueur 0..1 (0,39 = coupe d'origine, 0 = moitié, 1 = triple), couleurs: {haut, bas, manteau, echarpe, divers} en 0xRRGGBB } */
+  habits(h) {
+    const a = this.inf, op = a.options, t = a.teintes, s = (v) => (v ? (Math.round(v[0] * 255) << 16) | (Math.round(v[1] * 255) << 8) | Math.round(v[2] * 255) : 0x808080);
+    const p = [h.manteau, h.echarpe, h.bonnet || a.bonnet === 'toujours', h.sacados, h.sac, h.telephone, h.parapluie]; let m = 1; if (!(p[0] && op[0])) m |= 2; if (!(p[2] && op[2])) m |= 4; p.forEach((v, i) => { if (v && op[i]) m |= 8 << i; }); this.seg = m;
+    const c = { haut: s(t.haut), bas: s(t.bas), manteau: 0x2a2c30, echarpe: 0x6b2a2a, divers: 0x1c1d20, ...(h.couleurs || {}) }, d = rgb(c.divers); this.coul = new Uint32Array([rgb(c.haut) | ((d & 255) << 24), rgb(c.bas) | (((d >> 8) & 255) << 24), rgb(c.manteau) | (((d >> 16) & 255) << 24), rgb(c.echarpe) | (((h.motif || 0) & 7) << 24) | (Math.max(0, Math.min(31, Math.round((h.longueur ?? 0.39) * 31))) << 27)]); this.tenue = h; return this;
+  }
+  porte(quoi, oui) { const i = ['manteau', 'echarpe', 'bonnet', 'sacados', 'sac', 'telephone', 'parapluie'].indexOf(quoi); if (this.inf.options[i]) this.seg = oui ? this.seg | (8 << i) : this.seg & ~(8 << i); return this; }
+  get hauteur() { return (this.sq.type === 'h' ? 1.8 : 1.74) * this.sq.ratio * this.ech; }
+}
+
+export class Figures {
+  static async charge(ctx, info, anims, pq) { const F = new Figures(ctx, info, anims, pq); await F.prepare(); return F; }
+  constructor(ctx, info, anims, pq) {
+    this.ctx = ctx; this.info = info; this.anims = anims; this.pq = pq; this.N = { ...(NIVEAUX[ctx.niveau] || NIVEAUX.haute) }; this.R = ctx.R.renderer; this.liste = []; this.libres = Array.from({ length: this.N.max }, (_, i) => this.N.max - 1 - i); this.groupe = new THREE.Group(); this.groupe.name = 'gens'; ctx.scene.add(this.groupe); this.stats = { pres: 0, moyen: 0, loin: 0, ms: 0 }; this.im = 0; this.fr = new THREE.Frustum(); this.m4 = new THREE.Matrix4(); this.sph = new THREE.Sphere(); this.taches = [];
+    this.poses = new Float32Array(LP * this.N.max * 4); this.tPoses = new THREE.DataTexture(this.poses, LP, this.N.max, THREE.RGBAFormat, THREE.FloatType); this.tPoses.minFilter = this.tPoses.magFilter = THREE.NearestFilter; this.tPoses.needsUpdate = true;
+  }
+  async prepare() {
+    const { info, pq, N } = this, nav = info.avatars.length, T = N.loin; this.uP = { value: this.tPoses };
+    // maillages moyens et lointains, dépliés coin par coin dans une texture
+    const buf = await pq.bin('loin.bin'); let o = 0, tot = 0; for (const a of info.avatars) for (const l of a.loin) tot += l.t * 3; const h = Math.ceil(tot / LM), D = new Uint32Array(LM * h * 4); let c = 0; this.segs = [];
+    for (const a of info.avatars) { const s = []; for (const l of a.loin) { const v = colonnes(buf, o, l.v, 4); o += l.v * 16; const ix = indices(buf, o, l.t * 3); o += l.t * 6; const t = []; let p = c; for (const n of l.seg) { t.push(((n << 19) | p) >>> 0); p += n * 3; } for (let i = 0; i < ix.length; i++, c++) { const q = ix[i] * 4; D[c * 4] = v[q]; D[c * 4 + 1] = v[q + 1]; D[c * 4 + 2] = v[q + 2]; D[c * 4 + 3] = v[q + 3]; } s.push(t); } this.segs.push(s); }
+    this.tLoin = entiers(D, h); this.couleurs = tableau(T, nav * 2 + 4, true); this.nCommun = nav * 2;
+    await this.couches(this.couleurs, [...info.avatars.flatMap((a, i) => [[a.id + '.corps', i * 2], [a.id + '.tete', i * 2 + 1]]), ...['acc', 'manteau', 'doudoune', 'parka'].map((n, i) => ['commun.' + n, nav * 2 + i])], T, pq);
+    const tc = N.taille; this.commun = tableau(tc, 4, true); this.communN = tableau(tc, 4, false); await this.couches(this.commun, ['acc', 'manteau', 'doudoune', 'parka'].map((n, i) => ['commun.' + n, i]), tc, pq); await this.couches(this.communN, ['acc', 'manteau', 'doudoune', 'parka'].map((n, i) => ['commun.' + n + '_n', i]), tc, pq);
+    const uL = { uPoses: this.uP, uMaille: { value: this.tLoin }, uCouleur: { value: this.couleurs } };
+    const mat = this.matLoin = this.ctx.mat.prepare(habille(new THREE.MeshStandardMaterial({ name: 'gens-loin', side: THREE.DoubleSide, roughness: 1, metalness: 0 }), uL, false)); this.matOmbre = habille(new THREE.MeshDepthMaterial({ side: THREE.DoubleSide }), uL, false);
+    this.moyen = this.lot(mat); this.loin = this.lot(mat); if (N.ombre) { this.ombres = [this.lot(mat), this.lot(mat)]; for (const m of this.ombres) { m.castShadow = true; m.receiveShadow = false; m.customDepthMaterial = this.matOmbre; m.customDistanceMaterial = undefined; m.onBeforeShadow = () => { m.geometry.instanceCount = m.userData.n; }; m.onAfterShadow = () => { m.geometry.instanceCount = 0; }; } }
+    this.uPresCommun = { uPoses: this.uP, uCommun: { value: this.commun }, uCommunN: { value: this.communN } }; this.places = Array.from({ length: N.pres + 1 }, () => this.place()); this.etatAv = info.avatars.map(() => ({ geo: null, charge: null, place: null }));
+  }
+  /** Envoie des images dans les couches d'une texture tableau (une par une, sans bloquer l'affichage). */
+  async couches(tex, liste, taille, pq) {
+    const R = this.R, vide = new THREE.Vector3(); tex.generateMipmaps = true; R.initTexture(tex);
+    for (let k = 0; k < liste.length; k++) { const bmp = await pq.image(liste[k][0], { resizeWidth: taille, resizeHeight: taille, resizeQuality: 'high' }); const s = new THREE.Texture(bmp); s.flipY = false; s.generateMipmaps = false; tex.generateMipmaps = k === liste.length - 1; R.copyTextureToTexture(s, tex, null, vide.set(0, 0, liste[k][1])); s.dispose(); bmp.close(); }
+    tex.generateMipmaps = true;
+  }
+  attributs(g, n, seg) { const u = {}; for (const [nom, T, k] of [['iPose', Float32Array, 4], ['iInfo', Float32Array, 4], ['iCoul', Uint32Array, 4], ...(seg ? [['iSegA', Uint32Array, 4], ['iSegB', Uint32Array, 4]] : [])]) { const a = new THREE.InstancedBufferAttribute(new T(n * k), k); a.setUsage(THREE.DynamicDrawUsage); if (T === Uint32Array) a.gpuType = THREE.IntType; g.setAttribute(nom, a); u[nom] = a; } g.userData.at = u; g.setAttribute('normal', new THREE.BufferAttribute(new Uint8Array(3), 3)); /* jamais lue : sans elle, three passe en facettes */ g.instanceCount = 0; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e5); }
+  lot(mat) { const g = new THREE.InstancedBufferGeometry(); const mx = 5200 * 3; g.setAttribute('position', new THREE.BufferAttribute(new Uint8Array(mx), 1)); this.attributs(g, this.N.max, true); const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.receiveShadow = true; m.castShadow = false; this.groupe.add(m); return m; }
+  place() { // emplacement haute définition : 3 couches de couleur, 2 de normale, un maillage
+    const t = this.N.taille, p = { av: -1, vu: 0, pret: false, col: tableau(t, 3, true), nor: tableau(t, 2, false), maille: entiers(new Uint32Array(LM * 20 * 4), 20) };
+    const u = { ...this.uPresCommun, uMaille: { value: p.maille }, uCouleur: { value: p.col }, uNormale: { value: p.nor } }; p.mat = this.ctx.mat.prepare(habille(new THREE.MeshStandardMaterial({ name: 'gens-pres', side: THREE.DoubleSide, roughness: 1, metalness: 0 }), u, true));
+    const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Uint8Array(26000), 1)); this.attributs(g, 8, false); p.mesh = new THREE.Mesh(g, p.mat); p.mesh.frustumCulled = false; p.mesh.receiveShadow = true; p.mesh.visible = false; this.groupe.add(p.mesh); return p;
+  }
+  /** Demande le modèle fin d'un avatar ; renvoie une promesse tenue quand il est affichable. */
+  demande(av, garde = false) {
+    const e = this.etatAv[av]; if (e.place) { e.place.vu = this.im; if (garde) e.place.garde = true; return e.charge; } if (e.charge) return e.charge;
+    let p = this.places.find((q) => q.av < 0) || this.places.filter((q) => !q.garde && q.pret && q.vu < this.im - 20).sort((a, b) => a.vu - b.vu)[0]; if (!p) return null;
+    if (p.av >= 0) { this.etatAv[p.av].place = null; this.etatAv[p.av].charge = null; } p.av = av; p.pret = false; p.vu = this.im; p.garde = garde; e.place = p; p.mesh.visible = false;
+    e.charge = (async () => { const id = this.info.avatars[av].id, pq = await chargePaquet(this.ctx.base + 'assets/gens/pres_' + this.info.avatars[av].pres + '.pk'); const j = await pq.json(id + '.json'), v = colonnes(await pq.bin(id + '.v'), 0, j.v, 8); p.maille.image.data.set(v); p.maille.needsUpdate = true;
+      p.mesh.geometry.setIndex(new THREE.BufferAttribute(indices(await pq.bin(id + '.i'), 0, j.t * 3), 1)); p.seg = j.seg; await this.couches(p.col, [[id + '.corps', 0], [id + '.tete', 1], [id + '.cheveux', 2]], this.N.taille, pq); await this.couches(p.nor, [[id + '.corps_n', 0], [id + '.tete_n', 1]], this.N.taille, pq); p.pret = true; p.mesh.visible = true; return true; })(); return e.charge;
+  }
+  cree(o) { if (!this.libres.length) return null; const av = typeof o.avatar === 'string' ? this.info.avatars.findIndex((a) => a.id === o.avatar) : o.avatar; const f = new Figure(this, this.libres.pop(), av, o); this.liste.push(f); return f; }
+  retire(f) { const i = this.liste.indexOf(f); if (i < 0) return; this.liste[i] = this.liste[this.liste.length - 1]; this.liste.pop(); this.libres.push(f.ligne); }
+  met(m, f, k, seg) { // inscrit une personne dans un lot
+    const a = m.geometry.userData.at, i = k * 4, P = a.iPose.array, I = a.iInfo.array; P[i] = f.x; P[i + 1] = f.y; P[i + 2] = f.z; P[i + 3] = f.cap; I[i] = f.ligne; I[i + 1] = this.nCommun; I[i + 2] = f.av * 2; I[i + 3] = seg ? (seg === 1 ? 0.013 : 0.022) : f.sansTete ? f.seg | 32768 : f.seg; a.iCoul.array.set(f.coul, i);
+    if (seg) { const S = this.segs[f.av][seg - 1], A = a.iSegA.array, B = a.iSegB.array; let n = 0, t = 0; for (let s = 0; s < SEG && n < 8; s++) if ((f.seg >> s) & 1 && S[s] >>> 19) { if (n < 4) A[i + n] = S[s]; else B[i + n - 4] = S[s]; n++; t += S[s] >>> 19; } for (; n < 8; n++) if (n < 4) A[i + n] = 0; else B[i + n - 4] = 0; return t; } return 0;
+  }
+  finit(m, n, t) { const g = m.geometry; m.userData.n = n; g.instanceCount = n; if (t !== undefined) g.setDrawRange(0, t * 3); if (n) for (const a of Object.values(g.userData.at)) { a.clearUpdateRanges(); a.addUpdateRange(0, n * 4); a.needsUpdate = true; } }
+  /** Chaque image : niveaux de détail, poses, listes d'instances. */
+  maj(dt, camera) {
+    const t0 = performance.now(), { N, liste } = this; this.im++; const e = camera.matrixWorld.elements, cx = e[12], cy = e[13], cz = e[14]; camera.updateMatrixWorld(); this.fr.setFromProjectionMatrix(this.m4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    const zoom = Math.max(1, 1 / Math.tan((camera.fov || 55) * Math.PI / 360) / 1.92), z2 = 1 / (zoom * zoom); let np = 0, nm = 0, nl = 0, tm = 0, tl = 0, o1 = 0, o2 = 0, t1 = 0, t2 = 0, poses = 0; const cand = this._c || (this._c = []); cand.length = 0; for (const p of this.places) p.n = 0;
+    for (const f of liste) { const dx = f.x - cx, dy = f.y + 1 - cy, dz = f.z - cz; f.r2 = dx * dx + dy * dy + dz * dz; f.d2 = f.force ? 0 : f.r2 * z2; this.sph.center.set(f.x, f.y + 0.95, f.z); this.sph.radius = 1.35; f.vu = f.visible && this.fr.intersectsSphere(this.sph); f.pr = false; if (f.vu && f.d2 < N.dPres * N.dPres * (f.niv === 0 ? 1.25 : 1)) cand.push(f); }
+    cand.sort((a, b) => a.d2 - b.d2); for (let i = 0; i < cand.length && np < N.pres + 1; i++) { const f = cand[i], s = this.etatAv[f.av]; this.demande(f.av, f.force); if (s.place?.pret && s.place.n < 8) { f.pr = true; f.niv = 0; np++; s.place.vu = this.im; this.met(s.place.mesh, f, s.place.n++, 0); } }
+    for (const p of this.places) { if (p.pret) this.finit(p.mesh, p.n); p.mesh.visible = p.pret && p.n > 0; }
+    for (const f of liste) {
+      if (!f.visible) continue; f.etat.avance(dt); const ombre = this.ombres && f.r2 < N.ombre * N.ombre && (f.vu || f.r2 < 900); if (!f.vu && !ombre) { if (f.actif && f.r2 < 16900 && (this.im + f.ligne) % 3 === 0 && !f.statique) { this.calcule(f, 22); poses++; } continue; } // acteurs hors champ : pose tenue à jour pour les tirs
+      if (!f.pr) { f.niv = f.d2 < N.dMoyen * N.dMoyen ? 1 : f.d2 < N.dLoin * N.dLoin ? 2 : 3; if (f.vu) { if (f.niv === 1) tm = Math.max(tm, this.met(this.moyen, f, nm++, 1)); else if (f.niv === 2) tl = Math.max(tl, this.met(this.loin, f, nl++, 2)); } }
+      if (f.niv === 3) { if (f.actif && f.r2 < 16900 && (this.im + f.ligne) % 3 === 0 && !f.statique) { this.calcule(f, 22); poses++; } continue; } /* trop loin pour être dessiné, mais ses os servent aux tirs */ if (ombre) { if (f.r2 < 49 && o1 < 14) t1 = Math.max(t1, this.met(this.ombres[0], f, o1++, 1)); else t2 = Math.max(t2, this.met(this.ombres[1], f, o2++, 2)); }
+      // cadence de la pose : chaque image de près, une sur deux puis une sur quatre plus loin
+      const pas = f.pr || f.r2 < N.fin * N.fin || f.neuf ? 1 : f.niv === 1 ? 2 : f.vu ? 2 + 2 * (f.r2 > 3600) : 4; if (pas > 1 && (this.im + f.ligne) % pas) continue; if (f.statique) { if (f.figee > (f.pr ? 1 : 0)) continue; f.figee = f.pr ? 2 : 1; } else f.figee = 0; if (f.pr && !f.statique && !f.mort) this.visage(f, dt); this.calcule(f, f.pr ? 56 : 22); f.neuf = false; poses++;
+    }
+    this.finit(this.moyen, nm, tm); this.finit(this.loin, nl, tl); if (this.ombres) { this.finit(this.ombres[0], o1, t1); this.finit(this.ombres[1], o2, t2); for (const m of this.ombres) { m.geometry.instanceCount = 0; m.visible = m.userData.n > 0; } } this.moyen.visible = nm > 0; this.loin.visible = nl > 0;
+    if (poses) this.tPoses.needsUpdate = true; const s = this.stats; s.pres = np; s.moyen = nm; s.loin = nl; s.poses = poses; s.ms += (performance.now() - t0 - s.ms) * 0.1;
+  }
+  /** Calcule tout de suite la pose d'une personne (nb : 22 os de loin, 56 de près). */
+  calcule(f, nb = 56) { const o = f.ligne * LP * 4; f.etat.pose(this.poses, o, nb > 22, f.ech); this.poses[o + 672] = f.sourire || 0; this.poses[o + 673] = f.sourcils || 0; this.poses[o + 674] = f.sq.haut; }
+  visage(f, dt) { // clignement, regard vivant, bouche quand on parle
+    const e = f.etat; f.tCligne -= dt; if (f.tCligne < 0) f.tCligne = 1.6 + Math.random() * 4.2; const c = f.tCligne; e.cligne = c < 0.16 ? f.inf.paupiere * Math.sin(Math.PI * c / 0.16) : f.inf.paupiere * 0.10; f.tOeil = (f.tOeil ?? 0) - dt; if (f.tOeil < 0) { f.tOeil = 0.7 + Math.random() * 2.2; f.ox = (Math.random() - 0.5) * 0.30; f.oy = (Math.random() - 0.4) * 0.12; } const k = Math.min(1, dt * 22); e.oeilX += ((f.ox || 0) + (e.regardX || 0) - e.oeilX) * k; e.oeilY += ((f.oy || 0) + (e.regardY || 0) - e.oeilY) * k;
+    // expression : légère et changeante au repos, plus marquée quand on parle, rit ou proteste
+    f.tMine = (f.tMine ?? 0) - dt; if (f.tMine < 0) { const n = e.nom || '', col = n === 'proteste' || n === 'fache', gai = n === 'rit' || n === 'applaudit' || n === 'salue'; f.tMine = 0.8 + Math.random() * 2.6; f.ms = col ? -0.35 : gai ? 0.85 : f.parle ? Math.random() * 0.7 : Math.random() < 0.35 ? 0.15 + Math.random() * 0.35 : Math.random() * 0.12 - 0.04; f.mb = col ? -0.5 : f.parle ? Math.random() * 0.4 - 0.1 : Math.random() < 0.2 ? 0.22 : Math.random() * 0.12 - 0.12; } const km = Math.min(1, dt * 5); f.sourire = (f.sourire || 0) + ((f.ms || 0) - (f.sourire || 0)) * km; f.sourcils = (f.sourcils || 0) + ((f.mb || 0) - (f.sourcils || 0)) * km;
+    f.tp = (f.tp || 0) + dt; const b = f.parle ? Math.max(0, Math.sin(f.tp * 17) * 0.5 + Math.sin(f.tp * 11.3) * 0.5) * 0.13 : 0; e.bouche += (b - e.bouche) * Math.min(1, dt * 18);
+  }
+  dispose() { this.ctx.scene.remove(this.groupe); for (const t of [this.tPoses, this.tLoin, this.couleurs, this.commun, this.communN]) t?.dispose(); for (const p of this.places || []) { p.col.dispose(); p.nor.dispose(); p.maille.dispose(); p.mat.dispose(); p.mesh.geometry.dispose(); } }
+}

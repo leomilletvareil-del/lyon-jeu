@@ -1,0 +1,79 @@
+@ h11c « Le 69 : préparatifs » — Samedi 14 novembre, soir. Approche A : les masques (Fine). Approche B : la foreuse (Zef et Fine).
+
+== gnafron | Le Théâtre de la Ficelle, les coulisses. Hippolyte, soixante-six ans, ne dit rien. Au bout de son bras, Gnafron, nez rouge, marteau de savetier, parle.
+1 hippolyte~Gnafron (aviné) : Qui c'est, la longue, là ? Elle a avalé son parapluie ?
+2 fine : Bonsoir. Je viens pour les masques.
+3 hippolyte~Gnafron : Les masques, c'est ma famille ! On loue pas la famille ! On la supporte !
+4 fine (à Hippolyte) : Monsieur, pourriez-vous…
+5 hippolyte~Gnafron : Cause pas à lui ! Il est timide !
+6 hippolyte~Gnafron : Écoute, la longue. Y a une représentation dans cinq minutes, et la petite qui fait Madelon s'est foulé la voix. Tu fais Madelon, je te prête la famille.
+7 fine : Je ne sais pas faire ça.
+8 hippolyte~Gnafron : Personne sait ! C'est pour ça que les gens viennent !
+
+== castelet | Six spectateurs, un seau. Le rideau se lève. Fine, à genoux derrière le castelet, Madelon au bout du bras.
+9 hippolyte~Gnafron : Madelon ! Où c'est que t'étais, encore ?
+
+== replique_un | Trois réponses possibles pour Madelon.
+10 fine : Je comptais tes bouteilles. J'en suis à mardi.
+11 fine : Je dormais. C'est ce que je fais de mieux avec toi.
+12 fine : Je ne souhaite pas répondre.
+
+== castelet_deux | Gnafron se tourne vers le public.
+13 hippolyte~Gnafron : Vous l'entendez ? Et moi qui l'ai épousée pour sa conversation !
+
+== replique_deux | Trois réponses possibles.
+14 fine : Tu m'as épousée parce que j'avais un tire-bouchon.
+15 fine : Tu m'as épousée deux fois. Tu avais oublié la première.
+16 fine : Je maintiens ma déclaration précédente.
+
+== castelet_trois | Le bâton n'est plus très loin.
+17 hippolyte~Gnafron : Si je te cogne, tu fais quoi ?
+
+== replique_trois | Trois réponses possibles.
+18 fine : Je te rends la monnaie. Je rends toujours la monnaie.
+19 fine : Je change de serrure. Et je garde le marteau.
+20 fine : J'écris une lettre recommandée.
+
+== public_rit [variantes] | On rit.
+21 passante~Une spectatrice : Oh, elle est mauvaise ! J'adore !
+22 passant~Un spectateur : C'est ma femme ! C'est ma femme tout craché !
+
+== public_froid [variantes] | On tousse.
+23 passant~Un spectateur : C'est contemporain ?
+24 passante~Une spectatrice : Elle a l'air fatiguée, la dame du dessous.
+
+== masques | Trois visages de bois, dans du papier de soie : Guignol, Gnafron, Madelon.
+25 hippolyte~Gnafron : Tiens. Et ramène-les vivants.
+26 fine (à Hippolyte) : Merci, monsieur.
+27 hippolyte~Gnafron (après un silence ; la marionnette baisse la tête) : Y dit : de rien.
+
+== chantier | Place des Cordeliers, minuit. Des palissades, une grue, une cabane éclairée. Derrière la palissade, un grognement.
+28 zef (tout bas) : Y a un chien.
+29 fine : Je vous le laisse.
+30 zef : Pourquoi moi ?
+31 fine : Il remue la queue en vous regardant. J'entends l'air bouger.
+
+== chien [variantes] | Un très gros chien, debout, les pattes sur les épaules de Zef.
+32 zef : Oui. Oui, t'es beau. Tais-toi. T'es beau et tais-toi.
+33 zef : Y m'a mangé un gant. On est amis.
+
+== gardiens [fond] | Deux gardiens de nuit, un réchaud, une radio.
+34 passant~Un gardien de nuit : Ça avance pas, ce chantier.
+35 passant~L'autre gardien : C'est le principe. Si ça avance, c'est fini, et si c'est fini, on n'a plus de chantier.
+36 passant~Un gardien de nuit : Où il est, le chien ?
+37 passant~L'autre gardien : Il fait sa ronde.
+38 passant~Un gardien de nuit : Il ronfle.
+
+== foreuse | La foreuse, sur un chariot. Elle pèse le poids d'un homme.
+39 zef : On la porte à deux ?
+40 fine : Vous la portez. J'écoute.
+
+== echec_gardien [variantes] | Une lampe s'allume dans leur dos.
+41 passant~Un gardien de nuit : Hé ! C'est interdit au public !
+42 zef : On est pas du public !
+
+== bilan_masques [variantes] | Procès-verbal, B. Mermet.
+43 basile : Trois visages empruntés. Madame Passot a eu un rappel. Elle le nie.
+
+== bilan_foreuse [variantes] | Procès-verbal, B. Mermet.
+44 basile : Une foreuse, un gant perdu, un chien triste.

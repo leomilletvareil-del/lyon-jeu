@@ -1,0 +1,97 @@
+@ h07 « Menu dégustation » — Mercredi 11 novembre, 19 h, jour férié. Fine et Zef. Quincaillerie Grenaille, rue du Griffon.
+
+== vitrine | Rue du Griffon. Tous les rideaux de fer sont baissés, sauf un : une quincaillerie, éclairée comme une crèche.
+1 zef (frappe au carreau) : On vient pour… des pommes grenaille ?
+2 grenaille (de l'intérieur) : À l'eau ou au four ?
+3 zef (à Fine, tout bas) : Paulo m'avait pas dit qu'y avait une deuxième question.
+4 fine : Au four.
+5 grenaille (ouvre, un torchon sur l'épaule, une main dans le dos) : Bonne réponse. À l'eau, je tire.
+
+== table | L'arrière-cuisine. Trois couverts, un gratin. Des râteliers derrière les casseroles.
+6 grenaille : Assis.
+7 fine : Nous venions seulement acheter…
+8 grenaille : Je vends pas à des gens qui ont faim. Ça tremble.
+9 grenaille (sert) : Les petits à Lucien. Y en a un qui mange, y en a une qui regarde. C'était pareil chez lui. Ça dépendait du jour.
+10 zef (la bouche pleine) : Vous le connaissiez bien ?
+11 grenaille : Il achetait jamais rien. Il venait pour le dessert.
+12 grenaille (se lève) : Allez. En bas. C'est un menu : on goûte avant, et on recrache pas.
+
+== entree | La cave. Un fil, une manivelle, des assiettes dépareillées qui défilent.
+13 grenaille : En entrée, du neuf millimètres. C'est léger, ça ouvre l'appétit.
+14 grenaille : On tient ça comme un oiseau. Un oiseau qu'on aimerait pas.
+
+== poisson | Elle échange les armes comme on change d'assiettes.
+15 grenaille : Le poisson. Six coups, pas un de plus. Et on compte : c'est là qu'est l'arête.
+
+== viande | Une détonation qui fait tomber la poussière du plafond.
+16 grenaille : La viande. Calibre douze. Ça se sert saignant, et de près. De loin, c'est du gâchis.
+
+== fromage | Une longue caisse, ouverte avec respect.
+17 grenaille : Le fromage. Longue portée, dix-huit mois d'affinage. On prend son temps. On respire par le nez.
+
+== dessert | Un petit cylindre gris, posé sur une soucoupe.
+18 grenaille : Île flottante. Ça fume, on y voit plus rien, et on s'en va content.
+
+== note_cru [variantes] | Peu d'assiettes cassées.
+19 grenaille : Cru.
+20 grenaille : Remets-le au four, celui-là.
+21 grenaille : Mes assiettes te remercient.
+
+== note_point [variantes] | Un bon service.
+22 grenaille : À point.
+23 grenaille : Ah. Là, on commence à dîner.
+24 grenaille : T'as la main. Dommage que t'aies le reste.
+
+== note_cuit [variantes] | Tout est cassé, et un peu le mur.
+25 grenaille : Trop cuit, mon petit. Y a plus d'assiettes.
+26 grenaille : Doucement ! C'est un service, pas une revanche !
+
+== conseils [variantes] | Elle regarde tirer l'un, puis l'autre.
+27 grenaille (à Zef) : Toi, tu conduis. Ça se voit, tu tires en regardant la sortie.
+28 grenaille (à Fine) : Toi, t'écoutes. C'est bien. Mais l'assiette, elle, elle est sourde.
+
+== clochette | En haut, la clochette de la boutique. Foulques Aubépin, manteau camel, et huit hommes en gants.
+29 foulques (de là-haut) : Bonsoir ! Superbe ambiance ! La patronne est là ?
+30 grenaille (la bouche pleine) : C'est fermé ! C'est férié !
+31 foulques : C'est pour une OPA !
+32 grenaille : Une quoi ?
+33 foulques : Je rachète ! Le stock, la clientèle, la marque ! « Grenaille », on garde le nom, hein !
+34 grenaille : Et moi ?
+35 foulques : Toi, tu serais… ambassadrice !
+36 grenaille (pose sa fourchette) : Passe-moi le douze.
+37 foulques : Grand-mère est au courant ! Enfin, elle va l'être !
+
+== fusillade [fond] | La cave, la cuisine, la boutique. Ça tire entre les casseroles.
+38 grenaille : Pas le buffet ! Le buffet a cent ans !
+39 foulques : C'est du gâchis de valeur, là !
+40 portegant : À gauche ! Derrière les seaux !
+41 zef : Y en a combien ?
+42 fine : Cinq. Non. Quatre. Il y en a un qui vient de s'asseoir.
+43 grenaille : Mon gratin !
+44 portegant : Monsieur Foulques, on se replie ?
+45 foulques : On ne se replie pas, on pivote !
+46 grenaille : Sers-le bien chaud, celui-là !
+
+== sourcil | Dans la rue. Foulques, une main sur l'œil, court vers son tout-terrain.
+47 foulques : Mon sourcil ! Vous êtes des malades ! Vous allez recevoir une lettre !
+
+== apres | La cuisine. La lampe balance. Il y a un trou dans la casserole. Personne ne parle.
+48 zef (regarde ses mains) : Vous aviez déjà…
+49 fine : Non. Et vous ?
+50 zef : Non.
+51 fine (longtemps après) : Le grand. Il avait une alliance.
+52 grenaille (pose deux assiettes, sans bruit) : Mangez.
+53 zef : J'ai pas faim.
+54 grenaille (s'assoit avec eux) : Ça passe pas. Je sais. Mais mangez.
+
+== echec_grenaille [variantes] | La Mère Grenaille est touchée.
+55 grenaille (très vexée) : Dans MA cuisine.
+
+== echec_mort [variantes] | Tout devient noir.
+56 grenaille : Et voilà. On sort de table avant le fromage.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+57 basile : Motif du rassemblement : gastronomie. Le reste, je ne l'ai pas noté.
+
+== apres_grenaille [sms:grenaille] | Le lendemain matin.
+58 grenaille : Vous avez oublié la salade. Et une veste.

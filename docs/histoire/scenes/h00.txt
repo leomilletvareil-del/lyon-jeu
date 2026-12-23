@@ -1,0 +1,123 @@
+@ h00 « Mardi » — Prologue. On joue Lucien Passot, dit la Navette. Mardi 3 novembre 2026, 20 h 40.
+# On ne sait pas que c'est sa dernière tournée. Personne ne doit jouer « la fin ». C'est un mardi.
+
+== seuil | Chez Mado, rue René-Leynaud. La porte du bouchon, le bruit des assiettes derrière. Elle lui noue son écharpe rouge.
+1 mado (tire sur le nœud) : Ton écharpe.
+2 lucien (se laisse faire) : Je vais à Roanne. Pas au pôle.
+3 mado (sans lever les yeux) : Et qu'est-ce que tu manges, à Roanne ?
+4 lucien (après réflexion) : Moins.
+5 mado (contente, le cache) : Allez, file. Demain soir ?
+6 lucien : Demain soir. Je rentre.
+7 mado (déjà retournée vers la salle) : Et ferme doucement, y a du monde !
+
+== passage [route] | Il monte les marches du passage Thiaffait. Le souffle court, il compte.
+8 lucien : Trente-six, trente-sept, trente-huit…
+9 lucien (s'arrête) : Ils en ont rajouté une.
+10 ferlay (d'une fenêtre, au-dessus) : Bonsoir, monsieur Lucien !
+11 lucien (sans regarder) : Bonsoir, madame Ferlay. Il a mangé, le chat ?
+12 ferlay : Il fait que ça !
+
+== colette | Rue Burdeau. Une vieille berline noire. Il tapote le toit.
+13 lucien (à la voiture) : Allez, Colette. Fais pas ta tête de mardi.
+
+== route_pentes [route] | Au volant, dans les pentes. Il parle à la voiture.
+14 lucien : Premier mardi du mois. Quatre enveloppes, quatre politesses.
+15 lucien : Jamais à l'heure, Colette. À l'heure, ça a l'air pressé.
+16 lucien (on le klaxonne) : C'est ça. Double. Va m'attendre au feu.
+
+== voraces | Cour des Voraces. Un brasero, une urne, une marmite. Une dizaine de sociétaires en bleu de travail.
+17 bebert (un papier à bout de bras) : …motion sept, adoptée ! Ah ! Bonsoir, la Navette !
+18 lucien (salue à la ronde) : J'interromps la révolution ?
+19 solene (lui tend une enveloppe) : Tu la finances. C'est voté. Quatorze voix contre neuf.
+20 lucien : Neuf contre quoi ?
+21 solene (égale) : Contre toi.
+22 lucien (empoche) : Y en avait huit, le mois dernier.
+23 bebert (à mi-voix, sincère) : C'est pas personnel. C'est politique.
+24 lucien : Je le prends comme un rhume.
+25 solene : Tu ne recomptes pas ?
+26 lucien : Article cinq.
+27 solene (un vrai sourire, vite rangé) : Bonne nuit, Lucien.
+
+== voleur | L'escalier de la cour. Un jeune homme barre le passage, un tournevis à la main. On entend surtout sa respiration, qui siffle.
+28 basile~Un jeune homme (il siffle en respirant) : Pardon, monsieur. Bonsoir. C'est… c'est votre sac.
+29 lucien (aimable) : C'est mon sac, oui.
+30 basile~Un jeune homme (navré) : Non, je veux dire… c'est un vol.
+31 lucien : Ah.
+32 lucien (après un temps) : C'est le premier ?
+33 basile~Un jeune homme : Ça se voit ?
+34 lucien : Ça s'entend. Toi, t'as pas bonne mine.
+
+== fenetres | Aux fenêtres, sur les paliers, dans l'ombre des portes : une douzaine de personnes se sont levées, sans un mot.
+35 basile~Un jeune homme (tout petit) : Vous êtes qui ?
+36 lucien (fouille sa poche, sort une boîte en fer) : Personne. Tiens. À la violette.
+37 lucien (vers les fenêtres, sans hausser la voix) : Laissez. Il est jeune, il tousse.
+38 basile~Un jeune homme (la bouche pleine) : Merci, monsieur. Désolé, monsieur.
+
+== route_opera [route] | Au volant, vers la Presqu'île. Un réverbère sur deux.
+39 lucien : À onze heures moins le quart, y éteignent. Pour nous montrer les étoiles, y disent.
+40 lucien : Moi, c'est les marches que je voudrais voir.
+41 lucien : T'inquiète pas. J'ai des chaussures à clous.
+88 lucien (un temps) : Non, c'est pas vrai.
+
+== opera | Devant l'Opéra. Clarisse Doucet, doudoune sans manches, sourire. Loïc tient une tablette à deux mains, comme un plateau.
+42 clarisse (chantante) : Bonsoir, Lucien ! On a une super nouvelle : on passe au sans contact.
+43 lucien (regarde la tablette comme on regarde un poisson) : Moi, je suis au papier.
+44 clarisse (une main sur son bras) : Je sens une petite crispation, là. Trapèze.
+45 lucien : C'est le sac. Il attend son enveloppe.
+46 clarisse (toujours souriante) : Loïc. Le distributeur.
+47 loic (revient en courant) : Voilà ! Je pourrais avoir un reçu ? C'est pour mon rapport de stage.
+48 lucien (griffonne sur son genou) : Loïc, ça s'écrit comment ?
+49 loic : Avec un tréma.
+50 lucien : Deux points d'avance. C'est bien, dans la vie.
+51 clarisse : Vous nous mettrez cinq étoiles ?
+52 lucien (lève les yeux vers le ciel) : À onze heures moins le quart.
+
+== gaston | Quai Saint-Antoine, au bord de l'eau. Gaston Ravat, énorme, en ciré jaune, un cageot entre les bottes.
+53 gaston (chuchote, et tout le quai l'entend) : La Navette ! Approche, elle mord pas, elle est en crue !
+54 lucien : Bonsoir, Gaston. Ça sent.
+55 gaston (tire l'enveloppe du cageot) : L'argent a pas d'odeur. Ça, c'est le brochet.
+56 lucien (l'enveloppe entre deux doigts) : Et les filles ?
+57 gaston (fier et accablé) : J'en ai une qui attend, une qui compte et une qui casse. Je dors plus.
+58 gaston (soudain plus bas, pour de vrai) : Dis. L'article huit. T'y as pensé ?
+59 lucien (le regarde enfin) : Tous les mardis.
+60 gaston (hoche la tête, longtemps) : Le fleuve prend, le fleuve rend.
+61 gaston : Traîne pas trop quand même.
+
+== edmond | Place Antonin-Gourju. Edmond, sous un parapluie, en tient un second, réparé, qu'il lui tend.
+62 edmond (incline la tête) : Monsieur. Madame s'inquiéterait de votre toux.
+63 lucien : Elle l'entend d'Ainay ?
+64 edmond : Madame entend ce qu'elle veut. C'est un don.
+65 lucien (prend l'enveloppe) : Elle est tiède.
+66 edmond : Madame l'aura tenue un peu longtemps.
+67 lucien (regarde le parapluie) : Vous réparez toujours ?
+68 edmond (presque quelqu'un) : On en jette tant, monsieur.
+
+== porte | Rue de Pazzi. Une petite porte de rien, que personne ne remarque. Il entre avec le sac. On reste dehors. Il ressort sans le sac.
+69 lucien (referme, très doucement, à la porte) : Là. Dors.
+
+== route_fourviere [route] | Le pont Bonaparte, la montée. Il conduit plus lentement.
+70 lucien : On fait un crochet, Colette. La petite veut me voir.
+71 lucien (un temps) : Elle a jamais demandé.
+72 lucien : Dans la cuisine, elle a dit. C'est toujours dans les cuisines qu'on vous dit la vérité.
+73 lucien : J'ai pris une tarte. On sait jamais.
+
+== cuisine [dehors] | Montée Saint-Barthélemy, une fenêtre éclairée au premier. On reste dans la rue, avec la pluie qui goutte. On entend.
+74 fine~Une voix de femme (très calme) : Asseyez-vous.
+75 lucien (du fond de la pièce) : Je suis en retard, ma belle, je file à Bourg…
+76 fine~Une voix de femme : Mille deux cent quatre.
+77 lucien : Pardon ?
+78 fine~Une voix de femme (une page tournée) : J'ai commencé à neuf ans. Je les ai numérotés.
+79 lucien (longtemps après, doucement) : Tu as une belle écriture.
+80 fine~Une voix de femme (casse d'un quart de ton, se reprend) : Vous leur dites ce soir. Ou je le fais.
+81 lucien : …Oui.
+82 fine~Une voix de femme : Je ne vous demande pas si c'est possible.
+83 lucien : J'ai dit oui, Jo.
+
+== dehors | Il ressort, la boîte de la tarte à la main. Il regarde la ville, en bas.
+84 lucien (pour lui) : Bon.
+85 lucien : …Bon.
+
+== telephone | En haut de la montée des Chazeaux. Le téléphone à bout de bras, trop loin des yeux. Il appuie. Il porte l'appareil à l'oreille. Les cloches de moins le quart se mettent à sonner et couvrent tout.
+86 lucien (le début, avant les cloches) : Allô, Jo ? C'est moi…
+# ici, une minute de parole muette sous les cloches ; ce qu'il dit est dans fin.txt, à ne livrer qu'à la fin du jeu
+87 lucien (les cloches s'arrêtent sur ces mots) : …Je rentre.

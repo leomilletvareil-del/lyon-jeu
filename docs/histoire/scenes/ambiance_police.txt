@@ -1,0 +1,191 @@
+@ ambiance_police — La Sûreté urbaine. Des gens qui font un métier, avec le vocabulaire qu'on leur a donné.
+
+== vu [variantes] | Ils repèrent le joueur.
+1 agent : Police ! Posez ça par terre !
+2 agente : Contact visuel ! C'est lui !
+3 agent : Là ! Devant l'allée !
+4 agente : Ne bougez plus ! Mains visibles !
+5 agent : Suspect en vue, il a l'air… suspect.
+6 agente : Stop ! STOP ! Bon, il s'arrête pas.
+7 agent : C'est le signalement ! Même la démarche !
+8 agente : Halte ! On dit plus « halte » ? Arrêtez-vous !
+9 agent : Je l'ai ! Je l'ai en visuel !
+10 agente : Lâchez votre arme ! Doucement ! Encore plus doucement !
+
+== recharge [variantes] | Il recharge.
+11 agent : Je recharge !
+12 agente : Couvrez-moi, je change !
+13 agent : Chargeur !
+14 agente : Deux secondes !
+15 agent : À sec, à sec !
+
+== flanc [variantes] | Ils contournent.
+16 agente : Je passe par la cour !
+17 agent : À gauche, le long des voitures !
+18 agente : On le prend à revers !
+19 agent : Tenez-le, je fais le tour !
+20 agente : Je prends l'escalier !
+
+== mort [variantes] | Un collègue est tombé.
+21 agent : Collègue à terre ! À TERRE !
+22 agente : Tiens bon ! Regarde-moi !
+23 agent : Envoyez une ambulance ! Tout de suite !
+24 agente : Il a touché Régis !
+25 agent : Non. Non, non, non.
+26 agente : On le lâche pas. On le lâche plus.
+
+== perdu [variantes] | Ils l'ont perdu de vue.
+27 agent : Il est passé où ?
+28 agente : Il a pris une traboule. Je déteste les traboules.
+29 agent : Visuel perdu. Je répète, visuel perdu.
+30 agente : Quarante portes dans cette rue. Bon courage.
+31 agent : Il peut pas être loin. Il peut être n'importe où, mais pas loin.
+32 agente : Vérifiez les cours ! Toutes !
+33 agent : Demandez aux gens ! Ils ont rien vu ? Évidemment.
+34 agente : On quadrille. Quelqu'un sait quadriller ?
+
+== repli [variantes] | Ils reculent.
+35 agent : On recule ! On recule !
+36 agente : Derrière la voiture ! Bouge pas de là !
+37 agent : Demande de renfort ! Beaucoup de renfort !
+38 agente : On tient pas, là !
+
+== grenade [variantes] | Il lance.
+39 agent : Fumigène !
+40 agente : Attention les yeux !
+
+== esquive [variantes] | On leur lance quelque chose.
+41 agente : Grenade ! Écartez-vous !
+42 agent : Bougez, bougez, bougez !
+43 agente : C'est quoi, ça ? COUREZ !
+
+== rend [variantes] | Il se rend.
+44 agent : D'accord. D'accord. Je pose mon arme. J'ai une famille.
+45 agente : On se calme. Personne n'est obligé de finir comme ça.
+
+== sommation [variantes] | Contrôle, première étoile.
+46 agent : Bonjour, police. Vous savez pourquoi je vous arrête ?
+47 agente : Coupez le moteur, s'il vous plaît.
+48 agent : Vous étiez à combien, là ? À vue de nez ?
+49 agente : Descendez du véhicule. Tranquillement.
+50 agent : Restez où vous êtes. On va discuter.
+51 agente : Papiers du véhicule. Les vrais.
+52 agent : Levez les mains. Non, les deux.
+53 agente : C'est à vous, ce véhicule ? Vraiment ?
+54 agent : Vous avez bu ? Vous avez conduit comme si vous aviez bu.
+55 agente : On nous a signalé quelqu'un qui vous ressemble beaucoup.
+
+== arrete [variantes] | Il est pris.
+56 agent : C'est fini. Tournez-vous.
+57 agente : Vous avez le droit de vous taire. Profitez-en.
+58 agent : Doucement avec la tête. Voilà.
+59 agente : On y va. Attention à la marche.
+60 agent : Il faudra tout raconter au brigadier Mouton. Prévoyez du temps.
+61 agente : Vous courez bien. Dommage.
+62 agent : Je vous serre pas trop ? Tant mieux.
+63 agente : Montez. Pas devant.
+
+== poursuite [variantes] | En voiture, à la radio.
+64 agent : Il remonte la rue à contresens ! À CONTRESENS !
+65 agente : Véhicule en fuite, direction les quais. Lesquels ? Les deux !
+66 agent : Il vient de prendre un escalier. En voiture. Je sais pas quoi noter.
+67 agente : Prenez à droite ! Votre autre droite !
+68 agent : Il a coupé par la place ! Y a une terrasse !
+69 agente : On le perd dans les pentes. On perd toujours dans les pentes.
+70 agent : Barrez le pont ! Non, l'autre pont !
+71 agente : Il roule comme mon beau-frère. En mieux.
+72 agent : Attention aux piétons ! Je répète : ce sont des piétons !
+73 agente : Unité trois, vous êtes devant ou derrière ?
+74 agent : Tunnel ! Il entre dans le tunnel ! J'ai plus la rad…
+75 agente : J'ai rayé la voiture. C'est moi qui vais remplir le papier.
+76 agent : Il freine ! Il freine pas. Il freinait.
+77 agente : Demande d'appui aérien. Il est où, l'hélico ? Il déjeune ?
+
+== radio [variantes] | Ce qu'on entend quand on passe près d'une voiture de police, vitre baissée.
+78 greffe~La radio : À toutes les unités : une vache place des Terreaux. Vérification faite, c'est une œuvre.
+79 greffe~La radio : Tapage rue Mercière. Le plaignant est également le tapage.
+80 greffe~La radio : On recherche un cadre avec une nappe dedans. Ne posez pas de questions.
+81 greffe~La radio : Vol de vélo montée du Garillan. Le voleur l'a porté, le vélo.
+82 greffe~La radio : Personne coincée dans une traboule depuis quatorze heures. Elle refuse de sonner.
+83 greffe~La radio : Fin d'alerte. C'était un pigeon.
+84 greffe~La radio : Un véhicule stationné sur une péniche. Je relis. Oui. Sur une péniche.
+85 greffe~La radio : La capitaine Vallon demande qu'on ne siffle plus dans les couloirs.
+86 greffe~La radio : Rixe au marché Saint-Antoine. Motif : un saint-marcellin.
+87 greffe~La radio : Rappel : le brigadier Mouton a retrouvé son sandwich. Merci à tous.
+88 greffe~La radio : Un individu descend la Croix-Rousse les yeux fermés. Il se filme.
+89 greffe~La radio : Deux familles se disputent une tombe à Saint-Just. Envoyez quelqu'un de patient.
+90 greffe~La radio : Coupure de courant dans les pentes à vingt-deux heures quarante-cinq. C'est normal. C'est prévu. C'est bête.
+91 greffe~La radio : Quelqu'un a peint « NON » sur la mairie. Les suspects sont quatorze contre neuf.
+
+== planton [variantes] | Deux agents au coin d'une rue. Il ne se passe rien.
+92 agent : T'as mangé quoi, à midi ? Non, raconte pas, j'ai faim.
+93 agente : Si on nous appelle pour un chat, tu y vas.
+94 agent : La capitaine dort jamais. Je l'ai vue bâiller une fois. En 2021.
+95 agente : Il paraît qu'elle a jamais fêté son anniversaire. Personne sait quand c'est.
+96 agent : J'ai demandé Annecy. On m'a répondu « ha ».
+97 agente : Mouton tape à deux doigts. Quand il est pressé, il en enlève un.
+98 agent : Moi, je voulais être fleuriste.
+99 agente : J'ai verbalisé mon frère. Il m'a remerciée. Au repas, il m'a plus parlé.
+100 agent : Quatre clans, une trêve, et nous au milieu avec un sifflet.
+101 agente : Avant, y avait un vieux monsieur qui nous disait bonsoir tous les mardis. Tu te souviens ?
+102 agent : On patrouille ou on attend que ça vienne ?
+103 agente : Ça fait trois fois qu'on passe devant cette boulangerie. C'est de la surveillance.
+104 agent : Mes chaussures sont réglementaires. Mes pieds, non.
+105 agente : On nous a donné une tablette. Elle demande comment s'est passée notre journée.
+106 agent : Tu crois aux traboules hantées ? Moi non plus. On change de trottoir.
+107 agente : Il va pleuvoir. J'ai mon genou qui fait la météo.
+
+== passant [variantes] | L'agent parle à un passant.
+108 agent : Circulez, y a rien à voir. Enfin si, mais circulez.
+109 agente : Madame, ce n'est pas une urgence, c'est un pigeon.
+110 agent : Vous avez vu quelque chose ? Non ? Personne voit jamais rien, ici.
+111 agente : Reculez derrière le ruban. Le ruban, c'est la chose jaune.
+112 agent : Oui, monsieur, on cherche. Oui, activement. Regardez : activement.
+113 agente : On vous rappellera. C'est une façon de parler.
+114 agent : Non, on ne donne pas l'heure. Il est dix-huit heures douze.
+115 agente : Vous pouvez déposer plainte. Prévoyez un livre.
+
+== scene [variantes] | Après, sur les lieux.
+116 agent : Combien de douilles ? J'ai arrêté à cent.
+117 agente : Personne n'a rien entendu. Y a un trou dans leur armoire.
+118 agent : Écrivez « échange de vues ». C'est plus court.
+119 agente : Le brigadier dit qu'il a vu pire. Il mangeait.
+120 agent : Encore des gants. C'est soigné. Ils ont même refermé la porte.
+121 agente : On bâche. On bâche, et on attend la capitaine.
+122 agent : Un corbillard, vous dites. Et il a grillé le feu ?
+123 agente : Le témoin affirme que c'était Guignol. Je note « Guignol » ?
+
+== jo [variantes] | On parle de la capitaine quand elle n'est pas là.
+124 agent : Vallon a posé sa main sur le dossier Passot. Elle l'a pas ouvert.
+125 agente : Elle habite au-dessus d'un cinéma fermé. Ça lui va bien.
+126 agent : Quand elle dit « bien », faut s'inquiéter.
+127 agente : Elle a offert une pastille au suspect. C'est peut-être une technique.
+128 agent : Elle connaît tous les escaliers de la ville. Elle dit que c'est le métier.
+
+== verbalise [variantes] | Une voiture mal garée.
+129 agente : C'est écrit « livraison ». Vous livrez quoi, de la mauvaise foi ?
+130 agent : Cinq minutes. Ils disent tous cinq minutes.
+131 agente : Elle est sur le trottoir, sur la piste et sur mes nerfs.
+132 agent : Non, madame, les feux de détresse, ça rend pas invisible.
+133 agente : Deux roues sur le trottoir. C'est à moitié bien. C'est plein tarif.
+134 agent : Il m'a dit : « Vous savez qui je suis ? » J'ai noté : « ne sait plus qui il est ».
+135 agente : Celle-là, elle est là depuis trois semaines. Je commence à m'y attacher.
+136 agent : Je mets le papillon. Il en fera ce qu'il voudra.
+
+== foule [variantes] | Il faut faire circuler les gens.
+137 agent : Circulez, y a rien à voir. Enfin si, mais circulez.
+138 agente : Reculez d'un pas. Un vrai pas, monsieur.
+139 agent : Rangez les téléphones, vous allez finir témoins.
+140 agente : Non, on ne passe pas « juste pour le pain ».
+141 agent : Derrière le ruban. Derrière, c'est l'autre côté de devant.
+142 agente : Madame, c'est pas un spectacle. Et c'est complet.
+143 agent : Rentrez chez vous. Si chez vous, c'est là, alors attendez.
+
+== ronde_nuit [variantes] | Deux agents, tard. Ils parlent pour rester éveillés.
+144 agent : À cette heure-ci, y a que nous et les pigeons. Et les pigeons dorment.
+145 agente : Ils éteignent à moins le quart. Après, on contrôle à l'oreille.
+146 agent : J'ai froid aux pieds depuis mon affectation.
+147 agente : T'as entendu ? Non ? Alors moi non plus.
+148 agent : La nuit, la ville est à nous. C'est pas un cadeau.
+149 agente : Mouton, lui, il dort debout. On l'a décoré pour ça.
+150 agent : Si on trouve rien d'ici cinq heures, on aura bien travaillé.

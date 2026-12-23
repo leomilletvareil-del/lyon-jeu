@@ -1,0 +1,21 @@
+// Page d'essai de l'équipe ARMES.  node tools/photo.mjs lab/armes.js ratelier_poing,pistolet --t 960x540 --n 3
+import { labo, THREE } from './commun.js';
+import { Arsenal, Lointaines } from '../src/armes/modele.js';
+import POINTS from '../src/armes/points.js';
+const FEU = ['pistolet', 'gros_pistolet', 'revolver', 'impulsion', 'pm', 'pompe', 'assaut', 'carabine', 'precision', 'mitrailleuse', 'lance_grenades', 'lance_roquettes'], MELEE = ['couteau', 'batte', 'cle', 'matraque', 'pied_de_biche', 'bouteille'], LANCER = ['grenade', 'fumigene', 'cocktail', 'bombe'];
+labo({}, async (L) => {
+  L.solLab(60, 'asphalte'); const A = await Arsenal.cree(L), G = new THREE.Group(); L.scene.add(G); window.__A = A;
+  const mur = new THREE.Mesh(new THREE.BoxGeometry(9, 4, 0.3), L.mat.get('enduit')); mur.position.set(0, 2, -1.2); mur.receiveShadow = mur.castShadow = true; L.scene.add(mur); const uv = mur.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 9, uv.getY(i) * 4);
+  const table = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.05, 0.8), L.mat.get('bois')); table.position.set(0, 0.9, -0.55); table.castShadow = table.receiveShadow = true; L.scene.add(table);
+  let vues = []; const vide = () => { for (const m of vues) A.libere(m); vues = []; };
+  const pose = async (cle, x, y, z, o = {}) => { if (!A.existe(cle)) return null; const m = await A.montre(cle, o); m.groupe.position.set(x, y, z); m.groupe.rotation.set(o.rx || 0, o.ry ?? -Math.PI / 2, o.rz || 0); m.groupe.scale.setScalar(o.k || 1); L.scene.add(m.groupe); vues.push(m); m.maj(0.001); return m; };
+  const seule = (cle, cote = 1, o = {}) => async () => { vide(); table.visible = false; mur.visible = o.mur !== false; await pose(cle, 0, 1.5, 0, { ...o, ry: 0 }); };
+  for (const k of [...FEU, ...MELEE, ...LANCER, 'point_rouge', 'lunette', 'silencieux', 'lampe', 'laser']) { const b = POINTS[k]?.boite; if (!b) continue; const c = [(b[0][0] + b[1][0]) / 2, 1.5 + (b[0][1] + b[1][1]) / 2, (b[0][2] + b[1][2]) / 2], l = Math.max(b[1][2] - b[0][2], (b[1][1] - b[0][1]) * 1.6, 0.08), d = l * 1.75;
+    L.vue(k, [c[0] + d * 0.86, c[1] + d * 0.22, c[2] + d * 0.42], c, 34, null, seule(k)); L.vue(k + '_d', [c[0] - d * 0.86, c[1] + d * 0.22, c[2] + d * 0.42], c, 34, null, seule(k)); L.vue(k + '_p', [c[0] + d, c[1], c[2]], c, 34, null, seule(k)); L.vue(k + '_nuit', [c[0] + d * 0.86, c[1] + d * 0.22, c[2] + d * 0.42], c, 34, 'nuit', seule(k)); }
+  const rang = (liste, k) => async () => { vide(); table.visible = true; mur.visible = true; let x = -liste.reduce((s, c) => s + (POINTS[c] ? POINTS[c].boite[1][2] - POINTS[c].boite[0][2] + 0.05 : 0), 0) / 2; for (const c of liste) { const b = POINTS[c]?.boite; if (!b) continue; x -= b[0][2]; await pose(c, x, 1.02 + k * 0 - b[0][1] * 0, -0.52, { ry: Math.PI / 2 }); x += b[1][2] + 0.05; } };
+  L.vue('ratelier_poing', [0.05, 1.32, 0.62], [0, 1.04, -0.55], 46, null, rang(['pistolet', 'gros_pistolet', 'revolver', 'impulsion'], 0)); L.vue('ratelier_long', [0, 1.5, 1.35], [0, 1.02, -0.55], 62, null, rang(['pm', 'pompe', 'assaut'], 0)); L.vue('ratelier_long2', [0, 1.5, 1.35], [0, 1.02, -0.55], 62, null, rang(['carabine', 'precision'], 0)); L.vue('ratelier_lourd', [0, 1.5, 1.6], [0, 1.02, -0.55], 66, null, rang(['mitrailleuse', 'lance_grenades', 'lance_roquettes'], 0)); L.vue('ratelier_melee', [0.05, 1.5, 0.9], [0, 1.0, -0.55], 60, null, rang([...MELEE, ...LANCER], 0));
+  // planche : toutes les armes d'un coup, de profil
+  L.vue('planche', [3.2, 1.55, 0], [0, 1.55, 0], 40, null, async () => { vide(); table.visible = mur.visible = false; let i = 0; for (const c of FEU) { const b = POINTS[c]?.boite; if (!b) continue; const col = i % 3, li = (i / 3) | 0; await pose(c, 0, 2.2 - li * 0.42 - (b[0][1] + b[1][1]) / 2, 1.15 - col * 1.15 - (b[0][2] + b[1][2]) / 2, { ry: 0 }); i++; } });
+  L.vue('loin', [1.6, 1.55, 0], [0, 1.55, 0], 60, null, async () => { vide(); table.visible = mur.visible = false; const l = window.__loin ||= await new Lointaines(A).charge(); l.debut(); let i = 0; const m = new THREE.Matrix4(); for (const c of FEU) { const col = i % 3, li = (i / 3) | 0; m.makeTranslation(0, 2.0 - li * 0.35, 0.9 - col * 0.9); l.met(c, m); i++; } l.fin(); });
+  void G; return (dt) => { for (const m of vues) m.maj(dt); };
+});

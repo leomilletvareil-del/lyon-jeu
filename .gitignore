@@ -1,0 +1,16 @@
+node_modules/
+dist/
+shots/
+data/raw/
+__pycache__/
+CLAUDE.local.md
+.DS_Store
+Thumbs.db
+*.nbc
+*.nbi
+tools/monuments/lab/*.glb
+tools/monuments/lab/*.bin
+dist-apercu/
+public/ville/
+public/assets/
+*.tmp

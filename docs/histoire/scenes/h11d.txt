@@ -1,0 +1,182 @@
+@ h11d « Le 69 : la première » — Dimanche 15 novembre, 10 h 50. Rue de la Bourse. Approche A « Matinée » ou B « Entrée des artistes ».
+
+== coulisses | Dans le corbillard, garé rue de la Bourse. Aimé, dans l'oreillette, chuchote comme derrière un rideau.
+1 aime : En place. Côté cour, la caméra regarde ailleurs. Côté jardin, un monsieur attache son vélo. On le laisse finir.
+2 aime : Rappel : c'est dimanche. Personne ne meurt. Même s'il insiste.
+3 aime : Trois… deux… Noir en salle.
+
+# ---------- APPROCHE A : MATINÉE ----------
+== a_masques | Guignol (Zef) et Madelon (Fine) sur le trottoir. Deux visages de bois.
+4 zef : J'y vois rien, là-dedans.
+5 fine : Vous avez mis le vôtre à l'envers.
+
+== a_entree | La salle de la banque. Marbre, laiton, quatorze clients endimanchés. Deux vigiles. Guignol monte sur une chaise.
+6 zef (la voix de Guignol, malgré lui) : Mesdames, messieurs, bonjour ! C'est un braquage ! Y en a pour neuf minutes !
+7 passante~Une dame (un chèque à la main) : C'est à quel guichet ?
+8 zef : Madame, c'est un braquage.
+9 passante~Une dame : Oui, oui. J'ai un chèque à déposer. Je suis pressée, j'ai un rôti.
+10 aime (dans l'oreille) : Excellent. Ne la touchez pas. Elle tient la salle.
+
+== a_descente | Fine a déjà disparu dans l'escalier du sous-sol.
+11 fine : Neuf minutes. Parlez-leur.
+12 zef : De quoi ?
+13 fine : De n'importe quoi. C'est votre métier.
+
+== a_calme [variantes] | Il parle. La salle se détend.
+14 zef : Alors, cette messe ? Y avait du monde ?
+15 zef : Monsieur, vous pouvez baisser les bras, vous allez avoir des fourmis.
+16 zef : On prend tout ce qu'y a dans la cave, mais on touche pas aux sous des guichets. C'est plus propre.
+17 zef : Qui c'est qu'a un rôti au four ? Levez la main. Doucement.
+
+== a_menace [variantes] | Il hausse le ton. La salle se raidit.
+18 zef : Le premier qui bouge, je lui chante quelque chose !
+19 zef : Toi, là, le vigile. Le bouton, t'y penses même pas.
+20 zef : Je suis très en colère ! Enfin, lui. Le bonhomme en bois.
+
+== a_salle [fond] | Les clients, assis par terre dans leurs beaux habits.
+21 passant~Un client : C'est de la gauche ou de la droite, ça ?
+22 passante~Une cliente : C'est Guignol.
+23 passant~Un client : Ma femme va jamais me croire.
+24 passante~Une dame : Et mon chèque ?
+25 passant~Un vieux client : J'y étais, en 1974. C'était plus long.
+26 passante~Une cliente : L'autre, elle est bien habillée.
+27 passant~Un vigile : Je suis payé au SMIC, moi. Je dis ça.
+
+== a_heros [variantes] | Un vigile a une idée. Mauvaise.
+28 aime : Le grand, à gauche. Il y pense. Occupez-le.
+29 zef : Hé. Hé ! T'as des vacances, cette année ? Tu vas où ?
+
+== coffre | En bas, la salle des coffres. Fine devant une petite porte de laiton. Soixante-neuf.
+30 fine (l'oreille contre l'acier) : Bonjour, vous.
+31 fine (un déclic) : Il disait que c'était notre anniversaire à tous. Le numéro.
+
+== a_sirenes | Dehors, au loin, une sirène.
+32 aime : On nous applaudit un peu tôt. Rideau dans quarante secondes.
+33 karim (si c'est lui au guet) : Allô la Colline. Trois voitures bleues par la République. Elles ont l'air de savoir où elles vont.
+34 basile (si c'est lui au guet, il tousse à s'arracher les poumons) : C'est… c'est pas le signal… c'est vrai… mais c'est aussi le signal !
+
+== a_salut | Zef, à la porte, se retourne.
+35 zef : Merci ! Vous avez été formidables !
+36 passante~Une dame : Et mon chèque ?
+37 zef (il le prend, le tamponne au guichet, le lui rend) : Voilà. Bon dimanche.
+
+# ---------- APPROCHE B : ENTRÉE DES ARTISTES ----------
+== b_cave | Une cave de la rue Neuve, contre la banque. Un mur, la foreuse, un seau de craie. Fine, une main sur la pierre.
+38 fine : La rame arrive de la gauche. Je la sens dans les dents.
+39 aime : On ne perce que lorsqu'elle passe. Entre deux, on est des souris.
+
+== b_zef | En haut, Zef en croque-mort, chapeau contre la poitrine, face au directeur de la banque.
+40 passant~Le directeur : Vous n'avez pas rendez-vous.
+41 zef : Personne n'a rendez-vous, monsieur. C'est tout le drame.
+42 passant~Le directeur : …Asseyez-vous.
+
+== b_conversation [route] | Pendant que Fine perce, Zef vend des obsèques.
+43 zef : Nous faisons une formule. « Sérénité », mais c'est déjà pris. On dit « Tranquille ».
+44 passant~Le directeur : Je suis en pleine santé.
+45 zef : C'est ce que je préfère. Les gens en bonne santé ont le temps de choisir le bois.
+46 passant~Le directeur : Quel bois ?
+47 zef : Vous voyez ! Vous vous intéressez.
+48 passant~Le directeur : Et c'est cher ?
+49 zef : Personne s'est jamais plaint.
+
+== b_bruit [variantes] | Un coup de foreuse, sans métro pour le couvrir.
+50 passant~Le directeur : Vous avez entendu ?
+51 zef : Non. Quoi ? …C'est mon ventre.
+52 zef : C'est le quartier. Ça travaille.
+53 passant~Le directeur : On dirait que ça vient d'en dessous.
+54 zef : Chez nous, monsieur, tout vient d'en dessous.
+
+== b_rame [variantes] | La rame passe. Le mur tremble.
+55 fine : Maintenant.
+56 fine : Encore. Encore. Stop.
+57 fine : Quatre secondes. C'était la dernière voiture.
+
+== b_sortie | Le mur est percé, le coffre est vide. Fine remonte par la cave, blanche de craie.
+58 fine : J'ai fini.
+59 zef (au directeur, en remettant son chapeau) : Réfléchissez. Vous avez toute la vie.
+
+# ---------- LA FUITE ----------
+== fuite_a [route] | Le corbillard, trois voitures de police derrière. Vitesse déraisonnable.
+60 paulo (si c'est lui) : Passe la… Non, l'autre ! La… VOILÀ !
+61 paulo : Au feu, tu prends à… y a pas de feu ! Y a plus de feu !
+62 ben (si c'est lui, filmant) : Salut les gones ! On est en direct du corbillard ! Là, normalement, on meurt !
+63 ben : Trois mille personnes qui regardent ! Fais coucou ! FREINE !
+64 fine : Joseph. Il y a une couronne sur le toit.
+65 zef : Je sais, c'est la mienne !
+66 fine : Elle vient de tomber.
+67 zef : Sur qui ?
+68 fine : Sur la police.
+69 zef : Alors c'est la leur.
+
+== fuite_b [route] | Le corbillard, trente à l'heure, droit vers le barrage. Zef très digne, Fine très droite.
+70 fine : Ne freinez pas. N'accélérez pas. Ne respirez pas.
+71 zef : J'ai envie de rire.
+72 fine : Pensez à quelque chose de triste.
+73 zef : À quoi ?
+74 fine : À nous.
+75 zef (il ne rit plus) : …Ça marche.
+76 fine : L'agent se découvre.
+77 zef : Y a des voitures derrière nous.
+78 fine : Elles nous suivent. Phares allumés.
+79 zef : Y savent qui on enterre ?
+80 fine : Non. C'est un réflexe.
+
+== barrage | Le barrage. Un agent, la main levée. Il voit le corbillard. Il baisse la main. Il salue.
+81 agent : Mes condoléances.
+82 fine : Merci. Il n'a pas souffert.
+
+== trop_vite [variantes] | L'aiguille dépasse trente.
+83 fine : Trente, Joseph. On n'est jamais pressé, là-dedans.
+84 fine : Moins vite. Le mort va se réveiller.
+
+== trop_lent [variantes] | L'aiguille tombe.
+85 fine : Avancez. On va nous présenter des condoléances une par une.
+
+# ---------- LE PARTAGE ----------
+== partage | Le Théâtre de la Ficelle, la salle vide. L'argent sur le castelet, en petits tas. La goutte dans le seau.
+86 aime : On salue.
+87 zef : Y a personne.
+88 aime (il salue les quarante fauteuils vides) : Il y a toujours quelqu'un.
+89 aime : Deux cent quarante mille. Moins les artistes, moins le décor, moins la menthe du corbillard.
+90 fine (sort du sac un anneau de fer, énorme, chargé de clés) : Et ceci.
+91 zef : C'est quoi ?
+92 fine : Quarante et une. J'ai compté.
+93 zef : Quarante et une quoi ?
+94 fine : Portes.
+95 zef (déplie un papier plié en huit) : « Quarante et une. J'ai jeté la liste. Une porte, ça s'apprend. »
+96 zef : Y a pas une adresse.
+97 fine : C'est bien lui.
+98 fine (un autre papier, une facture) : Charges de l'immeuble. Destinataire : SCI du Milieu.
+99 zef : C'est quoi, le Milieu ?
+100 fine (regarde les deux bandes de soie, les écarte un peu) : Ce qu'il y a entre les deux.
+
+== partage_mort | Si quelqu'un est mort.
+101 aime (referme son carnet) : Il y a eu un mort. Un dimanche.
+102 fine (très bas) : Dimanche, Joseph. Dimanche.
+103 aime : Ils enverront la facture.
+
+== partage_propre | Si personne n'est mort.
+104 aime (presque un sourire) : Personne. Pas un blessé. C'est ce qu'on appelle tenir un rôle.
+
+== mot | Zef noue le sac avec ce qu'il trouve.
+105 zef : Passe-moi la corde.
+106 aime (blanc) : …Qu'est-ce que vous avez dit ?
+
+== echec_panique [variantes] | La salle s'est levée. Tout le monde court.
+107 aime : La salle quitte la salle. C'est un four.
+108 zef : Attendez ! Y a une fin !
+
+== echec_temps [variantes] | Neuf minutes. Plus de rideau.
+109 aime : Trop long. Il fallait couper dans le deux.
+
+== echec_bruit [variantes] | Le directeur a posé la main sur l'alarme.
+110 passant~Le directeur : Monsieur, votre ventre vient de traverser mon mur.
+
+== echec_barrage [variantes] | L'agent a vu quelque chose. Les corbillards ne font pas ça.
+111 agent : Il est pressé, votre défunt !
+
+== bilan_a [variantes] | Procès-verbal, B. Mermet.
+112 basile : Matinée : quatorze spectateurs, un chèque encaissé, un rôti sauvé.
+
+== bilan_b [variantes] | Procès-verbal, B. Mermet.
+113 basile : Entrée des artistes : aucun spectateur. Le cortège a duré jusqu'à dix-huit heures. Des gens pleuraient.
