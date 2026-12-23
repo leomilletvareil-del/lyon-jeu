@@ -1,0 +1,47 @@
+(1, 1) 56 façades à commerces, 289 panoramas utiles, 289 à recaler
+243 / 289 81 s
+289 / 289 121 s
+289 panoramas, 136 du relevé de la Métropole ; 217 recalés à moins de 11 cm ; 69 douteux ; {'pas de mur connu autour': 3} 121 s
+  poses 121 s
+  liaisons : 850 paires, 21638 points ; 0 panoramas repris d’après leurs voisins 19 s
+  liaisons : 932 paires, 24397 points ; 61 panoramas repris d’après leurs voisins 37 s
+  glissement le long de la rue, séquence 0 : [-1.25, -1.25, -1.25, -1.25, -0.5, -0.5, -0.5] gain 0.297
+  glissement le long de la rue, séquence 1 : [-0.25, -0.25, -0.5, -0.5] gain 0.054
+  glissement le long de la rue, séquence 2 : [-4.25] gain 0.17
+  glissement le long de la rue, séquence 5 : [-0.75, -0.75, -0.75, -0.75] gain 0.017
+  glissement le long de la rue, séquence 6 : [1.25, 2.75, 2.75, 2.75, 2.75] gain 0.094
+  glissement le long de la rue, séquence 7 : [0.5, 0.5, 0.5, 0.5, 0.5, -1.25, -1.0, -0.25, -1.75, -1.75, 1.5, -0.5, -0.5] gain 0.168
+  glissement le long de la rue, séquence 8 : [-0.25, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.75, -1.75] gain 0.109
+  glissement le long de la rue, séquence 9 : [0.25, 0.25, 0.25, -0.5, -0.75, 0.5, 0.5, -0.75, -1.0, -1.0, -1.0] gain 0.105
+  glissement le long de la rue, séquence 12 : [0.25, 0.25, 0.25, -0.5, -0.25, 0.0, 0.0, 0.0, -0.25, 0.0, 0.25, 1.75, 3.25, 3.25, -0.75, -0.75] gain 0.106
+  glissement le long de la rue, séquence 14 : [0.5, 0.5, 0.5, 0.5, 0.5, 1.25, 1.25, 1.25] gain 0.14
+  glissement le long de la rue, séquence 16 : [-4.25, -4.25, -4.0, -4.25, -4.0, -4.0, -3.75, -3.75, -3.75] gain 0.185
+  glissement le long de la rue, séquence 18 : [0.5, 0.5, 1.0, 1.0, 1.0] gain 0.267
+  glissement le long de la rue, séquence 19 : [0.75, 0.75] gain 0.038
+  glissement le long de la rue, séquence 20 : [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25] gain 0.081
+  glissement le long de la rue, séquence 21 : [0.5, -1.25, 0.25, 0.25, 0.5, 0.75] gain 0.119
+  glissement le long de la rue, séquence 22 : [-0.75, -0.75, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0] gain 0.072
+  glissement le long de la rue, séquence 23 : [0.0, 0.0, 1.0, 1.0, 1.0, 0.75, 0.5, 0.0, -0.25, -0.25, 0.0, 0.0, 0.0, 0.0, 0.0, -0.25, -0.25] gain 0.1
+   44 s
+  accord entre prises 0.057 m ; vraies fenêtres 0.048 m, tenues à part 0.054 m ( 808 ) ; relevé de la Métropole déplacé de [0.59, 1.36] m 62 s
+  hauteurs d’appareil {263: 2.17, 470: 2.25, 520: 2.29, 572: 2.24, 800: 2.26, 935: 2.1, 963: 2.07, 1045: 2.05, 1537: 2.45, 1633: 2.28, 1658: 2.34, 1693: 1.99, 1918: 1.82, 1982: 2.2, 2024: 2.57, 2113: 2.72, 2231: 2.04, 2281: 2.53, 2456: 2.24, 2513: 2.15, 2566: 2.65, 2733: 1.85, 2883: 2.08, 3067: 2.36}
+  accord 183 s
+[0;93m2026-12-23 16:58:56.356360057 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:58:56.358585933 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:58:56.361992656 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 16:58:56.371722425 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+40 / 56 façades, 29 photographiées 154 s
+[0;93m2026-12-23 17:01:30.536145281 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 17:01:30.537007559 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 17:01:30.537007565 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 17:01:30.546810847 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+56 / 56 façades, 42 photographiées 237 s
+(1, 1) 42 façades photographiées, 2.8 Mo, 420 s ; photos gardées 158M
+(0, 3) 3 façades à commerces, 10 panoramas utiles, 10 à recaler
+10 / 10 10 s
+10 panoramas, 0 du relevé de la Métropole ; 6 recalés à moins de 11 cm ; 4 douteux ; {} 10 s
+  poses 10 s
+  liaisons : 0 paires, 0 points ; 0 panoramas repris d’après leurs voisins 1 s
+  accord 10 s
+3 / 3 façades, 0 photographiées 0 s
+(0, 3) 0 façades photographiées, 0.0 Mo, 11 s ; photos gardées 160M
