@@ -1,0 +1,143 @@
+     4 s kit déballé 25 secteurs
+    35 s dalle 18400_51755 32.0 Mpoints 20 + 10 s
+    55 s dalle 18400_51760 29.4 Mpoints 41 + 9 s
+    58 s dalle 18400_51750 37.7 Mpoints 42 + 11 s
+    64 s dalle 18400_51765 29.4 Mpoints 24 + 5 s
+    77 s dalle 18400_51770 28.8 Mpoints 16 + 5 s
+    90 s dalle 18400_51775 34.0 Mpoints 25 + 6 s
+   108 s dalle 18405_51755 32.3 Mpoints 25 + 6 s
+   124 s dalle 18405_51750 29.7 Mpoints 54 + 7 s
+   128 s dalle 18405_51765 24.4 Mpoints 15 + 5 s
+   132 s dalle 18405_51760 25.0 Mpoints 37 + 5 s
+   138 s dalle 18405_51770 20.5 Mpoints 10 + 4 s
+   149 s dalle 18410_51750 28.6 Mpoints 11 + 6 s
+   152 s dalle 18410_51755 20.9 Mpoints 9 + 4 s
+   164 s dalle 18410_51760 27.1 Mpoints 10 + 5 s
+   171 s dalle 18405_51775 23.2 Mpoints 39 + 4 s
+   187 s dalle 18410_51770 28.6 Mpoints 17 + 5 s
+   194 s dalle 18410_51765 29.9 Mpoints 34 + 7 s
+   196 s dalle 18410_51775 24.0 Mpoints 18 + 6 s
+   215 s dalle 18415_51755 24.7 Mpoints 14 + 7 s
+   217 s dalle 18415_51750 32.2 Mpoints 22 + 8 s
+   235 s dalle 18415_51770 25.7 Mpoints 13 + 6 s
+   240 s dalle 18415_51765 27.1 Mpoints 18 + 8 s
+   242 s dalle 18415_51760 26.2 Mpoints 40 + 6 s
+   347 s dalle 18420_51750 18.0 Mpoints 102 + 5 s
+   347 s dalle 18420_51755 19.3 Mpoints 100 + 5 s
+   356 s dalle 18415_51775 27.9 Mpoints 115 + 5 s
+   363 s dalle 18420_51765 24.5 Mpoints 11 + 5 s
+   367 s dalle 18420_51760 24.2 Mpoints 16 + 5 s
+   404 s dalle 18420_51770 23.3 Mpoints 45 + 4 s
+   412 s dalle 18420_51775 23.8 Mpoints 44 + 4 s
+   493 s dalle 18425_51750 22.9 Mpoints 122 + 4 s
+   543 s dalle 18425_51755 23.2 Mpoints 135 + 4 s
+   564 s dalle 18425_51760 25.1 Mpoints 148 + 4 s
+   617 s dalle 18425_51765 24.5 Mpoints 119 + 5 s
+   628 s dalle 18425_51775 25.5 Mpoints 59 + 5 s
+   637 s dalle 18425_51770 24.6 Mpoints 90 + 4 s
+   637 s 36 dalles sur 36
+   652 s relief (2, 1) h 1.1 86.2 sol vu 0.619 dont 2023 0.452 points levés 0 13 s
+   652 s relief (2, 2) h -6.0 4.9 sol vu 0.628 dont 2023 0.386 points levés 0 14 s
+   653 s relief (1, 1) h -6.0 85.2 sol vu 0.732 dont 2023 0.542 points levés 0 14 s
+   653 s relief (1, 2) h -6.0 120.0 sol vu 0.799 dont 2023 0.49 points levés 0 14 s
+   660 s relief (2, 0) h 39.5 87.4 sol vu 0.698 dont 2023 0.557 points levés 0 8 s
+   661 s relief (0, 1) h -0.4 75.3 sol vu 0.823 dont 2023 0.676 points levés 0 8 s
+   661 s relief (0, 2) h -6.0 121.2 sol vu 0.899 dont 2023 0.573 points levés 0 9 s
+   665 s relief (1, 0) h 68.3 87.0 sol vu 0.742 dont 2023 0.582 points levés 0 12 s
+   666 s relief (0, 0) h 53.2 83.4 sol vu 0.869 dont 2023 0.746 points levés 0 5 s
+   668 s relief (-1, 2) h -6.3 115.8 sol vu 0.926 dont 2023 0.672 points levés 0 7 s
+   669 s relief (-1, 1) h -6.0 66.9 sol vu 0.898 dont 2023 0.576 points levés 0 8 s
+   673 s relief (2, -1) h 55.3 84.4 sol vu 0.715 dont 2023 0.535 points levés 0 8 s
+   675 s relief (1, -1) h 71.2 86.5 sol vu 0.786 dont 2023 0.646 points levés 0 9 s
+   676 s relief (-1, 0) h -6.0 67.8 sol vu 0.931 dont 2023 0.678 points levés 0 8 s
+   677 s relief (-2, 2) h 6.7 109.7 sol vu 0.912 dont 2023 0.772 points levés 0 8 s
+   681 s relief (0, -1) h 62.8 81.8 sol vu 0.876 dont 2023 0.758 points levés 0 8 s
+   684 s relief (2, -2) h 49.6 83.2 sol vu 0.845 dont 2023 0.696 points levés 0 8 s
+   684 s relief (-2, 1) h -3.8 66.7 sol vu 0.793 dont 2023 0.65 points levés 0 9 s
+   685 s relief (-1, -1) h -6.0 68.4 sol vu 0.935 dont 2023 0.576 points levés 0 8 s
+   689 s relief (1, -2) h 49.6 82.5 sol vu 0.885 dont 2023 0.736 points levés 0 7 s
+   690 s relief (-2, -1) h -6.0 6.1 sol vu 0.804 dont 2023 0.578 points levés 0 5 s
+   690 s relief (0, -2) h -6.0 78.1 sol vu 0.94 dont 2023 0.789 points levés 0 6 s
+   691 s relief (-2, 0) h -7.7 14.2 sol vu 0.758 dont 2023 0.479 points levés 0 7 s
+   694 s relief (-1, -2) h -6.0 63.1 sol vu 0.901 dont 2023 0.462 points levés 0 5 s
+   694 s relief (-2, -2) h -6.1 57.5 sol vu 0.872 dont 2023 0.768 points levés 0 5 s
+   694 s 25 reliefs sur 25
+   699 s arbres (2, 2) 217 arbres [139, 7, 61, 10] 45 buissons 3 haies 4 s
+   700 s arbres (2, 1) 969 arbres [61, 0, 898, 10] 755 buissons 44 haies 5 s
+   700 s arbres (1, 2) 1303 arbres [45, 301, 954, 3] 1034 buissons 46 haies 5 s
+   700 s arbres (1, 1) 1511 arbres [72, 0, 1418, 21] 1496 buissons 56 haies 5 s
+   702 s arbres (0, 2) 1872 arbres [64, 66, 1740, 2] 2087 buissons 86 haies 3 s
+   702 s arbres (2, 0) 1587 arbres [291, 9, 1271, 16] 1296 buissons 51 haies 2 s
+   702 s arbres (0, 1) 1835 arbres [272, 18, 1525, 20] 1614 buissons 73 haies 2 s
+   702 s arbres (1, 0) 1674 arbres [265, 11, 1354, 44] 1314 buissons 77 haies 2 s
+   704 s arbres (0, 0) 1869 arbres [90, 35, 1733, 11] 1873 buissons 89 haies 3 s
+   704 s arbres (2, -1) 1473 arbres [101, 5, 1366, 1] 1180 buissons 76 haies 2 s
+   705 s arbres (-1, 2) 2164 arbres [22, 40, 2098, 4] 2807 buissons 103 haies 3 s
+   705 s arbres (-1, 1) 1614 arbres [152, 46, 1409, 7] 2008 buissons 61 haies 2 s
+   707 s arbres (1, -1) 1915 arbres [94, 46, 1769, 6] 1767 buissons 110 haies 2 s
+   707 s arbres (0, -1) 1790 arbres [78, 28, 1674, 10] 1524 buissons 84 haies 2 s
+   707 s arbres (-1, 0) 2051 arbres [196, 269, 1565, 21] 2158 buissons 72 haies 3 s
+   708 s arbres (-2, 2) 3427 arbres [80, 18, 3325, 4] 4405 buissons 126 haies 3 s
+   709 s arbres (-2, 1) 1832 arbres [162, 73, 1587, 10] 1823 buissons 84 haies 2 s
+   709 s arbres (2, -2) 2102 arbres [60, 0, 2032, 10] 2003 buissons 102 haies 2 s
+   710 s arbres (-1, -1) 1904 arbres [70, 13, 1798, 23] 1885 buissons 90 haies 3 s
+   711 s arbres (1, -2) 2717 arbres [2, 27, 2688, 0] 2816 buissons 115 haies 3 s
+   711 s arbres (-2, 0) 1051 arbres [243, 29, 776, 3] 804 buissons 38 haies 2 s
+   712 s arbres (-2, -1) 1206 arbres [188, 145, 848, 25] 1053 buissons 48 haies 2 s
+   712 s arbres (0, -2) 2227 arbres [19, 7, 2196, 5] 2325 buissons 98 haies 3 s
+   713 s arbres (-1, -2) 1430 arbres [140, 91, 1166, 33] 1688 buissons 70 haies 2 s
+   713 s arbres (-2, -2) 1623 arbres [42, 78, 1424, 79] 1940 buissons 75 haies 1 s
+   713 s arbres 25 sur 25
+   717 s toits (1, 2) 233 immeubles, souches 1075, lucarnes 77, édicules 46, démolis 1, refaits 3, écart médian 0.14 m 4 s
+   717 s toits (1, 1) 328 immeubles, souches 1425, lucarnes 96, édicules 47, démolis 0, refaits 0, écart médian 0.13 m 4 s
+   718 s toits (2, 2) 358 immeubles, souches 2315, lucarnes 136, édicules 69, démolis 2, refaits 0, écart médian 0.19 m 5 s
+   718 s toits (2, 1) 544 immeubles, souches 2432, lucarnes 121, édicules 47, démolis 0, refaits 0, écart médian 0.22 m 5 s
+   718 s toits (0, 2) 99 immeubles, souches 407, lucarnes 14, édicules 27, démolis 0, refaits 1, écart médian 0.14 m 2 s
+   719 s toits (0, 1) 124 immeubles, souches 828, lucarnes 61, édicules 29, démolis 0, refaits 2, écart médian 0.18 m 2 s
+   720 s toits (-1, 2) 69 immeubles, souches 287, lucarnes 8, édicules 17, démolis 0, refaits 0, écart médian 0.20 m 1 s
+   721 s toits (1, 0) 411 immeubles, souches 1616, lucarnes 87, édicules 37, démolis 0, refaits 9, écart médian 0.09 m 2 s
+   721 s toits (2, 0) 473 immeubles, souches 1598, lucarnes 85, édicules 32, démolis 0, refaits 2, écart médian 0.13 m 3 s
+   721 s toits (0, 0) 134 immeubles, souches 732, lucarnes 34, édicules 24, démolis 2, refaits 0, écart médian 0.14 m 2 s
+   721 s toits (-1, 1) 52 immeubles, souches 415, lucarnes 13, édicules 19, démolis 0, refaits 0, écart médian 0.17 m 1 s
+   722 s toits (-1, 0) 40 immeubles, souches 264, lucarnes 5, édicules 24, démolis 0, refaits 0, écart médian 0.11 m 1 s
+   722 s toits (1, -1) 145 immeubles, souches 604, lucarnes 57, édicules 63, démolis 3, refaits 5, écart médian 0.15 m 2 s
+   723 s toits (-2, 2) 35 immeubles, souches 291, lucarnes 1, édicules 30, démolis 1, refaits 0, écart médian 0.11 m 1 s
+   723 s toits (2, -1) 446 immeubles, souches 1431, lucarnes 91, édicules 60, démolis 2, refaits 7, écart médian 0.18 m 3 s
+   724 s toits (0, -1) 77 immeubles, souches 446, lucarnes 12, édicules 42, démolis 1, refaits 4, écart médian 0.09 m 2 s
+   724 s toits (2, -2) 2 immeubles, souches 9, lucarnes 0, édicules 6, démolis 0, refaits 0, écart médian 0.11 m 1 s
+   724 s toits (-1, -1) 85 immeubles, souches 319, lucarnes 21, édicules 20, démolis 0, refaits 1, écart médian 0.06 m 1 s
+   725 s toits (-2, 1) 170 immeubles, souches 776, lucarnes 19, édicules 74, démolis 8, refaits 0, écart médian 0.13 m 2 s
+   725 s toits (1, -2) 49 immeubles, souches 192, lucarnes 5, édicules 14, démolis 0, refaits 4, écart médian 0.17 m 1 s
+   726 s toits (0, -2) 72 immeubles, souches 165, lucarnes 68, édicules 25, démolis 0, refaits 1, écart médian 0.10 m 1 s
+   726 s toits (-2, 0) 274 immeubles, souches 1224, lucarnes 49, édicules 39, démolis 0, refaits 4, écart médian 0.18 m 2 s
+   727 s toits (-1, -2) 67 immeubles, souches 306, lucarnes 10, édicules 38, démolis 6, refaits 0, écart médian 0.10 m 1 s
+   727 s toits (-2, -1) 113 immeubles, souches 736, lucarnes 46, édicules 57, démolis 0, refaits 0, écart médian 0.06 m 2 s
+   727 s toits (-2, -2) 38 immeubles, souches 269, lucarnes 4, édicules 32, démolis 2, refaits 4, écart médian 0.11 m 1 s
+   727 s toits 25 sur 25
+   729 s neufs (1, 2) 4 neufs (les plus hauts : [('Maison Renaissance', 26.2, 104), ('', 12.6, 55), ('', 10.7, 184), ('', 7.1, 30)]), 4 à retirer 2 s
+   729 s neufs (2, 1) 3 neufs (les plus hauts : [('', 17.0, 143), ('', 7.2, 72), ('', 3.5, 41)]), 0 à retirer 2 s
+   729 s neufs (1, 1) 3 neufs (les plus hauts : [('Bâtiment des 6ème-5ème', 7.0, 331), ('', 6.8, 46), ('', 6.2, 64)]), 0 à retirer 2 s
+   729 s neufs (2, 2) 5 neufs (les plus hauts : [('', 7.5, 66), ('', 7.0, 43), ('', 7.0, 39), ('', 6.9, 48)]), 2 à retirer 2 s
+   731 s neufs (0, 2) 2 neufs (les plus hauts : [('', 13.4, 81), ('', 5.7, 33)]), 1 à retirer 1 s
+   731 s neufs (0, 1) 5 neufs (les plus hauts : [('', 24.0, 288), ('', 17.7, 230), ('', 16.3, 42), ('', 8.5, 389)]), 2 à retirer 1 s
+   732 s neufs (1, 0) 17 neufs (les plus hauts : [('', 16.2, 287), ('', 15.3, 292), ('', 14.9, 39), ('', 13.7, 90)]), 9 à retirer 2 s
+   732 s neufs (2, 0) 12 neufs (les plus hauts : [('', 18.8, 418), ('', 17.8, 516), ('', 14.9, 533), ('', 14.7, 158)]), 2 à retirer 2 s
+   732 s neufs (-1, 2) 2 neufs (les plus hauts : [('', 9.8, 34), ('', 4.2, 76)]), 0 à retirer 1 s
+   732 s neufs (0, 0) 1 neufs (les plus hauts : [('', 3.5, 34)]), 2 à retirer 1 s
+   733 s neufs (-1, 1) 3 neufs (les plus hauts : [('', 16.2, 56), ('', 4.3, 62), ('', 3.7, 59)]), 0 à retirer 1 s
+   733 s neufs (-1, 0) 0 neufs (les plus hauts : []), 0 à retirer 1 s
+   734 s neufs (1, -1) 10 neufs (les plus hauts : [('', 23.1, 592), ('', 22.4, 198), ('', 20.7, 994), ('', 20.0, 69)]), 8 à retirer 2 s
+   734 s neufs (-2, 2) 1 neufs (les plus hauts : [('', 21.6, 1128)]), 1 à retirer 1 s
+   734 s neufs (2, -1) 15 neufs (les plus hauts : [('Pavillon Saint-Denis', 19.1, 346), ('', 18.7, 212), ('', 18.6, 187), ('', 18.5, 220)]), 9 à retirer 2 s
+   735 s neufs (0, -1) 6 neufs (les plus hauts : [('', 20.2, 389), ('', 19.9, 428), ('', 17.8, 3267), ('', 15.0, 128)]), 5 à retirer 1 s
+   735 s neufs (-2, 1) 8 neufs (les plus hauts : [('Fiducial', 22.0, 698), ('', 21.4, 801), ('', 20.8, 556), ('', 20.7, 484)]), 8 à retirer 2 s
+   735 s neufs (-1, -1) 5 neufs (les plus hauts : [('', 3.9, 68), ('', 3.8, 75), ('', 3.8, 76), ('', 3.7, 55)]), 1 à retirer 1 s
+   737 s neufs (-2, 0) 4 neufs (les plus hauts : [('', 19.7, 991), ('Coeur Valmy', 15.2, 357), ('', 14.5, 175), ('', 7.8, 478)]), 4 à retirer 1 s
+   737 s neufs (0, -2) 4 neufs (les plus hauts : [('', 9.0, 140), ('', 4.6, 44), ('', 3.0, 34), ('', 2.9, 44)]), 1 à retirer 1 s
+   738 s neufs (-1, -2) 2 neufs (les plus hauts : [('Solutec', 19.0, 2848), ('', 5.3, 64)]), 6 à retirer 1 s
+   738 s neufs (-2, -1) 5 neufs (les plus hauts : [('', 24.5, 418), ('', 20.1, 349), ('', 18.8, 735), ('', 6.3, 138)]), 0 à retirer 1 s
+   739 s neufs (-2, -2) 13 neufs (les plus hauts : [('', 39.8, 897), ('', 26.0, 586), ('', 25.9, 371), ('', 25.8, 1915)]), 6 à retirer 2 s
+   741 s neufs (1, -2) 143 neufs (les plus hauts : [('', 33.9, 566), ('', 29.2, 706), ('', 29.1, 651), ('', 24.8, 424)]), 4 à retirer 7 s
+   742 s neufs (2, -2) 164 neufs (les plus hauts : [('', 27.7, 998), ('', 27.6, 818), ('', 26.9, 324), ('', 26.7, 1336)]), 0 à retirer 8 s
+   742 s neufs 25 sur 25
+   742 s fini
