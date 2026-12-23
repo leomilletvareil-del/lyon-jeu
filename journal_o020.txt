@@ -1,0 +1,65 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 23:19:59 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o020", "etape": "vox", "faire": "voix.prod:ouvrier"}
+3947 répliques restent, ce lot en prend 50
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-23 23:21:17.884502498 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 60
+h09_05_jo BON 3.719 {'prises': 3, 'duree': np.float64(3.91), 'per': 0.111, 'mos': 4.52, 'sim': 0.723, 'f0': 166.3, 's': 226.2} Mercredi 19h30. Où étiez-vous ?
+h09_06_zef BON 2.585 {'prises': 6, 'duree': np.float64(0.5), 'per': 0.0, 'mos': 2.74, 'sim': 0.315, 'f0': 205.0, 's': 88.6} 
+h09_07_mouton BON 3.636 {'prises': 6, 'duree': np.float64(2.33), 'per': 0.0, 'mos': 3.11, 'sim': 0.648, 'f0': 119.7, 's': 179.6} 
+h09_08_zef BON 3.754 {'prises': 3, 'duree': np.float64(2.22), 'per': 0.0, 'mos': 3.9, 'sim': 0.504, 'f0': 102.9, 's': 49.7} 
+h09_09_zef BON 4.307 {'prises': 3, 'duree': np.float64(2.22), 'per': 0.0, 'mos': 4.41, 'sim': 0.628, 'f0': 103.4, 's': 58.2} 
+h09_10_zef BON 4.009 {'prises': 3, 'duree': np.float64(0.65), 'per': 0.0, 'mos': 4.27, 'sim': 0.539, 'f0': 224.0, 's': 30.0} 
+h09_11_jo BON 3.791 {'prises': 3, 'duree': np.float64(1.48), 'per': 0.0, 'mos': 4.11, 'sim': 0.625, 'f0': 174.7, 's': 44.0} 
+h09_12_zef BON 3.778 {'prises': 3, 'duree': np.float64(0.93), 'per': 0.0, 'mos': 3.63, 'sim': 0.62, 'f0': 152.9, 's': 30.3} 
+h09_13_jo BON 4.323 {'prises': 3, 'duree': np.float64(2.35), 'per': 0.0, 'mos': 4.44, 'sim': 0.737, 'f0': 155.7, 's': 55.5} 
+h09_14_jo BON 3.64 {'prises': 3, 'duree': np.float64(2.44), 'per': 0.0, 'mos': 4.23, 'sim': 0.49, 'f0': 178.5, 's': 68.6} 
+h09_15_zef BON 3.836 {'prises': 3, 'duree': np.float64(2.34), 'per': 0.0, 'mos': 3.55, 'sim': 0.629, 'f0': 120.1, 's': 80.0} 
+h09_16_passante BON 4.367 {'prises': 3, 'duree': np.float64(2.67), 'per': 0.0, 'mos': 4.47, 'sim': 0.663, 'f0': 334.3, 's': 78.2} 
+h09_17_passant BON 3.329 {'prises': 3, 'duree': np.float64(2.82), 'per': 0.0, 'mos': 3.66, 'sim': 0.439, 'f0': 317.8, 's': 71.0} 
+h09_18_zef BON 4.31 {'prises': 3, 'duree': np.float64(1.45), 'per': 0.0, 'mos': 4.5, 'sim': 0.607, 'f0': 179.4, 's': 40.9} 
+h09_19_jo BON 3.401 {'prises': 3, 'duree': np.float64(0.61), 'per': 0.0, 'mos': 3.9, 'sim': 0.448, 'f0': 210.8, 's': 36.2} 
+h09_20_zef BON 3.58 {'prises': 3, 'duree': np.float64(3.07), 'per': 0.0, 'mos': 3.58, 'sim': 0.533, 'f0': 116.3, 's': 81.6} 
+h09_21_jo BON 3.047 {'prises': 3, 'duree': np.float64(1.56), 'per': 0.0, 'mos': 2.68, 'sim': 0.556, 'f0': 203.2, 's': 41.1} 
+h09_22_zef BON 4.098 {'prises': 3, 'duree': np.float64(2.34), 'per': 0.0, 'mos': 3.84, 'sim': 0.705, 'f0': 126.3, 's': 58.5} 
+h09_23_mouton BON 4.013 {'prises': 3, 'duree': np.float64(2.6), 'per': 0.0, 'mos': 3.78, 'sim': 0.652, 'f0': 123.3, 's': 63.6} 
+h09_24_jo BON 3.761 {'prises': 3, 'duree': np.float64(1.63), 'per': 0.0, 'mos': 4.01, 'sim': 0.575, 'f0': 153.7, 's': 55.3} 
+h09_25_zef BON 4.141 {'prises': 3, 'duree': np.float64(1.36), 'per': 0.0, 'mos': 4.31, 'sim': 0.605, 'f0': 169.8, 's': 37.1} 
+h09_26_jo BON 3.878 {'prises': 3, 'duree': np.float64(3.1), 'per': 0.0, 'mos': 4.02, 'sim': 0.705, 'f0': 176.8, 's': 85.1} 
+h09_27_zef BON 4.271 {'prises': 3, 'duree': np.float64(4.11), 'per': 0.0, 'mos': 4.34, 'sim': 0.629, 'f0': 138.3, 's': 121.7} 
+h09_28_mouton BON 3.812 {'prises': 3, 'duree': np.float64(2.37), 'per': 0.0, 'mos': 3.92, 'sim': 0.655, 'f0': 89.9, 's': 50.3} 
+h09_29_jo BON 3.245 {'prises': 3, 'duree': np.float64(1.2), 'per': 0.0, 'mos': 3.22, 'sim': 0.538, 'f0': 180.8, 's': 41.1} 
+h09_30_zef FAIBLE 2.819 {'prises': 6, 'duree': np.float64(0.51), 'per': 0.0, 'mos': 3.08, 'sim': 0.284, 'f0': 152.6, 's': 38.5} 
+h09_31_jo BON 3.876 {'prises': 3, 'duree': np.float64(4.1), 'per': 0.098, 'mos': 4.44, 'sim': 0.742, 'f0': 205.2, 's': 107.0} Anne Radar a flash un vélo, 70 km à l'heure.
+h09_32_zef BON 3.331 {'prises': 6, 'duree': np.float64(0.74), 'per': 0.0, 'mos': 3.18, 'sim': 0.601, 'f0': 114.5, 's': 55.4} 
+h09_33_jo BON 3.974 {'prises': 3, 'duree': np.float64(1.38), 'per': 0.0, 'mos': 4.21, 'sim': 0.656, 'f0': 166.0, 's': 39.6} 
+temps écoulé
+temps moteur {'langue': 611, 'dit': 1169, 'vae': 88} audio 64 s
+fini en 2077 s
+Wed Dec 23 23:55:08 UTC 2026
