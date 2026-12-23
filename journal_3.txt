@@ -1,0 +1,40 @@
+(4, 2) 285 façades à commerces, 1064 panoramas utiles, 1064 à recaler
+283 / 1064 138 s
+641 / 1064 314 s
+940 / 1064 447 s
+1064 / 1064 512 s
+1064 panoramas, 57 du relevé de la Métropole ; 669 recalés à moins de 11 cm ; 389 douteux ; {'pas assez de murs connus autour': 1, 'position au milieu des immeubles': 5} 512 s
+  poses 512 s
+  liaisons : 2171 paires, 49876 points ; 0 panoramas repris d’après leurs voisins 75 s
+  liaisons : 2139 paires, 49180 points ; 561 panoramas repris d’après leurs voisins 144 s
+  glissement le long de la rue, séquence 0 : [3.5, 3.75, 3.75, 4.0, 4.0, 4.0, -2.0, -2.0, -2.0, -1.75, -1.75, -1.75] gain 0.399
+  glissement le long de la rue, séquence 1 : [0.5, 0.5, 0.5, 0.5, 0.5, 0.25, 3.0, 3.25, 3.25, 3.25, 3.5, 2.75, 2.75, 7.0, 7.0, 7.0] gain 0.228
+  glissement le long de la rue, séquence 2 : [1.75, 1.75, 1.5, 0.25, 0.5, 0.25, 1.25, 0.75, 0.0, -0.25, -0.75, 0.25, 0.0, -0.5] gain 0.113
+  glissement le long de la rue, séquence 3 : [0.0, 0.25, 1.0, 0.75, 0.75, 0.75, 0.75, 0.75, -0.75, -0.75, 0.75, 0.75, 0.75] gain 0.123
+  glissement le long de la rue, séquence 4 : [4.0, 2.5, 2.5, 2.5, 2.5, 2.5] gain 0.121
+  glissement le long de la rue, séquence 5 : [0.5, 0.25, 0.25, 0.25, 0.5, 0.5, -2.0, -2.0, -2.0, -1.75, -1.75, -1.75, -1.75, -1.5, -1.25, -1.25, -1.25, -1.25, -1.25] gain 0.207
+  glissement le long de la rue, séquence 6 : [3.5, 3.75, 3.5, 3.5, 3.5, 3.5] gain 0.21
+  glissement le long de la rue, séquence 7 : [-1.0, -1.0, -1.0, -1.0, -0.75, -0.5, -0.25, -0.25, 0.0, 0.0, 0.5, 0.5] gain 0.184
+  glissement le long de la rue, séquence 8 : [-4.25, -4.0] gain 0.46
+  glissement le long de la rue, séquence 9 : [0.5, 0.5, 0.5, 0.0, 0.25, 0.25, 0.0, 0.0, 0.0, -0.5, 0.0, -0.25, -0.25, -0.25, -0.75, -1.0, -1.75] gain 0.072
+  glissement le long de la rue, séquence 10 : [-0.25, -0.25, 0.0, -0.25, -0.75, -0.25, -0.75, -1.0, -1.25, 0.0, -0.25, 0.5, 0.75, 1.0] gain 0.113
+  glissement le long de la rue, séquence 11 : [1.25, 0.75, -0.25, 1.75, 3.75, 0.0, 0.25, -1.75, -2.0, -3.25, -0.25, 0.5, 0.0] gain 0.121
+  glissement le long de la rue, séquence 12 : [-0.5, -0.5, -0.25, 0.25, 0.0, -0.25, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.75, -1.0, -1.0, -0.75, -0.75, -0.75, -0.75, -0.75, -0.75] gain 0.14
+  glissement le long de la rue, séquence 13 : [-0.75, -0.75, -0.75, -0.75, -1.5, -1.5, -1.5, -1.5, -1.0, -1.0, -0.75, -0.75, -0.75, -1.0] gain 0.09
+  glissement le long de la rue, séquence 14 : [-0.75, -0.75, 0.0, 0.25, 0.75, -0.5, -0.5, -0.5, -0.5, 0.0, 0.25, 1.0] gain 0.181
+  glissement le long de la rue, séquence 15 : [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0] gain 0.228
+  glissement le long de la rue, séquence 16 : [2.25, 2.5, 2.5, 2.5, 3.0, 3.25, 3.0, 3.0, 3.0, -1.5, -1.25, -1.25, -1.25, -1.5] gain 0.158
+  glissement le long de la rue, séquence 17 : [-2.25, -2.75, -2.0, -1.0, 0.0, 0.0, -1.25, -1.0, -0.25, 0.0, -0.5, -0.25, -1.0, -0.75, -4.0] gain 0.208
+  glissement le long de la rue, séquence 18 : [2.0, 2.0] gain 0.092
+  glissement le long de la rue, séquence 19 : [-0.5, -0.5, -0.5, -0.75, -1.0, -1.0, -1.0, -1.0, -0.75, -0.75, -0.5, -0.5, -0.5, -0.5, -0.5, -0.25, -0.5] gain 0.179
+  glissement le long de la rue, séquence 20 : [-1.25, 0.0, 0.25, 0.25] gain 0.214
+  glissement le long de la rue, séquence 21 : [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.25, -0.25, -0.25, -0.5, -1.0, -1.0, -1.0, -0.75, -0.25, 0.25, 0.5] gain 0.137
+  glissement le long de la rue, séquence 22 : [0.5, 0.0, -1.75, -2.0, -1.75, -2.0, -1.25, -1.25, -1.75, -0.25, 0.0, 0.75, 1.25, 1.25, 2.25, 2.75] gain 0.132
+  glissement le long de la rue, séquence 23 : [3.5, 3.75, -2.5, -2.5, -2.25, -2.25, -2.5, -2.0, -2.0, -2.0, -1.75, 2.0, 1.5, 1.5, 1.5] gain 0.126
+  glissement le long de la rue, séquence 25 : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.25, 0.0, -0.25, -0.25, -1.25, -1.25, -1.0, -1.0, -1.25, -1.5, -1.5, -1.25, -1.25, -1.25] gain 0.159
+  glissement le long de la rue, séquence 26 : [-2.5, -2.5, -2.75, -2.75, -3.0, 1.25, 1.25, 1.0, 0.0, -0.25, -0.5, -0.5] gain 0.18
+  glissement le long de la rue, séquence 27 : [0.75, 1.0] gain 0.254
+  glissement le long de la rue, séquence 28 : [0.75, 0.75, 0.75, 0.75, 0.75, 0.25, 0.0, -0.5, -0.75, -0.75, -0.5, -0.25, 0.0, 0.0, 0.0, 0.25, 0.5, 0.5, 0.5] gain 0.178
+  glissement le long de la rue, séquence 29 : [-2.75, -0.25, -0.75, 0.75, 1.75, -0.75, -0.75, -0.5, 0.0, -3.0, -2.25, -2.75, -3.0, 0.0, 0.0] gain 0.147
+  glissement le long de la rue, séquence 30 : [1.25, 1.25, 0.75, 0.75, 0.75, 2.5, 2.5, 2.75, 2.75, 2.75, 2.5, 2.5, 2.5] gain 0.36
+   203 s
