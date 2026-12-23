@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_lot.py", line 18, in <module>
+    if __name__ == '__main__': lot(int(sys.argv[1]))
+                               ~~~^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_lot.py", line 10, in lot
+    for s in L['secteurs']:
+             ^
+NameError: name 'L' is not defined
