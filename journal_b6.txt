@@ -1,0 +1,40 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:35:50 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=bruits
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'transformers<5'
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "b6", "etape": "bruits", "faire": "bruits.ferme:trie", "minutes": 36, "sons": ["amb_quai", "amb_pluie_toit", "amb_eglise", "alarme_banque", "pas_bois", "porte_metal", "cles", "papier", "verse", "tissu", "moteur_diesel", "skate", "metro_portes", "moineaux", "effort_homme", "coup_feu_fusil", "vinyle"]}
+amb_quai 43 écoutés ; 0.457 060516 lake biwa.mp3 (pflanigan, CC0, 23.43 s) | 0.415 130723_Brela_HarborJump_R_4824.wav (blaukreuz, CC0, 24.06 s) | 0.412 Water Waves (alegemaate, CC0, 21.56 s) | 0.41 120307_ManhattanWide01.wav (blaukreuz, CC0, 27.32 s)
+amb_pluie_toit 43 écoutés ; 0.591 weather_rain_med_car_roof_window_inter (soundscalpel.com, CC-BY 3.0, 11.9 s) | 0.562 Rain.wav (glitterglass, CC0, 25.36 s) | 0.551 Rain from Inside a Car (blewis20, CC0, 15.83 s) | 0.512 January rain on a roof.aif (mmorgaine, CC0, 24.78 s)
+amb_eglise 37 écoutés ; 0.371 Crowd on Stairs.wav (quattrostagii, CC0, 27.0 s) | 0.279 Campanes església_melodia1.wav (AAEPGranollers, CC0, 22.52 s) | 0.255 church_bell.wav (suonidigenova, CC0, 16.31 s) | 0.246 cathedral_bells.wav (helenacm, CC0, 13.76 s)
+alarme_banque 44 écoutés ; 0.556 Bell better mic  off axis2.wav (jameswrowles, CC0, 11.3 s) | 0.458 firealarm.wav (consto, CC-BY 3.0, 14.59 s) | 0.428 bell_school_ringing.wav (vtkproductions.com, CC-BY 3.0, 7.08 s) | 0.423 rr_cross5.wav (roscoetoon, CC-BY 3.0, 2.82 s)
+pas_bois 43 écoutés ; 0.38 Footsteps2.wav (singingmonk02, CC0, 8.0 s) | 0.371 Footsteps on Wooden Floor.aif (ftpalad, CC0, 5.81 s) | 0.368 Indoor Footsteps.wav (dkiller2204, CC0, 3.82 s) | 0.364 walking_footsteps_tennis_shoes_tile_fl (daboy291, CC0, 10.84 s)
+porte_metal 44 écoutés ; 0.495 big-gate-close.wav (newagesoup, CC-BY 3.0, 4.5 s) | 0.435 massive wooden door shut.aif (Tomlija, CC-BY 3.0, 2.53 s) | 0.416 Door Smash 2 (qubodup, CC-BY 3.0, 5.5 s) | 0.412 Reverberant Door Slamming (FairhavenCollection, CC0, 8.78 s)
+cles 45 écoutés ; 0.51 Car Keys Rattling (ertoeihf, CC0, 8.26 s) | 0.495 carkeys.wav (fennelliott, CC0, 21.0 s) | 0.483 Keys Jangle (Close) (dslrguide, CC0, 7.0 s) | 0.48 Rattling Keys (alegemaate, CC0, 3.27 s)
+papier 44 écoutés ; 0.465 Paper, crumple, rip, unwrap gift.mp3 (JohnsonBrandEditing, CC0, 20.35 s) | 0.445 Paper tearing & crumpling.mp3 (Caitlin_100, CC0, 18.91 s) | 0.433 paper_crumpling.wav (vibe_crc, CC0, 5.13 s) | 0.419 crumpling paper.wav (13GPanska_Langerova_Lucie, CC0, 5.32 s)
+verse 45 écoutés ; 0.545 Puoring water intoa a glass.wav (PlayPauseAndRewind, CC0, 6.76 s) | 0.532 Drinking_Water.wav (georgisound, CC0, 13.21 s) | 0.521 pouring with two drips at the end (Mafon2, CC0, 4.86 s) | 0.515 Water pour into glass_far.wav (theneedle.tv, CC0, 13.37 s)
+tissu 45 écoutés ; 0.461 clothes into rucksack and zip up 001.W (uwesoundboiz, CC0, 11.45 s) | 0.444 clothes into rucksack and zip up 002.W (uwesoundboiz, CC0, 12.65 s) | 0.327 8.wav (adcbicycle, CC0, 2.95 s) | 0.321 Zip Zipper Fastener (templeofhades, CC0, 29.09 s)
+moteur_diesel 41 écoutés ; 0.503 Fire Truck - Idle (Filmscore, CC0, 20.22 s) | 0.477 engine3_idle_loop.wav (ReadeOnly, CC0, 3.84 s) | 0.472 bus_engine_running_outside.wav (13FPanska_Sychra_Petr, CC0, 9.28 s) | 0.47 bus_engine_running_inside.wav (13FPanska_Sychra_Petr, CC0, 18.17 s)
+skate 29 écoutés ; 0.533 skateboard_ride.wav (PHetish, CC0, 27.26 s) | 0.463 Skateboard rolling down concrete ramp. (Bruno_Garcez, CC0, 22.13 s) | 0.459 Skateboard.wav (lostphosphene, CC-BY 3.0, 10.64 s) | 0.443 skate board screech.wav (pawsound, CC0, 12.93 s)
+metro_portes 45 écoutés ; 0.57 subwayclosingdoors.wav (schafferdavid, CC-BY 3.0, 5.0 s) | 0.557 metro_open_doors.wav (Flylab, CC0, 3.2 s) | 0.545 subwaystoping.wav (schafferdavid, CC-BY 3.0, 20.18 s) | 0.536 London Underground: closing doors re-o (peridactyloptrix, CC0, 18.33 s)
+moineaux 34 écoutés ; 0.444 birds swarm in bush.wav (Douglas711, CC0, 29.26 s) | 0.397 birds_early_morning_5.flac (Zabuhailo, CC-BY 3.0, 17.17 s) | 0.378 pticice u dvoristu zgrade.wav (Tomlija, CC-BY 3.0, 23.21 s) | 0.348 Birds chirping (cafity, CC0, 2.84 s)
+effort_homme 45 écoutés ; 0.456 Male grunt.MP3 (SoundsForHim, CC0, 2.32 s) | 0.453 Male grunts and groans (pfranzen, CC-BY 3.0, 4.37 s) | 0.421 Male Grunts (Kodack, CC0, 7.95 s) | 0.418 Warcry Yarghh! - British Male (theuncertainman, CC-BY 3.0, 3.7 s)
+coup_feu_fusil 43 écoutés ; 0.461 Very distant shot.wav (moosegravy, CC0, 4.16 s) | 0.439 Ruger rifle silenced.wav (moosegravy, CC0, 0.64 s) | 0.43 Gunshot.wav (straget, CC0, 2.84 s) | 0.421 gunshot 1.wav (Jakesapp23, CC0, 2.73 s)
+vinyle 35 écoutés ; 0.584 Vinyl Lead-In Groove 01.flac (Groschi, CC0, 10.47 s) | 0.571 Vinyl Lead-In Groove 02.flac (Groschi, CC0, 9.0 s) | 0.552 snapcrackle.wav (dayvonjersen, CC0, 8.32 s) | 0.534 VINYL LOOP 80 BPM (madamelabaronne, CC0, 24.0 s)
+fini en 266 s
+Wed Dec 23 21:40:55 UTC 2026
