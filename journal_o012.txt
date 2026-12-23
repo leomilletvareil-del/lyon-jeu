@@ -1,0 +1,75 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 22:53:19 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/mapper/cow-root  145G   56G   90G  39% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o012", "etape": "vox", "faire": "voix.prod:ouvrier"}
+4214 répliques restent, ce lot en prend 41
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 54
+h05_25_basile BON 4.316 {'prises': 3, 'duree': np.float64(6.69), 'per': 0.0, 'mos': 4.18, 'sim': 0.701, 'f0': 142.2, 's': 111.5} 
+h05_26_passante BON 2.985 {'prises': 3, 'duree': np.float64(1.12), 'per': 0.0, 'mos': 2.77, 'sim': 0.437, 'f0': 219.5, 's': 22.3} 
+h05_27_zef BON 3.996 {'prises': 3, 'duree': np.float64(1.77), 'per': 0.0, 'mos': 4.12, 'sim': 0.559, 'f0': 184.0, 's': 31.2} 
+h05_28_passante BON 3.336 {'prises': 3, 'duree': np.float64(0.4), 'per': 0.0, 'mos': 3.74, 'sim': 0.423, 'f0': 226.6, 's': 22.0} 
+h05_29_zef BON 3.099 {'prises': 3, 'duree': np.float64(0.74), 'per': 0.0, 'mos': 2.95, 'sim': 0.444, 'f0': 153.6, 's': 15.3} 
+h05_30_passante BON 3.863 {'prises': 3, 'duree': np.float64(1.53), 'per': 0.0, 'mos': 4.15, 'sim': 0.491, 'f0': 265.7, 's': 28.2} 
+h05_31_basile BON 3.792 {'prises': 3, 'duree': np.float64(2.58), 'per': 0.0, 'mos': 3.45, 'sim': 0.711, 'f0': 135.0, 's': 33.1} 
+h05_32_ferlay BON 4.192 {'prises': 3, 'duree': np.float64(3.52), 'per': 0.064, 'mos': 4.43, 'sim': 0.745, 'f0': 245.5, 's': 48.7} Mon fauteuil, faut le descendre chez ma sœur, place Satonnais. Elle reçoit à 6h.
+h05_33_zef BON 3.319 {'prises': 3, 'duree': np.float64(0.47), 'per': 0.0, 'mos': 3.44, 'sim': 0.496, 'f0': 310.5, 's': 11.6} 
+h05_34_ferlay BON 4.017 {'prises': 3, 'duree': np.float64(1.86), 'per': 0.045, 'mos': 4.27, 'sim': 0.654, 'f0': 307.9, 's': 27.8} 
+h05_35_zef FAIBLE 1.298 {'prises': 6, 'duree': np.float64(0.78), 'per': 0.25, 'mos': 2.91, 'sim': 0.317, 'f0': 198.4, 's': 33.3} Didans
+h05_36_ferlay BON 4.228 {'prises': 3, 'duree': np.float64(2.24), 'per': 0.036, 'mos': 4.16, 'sim': 0.762, 'f0': 227.7, 's': 28.6} 
+h05_37_zef BON 3.483 {'prises': 3, 'duree': np.float64(1.51), 'per': 0.0, 'mos': 4.27, 'sim': 0.318, 'f0': 146.5, 's': 28.2} 
+h05_38_zef BON 3.317 {'prises': 6, 'duree': np.float64(2.92), 'per': 0.091, 'mos': 3.67, 'sim': 0.611, 'f0': 123.5, 's': 98.5} Idort ! Il dort vraiment ? Comment il fait ?
+h05_39_zef BON 4.017 {'prises': 6, 'duree': np.float64(1.95), 'per': 0.0, 'mos': 4.29, 'sim': 0.526, 'f0': 204.8, 's': 58.9} 
+h05_40_passante BON 3.872 {'prises': 3, 'duree': np.float64(0.97), 'per': 0.0, 'mos': 4.21, 'sim': 0.48, 'f0': 273.9, 's': 21.9} 
+h05_41_zef FAIBLE 2.357 {'prises': 6, 'duree': np.float64(0.34), 'per': 0.0, 'mos': 2.68, 'sim': 0.247, 'f0': 102.2, 's': 28.6} 
+h05_42_passante BON 3.739 {'prises': 3, 'duree': np.float64(2.21), 'per': 0.0, 'mos': 3.35, 'sim': 0.678, 'f0': 188.4, 's': 26.9} 
+h05_43_zef BON 3.911 {'prises': 3, 'duree': np.float64(2.02), 'per': 0.056, 'mos': 4.28, 'sim': 0.633, 'f0': 173.9, 's': 32.2} Monsieur Fairley, il dort toujours.
+h05_44_bebert BON 3.964 {'prises': 3, 'duree': np.float64(3.8), 'per': 0.0, 'mos': 3.61, 'sim': 0.672, 'f0': 235.3, 's': 46.8} 
+h05_45_zef BON 3.862 {'prises': 3, 'duree': np.float64(1.77), 'per': 0.0, 'mos': 3.96, 'sim': 0.538, 'f0': 153.7, 's': 29.9} 
+h05_46_bebert BON 3.585 {'prises': 3, 'duree': np.float64(1.91), 'per': 0.029, 'mos': 2.85, 'sim': 0.778, 'f0': 177.5, 's': 31.2} 
+h05_47_passant BON 3.576 {'prises': 3, 'duree': np.float64(2.13), 'per': 0.0, 'mos': 3.1, 'sim': 0.623, 'f0': 107.7, 's': 32.9} 
+h05_48_zef BON 4.071 {'prises': 3, 'duree': np.float64(0.87), 'per': 0.0, 'mos': 4.41, 'sim': 0.528, 'f0': 197.3, 's': 18.8} 
+h05_49_passant BON 4.368 {'prises': 3, 'duree': np.float64(4.65), 'per': 0.0, 'mos': 4.38, 'sim': 0.663, 'f0': 84.9, 's': 68.2} 
+h05_50_passant BON 4.03 {'prises': 3, 'duree': np.float64(3.88), 'per': 0.031, 'mos': 4.31, 'sim': 0.728, 'f0': 79.5, 's': 42.9} 
+h05_51_bebert FAIBLE 2.573 {'prises': 6, 'duree': np.float64(1.14), 'per': 0.0, 'mos': 3.05, 'sim': 0.232, 'f0': 389.7, 's': 45.9} 
+h05_52_zef BON 4.039 {'prises': 3, 'duree': np.float64(2.65), 'per': 0.0, 'mos': 4.03, 'sim': 0.601, 'f0': 202.1, 's': 42.8} 
+h05_53_bebert BON 3.153 {'prises': 3, 'duree': np.float64(1.09), 'per': 0.0, 'mos': 2.84, 'sim': 0.496, 'f0': 134.0, 's': 48.0} 
+h05_54_ludivine BON 4.413 {'prises': 3, 'duree': np.float64(4.38), 'per': 0.019, 'mos': 4.21, 'sim': 0.778, 'f0': 291.1, 's': 52.4} 
+h05_55_ludivine BON 4.45 {'prises': 3, 'duree': np.float64(2.85), 'per': 0.0, 'mos': 4.51, 'sim': 0.752, 'f0': 208.1, 's': 36.4} 
+h05_56_zef BON 3.763 {'prises': 3, 'duree': np.float64(1.2), 'per': 0.0, 'mos': 3.56, 'sim': 0.593, 'f0': 177.0, 's': 18.2} 
+h05_57_ludivine BON 3.577 {'prises': 3, 'duree': np.float64(1.02), 'per': 0.0, 'mos': 3.27, 'sim': 0.581, 'f0': 221.7, 's': 17.6} 
+h05_58_passant BON 4.378 {'prises': 3, 'duree': np.float64(4.28), 'per': 0.0, 'mos': 3.85, 'sim': 0.829, 'f0': 110.3, 's': 50.0} 
+h05_59_zef BON 4.031 {'prises': 3, 'duree': np.float64(1.06), 'per': 0.0, 'mos': 4.49, 'sim': 0.587, 'f0': 176.8, 's': 17.6} 
+h05_60_passant BON 3.401 {'prises': 3, 'duree': np.float64(1.1), 'per': 0.0, 'mos': 2.77, 'sim': 0.633, 'f0': 95.7, 's': 15.9} 
+h05_61_zef BON 3.37 {'prises': 3, 'duree': np.float64(1.74), 'per': 0.0, 'mos': 3.44, 'sim': 0.508, 'f0': 132.0, 's': 26.7} 
+h05_62_passant BON 3.47 {'prises': 3, 'duree': np.float64(1.78), 'per': 0.0, 'mos': 2.68, 'sim': 0.68, 'f0': 93.3, 's': 25.5} 
+h05_63_zef BON 3.651 {'prises': 3, 'duree': np.float64(2.9), 'per': 0.071, 'mos': 4.18, 'sim': 0.581, 'f0': 187.0, 's': 49.6} S'tupaïse pas, ils votent. Et quand ils votent, ça dure.
+h05_64_zef BON 4.12 {'prises': 3, 'duree': np.float64(3.28), 'per': 0.053, 'mos': 4.48, 'sim': 0.677, 'f0': 109.5, 's': 44.1} Ils viendront tous, ils apporteront à manger. Ils chanteront.
+h05_65_passant BON 4.208 {'prises': 3, 'duree': np.float64(1.52), 'per': 0.0, 'mos': 3.67, 'sim': 0.768, 'f0': 81.9, 's': 22.3} 
+temps moteur {'langue': 367, 'dit': 881, 'vae': 82} audio 92 s
+fini en 1549 s
+Wed Dec 23 23:19:44 UTC 2026
