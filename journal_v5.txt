@@ -1,0 +1,61 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:37:18 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/mapper/cow-root  145G   56G   90G  39% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "v5", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 3, "minutes": 38, "voix": ["edmond", "grandclement", "grenaille", "come", "philomene", "anselme", "passant.6", "passante.7", "mariniere.0", "portegant.1"]}
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+edmond~vox50 4.444 {'duree': np.float64(8.7), 'per': 0.0, 'mos': 4.22, 'f0': 121.7, 'f0_etendue': 10.5, 'voise': 0.52, 'trou': 0.63} Madame eut préféré que vous vinciez hier. Je me suis permis de garder votre parapluie. Il 
+edmond~vox51 3.356 {'duree': np.float64(6.92), 'per': 0.011, 'mos': 4.27, 'f0': 152.8, 'f0_etendue': 5.4, 'voise': 0.68, 'trou': 0.02} Madame mut préféré que vous vinciez hier, je me suis permis de garder votre parapluie. Il 
+edmond~vox52 4.421 {'duree': np.float64(8.12), 'per': 0.0, 'mos': 4.62, 'f0': 136.0, 'f0_etendue': 12.4, 'voise': 0.56, 'trou': 0.8} Madame eût préféré que vous vinciez hier. Je me suis permis de garder votre parapluie. Il 
+grandclement~vox50 4.946 {'duree': np.float64(9.04), 'per': 0.0, 'mos': 4.49, 'f0': 183.3, 'f0_etendue': 7.6, 'voise': 0.5, 'trou': 0.78} Je vous lis l'acte, je vous prierai de ne pas m'interrompre, car il est long, et de ne pas
+grandclement~vox51 4.912 {'duree': np.float64(8.17), 'per': 0.0, 'mos': 4.51, 'f0': 183.9, 'f0_etendue': 6.7, 'voise': 0.51, 'trou': 0.65} Je vous lis l'acte, je vous prierai de ne pas m'interrompre, car il est long, et de ne pas
+grandclement~vox52 4.938 {'duree': np.float64(10.62), 'per': 0.0, 'mos': 4.54, 'f0': 220.9, 'f0_etendue': 12.4, 'voise': 0.45, 'trou': 1.11} Je vous lis l'acte. Je vous prierai de ne pas m'interrompre, car il est long, et de ne pas
+grenaille~vox50 3.429 {'duree': np.float64(6.16), 'per': 0.011, 'mos': 3.91, 'f0': 271.7, 'f0_etendue': 11.7, 'voise': 0.72, 'trou': 0.26} Alors ça mon petit c'est du sérieux, c'est de la quincaillerie comme on n'en fait plus. Tu
+grenaille~vox51 4.403 {'duree': np.float64(8.22), 'per': 0.011, 'mos': 4.14, 'f0': 198.5, 'f0_etendue': 5.3, 'voise': 0.63, 'trou': 0.06} Also that my petites are du serious. It's de la quincaillerie come on n'est plus. Tu le gr
+grenaille~vox52 4.799 {'duree': np.float64(6.35), 'per': 0.011, 'mos': 4.44, 'f0': 202.8, 'f0_etendue': 7.7, 'voise': 0.66, 'trou': 0.11} Alors ça, mon petit, c'est du sérieux. C'est de la quincaillerie comme on n'en fait plus. 
+come~vox50 3.526 {'duree': np.float64(8.31), 'per': 0.011, 'mos': 4.42, 'f0': 218.1, 'f0_etendue': 7.7, 'voise': 0.67, 'trou': 0.62} Did you be too. I don't think I'm not, I'll be at one. We have a family here, and in a fam
+come~vox51 2.937 {'duree': np.float64(7.05), 'per': 0.0, 'mos': 3.94, 'f0': 232.4, 'f0_etendue': 10.2, 'voise': 0.72, 'trou': 0.06} Déjà, merci d'être toi. Vraiment, je le dis pas à tout le monde, je le dis à toi, on est u
+come~vox52 3.471 {'duree': np.float64(10.0), 'per': 0.0, 'mos': 4.44, 'f0': 219.4, 'f0_etendue': 5.9, 'voise': 0.71, 'trou': 0.56} Déjà, merci d'être toi. Vraiment, je le dis pas à tout le monde, je le dis à toi, on est u
+philomene~vox50 3.044 {'duree': np.float64(6.15), 'per': 0.111, 'mos': 3.66, 'f0': 305.2, 'f0_etendue': 11.9, 'voise': 0.67, 'trou': 0.25} Attention coup de cœur, c'est petit mais c'est lumineux, y'a pas de fenêtre, mais on sent 
+philomene~vox51 2.81 {'duree': np.float64(7.58), 'per': 0.056, 'mos': 3.08, 'f0': 296.0, 'f0_etendue': 6.0, 'voise': 0.61, 'trou': 0.17} Alors là, attention au coup de cœur ! C'est petit, mais c'est lumineux ! Y'a pas de fenêtr
+philomene~vox52 3.902 {'duree': np.float64(6.32), 'per': 0.011, 'mos': 3.53, 'f0': 246.6, 'f0_etendue': 10.5, 'voise': 0.72, 'trou': 0.07} Alors là, attention au coup de cœur, c'est petit mais c'est lumineux, il n'y a pas de fenê
+anselme~vox50 3.35 {'duree': np.float64(12.82), 'per': 0.0, 'mos': 2.81, 'f0': 88.1, 'f0_etendue': 28.3, 'voise': 0.2, 'trou': 0.11} Il est tard, ou il est tôt. La ville est en bas, elle respire. Je vais laisser passer une 
+anselme~vox51 3.305 {'duree': np.float64(11.02), 'per': 0.0, 'mos': 3.56, 'f0': 115.8, 'f0_etendue': 3.8, 'voise': 0.36, 'trou': 0.01} Il est tard, ou il est tôt, la ville est en bas, elle respire, je vais laisser passer une 
+anselme~vox52 4.442 {'duree': np.float64(9.46), 'per': 0.0, 'mos': 3.92, 'f0': 97.5, 'f0_etendue': 8.7, 'voise': 0.51, 'trou': 0.13} Il est tard, ou il est tôt. La ville est en bas, elle respire. Je vais laisser passer une 
+passant.6~vox50 4.463 {'duree': np.float64(5.81), 'per': 0.0, 'mos': 3.97, 'f0': 111.5, 'f0_etendue': 10.2, 'voise': 0.69, 'trou': 0.06} Le règlement est affiché à l'entrée, monsieur, il est affiché en grand, je l'ai affiché mo
+passant.6~vox51 4.621 {'duree': np.float64(6.0), 'per': 0.0, 'mos': 4.21, 'f0': 143.0, 'f0_etendue': 8.5, 'voise': 0.59, 'trou': 0.48} Le règlement est affiché à l'entrée, monsieur. Il est affiché en grand. Je l'ai affiché mo
+passant.6~vox52 4.027 {'duree': np.float64(9.28), 'per': 0.0, 'mos': 3.83, 'f0': 153.2, 'f0_etendue': 21.2, 'voise': 0.56, 'trou': 0.09} Le règlement est affiché à l'entrée, monsieur. Il est affiché en grand. Je l'ai affiché mo
+passante.7~vox50 4.426 {'duree': np.float64(6.04), 'per': 0.066, 'mos': 4.33, 'f0': 199.8, 'f0_etendue': 7.1, 'voise': 0.61, 'trou': 0.48} Assieds-vous, à une minute. Voilà, vous êtes tout pâle, vous avez mangé ce midi, un café c
+passante.7~vox51 4.878 {'duree': np.float64(9.89), 'per': 0.026, 'mos': 4.57, 'f0': 194.8, 'f0_etendue': 7.3, 'voise': 0.42, 'trou': 0.78} Assyez-vous, une minute. Voilà. Vous êtes tout pâle. Vous avez mangé ce midi? Un café, ce 
+passante.7~vox52 4.578 {'duree': np.float64(6.27), 'per': 0.026, 'mos': 4.25, 'f0': 219.7, 'f0_etendue': 11.0, 'voise': 0.56, 'trou': 0.41} Asseyez-vous a minute. We have managed the middle. A cafe, this is not many. Respirez, you
+mariniere.0~vox50 3.024 {'duree': np.float64(5.32), 'per': 0.016, 'mos': 4.11, 'f0': 300.9, 'f0_etendue': 7.6, 'voise': 0.7, 'trou': 0.12} Je suis née sur l'eau, moi, monsieur. La terre ferme, ça me donne le mal de mer. Alors des
+mariniere.0~vox51 4.154 {'duree': np.float64(5.2), 'per': 0.0, 'mos': 4.49, 'f0': 258.0, 'f0_etendue': 10.8, 'voise': 0.59, 'trou': 0.44} Je suis née sur l'eau, moi, monsieur. La terre ferme, ça me donne le mal de mer. Alors des
+mariniere.0~vox52 3.467 {'duree': np.float64(5.37), 'per': 0.0, 'mos': 4.48, 'f0': 308.2, 'f0_etendue': 9.1, 'voise': 0.67, 'trou': 0.11} Je suis née sur l'eau, moi, monsieur. La terre ferme, ça me donne le mal de mer. Alors des
+portegant.1~vox50 3.822 {'duree': np.float64(4.74), 'per': 0.0, 'mos': 3.39, 'f0': 118.3, 'f0_etendue': 9.4, 'voise': 0.72, 'trou': 0.27} Je vous prie de bien vouloir lâcher ce chandelier, il est du dix-huitième et vous ne l'ête
+portegant.1~vox51 4.175 {'duree': np.float64(6.52), 'per': 0.0, 'mos': 3.95, 'f0': 124.9, 'f0_etendue': 13.0, 'voise': 0.62, 'trou': 0.76} Je vous prie de bien vouloir lâcher ce chandelier. Il est du dix-huitième, et vous ne l'êt
+portegant.1~vox52 4.018 {'duree': np.float64(5.8), 'per': 0.0, 'mos': 3.52, 'f0': 112.3, 'f0_etendue': 8.9, 'voise': 0.39, 'trou': 0.96} Je vous prie de bien vouloir lâcher ce chandelier, il est du dix-huitième, et vous ne l'êt
+fini en 1038 s
+Wed Dec 23 21:55:20 UTC 2026
