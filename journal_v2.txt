@@ -1,0 +1,65 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 21:20:42 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "v2", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 3, "minutes": 38, "voix": ["zef", "solene", "jo", "ines", "crepi", "jeando", "passant.3", "passante.4", "marinier.0", "collaborateur.1", "auditrice.0"]}
+[0;93m2026-12-23 21:31:07.511140036 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+zef~vox50 4.38 {'duree': np.float64(7.0), 'per': 0.0, 'mos': 3.88, 'f0': 119.6, 'f0_etendue': 9.8, 'voise': 0.51, 'trou': 0.04} Bon, je t'explique, j'ai une camionnette qui tire à gauche, un pneu crevé, et ma mère qui 
+zef~vox51 4.422 {'duree': np.float64(8.77), 'per': 0.0, 'mos': 4.14, 'f0': 126.7, 'f0_etendue': 6.4, 'voise': 0.53, 'trou': 1.07} Bon je t'explique. J'ai une camionnette qui tire à gauche, un pneu crevé, et ma mère qui m
+zef~vox52 4.352 {'duree': np.float64(7.42), 'per': 0.01, 'mos': 3.97, 'f0': 106.9, 'f0_etendue': 7.2, 'voise': 0.52, 'trou': 0.0} Bon je t'explique. J'ai une camionnette qui tire à gauche, un pneu crevé, et ma mère qui m
+solene~vox50 5.116 {'duree': np.float64(8.77), 'per': 0.0, 'mos': 4.63, 'f0': 197.4, 'f0_etendue': 8.1, 'voise': 0.54, 'trou': 0.22} Je mets la question au vote, ceux qui sont pour lèvent la main, ceux qui sont contre expli
+solene~vox51 5.108 {'duree': np.float64(8.43), 'per': 0.0, 'mos': 4.58, 'f0': 187.8, 'f0_etendue': 8.8, 'voise': 0.48, 'trou': 0.56} Je mets la question au vote. Ceux qui sont pour lèvent la main. Ceux qui sont contre expli
+solene~vox52 4.97 {'duree': np.float64(8.97), 'per': 0.0, 'mos': 4.55, 'f0': 191.8, 'f0_etendue': 7.0, 'voise': 0.49, 'trou': 0.64} Je mets la question au vote. Ceux qui sont pour lèvent la main. Ceux qui sont contre expli
+jo~vox50 4.864 {'duree': np.float64(8.34), 'per': 0.0, 'mos': 4.57, 'f0': 153.2, 'f0_etendue': 4.9, 'voise': 0.46, 'trou': 0.53} Prenez votre time, je ne suis pas pressée. You will me racontact your soirée one, and this
+jo~vox51 3.677 {'duree': np.float64(6.6), 'per': 0.0, 'mos': 3.58, 'f0': 194.5, 'f0_etendue': 4.8, 'voise': 0.71, 'trou': 0.13} Prenez votre temps, je ne suis pas pressée. Vous allez me raconter votre soirée une deuxiè
+jo~vox52 4.028 {'duree': np.float64(10.93), 'per': 0.0, 'mos': 4.16, 'f0': 182.2, 'f0_etendue': 3.3, 'voise': 0.39, 'trou': 1.45} Prenez votre temps. Je ne suis pas pressée. Vous allez me raconter votre soirée une deuxiè
+ines~vox50 3.592 {'duree': np.float64(8.06), 'per': 0.012, 'mos': 3.31, 'f0': 198.1, 'f0_etendue': 5.7, 'voise': 0.54, 'trou': 0.05} Attendez, bougez pas. Là, non, vous avez bougé. C'est pas grave, c'était mieux. J'adore le
+ines~vox51 3.39 {'duree': np.float64(6.14), 'per': 0.0, 'mos': 4.21, 'f0': 329.6, 'f0_etendue': 11.3, 'voise': 0.69, 'trou': 0.18} Attendez, bougez pas ! Là ! Non, vous avez bougé, c'est pas grave, c'était mieux. J'adore 
+ines~vox52 4.854 {'duree': np.float64(7.15), 'per': 0.0, 'mos': 4.47, 'f0': 228.1, 'f0_etendue': 6.4, 'voise': 0.74, 'trou': 0.31} Attendez, bougez pas. Là, non, vous avez bougé, c'est pas grave, c'était mieux. J'adore le
+crepi~vox50 3.378 {'duree': np.float64(5.98), 'per': 0.0, 'mos': 3.53, 'f0': 114.2, 'f0_etendue': 5.9, 'voise': 0.57, 'trou': 0.0} Vous avez une belle façade ce serait dommage je repasse mardi je repasse toujours
+crepi~vox51 3.949 {'duree': np.float64(3.96), 'per': 0.0, 'mos': 4.0, 'f0': 109.3, 'f0_etendue': 4.8, 'voise': 0.63, 'trou': 0.16} Vous avez une belle façade, ce serait dommage. Je repasse mardi, je repasse toujours.
+crepi~vox52 4.902 {'duree': np.float64(5.32), 'per': 0.0, 'mos': 4.5, 'f0': 94.8, 'f0_etendue': 6.7, 'voise': 0.55, 'trou': 0.16} Vous avez une belle façade. Ce serait dommage. Je repasse mardi. Je repasse toujours.
+jeando~vox50 3.571 {'duree': np.float64(6.2), 'per': 0.023, 'mos': 3.29, 'f0': 180.6, 'f0_etendue': 11.4, 'voise': 0.76, 'trou': 0.02} Exactement et je rappelle à nos auditeurs que j'ai dormi dans ma voiture, donc je suis trè
+jeando~vox51 3.033 {'duree': np.float64(6.31), 'per': 0.0, 'mos': 3.55, 'f0': 230.5, 'f0_etendue': 10.5, 'voise': 0.72, 'trou': 0.08} Ha exactement et je rappelle à nos auditeurs que j'ai dormi dans ma voiture donc je suis t
+jeando~vox52 3.041 {'duree': np.float64(7.16), 'per': 0.011, 'mos': 3.54, 'f0': 226.6, 'f0_etendue': 10.4, 'voise': 0.48, 'trou': 0.03} Ha ! Exactement ! Et je rappelle à nos auditeurs que j'ai dormi dans ma voiture, donc je s
+passant.3~vox50 3.803 {'duree': np.float64(6.06), 'per': 0.0, 'mos': 3.71, 'f0': 168.7, 'f0_etendue': 16.8, 'voise': 0.34, 'trou': 0.47} C'est charmant, vraiment. On dirait un film, mais sans le budget. Vous permettez que je pa
+passant.3~vox51 4.544 {'duree': np.float64(5.22), 'per': 0.0, 'mos': 4.04, 'f0': 113.5, 'f0_etendue': 8.4, 'voise': 0.52, 'trou': 0.27} C'est charmant, vraiment. On dirait un film, mais sans le budget. Vous permettez que je pa
+passant.3~vox52 4.731 {'duree': np.float64(7.24), 'per': 0.0, 'mos': 4.49, 'f0': 94.8, 'f0_etendue': 7.4, 'voise': 0.48, 'trou': 0.65} C'est charmant vraiment, on dirait un film, mais sans le budget. Vous permettez que je pas
+passante.4~vox50 2.918 {'duree': np.float64(6.28), 'per': 0.017, 'mos': 3.37, 'f0': 265.2, 'f0_etendue': 8.7, 'voise': 0.48, 'trou': 0.67} Allez, 1 euro le bouquet et je vous mets le sourire. Faites pas cette tête, il va faire be
+passante.4~vox51 2.603 {'duree': np.float64(5.39), 'per': 0.017, 'mos': 3.97, 'f0': 338.8, 'f0_etendue': 10.3, 'voise': 0.69, 'trou': 0.1} Allez, un euro le bouquet, je vous mets le sourire, faites pas cette tête, il va faire bea
+passante.4~vox52 3.452 {'duree': np.float64(4.95), 'per': 0.0, 'mos': 4.45, 'f0': 314.3, 'f0_etendue': 17.9, 'voise': 0.65, 'trou': 0.09} Allez, un euro le bouquet, et je vous mets le sourire, faites pas cette tête, il va faire 
+marinier.0~vox50 -0.797 {'duree': np.float64(5.65), 'per': 0.098, 'mos': 3.77, 'f0': 420.1, 'f0_etendue': 10.5, 'voise': 0.59, 'trou': 0.3} Caire sur la mare ! Pas celle-là, l'autre ! Le fleuve attend pas ! Mon gars !
+marinier.0~vox51 1.992 {'duree': np.float64(4.31), 'per': 0.098, 'mos': 3.43, 'f0': 181.3, 'f0_etendue': 10.6, 'voise': 0.63, 'trou': 0.09} Dire sur la mare ! C'est là l'autre ! The fleuve attend pas, mon gars, the fleuve a jamais
+marinier.0~vox52 -0.209 {'duree': np.float64(6.2), 'per': 0.049, 'mos': 2.91, 'f0': 306.3, 'f0_etendue': 26.0, 'voise': 0.83, 'trou': 0.0} Hé ! Tis sur la mare ! Passez-la à l'autre ! Le fleuve attend pas, mon gars ! Le fleuve a 
+collaborateur.1~vox50 3.572 {'duree': np.float64(6.7), 'per': 0.024, 'mos': 4.33, 'f0': 347.4, 'f0_etendue': 10.7, 'voise': 0.63, 'trou': 0.16} I'm gonna recipe your energy. We are all in the bienveillance now, so I will demand to sta
+collaborateur.1~vox51 4.394 {'duree': np.float64(6.82), 'per': 0.012, 'mos': 4.25, 'f0': 273.3, 'f0_etendue': 7.8, 'voise': 0.71, 'trou': 0.0} Je t'entends et je te remercie de ton énergie. On est tous dans la bienveillance là, donc 
+collaborateur.1~vox52 4.55 {'duree': np.float64(7.4), 'per': 0.012, 'mos': 4.13, 'f0': 216.9, 'f0_etendue': 8.0, 'voise': 0.59, 'trou': 0.09} Je t'entends et je te remercie de ton énergie. On est tous dans la bienveillance. Là, donc
+auditrice.0~vox50 4.062 {'duree': np.float64(6.34), 'per': 0.0, 'mos': 4.12, 'f0': 267.6, 'f0_etendue': 8.9, 'voise': 0.68, 'trou': 0.32} Allo ? On m'entend ? Je vous écoute tous les soirs, je fais ma vaisselle avec vous, j'appe
+auditrice.0~vox51 4.032 {'duree': np.float64(5.98), 'per': 0.0, 'mos': 3.56, 'f0': 197.2, 'f0_etendue': 12.3, 'voise': 0.62, 'trou': 0.03} Allô ? On m'entend ? Je vous écoute tous les soirs, je fais ma vaisselle avec vous, j'appe
+auditrice.0~vox52 5.194 {'duree': np.float64(8.33), 'per': 0.0, 'mos': 4.72, 'f0': 208.3, 'f0_etendue': 7.9, 'voise': 0.5, 'trou': 0.89} Allô ? On m'entend ? Je vous écoute tous les soirs, je fais ma vaisselle avec vous. J'appe
+fini en 1771 s
+Wed Dec 23 22:00:40 UTC 2026
