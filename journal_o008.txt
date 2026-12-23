@@ -1,0 +1,72 @@
+outils à jour : outils du son 23/12 21:47
+Wed Dec 23 22:17:48 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o008", "etape": "vox", "faire": "voix.prod:ouvrier"}
+4670 répliques restent, ce lot en prend 45
+4581 répliques restent, ce lot en prend 44
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-23 22:19:35.635772429 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 81
+h01_78_zef BON 3.983 {'prises': 3, 'duree': np.float64(2.4), 'per': 0.0, 'mos': 3.76, 'sim': 0.643, 'f0': 133.8, 's': 86.1} 
+h01_79_fine BON 4.013 {'prises': 3, 'duree': np.float64(1.48), 'per': 0.0, 'mos': 3.93, 'sim': 0.755, 'f0': 179.5, 's': 43.0} 
+h01_80_zef BON 4.277 {'prises': 3, 'duree': np.float64(1.94), 'per': 0.0, 'mos': 4.0, 'sim': 0.728, 'f0': 99.6, 's': 49.4} 
+h01_81_fine BON 3.217 {'prises': 3, 'duree': np.float64(0.47), 'per': 0.0, 'mos': 3.6, 'sim': 0.435, 'f0': 220.0, 's': 21.3} 
+h01_82_zef FAIBLE 3.186 {'prises': 6, 'duree': np.float64(0.85), 'per': 0.0, 'mos': 3.7, 'sim': 0.296, 'f0': 97.8, 's': 53.6} 
+h01_83_fine BON 4.194 {'prises': 3, 'duree': np.float64(0.99), 'per': 0.0, 'mos': 4.42, 'sim': 0.731, 'f0': 184.2, 's': 29.1} 
+h01_84_zef BON 3.212 {'prises': 3, 'duree': np.float64(1.01), 'per': 0.0, 'mos': 3.32, 'sim': 0.487, 'f0': 106.1, 's': 26.2} 
+h01_85_fine BON 4.137 {'prises': 3, 'duree': np.float64(1.24), 'per': 0.0, 'mos': 3.77, 'sim': 0.738, 'f0': 223.6, 's': 32.0} 
+h01_86_zef BON 3.84 {'prises': 3, 'duree': np.float64(2.76), 'per': 0.024, 'mos': 3.81, 'sim': 0.631, 'f0': 119.1, 's': 69.2} 
+h01_87_fine BON 3.641 {'prises': 3, 'duree': np.float64(1.45), 'per': 0.0, 'mos': 3.66, 'sim': 0.633, 'f0': 195.7, 's': 41.2} 
+h01_88_zef BON 4.042 {'prises': 3, 'duree': np.float64(1.71), 'per': 0.0, 'mos': 4.06, 'sim': 0.595, 'f0': 150.5, 's': 39.3} 
+h01_89_fine BON 3.874 {'prises': 3, 'duree': np.float64(0.99), 'per': 0.0, 'mos': 4.21, 'sim': 0.66, 'f0': 188.5, 's': 29.7} 
+h01_90_zef BON 3.445 {'prises': 3, 'duree': np.float64(1.76), 'per': 0.1, 'mos': 4.29, 'sim': 0.539, 'f0': 222.8, 's': 37.9} Nous, c'était Rohan.
+h01_91_fine BON 4.074 {'prises': 3, 'duree': np.float64(1.0), 'per': 0.0, 'mos': 4.09, 'sim': 0.759, 'f0': 186.0, 's': 30.6} 
+h01_92_zef BON 3.711 {'prises': 3, 'duree': np.float64(3.3), 'per': 0.05, 'mos': 4.36, 'sim': 0.593, 'f0': 167.0, 's': 77.6} 
+h01_93_zef BON 3.801 {'prises': 3, 'duree': np.float64(1.02), 'per': 0.0, 'mos': 4.06, 'sim': 0.577, 'f0': 116.2, 's': 27.9} 
+h01_94_fine BON 3.257 {'prises': 3, 'duree': np.float64(0.33), 'per': 0.0, 'mos': 3.63, 'sim': 0.391, 'f0': 192.2, 's': 18.0} 
+h01_95_zef BON 3.811 {'prises': 3, 'duree': np.float64(2.44), 'per': 0.0, 'mos': 4.0, 'sim': 0.505, 'f0': 171.7, 's': 48.7} 
+h01_96_passante BON 4.288 {'prises': 3, 'duree': np.float64(1.51), 'per': 0.0, 'mos': 4.24, 'sim': 0.662, 'f0': 266.0, 's': 44.2} 
+h01_97_zef BON 3.872 {'prises': 3, 'duree': np.float64(1.26), 'per': 0.0, 'mos': 3.88, 'sim': 0.624, 'f0': 109.7, 's': 29.0} 
+h01_98_passante BON 3.723 {'prises': 3, 'duree': np.float64(1.74), 'per': 0.0, 'mos': 3.2, 'sim': 0.665, 'f0': 189.8, 's': 44.4} 
+h01_99_zef BON 2.959 {'prises': 3, 'duree': np.float64(0.95), 'per': 0.0, 'mos': 2.91, 'sim': 0.39, 'f0': 103.1, 's': 35.8} 
+h01_100_grandclement BON 3.551 {'prises': 3, 'duree': np.float64(3.01), 'per': 0.0, 'mos': 3.42, 'sim': 0.582, 'f0': 153.0, 's': 73.8} 
+h01_101_zef BON 2.229 {'prises': 3, 'duree': np.float64(0.71), 'per': 0.182, 'mos': 3.1, 'sim': 0.552, 'f0': 140.5, 's': 25.0} Y'en a une de trop ?
+h01_102_grandclement BON 3.548 {'prises': 3, 'duree': np.float64(0.82), 'per': 0.0, 'mos': 3.92, 'sim': 0.494, 'f0': 169.7, 's': 28.9} 
+h01_103_fine BON 4.077 {'prises': 3, 'duree': np.float64(0.93), 'per': 0.0, 'mos': 4.38, 'sim': 0.657, 'f0': 226.5, 's': 27.4} 
+h01_104_grandclement BON 3.223 {'prises': 3, 'duree': np.float64(1.46), 'per': 0.0, 'mos': 3.44, 'sim': 0.53, 'f0': 163.0, 's': 46.4} 
+h01_105_grandclement BON 3.878 {'prises': 3, 'duree': np.float64(11.96), 'per': 0.014, 'mos': 4.12, 'sim': 0.644, 'f0': 203.4, 's': 364.5} 
+h01_106_zef BON 3.533 {'prises': 3, 'duree': np.float64(0.92), 'per': 0.0, 'mos': 3.33, 'sim': 0.578, 'f0': 134.2, 's': 31.9} 
+h01_107_grandclement BON 3.846 {'prises': 3, 'duree': np.float64(4.07), 'per': 0.051, 'mos': 4.3, 'sim': 0.71, 'f0': 137.2, 's': 89.0} Votre père n'avait qu'une épouse au regard de la loi, Madame Berthay.
+h01_108_fine BON 3.869 {'prises': 3, 'duree': np.float64(0.99), 'per': 0.0, 'mos': 3.33, 'sim': 0.699, 'f0': 226.6, 's': 35.0} 
+h01_109_grandclement BON 4.564 {'prises': 3, 'duree': np.float64(7.59), 'per': 0.0, 'mos': 4.67, 'sim': 0.707, 'f0': 171.5, 's': 183.1} 
+h01_110_fine BON 4.424 {'prises': 3, 'duree': np.float64(1.05), 'per': 0.0, 'mos': 4.51, 'sim': 0.738, 'f0': 213.7, 's': 31.0} 
+h01_111_grandclement BON 4.162 {'prises': 3, 'duree': np.float64(2.29), 'per': 0.0, 'mos': 4.37, 'sim': 0.64, 'f0': 149.7, 's': 54.7} 
+h01_112_grandclement BON 4.098 {'prises': 3, 'duree': np.float64(3.35), 'per': 0.0, 'mos': 4.3, 'sim': 0.677, 'f0': 163.2, 's': 85.1} 
+temps écoulé
+temps moteur {'langue': 661, 'dit': 1107, 'vae': 101} audio 77 s
+fini en 2074 s
+Wed Dec 23 22:52:59 UTC 2026
