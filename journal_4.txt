@@ -1,0 +1,54 @@
+[    0s] lot 4 ['0,1'] 8 secteurs 2203 immeubles, 4 cœurs
+[    3s] kit en place
+[    9s] bloc (0, 1) 3342 immeubles dont 29 neufs, 18 disparus
+[   10s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[   44s] façades {'cour': 16505, 'rue': 15000, 'pignon': 6945}
+[   46s] 2079 commerces 3154 numéros 3377 seuils placés
+[   47s] bloc (0, 1) 2203 immeubles 16 secteurs dont 16 nouveaux ou changés
+[   51s] blocs assemblés
+[   51s] photos : 2203 fichiers 
+[   69s] outils compilés
+[  396s] vues de rue : 3382 façades mal vues d’avion, 1334 servies, 2660 panoramas, 2374 sûrs
+[  455s] 120 / 1494 immeubles
+[  500s] 475 / 1494 immeubles
+[  539s] 610 / 1494 immeubles
+[  572s] 658 / 1494 immeubles
+[  605s] 777 / 1494 immeubles
+[  643s] 897 / 1494 immeubles
+[  689s] 1029 / 1494 immeubles
+[  721s] 1125 / 1494 immeubles
+[  754s] 1256 / 1494 immeubles
+[  809s] 1345 / 1494 immeubles
+[  810s] lecture finie, 1406 s de processeur
+[  811s] couleurs relevées dans la rue : 0 façades sur 0 
+(0, 5) 97 immeubles 1 pages loin 3 pages proches 0.38 0.16 Mo rue : {'bon': '71%', 'illisible': '1%', 'mur': '1%', 'partiel': '17%', 'synthèse': '10%'}
+(0, 4) 138 immeubles 1 pages loin 3 pages proches 0.5 0.16 Mo rue : {'bon': '70%', 'illisible': '0%', 'mur': '0%', 'partiel': '17%', 'peint': '0%', 'synthèse': '12%'}
+(1, 4) 303 immeubles 2 pages loin 5 pages proches 0.95 0.33 Mo rue : {'bon': '72%', 'illisible': '1%', 'mur': '1%', 'partiel': '19%', 'synthèse': '7%'}
+(1, 5) 191 immeubles 2 pages loin 6 pages proches 0.93 0.56 Mo rue : {'bon': '66%', 'illisible': '1%', 'mur': '1%', 'partiel': '22%', 'synthèse': '10%'}
+(3, 4) 113 immeubles 1 pages loin 3 pages proches 0.47 0.23 Mo rue : {'bon': '75%', 'illisible': '1%', 'mur': '1%', 'partiel': '15%', 'synthèse': '8%'}
+(2, 4) 204 immeubles 2 pages loin 5 pages proches 1.19 0.42 Mo rue : {'bon': '71%', 'illisible': '0%', 'mur': '0%', 'partiel': '23%', 'synthèse': '5%'}
+(2, 5) 275 immeubles 2 pages loin 7 pages proches 1.14 0.55 Mo rue : {'bon': '67%', 'illisible': '1%', 'mur': '1%', 'partiel': '22%', 'synthèse': '10%'}
+(3, 5) 173 immeubles 2 pages loin 5 pages proches 0.81 0.42 Mo rue : {'bon': '85%', 'illisible': '1%', 'mur': '1%', 'partiel': '10%', 'peint': '0%', 'synthèse': '4%'}
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/facades.py", line 101, in controle
+    try: outils(); import voir; voir.planche_rue(I, J, p, 26)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/voir.py", line 28, in planche_rue
+    planche(C, out, W=1900, H=260)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/base.py", line 147, in planche
+    for c in L: out[r * (H + 18 + marge):r * (H + 18 + marge) + c.shape[0], x:x + c.shape[1]] = c; x += c.shape[1] + marge
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not broadcast input array from shape (278,1910,3) into shape (278,1908,3)
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/facades.py", line 101, in controle
+    try: outils(); import voir; voir.planche_rue(I, J, p, 26)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/voir.py", line 28, in planche_rue
+    planche(C, out, W=1900, H=260)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/base.py", line 147, in planche
+    for c in L: out[r * (H + 18 + marge):r * (H + 18 + marge) + c.shape[0], x:x + c.shape[1]] = c; x += c.shape[1] + marge
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not broadcast input array from shape (278,1910,3) into shape (278,1908,3)
+[  862s] 8 secteurs sur 8 en 14.4 min

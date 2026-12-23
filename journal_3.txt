@@ -1,0 +1,48 @@
+[    0s] lot 3 ['1,0'] 4 secteurs 2836 immeubles, 4 cœurs
+[    3s] kit en place
+[    5s] bloc (1, 0) 4123 immeubles dont 855 neufs, 69 disparus
+[    6s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[   32s] façades {'rue': 18838, 'cour': 16612, 'pignon': 6969}
+[   34s] 2426 commerces 3719 numéros 4255 seuils placés
+[   34s] bloc (1, 0) 3329 immeubles 16 secteurs dont 16 nouveaux ou changés
+[   38s] blocs assemblés
+[   38s] photos : 2836 fichiers 
+[   44s] outils compilés
+[  569s] vues de rue : 2025 façades mal vues d’avion, 991 servies, 2456 panoramas, 2239 sûrs
+[  605s] 24 / 1064 immeubles
+[  644s] 202 / 1064 immeubles
+[  680s] 370 / 1064 immeubles
+[  711s] 527 / 1064 immeubles
+[  742s] 647 / 1064 immeubles
+[  773s] 743 / 1064 immeubles
+[  805s] 870 / 1064 immeubles
+[  839s] 1038 / 1064 immeubles
+[  839s] lecture finie, 917 s de processeur
+[  839s] couleurs relevées dans la rue : 0 façades sur 0 
+(4, 0) 178 immeubles 2 pages loin 7 pages proches 1.01 0.55 Mo rue : {'bon': '77%', 'illisible': '1%', 'mur': '2%', 'partiel': '15%', 'synthèse': '4%'}
+(4, 3) 242 immeubles 2 pages loin 6 pages proches 1.2 0.56 Mo rue : {'bon': '74%', 'illisible': '0%', 'mur': '1%', 'partiel': '20%', 'synthèse': '4%'}
+(4, 1) 301 immeubles 2 pages loin 8 pages proches 1.36 0.71 Mo rue : {'bon': '82%', 'illisible': '1%', 'mur': '1%', 'partiel': '11%', 'synthèse': '5%'}
+(4, 2) 343 immeubles 3 pages loin 9 pages proches 1.53 0.85 Mo rue : {'bon': '81%', 'illisible': '1%', 'mur': '1%', 'partiel': '12%', 'synthèse': '6%'}
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/facades.py", line 101, in controle
+    try: outils(); import voir; voir.planche_rue(I, J, p, 26)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/voir.py", line 28, in planche_rue
+    planche(C, out, W=1900, H=260)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/base.py", line 147, in planche
+    for c in L: out[r * (H + 18 + marge):r * (H + 18 + marge) + c.shape[0], x:x + c.shape[1]] = c; x += c.shape[1] + marge
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not broadcast input array from shape (278,1910,3) into shape (278,1908,3)
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/facades.py", line 101, in controle
+    try: outils(); import voir; voir.planche_rue(I, J, p, 26)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/voir.py", line 28, in planche_rue
+    planche(C, out, W=1900, H=260)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/base.py", line 147, in planche
+    for c in L: out[r * (H + 18 + marge):r * (H + 18 + marge) + c.shape[0], x:x + c.shape[1]] = c; x += c.shape[1] + marge
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not broadcast input array from shape (278,1910,3) into shape (278,1908,3)
+[  872s] 4 secteurs sur 4 en 14.5 min
