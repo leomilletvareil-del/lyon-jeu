@@ -1,0 +1,16 @@
+[vu] activist, shouting, enthusiastic
+[recharge] activist, shouting, disorganized
+[flanc] activist, shouting, breathless
+[mort] activist, shocked, solemn, shouting
+[perdu] activist, puzzled, breathless
+[repli] activist, shouting, panicked
+[grenade] activist, shouting, triumphant
+[esquive] activist, shouting, panicked
+[rend] activist, frightened, bureaucratic
+[menace] activist, surly, provocative
+[garde] activist, chatting, passionate about meetings
+[cris] activist, shouting, indignant
+[solene] activist, admiring, loud
+[ami] activist, warm, cheerful
+[froid] activist, sulky, cold
+[nuit] activist, tired, soft, chatting at night

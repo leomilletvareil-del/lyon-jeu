@@ -1,0 +1,25 @@
+01 puppet voice, cheeky general, theatrical
+02 focused, precise
+03 focused, low
+04 grave, precise
+05 practical, blunt
+06 embarrassed, soft
+07 impressed, gruff respect
+08 dignified, a little proud
+09 awestruck, uneasy, soft
+10 puppet voice, cheeky, conspiratorial
+11 focused, confident
+12 focused, uneasy
+13 quiet pride, mysterious
+14 worried, realizing his mistake
+15 butler, impeccably polite, dry humour
+16 proud, energetic, amused
+17 gruff, solemn promise
+18 guru voice, serene, solemn
+19 soft, inviting
+20 evasive, official, soft
+21 gentle, meaningful
+22 moved, giving in, soft
+23 dropping the puppet voice, very gentle, sad
+24 soft, peaceful, moved
+25 dignified clerk, conspiratorial, proud

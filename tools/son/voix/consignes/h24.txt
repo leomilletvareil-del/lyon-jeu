@@ -1,0 +1,108 @@
+01 cold anger, low
+02 sharp, wary
+03 angry, contemptuous
+04 calm, careful, insisting
+05 angry, hammering each word
+06 firm, trying to calm him
+07 bitter, stubborn
+08 alarmed, warning
+09 tense, commanding
+10 furious, clipped
+11 confessing, toneless, painful
+12 stunned, suspicious
+13 confessing, precise, pained
+14 confessing, voice tight
+15 low, threatening
+16 one word, painful, soft
+17 devastated, very low
+18 ashamed, controlled, soft
+19 bitter, accusing
+20 bitter self mockery
+21 tender, jealous, pained
+22 very soft, wounded
+23 low, tense
+24 faltering, painful memory
+25 icy, crushing
+26 barely audible, ashamed
+27 cold, flat accusation
+28 slow, counter-attacking, quiet
+29 evasive, choked
+30 quiet, implacable
+31 ashamed, broken confession
+32 soft, attentive
+33 ashamed, minimal
+34 soft, careful
+35 ashamed, very low
+36 soft, incredulous
+37 almost whispered, childlike pain
+38 cruel, trembling
+39 icy, final
+40 cold, dignified
+41 firm, controlled fear
+42 dry, icy
+43 commanding, clipped
+44 sad, clear, last warning
+45 flat, exhausted, cold
+46 lost, alone, very soft
+47 worried, gentle, on the phone
+48 dull, closed, on the phone
+49 warm, stubborn loyalty, on the phone
+50 muttering to himself, dark
+51 practical, low voice, sad
+52 practical, brisk, sad
+53 gentle instructions, low voice
+54 quiet question, sad
+55 tender, sad smile
+56 awkward, shy young man
+57 kind, gently teasing
+58 rehearsing a speech, awkward, moved
+59 calm, kind, elderly
+60 tender memory, elderly, moved
+61 calm, firm, grave
+62 grave, slow, warning
+63 alarmed, indignant
+64 frightened but firm
+65 shouting in alarm
+66 calm, resigned
+67 gentle, simple
+68 shy, respectful
+69 motherly, gruff
+70 quiet, hospitable
+71 shouting through a megaphone, urgent
+72 shouting through a megaphone, desperate
+73 shouting through a megaphone, pleading
+74 screaming with raw voice, anguished
+75 screaming with all her strength, commanding
+76 calm, cold grief, elderly
+77 calm, tired grief, elderly
+78 ashamed, faltering
+79 calm, tired
+80 calm, revealing, slow
+81 stern, quiet
+82 calm, gently reproachful, elderly
+83 calm, tired grief, elderly
+84 soft, awkward
+85 calm, slow, elderly
+86 gruff, kind, elderly
+87 broken, icy, slow
+[noms] slow, solemn, broken voice, reciting the dead
+102 icy, exhausted, slow
+103 crushed, barely audible
+104 relieved, stunned, barely audible
+105 trembling, relieved and furious
+106 bitter, exhausted
+107 gruff, tender, elderly
+108 quiet, official, reluctant
+109 dull, exhausted
+110 quiet, sad irony
+111 soft, slip of tenderness
+112 tired, sad humour
+113 quiet, uneasy, gentle
+114 stumbling, moved, hiding it
+115 respectful, embarrassed, soft
+116 quiet, moved, closing the matter
+117 calm, cold, devastating
+118 crying, furious, broken
+119 broken, soft
+120 solemn, moved, slow
+121 broken, solemn, slow

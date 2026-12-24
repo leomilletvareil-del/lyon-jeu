@@ -1,0 +1,3 @@
+[jingle] perfectly smooth artificial voice, calm
+[antenne] perfectly smooth artificial voice, imitating human warmth
+[panne] perfectly smooth artificial voice, unsettled, slightly sad

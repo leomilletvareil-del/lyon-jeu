@@ -1,0 +1,65 @@
+01 host making a speech, charming, elegant, projecting
+02 low, charming, menacing
+03 cold, defiant
+04 sincere, sad, soft
+05 soft, satisfied, icy
+06 butler, tender, gallant, moved
+07 surprised, soft
+08 soft, elegant, gallant
+09 puppet voice, whispering, cheeky and tender
+10 whispering, breathless
+11 whispering through a smile
+12 whispering, precise
+13 soft, cold, menacing
+14 whispering, triumphant
+15 whispering in an earpiece, worried
+16 whispering, worried
+17 whispering in an earpiece, annoyed
+18 whispering, sarcastic
+19 in an earpiece, low, deadpan
+20 whispering, apologetic, solemn
+64 amazed, moved
+65 in an earpiece, moved, soft
+21 low, urgent, gruff
+22 panting, disappointed, amazed
+23 brisk, commanding, cheerful, low
+24 stunned
+25 casual, proud
+26 flustered, very fast, panicked confession
+27 urgent, low
+28 panicked, fast, trembling
+29 soft, moved, determined
+30 elderly man rehearsing, hesitant, loud cinema sound
+31 calling out in joy, moved
+32 joking nervously, loud cinema sound
+33 voice breaking with emotion
+34 fragile, sincere, loud cinema sound
+35 very soft, tearful smile
+36 soft, amazed
+37 soft, peaceful
+38 whispering, curious
+39 soft, tender
+40 whispering, shocked
+41 whispering, faltering
+42 one word, quiet, accepting guilt
+43 whispering, relieved
+44 whispering in an earpiece, proud and breathless
+45 whispering in an earpiece, alarmed
+46 low, calm, commanding
+47 low, clever
+48 low, worried
+49 low, mischievous
+50 dreamy, searching his memory
+51 tender, remembering
+52 shouting orders, confused
+53 proud, insolent, calm
+54 satisfied, breathless, practical
+55 laughing in disbelief, overjoyed
+56 sharp, alarmed, low
+57 alert, low
+58 whispering, frightened
+59 whispering, frightened
+60 whispering, terrified realization
+61 polite, icy, menacing
+62 shouting alarm
+63 dignified clerk, proud, moved

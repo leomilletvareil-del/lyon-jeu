@@ -1,0 +1,78 @@
+02 taxi dispatcher on the phone, mysterious, gentle
+03 on the phone, tired
+04 taxi dispatcher on the phone, meaningful
+05 on the phone, wary
+06 taxi dispatcher on the phone, troubled, funny
+07 polite, soft, a little shy
+08 kind, casual
+09 soft, dreamy
+10 gentle irony
+11 soft, quietly mischievous
+12 stunned
+13 modest, soft
+14 astonished, delighted, loud
+15 modest, sad, dignified
+16 curious
+17 gentle, wounded, dry
+18 metro announcement voice, neutral, clear, perfectly placed
+19 soft, proud memory
+20 metro announcement voice, neutral, clear, perfectly placed
+21 soft, amused memory
+22 moved, smiling
+23 metro announcement voice, neutral, clear, perfectly placed
+24 soft, amused, a little sad
+25 joking gently
+26 soft, wistful
+27 metro announcement voice, louder, clear, perfectly placed
+28 soft, explaining her craft
+29 metro announcement voice, clear, slightly rising
+30 soft, explaining her craft, smiling
+31 metro announcement voice, warm, clear, perfectly placed
+32 soft, simple
+33 tender, observant
+34 embarrassed, moved
+35 metro announcement voice, smiling, clear, perfectly placed
+36 soft, mischievous
+37 metro announcement voice, clear, a little sad
+38 soft, philosophical
+39 metro announcement voice, clear, late, fragile
+40 very soft, painful memory
+41 very soft, realizing it is gone
+42 metro announcement voice, short, clear
+43 soft, amused
+44 metro announcement voice, neutral, clear, perfectly placed
+45 soft, tender storyteller
+46 metro announcement voice, clear, a small pause between the two names
+47 soft, amused, tender
+48 gentle, curious
+49 very soft, painful
+50 gentle, curious
+51 soft, sad humour
+52 soft, grateful
+53 very soft, wondering, lonely
+77 hesitant, confessing, soft
+78 soft, gentle
+79 ashamed, very soft
+80 very soft, wise, tender
+54 soft, dreamy
+55 soft, amused
+56 soft, peaceful, sad
+57 gentle, puzzled
+58 soft, poetic
+59 soft, meaningful
+60 surprised, wary
+61 soft, tender
+62 soft, moved memory
+63 laughing softly, moved
+64 soft, mysterious
+65 puzzled
+66 soft, certain
+67 soft, unsure
+68 very soft, knowing
+69 very soft, moved
+70 very soft, hopeful
+71 soft, decided, moved
+72 metro announcement voice, clear, moved, slow, last time
+73 very soft, moved
+75 soft, amused, dignified
+76 dignified clerk, very soft, moved

@@ -1,0 +1,47 @@
+02 shouting, very old deaf lady, joyful, stubborn
+03 raising his voice, gentle
+04 shouting, very old deaf lady, sure of herself
+05 low, gentle
+06 shouting, very old deaf lady
+07 shouting at the top of his voice, amused
+08 loud, very old deaf lady, lost
+09 loud, gentle, sorry
+10 very old lady, sad, realizing
+11 soft, tender
+12 very old lady, amazed
+13 soft, amused
+14 very old lady, generous
+15 loud, very old deaf lady, amazed, almost indignant
+16 smiling
+17 very old lady, regretful
+18 very old lady, puzzled, comic
+19 amused, gentle
+20 very old lady, compassionate
+21 very old lady, tired, soft
+22 gentle, encouraging
+23 very old lady, gruff, tender
+24 very old lady, awestruck, soft
+25 soft, lying with love
+26 very old lady, slow, childlike, soft
+27 soft, poetic
+28 very old lady, observing, soft
+29 soft, meaningful, moved
+30 very old lady, tender, knowing, soft
+31 choked, very soft
+32 very old lady, slow, mysterious, soft
+33 very old lady, satisfied, soft
+34 very old lady, tired, dreamy
+35 soft, surprised
+36 very old lady, tired, soft
+37 soft, honest
+38 whispering, tender
+39 whispering, amused
+40 whispering, listening to a rhythm
+41 whispering, smiling
+42 very old lady, content, final
+43 soft, tender
+44 very old lady, tender memory, soft
+45 very old lady, gruff, very moved
+46 very old lady, sly, tender
+47 shouting, very old deaf lady, indignant, enthusiastic
+48 dignified clerk, very moved, soft

@@ -1,0 +1,14 @@
+[commande] on the phone, energetic, serious
+03 on the phone, pompous, indignant
+[arrive] calling from a window, excited, elderly neighbour
+[vague] falsely polite, cold, menacing
+[affiche] calling from a window, worried, elderly neighbour
+13 shouting, indignant
+14 dry, disapproving
+[arrache] calling from a window, delighted, elderly neighbour
+16 satisfied
+17 dry, amused
+[entre] calling from a window, friendly, elderly neighbour
+[gagne] calling from a window, moved, joyful, elderly neighbour
+[echec_affiches] on the phone, firm, disappointed
+24 dignified clerk, proud

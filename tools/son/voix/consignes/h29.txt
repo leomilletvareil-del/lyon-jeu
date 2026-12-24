@@ -1,0 +1,65 @@
+02 thinking, tired
+03 flat, discouraged
+04 thoughtful, low
+05 slow, ashamed
+06 butler on the phone, impeccably polite, reproachful
+07 sincere, humble
+08 butler on the phone, moved, dignified
+09 insolent, dry
+10 butler on the phone, icy, dignified
+11 on the phone, firm negotiator, noisy room
+12 brief, patient
+13 on the phone, proud, moved
+14 flat, stubborn
+15 on the phone, cold, dry
+16 on the phone, guru voice, shivering
+17 resigned, flat
+18 on the phone, childlike joy, moved
+19 deadpan, cruel
+20 on the phone, icy, falsely serene
+21 on the phone, hard, possessive
+22 humble
+23 on the phone, gruff order
+24 authoritative, gruff hostess
+25 whispering, shocked
+26 dry, projecting
+27 fragile, moved, slow
+28 moved, gruff, understanding
+29 reading solemnly, clear
+30 reading, voice breaking with emotion
+31 moved, proud laugh through tears
+32 whispering, moved
+33 reading solemnly, looking at them
+34 firm, sad, honest
+35 tired old lady, evasive
+36 very gentle, firm
+37 icy command
+[noms] slow, solemn, ashamed, reciting the dead, voice about to break
+52 broken confession, simple
+53 stern, elderly, final
+54 barely audible, accepting
+55 stern, elderly, a hint of warmth
+56 gruff command
+57 puzzled, soft
+58 gruff, wise, softening
+59 loud, solemn, gruff
+60 enthusiastic shout, then embarrassed
+61 sharp, challenging, projecting
+62 clear, determined
+63 gruff, giving in
+64 whispering, alert
+65 outraged, gruff
+66 calm old lady, aristocratic order
+67 shouting over gunfire, panicked
+68 shouting politely over gunfire
+69 shouting, exasperated
+70 shouting shyly over gunfire
+71 shouting, gruff, furious
+72 shouting, indignant
+73 screaming, losing his calm
+74 satisfied, gruff, breathless
+75 calm old lady, decisive
+76 naive, breathless
+77 motherly order, dry
+78 firm, disappointed
+80 dignified clerk, moved and embarrassed

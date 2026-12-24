@@ -1,0 +1,49 @@
+02 soft, charming, menacing
+03 cold rage, low
+04 soft, falsely hurt, charming
+05 trembling, toneless, reading, elderly
+06 low, grave
+07 soft, poetic, menacing
+08 elderly, dignified, ashamed
+09 soft, polite, menacing
+10 on the phone, dignified, unimpressed
+11 on the phone, gruff, unimpressed
+12 on the phone, humming softly
+13 whispering, decoding notes
+14 whispering, coughing, hidden message
+15 in an earpiece, urgent, low
+[page] soft, polite, insidious, menacing
+22 reading aloud slowly, pretending to be fussy
+23 fussy, slow, playing for time
+24 elderly, solemn, deliberately slow
+25 slow, pretending to be puzzled
+26 pretending to be stupid, innocent
+27 elderly, professorial, deliberately very slow
+28 soft, cold, irritated
+29 soft, icy threat
+30 whispering, focused
+31 whispering, decoding
+32 bored, triumphant, casual
+33 dignified, triumphant, polite
+34 whining, close to tears, humiliated
+35 casual, gruff
+36 stunned, slow
+37 perfectly dignified, proud
+38 gruff, tender, proud
+39 low, meaningful, controlled
+41 calm, resigned mask
+42 shocked, betrayed
+43 clear, firm, secretly triumphant
+44 solemn, elderly, brave, projecting
+45 solemn, elderly, firm
+46 soft, slightly annoyed
+47 soft, satisfied, menacing
+48 furious, shouting
+49 low, fast, clever
+50 focused, listing
+51 focused, determined
+52 thinking, naive, then determined
+53 soft, disappointed, menacing
+54 soft, icy, on the phone
+55 elderly, broken, ashamed
+56 dignified clerk, weary

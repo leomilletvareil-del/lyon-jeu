@@ -1,0 +1,58 @@
+01 soft, gruff tenderness
+02 simple, content
+03 simple, soft smile
+04 soft, private smile
+05 teasing, mischievous
+06 dry, amused
+07 estate agent, tearful, enthusiastic
+08 dreamy, shy
+09 dreamy, soft
+10 dry, tender
+11 gruff, hiding her sadness
+12 reading proudly, solemn, moved
+13 deep voice, mischievous
+14 amused, curious
+15 deep voice, tender humour
+16 light, shy, relieved
+17 reading slowly, surprised
+18 vexed, grudging
+19 soft, thoughtful
+20 soft, hiding a secret
+21 loud, pompous, enthusiastic
+22 firm, affectionate
+23 dignified, sincere
+24 casual, fishing for a compliment
+25 dignified, tender, meaningful
+26 radio dispatcher, peaceful, happy
+27 gruff, not angry any more
+28 humble, soft
+29 gruff, kind
+30 shouting, very old deaf lady
+31 loud and tender, moved
+32 soft, satisfied
+33 nervous, soft
+34 soft, precise
+35 soft, simple
+36 breath held, soft
+37 whispering, moved
+38 on the phone, warm, breathless from stairs, smiling
+39 on the phone, teasing, tender, a little sad
+40 on the phone, breathless, cheerful, self mocking
+41 on the phone, soft, admitting, sad smile
+42 on the phone, chuckling, fumbling, lost with his phone
+43 on the phone, very tender
+44 on the phone, thoughtful, tender, slow
+45 on the phone, decided, joyful, mischievous
+46 on the phone, amused, proud, loving
+47 on the phone, hurrying, cheerful
+48 on the phone, soft, simple, tender goodbye
+49 choked, soft, wondering
+50 whispering, voice breaking, smiling
+51 gruff, tearful, tender
+52 unimpressed, puzzled
+53 polite, trying to be kind
+54 flat, disappointed
+55 dignified, amused
+56 curious, casual
+57 delighted, hiding her pride
+58 dignified clerk, deeply moved, peaceful
