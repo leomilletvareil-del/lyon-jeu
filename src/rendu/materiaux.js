@@ -5,14 +5,18 @@ import { chargePaquet, oublie } from '../core/paquet.js';
 import { creerBranche } from './branche.js';
 import { Quad } from './quad.js';
 /** clarté des sols secs au soleil : l'enrobé vieilli d'une rue renvoie 10 à 15 % de la lumière, plus que la photo d'origine */
-const CLARTE = { asphalte: 1.42, asphalte_use: 1.32, trottoir: 1.12 };
-export async function creerMateriaux({ renderer, niveau, base = '', U, inverse, reflets, ultra, mobile }) {
+/** photos comprimées pendant la partie (voir plus bas, « serre ») : vrai une fois l'échange vu sur une vraie carte ; ?serre dans l'adresse l'essaie */
+const SERRE = false;
+/* clarté des sols */ const CLARTE = { asphalte: 1.42, asphalte_use: 1.32, trottoir: 1.12 };
+export async function creerMateriaux({ renderer, niveau, base = '', U, inverse, reflets, ultra, mobile, simulee, force = /[?&]serre/.test(globalThis.location?.search || '') }) {
   const nomPk = niveau === 'legere' ? 'legere' : 'haute', url = (k) => `${base}assets/mat/${nomPk}_${k}.pk`;
   const p0 = await chargePaquet(url(0)), meta = await p0.json('meta'), Ns = meta.cote, N = niveau === 'moyenne' || mobile ? Ns / 2 : Ns /* moitié de la photo : 95 Mo au lieu de 380 au niveau moyen, 24 au lieu de 95 sur téléphone */, noms = meta.noms, D = noms.length;
+  // Mémoire de la carte : la couleur et la hauteur (A) sont montrées d'abord en demi-taille, puis remplacées pendant la partie par les photos entières comprimées en BC3 (45 Mo au lieu de 181) ; normale, rugosité et occlusion (B) restent exactes, en demi-taille (45 Mo au lieu de 181).
+  const gl0 = renderer.getContext(), BC = niveau !== 'legere' && !mobile && (force || (SERRE && !simulee)) && typeof Worker !== 'undefined' && gl0.getExtension?.('WEBGL_compressed_texture_s3tc') && gl0.getExtension('WEBGL_compressed_texture_s3tc_srgb'), NA = BC ? N / 2 : N, NB = niveau === 'legere' || mobile || ultra ? N : N / 2, gardes = [];
   const table = noms.map((n) => { const t = meta.table[n]; const l = .2126 * t.moy[0] + .7152 * t.moy[1] + .0722 * t.moy[2]; return { nom: n, ...t, gain: t.neutre ? .92 / l : CLARTE[n] || 1 }; });
-  const cible = (srgb) => { const c = new THREE.WebGLArrayRenderTarget(N, N, D, { depthBuffer: false, type: THREE.UnsignedByteType, format: THREE.RGBAFormat, colorSpace: srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+  const cible = (srgb, n) => { const c = new THREE.WebGLArrayRenderTarget(n, n, D, { depthBuffer: false, type: THREE.UnsignedByteType, format: THREE.RGBAFormat, colorSpace: srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
     const t = c.texture; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), niveau === 'haute' ? 8 : niveau === 'moyenne' ? 4 : 2); t.mipmapsAutoUpdate = false; return c; };
-  const A = cible(true), B = cible(false), lib = { A: { value: A.texture }, B: { value: B.texture } };
+  const A = cible(true, NA), B = cible(false, NB), lib = { A: { value: A.texture }, B: { value: B.texture } };
   const u = { c: { value: null }, n: { value: null }, r: { value: null } };
   const vert = 'varying vec2 vUv; void main(){ vUv = vec2( uv.x, 1. - uv.y ); gl_Position = vec4( position.xy, 0., 1. ); }';
   // chaque plan est une vignette d'une image grise : on reste à un demi-pixel du bord
@@ -24,7 +28,7 @@ export async function creerMateriaux({ renderer, niveau, base = '', U, inverse, 
     const [c, n, r] = await Promise.all(['c', 'n', 'r'].map((q) => pk.image(`${noms[i]}.${q}`))); const t = [texture(c, true), texture(n), texture(r)]; u.c.value = t[0]; u.n.value = t[1]; u.r.value = t[2];
     const rt = renderer.getRenderTarget(); renderer.setRenderTarget(A, i); qa.rend(renderer); renderer.setRenderTarget(B, i); faits++; qb.rend(renderer); renderer.setRenderTarget(rt); for (const x of t) { x.dispose(); x.image.close?.(); }
   };
-  await Promise.all(Array.from({ length: meta.lots }, async (_, k) => { const pk = await chargePaquet(url(k)); for (const nom in pk.index) if (nom.endsWith('.c')) await pose(pk, noms.indexOf(nom.slice(0, -2))); oublie(url(k)); }));
+  await Promise.all(Array.from({ length: meta.lots }, async (_, k) => { const pk = await chargePaquet(url(k)); for (const nom in pk.index) if (nom.endsWith('.c')) await pose(pk, noms.indexOf(nom.slice(0, -2))); oublie(url(k)); if (BC) gardes[k] = pk.buf; }));
   const gl = renderer.getContext(); for (const c of [A, B]) { renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, prop(c.texture).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); renderer.state.unbindTexture(); }
   renderer.setRenderTarget(avant); qa.dispose(); qb.dispose();
 
@@ -43,8 +47,20 @@ export async function creerMateriaux({ renderer, niveau, base = '', U, inverse, 
     laiton: () => new THREE.MeshStandardMaterial({ color: 0xc9a25a, roughness: .28, metalness: 1 }),
     caoutchouc: () => new THREE.MeshStandardMaterial({ color: 0x17181a, roughness: .82 }),
   };
+  // --- photos comprimées : un ouvrier rend une couche à la fois, on l'envoie à la carte (1,3 Mo par image), et tout est échangé d'un coup quand la dernière est là ; les autres équipes lisent lib.A.value, donc suivent
+  const serre = { etat: BC ? 'attend' : 'sans', couches: 0,
+    depart() {
+      if (serre.etat !== 'attend') return; serre.etat = 'part'; const f = BC.COMPRESSED_SRGB_ALPHA_S3TC_DXT5_EXT, mips = []; for (let n = N; n >= 4; n >>= 1) mips.push({ width: n, height: n, data: null });
+      const t = new THREE.CompressedArrayTexture(mips, N, N, D, THREE.RGBA_S3TC_DXT5_Format, THREE.UnsignedByteType), m = A.texture; t.name = 'matieres'; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = m.anisotropy; t.generateMipmaps = false; t.source.dataReady = false; t.needsUpdate = true; renderer.initTexture(t);
+      const abandonne = (e) => { console.warn('[rendu] matières comprimées', e); serre.etat = 'sans'; gardes.length = 0; w?.terminate(); t.dispose(); }, lance = (u) => { try { return new Worker(u, { type: 'module' }); } catch { return null; } }; let w = null, essais = 0;
+      const branche = (u) => { w = lance(u); if (!w) return abandonne('pas d’ouvrier'); w.onerror = (e) => { if (!essais++ && !serre.couches) { w.terminate(); branche('/__w/src/rendu/ouvrier.js'); /* pages d'essai */ } else abandonne(e.message || 'ouvrier absent'); };
+        w.onmessage = (e) => { const { i, niveaux, fini, erreur } = e.data; if (erreur) return abandonne(erreur);
+          if (fini) { w.terminate(); if (serre.couches < D) return abandonne(`${serre.couches} couches sur ${D}`); lib.A.value = t; A.dispose(); gardes.length = 0; serre.etat = 'fait'; return; }
+          requestAnimationFrame(() => { const h = renderer.properties.get(t).__webglTexture, st = renderer.state; if (!h) return abandonne('texture absente'); st.activeTexture(gl0.TEXTURE0); st.bindTexture(gl0.TEXTURE_2D_ARRAY, h); gl0.bindBuffer(gl0.PIXEL_UNPACK_BUFFER, null); niveaux.forEach((d, l) => gl0.compressedTexSubImage3D(gl0.TEXTURE_2D_ARRAY, l, 0, 0, i, N >> l, N >> l, 1, f, d)); st.unbindTexture(); serre.couches++; w.postMessage('suite'); }); };
+        const l = gardes.map((b) => b.slice(0)); w.postMessage({ paquets: l, noms, cote: Ns, taille: N }, l); };
+      branche(new URL('w/rendu.js', document.baseURI)); } };
   const mat = {
-    noms, table: meta.table, prepare, textures: lib, uniformes: U,
+    noms, table: meta.table, prepare, textures: lib, uniformes: U, serre,
     /** matériau partagé : ne pas le modifier. Inconnu -> magenta et avertissement */
     get(nom) {
       if (!cache.has(nom)) {

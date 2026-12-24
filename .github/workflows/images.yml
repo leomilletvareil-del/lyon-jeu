@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux", "q": "legere"}]
+        lot: [{"vues": "rue_saint_jean,rue_merciere,rue_victor_hugo,rue_emile_zola", "t": "960x540", "js": "Object.assign(window.__VUES, {\"rue_saint_jean\": [-252.15, -547.78, -272.77, -491.44, true, \"apresmidi\", null, {\"de\": [-252.15, -547.78, 2.45], \"vers\": [-272.77, -491.44, 2.45], \"fov\": 62}], \"rue_merciere\": [11.78, -741.69, 24.09, -682.96, true, \"apresmidi\", null, {\"de\": [11.78, -741.69, 2.45], \"vers\": [24.09, -682.96, 2.45], \"fov\": 62}], \"rue_victor_hugo\": [-70.77, 197.37, -49.27, 141.35, true, \"apresmidi\", null, {\"de\": [-70.77, 197.37, 2.45], \"vers\": [-49.27, 141.35, 2.45], \"fov\": 62}], \"rue_emile_zola\": [39.99, -104.96, 27.22, -46.34, true, \"apresmidi\", null, {\"de\": [39.99, -104.96, 2.45], \"vers\": [27.22, -46.34, 2.45], \"fov\": 62}]}); 1"}, {"vues": "rue_de_la_republique,rue_president_edouard_herriot,rue_de_brest,montee_de_la_grande_cote", "t": "960x540", "js": "Object.assign(window.__VUES, {\"rue_de_la_republique\": [286.89, -1064.81, 287.86, -1124.81, true, \"apresmidi\", null, {\"de\": [286.89, -1064.81, 2.45], \"vers\": [287.86, -1124.81, 2.45], \"fov\": 62}], \"rue_president_edouard_herriot\": [142.36, -37.42, 149.17, -97.03, true, \"apresmidi\", null, {\"de\": [142.36, -37.42, 2.45], \"vers\": [149.17, -97.03, 2.45], \"fov\": 62}], \"rue_de_brest\": [98.37, -388.6, 101.17, -328.66, true, \"apresmidi\", null, {\"de\": [98.37, -388.6, 2.45], \"vers\": [101.17, -328.66, 2.45], \"fov\": 62}], \"montee_de_la_grande_cote\": [-47.05, -1302.97, -64.73, -1360.31, true, \"apresmidi\", null, {\"de\": [-47.05, -1302.97, 2.45], \"vers\": [-64.73, -1360.31, 2.45], \"fov\": 62}]}); 1"}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
@@ -31,26 +31,3 @@ jobs:
           tail -40 sortie/journal_${{ strategy.job-index }}.txt
       - uses: actions/upload-artifact@v4
         with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1 }
-  range:
-    needs: photo
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
-      - uses: actions/download-artifact@v4
-        with: { path: /tmp/r, merge-multiple: true }
-      - name: renvoi des images sur une branche de résultats
-        run: |
-          N="${GITHUB_REF_NAME#images/}"
-          mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
-          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "images $N"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/$N"
-      - name: ménage des branches temporaires (celles de plus de deux heures, et celle de cet envoi)
-        run: |
-          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; M=$(TZ=Europe/Paris date +%H:%M | awk -F: '{print $1*60+$2}')
-          git push -q "$U" --delete "$GITHUB_REF_NAME" || true
-          for b in $(git ls-remote --heads "$U" 'refs/heads/images/*' 'refs/heads/resultats/*' | sed 's#.*refs/heads/##'); do
-            case "$b" in resultats/facades-*|resultats/sol-*|resultats/devantures-*|resultats/voix-*|resultats/calcul-*) continue;; esac   # longs calculs : gardés jusqu'à leur récolte
-            h=${b##*-}; case "$h" in [0-9][0-9][0-9][0-9][0-9][0-9]) a=$(( (M - (10#${h:0:2}*60 + 10#${h:2:2}) + 1440) % 1440 )); [ $a -gt 120 ] && [ $a -lt 1430 ] && git push -q "$U" --delete "$b" || true;; esac
-          done

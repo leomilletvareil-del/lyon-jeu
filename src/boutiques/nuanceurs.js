@@ -50,7 +50,7 @@ float hb(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.3
 `;
 const sommet = (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + V_PARS).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + V_CORPS).replace('#include <project_vertex>', '#include <project_vertex>\n' + V_MONDE); };
 export function materiaux(ctx, R) {
-  const u = { uNuit: { value: 0 }, uT: { value: 0 }, uMouille: { value: 0 }, uPie: { value: R.pieces }, uFon: { value: R.fonds }, uPan: { value: R.panneaux }, uDeco: { value: R.deco }, uLet: { value: R.lettres }, uLetM: { value: new THREE.Vector4(R.meta.w, R.meta.h, R.meta.marge, R.meta.cap) }, uLibA: { value: null }, uLibB: { value: null }, uEtat: { value: R.etats }, uEns: { value: R.photos || null }, uTab: { value: R.table }, uMoy: { value: R.moyennes }, uJour: { value: .5 }, uRue: { value: new THREE.Vector4(.34, .31, .27, 10) }, uZa: { value: tables(ctx.niveau).A }, uZb: { value: tables(ctx.niveau).B }, uSol: { value: new THREE.Vector3(0, 1, 0) } };
+  const u = { uNuit: { value: 0 }, uT: { value: 0 }, uMouille: { value: 0 }, uPie: { value: R.pieces }, uFon: { value: R.fonds }, uEti: { value: R.etiquettes }, uPan: { value: R.panneaux }, uDeco: { value: R.deco }, uLet: { value: R.lettres }, uLetM: { value: new THREE.Vector4(R.meta.w, R.meta.h, R.meta.marge, R.meta.cap) }, uLibA: { value: null }, uLibB: { value: null }, uEtat: { value: R.etats }, uEns: { value: R.photos || null }, uTab: { value: R.table }, uMoy: { value: R.moyennes }, uJour: { value: .5 }, uRue: { value: new THREE.Vector4(.34, .31, .27, 10) }, uZa: { value: tables(ctx.niveau).A }, uZb: { value: tables(ctx.niveau).B }, uSol: { value: new THREE.Vector3(0, 1, 0) } };
   const bib = ctx.mat.textures; u.uLibA = bib?.A || u.uLibA; u.uLibB = bib?.B || u.uLibB; const NB = R.table.length, simple = ctx.niveau === 'legere';
   // ----- OPAQUE
   const opaque = new THREE.MeshStandardMaterial({ name: 'boutiques_opaque', roughness: 1, metalness: 0 }); opaque.defines = { ...opaque.defines, B_NUIT: 1, ENDUIT: Math.max(0, (ctx.mat.noms || []).indexOf('enduit')), ...(bib ? { B_LIB: 1 } : {}) };
@@ -65,7 +65,11 @@ mat3 bRep(vec3 p, vec3 n, vec2 uv) { vec3 a = dFdx(p), b = dFdy(p); vec2 s = dFd
   int co = int(vInf.x + .5), cd = int(vInf.z + .5); float re = vInf.w / 255.; vec2 dx = dFdx(vUvm), dy = dFdy(vUvm); vec3 base = vCo.rgb; bOcc = vCo.a;
   if (co >= ${DECO}) { vec4 d = textureGrad(uDeco, vec3(vUvm, float(co - ${DECO})), dx, dy); if (cd == ${CODE.FEUILLE}) { float w = max(fwidth(d.a), 1e-3); d.a = clamp((d.a - .42) / w + .5, 0., 1.); if (d.a < .5) discard; } base *= d.rgb; bRug = cd == ${CODE.FEUILLE} ? .62 : .7; }
   #ifdef B_LIB
-  else { vec4 t = uTab[co]; vec4 a = textureGrad(uLibA, vec3(vUvm * t.x, float(co)), dx * t.x, dy * t.x), b = textureGrad(uLibB, vec3(vUvm * t.x, float(co)), dx * t.x, dy * t.x); vec3 tx = a.rgb / uMoy[co]; base *= clamp(mix(vec3(dot(tx, vec3(.33))), tx, t.w), .25, 2.6); bRug = b.b; bMet = t.z; bOcc *= mix(1., b.a, .8); vec2 n = (b.rg * 2. - 1.); bNor = vec3(n, sqrt(max(.05, 1. - dot(n, n)))); }
+  else { vec4 t = uTab[co]; vec4 a = textureGrad(uLibA, vec3(vUvm * t.x, float(co)), dx * t.x, dy * t.x), b = textureGrad(uLibB, vec3(vUvm * t.x, float(co)), dx * t.x, dy * t.x); vec3 tx = a.rgb / uMoy[co]; float pm = 0.;
+    if (co < 9 && cd != ${CODE.DEDANS}) { pm = 1. - smoothstep(1.1, 3.8, vViewPosition.z); float fo = mix(.44, .90, 1. - smoothstep(1.4, 7., vViewPosition.z)); tx = max(pow(max(tx, vec3(.02)), vec3(fo)), vec3(.46)); }   // murs : à quelques pas une pierre de taille ou un enduit est presque uni ; les joints ne sont jamais noirs
+    base *= clamp(mix(vec3(dot(tx, vec3(.33))), tx, t.w), .25, 2.6); bRug = b.b; bMet = t.z; bOcc *= mix(1., b.a, .8); vec2 n = (b.rg * 2. - 1.);
+    if (pm > .01) { int kg = co == 4 || co == 5 ? 5 : co == 6 ? 6 : 1; float eg = uTab[kg].x * 4.6; vec3 qg = vec3(vUvm * eg + .37, float(kg)); float gr = textureGrad(uLibA, qg, dx * eg, dy * eg).g / uMoy[kg].g; vec4 ng = textureGrad(uLibB, qg, dx * eg, dy * eg); base *= mix(1., clamp(pow(gr, 1.3), .58, 1.5), pm * .85); n += (ng.rg * 2. - 1.) * pm * .9; bOcc *= mix(1., ng.a, pm * .5); }   // à bout de nez : le grain de la pierre ou de l'enduit, cinq fois plus fin, reste net
+    bNor = vec3(n, sqrt(max(.05, 1. - dot(n, n)))); }
   #else
   else { vec4 t = uTab[co]; bRug = t.y; bMet = t.z; }
   #endif
@@ -106,7 +110,7 @@ mat3 bRep(vec3 p, vec3 n, vec2 uv) { vec3 a = dFdx(p), b = dFdy(p); vec2 s = dFd
   vitrine.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u); sommet(s);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + F_PARS + /* glsl */`
-uniform sampler2DArray uPie, uFon; uniform highp sampler2D uPan; uniform float uJour; uniform vec4 uRue; uniform vec3 uSol; uniform float uMouille; vec3 pEmi = vec3(0.); vec3 pN = vec3(0., 0., 1.), pRd = vec3(0.); float pOp = 0., pNu = 0.; vec3 pDif = vec3(0.);
+uniform sampler2DArray uPie, uFon, uEti; uniform highp sampler2D uPan; uniform float uJour; uniform vec4 uRue; uniform vec3 uSol; uniform float uMouille; vec3 pEmi = vec3(0.); vec3 pN = vec3(0., 0., 1.), pRd = vec3(0.); float pOp = 0., pNu = 0.; vec3 pDif = vec3(0.);
 #ifdef SIMPLE
 #define NUITF .45
 #define RASE 1.9
@@ -123,10 +127,10 @@ vec4 lisPiece(vec3 p0, vec3 r, float c, float lod0, bool envers) {
   vec2 uf = clamp(proj(p0 + r * zm), vec2(.003), vec2(.997)), g = vec2(0.); vec3 f = textureLod(uFon, vec3(uf, c), clamp(lod0 - 1. + zm * .16, 0., 6.)).rgb, o = vec3(0.); float z = zm, s = 0.; bool cache = false;
   if (lod0 > 1.35 || rase > RASE) { z = min(fk.z, zm); g = proj(p0 + r * z); if (abs(g.x - .5) < .498 && abs(g.y - .5) < .498) s = smoothstep(.38, .58, textureLod(uFon, vec3(g, c), clamp(lod0 - 1., 0., 5.)).a); }
   else {
-    int nk = int(fk.y + .5); vec2 ta = vec2(textureSize(uPie, 0).xy);
+    int nk = int(fk.y + .5); vec2 ta = vec2(textureSize(uEti, 0).xy);
     for (int k = 0; k < 15; k++) {
       if (k >= nk) break; vec4 q = texelFetch(uPan, ivec2(7 + 2 * k, ic), 0); float den = dot(q.xyz, r); if (abs(den) < 1e-4) continue; float zz = (q.w - dot(q.xyz, p0)) / den; if (zz < .01 || zz >= z) continue;
-      vec2 h = proj(p0 + r * zz); if (abs(h.x - .5) > .498 || abs(h.y - .5) > .498) continue; int lb = int(texelFetch(uPie, ivec3(ivec2(h * ta), ic), 0).a * 255. + .5);
+      vec2 h = proj(p0 + r * zz); if (abs(h.x - .5) > .498 || abs(h.y - .5) > .498) continue; int lb = int(texelFetch(uEti, ivec3(ivec2(h * ta), ic), 0).r * 255. + .5);
       if ((lb & 15) == k + 1) { z = zz; g = h; k1 = k; cache = false; } else if ((lb >> 4) == k + 1) { z = zz; g = h; k1 = k; cache = true; }
     }
     if (k1 >= 0) { float w = clamp(.05 * exp2(clamp(lod0, 0., 3.)), .05, .3); s = cache ? 1. : smoothstep(.5 - w, .5 + w * .4, textureLod(uFon, vec3(g, c), 0.).a); }
@@ -168,7 +172,7 @@ vec4 lisPiece(vec3 p0, vec3 r, float c, float lod0, bool envers) {
   lettres.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u); sommet(s);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + F_PARS + /* glsl */`
-#define LUEURF .14
+#define LUEURF ${simple ? '1.1' : '.55'}
 uniform sampler2D uLet; uniform vec4 uLetM; uniform sampler2DArray uDeco; float lA = 1., lVer = 0.; vec3 lEmi = vec3(0.), lAdd = vec3(0.); float lRug = .6, lMet = 0.; vec2 lNor = vec2(0.);
 float sdf(vec2 q) { return (texture(uLet, q).r - .5) * 2. * uLetM.z; }
 `).replace('#include <map_fragment>', /* glsl */`
@@ -184,7 +188,7 @@ float sdf(vec2 q) { return (texture(uLet, q).r - .5) * 2. * uLetM.z; }
       if (ge == ${T.HALO}) { lEmi = col * nuit * .05; lAdd = vec3(1., .86, .66) * exp(-max(-d, 0.) * .30) * smoothstep(-8.6, -5.5, d) * (1. - cov) * nuit * 1.7; col *= mix(1., .45, nuit); } else lEmi = col * nuit * 1.1; }
     else { float n1 = clamp((d + .2) / w + .5, 0., 1.); float c1 = smoothstep(0., 3.2, d); lA = n1 * .6; float on = mix(.75, 1.6, uNuit); lEmi = vec3(0.); col = vec3(.02); lAdd = (mix(vCo.rgb, vec3(1.), .55 * c1) * n1 * 1.5 + vCo.rgb * exp(-max(-d, 0.) * .42) * smoothstep(-8.8, -5., d) * (1. - n1) * .9) * on; }
   } else if (ge == ${T.DECAL}) { vec4 q = texture(uDeco, vec3(vUvm, vInf.w)); col *= q.rgb; lA = q.a * vCo.a; lRug = .7; lEmi = col * nuit; }
-  else if (ge == ${T.LUEUR}) { float v = 1. - vUvm.y; lAdd = col * vCo.a * pow(v, 1.7) * smoothstep(0., .22, vUvm.x) * smoothstep(1., .78, vUvm.x) * nuit * vEt.x * LUEURF; lA = 0.; col = vec3(0.); }
+  else if (ge == ${T.LUEUR}) { float v = clamp(1. - vUvm.y, 0., 1.); lAdd = col * vCo.a * v * sqrt(v) * smoothstep(0., .22, vUvm.x) * (1. - smoothstep(.78, 1., vUvm.x)) * nuit * vEt.x * LUEURF; lA = 0.; col = vec3(0.); }
   else if (ge == 0) { lA = vCo.a; lRug = .05; lVer = 1.; }
   if (lA + lAdd.r + lAdd.g + lAdd.b < .004) discard;
   diffuseColor = vec4(col, lA);

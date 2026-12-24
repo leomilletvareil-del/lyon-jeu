@@ -37,6 +37,15 @@ def peint(H, tri, x0, z0, pas):
                     y = u * ay + v * by + (1 - u - v) * cy
                     if y > H[j, i]: H[j, i] = y
 def plan3(r): return np.linalg.lstsq(np.c_[r[:, 0], r[:, 2], np.ones(len(r))], r[:, 1], rcond=None)[0]
+def oriente(b):
+    """murs d'un volume du laser tournés vers l'extérieur : le côté qui porte le toit est le dedans (livrés dans un sens variable ; à l'envers, facades() les prend pour des doublons et l'immeuble n'a plus que son toit)"""
+    R_ = [(Polygon(q['rings'][0][:, [0, 2]]).buffer(0), float(q['rings'][0][:, 1].mean())) for q in b['surfs'] if q['t'] == 'R' and len(q['rings'][0]) > 3]
+    for q in b['surfs']:
+        if q['t'] != 'W': continue
+        r = q['rings'][0]; p = plan(r)
+        if p is None: continue
+        m, h = r.mean(0), float(r[:, 1].max()) - .5; dedans = [any(y > h and g.contains(Point(m[0] + s * .3 * p['n'][0], m[2] + s * .3 * p['n'][2])) for g, y in R_) for s in (1, -1)]
+        if dedans[0] and not dedans[1]: q['rings'] = [k[::-1].copy() for k in q['rings']]
 def triangule(r):
     """triangles d'un pan de toit vu de dessus"""
     q = r[:-1] if len(r) > 3 and np.allclose(r[0], r[-1]) else r
@@ -85,21 +94,26 @@ class Bloc:
             for J in range(s.B * 4 - 1, s.B * 4 + 5):
                 p = f'{NEUFS}{I}_{J}'
                 if not (os.path.exists(p + '.json') and os.path.exists(p + '.pkl')): continue
-                partis |= set(json.load(open(p + '.json')).get('demolis', [])); q = f'{RAW}laser/toits/{I}_{J}.json'
-                if os.path.exists(q): refaits |= {i for i, v in json.load(open(q)).items() if 'refait' in v and 'demoli' not in v}
+                N_ = json.load(open(p + '.json')); hors = {q['id'] for q in N_['neufs'] if q.get('hors')}; mo = {q['id'] for q in N_['neufs'] if q.get('mo')}; partis |= set(N_.get('demolis', [])); q = f'{RAW}laser/toits/{I}_{J}.json'
+                if os.path.exists(q): refaits |= {(i, abs(v.get('dy', 0))) for i, v in json.load(open(q)).items() if 'refait' in v and 'demoli' not in v}
                 for b in pickle.load(open(p + '.pkl', 'rb')):
                     g = [q['rings'][0] for q in b['surfs'] if q['t'] == 'R']
-                    if not g: continue
+                    if not g or b['id'] in mo: continue      # un monument a déjà son modèle
+                    b['hors'] = b['id'] in hors
                     for q in b['surfs']:
                         for k in q['rings']: k[:, 1] -= Y0
-                        if q['t'] == 'W': q['rings'] = [k[::-1].copy() for k in q['rings']]      # murs livrés tournés vers l'intérieur : retournés, sinon facades() les prend pour des doublons et l'immeuble n'a plus que son toit
+                    oriente(b)
                     b['c'] = np.concatenate(g).mean(0)
                     if s.dans(b['c'][0], b['c'][2], MARGE + 60): neufs.append(b)
         # un immeuble « refait » ne part que si un volume neuf couvre vraiment sa place ; sinon l'ancien reste, avec sa photo
         sol = lambda b: unary_union([Polygon(q['rings'][0][:, [0, 2]]).buffer(0) for q in b['surfs'] if q['t'] == 'R' and len(q['rings'][0]) > 3]); N = [sol(b) for b in neufs]; T = STRtree(N) if N else None; gardes = set()
+        refaits = dict(refaits); bd = sources()['bdnb']
+        def annee(g):
+            q = max(bd['arbre'].query(g), key=lambda i: bd['geo'][i].intersection(g).area, default=None); return None if q is None else ent((bd['ffo'].get(bd['fid'][q]) or {}).get('annee_construction'))
         for b in s.bats:
             if b['id'] in partis and b['id'] in refaits:
-                g = sol(b)
+                g = sol(b); a = annee(g)
+                if a and a < 2016 and refaits[b['id']] < 8: gardes.add(b['id']); continue      # hauteur mal connue en 2018, pas une reconstruction (21 rue Juiverie, 1750) : sa vraie photo vaut mieux qu'un volume nu
                 if T is None or sum(N[k].intersection(g).area for k in T.query(g)) < .35 * g.area: gardes.add(b['id'])
         vieux = [sol(b) for b in s.bats if b['id'] in gardes]      # et un volume neuf posé sur un immeuble gardé ne le double pas
         if vieux: V = unary_union(vieux); neufs = [b for b, g in zip(neufs, N) if g.is_empty or g.intersection(V).area < .5 * g.area]
@@ -197,7 +211,7 @@ def assemble(A, B):
                 q = bd['geo'][i].intersection(emp).area
                 if q > ba: ba, best = q, bd['fid'][i]
         F = bd['ffo'].get(best) or {}; D = bd['dpe'].get(best) or {}; an = ent(F.get('annee_construction')) or ent(at.get('APPDATMIN')) or ent(at.get('COMIDATMIN')); niv = niveaux(at, F); y0 = min([f['v0'] for f in fac] or [b['c'][1]]); tz = [t['r'][:, 1].max() for t in toits]; neuf = at.get('NEUF') == '1'
-        voisin = neuf and b.get('autour', 9) < 4
+        voisin = neuf and (b.get('hors') or b.get('autour', 9) < 4)      # commune voisine : absent des maquettes de Lyon, pas forcément neuf
         if voisin: an = an or 1932 + int(47 * ((b['c'][0] * 7.3 + b['c'][2] * 3.1) % 1.)); niv = (ent(at.get('NIVEAUX')) or -1) + 1 or None      # Villeurbanne, Bron, Caluire… : date inconnue, bâti du XXe siècle
         elif neuf: an = an if an and an > 2015 else 2021; niv = (ent(at.get('NIVEAUX')) or -1) + 1 or None
         sortie.append(dict(id=b['id'], adr=at.get('ADRESSE') or ((bd['adr'].get(best) or {}).get('libelle_adr_principale_ban') or '').split(',')[0] or None, an=an, niv=niv, log=ent(F.get('nb_log')) or ent(at.get('NBAPP')), mur=F.get('mat_mur_txt'), toit=F.get('mat_toit_txt'), usage=F.get('usage_niveau_1_txt') if not neuf else USAGES.get(at.get('USAGE'), F.get('usage_niveau_1_txt') or 'Résidentiel'), volets=D.get('type_fermeture'),

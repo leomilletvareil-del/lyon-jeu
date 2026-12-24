@@ -10,3 +10,4 @@
 
 Mention à afficher dans le menu : « Métropole de Lyon, maquettes 3D texturées 2018, laser et photographie aérienne 2023 » (Licence Ouverte 2.0) ; « Louis XIV », pattarrian, et « Statue girl », HoangHiepVu (CC BY 4.0).
 Les deux modèles CC BY viennent du recueil Hugging Face `codepawl/objaverse-clean-glb`.
+- Vues de rue Panoramax (Métropole de Lyon et contributeurs, Licence Ouverte 2.0 ou CC BY-SA selon la vue) : consultées pour contrôler les façades, jamais livrées avec le jeu.
