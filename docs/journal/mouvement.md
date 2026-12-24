@@ -83,3 +83,20 @@ Lu : REPRISE, CONTRAT, CONTRAT2, VISION, équipes gens / jeu / véhicules, tout 
 - Cheveux longs par-dessus la doudoune (`female-adult-08`), chemise qui dépassait au poignet (`female-agee-02`).
 ### En cours
 - Ferme : `mvt6-015225` (images d'avant les derniers réglages) -> `shots/gens/ferme6` ; `mvt7` -> `shots/gens/ferme7`.
+
+## 7 h 15, 24 décembre (reprise de 6 h 28)
+### Fait
+- **Images compressées** (demande de JEU, 209 -> 75 Mo) : `src/gens/serre.js`, la carte compresse elle-même. Deux défauts trouvés avant publication grâce au vrai jeu sur la ferme : il fallait une caméra à vraie projection (profondeur inversée), et une épreuve au chargement garde tout en clair si un appareil s'y prend mal. Vrai Mac : `shots/gens/mac1`, 44 à 46 dB, aucun personnage abîmé.
+- **Cheveux du niveau moyen** (le vrai défaut d'Hélène, `female-adult-13`, et de `-05`, `-14`) : la simplification reliait des mèches éloignées. Refait dans `lod.mjs`. Le modèle fin va d'abord aux acteurs et aux plus proches.
+- Peau qui perçait le manteau (`female-adult-11`, `-13`) et mèche dans le dos (`-08`).
+- **Parachute** prêt pour ACTIVITÉS (`shots/gens/film/parachute.jpg`), **lèvres** sur les voix de SON.
+- Chute à moto dans le vrai jeu : corps entier, `shots/gens/ferme7/m01_choc.jpg` à `m05_releve.jpg`. Terrasses pleines : `g02_saint_jean.jpg`, `g11_terrasse.jpg`.
+- Vrai Mac du chef (`shots/mac5`, avant ces changements) : `gens` 0,4 à 1,8 ms aux Terreaux, Jacobins, quai ; 6 ms rue de la République quand tout le reste rame (neuf images par seconde).
+- **Versé après la publication de 7 h 23** (pas encore en ligne) : graphe des trottoirs repris sans tout refaire quand on avance (2 à 8 ms, seuls les nouveaux tronçons sont fabriqués, chacun garde sa rue), foule allégée quand le jeu tourne lentement et en cas de panique au loin, caméra qui tombe avec le joueur dans une longue chute, parachute (ouverture plus franche, jambes pendantes). Mesuré : 0,6 à 1,2 ms par image pour 154 personnes.
+- Vrai Mac de 6 h 58 (LUMIÈRE, `lumiere-065801`), dans le jeu, Chrome et Safari : personnages intacts, `gens` 0,4 à 1,4 ms une fois installé, 1,25 rue de la République (3 à 6 avant).
+- Parachute dans le vrai jeu au-dessus de Bellecour : `shots/gens/ferme10/p02_voile.jpg`, `p03_pose.jpg`.
+### En cours
+- Ferme : `mvt10-072055` (dames et taches de sang de près) -> `shots/gens/ferme10` ; `mvt11-073512` (niveaux moyen et lointain de près, parachute) -> `shots/gens/ferme11`. Mac : `lumiere-071839` (le vrai jeu, Chrome et Safari, `tools/gens/mac_jeu.mjs`) -> `shots/gens/mac3` ; `lumiere-070627` a été annulé avant de tourner.
+- Si `s01_taches.jpg` est beau : `PLAIES.oui = true` dans `src/gens/figures.js` (taches de sang sur les vêtements), et le dire à ARMES.
+### Reste à faire
+- Chiens tenus en laisse : aucun modèle réaliste libre trouvé. Files de boulangerie qui avancent. Tenues selon la pluie au-delà du parapluie. Gens de la foule lointaine toujours sur des cycles.

@@ -75,13 +75,13 @@ def tabliers(P, L, F):
             bouts.append(shapely.get_coordinates(shapely.line_interpolate_point(shapely.LineString(c_), np.arange(1, NE + 1))))
         q = np.concatenate([bouts[0][::-1], q, bouts[1]]); t = np.gradient(q, axis=0); t /= np.maximum(np.hypot(*t.T), 1e-6)[:, None]
         o = np.linspace(-1, 1, 9) * min(l / 2, 9.); X.append((q[:, None] + np.c_[-t[:, 1], t[:, 0]][:, None] * o[None, :, None]).reshape(-1, 2)); B.append(q); O_.append(o)
-    X = np.concatenate(X); p, s = L.pont(X[:, 0], X[:, 1]).reshape(-1, 9), L.sol(X[:, 0], X[:, 1]).reshape(-1, 9); i = 0; S = []; T = shapely.STRtree([g.buffer(l / 2 + .5) for g, l, *_ in P])
+    FS = set(fins()); X = np.concatenate(X); p, s = L.pont(X[:, 0], X[:, 1]).reshape(-1, 9), L.sol(X[:, 0], X[:, 1]).reshape(-1, 9); i = 0; S = []; T = shapely.STRtree([g.buffer(l / 2 + .5) for g, l, *_ in P])
     for n_, ((g, l, c, nom, h), q) in enumerate(zip(P, B)):
         n = len(q); a, b = p[i:i + n], s[i:i + n]; i += n; hc = np.median(b[:, 3:6], 1); haut = np.zeros(n, bool)
         for k in T.query(g, predicate='intersects'):                          # sous un pont plus haut : ce n'est pas le nôtre qu'on a mesuré
             if P[k][2] > c: haut |= shapely.contains_xy(T.geometries[k], q[:, 0], q[:, 1])
         y = tablier(a, hc, haut)
-        if y is None: continue
+        if y is None or not all(secteur(*c_) in FS for c_ in q[::6]): continue      # à cheval sur la limite du relief fin : on garde les mesures
         S.append((q, y, l / 2 + .3, c, bool((np.abs(hc[:NE] - y[:NE]) < .35).sum() > 3), bool((np.abs(hc[-NE:] - y[-NE:]) < .35).sum() > 3), n_))
     return S
 def prolonge(S, P):
@@ -130,12 +130,18 @@ def croisements(P, T_, S, L, F):
             bosse = (z - e).max() > .9; dans = lab[r] == k; noms.append((nom, h, round(float(q[(i0 + i1) // 2, 0])), round(float(q[(i0 + i1) // 2, 1])), round((i1 - i0) / 2), round(float((z - e).max()), 1), round(float(np.nanmedian(d - e)), 1)))
             R_ += [(x, y, w, l / 2 + (2.2 if h in O.LARG and O.LARG[h] > 4 else 1.4), float(s), float(bosse)) for (x, y), w, s in zip(q[r], e, dans)]
     return np.array(R_, float).reshape(-1, 6), noms, np.array(BO, float).reshape(-1, 3)
+def soutien(p):
+    """nombre de cases à la même hauteur (à 50 cm près) dans un carré de 9 m : moins de 30, c'est un arc, un câble ou un poteau"""
+    v = np.where(np.isfinite(p), p, -1e3).astype(np.float32); s = np.zeros(p.shape, np.int32); q = np.pad(v, 4, constant_values=-5e3); n, m = p.shape
+    for dj in range(9):
+        for di in range(9): s += np.abs(q[dj:dj + n, di:di + m] - v) < .5
+    return s
 def melange(p):
-    """cases à mi-hauteur entre un tablier et ce qui passe dessous : plus de 60 cm sous un voisin proche, et presque personne à leur niveau"""
+    """cases à mi-hauteur entre un tablier et ce qui passe dessous (plus de 60 cm sous un voisin proche), ou perchées au-dessus (arcs, câbles, poteaux), et presque personne à leur niveau"""
     v = np.where(np.isfinite(p), p, -1e3).astype(np.float32); M = cv2.dilate(v, np.ones((5, 5), np.uint8)); s = np.zeros(p.shape, np.float32); q = np.pad(v, 2, constant_values=-1e3); n, m = p.shape
     for dj in range(5):
         for di in range(5): s += np.abs(q[dj:dj + n, di:di + m] - v) < .2
-    return np.isfinite(p) & (M - v > .6) & (s < 10)
+    b = cv2.erode(np.where(np.isfinite(p), p, 1e3).astype(np.float32), np.ones((5, 5), np.uint8)); return np.isfinite(p) & ((M - v > .6) | (v - b > 1.2)) & (s < 10)
 def cases(P, r, ox, oz):
     """cases d'un secteur à moins de r de leur point le plus proche : (j, i, indice du point)"""
     k = np.nonzero((P[:, 0] > ox - r.max()) & (P[:, 0] < ox + 512 + r.max()) & (P[:, 1] > oz - r.max()) & (P[:, 1] < oz + 512 + r.max()))[0]; m = np.zeros((513, 513), np.uint8)
@@ -151,7 +157,8 @@ def refait(I, J, T_, C, D, BO):
     for c in sorted(D):                                                       # du pont le plus bas au plus haut
         X, Y, W, B, V = D[c]; j, i, a = cases(X, W, ox, oz)
         if not len(j): continue
-        y = Y[a]; q = p[j, i]; vide = y - h[j, i] > .45; loin = ~(np.abs(q - y) <= .45); dessus = q > y + 1.5; k = vide & loin & ~(dessus & ~vu[j, i]) & np.where(B[a], V[a], True) & ~cote[j, i]; p[j[k], i[k]] = y[k]; vu[j, i] = True; st['tablier'] = st.get('tablier', 0) + int(k.sum())
+        y = Y[a]; q = p[j, i]; vide = y - h[j, i] > .45; pr = np.nonzero((X[:, 0] > ox - 40) & (X[:, 0] < ox + 552) & (X[:, 1] > oz - 40) & (X[:, 1] < oz + 552))[0]; e, v = cKDTree(X[pr]).query(np.c_[i + ox, j + oz], k=min(12, len(pr))); e, v = e.reshape(len(j), -1), pr[v.reshape(len(j), -1)]
+        juste = ((e <= W[v] + .5) & (np.abs(Y[v] - q[:, None]) <= .45)).any(1); juste |= np.isfinite(q) & (B[a] | (q > y + 1.5) & (soutien(p)[j, i] >= 30)); k = vide & ~juste & np.where(B[a], V[a], True) & ~cote[j, i]; p[j[k], i[k]] = y[k]; vu[j, i] = True; st['tablier'] = st.get('tablier', 0) + int(k.sum())      # une mesure n'est gardée que si un des ponts d'ici passe à cette hauteur, ou si c'est un large tablier plus haut (pas un arc)
     for _ in range(2):
         b = melange(p)
         if b.any(): p[b] = np.nan

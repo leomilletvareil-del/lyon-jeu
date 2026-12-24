@@ -85,9 +85,9 @@ export async function creerMonde({ base = '', etape = () => {}, flux = null, ind
     h(x, z, y) {
       const S = W.salle; if (S && (S.dans(x, z, y) || (y !== undefined && Math.abs(y - S.repere.y) < 9 && Math.abs(relief.solAt(x, z) - y) > 9))) return S.h(x, z, y); /* juste derrière la porte d'une pièce : son niveau, pas celui de la rue */ const D = y !== undefined && W.modules?.sol?.hauteur ? W.modules.sol : null;
       if (D) {
-        const q = solDessine(D, x, z, y), c = rampeCulee(x, z, y); if (c !== null) return q !== null && Math.abs(q - c) < 0.25 ? q : c; /* au bout d'un pont, la pente qui joint le tablier à la rive passe avant un dessin creusé ou décalé */ if (q !== null && q > y - 0.35 && q < y + 0.35) return q; /* presque toujours */
+        const q = solDessine(D, x, z, y), c = rampeCulee(x, z, y); if (c !== null) return q !== null && Math.abs(q - c) < 0.25 ? q : c; /* au bout d'un pont, la pente qui joint le tablier à la rive passe avant un dessin creusé ou décalé */ if (q !== null && q > y - 0.35 && q < y + 0.35) { if (q < relief.solAt(x, z) + 0.45) return q; /* presque toujours */ return plat(x, z, y) ?? q; }
         /* une marche ou un trou dans le dessin : sur une chaussée, le relief lissé (rampes) décide, aucune rue n'est barrée ; ailleurs, le dessin a raison */
-        if (q !== null) { if (surChaussee(x, z)) { const r = sousRelief(x, z, y); if (Math.abs(r - y) < 0.35) return r; } if (q < y - 0.45) return fente(x, z, y, D) ?? q; return q; }
+        if (q !== null) { if (surChaussee(x, z)) { const r = sousRelief(x, z, y); if (Math.abs(r - y) < 0.35) return r; } if (q < y - 0.45) return fente(x, z, y, D) ?? (q < y - 3 ? bouche(x, z, y) : null) ?? q; return plat(x, z, y) ?? q; }
       }
       if (W.souterrains && y !== undefined) { const q = W.souterrains.sol(x, z, y); if (q !== null) return q; }
       return sousRelief(x, z, y);
@@ -129,6 +129,10 @@ export async function creerMonde({ base = '', etape = () => {}, flux = null, ind
     const p = relief.pontAt(x, z); if (p !== null && Math.abs(p - y) < 0.7) return p; if (!rueLa(x, z)) return null;
     for (const [a, b] of AUTOUR) { const h = S.hauteur(x + a, z + b, y), i = S.hauteur(x - a, z - b, y); if (h !== null && i !== null && Math.abs(h - y) < 0.7 && Math.abs(i - y) < 0.7) return (h + i) / 2; } return null;
   }, rueLa = (x, z) => { const q = reseau.proche(x, z, 9, (e) => e.t <= 7); return !!q && q.d < q.e.width / 2 + 2; }, surChaussee = (x, z) => { const q = reseau.proche(x, z, 9, (e) => e.t <= 6); return !!q && q.d < q.e.width / 2 + 0.6; };
+  /** le sol dessiné monte sur un pont que la rue ne prend pas (tablier du chemin de fer posé en travers) : la voiture reste à l'étage de la rue, celui du relief. null : rien d'anormal */
+  const plat = (x, z, y) => { const r = relief.solAt(x, z); if (Math.abs(r - y) > 0.8 || relief.pontAt(x, z) !== null) return null; const q = reseau.proche(x, z, 9, (e) => e.t <= 6); return q && !q.e.b && !q.e.tunnel && q.d < q.e.width / 2 + 0.6 ? r : null; },
+    /** le sol dessiné s'ouvre sur un souterrain bien plus bas, sans rampe pour y descendre : la rue passe par-dessus */
+    bouche = (x, z, y) => { const r = relief.solAt(x, z); if (Math.abs(r - y) > 0.6 || W.souterrains?.sol(x, z, y) != null) return null; const st = reseau.sousTerre; reseau.sousTerre = true; const q = reseau.proche(x, z, 9, (e) => e.t <= 6); reseau.sousTerre = st; return q && q.d < q.e.width / 2 + 0.6 ? r : null; };
   /** relief publié, rampes des rues comprises : là où le sol dessiné n'est pas chargé, et quand il a un défaut en travers d'une rue */
   const sousRelief = (x, z, y) => {
       let r0 = y; if (y === undefined) { r0 = relief.solAt(x, z); r0 = r0 < YEAU + 0.45 ? Infinity : r0 - 0.3; } const h = relief.hAt(x, z, r0 + 0.9), k = /* sans hauteur connue : le sol, ou le pont au-dessus de l'eau */ W.casesRampes.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)); if (y !== undefined && h < y - 0.45) { const q = joint(x, z, y); if (q !== null) return q; }

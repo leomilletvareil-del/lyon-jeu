@@ -26,7 +26,8 @@ export function moment(E, atmo) {
   const froid = mel(D.froid, 1, voile * .6); return { el, D, froid, trouble, voile, nu, ville, ech, sol, lune, dir, nuitee, Es: F, Ec: Ci, Eh, jour, El, alb, image, hz,
     solEnv: Eh.map((x, i) => x * alb[i] / Math.PI + ville * [.030, .019, .011][i]), rebond: pierre.map((p, i) => p * [1.50, 1.40, 1.24][i] * (Ci[i] * .42 + F[i] * .26 * bat + ville * [.45, .33, .218][i] * (1 - .25 * voile)) / Math.PI), rebondDir: pierre.map((p, i) => p * F[i] * rase * .34 * bat / Math.PI),
     cielP: ech * (1 - voile), nuitZ: [.0125, .0185, .0370].map((x, i) => x * nu * (1 - voile) + fg[i] * voile * .85), nuitH: horizon.map((x, i) => x * nu * (1 - voile * .6) + fg[i] * voile * 1.05),
-    brouillard: [br * br * .020, 1 / (22 + 46 * br)], brumeF: Eh.map((x, i) => (x * .52 + F[i] * .10) / Math.PI + ville * [.074, .056, .040][i]),
+    brouillard: [br * br * .020, 1 / (22 + 46 * br)], brumeF: Eh.map((x, i) => (x * .52 + F[i] * .10) / Math.PI * (1 - .45 * nu) + ville * [.046, .037, .029][i]), // la nuit, l'air reste plus sombre que ce qu'on voit au travers : sinon une colline devient un aplat clair
+   
     nuSol: Nu(En0, 1.10 * ns), nuSolH: Nu(Eh0, 1.10), nuCiel: Ec0.map((x, i) => (x * ech * 1.15 + En[i] * .8 + (E.eclair || 0) * [5, 5.6, 7][i]) / Math.PI), nuBas: Eh.map((x, i) => x * alb[i] * 1.2 / Math.PI + ville * [.115, .070, .038][i]), nuAir: (.35 + M.aod * 3.4) * mel(1, .75, voile),
     rais: M.rais * (.25 + .75 * pal(40, 9, el)) * pal(.01, .05, sol[1]) * (1 - voile) * (nuitee ? 0 : 1),
     ambNuit: Math.min(1, Math.max(D.nuit, voile * (.10 + .14 * M.pluie + .12 * M.orage))) };

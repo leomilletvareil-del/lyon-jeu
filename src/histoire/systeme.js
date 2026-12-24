@@ -11,7 +11,7 @@ import { disque } from './disques.js';
 
 export async function creer(jeu) {
   const D = (jeu.personnages = new Distribution(jeu)), defaits = [], abo = (n, f, o) => defaits.push(jeu.bus.on(n, f, o)); let etat = { version: 1 }, comp = null, amb = null, texs = null;
-  recale(jeu.systemes.get('interieurs')); jeu.partie.inscris({ gens: gensDuJeu((id) => D.corps(id)), missions: missions(jeu) });
+  recale(jeu.systemes.get('interieurs')); jeu.partie.inscris({ gens: gensDuJeu((id) => D.corps(id)), missions: missions(!!jeu.W?.secteurs) });
 
   // la clé d'une réplique : nom du fichier de voix, geste écrit dans la scène
   abo('parle', (e) => { e.cle ||= cleDe(e.qui, e.texte); if (!e.cle) return; const [f] = e.cle.split('_'), r = trouve(f, e.cle); if (r?.geste) try { e.acteur?.joue?.(r.geste, { duree: Math.min(3.5, e.duree) }); } catch { /* geste inconnu */ } }, -10);
