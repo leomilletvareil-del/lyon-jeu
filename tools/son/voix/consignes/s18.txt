@@ -1,0 +1,25 @@
+[rendezvous] estate agent, overexcited, very fast
+03 dry, puzzled
+06 dry
+[conseil] estate agent, whispering loudly, overexcited, very fast
+[gagne] estate agent, ecstatic, tearful
+15 polite, hesitant, disappointed
+16 puzzled
+17 estate agent, desperate enthusiasm
+18 worried
+19 estate agent, triumphant
+20 puzzled, naive
+21 dry, sorry
+22 low, sincere
+23 honest, soft
+24 relieved, grateful, soft
+25 estate agent, outraged, tearful
+26 simple, soft
+27 estate agent, shouting, wounded
+28 dropping the act, quiet, vulnerable
+29 dry, playing for time
+30 delighted, naive
+31 estate agent, shouting with joy, very fast
+32 thoughtful, sorry
+33 estate agent, joyful
+35 dignified clerk, precise

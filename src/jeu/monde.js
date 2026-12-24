@@ -60,7 +60,9 @@ export async function creerMonde({ base = '', etape = () => {}, flux = null, ind
   const eau = C.eau.map((r) => r.map(metres)), gEau = new Grille();
   // l'eau est repérée sur une grille de 2 m, plus rapide qu'un test de polygone
   const m = relief.meta, YEAU = m.eau ?? -6;
-  const surEau = (x, z) => relief.solAt(x, z) < YEAU + 0.45;
+  /* terre ferme plus basse que le fleuve (trémies, quais bas, échangeurs : LASER, ville/relief/sec.json) : la hauteur seule y ferait croire à de l'eau */
+  let sec = null; try { const r = await fetch(base + 'ville/relief/sec.json'); if (r.ok) { const d = await r.json(), s = new Set(); for (const [j, a, b] of d.lignes) for (let i = a; i <= b; i++) s.add(j * 8192 + i); sec = (x, z) => s.has(Math.round((z - d.z0) / d.pas) * 8192 + Math.round((x - d.x0) / d.pas)); } } catch (e) { console.warn('[jeu] terres basses :', e.message); }
+  const surEau = (x, z) => relief.solAt(x, z) < YEAU + 0.45 && !sec?.(x, z);
   /* lacs et étangs, à leur propre altitude (celui de la Tête d'Or est à -3,28) ; les petits bassins de places ne comptent pas */
   const lacs = new Grille(); if (ville) try { const r = await fetch(base + 'ville/relief/eaux.json'); if (r.ok) for (const e of await r.json()) { if (/^(saone|rhone|port)$/.test(e.genre)) continue; const p = Float32Array.from(e.contour.flat()), b = boite(p); let s = 0; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) s += p[j] * p[i + 1] - p[i] * p[j + 1]; if (e.genre !== 'lac' && Math.abs(s) / 2 < (/^Étang/.test(e.nom || '') ? 2500 : 4000)) continue; lacs.mets({ p, b, y: e.y, trous: (e.trous || []).map((t) => Float32Array.from(t.flat())) }, ...b); } } catch (e) { console.warn('[jeu] lacs :', e.message); }
   const lac = (x, z) => { for (const l of lacs.a(x, z)) if (x > l.b[0] && x < l.b[2] && z > l.b[1] && z < l.b[3] && dansAnneau(l.p, x, z) && !l.trous.some((t) => dansAnneau(t, x, z))) return l.y; return null; };
@@ -87,7 +89,7 @@ export async function creerMonde({ base = '', etape = () => {}, flux = null, ind
       if (D) {
         const q = solDessine(D, x, z, y), c = rampeCulee(x, z, y); if (c !== null) return q !== null && Math.abs(q - c) < 0.25 ? q : c; /* au bout d'un pont, la pente qui joint le tablier à la rive passe avant un dessin creusé ou décalé */ if (q !== null && q > y - 0.35 && q < y + 0.35) return q; /* presque toujours */
         /* une marche ou un trou dans le dessin : sur une chaussée, le relief lissé (rampes) décide, aucune rue n'est barrée ; ailleurs, le dessin a raison */
-        if (q !== null) { if (surChaussee(x, z)) { const r = sousRelief(x, z, y); if (Math.abs(r - y) < 0.35) return r; } if (q < y - 0.45) return fente(x, z, y, D) ?? q; return q; }
+        if (q !== null) { if (surChaussee(x, z)) { const r = sousRelief(x, z, y); if (Math.abs(r - y) < 0.35) return r; } if (q < y - 0.45) { const f = fente(x, z, y, D); if (f !== null) return f; if (q < y - 8) { const r = relief.solAt(x, z); if (Math.abs(r - y) < 0.6) return r; } /* bouche de tunnel laissée ouverte sur un autre tunnel, trente étages plus bas (rue Terme) : le terrain est plat, on passe dessus */ } return q; }
       }
       if (W.souterrains && y !== undefined) { const q = W.souterrains.sol(x, z, y); if (q !== null) return q; }
       return sousRelief(x, z, y);
@@ -131,7 +133,7 @@ export async function creerMonde({ base = '', etape = () => {}, flux = null, ind
   }, rueLa = (x, z) => { const q = reseau.proche(x, z, 9, (e) => e.t <= 7); return !!q && q.d < q.e.width / 2 + 2; }, surChaussee = (x, z) => { const q = reseau.proche(x, z, 9, (e) => e.t <= 6); return !!q && q.d < q.e.width / 2 + 0.6; };
   /** relief publié, rampes des rues comprises : là où le sol dessiné n'est pas chargé, et quand il a un défaut en travers d'une rue */
   const sousRelief = (x, z, y) => {
-      let r0 = y; if (y === undefined) { r0 = relief.solAt(x, z); r0 = r0 < YEAU + 0.45 ? Infinity : r0 - 0.3; } const h = relief.hAt(x, z, r0 + 0.9), k = /* sans hauteur connue : le sol, ou le pont au-dessus de l'eau */ W.casesRampes.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)); if (y !== undefined && h < y - 0.45) { const q = joint(x, z, y); if (q !== null) return q; }
+      let r0 = y; if (y === undefined) { r0 = relief.solAt(x, z); r0 = r0 < YEAU + 0.45 && !sec?.(x, z) ? Infinity : r0 - 0.3; } const h = relief.hAt(x, z, r0 + 0.9), k = /* sans hauteur connue : le sol, ou le pont au-dessus de l'eau */ W.casesRampes.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)); if (y !== undefined && h < y - 0.45) { const q = joint(x, z, y); if (q !== null) return q; }
       if (!k) return h; let bon = h, bt = 99; for (const r of k) { if (r.t >= bt) continue; const u = (x - r.x) * r.dx + (z - r.z) * r.dz, v = Math.abs((x - r.x) * -r.dz + (z - r.z) * r.dx); if (u >= 0 && u <= r.L && v <= r.l) { const q = r.h0 + (r.h1 - r.h0) * (u / r.L); const d = y === undefined ? 0 : Math.abs(q - y); if (y === undefined || (d < 2.4 && d <= Math.abs(h - y) + 0.3)) { bon = q; bt = r.t; } /* jamais une rampe qui passe loin dessous quand le sol est là */ } } return bon; /* là où deux rampes se croisent, la rue la plus grande l'emporte */
   };
   const rampeCulee = (x, z, y) => {

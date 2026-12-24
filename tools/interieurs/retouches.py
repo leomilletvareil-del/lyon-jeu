@@ -15,8 +15,8 @@ def planque(P):
     P['points'].update(cuisine=[-1.9, 7.35, 0, 0], canape=[.85, 2.27, 0, 180], fenetre=[1.05, 1.15, 0, 180], coffre=[-.3, 5.35, 0, 90])
 def bouchon_mado(P):
     P['points'].update(dedans=[-.65, 1.65, 0, 0], sortie_secours=[2.85, 13.9, 0, 0])   # la première table est juste devant la porte
-# hauteur du plancher au-dessus du seuil de l'immeuble : le quatrième étage du 1 rue Bodin, croisées en face des vraies (appui relevé à 74,50 m)
-POSES = {'planque': {'dy': 18.8}}
+# hauteur du plancher au-dessus du seuil de l'immeuble. Au 1 rue Bodin, l'aile réelle ne fait que 4 à 5 m de profondeur : ses murs traverseraient la pièce à tout étage. Plancher juste au-dessus du vrai toit (84,9 m)
+POSES = {'planque': {'dy': 30.2}}
 def retouche(cle, P):
     if cle in ('planque', 'bouchon_mado'): globals()[cle](P)
     return P

@@ -1,0 +1,80 @@
+@ s19 « Viager » — Zef, de jour, après s18. Monsieur Bouchut, 91 ans, a déjà enterré trois acheteurs. Le quatrième voudrait que ça avance. Zef le promène toute une journée, et il va très bien.
+
+== annonce [sms:philomene]
+1 philomene : J'ai un client en viager. Le vendeur est vivant. C'est tout le problème du client. Place Chardonnet ?
+
+== rendezvous | Place Chardonnet. Un homme de quarante-six ans, costume serré, une liste à la main.
+2 passant~Monsieur Delorge : J'ai acheté en viager. Un bouquet, puis une rente, jusqu'au décès.
+3 zef : Toutes mes condoléances.
+4 passant~Monsieur Delorge : Justement, non. Il a quatre-vingt-onze ans et il fait du vélo.
+5 zef : C'est une bonne nouvelle.
+6 passant~Monsieur Delorge : Pour lui. Promenez-le. Toute la journée. Des escaliers. Des courants d'air.
+7 zef : Vous voulez que je le tue ?
+8 passant~Monsieur Delorge (offensé) : Je veux qu'il PROFITE !
+
+== bouchut | Une porte s'ouvre. Une casquette, une canne sous le bras.
+9 passant~Monsieur Bouchut : C'est vous, le quatrième ?
+10 zef : Le quatrième quoi ?
+11 passant~Monsieur Bouchut : Les autres m'envoyaient une infirmière. Vous, vous avez une auto. On progresse.
+12 passant~Monsieur Bouchut : Elle monte à combien ?
+
+== route [route] | En voiture. Il a baissé la vitre, il tient sa casquette.
+13 passant~Monsieur Bouchut : Le premier, c'était un dentiste. Il est mort en 1994. Une olive.
+14 zef : Et le deuxième ?
+15 passant~Monsieur Bouchut : Un monsieur très bien. Il faisait de la course à pied.
+16 zef : Et le troisième ?
+17 passant~Monsieur Bouchut : Il est venu voir si j'allais mal. Il a raté la marche. Elle est d'époque.
+18 zef : Vous avez pas peur, à cette vitesse ?
+19 passant~Monsieur Bouchut : De quoi ? J'ai déjà tout signé.
+
+== vite [variantes] | L'aiguille est bien haut.
+20 passant~Monsieur Bouchut : Ah ! Là, on sent l'air !
+21 passant~Monsieur Bouchut : Soixante-dix ! Comme moi, quand j'étais jeune !
+22 passant~Monsieur Bouchut : Prenez-le plus serré, le virage. J'ai une bonne hanche. Elle est neuve.
+
+== lent [variantes] | On roule comme il faut.
+23 passant~Monsieur Bouchut : Plus vite, jeune homme. À cette vitesse, j'ai le temps de vieillir.
+24 passant~Monsieur Bouchut : Vous conduisez comme un notaire.
+25 passant~Monsieur Bouchut : On est garés ?
+
+== content | Il a remis sa casquette à l'endroit.
+26 passant~Monsieur Bouchut : Bon. Maintenant, un peu d'exercice. Je vous préviens, je marche devant.
+
+== monte [variantes] | Montée de la Grande-Côte. Il est déjà loin.
+27 passant~Monsieur Bouchut : Je monte ça tous les matins. Le soir, je recommence, j'ai oublié.
+28 passant~Monsieur Bouchut : Respirez par le nez ! Par le NEZ !
+29 passant~Monsieur Bouchut : C'est là que le dentiste s'arrêtait !
+30 zef : Monsieur Bouchut ! Attendez-moi ! C'est moi qui vous promène !
+
+== haut | En haut. Monsieur Delorge arrive aussi, violet, une main au mur.
+31 passant~Monsieur Delorge : Il est… monté ?
+32 passant~Monsieur Bouchut : Asseyez-vous, mon petit. Vous êtes tout rouge. Vous avez mangé ?
+33 passant~Monsieur Delorge : Je… vous laisse… une minute.
+34 passant~Monsieur Bouchut (à Zef, très bas) : Il a quel âge ?
+35 zef : Quarante-six.
+36 passant~Monsieur Bouchut : C'est jeune.
+
+== quai | Quai de la Pêcherie, le soir. Monsieur Bouchut a plié sa veste sur le parapet.
+37 zef : Vous faites quoi ?
+38 passant~Monsieur Bouchut : Ma trempette. Tous les ans, le jour du chèque.
+39 passant~Monsieur Delorge : En DÉCEMBRE ? Très bien ! Enfin, non ! Enfin, attention, ça gli…
+
+== plouf | Un très gros bruit d'eau.
+40 zef (un temps) : C'est lequel ?
+41 passant~Monsieur Bouchut (il est sec) : Le quatrième.
+
+== fin | Monsieur Delorge, dans la couverture de Gisèle, éternue. Monsieur Bouchut lui tient sa liste.
+42 passant~Monsieur Delorge : Je revends.
+43 passant~Monsieur Bouchut : Ils disent tous ça.
+44 passant~Monsieur Bouchut : Et vous, jeune homme ? Un trois-pièces, traversant, vue sur moi ?
+45 zef : Non merci.
+46 passant~Monsieur Bouchut : Vous êtes bien élevé. Ou bien renseigné.
+
+== echec_voiture [variantes] | La voiture ne roule plus.
+47 passant~Monsieur Bouchut : Déjà ? Elle avait quel âge ?
+
+== echec_seme [variantes] | Il a disparu dans les escaliers.
+48 passant~Monsieur Bouchut : Je vous ai perdu, jeune homme ! Ne bougez pas, je viens vous chercher !
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+49 basile : Un promeneur de quatre-vingt-onze ans, rentré en pleine forme. Un propriétaire, rentré en couverture.

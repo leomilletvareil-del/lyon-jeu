@@ -43,13 +43,14 @@ export const MODELES = {
   ambulance: { fichier: 'fourgon_secours', livree: 5, couleur: '#f1f1ee', jouable: true, titre: 'Ambulance', usage: 'secours' },
   pompiers: { fichier: 'fourgon_secours', livree: 6, couleur: '#b30f12', jouable: true, titre: 'Fourgon de pompiers', usage: 'secours' },
   pompiers_echelle: { fichier: 'echelle', livree: 6, couleur: '#b30f12', jouable: true, titre: 'Grande échelle', usage: 'secours', physique: 'camion' },
+  marche: { fichier: 'marche', jouable: true, titre: 'Camion de marché', usage: 'marche', physique: 'camion', teintes: [{ couleur: '#ece7da', couleur2: '#2f5d3a', motif: 'toit' }, { couleur: '#f0eee6', couleur2: '#a3171c', motif: 'toit' }] },
   camion: { fichier: 'camion', jouable: true, titre: 'Camion', couleur: '#e9e9e6', usage: 'ville', physique: 'camion' },
   benne: { fichier: 'benne', livree: 7, couleur: '#3c7a45', jouable: true, titre: 'Benne à ordures', usage: 'ville', physique: 'camion' },
   bus: { fichier: 'bus', teintes: BUS, jantes: 'aucune', jouable: true, titre: 'Bus', usage: 'transport', physique: 'camion' },
   zodiac: { fichier: 'zodiac', jouable: true, titre: 'Semi-rigide', usage: 'eau', teintes: ['#5b5f64', '#a3171c', '#0f1012', '#d9560f'], physique: 'bateau', jantes: 'aucune' },
   vedette: { fichier: 'vedette', jouable: true, titre: 'Vedette', usage: 'eau', teintes: ['#6b2a1c', '#1f3557', '#e7e7e4', '#0f1012'], physique: 'bateau', jantes: 'aucune' },
   police_vedette: { fichier: 'zodiac', fixe: true, jouable: true, titre: 'Semi-rigide de la police', couleur: '#1a2230', usage: 'eau', physique: 'bateau', jantes: 'aucune' },
-  barque: { fichier: 'barque', jouable: true, titre: 'Barque', usage: 'eau', teintes: ['#2f5d3a', '#8c2f28', '#38618f', '#c9c4b4'], physique: 'bateau', jantes: 'aucune' },
+  barque: { fichier: 'barque', jouable: true, titre: 'Barque', usage: 'eau', teintes: ['#2f5d3a', '#8c2f28', '#38618f', '#c9c4b4'], physique: 'bateau', jantes: 'aucune', hasard: { rames: 1 } },
   aviron: { fichier: 'aviron', jouable: true, titre: 'Skiff d’aviron', usage: 'eau', teintes: ['#a3171c', '#1f3557', '#c7a019'], physique: 'bateau', jantes: 'aucune' },
   peniche: { fichier: 'peniche', jouable: true, titre: 'Péniche', usage: 'eau', teintes: ['#1d3b2c', '#1f2f4a', '#3a1418', '#1c1e22'], physique: 'bateau', jantes: 'aucune' },
   peniche_fete: { fichier: 'peniche_fete', fixe: true, jouable: true, titre: 'Péniche dansante', usage: 'eau', couleur: '#101114', physique: 'bateau', jantes: 'aucune' },
@@ -82,12 +83,14 @@ export function finition(p) { const o = typeof p === 'object' && p ? p : { coule
 export function metsPeinture(reg, l, v) { const p = v.peinture; reg.met(l, 0, p.c[0], p.c[1], p.c[2], p.fin); reg.met(l, 1, p.c2[0], p.c2[1], p.c2[2], p.motif); }
 let connu = () => true, pret = () => true, demande = () => {};
 /** posé par index.js : (fichier) => fabriqué ? ; chargé ? ; à charger pour plus tard */
-export const reglesConnus = (f, p, d) => { connu = f; if (p) pret = p; if (d) demande = d; };
+const LISTES = new Map(); // modèles et poids, une fois pour toutes par usage, quartier et moment : à l'arrivée dans un lieu, cent tirages se suivent
+export const reglesConnus = (f, p, d) => { connu = f; LISTES.clear(); if (p) pret = p; if (d) demande = d; };
 const HORS = { roule: (m) => m.usage === 'courant', gare: (m) => m.usage === 'courant', deux_roues: (m) => m.usage === 'deux_roues' };
 /** Tire un véhicule au sort : usage 'roule' (dont 14 % de deux-roues), 'gare' ou 'deux_roues' ; r = nombre ou fonction de hasard 0..1, c = { route (classe de voie), quartier, heure, postures }.
  *  postures : à mettre à true quand le jeu sait asseoir quelqu'un d'après fiche.conducteur.posture. Sans cela, seulement un vélo et un scooter simples : les autres deux-roues faisaient lever une exception au moment d'asseoir leur conducteur. */
 export function tireVehicule(usage = 'roule', r = Math.random, c = {}) {
-  const h = typeof r === 'function' ? r : ((s) => () => { s = (s * 16807 + .5) % 1; return s; })(r), nuit = c.heure !== undefined && (c.heure > 22 || c.heure < 6), L = Object.entries(MODELES).filter(([, m]) => (HORS[usage] || HORS.roule)(m) && connu(m.fichier)).filter(([k]) => usage !== 'deux_roues' || c.postures || k === 'velo' || k === 'scooter').map(([k, m]) => [k, (m.poids || 1) * (m.quartier?.[c.quartier] ?? 1) * (nuit && m.nuit !== undefined ? m.nuit : 1)]);
+  const h = typeof r === 'function' ? r : ((s) => () => { s = (s * 16807 + .5) % 1; return s; })(r), nuit = c.heure !== undefined && (c.heure > 22 || c.heure < 6), cle = `${usage}|${c.quartier}|${nuit}|${!!c.postures}`; let L = LISTES.get(cle);
+  if (!L) LISTES.set(cle, (L = Object.entries(MODELES).filter(([, m]) => (HORS[usage] || HORS.roule)(m) && connu(m.fichier)).filter(([k]) => usage !== 'deux_roues' || c.postures || k === 'velo' || k === 'scooter').map(([k, m]) => [k, (m.poids || 1) * (m.quartier?.[c.quartier] ?? 1) * (nuit && m.nuit !== undefined ? m.nuit : 1)])));
   if (usage === 'roule' && !c.sansDeuxRoues && h() < .14) return tireVehicule('deux_roues', h, c);
   const pioche = (l) => { let x = h() * l.reduce((a, q) => a + q[1], 0); for (const [k, p] of l) { x -= p; if (x <= 0) return k; } return l[0][0]; };
   // un modèle absent est demandé pour la suite, et la rue montre un de ceux qui sont là

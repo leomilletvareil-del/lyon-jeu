@@ -8,4 +8,6 @@ export const BRAS = {
   bar_navettes: { nom: 'Nono la Presse', court: 'Nono', avatar: 'male-adult-06 male-adult-12', mise: 20, force: 0.92, dit: ['J’ai tenu une imprimerie avec ce bras-là. L’autre, c’est pour le café.'], gagne: 'Tout en papier, les jeunes.', perd: 'Attends. J’étais du mauvais côté du bras.' },
   bar_velours: { nom: 'Marie-Jo Cric', court: 'Marie-Jo', avatar: 'female-adult-09 female-adult-13', mise: 50, force: 1.03, dit: ['Garagiste. Je change une roue sans poser la voiture.'], gagne: 'Serre pas les dents, ça sert à rien. Serre la main.', perd: 'Tu fais quoi samedi ? J’ai un moteur à descendre.' },
   bar_franc_jeu: { nom: 'Le Silencieux', court: 'Le Silencieux', avatar: 'male-adult-10 male-adult-07', mise: 90, force: 1.10, dit: ['…'], gagne: 'Bien essayé.', perd: '… Respect.' },
+  /** Durance est à HISTOIRE : ici elle joue et se tait ; ses mots arrivent par le téléphone (docs/histoire/accroches.md). Main gauche, comme elle l'annonce. */
+  bar_pied_marin: { nom: 'Durance Ravat', court: 'Durance', avatar: 'female-adult-04', habits: { couleurs: { haut: 0x4a2d22, bas: 0x4d5240 } }, recit: 'durance', apres: 'h06', mise: 0, force: 1.0, gauche: true, dit: [] },
 };

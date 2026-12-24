@@ -2,6 +2,13 @@
 
 **Pour reprendre** : `cd /home/claude/raw/eq_photo && nohup setsid ./boucle.sh >> boucle.log 2>&1 &` : le centre (30 secteurs, le plus vu d'abord) puis toute la ville, tout seul ; une seconde boucle s'arrête d'elle-même. État : `eq_photo/etat.json` (par secteur : version, secondes de processeur, Mo). Après toute modification validée des outils : `./fige.sh` (la boucle travaille sur la copie figée `eq_photo/chaine/`).
 
+## 24 décembre, 7 h 35 : pour reprendre
+1. **Récolter la ville en version 12** : `tools/ferme/facades.sh recolte ville-071556` (essai regardé, bon ; à 7 h 32 un lot en route, treize en file). Secteur 2_4 déjà installé en version 12, le reste est en version 11, et 41 secteurs lointains de l'est et du sud en version 9.
+2. Contrôler comme `eq_photo/qual/controle11.py` (volumes sans murs, immeubles disparus, pages d'images), puis regarder dans le jeu une rue du centre, la Part-Dieu (6_3) et Villeurbanne (8_2).
+3. Refaire le comptage **sur les mêmes 60 façades** : `tools/verrou.sh python3 tools/facades/echantillon.py 60 @/home/claude/raw/eq_photo/pl/tirage60.json /home/claude/raw/eq_photo/pl/v12`, comparer à 15 / 26 / 19 et l'écrire dans `docs/EXACTITUDE.md`. Les photos du 3e, d'une partie du 4e et du 8e sont effacées : `python3 tools/facades/photos.py 3` les reprend.
+4. Relancer l'horizon : `tools/verrou.sh --fond python3 tools/kit-facades/volumes.py horizon`.
+La boucle locale reste en pause (`raw/eq_photo/pause`).
+
 ## 24 décembre, 6 h 50
 - **En ligne : version 11 réparée** (publiée à 6 h 32). Cinq des six immeubles manquants du centre remis à 2 h 38 (`eq_photo/qual/remet6.py`, puis `greffe.py`) ; le sixième, 69382AK50, est une fiche vide de la maquette.
 - **Version 12 partie : `ville-071556`** (toute la ville) et l'essai `essai12b-064134` (2_4, 8_2, 6_3). **Ne récolter la ville qu'après avoir regardé les planches de l'essai** (`tools/ferme/facades.sh recolte ville-071556`). `ville-021523` et `essai12-020955` sont abandonnés (erreur dans `prepare_vues` : aucune façade complétée depuis la rue ; annulé par moi à 2 h 40).
