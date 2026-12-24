@@ -59,6 +59,8 @@ SITES_NOMS = {      # fabriqués sans maquette : theatres.py
     'theatre_antique': 'Théâtre antique de Fourvière',
     'odeon_antique': 'Odéon antique de Fourvière',
     'amphitheatre_trois_gaules': 'Amphithéâtre des Trois-Gaules',
+    'gros_caillou': 'Le Gros Caillou',
+    'tour_to_lyon': 'Tour To-Lyon',
 }
 
 
@@ -92,7 +94,9 @@ ORDINAIRES = {      # monuments tirés d'un immeuble ordinaire (depuis_ordinaire
     'saint_polycarpe': ('Église Saint-Polycarpe', 'ORD_SAINT_POLYCARPE', [(1, '69381AP67')]),
     'saint_just': ('Église Saint-Just', 'ORD_SAINT_JUST', [(5, '69385AR73')]),
     'temple_change': ('Loge du Change', 'ORD_TEMPLE_CHANGE', [(5, '69385AE63')]),
-    'parc_tete_or': ('Parc de la Tête d’Or, serres et pavillons', 'ORD_PARC_TETE_OR', [(6, '69386AC1')]),
+    'mur_canuts': ('Mur des Canuts', 'ORD_MUR_CANUTS', [(4, '69384AS168'), (4, '69384AS35'), (4, '69384AS34')]),
+    'fresque_lyonnais': ('Fresque des Lyonnais', 'ORD_FRESQUE_LYONNAIS', [(1, '69381AI137')]),
+    'parc_tete_or': ('Parc de la Tête d’Or, grandes serres', 'ORD_PARC_TETE_OR', [(6, '69386AC1')]),
 }
 BATIMENTS.update(ORDINAIRES)
 def _remplaces():
@@ -106,3 +110,7 @@ PONTS.update(PONTS_VILLE)
 # bâtiments anciens à fenêtres et portes de bois : menuiseries dessinées au net à la place de la photo
 ANCIENS = {'prefecture', 'mairie_1', 'mairie_2', 'mairie_3', 'mairie_4', 'mairie_5', 'mairie_6', 'mairie_7', 'mairie_8', 'gare_perrache', 'gare_brotteaux', 'gare_saint_paul', 'douane', 'universite_catholique', 'universite_quais', 'lycee_saint_just', 'conservatoire', 'institut_lumiere', 'brasserie_perrache',
            'manufacture_tabacs', 'bourse_travail', 'hotel_des_postes', 'monoprix', 'palais_justice', 'celestins', 'bourse', 'beaux_arts', 'hotel_dieu', 'hotel_de_ville', 'saint_polycarpe', 'saint_just', 'fourviere', 'saint_jean', 'saint_nizier'}
+
+NEUFS = {      # construits après la maquette de 2018 : contour, pied, hauteur (OpenStreetMap et laser 2023), identifiants chez LASER et FAÇADES
+    'tour_to_lyon': dict(ids=['Na2101275732'], poly=[(2060.5, -204.4), (2110.1, -211.7), (2115.3, -176.6), (2065.7, -169.3)], y0=-.6, h=170.6),
+}

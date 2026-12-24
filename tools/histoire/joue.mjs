@@ -50,6 +50,7 @@ export async function joue({ jeu, Pilote }, id, { vrai = false, choix = [], eche
     jeu.pas(DT); t += DT; const e = `${m.ligne}|${m.extra}|${jeu.dialogues.c?.texte}|${J.x.toFixed(0)},${J.z.toFixed(0)}`; if (e === vu) immobile += DT; else { vu = e; immobile = 0; } if (bavard && immobile > 12 && immobile < 12 + DT) { const i = jeu.invites.cherche(); dit(`   ? invite ${i ? i.t + ' ' + i.texte : 'aucune'}, figé ${jeu.figeUi}, occupé ${jeu.marcheur.occupe}, points ${jeu.invites.points.map((p) => p.texte + ' à ' + Math.hypot(p.x - J.x, p.z - J.z).toFixed(1) + ' m').join(' ; ')}, véhicules ${jeu.vehicules.pres(J.x, J.z, 9).map((v) => v.modele + ' ' + v.etat + ' ' + (v === c) + ' y' + v.y.toFixed(1)).join(' ; ')}, moi y ${J.y.toFixed(1)}`); }
     if (immobile > (vrai ? 90 : 30)) { dit(`BLOQUÉE sur « ${m.ligne} » (cible ${c ? c.x.toFixed(0) + ',' + c.z.toFixed(0) : 'aucune'}, joueur ${J.x.toFixed(0)},${J.z.toFixed(0)}, ${J.pied ? 'à pied' : 'en voiture'})`); P.termine(null); ban = 'bloquée'; break; }
     if (k++ % 15 === 0) await new Promise((r) => setTimeout(r)); }
+  if (typeof window !== 'undefined') for (const e of erreurs.splice(0)) journal.push('ERREUR ' + e.slice(0, 900)); /* dans le navigateur, elles ne paraissent nulle part ailleurs */
   o1(); o2(); o3(); jeu.pilote = jeu.piloteMarche = null; void chemin; return { ok: gagnee, texte: ban || (gagnee ? 'réussie, sans bandeau' : 'pas finie : ' + ligne), secondes: Math.round(t), dites, journal, reprises, coinces };
 }
 if (process.argv[1]?.endsWith('joue.mjs')) {

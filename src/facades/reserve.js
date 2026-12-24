@@ -10,7 +10,7 @@ export class Reserve {
     this.P = pose('position', new Float32Array(sommets * 3), 3, false); this.A = CHAMPS.map(([n, , T, t, norm]) => pose(n, new T(sommets * t), t, norm)); this.I = new THREE.BufferAttribute(new Uint32Array(indices), 1); this.I.setUsage(THREE.DynamicDrawUsage); b.setIndex(this.I); b.setDrawRange(0, 0);
     b.boundingSphere = new THREE.Sphere(new THREE.Vector3(), Infinity); const m = (this.m = new THREE.Mesh(b, matiere)); m.name = nom; m.frustumCulled = false; m.matrixAutoUpdate = false; m.receiveShadow = true; m.visible = false; gr.add(m); this.octets = sommets * 36 + indices * 4; this.E = new Set(); grappe(m, 512, 4);
     m.onBeforeRender = (r, s, cam) => { m._multiDrawCount = 0; champ(cam); const V = X.voile, oeil = V.pour(cam); for (const e of this.E) { const q = e.bb; if (e.v.visible && dansChamp(q[0] - 1.5, q[1] - 3, q[2] - 1.5, q[3] + 1.5, q[4] + 5, q[5] + 1.5) && !(oeil && V.cache(q[0] - 1.5, q[2] - 1.5, q[3] + 1.5, q[5] + 1.5, q[4] + 6))) trace(m, e.c, e.k); } };
-    if (ombre) { m.castShadow = true; m.customDepthMaterial = ombre; m.onBeforeShadow = (r, o, c, sc) => { m._multiDrawCount = 0; if (sc.right > GRANDE) return; champ(sc); for (const e of this.E) { const q = e.bb; if (e.v.ombre && e.gros && dansChamp(q[0] - 1.5, q[1] - 3, q[2] - 1.5, q[3] + 1.5, q[4] + 5, q[5] + 1.5)) trace(m, e.c, e.gros); } }; }
+    if (ombre) { m.castShadow = true; m.customDepthMaterial = ombre; m.onBeforeShadow = (r, o, c, sc) => { m._multiDrawCount = 0; if (sc.right > GRANDE) return; champ(sc); for (const e of this.E) { const q = e.bb; if (e.v.ombre && e.v.b.om && e.gros && dansChamp(q[0] - 1.5, q[1] - 3, q[2] - 1.5, q[3] + 1.5, q[4] + 5, q[5] + 1.5)) trace(m, e.c, e.gros); } }; }
   }
   /** g : géométrie de l'ouvrier (positions entières autour de g.o) ; rend la place occupée, ou null si la réserve est pleine */
   pose(g, bb, v) {
@@ -19,7 +19,7 @@ export class Reserve {
     CHAMPS.forEach(([, cle, , t], j) => { this.A[j].array.set(g[cle], a * t); this.touche(this.A[j], a * t, n * t); }); for (let j = 0; j < k; j++) I[c + j] = g.I[j] + a; this.touche(this.I, c, k); this.tri += k / 3; this.fin(); const e2 = { r: this, a, n, c, k, gros: g.gros, bb, v }; this.E.add(e2); return e2;
   }
   retire(e) { this.E.delete(e); this.s.rend(e.a, e.n); this.i.rend(e.c, e.k); this.tri -= e.k / 3; this.fin(); }
-  touche(q, d, n) { q.addUpdateRange(d, n); q.needsUpdate = true; }
+  touche(q, d, n) { q.addUpdateRange(d, n); q.needsUpdate = this.neuf = true; }
   fin() { this.b.setDrawRange(0, this.nI); this.m.visible = this.tri > 0; }
   get aMat() { return this.b.attributes.aMat; }
   dispose() { this.gr.remove(this.m); this.b.dispose(); }

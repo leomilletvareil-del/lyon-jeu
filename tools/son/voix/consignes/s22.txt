@@ -1,0 +1,42 @@
+01 anxious, never finishing sentences
+02 guessing, calm
+03 ashamed, brief
+04 casual
+05 discouraged, embarrassed
+06 kind, sincere
+07 resigned, funny
+08 embarrassed, hinting, hopeful
+09 suspicious
+10 proud, solemn
+[depart] monotone examiner, dry, administrative, bored
+12 imitating a hesitant friend, unsure
+14 imitating a hesitant friend, embarrassed
+[route_un] monotone examiner, dry, unmoved
+17 pretending calm, nervous
+19 pretending calm, insisting
+21 honest, nervous
+23 nervous, faltering
+[route_deux] monotone examiner, dry, unmoved
+25 pretending calm, nervous
+28 panicked, shouting
+[portegant_cri] shouting politely from a car, out of breath
+[faute_vitesse] monotone examiner, writing notes, dry
+[faute_feu] monotone examiner, writing notes, dry
+[faute_choc] monotone examiner, writing notes, dry
+[faute_trottoir] monotone examiner, writing notes, dry
+42 placid policeman, slow
+43 monotone examiner, approving, dry
+44 monotone examiner, dry, solemn
+45 monotone examiner, dry
+46 pretending calm
+47 monotone examiner, dry
+48 monotone examiner, slightly moved, slower
+49 monotone examiner, solemn
+50 relieved, moved, soft
+51 monotone examiner, dry, kind
+52 moved, dreamy
+53 smiling, soft
+54 tearful joy, dreamy
+55 monotone examiner, final
+56 monotone examiner, weary, dry
+57 dignified clerk, ironic, proud

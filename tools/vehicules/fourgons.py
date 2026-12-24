@@ -40,7 +40,7 @@ def fourgon(h=.010, genre='utilitaire'):
     A.p.Z.setdefault('bouc', A.p.zone('peau')[:0]); A.zone('bouc', 'plastique', piece='pc_av'); A.zone('boucr', 'plastique', piece='pc_ar'); A.finit(); A.y_pb0, A.y_pb1 = 1.30, 2.18
     A.plaque(1, .585, piece='pc_av'); A.plaque(-1, .555, piece='pc_ar'); A.embleme(1, .965, 1.25, 1); A.equipe(antenne=False, camera=False, radars=(None, .56), ess=False); A.essuie([(.62, -.18, 1.27, 1.40), (-.10, -.78, 1.27, 1.42)])
     A.retro(zp0-.03, 1.42, 1.55, 'plastique', 'plastique'); s_ = A.cote(np.linspace(zp1-.10, zr+.35, 12), np.full(12, 1.22), -.004); A.tube(s_, .010, 'plastique', n=6)  # rail de la porte coulissante
-    A.tube(A.cote(np.linspace(zf-1.0, zr+.10, 26), np.full(26, .72), -.006), .026, 'plastique', n=8) if not sec else None
+    if not sec: A.filet([(zf-1.0, zp0+.185, 'caisse'), (zp0+.155, zp1+.012, 'porte_av*'), (zp1-.062, zp1-1.288, 'porte_ar*'), (zp1-1.312, zr+.10, 'caisse')], .72, .006, .024, 'plastique', 8)
     A.poignee(zp1+.17, 1.10, 'porte_av*', .19, .036, 'plastique'); A.poignee(zp1-.19, 1.10, 'porte_ar*', .19, .036, 'plastique'); A.boite((.075, 1.12, zr-.012), (.042, .20, .030), 'plastique', .010, piece='battant_*')
     for y in (.95, 1.75): A.boite((.935, y, zr+.016), (.055, .055, .034), 'peinture', .010)
     A.boite((0, .455, zr-.015), (1.30, .045, .16), 'plastique', .012, seul=True, piece='pc_ar')

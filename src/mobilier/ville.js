@@ -55,7 +55,7 @@ export async function creerVille(ctx) {
   async function secteur(I, J) {
     const k = I + '_' + J; if (S.has(k)) return S.get(k).pret; const s = { I, J, liste: [], lots: [], plaques: null, jette: [], lampes: null, mort: false }; S.set(k, s); if (!a0(I, J)) return (s.pret = Promise.resolve());
     s.pret = (async () => {
-      const x0 = TX0 + I * CS, z0 = TZ0 + J * CS, [pk] = await Promise.all([chargePaquet(`${base}ville/sol/m_${k}.pk`, flux, { x: x0 + 256, z: z0 + 256, garde: false }), monde.relief?.prepare?.(x0 + 256, z0 + 256, 260)]); if (s.mort) return; const meta = await pk.json('meta'), T = new Uint16Array(await pk.bin('inst')); if (s.mort) return;
+      const x0 = TX0 + I * CS, z0 = TZ0 + J * CS, [pk] = await Promise.all([chargePaquet(`${base}ville/sol/m_${k}.pk`, flux, { x: x0 + 256, z: z0 + 256, garde: false, priorite: flux && Math.abs(flux.x - x0 - 256) <= 256 && Math.abs(flux.z - z0 - 256) <= 256 ? 1 : 0 }), monde.relief?.prepare?.(x0 + 256, z0 + 256, 260)]); if (s.mort) return; const meta = await pk.json('meta'), T = new Uint16Array(await pk.bin('inst')); if (s.mort) return;
       const ajoute = (nom, x, z, cap, plus = {}) => { const m = modele(nom); if (!m) return null; const o = { nom, m, x, y: hauteur(x, z, plus.pont), z, cap, i: numero++, tombe: 0, s, ...plus }; if (nom === 'console') o.y += 5.2; s.liste.push(o); const c = vers(x, z); let a = cases.get(c); if (!a) cases.set(c, (a = new Set())); a.add(o); return o; };
       const bat = function* () {
       for (let i = 0; i < meta.n; i++) { if ((i & 63) === 63) { yield; if (s.mort) return; } const c = T[i * 4 + 3]; ajoute(meta.types[c & 255], x0 + T[i * 4] / 100, z0 + T[i * 4 + 1] / 100, (T[i * 4 + 2] / 65536) * 6.2831853, { variante: (c >> 8) & 127, pont: c >> 15 }); }

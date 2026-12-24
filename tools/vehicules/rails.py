@@ -7,8 +7,10 @@ def essieux_rail(E, Z, x=.72, r=.30, l=.12, mat='acier'):
         for s_ in (1, -1): E.cyl((s_*(x-l/2), r, z), (s_*(x+l/2), r, z), r, mat, 26); E.cyl((s_*(x-l/2-.02), r, z), (s_*(x-l/2), r, z), r+.025, mat, 26)
         E.cyl((-x, r, z), (x, r, z), .07, 'dessous', 10)
 def porte_rail(E, v, z, l=1.30, y0=.40, y1=2.46, w=1.2, seuil='orange'):
-    """Porte double vitrée, des deux côtés."""
-    for a, b in ((z-l/2, z-.007), (z+.007, z+l/2)): v.baie(flanc(a, b, y0, y1, .05), 'v2', mat='verre', cadre='laque', bord=.075, prof=.014)
+    """Porte double vitrée, des deux côtés ; les deux vantaux coulissent le long de la caisse (porte_ar* vers l'arrière, porte_av* vers l'avant)."""
+    for a, b, pi, k in ((z-l/2, z-.007, 'porte_ar*', -1), (z+.007, z+l/2, 'porte_av*', 1)):
+        v.baie(flanc(a, b, y0, y1, .05), 'v2', mat='verre', cadre='laque', bord=.075, prof=.014, piece=pi); [E.V.articule(pi[:-1]+c, (g*w, (y0+y1)/2, 0), (0, 0, 1), k*(l/2-.03)) for g, c in ((1, 'g'), (-1, 'd'))]
+    E.V.meta['coulisse'] = [round(l/2-.03, 3), .055, 2]
     for s_ in (1, -1): E.boite((s_*(w-.06), y0-.025, z), (.14, .025, l), seuil, .006); E.boite((s_*(w+.004), y1+.10, z), (.012, .03, l*.8), 'led', .004, feu='decor')
 def salle(E, zf, zr, w=1.2, y=.36, haut=2.92, portes=(), assise=(.10, .16, .30), pas=.86, large=True):
     """Plancher, plafond lumineux, sièges dos à dos, barres."""
@@ -86,7 +88,28 @@ def funiculaire(h=None):
     for s_ in (1, -1): v.baie(bloc('z', [(-1.02, 1.32), (1.02, 1.32), (.94, 2.52), (-.94, 2.52)], .14, L/2-.7, s_), 'pare_brise' if s_ > 0 else 'lunette', bord=.045, prof=.008)
     for x, fe, m in ((.86, 'croisement', 'led'), (.68, 'stop', 'rouge')): E.tour([(0, 0), (0, .070), (.025, .070), (.032, .05), (.036, 0)], (x, 1.02, zf-.03), (x, 1.02, 99), m, 18, feu=fe, cotes='gd')
     essieux_rail(E, (zf-1.9, zf-3.4, zr+3.4, zr+1.9), .52, .30, .10); E.boite((0, .50, 0), (1.9, .20, L-2.2), 'dessous', .04); salle(E, zf-1.3, zr+1.3, 1.24, .80, 2.76, P, (.35, .03, .03), .90); [E.boite((s_*.0, .80+.05, z), (2.3, .04, 1.1), 'plastique', .01) for s_ in (1,) for z in (zf-.75, zr+.75)]; c = poste(E, zf-.95, .82); return finit_rail(E, v, c, 1.12, cibles=(16000, 900, 4200, 850), h=(42000, 2600), places={'arg': [.95, 1.35, 0], 'ard': [-.95, 1.35, 0]})
-RECETTES = {'tram_tete': tram_tete, 'tram_nacelle': tram_nacelle, 'tram_bogie': tram_bogie, 'metro': metro, 'metro_inter': metro_inter, 'funiculaire': funiculaire}
+SEC_R = [(1.02, 1.28), (1.30, 1.42), (2.1, 1.45), (3.05, 1.43), (3.72, 1.24), (4.06, .84)]
+def train_corps(E, L, cabine, P):
+    zf, zr = L/2, -L/2; n = [(y, x*k) for (y, x), k in zip(SEC_R, (.70, .74, .74, .70, .62, .50))]; m = [(y, x*k) for (y, x), k in zip(SEC_R, (.95, .96, .96, .95, .93, .90))]
+    av = [(1.02, zf-.42), (1.5, zf-.03), (2.0, zf), (2.6, zf-.52), (3.4, zf-1.42), (4.06, zf-2.6)] if cabine else zf
+    v = E.coque([(zf, n), (zf-1.1, m), (zf-2.6, SEC_R), (zr, SEC_R)] if cabine else [(zf, SEC_R), (zr, SEC_R)], 4.06, 1.02, av, zr, .12, .050, rz=.16 if cabine else .02, lisse=(.03, .12)); v.coupe('peau', (lambda Q: Q[:, 2]-zr-.012) if cabine else (lambda Q: np.minimum(zf-.012-Q[:, 2], Q[:, 2]-zr-.012)), 'bout'); v.pose({'bout': 'plastique'})
+    for z in P: porte_rail(E, v, z, 1.44, 1.26, 3.26, 1.47, 'alu')
+    b = sorted([zf-(3.4 if cabine else .5)]+[p+d for p in P for d in (.95, -.95)]+[zr+.5], reverse=True); flanc_t(v, [(b[i], b[i+1]) for i in range(0, len(b)-1, 2) if b[i]-b[i+1] > .6], 4, 2.02, 3.00)
+    for z in ((zf-4.0, zr+3.2) if cabine else (zf-3.2, zr+3.2)):
+        essieux_rail(E, (z+1.25, z-1.25), .76, .46, .13); [(E.boite((s_*.98, .58, z), (.10, .22, 3.0), 'dessous', .03), [E.cyl((s_*1.0, .46, z+d), (s_*1.08, .46, z+d), .14, 'acier', 14) for d in (1.25, -1.25)]) for s_ in (1, -1)]
+    E.boite((0, .72, 0), (2.4, .55, L-10.5), 'dessous', .05); [E.boite((0, 4.10, z), (1.5, .22, 2.6), 'plastique_clair', .05) for z in ((zf-6.5, 0, zr+3) if cabine else (5, zr+3.5))]
+    salle(E, zf-(3.0 if cabine else .05), zr, 1.42, 1.26, 3.42, P, (.03, .10, .26), .94); return v, zf, zr
+def train_tete(h=None):
+    """Motrice de train régional, 21,4 m : nez incliné, deux portes doubles."""
+    E = Engin('train_tete'); L = 21.4; v, zf, zr = train_corps(E, L, True, (L/2-6.1, -L/2+5.6)); v.baie(bloc('z', [(-.98, 2.42), (.98, 2.42), (.86, 3.34), (-.86, 3.34)], .20, zf-2.4), 'pare_brise', bord=.07, prof=.01); v.baie(flanc(zf-2.95, zf-2.05, 2.10, 2.92, .12), 'avg', bord=.04)
+    for x, fe, m in ((.74, 'croisement', 'led'), (.56, 'stop', 'rouge')): E.tour([(0, 0), (0, .085), (.03, .085), (.04, .06), (.045, 0)], (x, 1.62, zf-.10), (x, 1.62, 99), m, 20, feu=fe, cotes='gd')
+    E.boite((0, 1.10, zf-.40), (1.5, .30, .5), 'dessous', .06); E.boite((0, 2.3, zf-3.05), (2.7, 2.0, .04), 'plastique', .01); c = poste(E, zf-2.0, 1.28, .0); return finit_rail(E, v, c, 1.86, cibles=(20000, 1100, 4800, 950), h=(46000, 2800), places={'arg': [1.1, 1.85, 0]})
+def train_inter(h=None):
+    """Voiture intermédiaire, pantographe sur le toit."""
+    E = Engin('train_inter'); L = 20.6; v, zf, zr = train_corps(E, L, False, (5.6, -5.6)); d = .62
+    for x in (.40, -.40): E.tube([(x*.9, 3.60+d, .72), (x*.55, 4.42+d, -.72)], .032, 'acier', 8); E.tube([(x*.55, 4.42+d, -.72), (x*.8, 5.22+d, .42)], .024, 'acier', 8)
+    E.tube([(-.36, 4.42+d, -.72), (.36, 4.42+d, -.72)], .028, 'acier', 8); [E.tube([(-.80, 5.16+d, z), (-.62, 5.26+d, z), (.62, 5.26+d, z), (.80, 5.16+d, z)], .018, 'noir', 7, 3) for z in (.32, .54)]; return finit_rail(E, v, None, 1.86, cibles=(18000, 900, 4400, 900), h=(42000, 2600), places={'arg': [1.1, 1.85, 0]})
+RECETTES = {'train_tete': train_tete, 'train_inter': train_inter, 'tram_tete': tram_tete, 'tram_nacelle': tram_nacelle, 'tram_bogie': tram_bogie, 'metro': metro, 'metro_inter': metro_inter, 'funiculaire': funiculaire}
 if __name__ == '__main__':
     import sys, time
     n = sys.argv[1]; t = time.time(); V = RECETTES[n](); print('fait', round(time.time()-t, 1)); apercu(n, V, sys.argv[2] if len(sys.argv) > 2 else 'avant|arriere|profil|pres', teinte=(.80, .80, .78)); print(round(time.time()-t, 1), 's')

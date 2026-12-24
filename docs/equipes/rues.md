@@ -48,6 +48,9 @@ Depuis le 23 décembre, tout vient du **plan topographique officiel** (10 cm), d
 - **Sites des autres équipes** : `tools/sol/lieux.py`, `exclus()` lit `public/ville/monuments/emprises.json` (genre `site`) et n'y pose ni arbre, ni mur, ni mobilier.
 - Changement d'altitude dans `r_I_J.pk` : le sol du secteur est refait tout seul (empreinte du relief dans `raw/eq_rues/etat.json`).
 
+## Tunnels et trémies
+Données de LASER (`public/ville/relief/tunnels.json`). `tools/sol/souterrains.py` ne garde que ce qui passe vraiment sous terre (127 sur 159 : une traboule, un porche, une route sous un pont n'en sont pas) et maille chaussée, trottoirs de service, murs, voûte et lampes dans les tuiles ; `src/sol/tunnels.js` perce le terrain aux bouches (`sol.tunnels.perce(matiere)`), éclaire l'intérieur, et donne le sol (`sol.hauteur(x, z, y)`) et les parois (`sol.tunnels.murs`).
+
 ## Moteur
 - `src/sol/bascule.js` : l'ancien sol tant que `public/ville/sol/bascule_0_0.json` n'existe pas, le nouveau ensuite (`?rues=1` ou `?rues=2` pour forcer). Mise en service : `tools/sol/bascule.sh` ; retour en arrière : `tools/sol/bascule.sh retour`.
 - `src/sol/lots.js` : un seul lot (BatchedMesh) par matière pour toutes les tuiles, tous les panneaux, toutes les vitres d'abri. `src/sol/ouvrier_v2.js` : décodage, cartes de teinte, fond lointain, hors du fil principal.
@@ -64,7 +67,8 @@ tools/ferme/images.sh rues shots/rues '[{"page":"lab/rues.js","vues":"v_rue_de_b
 ```
 
 ## Refaire les données (`tools/sol/`)
-**Sur la ferme GitHub (à préférer : 40 minutes pour toute la ville)** : `tools/ferme/sol.sh <nom> tout | reste | I_J I_J …`. Un envoi à la fois ; les paquets de données déjà serrés sont repris ; les résultats sont rangés tout seuls. Si le serveur s'est arrêté entre-temps : récupérer les lots (`gh api repos/<dépôt>/actions/runs/<n>/artifacts`), les déballer dans un dossier, puis `python3 tools/ferme/sol_range.py <dossier>`.
+**Sur la ferme GitHub (à préférer : 40 minutes pour toute la ville)** : `tools/ferme/sol.sh <nom> tout | reste | I_J I_J …`. Un envoi à la fois ; les paquets de données déjà serrés sont repris ; les résultats sont rangés tout seuls. Récolte au fil de l'eau, ou reprise après un arrêt du serveur : `tools/ferme/sol_recolte.sh sol/<nom-heure>` (range chaque lot fini, pose `t` et `k` dans le relief, relance sur une autre machine les lots dont la photo aérienne n'a pas répondu). `tools/ferme/sol_attend.sh` : attend le relief de LASER, envoie toute la ville, récolte, refait les silhouettes et le sommaire. `tools/ferme/sol_images.sh <envoi>` : images de contrôle après une récolte.
+**Après chaque nouveau sol** : `python3 tools/sol/files_libres.py --ecrit` (axes des rues écartés des vrais mâts et abris, bornes en pleine file ôtées ; mesure : `node tools/sol/files_libres.mjs /tmp/f.json`), puis JEU refait `reseau.pk` (`src/jeu/donnees/reseau_ville.py`).
 ```bash
 python3 tools/sol/pcrs.py 1 2 … 9 ; python3 tools/sol/sources.py osm bati pcrs couches     # une fois : sources rangées par secteur
 tools/sol/chaine.sh "photo plan peinture tk tuiles mobilier arbres index" 2_3             # un secteur
@@ -83,4 +87,6 @@ python3 tools/sol/loin.py eaux ville blocs ; python3 tools/sol/arbres_secteur.py
 | `solide.py` | opérations de géométrie qui réparent et recommencent au lieu de s'arrêter |
 | `lieux.py` | ce qui est repris à la main sur la photo (parvis de Bellecour, grands mâts…) |
 
-Pièges : le kit de la ferme arrondit au millimètre (un trait plus court devient un point) ; ne jamais modifier `sol.sh` sur place pendant un envoi (remplacer par `mv`) ; le service de cartes refuse une échelle multiple exacte de 5 cm (d'où 2 552 pixels pour 128 m) ; altitude 0 du plan = inconnue ; toujours `grid_size=.01` dans les unions.
+Murs et clôtures : `tuiles.Passages` ouvre ceux qui couperaient une rue ou l'entrée d'un pont ; `tuiles.niveaux` et `lisse` posent les garde-corps côté haut et sans dents de scie.
+
+Pièges : une requête à la photo aérienne sans limite de temps a bloqué des lots trois heures (45 s au plus désormais) ; les points de `reseau.json` sont en décimètres, est puis **nord** (z change de signe) ; le kit de la ferme arrondit au millimètre (un trait plus court devient un point) ; ne jamais modifier `sol.sh` sur place pendant un envoi (remplacer par `mv`) ; le service de cartes refuse une échelle multiple exacte de 5 cm (d'où 2 552 pixels pour 128 m) ; altitude 0 du plan = inconnue ; toujours `grid_size=.01` dans les unions.

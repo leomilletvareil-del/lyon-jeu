@@ -347,6 +347,12 @@ def hotel_de_ville(m):
     centre = [R(rect(12.0, 13.0, 14.7, 18.2), .3, [R(rect(12.3, 13.1, 14.35, 17.8), -.2, mat='verre')])]
     C.append(R(poly((8.25, f.y0), (17.45, f.y0), (17.45, 28), (14.4, 32), (11.4, 32), (8.25, 28)), .18, centre + [R(surbaisse(10.25, 23.9, 16.05, 28.6, 30.75), -.12)] + [R(rect(a, 13.4, b, 20.5), .36) for a, b in ((8.55, 9.9), (16.8, 17.4))]))
     m.sculpte(f, C)
+    # porche en creux (vues de rue 2022) : fond de pierre, grande porte de noyer sculptée, deux colonnes de marbre rosé sur dés, seuil à trois marches
+    from outils import image_porte
+    g = [q for q in m.F if abs(q.az - 261) < 3 and abs(q.L - 7.28) < .3 and q.y1 < 11][0]; m.uni('marbre', (150, 118, 104), 7); m.uni('seuil', (150, 144, 134), 5); por = image_porte(m, 'porte', (66, 44, 34), 2, 4, 1); zg = g.union.buffer(.02); po, ca = rect(2.18, 3.35, 5.12, 8.55), rect(1.72, 3.35, 5.58, 9.0)
+    m.sculpte(g, [R(ca, .10, [R(po, -.22, img=por, mat='bois', tex='pierre')], tex='pierre', mat='taille'), *[R(x, .0, tex='pierre', mat='taille') for x in polys(zg.difference(ca)) if x.area > .02]]); m.corniche(g, 1.55, 5.75, 8.95, .42, .34, tex='pierre'); m.bosse(g, rect(1.9, 9.45, 5.4, 10.05), .2, .08)
+    m.ajoute(m.mappe(marches(g.p3([0, 0], .02)[[0, 2]], g.p3([g.L, 0], .02)[[0, 2]], g.n[[0, 2]], 3, .17, .3, 2.72), 'seuil'), L=1)
+    for u in (10.75, 16.0): m.ajoute(m.mappe(m.en_place(boite(-.5, 0, -.5, .5, 1.05, .5), f, u, 2.68, -.62), 'pierre'), 'taille', L=2); m.ajoute(m.mappe(m.en_place(colonne(6.35, .36, 20, 'ionique'), f, u, 3.72, -.62), 'marbre'), L=1)
     m.bosse(f, poly((10.6, 24.0), (15.7, 24.0), (15.7, 29.4), (13.9, 30.1), (12.2, 30.1), (10.6, 28)), .75, .09, -.1)
     for a, b in ((8.75, 10.1), (16.4, 17.35)): m.bosse(f, rect(a, 24.2, b, 28.6), .45, .1, .18)
     fronton(m, f, 13.3, 2.3, 18.75, 1.1, .7, .3); m.bosse(f, rect(11.2, 19.6, 15.5, 20.6), .4, .1, .3)
@@ -376,7 +382,7 @@ def hotel_de_ville(m):
             for u in (3.1, 8.15): C.append(R(surbaisse(u - 1.5, 22.6, u + 1.5, 24.4, 25.3), .16, [R(surbaisse(u - .78, 22.7, u + .78, 24.2, 24.55), -.3, mat='verre')]))
             m.sculpte(q, C); m.corniche(q, 0, q.L, 25.95, 1.1, .6); fait.append(q)
     s = m.s; n = s.normales(); c = s.centres()
-    m.escalier((n[:, 1] > .3) & (n[:, 1] < .97) & (c[:, 1] < 4) & (c[:, 0] < 165) & (s.aires() > .4))
+    m.escalier((n[:, 1] > .3) & (n[:, 1] < .97) & (c[:, 1] < 4) & (c[:, 0] < 165) & (s.aires() > .4), tex='seuil')
     autres(m, fait, 24, seuil=.6, ferme=.35, simp=.1, amin=.8, w=-.28)
     m.redresse.append(redresse.hotel_de_ville)
 
@@ -412,7 +418,8 @@ def opera(m):
     for j in np.unique(l):
         q = P[l == j].mean(0); pos = (q[0], 23.0, q[2]); e = (-1 if j % 2 else 1); G = g.bouge(e=(e, 1, 1)); m.ajoute(G.bouge(roty(np.radians(180 - f.az)), pos), 'pierre', L=1)
         m.ajoute(m.mappe(boite(-.55, 0, -.45, .55, .45, .45).bouge(roty(np.radians(180 - f.az)), (q[0], 22.6, q[2])), 'pierre'), L=1)
-    d = f.n[[0, 2]]; m.uni('marche', (188, 180, 166), 4); m.ajoute(m.mappe(marches(f.p3([-.4, 0], .05)[[0, 2]], f.p3([f.L + .4, 0], .05)[[0, 2]], d, 11, .165, .34, 1.0), 'marche'), L=1)
+    # sol au pied des arcades : laser 2023 (1,35 m, seuil à 1,90 m) ; trois marches logées dans les arcades, les piliers descendent jusqu'au sol (vues de rue 2023 et 2025)
+    d = f.n[[0, 2]]; m.uni('marche', (188, 180, 166), 4); m.ajoute(m.mappe(marches(f.p3([-5.2, 0], -.9)[[0, 2]], f.p3([f.L + 5.2, 0], -.9)[[0, 2]], d, 3, .18, .35, 1.36), 'marche'), L=1); m.ajoute(m.mappe(m.en_place(boite(-5.2, 1.0, -1.45, f.L + 5.2, 1.9, -.9), f, 0, 0, 0), 'marche'), L=2)
     # voûte de verre de Nouvel : verre sombre, cerces et lisses
     v = (c[:, 1] > 23.3) & (n[:, 1] > -.2) & (np.abs(c[:, 1] - 23.2) > .2); plat = (n[:, 1] > .97) & (c[:, 1] < 24.5); s.T[plat] = m.ech['zinc']; s.U[plat] = s.U[plat] % 40 + 4
     voute = v & (s.aires() > .5) & (np.abs(n @ f.n) < .5); s.M[voute & ~plat] = IDM['verre']
@@ -428,17 +435,22 @@ def opera(m):
         a = arcp[q, 0] * f.a + arcp[q, 1] * UP; m.ajoute(m.mappe(tube([a + pd.centre @ f.n * f.n, a + pg.centre @ f.n * f.n], .04, 5, False), 'acier'), 'fer')
     # façades : arcades, baies, pilastres, corniches
     from outils import verriere_img
-    m.uni('pierre_bas', (208, 193, 154), 8); ver, fen = verriere_img(m, 'arcade', (142, 132, 116), 4, 6), verriere_img(m, 'baie', (206, 200, 186), 4, 8); m.uni('dedans', (150, 132, 108), 7)
+    m.uni('pierre_bas', (206, 195, 174), 8); ver, fen = verriere_img(m, 'arcade', (142, 132, 116), 4, 6), verriere_img(m, 'baie', (206, 200, 186), 4, 8); m.uni('dedans', (150, 132, 108), 7); m.uni('vitre', (60, 68, 78), 3)
     def travees(q, cs, fait=True):
         """travée de pierre redessinée au net (photo trop grossière de près) : arcade vitrée en retrait, baie cintrée, pilastres ; la frise sculptée reste en photo"""
-        b, ta, tb = q.y0, dict(tex='pierre', mat='taille'), dict(tex='pierre_bas', mat='taille'); H, B = [], []
+        b, bas, ta, tb = 1.9, .7, dict(tex='pierre', mat='taille'), dict(tex='pierre_bas', mat='taille'); H, B = [], []; porche = abs((q.az - f.az + 180) % 360 - 180) < 5
         for u in cs:                                                             # une bande par travée : une seule baie par pièce, la découpe reste sûre
             H.append(R(rect(u - 1.45, 10.7, u + 1.45, 21.), .004, [R(arc(u - 1.28, 12.0, u + 1.28, 16.75), .09, [R(arc(u - 1.02, 12.35, u + 1.02, 16.75), -.5, img=fen, mat='verre', tex='pierre', cadre=(u - 1.02, 12.35, u + 1.02, 17.8))], **ta)], **ta))
-            B.append(R(rect(u - 1.62, b - 1, u + 1.62, 10.05), .05, [R(arc(u - 1.5, b - 1, u + 1.5, 7.45), .12, [R(arc(u - 1.25, b - 1, u + 1.25, 7.45), -1.42, img=ver, mat='verre', tex='pierre_bas', cadre=(u - 1.25, b, u + 1.25, 8.7))], **tb)], **tb))
+            B.append(R(rect(u - 1.62, bas, u + 1.62, 10.05), .05, [R(arc(u - 1.5, bas, u + 1.5, 7.45), .12, [R(arc(u - 1.25, bas if porche else b, u + 1.25, 7.45), -1.42, img=ver, mat='verre', tex='pierre_bas', cadre=(u - 1.25, b, u + 1.25, 8.7))], **tb)], **tb))
         for u in [*[(a + c) / 2 for a, c in zip(cs, cs[1:]) if c - a < 4.4], cs[0] - 1.85, cs[-1] + 1.85]:
             if .2 < u < q.L - .2: H.append(R(rect(u - .4, 10.7, u + .4, 21.), .22, [R(rect(u - .4, 12, u + .4, 12.5), .32, **ta), R(rect(u - .4, 18.85, u + .4, 19.75), .36, **ta)], **ta))
-        pr = unary_union([x.poly for x in H]); pb = unary_union([x.poly for x in B]); z = q.union.buffer(.05)
-        H += [R(g, .004, **ta) for g in polys(z.intersection(rect(-1, 10.7, q.L + 1, 21.)).difference(pr)) if g.area > .02]; B += [R(g, .05, **tb) for g in polys(z.intersection(rect(-1, b - 1, q.L + 1, 10.05)).difference(pb)) if g.area > .02]; m.sculpte(q, H + B)
+        pr = unary_union([x.poly for x in H]); pb = unary_union([x.poly for x in B]); z = unary_union([q.union, rect(0, bas, q.L, q.y0 + .1)]).buffer(.05)
+        H += [R(g, .004, **ta) for g in polys(z.intersection(rect(-1, 10.7, q.L + 1, 21.)).difference(pr)) if g.area > .02]; B += [R(g, .05, **tb) for g in polys(z.intersection(rect(-1, bas, q.L + 1, 10.05)).difference(pb)) if g.area > .02]; m.sculpte(q, H + B); pose = lambda u0, v0, w0, u1, v1, w1, tex, mat: m.ajoute(m.mappe(m.en_place(boite(u0, v0, w0, u1, v1, w1), q, 0, 0, 0), tex), mat, L=2)
+        if not porche: pose(-.05, bas, -.3, q.L + .05, q.y0 + .02, .05, 'pierre_bas', 'taille')                             # la maquette s'arrête à 2,79 m : piliers et vitrages prolongés jusqu'au vrai sol
+        else:
+            e = [-.05, *[x for u in cs for x in (u - 1.25, u + 1.25)], q.L + .05]
+            for a, c in zip(e[::2], e[1::2]): pose(a, bas, -1.42, c, q.y0 + .02, .12, 'pierre_bas', 'taille')
+            for u in cs: pose(u - 1.3, b, -1.5, u + 1.3, q.y0 + .02, -1.42, 'vitre', 'verre'); pose(u - 1.3, b, -1.42, u + 1.3, b + .14, -1.36, 'dedans', 'fer'); pose(u - .03, b, -1.42, u + .03, q.y0 + .02, -1.38, 'dedans', 'fer')
     creux = [q for q in m.F if q.y0 < 4 and 7.5 < q.y1 < 10 and q.L < 4]                                                               # fonds d'arcade noirs de la maquette : verrières
     for q in creux: m.sculpte(q, [R(q.union.buffer(.02), .02, img=ver, mat='verre', cadre=(0, q.y0, q.L, q.y1))]); m.ajouts[-1].L[:] = 2; m.s.K[q.idx] = 9
     travees(f, [2.45 + 3.7 * k for k in range(7)])

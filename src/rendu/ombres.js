@@ -55,12 +55,13 @@ export function creerOmbres(renderer, niveau, U, inverse) {
       void nuit;
     },
     /** des immeubles viennent d'arriver : la cascade de la ville se refera à son prochain tour */ neuf: false,
-    toutRefaire() { for (const k of cas) k.sale = true; },
+    toutRefaire() { for (const k of cas) k.sale = true; }, /** des objets viennent d'apparaître : les ombres proches se refont */ presque() { for (const k of cas) if (!k.ville) k.sale = true; },
   };
   // la cascade de la ville : les collines font de l'ombre (abaissées de 4 m, pour ne pas s'ombrer elles-mêmes quand le soleil rase), le mobilier et les arbres proches n'y sont pas dessinés
   const pourLaVille = (scene) => { const rend = []; for (const g of scene.children) if (g.name !== 'ciel') g.traverseVisible((o) => { if (!o.isMesh) return; if (o.parent?.name === 'sol lointain') { if (!o.castShadow) { o.castShadow = true; o.matrixWorld.elements[13] -= 4; rend.push(() => { o.castShadow = false; o.matrixWorld.elements[13] += 4; }); } } else if (o.castShadow && !o.frustumCulled && (o.isBatchedMesh || o.isInstancedMesh)) { const b = o.geometry; if (!b.boundingSphere) b.computeBoundingSphere(); if (b.boundingSphere.radius < 7 && !/monument|immeuble|facade/.test(o.name)) { o.castShadow = false; rend.push(() => { o.castShadow = true; }); } } }); return () => { for (const f of rend) f(); }; };
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.render = (lumieres, scene, camera) => {
+    if (O.repetition) { const L = O.repetition.filter((o) => o.castShadow), calques = new THREE.Layers(); calques.enableAll(); O.repetition = null; atlas.scissor.set(0, 0, cote, cote); if (L.length) dessine([cas[0].lum], { visible: true, layers: calques, children: L }, camera); return dessine(lumieres, scene, camera); }
     if (O.actif && O.force > .01 && O.liste.length) { const L = O.liste; O.liste = []; for (const k of L) { O.marque?.(k.ville ? 'ombres ville' : 'ombres'); const fin = k.ville ? pourLaVille(scene) : null; atlas.scissor.set(k.vp.x * cote, k.vp.y * cote, cote, cote); dessine([k.lum], scene, camera); fin?.(); } }   // une seule fois par image : la passe des particules rappelle cette fonction et les redessinerait à vide
     if (O.actif) O.marque?.('scène');
     dessine(lumieres, scene, camera);

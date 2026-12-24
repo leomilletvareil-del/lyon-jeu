@@ -129,6 +129,9 @@ ui.bandes(oui)                               // bandes noires de cinéma
 ```
 Pendant `choix`, `roue`, `boutique`, `panneau`, le personnage ne bouge plus ; clavier, manette et doigt marchent partout.
 
+- **Carte** : `jeu.epingles.push(() => [{ x, z, ic, c?, r?, nom, sous?, colle?, min?, action?, bouton? }])` : sur la mini-carte hors mission (relu deux fois par seconde), sur la grande carte sous le filtre « Activités », avec un bouton dans la fiche si `action` existe. Une liste qui échoue est retirée.
+- **Téléphone** : `jeu.applis.push({ cle, nom, icone, neuf?, page() -> html ou [{ titre, sous, texte, image, bouton, action }], clic?(donnee, telephone) })`, placées après « Album ». Dans une page en HTML, `data-a="x:donnee"` appelle `clic('donnee')`. `jeu.tel` et `jeu.menu` sont le téléphone et le menu.
+
 ## 8. Missions
 Inscrire (HISTOIRE, ACTIVITÉS, VIE), depuis `systeme.js` :
 ```js
@@ -198,6 +201,8 @@ Un récit est une fonction génératrice : elle avance d'un pas par image. **`yi
 
 ### Fluidité : deux étages
 1. `R.cadence` (LUMIÈRE) baisse la définition de l'image quand la carte graphique peine. 2. `jeu.regulateur` (`regulateur.js`) : si l'image reste sous 50 par seconde pendant 4 s alors que la définition est déjà au plus bas, ou si c'est le processeur qui est en retard, un cran de moins (trois au plus) : passants (`regulateur.f.foule`), voitures garées (`garees.part`), circulation (`circulation.part`), façades lointaines (`M.facades.portee(k)`). Un cran de plus après 25 s de marge. Rien ne disparaît sous les yeux.
+**Aucun figement** : nuanceurs par `R.doux` (LUMIÈRE) ; au chargement, `src/jeu/chauffe.js` envoie les images une à une puis quelques images sont dessinées derrière l'écran jusqu'à ce que rien ne manque ; en jeu, tout travail passe par `flux.tache` (4 ms et 4 Mo envoyés à la carte par image, comptés par `src/coeur/envois.js`, `flux.lents` note les morceaux trop longs) ; après un déplacement sous un écran noir, `jeu.arrive()` attend l'image complète avec un budget dix fois plus grand (fait tout seul par `ui.fondu`).
+**Perte de l'image** (`webglcontextlost`) : la partie est gardée ; sur ordinateur elle reprend seule au bout de 5 s, un niveau plus bas si la qualité est « auto ».
 Mesure par passe et par objet : `tools/sims/passes.js` (`__passes()` dans la page). La première image après un saut est dessinée deux fois : ne pas la compter.
 
 ## 10. Modules d'affichage (rappel)

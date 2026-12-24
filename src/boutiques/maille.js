@@ -11,6 +11,8 @@ export class Tas {
     if (this.n + v > this.cap) { while (this.n + v > this.cap) this.cap *= 2; for (const [k, c] of [['P', 3], ['N', 4], ['U', 2], ['C', 4], ['F', 4]]) { const a = new this[k].constructor(this.cap * c); a.set(this[k]); this[k] = a; } }
     if (this.ni + i > this.I.length) { let L = this.I.length; while (this.ni + i > L) L *= 2; const a = new Uint32Array(L); a.set(this.I); this.I = a; }
   }
+  /** triangles des objets en avant de la façade (bannes, enseignes, terrasses) mis à la fin ; rend [premier indice, nombre d'indices] */
+  range() { const { I, C } = this, A = [], n = this.ni; let k = 0; for (let i = 0; i < n; i += 3) if (C[I[i] * 4 + 3] & 1) A.push(I[i], I[i + 1], I[i + 2]); else { I[k] = I[i]; I[k + 1] = I[i + 1]; I[k + 2] = I[i + 2]; k += 3; } I.set(A, k); return [k, A.length]; }
   sort() { const n = this.n; return n ? { P: this.P.slice(0, n * 3), N: this.N.slice(0, n * 4), U: this.U.slice(0, n * 2), C: this.C.slice(0, n * 4), F: this.F.slice(0, n * 4), I: this.I.slice(0, this.ni) } : null; }
   vide() { this.n = this.ni = 0; }
 }

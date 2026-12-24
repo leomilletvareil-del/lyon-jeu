@@ -5,8 +5,10 @@ const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 export class Quad {
   constructor(frag, uniforms = {}, vert = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4( position.xy, 0., 1. ); }', options = {}) {
     this.m = new THREE.ShaderMaterial({ uniforms, vertexShader: vert, fragmentShader: frag, depthTest: false, depthWrite: false, toneMapped: false, ...options });
-    this.o = new THREE.Mesh(geo, this.m); this.o.frustumCulled = false; this.o.matrixAutoUpdate = false; this.u = uniforms;
+    this.o = new THREE.Mesh(geo, this.m); this.o.frustumCulled = false; this.o.matrixAutoUpdate = false; this.u = uniforms; Quad.tous.add(this);
   }
   rend(renderer) { const a = renderer.autoClear; renderer.autoClear = false; renderer.render(this.o, cam); renderer.autoClear = a; }
-  dispose() { this.m.dispose(); }
+  dispose() { this.m.dispose(); Quad.tous.delete(this); }
 }
+/** toutes les passes, pour les fabriquer avant la partie */
+Quad.tous = new Set(); Quad.cam = cam;

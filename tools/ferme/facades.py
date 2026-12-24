@@ -44,7 +44,7 @@ def vues_rue(s):
     """panoramas utiles aux façades mal vues d'avion : téléchargés, recalés (rue.py)"""
     tr, *_ = outils(); I, J = s; t = time.time()
     try:
-        import rue; B = json.load(open(EQ + 'besoins.json')).get(f'{I}_{J}', []); F = [dict(f, cle=f"{b['id']}/{j}") for b in lit_secteur(I, J) for j, f in enumerate(b['facades']) if f['cl'] == 'rue' and f['L'] > 1.8 and f['v1'] - f['v0'] > 3.2]
+        import rue; B = json.load(open(EQ + 'besoins.json')).get(f'{I}_{J}', []); F = [dict(f, cle=f"{b['id']}/{j}", neuf=b.get('neuf')) for b in lit_secteur(I, J) for j, f in enumerate(b['facades']) if f['cl'] == 'rue' and f['L'] > 1.8 and f['v1'] - f['v0'] > 3.2]; B = list({*B, *(f['cle'] for f in F if f['neuf'] and f['L'] > 4 and f['v1'] - f['v0'] > 4)})
         return I, J, len(B), *(rue.prepare_vues(I, J, F, set(B)) if B else (0, 0, 0)), round(time.time() - t)
     except Exception: traceback.print_exc(); return I, J, 0, 0, 0, 0, round(time.time() - t)
 def morceau(t):

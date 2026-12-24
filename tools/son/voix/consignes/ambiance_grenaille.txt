@@ -1,0 +1,5 @@
+[vu] gruff old woman, shouting, cheerful
+[recharge] gruff old woman, shouting, cheerful
+[flanc] gruff old woman, shouting
+[perdu] gruff old woman, mocking
+[repli] gruff old woman, shouting, proud

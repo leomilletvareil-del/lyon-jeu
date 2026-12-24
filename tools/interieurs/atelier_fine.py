@@ -8,10 +8,10 @@ def voute(x0, x1, y0, y1, zs, zt, m, n=18):
     """berceau en anse de panier, vu de dessous"""
     a, c = (x1 - x0) / 2, (x0 + x1) / 2; P = [(c - a * math.cos(math.pi * k / n), zs + (zt - zs) * math.sin(math.pi * k / n)) for k in range(n + 1)]; V, F = [], []
     for y in (y0, y1): V += [(x, y, z) for x, z in P]
-    F = [(k, k + 1, n + 1 + k + 1, n + 1 + k) for k in range(n)]; libre(objet(maillage('voute', V, F, m, lisse=False), 0, 0, 0)); return P
+    F = [(k + 1, k, n + 1 + k, n + 1 + k + 1) for k in range(n)]; libre(objet(maillage('voute', V, F, m, lisse=False), 0, 0, 0)); return P
 def tympan(P, y, zs, m, vers=1):
     """mur en demi-lune au bout de la voûte ; vers = 1 : on le voit depuis y plus grand"""
-    c = (sum(p[0] for p in P) / len(P), y, zs); V = [c] + [(x, y, z) for x, z in P]; F = [(0, k + 1, k + 2) if vers < 0 else (0, k + 2, k + 1) for k in range(len(P) - 1)]; libre(objet(maillage('tympan', V, F, m), 0, 0, 0))
+    c = (sum(p[0] for p in P) / len(P), y, zs); V = [c] + [(x, y, z) for x, z in P]; F = [(0, k + 1, k + 2) if vers > 0 else (0, k + 2, k + 1) for k in range(len(P) - 1)]; libre(objet(maillage('tympan', V, F, m), 0, 0, 0))
 def piano_ouvert(x, y, rot, bois='4A2014', clavier=True):
     """piano droit sans son panneau : cadre de fonte dorée, cordes croisées, marteaux de feutre"""
     b, orr, ac, cu, fe, bo = mat(None, bois, .22, tex='Wood067', t=.9, vernis=.5), mat('cadre fonte doree', 'B68A3E', .38, .85), mat('cordes acier', 'C9CCCE', .3, 1), mat('cordes cuivre', 'B0683A', .35, 1), mat('feutre blanc', 'EEE9DC', .95), mat('table harmonie', 'C79A5E', .5, tex='Wood058', t=.7); W2, HP, P = .74, 1.30, .60

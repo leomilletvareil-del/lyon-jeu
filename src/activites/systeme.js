@@ -7,6 +7,13 @@ const MODULES = {
   courses: () => import('./courses.js'),
   photo: () => import('./photo.js'),
   metiers: () => import('./metiers.js'),
+  style: () => import('./style.js'),
+  sport: () => import('./sport.js'),
+  biens: () => import('./biens.js'),
+  reperes: () => import('./reperes.js'),
+  collections: () => import('./collections.js'),
+  rue: () => import('./rue.js'),
+  applis: () => import('./applis.js'),
 };
 export async function creer(jeu) {
   const A = (jeu.activites = new Noyau(jeu)), bruits = new Bruits(jeu); A.bruits = bruits;

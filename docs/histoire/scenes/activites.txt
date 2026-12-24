@@ -1,0 +1,133 @@
+@ activites « Entre deux missions » — Ceux qui appellent pour autre chose que l'histoire : une partie de boules, une photo, un colis. Une invitation, une réplique quand c'est gagné, une quand c'est perdu. À lancer par jeu.histoire.apres('activites', bloc, délai).
+
+== petanque [tel:bebert] | Bébert, dit la Motion, et des voix qui comptent derrière lui. La Mutuelle joue aux boules place Colbert.
+1 bebert (des boules qu'on entrechoque) : Y nous manque un troisième, place Colbert. On a voté. C'est tombé sur toi.
+2 zef : Je joue mal.
+3 bebert : C'est noté au procès-verbal. Viens quand même.
+== petanque_gagne [sms:bebert] | Après une partie gagnée.
+4 bebert : Treize à neuf. Adopté à l'unanimité, moins ceux d'en face.
+== petanque_perd [sms:bebert] | Après une partie perdue.
+5 bebert : C'est rien. On fera appel. On a un article pour ça.
+
+== course [tel:paulo] | Paulo ne finit pas ses phrases. Un moteur tourne derrière lui, et les finit.
+6 paulo : Y a des jeunes, la nuit, qui font le tour de la… Enfin. Avec des voitures qui… Voilà.
+7 zef : Et tu veux que j'aille les calmer ?
+8 paulo : Non ! Que t'ailles les… Devant. Que t'ailles devant.
+== course_gagne [sms:paulo] | Après une course gagnée.
+9 paulo : Premier. J'ai pleuré dans le…
+== course_perd [sms:paulo] | Après une course perdue.
+10 paulo : C'est pas la voiture. C'est pas toi non plus. C'est le troisième virage. Je lui parlerai.
+
+== photo [tel:ines] | Inès Carle prépare un livre. Le journal De Traviole lui commande des images ; elle n'a pas le temps.
+11 ines : On m'a commandé la ville. J'ai dit oui pour vous.
+12 fine : Je suis accordeuse.
+13 ines : C'est pareil. On attend que ce soit juste, et on appuie.
+== photo_bonne [sms:ines] | Une bonne photo.
+14 ines : Celle-là, je l'aurais ratée. Je la garde deux jours avant de vous la rendre.
+== photo_mauvaise [sms:ines] | Une photo ratée.
+15 ines : Vous avez coupé les pieds. Les gens marchent avec.
+
+== zou [tel:karim] | Karim, la voix du central des taxis, a appris que Zef conduit pour l'application Zou.
+16 karim : Allô la Colline, bonsoir. On me signale un ami qui fait le taxi sans moi.
+17 zef : C'est une application, Karim.
+18 karim : J'ai été quitté pour un pompier. Pour un Suisse. Jamais pour une application.
+== zou_fin [sms:karim] | Après trois courses pour Zou.
+19 karim : Cinq étoiles ? Moi je t'en aurais mis une. Mais je l'aurais décrochée.
+
+== colis [tel:mado] | Mado a vu passer Zef avec une pile de cartons.
+20 mado : Tu portes des cartons à des gens que tu connais pas, maintenant ?
+21 zef : C'est du travail, maman.
+22 mado : Et ma machine à café, elle va monter toute seule ?
+== colis_casse [sms:mado] | Un colis arrivé en morceaux.
+23 mado : Y paraît que t'as livré un service de table en puzzle. Mange.
+
+== bras_de_fer [tel:durance] | Durance Ravat tient table au Pied Marin. Ils se sont aimés ; il a coulé son bateau.
+24 durance : Le Pied Marin, ce soir. Je prends la main gauche.
+25 zef : T'es gauchère.
+26 durance : Je sais.
+== bras_de_fer_gagne [sms:durance] | Zef a gagné.
+27 durance : Je t'ai laissé gagner. Tu le sais. Je le sais. Le comptoir le sait.
+== bras_de_fer_perd [sms:durance] | Zef a perdu.
+28 durance : Mets de la glace. Et dors.
+
+== salle [sms:fine] | Fine a entendu Zef respirer au téléphone. À envoyer seulement si l'on joue Zef.
+29 fine : Vous vous essoufflez au bout de onze marches. Je les ai comptées. Il y a une salle rue Ferrandière.
+
+== stand [tel:grenaille] | La Mère Grenaille a un stand de tir sous sa quincaillerie.
+30 grenaille : Descends au stand, un de ces soirs. Tu tires comme on ferme un volet.
+31 zef : C'est-à-dire ?
+32 grenaille : Fort, et à côté. Essuie-toi les pieds en entrant.
+== stand_gagne [sms:grenaille] | Un beau carton.
+33 grenaille : J'ai mis ton carton au mur, entre le calendrier et mon mari.
+
+== parachute [tel:gontran] | Gontran Peyrache fait une bêtise chaque fois que le vent tourne au sud.
+34 gontran (il crie, dehors) : Le vent est au midi ! J'ai eu une idée !
+35 zef : Asseyez-vous, monsieur Peyrache.
+36 gontran : Je suis assis ! Au bord ! Vous savez plier un parachute ?
+37 zef : Non.
+38 gontran : Moi non plus ! On va apprendre en descendant !
+== parachute_gagne [sms:gontran] | Un saut réussi.
+39 gontran : En plein dans le mille ! Le vent est retombé. Je ne comprends plus du tout pourquoi j'ai fait ça.
+== parachute_perd [sms:gontran] | Un saut raté.
+40 gontran : Vous êtes où ? Je vois votre toile. Elle est belle, sur un feu rouge.
+
+== habits [sms:edmond] | Edmond, le majordome des Aubépin, à propos d'une veste.
+41 edmond : Madame a remarqué votre veste. Elle n'en a rien dit. C'est considérable.
+== coiffeur [sms:mado] | Zef change de tête.
+42 mado : On m'a dit pour tes cheveux. Je veux pas voir de photo. Viens dimanche, je constaterai.
+== tatouage [sms:basile] | Basile, secrétaire de séance, l'a appris.
+43 basile : Un tatouage, ça se vote, normalement. À la main levée. De préférence l'autre.
+
+== appartement [tel:philomene] | Philomène Decombles vend des appartements qui ont des angles.
+44 philomene : J'ai un bien. Il faut aimer les angles.
+45 zef : Combien de mètres carrés ?
+46 philomene : Assis ou debout ?
+== appartement_achete [sms:philomene] | Zef ou Fine a acheté.
+47 philomene : Félicitations ! Vous êtes propriétaire d'un vis-à-vis. Le reste de l'appartement est compris.
+
+== commerce [tel:ludivine] | Ludivine, trésorière de la Mutuelle, additionne en parlant.
+48 ludivine : Vous avez un commerce. Avez-vous un cahier ?
+49 zef : J'ai une tête.
+50 ludivine : Une tête, ça se perd. Un cahier à carreaux, deux colonnes, une gomme. Je passe jeudi.
+== commerce_gagne [sms:ludivine] | Une semaine bénéficiaire.
+51 ludivine : La colonne de gauche dépasse la colonne de droite. J'ai recompté deux fois. Ne changez rien, ne touchez à rien.
+== commerce_perd [sms:ludivine] | Une semaine perdue.
+52 ludivine : Vous avez vendu moins que ce que coûte la porte. Fermez la porte.
+
+== bourse [tel:loic] | Loïc, stagiaire partout, vient d'être placé à la bourse La Corbeille.
+53 loic : Bonjour, c'est Loïc, avec un tréma ! On m'a mis à la bourse !
+54 zef : Tu sais faire ?
+55 loic : Ça monte, ça descend. J'ai fait liftier, l'été dernier. C'est le même vocabulaire.
+== bourse_monte [sms:loic] | Un bon placement.
+56 loic : Vous gagnez de l'argent ! Mon responsable a dit bravo. Il croit que c'est moi.
+== bourse_descend [sms:loic] | Un mauvais placement.
+57 loic : Alors. Il y a une bonne nouvelle : au sous-sol, on ne peut plus descendre. Sauf qu'il y a un parking.
+
+== lumignons [tel:ferlay] | Madame Ferlay met un lumignon à sa fenêtre depuis cinquante ans.
+58 ferlay : J'ai mes verres qui se promènent. Cinquante. On me les a empruntés, un 8 décembre, et la ville les a gardés.
+59 fine : Depuis quand ?
+60 ferlay : Depuis 1974. Mais je m'en sers une fois par an, ça pressait pas.
+== lumignons_moitie [sms:ferlay] | Vingt-cinq retrouvés.
+61 ferlay : Vingt-cinq ! Y en a un bleu que je croyais mort.
+== lumignons_tous [sms:ferlay] | Les cinquante sont rentrés.
+62 ferlay : Ils sont tous là. J'en ai mis un de côté pour votre père. Il préférait le rouge.
+
+== panoramas [tel:sidoine] | Sidoine Mercurol invente des secrets aux visiteurs. L'ennui, c'est qu'ils se vérifient.
+63 sidoine : Il existe sept points d'où la ville se laisse regarder. Je viens de l'inventer.
+64 fine : Et c'est vrai ?
+65 sidoine : J'en ai déjà trouvé quatre. Ça commence à m'inquiéter.
+== panoramas_tous [sms:sidoine] | Tous les points de vue trouvés.
+66 sidoine : Il y en avait bien sept. Je ne dirai plus jamais rien au hasard.
+
+== fresques [sms:ines] | Les murs peints de Lyon.
+67 ines : Des gens peints sur des murs, à vraie grandeur. Ils ne bougent pas, eux. Allez vous entraîner.
+
+== traboules [sms:basile] | Le carnet des portes.
+68 basile : Motion douze : que quelqu'un vérifie si les portes sont toujours au même endroit. Adoptée. C'est tombé sur vous.
+== traboules_toutes [sms:leon] | Monsieur Léon, facteur retraité, connaît les gens par leur adresse.
+69 leon : Toutes ouvertes. Lucien avait mis onze ans. Il s'arrêtait pour boire.
+
+== plaques [tel:leon] | Les plaques de rue et ce qu'elles taisent.
+70 leon : Une plaque, c'est un nom et deux dates. Entre les deux, y a quelqu'un. Va lire, et reviens me dire.
+71 zef : Vous les connaissez pas ?
+72 leon : Si. C'est toi qui les connais pas.

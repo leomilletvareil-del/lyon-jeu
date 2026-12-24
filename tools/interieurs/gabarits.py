@@ -9,7 +9,9 @@ def prend(cle):
     if os.path.exists(_chemin(cle)): return cle
     if _cat is None:
         _cat, n = {}, {}
-        for d in modeles.lignes('usdcraft-glb.jsonl'): n[d['kind']] = n.get(d['kind'], 0) + 1; _cat[f"{d['kind']}/{n[d['kind']]}"] = ('u', d)
+        reduit = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kit', 'objets.json')
+        if not os.path.exists(modeles.RAW + 'usdcraft-glb.jsonl') and os.path.exists(reduit): _cat = {k: ('u', {'file_name': f}) for k, f in json.load(open(reduit)).items()}  # ferme : la table réduite du kit
+        for d in [] if _cat else modeles.lignes('usdcraft-glb.jsonl'): n[d['kind']] = n.get(d['kind'], 0) + 1; _cat[f"{d['kind']}/{n[d['kind']]}"] = ('u', d)
     modeles.chemin = _chemin; ok = modeles.tire((cle, _cat[cle])); modeles.chemin = chemin_sur; assert ok, cle; return cle
 _chemin = modeles.chemin
 def chemin_sur(cle):

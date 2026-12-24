@@ -24,7 +24,13 @@ export const VUES = {
   republique_nuit: [274.5, -452, 278, -640, true, 'nuit'],
   capot: [205, -760, 180, -900, false, 'apresmidi', 'capot'],
   interieur: [205, -760, 180, -900, false, 'heuredoree', 'interieur'],
-  accueil: [-262, -174, -210, -154, false, 'heuredoree', 'poursuite', { place: [-258.2, -174.8, 1.18], de: [-253.6, -166.4, 1.35], vers: [-290, -200, 3.1], fov: 46 }],   // la voiture à droite, le titre se pose à gauche ; image de l'écran titre : pont Bonaparte, cathédrale et basilique
+  // écran titre : la passerelle rouge du palais de justice devant Fourvière au couchant ; le mât au tiers droit, le titre se pose en bas à gauche
+  accueil: [-58, -371, -300, -400, true, 'heuredoree', null, { de: [-66, -380, 4], vers: [-378, -452, 38], fov: 46 }],
+  accueil2: [-58, -371, -300, -400, true, 'heuredoree', null, { de: [-70, -372, 2.4], vers: [-380, -440, 44], fov: 50 }],
+  accueil3: [-55.5, -312, -52, -300, false, 'heuredoree', null, { de: [-46, -296, 1.5], vers: [-204, -419, 18], fov: 48 }],
+  accueil4: [-60, -326, -52, -300, false, 'heuredoree', null, { de: [-49, -298, 1.2], vers: [-206, -415, 22], fov: 40 }],
+  accueil5: [-74, -378, -300, -400, true, 'heuredoree', null, { de: [-77, -377, 2.2], vers: [-380, -448, 46], fov: 50 }],
+  accueil6: [-74, -378, -300, -400, true, 'heuredoree', null, { de: [-82, -381, 1.6], vers: [-380, -442, 62], fov: 56 }],
   pentes_voiture: [-105, -1420, -120, -1600, false, 'matin', 'poursuite'],
 };
 window.__VUES = VUES;   // le tour permanent (tools/tour.sh) y ajoute les vues demandées par les équipes

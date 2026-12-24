@@ -6,7 +6,7 @@ export const LIGNES = 512; // monuments x niveaux
 export const commun = { uNuit: { value: 0 }, uTemps: { value: 0 } };
 // matières : 0 pierre 1 tuile 2 ardoise 3 toit de métal 4 verre 5 or 6 bronze 7 fer 8 bois 9 eau 10 végétal 11 lumière 12 pierre de taille (joints dessinés ici) 13 vitrail 14 enduit 15 moellon 16 mur-rideau (façade de verre, bureaux éclairés un à un)
 const VERT = /* glsl */`
-attribute vec4 _info; varying vec3 vMP; varying vec3 vMN; varying vec2 vMI; varying vec4 vMT; varying vec3 vMB; varying vec3 vMH; flat varying float vLF;
+attribute vec4 _info; varying vec3 vMP; varying vec3 vMN; varying vec2 vMI; varying vec4 vMT; varying vec3 vMB; varying vec4 vMH; flat varying float vLF;
 #ifdef LOT
 varying vec2 vLUv; varying vec4 vLR; uniform highp sampler2D tTab;
 #else
@@ -25,14 +25,14 @@ const VERT2 = /* glsl */`
   #else
   int k = int(_info.x + _info.w * 256. + .5);
   #endif
-  vMT = texelFetch(tTab, ivec2(0, k), 0); vec4 b = texelFetch(tTab, ivec2(1, k), 0), h = texelFetch(tTab, ivec2(2, k), 0); vMB = b.rgb; vMH = h.rgb; vLF = b.a; vLR = texelFetch(tTab, ivec2(3, k), 0); vLUv = uv;
+  vMT = texelFetch(tTab, ivec2(0, k), 0); vec4 b = texelFetch(tTab, ivec2(1, k), 0), h = texelFetch(tTab, ivec2(2, k), 0); vMB = b.rgb; vMH = h; vLF = b.a; vLR = texelFetch(tTab, ivec2(3, k), 0); vLUv = uv;
 #else
-  vMT = uMon[0]; vMB = uMon[1].rgb; vMH = uMon[2].rgb; vLF = uMon[1].w;
+  vMT = uMon[0]; vMB = uMon[1].rgb; vMH = uMon[2]; vLF = uMon[1].w;
 #endif
 }
 `;
 const FRAG = /* glsl */`
-varying vec3 vMP; varying vec3 vMN; varying vec2 vMI; varying vec4 vMT; varying vec3 vMB; varying vec3 vMH; flat varying float vLF;
+varying vec3 vMP; varying vec3 vMN; varying vec2 vMI; varying vec4 vMT; varying vec3 vMB; varying vec4 vMH; flat varying float vLF;
 uniform float uNuit, uTemps;
 #ifdef LOT
 uniform mediump sampler2DArray tLot; varying vec2 vLUv; varying vec4 vLR;
@@ -57,7 +57,7 @@ const MAP = /* glsl */`
 #else
   mPhoto = texture2D(map, vMapUv).rgb;
 #endif
-  mLum = dot(mPhoto, vec3(.3, .59, .11)); diffuseColor.rgb = mPhoto; mNor = normalize(vMN); if (!gl_FrontFacing) mNor = -mNor;
+  mLum = dot(mPhoto, vec3(.3, .59, .11)); if (vMH.w > 0. && mMat != 5. && mMat != 11. && mMat != 13.) mPhoto = mix(mPhoto, mLum * vec3(1.2, .945, .74), vMH.w); diffuseColor.rgb = mPhoto; // photo prise au soleil bas : ramenée vers la teinte de la pierre vue de la rue mNor = normalize(vMN); if (!gl_FrontFacing) mNor = -mNor;
   if (mMat == 4. || mMat == 16.) diffuseColor.rgb = mPhoto * mix(.35, .95, smoothstep(.18, .5, mLum));
   else if (mMat == 5.) diffuseColor.rgb = vec3(1., .66, .2) * mix(.55, 1.05, smoothstep(.0, .55, mLum));
   else if (mMat == 13.) diffuseColor.rgb = mix(vec3(mLum), mPhoto, .6) * .30 + .012; // vu de dehors le jour, un vitrail est presque noir
@@ -98,15 +98,15 @@ const RUGO = /* glsl */`
 const METAL = /* glsl */`
 metalnessFactor = mMat == 5. ? 1. : mMat == 6. ? .55 : mMat == 3. ? .15 : 0.;`;
 const EMIS = /* glsl */`
-{ if (uNuit > .001) {
+{ if (uNuit > .001) { const float PROJ = .42; // projecteurs sur la pierre : au-delà, l'exposition de nuit (équipe lumière) les brûle au blanc
     float h = clamp((vMP.y - vMT.x) / max(vMT.y, 1.), 0., 1.2), murs = smoothstep(.75, -.1, vMN.y); // projecteurs au sol : forts en bas, adoucis en montant
     vec2 pu = abs(vMN.x) > abs(vMN.z) ? vec2(vMP.z, vMP.y) : vec2(vMP.x, vMP.y);
     float faisceau = .72 + .28 * cos(pu.x * 1.05) * exp(-h * 3.), prof = mix(1.15, .42, smoothstep(0., 1., h));
-    if (mMat != 4. && mMat != 9. && mMat != 11. && mMat != 13. && mMat != 16.) totalEmissiveRadiance += diffuseColor.rgb * mix(vMB, vMH, smoothstep(.15, .8, h)) * murs * faisceau * prof * vMT.z * uNuit;
+    if (mMat != 4. && mMat != 9. && mMat != 11. && mMat != 13. && mMat != 16.) totalEmissiveRadiance += diffuseColor.rgb * mix(vMB, vMH.rgb, smoothstep(.15, .8, h)) * murs * faisceau * prof * vMT.z * PROJ * uNuit;
     if (mMat == 4.) { float a = step(.52, vMI.y / 255. ); if (vMT.w > .5) a = .55; vec3 c = vMT.w > .5 ? mix(vec3(1., .62, .3), mPhoto * 2.2, .55) : mix(vec3(1., .7, .4), vec3(1., .85, .62), fract(vMI.y * .13)); totalEmissiveRadiance += c * (.25 + 1.1 * mLum) * a * .62 * uNuit; }
     if (mMat == 16.) { vec2 p = floor(vec2(mUv.x / 2.7, vMP.y / 3.6)), q = floor(vec2(mUv.x / 16.2, vMP.y / 3.6)); float t = vMI.y > .5 ? fract(vMI.y * .137) : step(.6, mHash(q + 5.)), a = vMI.y > .5 ? step(127.5, vMI.y) : step(.72, mHash(p + 3.) * .55 + mHash(q) * .6);
       totalEmissiveRadiance += mix(vec3(1., .80, .56), vec3(.86, .93, 1.), step(.55, t)) * a * (1. - smoothstep(.18, .5, mLum)) * .55 * uNuit; }
-    else if (vMI.y > .5 && mMat != 4. && mMat != 9. && mMat != 11. && mMat != 13.) totalEmissiveRadiance += diffuseColor.rgb * vMH * vMI.y / 90. * uNuit; // éclairage propre : flèches, statues, enseignes
+    else if (vMI.y > .5 && mMat != 4. && mMat != 9. && mMat != 11. && mMat != 13.) totalEmissiveRadiance += diffuseColor.rgb * vMH.rgb * vMI.y / 90. * .6 * uNuit; // éclairage propre : flèches, statues, enseignes
     if (mMat == 13.) totalEmissiveRadiance += mPhoto * (.9 + .35 * mHash(floor(vec2(vMP.x + vMP.z, vMP.y) * .5))) * 1.5 * uNuit;
     if (mMat == 9.) totalEmissiveRadiance += vec3(.1, .32, .34) * .5 * uNuit;
   }
@@ -118,8 +118,8 @@ function litCouches(mat) { // les photos communes sont rangées dans deux tablea
   couches = { value: Array.from({ length: 17 }, (_, i) => { const c = COUCHES[i], n = c ? mat.indice(c[0]) : -1; return n >= 0 ? new THREE.Vector4(n, 1 / mat.table[c[0]].t, c[1], c[2]) : new THREE.Vector4(-1, 1, 0, 0); }) };
   return couches;
 }
-/** réglages d'un monument, prêts pour le shader : [y du pied, hauteur, force, vitraux] [bas, fondu] [haut, 0] [case de l'image : u, v, côté, couche] */
-export function reglages(m, vitraux) { const g = m.genre === 'pont' ? 3 : 0; return [new THREE.Vector4(m.min[1] + g, Math.min(m.max[1] - m.min[1], 60), m.force, vitraux ? 1 : 0), new THREE.Vector4(...m.bas, 1), new THREE.Vector4(...m.haut, 0)]; }
+/** réglages d'un monument, prêts pour le shader : [y du pied, hauteur, force, vitraux] [bas, fondu] [haut, retour vers la teinte de la pierre] [case de l'image : u, v, côté, couche] */
+export function reglages(m, vitraux) { const g = m.genre === 'pont' ? 3 : 0; return [new THREE.Vector4(m.min[1] + g, Math.min(m.max[1] - m.min[1], 60), m.force, vitraux ? 1 : 0), new THREE.Vector4(...m.bas, 1), new THREE.Vector4(...m.haut, m.teinte || 0)]; }
 
 function matiere(ctx, m, uniformes, cle) {
   const lib = ctx.mat.textures, det = m.defines.DETAIL !== undefined;
@@ -129,7 +129,7 @@ function matiere(ctx, m, uniformes, cle) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG).replace('#include <map_fragment>', MAP).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;' + RUGO)
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness;' + METAL).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + NORM).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + EMIS);
   };
-  m.customProgramCacheKey = () => 'monument5' + cle + (det ? 'd' : ''); return ctx.mat.prepare(m) || m;
+  m.customProgramCacheKey = () => 'monument7' + cle + (det ? 'd' : ''); return ctx.mat.prepare(m) || m;
 }
 /** vue de près : atlas du monument, grain des matériaux communs, bosses tirées de la photo */
 export function matierePres(ctx, atlas, R3, nom) {
