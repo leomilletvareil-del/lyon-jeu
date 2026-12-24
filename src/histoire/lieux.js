@@ -25,6 +25,7 @@ export const LIEUX = {
   pharmacie: L('Une pharmacie des pentes', 'Rue Imbert-Colomès', [48, -1511.6, 0], null, { vrai: true }),
   terme: L('Rue Terme', 'Rue Terme', [-100.3, -1310.8, 0.2]),
   garage_paulo: I('Le garage de Paulo', 'Rue de Crimée', 'garage_marguerite', [-141.3, -1741, 1.6]),
+  belvedere: L('Le belvédère du Gros Caillou', 'Boulevard de la Croix-Rousse', [212.6, -1858.5, 1.57]),
   bellevue: L('Place Bellevue', 'Place Bellevue', [240.9, -1827.7, 1.5], [244.5, -1826.6, 1.5]),
   canut_zef: I('Chez Zef', 'Rue Bodin', 'canut_zef', [300.7, -1795.2, -0.6]),
   zelie: I('Chez Zélie', 'Rue Lebrun', 'canut_zelie', [315.7, -1929.9, 0]),

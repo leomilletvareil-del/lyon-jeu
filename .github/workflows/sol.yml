@@ -18,7 +18,7 @@ jobs:
   secteurs:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       max-parallel: 10
@@ -47,8 +47,9 @@ jobs:
         env: { LOT: '${{ toJSON(matrix.lot) }}' }
         run: |
           mkdir -p sortie
-          python -W ignore tools/ferme/sol_lot.py > sortie/journal_${{ strategy.job-index }}.txt 2>&1 || true
+          c=0; python -W ignore tools/ferme/sol_lot.py > sortie/journal_${{ strategy.job-index }}.txt 2>&1 || c=$?
           tail -60 sortie/journal_${{ strategy.job-index }}.txt
+          [ $c != 75 ]
       - uses: actions/upload-artifact@v4
         with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1, compression-level: 0 }
   range:

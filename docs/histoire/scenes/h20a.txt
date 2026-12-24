@@ -1,0 +1,39 @@
+@ h20a « Trois cafés, un plan » — Vendredi 27 novembre, 5 h 40. Chez Zef, place Bellevue. Grand coup n° 3, le choix. Comment voler une boîte posée sur une estrade, devant deux cents personnes.
+
+== annonce [sms:fine] | Dans la nuit, à Zef.
+1 fine : Cinq heures et demie, chez vous. Ondine vient. Faites du café. Du vrai.
+
+== plan | La table, un plan dessiné à la main, trois cafés. Dehors, la ville dort encore.
+2 ondine : Le Grand Séminaire. Une halle à la Confluence, deux cents personnes, un buffet sans gluten, sans sucre et sans conversation.
+3 zef : Et la boîte ?
+4 ondine : Sur l'estrade. Côme veut qu'elle « entende l'amour ».
+5 fine : Devant deux cents personnes.
+6 ondine : Justement. Il faut qu'elles regardent ailleurs. Ou qu'elles ne vous voient pas.
+7 ondine : Un. L'invité d'honneur arrive à midi. Monsieur Holm, un Danois. « Le silence en dix leçons ». Personne ne sait à quoi il ressemble.
+8 zef : Et deux ?
+9 ondine : Deux. À dix-sept heures, une équipe de ménage. Personne ne regarde quelqu'un qui passe l'aspirateur.
+10 fine : Tu parles danois ?
+11 zef : Non.
+12 ondine : Eux non plus.
+
+== intervenant | On prend la place du Danois.
+13 zef : Et je leur dis quoi, pendant une heure ?
+14 ondine : Rien. C'est ce qu'ils attendent.
+== menage | On prend l'aspirateur.
+15 fine : Deux cents personnes, et pas une ne me verra ?
+16 ondine : J'y ai travaillé quatre ans. Elle s'appelle Nadia. Je suis la seule à le savoir.
+
+== troisieme | Reste une chaise.
+17 ondine : Il nous faut quelqu'un dedans. Quelqu'un que personne n'écoute.
+== loic [tel:loic] | Loïc chuchote, au milieu des gobelets.
+18 loic : Je suis dans le placard à cafés. Je dis oui. …C'est rémunéré ?
+19 zef : Oui.
+20 loic (un long silence) : Vous pouvez répéter ?
+== ben [tel:ben] | Ben, réveillé en sursaut, déjà en train de filmer.
+21 ben : Je suis ton caméraman, tu es mon contenu !
+22 zef : T'as mangé ?
+23 ben : Pas encore !
+24 zef : Mange pas.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+25 basile : Trois cafés, un plan, une chaise de trop. Le secrétaire n'était pas invité. Il l'a noté.

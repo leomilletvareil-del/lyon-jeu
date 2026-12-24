@@ -6,6 +6,12 @@ const norme = (o, cible) => { let s = 0; for (let i = 0; i < o.length; i++) s +=
 export const MOTEURS = {
   quatre: { cyl: 4, max: 6600, ral: 820, tuyaux: [[88, 3, 1], [176, 4, 0.8], [310, 5, 0.5], [540, 4, 0.34], [980, 3, 0.2], [2100, 2, 0.09]], cliquetis: 0.05, souffle: 0.35, ecart: 0.1 },
   diesel: { cyl: 4, max: 4700, ral: 780, tuyaux: [[72, 3, 1], [145, 4, 0.9], [260, 4, 0.5], [620, 3, 0.35], [1750, 5, 0.3], [2900, 6, 0.2]], cliquetis: 0.4, souffle: 0.3, ecart: 0.16 },
+  // motos, V8 et poids lourds : réglages de l'équipe VÉHICULES
+  mono: { cyl: 1, max: 9000, ral: 1700, tuyaux: [[95, 3, 1], [190, 4, 0.7], [420, 4, 0.5], [900, 3, 0.35], [1900, 3, 0.2], [3300, 3, 0.1]], cliquetis: 0.12, souffle: 0.3, ecart: 0.08 },
+  deux: { cyl: 2, max: 9800, ral: 1150, tuyaux: [[82, 3, 1], [165, 4, 0.9], [330, 5, 0.7], [610, 4, 0.5], [1250, 3, 0.35], [2600, 3, 0.16]], cliquetis: 0.06, souffle: 0.4, ecart: 0.12 },
+  quatre_moto: { cyl: 4, max: 13200, ral: 1300, tuyaux: [[150, 3, 0.7], [320, 4, 1], [640, 5, 0.9], [1150, 5, 0.7], [2100, 4, 0.5], [3900, 3, 0.25]], cliquetis: 0.03, souffle: 0.5, ecart: 0.06 },
+  v8: { cyl: 8, max: 7400, ral: 760, tuyaux: [[62, 3, 1], [124, 4, 1], [250, 4, 0.7], [470, 4, 0.5], [900, 3, 0.3], [1900, 3, 0.15]], cliquetis: 0.04, souffle: 0.45, ecart: 0.22 },
+  poids_lourd: { cyl: 6, max: 2500, ral: 560, tuyaux: [[48, 3, 1], [96, 4, 1], [190, 4, 0.7], [420, 3, 0.45], [1400, 4, 0.35], [2600, 5, 0.25]], cliquetis: 0.45, souffle: 0.55, ecart: 0.1 },
   six: { cyl: 6, max: 7800, ral: 900, tuyaux: [[105, 3, 0.8], [220, 4, 1], [430, 5, 0.8], [760, 5, 0.6], [1350, 4, 0.4], [2700, 3, 0.18]], cliquetis: 0.03, souffle: 0.5, ecart: 0.07 },
 };
 /** boucle parfaite d'un moteur à un régime donné ; charge 0 = pied levé, 1 = plein gaz */

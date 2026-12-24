@@ -254,7 +254,8 @@ def pose_vraie(k, im, tg, rl_, L, s):
 def prepare_vues(I, J, F, besoins=None, fils=6):
     """télécharge les panoramas utiles aux façades `besoins` d'un secteur (F : toutes ses façades sur rue, repères pour recaler les poses), les recale, écrit eq_photo/rues/plan_I_J.pkl = ({cle: [panoramas]}, {panorama: (tangage, roulis, x, y, z, cap)})
     -> (façades servies, panoramas demandés, panoramas sûrs)"""
-    P = panos(); S = _sol(); N = [f for f in F if besoins is None or f['cle'] in besoins]; sur = np.nonzero(P['dens'] == 99)[0]; V = plan_vues(N, sur) if len(sur) else {}; T = {k for K in V.values() for k in K}; reste = [f for f in N if len(V.get(f['cle'], [])) < 2 * max(1, round(f['L'] / 8)) and f['L'] > 11 or f['cle'] not in V]; W = plan_vues(reste, np.nonzero(P['dens'] == 23)[0]); T |= {k for K in W.values() for k in K}      # poses accordées d'abord, relevé en voiture ensuite
+    P = panos(); S = _sol(); N = [f for f in F if besoins is None or f['cle'] in besoins]; sur = np.nonzero(P['dens'] == 99)[0]; RECENT = 1677628800; Nn = [f for f in N if f.get('neuf')]; N = [f for f in N if not f.get('neuf')]; V = plan_vues(N, sur) if len(sur) else {};      # immeuble construit après 2018 : seulement des vues d'après mars 2023 T = {k for K in V.values() for k in K}; reste = [f for f in N if len(V.get(f['cle'], [])) < 2 * max(1, round(f['L'] / 8)) and f['L'] > 11 or f['cle'] not in V]; W = plan_vues(reste, np.nonzero(P['dens'] == 23)[0]); T |= {k for K in W.values() for k in K}      # poses accordées d'abord, relevé en voiture ensuite
+    if Nn: T |= {k for K in plan_vues(Nn, np.nonzero((P['t'] > RECENT) & (P['dens'] != 16))[0]).values() for k in K}
     T = sorted(T); os.makedirs(RUES, exist_ok=True)
     def un(k): im = image_pano(P['id'][k]); return (k, aplomb(im) if P['dens'][k] != 99 else tuple(P['pose'][k][4:6])) if im is not None and im.shape[:2] == (HS, LS) else None
     with ThreadPoolExecutor(fils) as X: A = dict(q for q in X.map(un, T) if q)
@@ -284,7 +285,7 @@ def prepare_vues(I, J, F, besoins=None, fils=6):
         D = np.array([[a - b for a, b in zip(bons[q][:4], brut(q))] for q in V_]); m = np.median(D[:, :3], 0); c = np.angle(np.exp(1j * D[:, 3]).mean())
         if len(D) < 2 or np.abs(np.angle(np.exp(1j * (D[:, 3] - c)))).max() > math.radians(1.2): return None      # caps annoncés trop irréguliers dans cette tournée
         return (*[float(a + b) for a, b in zip(o[:3], m)], float(o[3] + c))
-    A = {k: (*v, *q) for k, v in A.items() for q in [pose(k)] if q}; K = np.array(sorted(A), int); V = plan_vues(N, K, {k: (A[k][2], A[k][4]) for k in A}) if len(K) else {}
+    A = {k: (*v, *q) for k, v in A.items() for q in [pose(k)] if q}; K = np.array(sorted(A), int); places = {k: (A[k][2], A[k][4]) for k in A}; V = plan_vues(N, K, places) if len(K) else {}; Kn = np.array([k for k in K if P['t'][k] > RECENT], int); V.update(plan_vues(Nn, Kn, places) if len(Kn) and Nn else {})
     p = f'{RUES}plan_{I}_{J}.pkl'; pickle.dump((V, A), open(p + '.tmp', 'wb')); os.replace(p + '.tmp', p); return len(V), len(T), len(A)
 def marie(f, b, j, a, ppm):
     """complète la photo d'avion (a = apprete(), ou None) par les vues de la rue : là où un toit ou un arbre cachait le mur, la mosaïque prend la place, à la même lumière -> nouveau `a`, ou None s'il n'y a rien à ajouter"""

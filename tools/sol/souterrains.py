@@ -30,6 +30,8 @@ class Groupe:
                 if not cou[i]: i += 1; continue
                 j = i
                 while j + 1 < n and (cou[j + 1] or cou[j + 1:j + 5].any()): j += 1
+                doux = t['genre'] == 'doux'                                  # vraiment sous terre ? une traboule, un passage sous un immeuble ou un porche n'est pas un tunnel : le sol y est au niveau de la rue
+                if (np.median(ter[i:j + 1]) < .65 * h or ter[i:j + 1].max() < h if doux else ter[i:j + 1].max() < .85 * h) or 'raboule' in t['nom']: i = j + 1; continue
                 if u[j] - u[i] > 7:
                     q = p[i:j + 1]; e0, e1 = i > 0 or t['bouts'][0] == 'portail', j < n - 1 or t['bouts'][1] == 'portail'; x = q[:, :2].copy()
                     if not e0 and t['bouts'][0] == 'suite': x = np.r_[[x[0] - g[i] * .6], x]
@@ -104,7 +106,7 @@ def pose(L, x0, z0, V):
         # voûte : même surface vue de dessous, cintrée près des murs
         o = maille(F, x0, z0, r, 6.)
         if o is not None and len(o[1]):
-            P, tri = o; y, h, a, e = G.lit(P); d = shapely.distance(G.F.boundary, shapely.points(P)); lar = np.minimum(np.where(h0 >= 4, 4.2, .4), 4.2); f = np.clip(d / lar, 0, 1); hv = h * (.68 + .32 * np.sqrt(1 - (1 - f) ** 2)) if h0 >= 4 else h * (.93 + .07 * f); V.tri('tun_voute', X(P, y + hv)[tri][:, [0, 2, 1]], np.stack([a, d], 1)[tri][:, [0, 2, 1]], G.clarte(P, a, .5)[tri][:, [0, 2, 1]]); hm = .68 if h0 >= 4 else .93
+            P, tri = o; y, h, a, e = G.lit(P); d = shapely.distance(G.F.boundary, shapely.points(P)); lar = np.minimum(np.where(h0 >= 4, 4.2, .4), 4.2); f = np.clip(d / lar, 0, 1); hv = h * (.68 + .32 * np.sqrt(1 - (1 - f) ** 2)) if h0 >= 4 else h * (.93 + .07 * f); V.tri('tun_voute', X(P, y + hv)[tri][:, [0, 2, 1]], G.uv(P[tri])[:, [0, 2, 1]], G.clarte(P, a, .5)[tri][:, [0, 2, 1]]); hm = .68 if h0 >= 4 else .93
         # murs : tout le contour, sauf les bouches et les bords de tuile
         W = G.F.boundary.intersection(B); bo = shapely.union_all([b.buffer(.3) for b in G.bouches]) if G.bouches else Polygon(); W = W.difference(bo)
         for l in lignes(shapely.line_merge(W) if W.geom_type != 'LineString' else W):

@@ -8,7 +8,7 @@ export const LARG = 256, LIGNES = 512, TREILLIS = [5, 3, 12], NOEUDS = 180;
 export const FIXE = { COUL1: 0, COUL2: 1, IDENT: 2, ETAT: 3, CASSE: 4, ROUES: 5, GABARIT: 6, NEON: 7, ROUE: 8, PIECE: 16, IMPACT: 48, TREILLIS: 64, PIECE2: 244 };
 /** place des deux texels d'une pièce (pivot + angle, axe + visible) : les seize premières ensemble, les suivantes au bout de la ligne */
 export const texelPiece = (i) => (i < 16 ? FIXE.PIECE + i * 2 : FIXE.PIECE2 + (i - 16) * 2);
-/** porte coulissante du fourgon : son « angle » est un recul en mètres, et non une rotation (axe.w = 2) */
-export const glisse = (f, k) => !!f?.coulisse && k.startsWith('porte_ar');
+/** portes coulissantes : l'« angle » est une distance en mètres. 2 : porte latérale d'un fourgon, vers l'arrière ; 3 : vantaux d'une rame, vers l'avant ou l'arrière selon le signe ; 1 : porte ordinaire (axe.w dans la trame) */
+export const glisse = (f, k) => (!f?.coulisse || !k.startsWith('porte_') ? 1 : f.coulisse[2] ? 3 : k.startsWith('porte_ar') ? 2 : 1);
 export const MAX_IMPACTS = 16;
 export const defs = Object.entries(FIXE).map(([k, v]) => `#define F_${k} ${v}`).join('\n') + '\n';

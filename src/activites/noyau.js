@@ -30,7 +30,7 @@ export class Noyau {
   }
   // ---------- épingles
   /** o : { cle, nom, sous, ic, x, z, y?, heure?, si?(), texte?, action?, r?, halo?, colle?, couleur?, voiture? (peut se lancer au volant), carte? (faux : invisible sur la carte), loin? } ; rend { retire(), maj(o) } */
-  epingle(o) { const q = { ic: 'manette', r: 2.6, halo: 1.1, sous: '', ...o }; this.l.set(q.cle, q); this.tV = 0; q.retire = () => { this.l.delete(q.cle); this.eteint(q); this.tV = 0; }; return q; }
+  epingle(o) { const q = Object.defineProperties({ ic: 'manette', r: 2.6, halo: 1.1, sous: '' }, Object.getOwnPropertyDescriptors(o)); /* nom, couleur ou action peuvent changer d'eux-mêmes (get) */ this.l.set(q.cle, q); this.tV = 0; q.retire = () => { this.l.delete(q.cle); this.eteint(q); this.tV = 0; }; return q; }
   ouverte(q) { return dansHeures(this.jeu.heure, q.heure); }
   /** épingles montrées en ce moment, relues toutes les secondes */
   get visibles() { const t = this.jeu.temps; if (!this.lv || t - this.tV > 1 || t < this.tV) { this.tV = t; this.lv = []; const W = this.jeu.W; for (const q of this.l.values()) if (W.dedans(q.x, q.z) && (!q.si || q.si())) this.lv.push(q); } return this.lv; }
@@ -40,7 +40,7 @@ export class Noyau {
   dit(h) { h = ((h % 24) + 24) % 24; const m = Math.round((h % 1) * 60); return h === 0 ? 'minuit' : `${Math.floor(h)} h${m ? ' ' + String(m).padStart(2, '0') : ''}`; }
   propose(J) {
     const P = this.jeu.partie; if (P.m || this.jeu.W.salle || !this.lv) return null; let b = null, bd = 1e9; for (const q of this.lv) { if (!q.action || (!J.pied && !q.voiture)) continue; const d = Math.hypot(q.x - J.x, q.z - J.z), r = J.pied ? q.r : Math.max(q.r, 7); if (d < r && d < bd && (q.y === undefined || Math.abs(q.y - J.y) < 3) && (J.pied || this.jeu.V.vitesse < 4)) { bd = d; b = q; } }
-    if (!b) return null; const o = this.ouverte(b), i = this.inv; i.d = bd; i.texte = o ? (typeof b.texte === 'function' ? b.texte() : b.texte) || b.nom : `${b.nom} : reviens à ${this.dit(b.heure[0])}`; i.action = () => { if (!o) { this.jeu.ui.toast(this.fiche(b, false)); return; } if (this.jeu.police?.etoiles > 0 && b.police !== true) { this.jeu.ui.toast('Pas avec la police sur le dos.'); return; } b.action(b); }; return i;
+    if (!b) return null; const o = this.ouverte(b), i = this.inv; i.d = bd; i.priorite = b.priorite ?? 0.5; i.texte = o ? (typeof b.texte === 'function' ? b.texte() : b.texte) || b.nom : `${b.nom} : reviens à ${this.dit(b.heure[0])}`; i.action = () => { if (!o) { this.jeu.ui.toast(this.fiche(b, false)); return; } if (this.jeu.police?.etoiles > 0 && b.police !== true) { this.jeu.ui.toast('Pas avec la police sur le dos.'); return; } b.action(b); }; return i;
   }
   allume(q) { const R = this.jeu.reperes; if (!R?.halo || this.halos.has(q) || !q.halo) return; const h = R.halo(0xd9a25a, q.halo); h.scale.y = 0.7; h.visible = true; h.position.set(q.x, (q.y ?? this.jeu.W.h(q.x, q.z)) - 0.05, q.z); this.halos.set(q, h); }
   eteint(q) { const h = this.halos.get(q); if (!h) return; this.halos.delete(q); this.jeu.reperes.groupe.remove(h); h.geometry.dispose(); h.material.dispose(); }
@@ -73,7 +73,7 @@ export class Noyau {
   get(nom) { return this.modules.get(nom); }
   panne(nom, s, e, ou) { s.pannes_ = (s.pannes_ || 0) + 1; if (s.pannes_ === 1) console.error(`[activités] « ${nom} », ${ou} :`, e.stack || e); if (s.pannes_ > 3) { console.error(`[activités] « ${nom} » écartée`); this.modules.delete(nom); } }
   maj(dt) {
-    this.cmd.maj(dt); this.ecran.maj(dt); for (const [nom, s] of this.modules) if (s.maj) try { s.maj(dt); if (s.pannes_) s.pannes_ = 0; } catch (e) { this.panne(nom, s, e, 'maj'); }
+    if (this.cmd.actif && this.jeu.partie.tOffre < 12) this.jeu.partie.tOffre = 12; /* personne ne propose de travail au milieu d'une partie */ this.cmd.maj(dt); this.ecran.maj(dt); for (const [nom, s] of this.modules) if (s.maj) try { s.maj(dt); if (s.pannes_) s.pannes_ = 0; } catch (e) { this.panne(nom, s, e, 'maj'); }
     if ((this.t -= dt) > 0) return; this.t = 0.4; const J = this.jeu.J, libre = !this.jeu.partie.m && !this.jeu.W.salle && !this.jeu.sceneActive, V = this.visibles;
     for (const q of V) { const d = Math.hypot(q.x - J.x, q.z - J.z); if (libre && d < VU && this.ouverte(q)) this.allume(q); } for (const [q, h] of this.halos) { const d = Math.hypot(q.x - J.x, q.z - J.z); if (!libre || d > OUBLI || !V.includes(q) || !this.ouverte(q)) this.eteint(q); else { h.material.uniforms.t.value = this.jeu.temps; h.material.uniforms.k.value = 0.55; if (!q.poseFine && this.jeu.W.relief.fin?.(q.x, q.z) !== false) { q.poseFine = true; h.position.y = (q.y ?? this.jeu.W.h(q.x, q.z)) - 0.05; } } }
   }

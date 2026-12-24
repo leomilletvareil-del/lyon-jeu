@@ -13,7 +13,13 @@ export function tracer(W, points, { boucle = false, pied = false, tmax = 6 } = {
     while (T.n) { const [d, n] = T.ote(), v = D.get(n); if (v.fait || d > best) continue; v.fait = true; if (n === B.e.a) { const q = d + B.s * k(B.e, true); if (q < best) { best = q; fin = { n, dir: 1 }; } } if (n === B.e.b2) { const q = d + (B.e.len - B.s) * k(B.e, false); if (q < best) { best = q; fin = { n, dir: -1 }; } } for (const o of N[n].tous) if (ok(o.e)) pose(o.o, d + o.e.len * k(o.e, o.dir > 0), { e: o.e, dir: o.dir, n }); }
     if (!fin) return null; const suite = []; for (let n = fin.n; n !== -1;) { const v = D.get(n); suite.push(v.de); n = v.de.n; } suite.reverse(); suite.forEach((q, j) => (j ? morceau(q.e, q.dir > 0 ? 0 : q.e.len, q.dir > 0 ? q.e.len : 0, out) : morceau(q.e, A.s, q.dir > 0 ? q.e.len : 0, out))); morceau(B.e, fin.dir > 0 ? 0 : B.e.len, B.s, out);
   }
-  const p = [out[0], out[1]]; for (let i = 2; i < out.length; i += 2) if (Math.hypot(out[i] - p[p.length - 2], out[i + 1] - p[p.length - 1]) > 0.6) p.push(out[i], out[i + 1]); const pts = Float32Array.from(p), cum = cumule(pts); return { pts, cum, len: cum[cum.length - 1] };
+  const p = [out[0], out[1]]; for (let i = 2; i < out.length; i += 2) if (Math.hypot(out[i] - p[p.length - 2], out[i + 1] - p[p.length - 1]) > 0.6) p.push(out[i], out[i + 1]); epines(p, boucle); const pts = Float32Array.from(p), cum = cumule(pts); return { pts, cum, len: cum[cum.length - 1] };
+}
+/** enlève les allers-retours : un point de passage au milieu d'une rue où l'on fait demi-tour sur place */
+function epines(p, boucle) {
+  if (boucle && p.length > 4 && Math.hypot(p[0] - p[p.length - 2], p[1] - p[p.length - 1]) < 1) p.length -= 2;
+  for (let i = 0, n = p.length / 2, sans = 0; n > 4 && sans <= n; i++) { n = p.length / 2; i %= n; if (!boucle && (i === 0 || i === n - 1)) { sans++; continue; } const a = ((i + n - 1) % n) * 2, b = i * 2, c = ((i + 1) % n) * 2, ux = p[b] - p[a], uz = p[b + 1] - p[a + 1], vx = p[c] - p[b], vz = p[c + 1] - p[b + 1], l = Math.hypot(ux, uz) * Math.hypot(vx, vz); if (l < 1e-6 || (ux * vx + uz * vz) / l < -0.96) { p.splice(b, 2); i = Math.max(-1, i - 2); sans = 0; } else sans++; }
+  if (boucle) p.push(p[0], p[1]);
 }
 /** place sur un tracé : [x, z, dx, dz] */
 export const surTrace = (T, s, o = [0, 0, 0, 0]) => pointSur(T.pts, T.cum, ((s % T.len) + T.len) % T.len, o);

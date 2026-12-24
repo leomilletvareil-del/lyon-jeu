@@ -13,6 +13,9 @@ for k in $(seq 1 400); do
       grep -h "CHEC\|INCOMPLET" $R/l/journal_*.txt 2>/dev/null | tr -s ' ' | cut -c1-160; mkdir -p $E/journaux; cp $R/l/journal_*.txt $E/journaux/ 2>/dev/null; echo "$id" >> "$V"
     fi; rm -rf $R/l $R/z.zip
   done
-  [ "$ETAT" = completed ] && break; sleep 45
+  if [ "$ETAT" = completed ]; then      # un lot dont la photo aérienne n'a pas répondu a échoué exprès : on le relance sur une autre machine, trois fois au plus
+    F=$(gh api "repos/$D/actions/runs/$N/jobs?per_page=100" --jq '[.jobs[] | select(.conclusion == "failure" and (.name | startswith("secteurs")))] | length' 2>/dev/null); X=$((${X:-0} + 1))
+    [ "${F:-0}" -gt 0 ] && [ $X -le 3 ] && gh api -X POST "repos/$D/actions/runs/$N/rerun-failed-jobs" >/dev/null 2>&1 && echo "$(date +%H:%M:%S) $F lots relancés (essai $X)" && { sleep 90; continue; }; break
+  fi; sleep 45
 done
 rm -rf $R; echo "$(date +%H:%M:%S) récolte finie : $B ($ETAT), $(wc -l < "$V") lots"

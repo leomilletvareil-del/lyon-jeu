@@ -12,7 +12,9 @@ def lot(n, duree=float(os.environ.get('LYON_DUREE', 17000))):
         I, J = map(int, s.split(',')); t = time.time()
         if t - t0 > duree: print('plus le temps pour', s, flush=True); continue
         try:
-            poses(I, J, duree=duree - (t - t0)); D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); print('  poses', round(time.time() - t), 's', flush=True); Q = accorde(I, J, D); pickle.dump(Q, open(f'{EQ}poses/a_{I}_{J}.pkl', 'wb')); print('  accord', round(time.time() - t), 's', flush=True); r = robes(I, J, hd='LYON_SD' not in os.environ)
+            poses(I, J, duree=duree - (t - t0))
+            if not os.path.exists(f'{EQ}poses/s_{I}_{J}.pkl'): print((I, J), 'aucun panorama utile', flush=True); continue
+            D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); print('  poses', round(time.time() - t), 's', flush=True); Q = accorde(I, J, D); pickle.dump(Q, open(f'{EQ}poses/a_{I}_{J}.pkl', 'wb')); print('  accord', round(time.time() - t), 's', flush=True); r = robes(I, J, hd='LYON_SD' not in os.environ)
             for a, b in ((f'poses/a_{I}_{J}.pkl', f'a_{I}_{J}.pkl'), (f'robes/r_{I}_{J}.pkl', f'r_{I}_{J}.pkl')): shutil.copy(EQ + a, R + '/sortie/' + b)
             if r and os.path.exists(f'{EQ}lots/s_{I}_{J}.json'):         # mise en forme tout de suite : lumière, trous des vitres, pages
                 try:

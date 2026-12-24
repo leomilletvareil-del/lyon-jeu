@@ -26,3 +26,24 @@ def site_laser(m, cle, saut=.34, sable=((3, 22), 60)):
 
 
 def amphitheatre_trois_gaules(m): site_laser(m, 'amphitheatre_trois_gaules')
+
+
+def gros_caillou(m):
+    """le Gros Caillou de la Croix-Rousse : bloc de quartzite laissé par le glacier ; contour et hauteurs du laser 2023 (cases de 50 cm), grain et cassures déduits"""
+    from dalles import fenetre; from scipy.ndimage import gaussian_filter1d, map_coordinates
+    m.taille = 1024; m.net = False; m.dens_mur = 150; m.dens_toit = 150; m.k_eq = 0; m.cell = 512; m.err = (.004, .004); m.tri = (2600, 260); m.nuit = dict(bas=(1.0, .8, .56), haut=(1.0, .8, .56), force=.55)
+    cx, cz, x0, z0 = 187.4, -1867.75, 180, -1876; Q = fenetre(x0, z0, 16, ('sol', 'autre')); sol = Q['sol'].astype(float) / 100; a = Q['autre'].astype(float); a[a < -32000] = np.nan; s0 = float(np.median(sol[14:19, 12:18])); H = np.where(np.isnan(a), sol, a / 100); r = np.random.default_rng(7)
+    h = lambda x, z: map_coordinates(H, [np.atleast_1d(np.asarray(z) - z0) * 2., np.atleast_1d(np.asarray(x) - x0) * 2.], order=1, mode='nearest'); n, k = 72, 26; t = np.linspace(0, 2 * np.pi, n, endpoint=False); ro = np.arange(.4, 2.5, .05)
+    R_ = np.array([max([.8, *ro[h(cx + ro * np.cos(u), cz + ro * np.sin(u)) > s0 + .55]]) for u in t]) + .12; R_ = gaussian_filter1d(R_, 2.2, mode='wrap'); P = np.zeros((n, k, 3)); f = np.linspace(0, 1, k)
+    for i, u in enumerate(t):
+        q = R_[i] * np.sin(f * np.pi / 2) ** .92; x, z = cx + q * np.cos(u), cz + q * np.sin(u); y = gaussian_filter1d(np.maximum(h(x, z), s0 + .9), 2., mode='nearest'); y = s0 - .3 + (y + .06 - s0 + .3) * np.sqrt(np.maximum(1 - (q / R_[i]) ** 5.5, 0)); P[i] = np.stack([x, y, z], 1)
+    P[:, 0] = P[:, 0].mean(0); d = P - [cx, s0 + .6, cz]; e = d / np.maximum(np.linalg.norm(d, axis=2, keepdims=True), 1e-6); b = np.zeros((n, k))
+    for f_, am in ((1.1, .10), (2.3, .055), (5.1, .024)):                                  # bosses, puis cassures : crêtes franches là où le bruit change de signe
+        w = r.normal(0, 1, (3, 5)); v = np.zeros((n, k))
+        for j in range(5): v += np.sin((P * (w[:, j] * f_)).sum(2) * 1.9 + j * 1.7)
+        b += am * (1 - np.abs(v) / 2.4)
+    b[:, 0] = b[:, 0].mean(); P += e * (b * np.clip(f * 5, 0, 1))[..., None]
+    g = 512; N = sum(cv2.resize(r.normal(0, 1, (c, c)).astype(np.float32), (g, g), interpolation=cv2.INTER_CUBIC) * w for c, w in ((6, 9), (18, 8), (60, 8), (200, 9))); im = np.stack([124 + N * .92, 134 + N, 140 + N * 1.05], -1); v = np.abs(cv2.resize(r.normal(0, 1, (14, 14)).astype(np.float32), (g, g), interpolation=cv2.INTER_CUBIC)); im *= (1 - .32 * np.exp(-(v / .035) ** 2))[..., None]; m.ech['roche'] = enregistre('gros_caillou:roche', im.clip(0, 255).astype(np.uint8))
+    s = grille(P, True); s.A[:] = 38; s = s.prend(s.aires() > 1e-6)
+    if (s.normales() * (s.centres() - [cx, s0 + .5, cz])).sum() < 0: s.P = s.P[:, ::-1]
+    m.ajoute(m.mappe(s, 'roche'), 'moellon', L=2); print('  bloc de', round(2 * R_.mean(), 1), 'm, sommet à', round(P[..., 1].max() - s0, 2), 'm du sol', round(s0, 2))

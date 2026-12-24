@@ -7,7 +7,7 @@ from toits import toiture, souches
 from propre import carte, pose, masques_mur, mesure_teinte, teinte_vraie, neutre, CAL
 from rue import marie
 warnings.filterwarnings('ignore', category=RuntimeWarning)
-VERSION = 11
+VERSION = 12
 def signature(b):
     """tout ce qui, dans un immeuble, décide de ses images : murs, photos, commerces, portes, étages (un immeuble inchangé n'est pas refait quand son bloc est réassemblé)"""
     return hashlib.md5(repr([[(f['cl'], r2(f['L']), r2(f['v0']), r2(f['v1']), len(f['poly']), [r2(v) for v in f['o']], [round(v) for v in f['sol'] or ()], len(f['src']), [(q.get('nom'), q.get('cat'), q.get('u')) for q in f['boutiques']], f.get('nums'), f.get('seuils'), f.get('peint'), f.get('rue')) for f in b['facades']], b['an'], b['niv'], b['style'], len(b['toits'])]).encode()).hexdigest()[:12]
@@ -139,8 +139,10 @@ def rez(f, b, d, p, vis, im, ppm, T=None):
         for s in segs:
             if s[2] == 'fenetre' and s[1] - s[0] < lg: m = (s[0] + s[1]) / 2; s[0], s[1] = max(.15, m - lg / 2), min(L - .15, m + lg / 2)
         if sum(any(s[0] - .35 < c < s[1] + .35 for s in segs) for c in cx) >= .45 * len(cx): segs += [[max(.15, c - lg / 2), min(L - .15, c + lg / 2), 'fenetre', 0.] for c in cx if not any(min(s[1], c + lg / 2) - max(s[0], c - lg / 2) > -.3 for s in segs)]; segs.sort()
+    if not segs and not cx and not f['boutiques'] and not f['portes'] and not f.get('nums') and not f.get('seuils'):      # mur aveugle, pignon, hangar, mur de clôture : rien ne dit qu'il y ait une ouverture, on n'en invente pas
+        return dict(y=r2(d['rd']), lots=[dict(u0=0., u1=r2(L), t='mur')], **({} if lis_ else dict(dev=1)))
     if not segs:                                              # pas lisible : on suit les travées des étages
-        if not cx or len(cx) < L / 7: n = max(1, round(L / 3.4)); cx = [(k + .5) * L / n for k in range(n)]
+        if not cx or len(cx) < L / 7 and (f['boutiques'] or len(cx) > 2): n = max(1, round(L / 3.4)); cx = [(k + .5) * L / n for k in range(n)]      # une ou deux travées sur un long mur : c'est un mur presque aveugle
         pas = min(np.diff(cx)) if len(cx) > 1 else min(L, 3.2); lg = max(1., min(pas * .72, 2.9)); segs = [[max(.15, c - lg / 2), min(L - .15, c + lg / 2), 'fenetre', 0.] for c in cx]
     bo = sorted(f['boutiques'], key=lambda q: q['u']); ETAGE = ('bureau:', 'doctors', 'dentist', 'clinic', 'veterinary', 'social_facility', 'school', 'college')
     etage = [q for q in bo if str(q.get('cat', '')).startswith(ETAGE)]; bo = [q for q in bo if q not in etage]      # bureaux et cabinets : souvent à l'étage, servis en dernier
@@ -208,6 +210,7 @@ def peint_rez(im, f, rd, bas, T, vis, ppm):
     if rd is None: return im
     h, w = vis.shape; y1, y0 = int((f['v1'] - rd['y']) * ppm), int((f['v1'] - bas) * ppm)
     for l in rd['lots']:
+        if l['t'] == 'mur': continue
         x0, x1 = int(l['u0'] * ppm), int(l['u1'] * ppm); a = y1 + int((.75 if l['t'] == 'boutique' else 1.0) * ppm); z = y0 - int((.35 if l['t'] == 'boutique' else 1.1 if l['t'] == 'fenetre' else 0) * ppm)
         if z - a < 3 or x1 - x0 < 3 or vis[max(0, a):z, x0:x1].mean() > .5: continue
         te = l.get('te'); c = np.float32({'boutique': (58, 54, 50), 'porte': (38, 48, 62), 'cochere': (40, 52, 66), 'garage': (112, 114, 114)}.get(l['t'], (66, 62, 56))); c = np.float32(te[::-1]) * .9 if te and l['t'] in ('porte', 'cochere', 'garage') else c; im[max(0, a):min(z, h), x0:x1] = c
@@ -317,6 +320,9 @@ def facade(b, f, P, sans_px=False):
     if 'rue' in a or 'seul' in a: e['vr'] = 1                  # complétée (ou lue) depuis la rue
     if rue: e['rd'] = rez(f, b, d, p, vis, im, ppm, Tv)
     if rue: moderne(f, b, d, e, p, n, vis, ppm)
+    if e.get('rd') and r['lim'] < len(mur) - ppm:              # vraie couleur du mur au rez-de-chaussée (pierre, souvent d'une autre teinte), quand on en voit assez
+        z = r['mur'][r['lim']:] & ~r['bad'][r['lim']:]; hau, bas_ = couleur(r['im'], mur & Z), couleur(r['im'][r['lim']:], z) if z.sum() > 2.5 * ppm * ppm else None
+        if hau is not None and bas_ is not None: L_ = lambda t: np.power(np.maximum(np.float32(t), 2) / 255, 2.2); e['rd']['tm'] = [int(round(v)) for v in (255 * np.power(np.clip(L_(Tv) * np.clip(L_(bas_) / L_(hau), .3, 1.6), 0, 1), 1 / 2.2))[::-1]]
     lim = r['lim']; loin = fenetres(mur_.copy(), im, d, Tv, ppm)
     if e['rd']: loin[lim:] = Tv; loin = peint_rez(loin, f, e['rd'], d['bas'], Tv, np.zeros(vis.shape, bool), ppm)
     r_['lo'] = enc(reduit(loin, f, ppm_loin(f)))
@@ -331,7 +337,7 @@ def immeuble(b, dos, mon):
     t = f"{dos}{b['id']}.pkl"
     P = lis(b); F = []
     for f in b['facades']:
-        try: r = facade(b, f, P, b['id'] in mon)
+        try: r = facade(b, f, P)                             # les monuments aussi gardent leur image proche : elle sert quand leur modèle n'est pas chargé (petits appareils)
         except Exception as x:
             print('  !', b['id'], f['cl'], type(x).__name__, x, flush=True); r = dict(e=base(f, b), px=None, lo=None, T=None, etat='illisible', vu=0.)
         F.append(r)

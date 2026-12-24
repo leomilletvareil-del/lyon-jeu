@@ -1,0 +1,119 @@
+@ h20d « Oser la douceur » — Vendredi 27 novembre, 18 h. Le Grand Séminaire de Bienveillance, dans une halle de la Confluence. Une estrade, une boîte, deux cents personnes prêtes à pleurer. A : Zef est Monsieur Holm. B : Fine passe l'aspirateur.
+
+== avant | Derrière le rideau. On entend la salle respirer d'un seul coup.
+1 ondine (dans l'oreille) : Le badge sur la boîte, et trois minutes de copie. Personne ne doit regarder l'estrade.
+2 fine : Tout le monde regarde l'estrade.
+3 ondine : Alors il faut qu'ils ferment les yeux.
+
+== annonce_come | Côme Altier, pieds nus, un micro contre la joue.
+4 come : Il vient de très loin. Il ne dira presque rien. On va l'accueillir en silence… et ce sera fort. Monsieur Holm !
+
+== trac [variantes] | Zef seul au bord de l'estrade, sous la lumière.
+5 zef (entre ses dents) : Y sont nombreux.
+6 fine (dans l'oreille) : Ils sont vides. Remplis-les.
+
+== effet_haut [variantes] | La salle, bouleversée.
+7 collaborateur (un sanglot) : Merci…
+8 loic (dans la salle) : C'est tellement vrai ! Je sais pas quoi !
+9 clarisse (la main sur la gorge) : Il a mis un mot dessus.
+10 collaborateur : Je le savais ! Je le savais, et je l'ignorais !
+== effet_moyen [variantes] | La salle, polie.
+11 collaborateur : Mmm.
+12 collaborateur : Intéressant.
+== effet_bas [variantes] | La salle ouvre un œil.
+13 collaborateur : C'est du premier ou du second degré ?
+14 come (off, tiède) : Je sens une petite résistance.
+15 clarisse : Il a dit un chiffre ?
+
+== copie [variantes] | Fine, accroupie derrière la boîte, le badge posé dessus.
+16 fine (dans l'oreille) : Un tiers. Continue.
+17 fine (dans l'oreille) : La moitié. Qu'est-ce que tu leur racontes ?
+18 fine (dans l'oreille) : Trois quarts. N'arrête pas. Ils pleurent, on dirait une gouttière.
+
+== vrai | Zef ne joue plus. La salle s'est tue. Fine, derrière la boîte, a cessé de compter.
+19 zef : Mon père, y disait « demain ». Il l'a dit toute sa vie.
+20 zef : Et puis un mardi, y en a plus eu.
+21 zef : …Voilà. C'est tout.
+22 come (il pleure pour de bon, et ça l'inquiète) : …Loïc. Qu'est-ce qui m'arrive ?
+23 loic : Je crois que c'est ça, monsieur.
+
+== ovation | Deux cents personnes debout. Côme lui prend les deux mains.
+24 come : Je t'embauche. Combien ?
+25 zef : Onze millions deux cent mille.
+26 come (bouleversé) : …Par an ?
+
+== menage_entree | Fine, blouse blanche, un aspirateur. Personne ne la voit. C'est écrit sur aucun visage : c'est pire.
+27 fine : Bonsoir.
+28 ondine (dans l'oreille) : Ne vous fatiguez pas. Quatre ans.
+29 ondine (dans l'oreille) : Le fil fait neuf mètres. Changez de prise avant qu'il se débranche. Tant que ça ronfle, vous n'existez pas.
+
+== aspire [variantes] | Elle passe l'aspirateur entre les gens. Ils lèvent les pieds sans baisser les yeux.
+30 come (lève les pieds, sans regarder) : Merci… toi.
+31 collaborateur (lève les pieds) : Là, il y a une énergie. Là, sous la chaise.
+32 clarisse (lève les pieds) : On accueille aussi le bruit.
+== silence [variantes] | L'aspirateur se tait. Deux cents têtes se tournent.
+33 collaborateur : Qui a coupé le son du monde ?
+34 come : Quelqu'un s'est arrêté. Qui s'est arrêté ?
+== holm_loin [variantes] | Sur l'estrade, à défaut de Danois, Loïc improvise.
+35 loic (au micro) : Alors, Monsieur Holm est… en retard. Ce qui est une forme de… de présence.
+36 loic (au micro) : Fermez les yeux. Tous. Vraiment tous. Merci.
+37 loic (au micro) : Pensez à une convention. Que personne ne signe.
+== nadia | La copie est finie. Une femme en blouse, au fond, a éteint son propre aspirateur. Elles se regardent.
+38 fine : Bonsoir, Nadia.
+39 passante~Nadia (un temps ; personne ne l'avait appelée ici) : …Bonsoir.
+
+== carte | Clarisse monte sur l'estrade, passe la carte de son cou devant la boîte. Rien. Elle la retourne, elle lit.
+40 clarisse (au micro, sans le vouloir) : « Chez Mado. Dix cafés, le onzième offert. »
+41 come : Je sens de la résistance.
+42 ondine (dans l'oreille) : La sortie de derrière. Tout de suite. Prenez la boîte.
+
+== echec_public [variantes] | La salle a ouvert les yeux, tous à la fois.
+43 come : Ce monsieur a dit quelque chose. Sortez-le.
+44 clarisse : Il a eu une idée. Attrapez-la.
+== echec_vue [variantes] | On la voit. C'est nouveau.
+45 come : Tiens ? Il y a quelqu'un, dans cette blouse.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+46 basile : Discours : sept phrases, aucune idée, une vérité. Deux cents mouchoirs.
+47 basile : Un sol impeccable, une boîte en moins. Le secrétaire demande qu'on salue Nadia.
+
+== r1a | Première phrase, la salle attend.
+48 zef : Le vide est plein.
+== r1b | Première phrase, la salle attend.
+49 zef : Bonsoir à tous.
+== r1c | Première phrase, la salle attend.
+50 zef : C'est grand, chez vous.
+== r2a | Deuxième phrase.
+51 zef : Fermez les yeux. Plus fort.
+== r2b | Deuxième phrase.
+52 zef : Je vais être bref.
+== r2c | Deuxième phrase.
+53 zef : Y en a qui dorment, au fond ?
+== r3a | Troisième phrase.
+54 zef : Un joint, c'est ce qui sépare. Séparer, c'est déjà aimer.
+== r3b | Troisième phrase.
+55 zef : L'union fait la force.
+== r3c | Troisième phrase.
+56 zef : Un joint, ça se change tous les dix ans.
+== r4a | Quatrième phrase.
+57 zef : Le non est un oui qui a peur.
+== r4b | Quatrième phrase.
+58 zef : Il faut savoir dire non.
+== r4c | Quatrième phrase.
+59 zef : Non.
+== r5a | Cinquième phrase.
+60 zef : Regardez votre voisin. Vous voyez comme il est loin ?
+== r5b | Cinquième phrase.
+61 zef : Respirez.
+== r5c | Cinquième phrase.
+62 zef : Vous êtes payés, pour ça ?
+== r6b | Sixième phrase, s'il ne dit rien de vrai.
+63 zef : Le présent est un cadeau.
+== r6c | Sixième phrase, s'il ne dit rien de vrai.
+64 zef : J'ai soif.
+== r7a | Dernière phrase.
+65 zef : Merci d'être là où vous êtes.
+== r7b | Dernière phrase.
+66 zef : Voilà. C'est fini.
+== r7c | Dernière phrase.
+67 zef : Des questions ?

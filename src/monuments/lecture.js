@@ -1,12 +1,12 @@
 // Lecture des modèles de monuments (.glb meshopt) sans passer par GLTFLoader : marche dans un ouvrier comme sur la page.
-//   litGLB(tampon) -> { mailles: [{ nom, attributs: { position: { t, n, norme } … }, indices, matrice: [sx, tx, ty, tz] }], image: Blob | null }
-//   reductions + bc1 : image -> niveaux compressés prêts pour la carte graphique
+//   litGLB(tampon) -> { mailles: [{ nom, attributs: { position: { t, n, norme } … }, indices, bornes, matrice: [sx, tx, ty, tz] }], image: Blob | null }
+//   litImage : image -> niveaux compressés prêts pour la carte graphique ; ouvreImage + bande : petits niveaux tout de suite, grands niveaux ensuite, bande par bande
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { etc1 } from '../coeur/etc.js';
 const TYPES = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }, COMP = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
 const NOMS = { POSITION: 'position', NORMAL: 'normal', TEXCOORD_0: 'uv', COLOR_0: 'color', _INFO: '_info' };
 
-export async function litGLB(buf) {
+export async function litGLB(buf, imageSeule = false) {
   await MeshoptDecoder.ready; const dv = new DataView(buf), n = dv.getUint32(12, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, n))), base = 20 + n + 8, vues = new Map();
   const vue = (i) => {
     let v = vues.get(i); if (v) return v; const b = j.bufferViews[i], x = b.extensions?.EXT_meshopt_compression;
@@ -19,9 +19,28 @@ export async function litGLB(buf) {
     const s = new T(v.d.buffer, v.d.byteOffset, Math.floor(v.d.byteLength / T.BYTES_PER_ELEMENT)), p = pas / T.BYTES_PER_ELEMENT, q = o / T.BYTES_PER_ELEMENT; for (let k = 0; k < a.count; k++) for (let e = 0; e < c; e++) r[k * w + e] = s[q + k * p + e];
     return { t: r, n: c, pas: w, nombre: a.count, norme: !!a.normalized };
   };
-  const mailles = j.nodes.filter((d) => d.mesh !== undefined).map((d) => { const m = j.meshes[d.mesh], p = m.primitives[0], at = {}; for (const k in p.attributes) if (NOMS[k]) at[NOMS[k]] = acces(p.attributes[k]); const s = d.scale || [1, 1, 1], t = d.translation || [0, 0, 0]; return { nom: d.name || m.name, attributs: at, indices: acces(p.indices).t, matrice: [...s, ...t] }; });
+  const mailles = imageSeule ? [] : j.nodes.filter((d) => d.mesh !== undefined).map((d) => { const m = j.meshes[d.mesh], p = m.primitives[0], at = {}; for (const k in p.attributes) if (NOMS[k]) at[NOMS[k]] = acces(p.attributes[k]); const s = d.scale || [1, 1, 1], t = d.translation || [0, 0, 0]; return { nom: d.name || m.name, attributs: at, indices: acces(p.indices).t, bornes: bornes(at.position), matrice: [...s, ...t] }; });
   let image = null; if (j.images?.length) { const b = j.bufferViews[j.images[0].bufferView]; image = new Blob([new Uint8Array(buf, base + (b.byteOffset || 0), b.byteLength)], { type: j.images[0].mimeType }); }
   return { mailles, image };
+}
+
+/** boîte des positions, dans l'unité lue par la carte graphique ; calculée ici pour ne pas arrêter le jeu */
+function bornes(a) {
+  const e = a.norme ? { Int8Array: 127, Uint8Array: 255, Int16Array: 32767, Uint16Array: 65535 }[a.t.constructor.name] || 1 : 1, b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; const { t, pas, nombre } = a;
+  for (let i = 0; i < nombre; i++) for (let k = 0; k < 3; k++) { const v = t[i * pas + k]; if (v < b[k]) b[k] = v; if (v > b[k + 3]) b[k + 3] = v; } return b.map((v) => (e === 1 ? v : Math.max(-1, v / e)));
+}
+
+const code = (d, w, h, bc) => (bc === 'etc' ? etc1(d, w, h) : bc ? bc1(d, w, h) : new Uint8Array(d.buffer.slice(0)));
+/** image (Blob) -> { im, cote, depart, L } : niveaux à partir de `depart` (côté de 1 024 au plus, prêts en une fraction de seconde) ; l'image reste ouverte pour les grands niveaux, à demander par bande() puis à fermer */
+export async function ouvreImage(blob, { max = 4096, bc = true, petit = 1024 } = {}) {
+  const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), cote = Math.min(im.width, max), o = { im, cote, bc, depart: 0, L: [] }; let w = cote; while (w > petit) { w >>= 1; o.depart++; }
+  const c = new OffscreenCanvas(w, w), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, w); let d = g.getImageData(0, 0, w, w).data;
+  for (;;) { o.L.push(code(d, w, w, bc)); if (w <= 4) break; d = moitie(d, w); w >>= 1; } if (!o.depart) { im.close(); o.im = null; } return o;
+}
+/** lignes y à y + h du niveau k d'une image ouverte, compressées */
+export function bande(o, k, y, h) {
+  const w = o.cote >> k, e = o.im.width / w; if (!o.toile || o.toile.width !== w || o.toile.height !== h) { o.toile = new OffscreenCanvas(w, h); o.g = o.toile.getContext('2d', { willReadFrequently: true }); o.g.imageSmoothingQuality = 'high'; }
+  o.g.drawImage(o.im, 0, y * e, o.im.width, h * e, 0, 0, w, h); return code(o.g.getImageData(0, 0, w, h).data, w, h, o.bc);
 }
 
 /** image (Blob) -> { cote, L: [niveaux] } ; bc = 's3tc' (ou vrai) : BC1, 'etc' : ETC1, sinon RGBA. cote : réduit l'image si elle est plus grande */

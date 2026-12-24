@@ -61,6 +61,6 @@ def fichiers():
     return r
 def _ordre():
     F = {os.path.basename(p)[:-5] for p in glob.glob(f'{RACINE}/src/histoire/repliques/*.json')}; h = sorted(f for f in F if re.match(r'h\d\d', f)); u = [f for f in h if f[:3] <= 'h12']
-    L = u + 'joueurs ambiance_zef ambiance_fine'.split() + [f for f in h if f not in u] + sorted(f for f in F if re.match(r'[cs]\d', f)) + 'portes rue ambiance_police radio_gongon ambiance_passants radio_traboule radio_bouchon radio_saone radio_quatre radio_onde ambiance_soyeux ambiance_mutuelle ambiance_mariniers ambiance_bienveillance ambiance_ravaleurs ambiance_grenaille'.split()
+    L = u + 'joueurs ambiance_zef ambiance_fine'.split() + [f for f in h if f not in u] + sorted(f for f in F if re.match(r'[cs]\d', f)) + 'activites portes rue ambiance_police radio_gongon ambiance_passants radio_traboule radio_bouchon radio_saone radio_quatre radio_onde ambiance_soyeux ambiance_mutuelle ambiance_mariniers ambiance_bienveillance ambiance_ravaleurs ambiance_grenaille'.split()
     return [f for f in L if f in F] + sorted(F - set(L))
 ORDRE = _ordre()

@@ -109,7 +109,7 @@ export function creerImage(R, U, niveau, inverse) {
     M('halo'); reduit.u.s.value = nette; reduit.u.px.value.set(.5 / w, .5 / h); reduit.u.karis.value = .25; passe(reduit, avant);
     reduit.u.karis.value = 0; for (let i = 0; i < NB; i++) { const s = i ? bas[i - 1] : avant; reduit.u.s.value = s.texture; reduit.u.px.value.set(.75 / s.width, .75 / s.height); passe(reduit, bas[i]); }
     for (let i = NB - 2; i >= 0; i--) { const s = i === NB - 2 ? bas[NB - 1] : haut[i + 1]; monte.u.s.value = s.texture; monte.u.f.value = bas[i].texture; monte.u.px.value.set(1 / s.width, 1 / s.height); passe(monte, haut[i]); }
-    ie ^= 1; mesure.u.a.value = ex[ie ^ 1].texture; mesure.u.r.value.set(nImg <= 2 ? 1 : 1 - Math.exp(-Math.min(dt, 4) * 1.6), 0, 0, 0); passe(mesure, ex[ie]); uD.tEx.value = ex[ie].texture; const g = R.image; uD.oeil.value.set(g.cle ?? .24, R.expoAuto ?? .62, .70, g.monte ?? 1.6);
+    ie ^= 1; mesure.u.a.value = ex[ie ^ 1].texture; mesure.u.r.value.set(nImg <= 2 ? 1 : 1 - Math.exp(-Math.min(dt, 4) * 1.6), 0, 0, 0); passe(mesure, ex[ie]); uD.tEx.value = ex[ie].texture; const g = R.image; uD.oeil.value.set(g.cle ?? .09, R.expoAuto ?? .33, .60, g.monte ?? 1.6);
     // développement
  uD.p.value.set(g.expo, g.contraste, g.sat, g.blanc); uD.bal.value.fromArray(g.bal); uD.ombres.value.fromArray(g.ombres); uD.hautes.value.fromArray(g.hautes); uD.q.value.set(g.halo, .20, g.local ?? 0, g.pied ?? g.contraste); uD.px.value.set(1 / w, 1 / h); uD.debug.value = I.debug;
     const d = R.ambiance.soleil; camera.getWorldDirection(v); if (R.ciel && R.ambiance.nuit < .5 && R.ambiance.pluie < .5 && v.dot(d) > .1) { sP.set(d.x, d.y, d.z, 0).applyMatrix4(vp); uD.sol2.value.set(sP.x / sP.w * .5 + .5, sP.y / sP.w * .5 + .5, 0, sP.w > 0 && Math.abs(sP.x / sP.w) < 1 && Math.abs(sP.y / sP.w) < 1 ? 1 : 0); const c = R.ciel.soleil; uD.solC.value.set(c.color.r, c.color.g, c.color.b).multiplyScalar(c.intensity); } else uD.sol2.value.w = 0;
@@ -118,6 +118,14 @@ export function creerImage(R, U, niveau, inverse) {
     M('développement'); passe(dev, ldr); fin.u.px.value.set(1 / w, 1 / h); fin.u.net.value = R.echelle < .95 ? .12 : .06; passe(fin, null);
     // pour l'image suivante
     U.lyAoT.value = ao[0].texture; U.lyAvantT.value = avant.texture; U.lyVPav.value.copy(vp); U.lyAoP.value.set(ao[0].width, ao[0].height, I.forceAo, 2 / (P[5] * ao[0].height)); connu = true; U.lyOmbreR.value.w = (nImg % 48) * 5.588238;
+  };
+  /** traitement d'image : chaque passe et chaque variante (flou de vitesse, profondeur de champ, filtres) fabriquée, puis employée une fois, avant la partie */
+  I.precompile = async () => {
+    const P = [], prend = (m) => { const p = renderer.properties.get(m).currentProgram; if (p) P.push(p); }, V = ['', 'BOUGE', 'DOF', 'FILTRES', 'DOF,BOUGE', 'BOUGE,FILTRES', 'DOF,FILTRES', 'DOF,BOUGE,FILTRES'], met = (k) => { dev.m.defines = Object.fromEntries(k.split(',').filter(Boolean).map((d) => [d, ''])); dev.m.needsUpdate = true; };
+    for (const q of Quad.tous) { if (q === dev) continue; renderer.setRenderTarget(q === fin ? null : avant); renderer.compile(q.o, Quad.cam); prend(q.m); } renderer.setRenderTarget(ldr); for (const k of V) { met(k); renderer.compile(dev.o, Quad.cam); prend(dev.m); }
+    const t0 = performance.now(); while (P.some((p) => !p.isReady()) && performance.now() - t0 < 20000) await new Promise((r) => setTimeout(r, 12));
+    for (const k of V) { met(k); passe(dev, ldr); } dev.cle = null; const d = rayons.dens.x, c = rayons.coupe; rayons.dens.x = 1e-3; rayons.coupe = false; rayons.rend(renderer, calquePret()); rayons.dens.x = d; rayons.coupe = c;
+    const mem = R.apres.children.map((o) => [o, o.visible, o.geometry?.instanceCount]); for (const [o, , n] of mem) { o.visible = true; if (n === 0) o.geometry.instanceCount = 1; } dessus(); for (const [o, v, n] of mem) { o.visible = v; if (n === 0) o.geometry.instanceCount = 0; } I.oublie();
   };
   return I;
 }

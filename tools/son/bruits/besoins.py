@@ -44,3 +44,14 @@ P = {  # sons ponctuels
  'vinyle': B('vinyl record crackle', 'Crackle', 'vinyl record noise crackle', (6, 30), 1, 2), 'radio_brouille': B('radio tuning static between stations', 'Hiss', 'radio static tuning', (2, 30), 0, 3), 'talkie': B('police radio beep and static', 'Hiss', 'walkie talkie radio police', (0.2, 8), 0, 3), 'boules': B('metal balls hitting each other, petanque', 'Chink_and_clink', 'ball metal petanque boules billiard', (0.1, 5), 0, 3), 'de_machine': B('weaving loom machine working', 'Mechanisms', 'loom weaving textile machine', (2, 30), 1, 2), 'piano_note': B('single note played on an old upright piano', 'Piano', 'piano note single upright', (1, 15), 0, 4),
 }
 TOUT = A | P
+# Enregistrements faits en France, pris d'office et mis devant (ensemble, numéro) : la rue parle français
+FRANCE = {
+ 'amb_rue': [('dev', 263523)], 'amb_marche': [('eval', 346960)], 'amb_bistrot': [('eval', 347537)], 'amb_terrasse': [('eval', 347537)], 'amb_place': [('dev', 93738)], 'amb_metro_dedans': [('eval', 120229)], 'amb_gare': [('eval', 393780)], 'amb_stade': [('dev', 383513), ('dev', 383382)], 'amb_parc': [('dev', 410959)],
+ 'sirene_deux_tons': [('dev', 388972)], 'cloche_grave': [('eval', 24582), ('dev', 394657)], 'glas': [('eval', 329324)], 'cloches_volee': [('eval', 393782), ('eval', 78382)], 'bus': [('eval', 382572)], 'metro_portes': [('eval', 34219), ('dev', 181930)], 'metro_arrive': [('dev', 223045), ('dev', 181931)], 'metro_part': [('dev', 181927)],
+ 'voiture_passe': [('dev', 124058), ('dev', 124051)], 'rires_salle': [('dev', 383516)], 'rire_femme': [('dev', 30941)], 'rire_homme': [('dev', 30942)], 'cygne': [('dev', 208077)], 'feu': [('dev', 213887)],
+}
+P['glas'] = B('funeral church bell tolling', 'Church_bell', 'bell', (4, 30), 0, 1); TOUT['glas'] = P['glas']
+# un son tiré d'un autre : nom -> (source, rangs)
+AUTRES = {'foreuse': ('amb_chantier', [2]), 'eau_monte': ('amb_fleuve', [1])}
+# réglages de découpe : un seul coup de cloche, une seule fermeture de portière, trois pièces au plus
+DECOUPE = {'cloche_grave': 'coups', 'glas': 'coups', 'portiere': 'dernier', 'portiere_ouvre': 'premier', 'piece': 'debut1.1', 'cles': 'debut1.6', 'serrure': 'debut2.2', 'clochette': 'debut2.5', 'vaisselle': 'debut2.5', 'corne_bateau': 'debut5', 'rideau_fer': 'debut4', 'sirene_deux_tons': 'debut14', 'moteur_demarre': 'debut4', 'porte_bois': 'debut3', 'papier': 'debut2.5', 'photo': 'debut0.8', 'bouchon': 'debut2', 'rire_homme': 'debut4', 'rire_femme': 'debut4', 'coup_feu_pompe': 'debut2.2', 'rafale': 'debut2.5'}

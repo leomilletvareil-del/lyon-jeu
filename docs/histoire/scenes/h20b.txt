@@ -1,0 +1,41 @@
+@ h20b « Quatre temps » — Vendredi 27 novembre, 7 h. Fine. La salle de la rue Ferrandière, le cours de respiration de Clarisse. Le badge est au vestiaire, dans un sac bleu. On marche quand ils soufflent, on s'arrête quand ils bloquent.
+
+== entree | La salle. Dix collaborateurs couchés, les yeux fermés. Clarisse marche entre eux, pieds nus.
+1 fine (pour elle) : Quatre temps de bruit. Quatre temps de silence. C'est une valse qui boite.
+
+== inspire [variantes] | On inspire, bruyamment. On peut marcher.
+2 clarisse : Inspirez. On fait entrer la journée.
+3 clarisse : Inspirez. Par le nez. C'est l'entrée des artistes.
+4 clarisse : Inspirez. Il y en a pour tout le monde.
+== bloque [variantes] | Silence total. On entendrait un lacet.
+5 clarisse : Bloquez. On la garde.
+6 clarisse : Bloquez. Très bien, Loïc. Tu deviens bleu.
+7 clarisse : Bloquez. On n'en parle plus.
+== souffle [variantes] | On souffle. On peut marcher.
+8 clarisse : Soufflez. Comme on éteint quelqu'un.
+9 clarisse : Soufflez. On rend ce qu'on n'a pas pris.
+10 clarisse : Soufflez. Tout. Même la rancune.
+
+== soupcon [variantes] | Un pas, dans le silence.
+11 clarisse : J'entends un pas.
+12 clarisse : Quelqu'un marche, pendant qu'on s'écoute.
+13 clarisse : Qui a gardé ses chaussures ?
+
+== casier | Le vestiaire. Un casier, un cadenas à chiffres.
+14 fine (à voix très basse) : On tourne quand ils soufflent.
+== badge | Le sac bleu. Le badge, une serviette, une barre de céréales entamée.
+15 fine : Une barre au chocolat. Cachée dans une chaussette. On a tous nos secrets.
+16 fine (elle échange le badge contre une petite carte) : « Chez Mado. Dix cafés, le onzième offert. » Même couleur. Même taille.
+
+== loic | Au retour, un seul homme a les yeux ouverts : Loïc. Ils se regardent.
+17 loic : …
+18 fine (un doigt sur la bouche) : …
+19 loic (il souffle de toutes ses forces, pour couvrir ses pas) : PFFFFFFFF !
+20 clarisse (émue) : Voilà. Loïc a lâché prise.
+
+== echec_vue [variantes] | Clarisse est devant elle, avec un tapis roulé.
+21 clarisse : Fine ! Une place vient de se libérer. Allonge-toi.
+22 clarisse : Tu es venue pour le corps, ou pour le sac ?
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+23 basile : Un badge emprunté, une carte de café laissée en gage. Il reste deux cafés avant le onzième.
