@@ -1,0 +1,49 @@
+outils à jour : outils du son 24/12 01:29
+Thu Dec 24 00:33:16 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+CPU(s) scaling MHz:                      138%
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "rv3", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 4, "graine": 31, "minutes": 40, "voix": ["clappier", "pub", "marinier.2", "pinchard"]}
+[0;93m2026-12-24 00:33:38.359301059 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+clappier~vox310 5.032 {'duree': np.float64(10.64), 'per': 0.0, 'mos': 4.6, 'f0': 119.5, 'f0_etendue': 7.2, 'voise': 0.64, 'trou': 0.36} Chers amis, ce banc n'est pas un banc, c'est un symbole, c'est un lieu de halte, de partag
+clappier~vox311 4.076 {'duree': np.float64(10.34), 'per': 0.048, 'mos': 4.66, 'f0': 89.4, 'f0_etendue': 7.2, 'voise': 0.65, 'trou': 0.25} Jérmy, ce banc n'est pas un banc. C'est un symbole. C'est un lieu de halte, de partage et 
+clappier~vox312 5.16 {'duree': np.float64(11.86), 'per': 0.0, 'mos': 4.62, 'f0': 116.5, 'f0_etendue': 10.0, 'voise': 0.57, 'trou': 0.46} Chers amis, ce banc n'est pas un banc. C'est un symbole, c'est un lieu de halte, de partag
+clappier~vox313 5.14 {'duree': np.float64(10.6), 'per': 0.0, 'mos': 4.66, 'f0': 103.6, 'f0_etendue': 8.0, 'voise': 0.7, 'trou': 0.17} Chers amis, ce banc n'est pas un banc, c'est un symbole, c'est un lieu de halte, de partag
+pub~vox310 4.99 {'duree': np.float64(8.39), 'per': 0.0, 'mos': 4.45, 'f0': 164.5, 'f0_etendue': 9.5, 'voise': 0.64, 'trou': 0.07} Fatigué des murs trop vieux, des voisins trop vivants, offrez-vous le silence avec vue, of
+pub~vox311 3.339 {'duree': np.float64(8.77), 'per': 0.0, 'mos': 4.25, 'f0': 215.8, 'f0_etendue': 13.4, 'voise': 0.57, 'trou': 0.7} Fatigués des murs trop vieux, des voisins trop vivants, offrez-vous le silence avec vue, o
+pub~vox312 0.965 {'duree': np.float64(7.94), 'per': 0.0, 'mos': 3.63, 'f0': 278.0, 'f0_etendue': 12.2, 'voise': 0.68, 'trou': 0.1} Fatigué des murs trop vieux, des voisins trop vivants, offrez-vous le silence avec vue, of
+pub~vox313 3.126 {'duree': np.float64(9.12), 'per': 0.0, 'mos': 4.19, 'f0': 220.6, 'f0_etendue': 11.3, 'voise': 0.58, 'trou': 0.66} Fatigués des murs trop vieux, des voisins trop vivants ? Offrez-vous le silence avec vue, 
+marinier.2~vox310 0.637 {'duree': np.float64(6.96), 'per': 0.036, 'mos': 2.17, 'f0': 188.6, 'f0_etendue': 7.8, 'voise': 0.73, 'trou': 0.04} Tu vas glisser avec tes chaussures de ville. Non mais vas-y, on regarde, on a le temps. On
+marinier.2~vox311 3.965 {'duree': np.float64(5.0), 'per': 0.06, 'mos': 3.84, 'f0': 109.5, 'f0_etendue': 9.1, 'voise': 0.7, 'trou': 0.14} va glisser avec tes chaussures de ville. Non mais vas-y, on regarde, on a le temps. On est
+marinier.2~vox312 3.605 {'duree': np.float64(4.75), 'per': 0.083, 'mos': 3.9, 'f0': 127.7, 'f0_etendue': 4.6, 'voise': 0.86, 'trou': 0.02} Tu vas glisser avec tes chaussures de ville. Non mais vas-y on regarde, on a le temps, on 
+marinier.2~vox313 4.65 {'duree': np.float64(5.82), 'per': 0.036, 'mos': 4.29, 'f0': 124.2, 'f0_etendue': 11.0, 'voise': 0.54, 'trou': 0.42} Tu vas glisser avec tes chaussures de ville. Non mais vas-y, on regarde, on a le temps. On
+pinchard~vox310 2.388 {'duree': np.float64(6.28), 'per': 0.0, 'mos': 3.36, 'f0': 186.9, 'f0_etendue': 7.6, 'voise': 0.7, 'trou': 0.26} Mon cher client, mon cher ami, vous êtes innocent, c'est cent vingt euros, et si vous me d
+pinchard~vox311 4.705 {'duree': np.float64(6.65), 'per': 0.0, 'mos': 4.25, 'f0': 142.0, 'f0_etendue': 9.4, 'voise': 0.54, 'trou': 0.46} Mon cher client, mon cher ami, vous êtes innocent, c'est 120 euros. Et si vous me dites qu
+pinchard~vox312 4.165 {'duree': np.float64(5.7), 'per': 0.0, 'mos': 3.83, 'f0': 117.9, 'f0_etendue': 11.0, 'voise': 0.64, 'trou': 0.04} Mon cher client, mon cher ami, vous êtes innocent, c'est 120 euros. Et si vous me dites qu
+pinchard~vox313 1.666 {'duree': np.float64(6.47), 'per': 0.0, 'mos': 3.63, 'f0': 219.1, 'f0_etendue': 11.6, 'voise': 0.74, 'trou': 0.09} Mon cher client, mon cher ami, vous êtes innocent, c'est cent vingt euros, et si vous me d
+fini en 626 s
+Thu Dec 24 00:44:05 UTC 2026
