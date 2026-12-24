@@ -1,0 +1,84 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 10:10:12 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/mapper/cow-root  145G   64G   82G  44% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o053", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+282 répliques restent, ce lot en prend 47
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 55
+s13_07_zef FAIBLE 1.835 {'prises': 9, 'duree': np.float64(0.23), 'per': 0.0, 'mos': 3.07, 'sim': 0.199, 'f0': 129.4, 's': 52.7} 
+h30_32_mado BON 2.79 {'prises': 9, 'duree': np.float64(0.51), 'per': 0.0, 'mos': 3.18, 'sim': 0.364, 'f0': 166.6, 's': 37.0} 
+h08_27_zef FAIBLE 2.615 {'prises': 9, 'duree': np.float64(0.38), 'per': 0.0, 'mos': 2.36, 'sim': 0.394, 'f0': 123.1, 's': 35.8} 
+h14_132_zef BON 2.458 {'prises': 9, 'duree': np.float64(1.01), 'per': 0.0, 'mos': 3.34, 'sim': 0.304, 'f0': 177.2, 's': 31.7} 
+s25_35_zef BON 3.38 {'prises': 3, 'duree': np.float64(0.5), 'per': 0.0, 'mos': 3.2, 'sim': 0.541, 'f0': 128.5, 's': 11.9} 
+h15d_53_zef BON 2.968 {'prises': 9, 'duree': np.float64(0.8), 'per': 0.0, 'mos': 3.82, 'sim': 0.244, 'f0': 95.7, 's': 37.0} 
+h22_59_fine BON 3.191 {'prises': 9, 'duree': np.float64(0.75), 'per': 0.0, 'mos': 4.2, 'sim': 0.473, 'f0': 324.4, 's': 32.1} 
+h08_54_fine BON 2.524 {'prises': 9, 'duree': np.float64(0.42), 'per': 0.0, 'mos': 2.93, 'sim': 0.335, 'f0': 208.1, 's': 33.9} 
+h11b_03_passant FAIBLE 3.053 {'prises': 9, 'duree': np.float64(0.32), 'per': 0.0, 'mos': 3.74, 'sim': 0.428, 'f0': 100.5, 's': 33.8} 
+h11d_108_zef BON 3.672 {'prises': 9, 'duree': np.float64(1.29), 'per': 0.077, 'mos': 4.2, 'sim': 0.602, 'f0': 222.8, 's': 37.0} Attendez, y'a une fin !
+h06_20_mado BON 3.369 {'prises': 9, 'duree': np.float64(0.44), 'per': 0.0, 'mos': 3.65, 'sim': 0.446, 'f0': 230.2, 's': 27.9} 
+h05_29_zef BON 3.171 {'prises': 9, 'duree': np.float64(0.63), 'per': 0.0, 'mos': 3.26, 'sim': 0.399, 'f0': 103.8, 's': 34.3} 
+h02_23_basile BON 3.155 {'prises': 9, 'duree': np.float64(2.39), 'per': 0.0, 'mos': 2.84, 'sim': 0.522, 'f0': 138.1, 's': 53.4} 
+h20d_59_zef BON 3.095 {'prises': 9, 'duree': np.float64(0.43), 'per': 0.0, 'mos': 3.13, 'sim': 0.447, 'f0': 104.9, 's': 35.6} 
+h10_30_passant BON 3.475 {'prises': 6, 'duree': np.float64(1.08), 'per': 0.0, 'mos': 2.98, 'sim': 0.673, 'f0': 93.6, 's': 27.2} 
+h15a_26_basile BON 3.703 {'prises': 3, 'duree': np.float64(1.4), 'per': 0.0, 'mos': 3.82, 'sim': 0.501, 'f0': 303.6, 's': 12.1} 
+h15d_01_fine BON 3.277 {'prises': 9, 'duree': np.float64(0.37), 'per': 0.0, 'mos': 3.22, 'sim': 0.656, 'f0': 185.7, 's': 40.0} 
+c5_16_zef BON 3.248 {'prises': 9, 'duree': np.float64(1.59), 'per': 0.0, 'mos': 2.75, 'sim': 0.648, 'f0': 97.2, 's': 48.7} 
+h11a_45_aime BON 3.187 {'prises': 9, 'duree': np.float64(2.16), 'per': 0.0, 'mos': 3.58, 'sim': 0.381, 'f0': 165.9, 's': 57.6} 
+h15d_18_ferlay BON 3.776 {'prises': 3, 'duree': np.float64(1.15), 'per': 0.0, 'mos': 3.98, 'sim': 0.494, 'f0': 353.6, 's': 12.3} 
+h10_12_fine BON 3.539 {'prises': 9, 'duree': np.float64(0.49), 'per': 0.0, 'mos': 4.06, 'sim': 0.405, 'f0': 190.2, 's': 39.5} 
+h21_18_zef BON 3.032 {'prises': 9, 'duree': np.float64(1.13), 'per': 0.0, 'mos': 2.66, 'sim': 0.486, 'f0': 195.5, 's': 35.8} 
+h11d_58_fine BON 3.42 {'prises': 9, 'duree': np.float64(0.49), 'per': 0.0, 'mos': 3.6, 'sim': 0.625, 'f0': 169.9, 's': 38.6} 
+h01_136_solene BON 3.79 {'prises': 3, 'duree': np.float64(0.52), 'per': 0.0, 'mos': 4.0, 'sim': 0.597, 'f0': 203.1, 's': 17.6} 
+s24_38_fine BON 3.502 {'prises': 3, 'duree': np.float64(1.93), 'per': 0.0, 'mos': 3.92, 'sim': 0.545, 'f0': 218.6, 's': 12.2} 
+h09_49_zef BON 4.094 {'prises': 3, 'duree': np.float64(1.67), 'per': 0.0, 'mos': 4.07, 'sim': 0.616, 'f0': 157.8, 's': 15.0} 
+h21_39_zef BON 3.805 {'prises': 9, 'duree': np.float64(0.81), 'per': 0.0, 'mos': 4.04, 'sim': 0.515, 'f0': 132.2, 's': 38.9} 
+c6_25_mado BON 3.215 {'prises': 9, 'duree': np.float64(1.7), 'per': 0.077, 'mos': 3.46, 'sim': 0.579, 'f0': 159.7, 's': 38.7} Lui, il disait une heure.
+h10_55_zef BON 3.448 {'prises': 9, 'duree': np.float64(0.58), 'per': 0.0, 'mos': 3.32, 'sim': 0.519, 'f0': 112.8, 's': 35.1} 
+h15d_60_zef BON 3.519 {'prises': 6, 'duree': np.float64(1.41), 'per': 0.105, 'mos': 4.21, 'sim': 0.665, 'f0': 120.1, 's': 26.7} Il m'aide jamais son clignotant.
+s15_08_ben BON 3.475 {'prises': 3, 'duree': np.float64(0.8), 'per': 0.071, 'mos': 3.81, 'sim': 0.691, 'f0': 240.0, 's': 16.9} Y'a une modératrice.
+s15_52_zef BON 3.522 {'prises': 9, 'duree': np.float64(0.87), 'per': 0.0, 'mos': 3.05, 'sim': 0.611, 'f0': 115.1, 's': 34.3} 
+h15a_49_aime BON 3.193 {'prises': 9, 'duree': np.float64(1.51), 'per': 0.0, 'mos': 3.79, 'sim': 0.56, 'f0': 102.1, 's': 42.8} 
+s18_09_philomene BON 3.855 {'prises': 3, 'duree': np.float64(2.18), 'per': 0.0, 'mos': 3.7, 'sim': 0.802, 'f0': 258.8, 's': 20.2} 
+h09_34_zef BON 2.777 {'prises': 9, 'duree': np.float64(0.88), 'per': 0.0, 'mos': 3.22, 'sim': 0.321, 'f0': 102.1, 's': 38.2} 
+h11c_23_passant BON 4.127 {'prises': 3, 'duree': np.float64(0.8), 'per': 0.0, 'mos': 3.82, 'sim': 0.764, 'f0': 113.3, 's': 21.3} 
+h25_61_mado BON 3.737 {'prises': 3, 'duree': np.float64(0.58), 'per': 0.0, 'mos': 4.03, 'sim': 0.464, 'f0': 215.1, 's': 10.7} 
+s18_04_philomene BON 3.341 {'prises': 9, 'duree': np.float64(0.61), 'per': 0.0, 'mos': 3.1, 'sim': 0.521, 'f0': 190.5, 's': 26.1} 
+h31_32_zef BON 3.506 {'prises': 9, 'duree': np.float64(0.53), 'per': 0.0, 'mos': 3.53, 'sim': 0.484, 'f0': 116.7, 's': 35.1} 
+h04_63_edmond BON 3.516 {'prises': 3, 'duree': np.float64(1.52), 'per': 0.0, 'mos': 3.86, 'sim': 0.406, 'f0': 89.1, 's': 22.8} 
+h08_66_fine BON 3.426 {'prises': 9, 'duree': np.float64(0.44), 'per': 0.0, 'mos': 3.77, 'sim': 0.44, 'f0': 181.6, 's': 40.6} 
+h11d_12_zef FAIBLE 2.854 {'prises': 9, 'duree': np.float64(0.34), 'per': 0.0, 'mos': 2.94, 'sim': 0.537, 'f0': 148.4, 's': 40.1} 
+h15c_26_passant BON 3.224 {'prises': 9, 'duree': np.float64(0.83), 'per': 0.0, 'mos': 2.74, 'sim': 0.56, 'f0': 77.0, 's': 35.1} 
+h20d_08_loic BON 4.006 {'prises': 3, 'duree': np.float64(3.56), 'per': 0.0, 'mos': 4.16, 'sim': 0.646, 'f0': 157.6, 's': 26.3} 
+h11a_38_zef BON 3.46 {'prises': 9, 'duree': np.float64(1.26), 'per': 0.067, 'mos': 4.16, 'sim': 0.488, 'f0': 208.1, 's': 36.6} Ben, il connaît tout le monde ?
+s15_05_zef BON 3.739 {'prises': 9, 'duree': np.float64(0.69), 'per': 0.0, 'mos': 3.68, 'sim': 0.639, 'f0': 121.8, 's': 37.9} 
+h05_38_zef BON 3.848 {'prises': 6, 'duree': np.float64(3.08), 'per': 0.045, 'mos': 4.17, 'sim': 0.602, 'f0': 106.4, 's': 44.6} 
+temps moteur {'langue': 359, 'dit': 520, 'vae': 123} audio 57 s
+fini en 1577 s
+Thu Dec 24 10:37:09 UTC 2026
