@@ -1,0 +1,81 @@
+outils à jour : outils du son 24/12 01:29
+Thu Dec 24 00:32:04 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=qwen
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos transformers==4.57.3 accelerate==1.12.0 onnxruntime sox
++ uv pip install --system -q --no-deps qwen-tts==0.1.1
++ sudo apt-get install -y -qq sox
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "rq0", "etape": "qwen", "faire": "voix.prod:casting", "moteur": "qwen", "B": 6, "graine": 31, "minutes": 45, "voix": ["gaston", "come", "bebert", "clappier", "sidoine", "ambroise", "dede", "pub"]}
+[0;93m2026-12-24 00:32:30.835504930 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+gaston~qwen310 2.633 {'duree': np.float64(10.39), 'per': 0.0, 'mos': 4.47, 'f0': 162.1, 'f0_etendue': 9.8, 'voise': 0.64, 'trou': 0.41} Assieds-toi là, mon gars! Le fleuve il a pas d'horaire. Il prend, il rend, et entre les de
+gaston~qwen311 4.977 {'duree': np.float64(10.81), 'per': 0.011, 'mos': 4.57, 'f0': 116.3, 'f0_etendue': 9.7, 'voise': 0.63, 'trou': 0.51} Assieds-toi là, mon gars. Le fleuve, il n'a pas d'horaire. Il prend, il rend, et entre les
+gaston~qwen312 1.811 {'duree': np.float64(14.2), 'per': 0.022, 'mos': 4.08, 'f0': 169.8, 'f0_etendue': 10.8, 'voise': 0.67, 'trou': 0.75} Assieds-toi-là, mon gars. Le fleuve il est à pas d'horaire. Il prend, il rend, et entre le
+gaston~qwen313 4.378 {'duree': np.float64(13.97), 'per': 0.011, 'mos': 4.58, 'f0': 127.0, 'f0_etendue': 9.9, 'voise': 0.6, 'trou': 0.63} Assieds-toi là, mon gars. Le fleuve il n'a pas d'horaire. Il prend, il rend, et entre les 
+gaston~qwen314 2.223 {'duree': np.float64(9.81), 'per': 0.044, 'mos': 4.23, 'f0': 158.3, 'f0_etendue': 7.1, 'voise': 0.61, 'trou': 0.63} Assieds-toi là, mon gars. Le fleuve n'a pas d'horaire. Il prend, il rent et entre les deux
+gaston~qwen315 3.742 {'duree': np.float64(11.25), 'per': 0.022, 'mos': 4.61, 'f0': 138.7, 'f0_etendue': 13.2, 'voise': 0.59, 'trou': 0.67} Assieds-toi là, mon gars. Le fleuve, il n'a pas d'horaire. Il prend, il rend, et entre les
+come~qwen310 3.148 {'duree': np.float64(17.62), 'per': 0.0, 'mos': 4.62, 'f0': 87.1, 'f0_etendue': 5.4, 'voise': 0.26, 'trou': 1.59} Déjà, merci d'être là. Vraiment. Je le dis pas à tout le monde. Ici, on est une famille. E
+come~qwen311 3.745 {'duree': np.float64(14.85), 'per': 0.02, 'mos': 4.66, 'f0': 89.0, 'f0_etendue': 6.0, 'voise': 0.41, 'trou': 0.95} Déjà, merci d'être là. Vraiment. Je le dis pas à tout le monde. Ici, on est une famille. E
+come~qwen312 4.659 {'duree': np.float64(16.11), 'per': 0.0, 'mos': 4.5, 'f0': 102.0, 'f0_etendue': 6.0, 'voise': 0.28, 'trou': 0.27} Déjà, merci d'être là. Vraiment. Je le dis pas à tout le monde. Ici, on est une famille. E
+come~qwen313 4.99 {'duree': np.float64(14.9), 'per': 0.01, 'mos': 4.59, 'f0': 104.1, 'f0_etendue': 10.5, 'voise': 0.4, 'trou': 0.95} Déjà, merci d'être là. Vraiment. Je ne le dis pas à tout le monde. Ici, on est une famille
+come~qwen314 4.392 {'duree': np.float64(16.64), 'per': 0.01, 'mos': 4.56, 'f0': 98.6, 'f0_etendue': 7.7, 'voise': 0.34, 'trou': 1.14} Déjà, merci d'être là. Vraiment. Je ne le dis pas à tout le monde. Ici, on est une famille
+come~qwen315 2.536 {'duree': np.float64(15.62), 'per': 0.01, 'mos': 4.44, 'f0': 77.8, 'f0_etendue': 6.3, 'voise': 0.32, 'trou': 1.16} Déjà, merci d'être là. Vraiment. Je ne dis pas à tout le monde. Ici, on est une famille. E
+bebert~qwen310 5.16 {'duree': np.float64(8.62), 'per': 0.0, 'mos': 4.62, 'f0': 112.3, 'f0_etendue': 9.6, 'voise': 0.58, 'trou': 0.38} C'est pas contre toi, hein. C'est pour le principe. On a dit qu'on votait, alors on vote. 
+bebert~qwen311 3.778 {'duree': np.float64(8.98), 'per': 0.022, 'mos': 4.49, 'f0': 159.2, 'f0_etendue': 10.0, 'voise': 0.6, 'trou': 0.47} C'est pas contre toi, c'est pour le principe. On a dit qu'on votait, alors on vote. Et si 
+bebert~qwen312 5.2 {'duree': np.float64(10.65), 'per': 0.0, 'mos': 4.66, 'f0': 101.5, 'f0_etendue': 10.3, 'voise': 0.44, 'trou': 0.86} C'est pas contre toi, hein ? C'est pour le principe. On a dit qu'on votait, alors on vote.
+bebert~qwen313 4.914 {'duree': np.float64(8.9), 'per': 0.0, 'mos': 4.47, 'f0': 109.4, 'f0_etendue': 7.4, 'voise': 0.48, 'trou': 0.57} C'est pas contre toi, hein. C'est pour le principe. On a dit qu'on votait, alors on vote. 
+bebert~qwen314 1.837 {'duree': np.float64(9.28), 'per': 0.0, 'mos': 4.3, 'f0': 208.3, 'f0_etendue': 11.4, 'voise': 0.58, 'trou': 0.49} C'est pas contre toi, hein, c'est pour le principe. On a dit qu'on votait, alors on vote. 
+bebert~qwen315 5.07 {'duree': np.float64(9.57), 'per': 0.0, 'mos': 4.53, 'f0': 110.7, 'f0_etendue': 9.3, 'voise': 0.49, 'trou': 0.75} C'est pas contre toi, hein ? C'est pour le principe. On a dit qu'on votait, alors on vote.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+clappier~qwen310 4.98 {'duree': np.float64(13.11), 'per': 0.0, 'mos': 4.44, 'f0': 143.4, 'f0_etendue': 16.5, 'voise': 0.64, 'trou': 0.63} Chers amis, ce banc n'est pas un banc. C'est un symbole. C'est un lieu de halte, de partag
+clappier~qwen311 3.785 {'duree': np.float64(13.77), 'per': 0.0, 'mos': 4.68, 'f0': 82.2, 'f0_etendue': 7.7, 'voise': 0.5, 'trou': 0.86} Chers amis, ce banc n'est pas un banc. C'est un symbole. C'est un lieu de halte, de partag
+clappier~qwen312 3.764 {'duree': np.float64(12.94), 'per': 0.0, 'mos': 4.59, 'f0': 188.8, 'f0_etendue': 12.3, 'voise': 0.6, 'trou': 0.68} Chers amis, this ban n'est pas un banc. It's a symbol. It's a lieu de halt, de partage and
+clappier~qwen313 4.884 {'duree': np.float64(11.03), 'per': 0.0, 'mos': 4.67, 'f0': 95.4, 'f0_etendue': 9.0, 'voise': 0.55, 'trou': 0.62} Chers amis, ce banc n'est pas un banc. C'est un symbole. C'est un lieu de halte, de partag
+clappier~qwen314 4.312 {'duree': np.float64(12.88), 'per': 0.0, 'mos': 4.68, 'f0': 88.7, 'f0_etendue': 7.7, 'voise': 0.55, 'trou': 0.6} Chers amis, ce banc n'est pas un banc. C'est un symbole. C'est un lieu de halte, de partag
+clappier~qwen315 5.128 {'duree': np.float64(13.34), 'per': 0.0, 'mos': 4.6, 'f0': 101.1, 'f0_etendue': 8.8, 'voise': 0.47, 'trou': 0.89} Chers amis, ce banc n'est pas un banc, c'est un symbole, c'est un lieu de halte, de partag
+sidoine~qwen310 4.996 {'duree': np.float64(13.49), 'per': 0.0, 'mos': 4.63, 'f0': 95.8, 'f0_etendue': 6.1, 'voise': 0.5, 'trou': 0.75} Vous sentez, là, ce courant d'air, on vous dira que c'est une porte mal fermée. On vous di
+sidoine~qwen311 4.349 {'duree': np.float64(13.45), 'per': 0.0, 'mos': 4.4, 'f0': 79.0, 'f0_etendue': 9.9, 'voise': 0.39, 'trou': 1.04} Vous sentez là ce courant d'air. On vous dira que c'est une porte mal fermée. On vous dira
+sidoine~qwen312 4.945 {'duree': np.float64(13.42), 'per': 0.0, 'mos': 4.52, 'f0': 83.6, 'f0_etendue': 9.6, 'voise': 0.5, 'trou': 0.76} Vous sentez ? Là, ce courant d'air. On vous dira que c'est une porte mal fermée. On vous d
+sidoine~qwen313 4.95 {'duree': np.float64(14.56), 'per': 0.0, 'mos': 4.62, 'f0': 93.7, 'f0_etendue': 9.6, 'voise': 0.37, 'trou': 1.25} Vous sentez là, ce courant d'air. On vous dira que c'est une porte mal fermée. On vous dir
+sidoine~qwen314 4.854 {'duree': np.float64(14.38), 'per': 0.0, 'mos': 4.47, 'f0': 86.9, 'f0_etendue': 9.5, 'voise': 0.39, 'trou': 1.16} Vous sentez, là, ce courant d'air, on vous dira que c'est une porte mal fermée. On vous di
+sidoine~qwen315 4.89 {'duree': np.float64(12.01), 'per': 0.0, 'mos': 4.62, 'f0': 88.4, 'f0_etendue': 4.5, 'voise': 0.52, 'trou': 0.21} Vous sentez, là, ce courant d'air, on vous dira que c'est une porte mal fermée, on vous di
+ambroise~qwen310 4.391 {'duree': np.float64(13.0), 'per': 0.011, 'mos': 4.47, 'f0': 144.0, 'f0_etendue': 11.0, 'voise': 0.46, 'trou': 1.84} Oh, trente ans de métier, monsieur. Trente ans. J'ai pleuré sur des oignons, j'ai pleuré s
+ambroise~qwen311 5.084 {'duree': np.float64(11.57), 'per': 0.0, 'mos': 4.64, 'f0': 114.2, 'f0_etendue': 13.9, 'voise': 0.39, 'trou': 1.06} Trente ans de métier, monsieur! Trente ans. J'ai pleuré sur des oignons, j'ai pleuré sur d
+ambroise~qwen312 5.066 {'duree': np.float64(10.32), 'per': 0.0, 'mos': 4.55, 'f0': 148.7, 'f0_etendue': 12.0, 'voise': 0.44, 'trou': 0.94} Trente ans de métier, monsieur. Trente ans. J'ai pleuré sur des oignons, j'ai pleuré sur d
+ambroise~qwen313 2.457 {'duree': np.float64(13.99), 'per': 0.068, 'mos': 4.7, 'f0': 71.5, 'f0_etendue': 7.7, 'voise': 0.47, 'trou': 0.97} Trente ans de métier, monsieur. Trente ans. J'ai pleuré sur des oignons. J'ai pleuré sur d
+ambroise~qwen314 5.23 {'duree': np.float64(11.54), 'per': 0.0, 'mos': 4.69, 'f0': 120.2, 'f0_etendue': 10.5, 'voise': 0.5, 'trou': 0.77} Trente ans de métier, monsieur. Trente ans ! J'ai pleuré sur des oignons, j'ai pleuré sur 
+ambroise~qwen315 5.17 {'duree': np.float64(9.8), 'per': 0.0, 'mos': 4.63, 'f0': 133.5, 'f0_etendue': 13.6, 'voise': 0.48, 'trou': 0.73} Trente ans de métier, monsieur. Trente ans. J'ai pleuré sur des oignons, j'ai pleuré sur d
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+dede~qwen310 4.565 {'duree': np.float64(10.74), 'per': 0.037, 'mos': 4.67, 'f0': 77.9, 'f0_etendue': 5.6, 'voise': 0.39, 'trou': 1.02} J'ai plus de voix, j'ai plus de genoux, mais j'ai mon écharpe. 40 ans que je viens, je m'a
+dede~qwen311 3.216 {'duree': np.float64(17.52), 'per': 0.061, 'mos': 4.21, 'f0': 81.7, 'f0_etendue': 6.2, 'voise': 0.28, 'trou': 2.21} J'ai plus de voix, j'ai plus de genoux, mais j'ai mon échat. 40 ans que je viens, je m'ass
+dede~qwen312 4.451 {'duree': np.float64(12.26), 'per': 0.037, 'mos': 4.58, 'f0': 143.9, 'f0_etendue': 9.4, 'voise': 0.41, 'trou': 1.39} J'ai plus de voix, j'ai plus de genou, mais j'ai mon écharpe. 40 ans que je viens. Je m'as
+dede~qwen313 4.656 {'duree': np.float64(8.56), 'per': 0.012, 'mos': 4.56, 'f0': 99.0, 'f0_etendue': 7.4, 'voise': 0.43, 'trou': 1.38} J'ai plus de voix, j'ai plus de genoux, mais j'ai mon écharpe. Quarante ans que je viens, 
+dede~qwen314 4.879 {'duree': np.float64(8.82), 'per': 0.037, 'mos': 4.65, 'f0': 97.0, 'f0_etendue': 7.0, 'voise': 0.55, 'trou': 0.91} J'ai plus de voix, j'ai plus de genoux, mais j'ai mon écharpe. 40 ans que je viens. Je m'a
+dede~qwen315 3.897 {'duree': np.float64(11.89), 'per': 0.037, 'mos': 4.63, 'f0': 159.2, 'f0_etendue': 10.2, 'voise': 0.45, 'trou': 1.23} J'ai plus de voix, j'ai plus de genoux, mais j'ai mon écharpe. 40 ans que je viens. Je m'a
+pub~qwen310 -1.291 {'duree': np.float64(10.83), 'per': 0.0, 'mos': 4.17, 'f0': 407.7, 'f0_etendue': 6.6, 'voise': 0.75, 'trou': 0.25} Fatigué des murs trop vieux, des voisins trop vivants, offrez-vous le silence avec vue ! O
+pub~qwen311 3.755 {'duree': np.float64(7.84), 'per': 0.0, 'mos': 4.01, 'f0': 196.3, 'f0_etendue': 14.0, 'voise': 0.7, 'trou': 0.34} Fatigués des murs trop vieux, des voisins trop vivants, offrez-vous le silence avec vue, o
+pub~qwen312 0.361 {'duree': np.float64(10.86), 'per': 0.0, 'mos': 4.26, 'f0': 330.2, 'f0_etendue': 8.3, 'voise': 0.72, 'trou': 0.46} Fatigués des murs trop vieux, des voisins trop vivants, offrez-vous le silence avec vue! O
+pub~qwen313 5.058 {'duree': np.float64(9.3), 'per': 0.0, 'mos': 4.62, 'f0': 120.4, 'f0_etendue': 7.3, 'voise': 0.58, 'trou': 0.69} Fatigué des murs trop vieux, des voisins trop vivants, offrez-vous le silence avec vue, of
+pub~qwen314 2.457 {'duree': np.float64(7.85), 'per': 0.0, 'mos': 4.07, 'f0': 238.8, 'f0_etendue': 9.7, 'voise': 0.65, 'trou': 0.48} Fatigué des murs trop vieux, des voisins trop vivants, offrez-vous le silence, avec vue. O
+pub~qwen315 4.653 {'duree': np.float64(7.24), 'per': 0.0, 'mos': 4.32, 'f0': 180.3, 'f0_etendue': 13.9, 'voise': 0.71, 'trou': 0.31} Fatigué des murs trop vieux, des voisins trop vivants ! Offrez-vous le silence avec vue. O
+fini en 1707 s
+Thu Dec 24 01:00:59 UTC 2026
