@@ -1,6 +1,6 @@
 #!/bin/bash
 # Relief définitif, arbres, hauteurs, toits et immeubles nouveaux de tout Lyon sur les machines gratuites de GitHub.
-#   tools/ferme/laser.sh envoie <nom> tout | I_J I_J …     prépare le kit (1 à 3 min la première fois) et l'envoie sur la branche calcul-laser-<nom>-<heure> ; écrit ce nom et rend la main
+#   tools/ferme/laser.sh envoie <nom> [--etapes=neufs,…] tout | I_J I_J …     prépare le kit (1 à 3 min la première fois) et l'envoie sur la branche calcul-laser-<nom>-<heure> ; écrit ce nom et rend la main
 #   tools/ferme/laser.sh recolte <calcul-laser-…> [min]    attend les résultats (90 min par défaut), les range dans raw/laser/ (tools/ferme/laser_range.py), efface les deux branches
 # L'envoi est un commit sans parent fait dans un dépôt jetable de /tmp : notre dépôt n'est pas touché.
 set -e; cd "$(dirname "$0")/../.."; KIT=/home/claude/raw/laser/ferme/kit; REC=/home/claude/raw/laser/ferme/recu; U=$(git remote get-url origin)

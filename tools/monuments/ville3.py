@@ -405,3 +405,30 @@ def parc_tete_or(m):
     tuile(m, 'toit', 2.4, 2.4, lignes_=[(0, .09), (.8, .04), (1.6, .04), (2.4, .09)], meneaux=(.4, .045), **k); tuile(m, 'mur', 2.4, 2.4, lignes_=[(0, .1), (1.2, .06), (2.4, .1)], meneaux=(.6, .06), graine=4, **k)
     _, j = np.unique(np.round(s.P.reshape(-1, 3) * 20).astype(int), axis=0, return_inverse=True); j = j.reshape(-1, 3); n = j.max() + 1; g = connected_components(coo_matrix((np.ones(2 * len(j)), (np.r_[j[:, 0], j[:, 1]], np.r_[j[:, 1], j[:, 2]])), (n, n)), directed=False)[1][j[:, 0]]
     c = s.centres(); i = np.nonzero(g == g[np.argmax(c[:, 1])])[0]; sol = float(relief()(np.array([1731.]), np.array([-1738.]))[0]); verriere(m, i, 'toit', 'mur', 2.4, sol + .75)
+
+
+# ===================================================================== tour To-Lyon (Dominique Perrault, 2023), absente de la maquette de 2018 : plan OpenStreetMap, hauteurs du laser 2023, dessin d'après les vues de rue de 2023 et 2026
+def tour_to_lyon(m):
+    """fût de 25 x 50 m et 170 m de haut, socle de dix étages au sud ; trame noire, un étage = une bande de vitrages étroits"""
+    m.taille = 2048; m.net = False; m.dens_mur = 26; m.dens_toit = 8; m.k_eq = 0; m.err = (.01, .01); m.tri = (5200, 420); m.nuit = dict(bas=(1.0, .85, .65), haut=(1.0, .9, .75), force=.15)
+    s0, H, S, e = -.6, 166.0, 40.0, 3.86; a, b, c, d, ab, cd = (np.array(q) for q in ((2060.5, -204.4), (2110.1, -211.7), (2113.8, -186.7), (2064.2, -179.4), (2115.3, -176.6), (2065.7, -169.3)))
+    m.uni('noir', (38, 40, 44), 4); m.uni('toit_', (120, 122, 124), 5); k = dict(meneaux=(1.35, .30), couleur=(38, 40, 44), stores=.30, teinte_store=(150, 158, 160), d=44)
+    for i in range(3): tuile(m, f'e{i}', 5.4, e, (92, 110, 118), bandes=[(0, .85, (40, 42, 46)), (3.62, e, (34, 36, 40))], graine=11 + i, **k)
+    tuile(m, 'couronne', 5.4, 4.0, (58, 64, 68), bandes=[(0, .5, (36, 38, 42)), (3.6, 4.0, (44, 46, 50))], meneaux=(.68, .2), couleur=(44, 46, 50), d=44, graine=4, stores=0); tuile(m, 'pied', 5.4, 5.0, (34, 40, 46), bandes=[(4.5, 5.0, (30, 32, 35))], meneaux=(2.7, .14), couleur=(30, 32, 35), d=40, graine=5, stores=0)
+    def face(p, q, y0, y1, pied=False, haut=False):
+        """mur de p à q (sens direct vu du dessus : dehors à droite), étages calés sur le sol"""
+        t = (q - p) / np.linalg.norm(q - p); n = np.array([-t[1], 0, t[0]]); f = Pan(n, np.array([p[0], s0, p[1]])); L = np.linalg.norm(q - p); u = float(f.plan(np.array([[q[0], s0, q[1]]]))[0, 0]); g = lambda v0, v1: rect(min(0, u), v0 - s0, max(0, u), v1 - s0); n_ = round(L / 5.4); lx = L / n_; x0 = min(0, u); v = y0
+        if pied: carrele(m, f, g(y0, y0 + 10), lx, 5.0, x0, y0 - s0, ['pied'], 'rideau', 0., 0, 2, 7, .5); v = y0 + 10
+        r = round((y1 - v) / e); h = (y1 - v) / r
+        carrele(m, f, g(v, y1), lx, h, x0, v - s0, ['e0', 'e1', 'e2'], 'rideau', 0., 0, 1, 3, .3); carrele(m, f, g(v, y1), lx * max(1, n_ // 2), h * 4, x0, v - s0, ['loin_'], 'rideau', 0., 2, 2, 3, .3)
+        if haut: carrele(m, f, g(y1, y1 + 4), lx, 4.0, x0, y1 - s0, ['couronne'], 'verre', 0., 0, 2, 1, 0.)
+        for z in (x0, x0 + L): m.ajoute(m.mappe(barre_(f, z, y0 - s0, y1 + (4 if haut else 0) - s0, .32), 'noir'), 'fer', L=2)
+    def barre_(f, u, v0, v1, r): g = boite(-r, 0, -r, r, v1 - v0, r); return Soupe(f.p3(np.stack([g.P[..., 0] + u, g.P[..., 1] + v0], -1), g.P[..., 2]), g.U, None, A=20.)
+    x = np.tile(np.concatenate([pixels(m.ech[f'e{i % 3}'])[::4, ::4] for i in range(4)], 0), (1, 5, 1)); m.ech['loin_'] = enregistre(f'{m.cle}:loin_', x)
+    for p, q, y0, y1, z in ((b, a, s0, H, 1), (a, d, s0, H, 1), (c, b, s0, H, 1), (d, c, S, H, 0)): face(p, q, y0, y1, bool(z), True)
+    for p, q in ((d, cd), (cd, ab), (ab, c)): face(p, q, s0, S, True)
+    def dalle(L, y): t = _tri(Polygon(L)); q = Soupe(np.stack([t[..., 0], np.full(t.shape[:2], y), t[..., 1]], -1), t * 0., None, A=20.); q.P = q.P[:, ::-1] if q.normales()[:, 1].sum() < 0 else q.P; m.ajoute(m.mappe(q, 'toit_'), 'toit' if False else 'metal_toit', L=2)
+    dalle([a, b, c, d], H + .4); dalle([d, c, ab, cd], S)
+    w = (b - a) / np.linalg.norm(b - a); v = (d - a) / np.linalg.norm(d - a)
+    for u0, u1, v0, v1 in ((5, 24, 3.5, 21), (27, 37, 6, 19), (39, 46, 5, 20)):                    # locaux techniques en toiture (laser)
+        P = [a + w * i + v * j for i, j in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]; g = boite(0, 0, 0, 1, 1, 1); G = g.P.copy(); g.P = np.stack([a[0] + w[0] * (u0 + G[..., 0] * (u1 - u0)) + v[0] * (v0 + G[..., 2] * (v1 - v0)), H + G[..., 1] * 3.7, a[1] + w[1] * (u0 + G[..., 0] * (u1 - u0)) + v[1] * (v0 + G[..., 2] * (v1 - v0))], -1); g.P = g.P if (g.normales() * (g.centres() - g.P.reshape(-1, 3).mean(0))).sum() > 0 else g.P[:, ::-1]; m.ajoute(m.mappe(g, 'noir'), 'fer', L=2)

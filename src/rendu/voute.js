@@ -34,7 +34,7 @@ export function creerVoute(R, U, niveau) {
   };
   const cale = (cam, c, p, pas) => { c.set(Math.round(p.x / pas) * pas, p.y, Math.round(p.z / pas) * pas); cam.position.set(c.x, p.y + 700, c.z); cam.updateMatrixWorld(); };
   const V = {
-    tex: b, a: pres, active: true, compte: 0, COTE, LOIN,
+    tex: b, a: pres, matiere: hauteur, active: true, compte: 0, COTE, LOIN,
     maj(dt, camera, force) {
       if (!V.active) { U.lyVouteP.value.w = 0; U.lyVouteL.value.w = 0; return; }
       age += dt; ageL += dt; const p = camera.position, bouge = Math.hypot(p.x - centre.x, p.z - centre.z);

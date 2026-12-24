@@ -71,3 +71,19 @@ Constat : nos images avaient une médiane de clarté de 60 contre 40 en vrai, et
 - Brandons d'explosion : sillage deux fois plus serré ; flamme de bouche bien placée de face ; matières en 256 sur téléphone (`creerRendu({ mobile })`).
 ### En cours
 Lot d'images `shots/lumiere/lot2/` (après) ; planches de feu, fumée, poussière dans ma file de calculs.
+
+## 23 décembre, 21 h 50 (rattrapage)
+- Niveau `legere` : œil calculé sur le processeur (`R.oeil`), même épaisseur d'air qu'aux autres niveaux ; retombée des lampes adoucie de près (plafond 14), lampes les plus fortes d'abord dans chaque case ; clarté du sol plafonnée vers 0,32.
+
+## 24 décembre, 1 h 35
+- Demande du chef (1 h 28) : soleil trop fort aux Terreaux, nuit noire en `legere`, ombre terne de jour, planches à finir.
+- **Cause trouvée** : la clarté moyenne (logarithmique) d'une image de jour vaut 0,04 à 0,10 ; le repère de l'œil était à 0,33, donc l'exposition automatique butait toujours sur son maximum et ne s'adaptait plus du tout : place au soleil trop claire, rue à l'ombre trop sombre. Repère ramené à la vraie valeur (0,085 de jour, 0,145 la nuit), réponse plus douce (puissance 0,33) et course plus large (0,60 à 1,5 de jour, 3 la nuit). Même calcul en `legere`, avec les lampes comptées au sol et non à hauteur des yeux.
+- Lumière du ciel à l'ombre + 16 %, rebond de rue + 15 %, fond de nuit + 30 %, air plus clair (0,00012 au lieu de 0,00017 de jour).
+- Vue `charte_midi` (et `charte_apresmidi`, `charte_matin`, `charte_soir`) dans `tools/rendu/vues.js` : cinq gris posés au sol et debout, au soleil et sous un auvent, place des Terreaux ; les valeurs lues à l'écran s'écrivent dans le journal du lot.
+- Ferme : 12 lots lancés à 1 h 34 (`lots4.json`), récolte par `tools/rendu/recolte.sh`.
+
+## 24 décembre, 2 h 05
+- Figements en arrivant dans un lieu (mesure sur Mac, demande du chef de 1 h 37) : `src/rendu/doux.js`, nouveau. `R.precompile()` fabrique et emploie une fois tout ce que contient la scène, visible ou non : image, ombres, vue du dessus, effets, traitement d'image et ses variantes ; ensuite, en jeu, une matière neuve est fabriquée à côté et l'objet n'apparaît que prêt (un programme neuf par image, 5 ms au plus). Un programme fabriqué n'est plus jamais jeté.
+- Trouvé en route : three demandait l'état de chaque nuanceur à son premier emploi (`checkShaderErrors`), ce qui arrête tout ; coupé sur une vraie carte, gardé dans nos essais. Le palier 2 changeait le nombre de points par pixel : sur un Mac, cela refait tous les programmes ; retiré. Après 0,3 s sans image, deux images étaient dessinées : seulement après un saut maintenant.
+- En cours sur la ferme : `lumiere-013350` (images, lots 0 à 2, 4 à 6, 9 à 11), `lumdoux-020030` (essai de la compilation douce, `tools/rendu/programmes.js`), `lumcharte-020328` (charte, niveaux `legere` et `moyenne`), `mac/lumiere-020203` (vitesse sur Mac du dossier de travail, `tools/rendu/mac.sh`, résultat dans `shots/lumiere/mac`). Récolte : `tools/rendu/recolte.sh <nom> <dossier> "lots"`, un dossier par lot.
+

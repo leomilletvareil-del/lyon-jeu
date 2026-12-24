@@ -1,0 +1,74 @@
+@ h21 « Terminus » — Samedi 28 novembre, 23 h 40. Zef et Fine, station Vieux Lyon. Le fil d'or passe sous la Saône, le long de la voie. On attend la dernière rame, puis on marche. Zef a peur sous la terre.
+
+== annonce [sms:fine] | Dans l'après-midi, à Zef.
+1 fine : Le fil d'or descend sous l'eau. Dernière rame, minuit moins dix. Apporte les clés. Et ton souffle.
+
+== station | La station, tout en bas de la colline. Les escaliers n'en finissent pas. Zef ne lâche pas la rampe.
+2 zef : C'est profond.
+3 fine : Vingt-cinq mètres.
+4 zef : Dis pas les chiffres.
+5 fine : Le fil suit la voie, sous la Saône. Après la dernière rame, on marche.
+6 zef : Et qui la conduit, la dernière rame ?
+7 fine : Personne. Il n'y a pas de conducteur, sur cette ligne.
+8 zef : Personne. Sous un fleuve. La nuit.
+9 ondine (dans l'oreille) : Si, un peu moi. J'ai trouvé le mot de passe. C'était « motdepasse ».
+
+== quai | Le quai. En face, de l'autre côté des voies, des hommes en blanc. Des échelles, des rouleaux, des sacs trop lourds.
+10 zef : Y repeignent le métro, aussi ?
+11 fine : À minuit. Avec des gants.
+12 ravaleur (de l'autre quai) : C'est fermé ! On fait les finitions !
+
+== rame [variantes] | Ondine annonce les rames : elles passent entre les deux quais, vides, sans s'arrêter.
+13 ondine : Une rame dans cinq secondes. Elle s'arrête pas. Profitez-en.
+14 ondine : Encore une. Elle est vide, mais elle est lourde.
+15 ondine : Voie un. Non, deux. Non, un !
+== eux [variantes] | Les ravaleurs, entre deux rames.
+16 ravaleur : Attention à la marche !
+17 ravaleur : Deuxième couche !
+
+== calme | Plus personne en face. Un néon grésille.
+18 zef : Et maintenant ?
+19 fine : On descend sur la voie.
+20 zef : Non.
+21 fine : Je passe devant.
+22 zef : C'est pas devant qui m'inquiète. C'est dessus.
+
+== voie [route] | Le noir, le ballast. De l'eau, quelque part au-dessus.
+23 ondine : Il reste des rames de service. Je ne les vois pas toutes. Quand le rail siffle, dans une niche, et dos au mur.
+24 zef : Comment on sait qu'y siffle ?
+25 fine : Ré dièse. Les rails chantent avant. Je te dirai.
+26 zef : Tu diras quoi ?
+27 fine : « Niche. »
+
+== niche [variantes] | Le rail chante.
+28 fine : Niche !
+29 fine : Niche, Zef ! Dos au mur !
+30 fine : Là. Contre moi. Ne regarde pas.
+
+== souffle [variantes] | Zef respire trop vite.
+31 fine : Respire avec moi. Quatre temps. Non, pas comme eux : comme quand on porte un piano.
+32 zef : Y a un fleuve sur ma tête.
+33 fine : Il est passé. C'en est un autre. Avance.
+34 zef : Je compte les niches. Quand je compte, ça passe.
+
+== quatorze | La dernière niche. Derrière la grille, une porte basse, et une serrure qui brille.
+35 fine : La quatorzième.
+36 zef (l'anneau de clés tremble) : Laquelle ?
+37 fine : Donne. …Pas celle-ci. Pas celle-là. Écoute.
+38 zef (un déclic) : …C'est la troisième.
+
+== balai | Un boyau de pierre, sec, éclairé par une ampoule. Pas une poussière.
+39 zef : C'est balayé.
+40 fine (dans un coin, un balai de paille) : Et ça ne date pas de 1985.
+41 zef : Y a quelqu'un qui balaie sous la Saône.
+42 fine (au fond, une deuxième porte ; elle passe la main dessus) : Pas de serrure, de ce côté. Ça s'ouvre de l'autre.
+43 zef : De l'autre quoi ?
+44 fine : De l'autre rive.
+
+== echec_rame [variantes] | Une rame, vide, à l'heure.
+45 ondine : …Je l'avais annoncée, celle-là.
+== echec_crise [variantes] | Zef est assis entre les rails, les deux mains sur la poitrine.
+46 fine : On remonte. Ce n'est pas grave. On remonte, Zef. Respire.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+47 basile : Aucun titre de transport. Aucun conducteur. Un balai. Le secrétaire ne prendra plus jamais le métro sans y penser.

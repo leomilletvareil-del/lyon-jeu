@@ -205,6 +205,12 @@ def lit(f, b, n, vis, p, ppm=PPM):
     for r_ in {o['r'] for o in ou}:
         L_ = [o for o in ou if o['r'] == r_]
         if len(L_) > 3: mw, mh = mdn([o['x1'] - o['x0'] for o in L_]), mdn([o['y1'] - o['y0'] for o in L_]); ou = [o for o in ou if o['r'] != r_ or nc[o['c']] > 1 or (o['x1'] - o['x0'] > .62 * mw and o['y1'] - o['y0'] > .5 * mh)]
+    # deux étages soudés en une seule ouverture (stores, balcons, ombres) : une fenêtre par rang des travées voisines
+    hm = mdn([o['y1'] - o['y0'] for o in ou]) if len(ou) > 4 else 0
+    for o in [o for o in ou if hm and o['y1'] - o['y0'] > max(1.6 * hm, 2.6 * ppm)]:
+        L_ = [(r_, mdn([q['y0'] for q in v]), mdn([q['y1'] for q in v])) for r_ in {q['r'] for q in ou} for v in [[q for q in ou if q['r'] == r_ and q is not o]] if len(v) > 1]
+        L_ = [(r_, a_, b_) for r_, a_, b_ in L_ if b_ - a_ < 1.4 * hm and min(o['y1'], b_) - max(o['y0'], a_) > .6 * (b_ - a_)]
+        if len(L_) > 1: ou = [q for q in ou if q is not o] + [dict(o, r=r_, y0=a_, y1=b_) for r_, a_, b_ in L_ if not any(q is not o and q['r'] == r_ and min(q['x1'], o['x1']) - max(q['x0'], o['x0']) > .3 * (o['x1'] - o['x0']) for q in ou)]
     ou = complete(ou, Gy, Gx, PW, v8, w, h, w8, h8, ppm, lim * h / h8, H, b, y_rd is not None, f)
     d['rangs'] = [(g['A'] / ppm, g['B'] / ppm) for g in Gy]; d['cols'] = [(g['A'] / ppm, g['B'] / ppm) for g in Gx]
     d['ou'] = ou; d['conf'] = float(np.mean([o['s'] for o in ou if o['vu']])) if any(o['vu'] for o in ou) else 0.

@@ -5,7 +5,7 @@ const xz = (p) => [p.x, p.z, p.cap, p.y];
 const OBJETS = { lit: ['lit', 'Toucher la couverture'], rechaud: ['rechaud', 'Regarder le réchaud'], radio: ['radio', 'Tourner le bouton du poste'], projecteur: ['projecteur', 'Soulever le torchon'], etagere: ['etagere', 'Compter les boîtes'], table: ['table', 'Regarder les chaises'], horaire: ['table', 'Regarder le plan, sur la table', 'table'], facture: ['table', 'Déplier le papier, dessous', 'horaire'], tricot: ['lit', 'Regarder dans le panier', 'lit'], mur: ['etagere', 'Poser la main sur la voûte', 'etagere'] };
 
 export default {
-  id: 'h22', ossature: 'exploration libre', titre: 'Les trois patères', icone: 'M', de: 'leon', genre: 'histoire', une: true, apres: ['h17'], depart: 'quai_romain', desc: 'Quai Romain-Rolland, une porte que personne n’a mise sur aucune liste. Elle est balayée devant.',
+  id: 'h22', ossature: 'exploration libre', titre: 'Les trois patères', icone: 'M', de: 'leon', genre: 'histoire', une: true, apres: ['h21'], depart: 'quai_romain', desc: 'Quai Romain-Rolland, une porte que personne n’a mise sur aucune liste. Elle est balayée devant.',
   *recit(m) {
     const h = aide(m, 'h22'), J = m.P.J, C = (p) => 'chambre:' + p, moi = h.moi(), porte = (nom, geste) => { if (!m.rapide) try { Promise.resolve(h.I?.anime?.('chambre', nom, geste)).catch(() => {}); } catch { /* pièce simple */ } };
     yield* h.devient('fine', { texte: 'Nuit du samedi 28 novembre, 1 h', lieu: 'quai_romain', heure: 1, ambiance: 'nuit' }); h.meteo('brouillard', 0.8); h.huisClos(); h.range(); m.decor({ foule: 0.04, circulation: 0.1 }); const zef = h.acteur('zef', h.pres('quai_romain', 1.3, 2.2));

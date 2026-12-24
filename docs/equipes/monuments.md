@@ -7,7 +7,7 @@
 |---|---|---|---|
 | loin, toute la ville | `loin.pk` (tout tient dans un paquet, 3 Mo au plus) | au-delà | un seul appel (`BatchedMesh`), images dans un tableau commun |
 | moyen | `s_<I>_<J>.pk`, un par secteur de 512 m | 900 / 550 / 260 m | un appel par monument, image de 512² |
-| près, relief complet | `<cle>.glb` | 110 / 65 / jamais | deux maillages : gros œuvre, pièces fines (cachées à 75 m) |
+| près, relief complet | `<cle>.glb` | 110 / 65 / jamais (léger : à 45 m, image nette `<cle>.tel.webp` sur le modèle moyen) | deux maillages : gros œuvre, pièces fines (cachées à 75 m) |
 
 Décodage hors du fil principal (`ouvrier.js`), images compressées pour la carte graphique, passage d'un niveau à l'autre par trame. `monuments[cle]` = `{ cle, nom, genre, min, max, etat, vu, d }`. `force(p)` charge tout de suite ce qui entoure un point.
 
@@ -44,6 +44,7 @@ La chaussée et les trottoirs appartiennent à l'équipe rues (`pontAt`). Chaque
 | `kit.py`, `ferme.sh`, `ferme.mjs`, `recolte.py` | fabrication sur la ferme (ci-dessous) |
 | `fabrique.py` | un monument -> `<cle>.glb` + étape (`raw/eq_monuments/etapes/`) + aperçu `/tmp/v/ap_<cle>.jpg` |
 | `rangement.py` | `loin.pk`, secteurs, `monuments.json`, `emprises.json` ; sans danger à tout moment |
+| `perrons.py` | marches à découvert de chaque monument -> `perrons.json`, pour RUES |
 | `un.sh` / `lot.sh` | quelques prioritaires dans la file normale / longue série en place de fond |
 
 ```bash

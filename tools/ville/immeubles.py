@@ -80,20 +80,30 @@ class Bloc:
         return H
     def depuis_2018(s):
         """immeubles construits et démolis depuis les photos (laser 2023, équipe LASER : raw/laser/neufs/)"""
-        neufs, partis = [], set()
+        neufs, partis, refaits = [], set(), set()
         for I in range(s.A * 4 - 1, s.A * 4 + 5):
             for J in range(s.B * 4 - 1, s.B * 4 + 5):
                 p = f'{NEUFS}{I}_{J}'
                 if not (os.path.exists(p + '.json') and os.path.exists(p + '.pkl')): continue
-                partis |= set(json.load(open(p + '.json')).get('demolis', []))
+                partis |= set(json.load(open(p + '.json')).get('demolis', [])); q = f'{RAW}laser/toits/{I}_{J}.json'
+                if os.path.exists(q): refaits |= {i for i, v in json.load(open(q)).items() if 'refait' in v and 'demoli' not in v}
                 for b in pickle.load(open(p + '.pkl', 'rb')):
                     g = [q['rings'][0] for q in b['surfs'] if q['t'] == 'R']
                     if not g: continue
                     for q in b['surfs']:
                         for k in q['rings']: k[:, 1] -= Y0
+                        if q['t'] == 'W': q['rings'] = [k[::-1].copy() for k in q['rings']]      # murs livrés tournés vers l'intérieur : retournés, sinon facades() les prend pour des doublons et l'immeuble n'a plus que son toit
                     b['c'] = np.concatenate(g).mean(0)
                     if s.dans(b['c'][0], b['c'][2], MARGE + 60): neufs.append(b)
-        return neufs, partis
+        # un immeuble « refait » ne part que si un volume neuf couvre vraiment sa place ; sinon l'ancien reste, avec sa photo
+        sol = lambda b: unary_union([Polygon(q['rings'][0][:, [0, 2]]).buffer(0) for q in b['surfs'] if q['t'] == 'R' and len(q['rings'][0]) > 3]); N = [sol(b) for b in neufs]; T = STRtree(N) if N else None; gardes = set()
+        for b in s.bats:
+            if b['id'] in partis and b['id'] in refaits:
+                g = sol(b)
+                if T is None or sum(N[k].intersection(g).area for k in T.query(g)) < .35 * g.area: gardes.add(b['id'])
+        vieux = [sol(b) for b in s.bats if b['id'] in gardes]      # et un volume neuf posé sur un immeuble gardé ne le double pas
+        if vieux: V = unary_union(vieux); neufs = [b for b, g in zip(neufs, N) if g.is_empty or g.intersection(V).area < .5 * g.area]
+        return neufs, partis - gardes
     def rues(s, osm):
         """espace de la rue : 18 m autour des voies et des places, sans traverser un bâtiment"""
         z = box(s.x0 - 30, s.z0 - 30, s.x1 + 30, s.z1 + 30); S = np.zeros((s.nz, s.nx), np.uint8); px = lambda c: np.round((np.asarray(c)[:, :2] - [s.x0, s.z0]) / PAS * 16).astype(np.int32)

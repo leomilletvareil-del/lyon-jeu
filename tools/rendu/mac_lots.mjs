@@ -1,0 +1,6 @@
+// Photos du vrai jeu sur une vraie carte graphique (Mac de GitHub), lot après lot : dix fois plus vite que nos machines sans carte. Lancé par LOTS=lots.json OUTIL=tools/rendu/mac_lots.mjs tools/rendu/mac.sh <dossier>.
+// Mêmes lots que tools/ferme/images.sh, formes { outil, args, garde } ; les images du lot k arrivent dans <dossier>/k.
+import { spawnSync } from 'node:child_process'; import { readFileSync, mkdirSync, existsSync, renameSync, writeFileSync } from 'node:fs';
+const L = JSON.parse(readFileSync('tools/rendu/mac_lots.json', 'utf8')); mkdirSync('sortie', { recursive: true });
+L.forEach((l, k) => { const t = Date.now(), r = spawnSync('node', [l.outil || 'tools/photo.mjs', ...l.args], { env: { ...process.env, CARTE: '1', LYON_VERROU: '1' }, encoding: 'utf8', timeout: 900000, maxBuffer: 1 << 26 }); const d = `sortie/${k}`; if (l.garde && existsSync(l.garde)) renameSync(l.garde, d); else mkdirSync(d, { recursive: true }); writeFileSync(`${d}/journal_${k}.txt`, (r.stdout || '') + (r.stderr || '')); console.log(`lot ${k} : ${((Date.now() - t) / 1000).toFixed(0)} s, code ${r.status}\n${(r.stdout || '').split('\n').filter((x) => !/^js :|404/.test(x)).join('\n').slice(-2500)}`); });
+console.log('fini'); process.exit(0);

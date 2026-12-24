@@ -13,7 +13,16 @@ class Vox:
             if f != 'config.json' and not os.path.exists(f'{d}/{f}'): os.symlink(os.path.realpath(f'{p}/{f}'), f'{d}/{f}')
         c = json.load(open(f'{p}/config.json')); c['dtype'] = 'float32'; c['device'] = 'cpu'; c['max_length'] = 64; json.dump(c, open(f'{d}/config.json', 'w'))
         from voxcpm.model.voxcpm2 import VoxCPM2Model
-        self.m = VoxCPM2Model.from_local(d, optimize=False, device='cpu'); self.m.eval(); self.refs = {}; self.t = {'langue': 0, 'dit': 0, 'vae': 0}
+        self.m = VoxCPM2Model.from_local(d, optimize=False, device='cpu'); self.m.eval(); self.refs = {}; self.t = {'langue': 0, 'dit': 0, 'vae': 0}; self.dt = torch.float32
+        cpu = open('/proc/cpuinfo').read()                                       # les poids d'origine sont en bf16 : les processeurs qui savent le calculer vont deux fois plus vite, à résultat égal
+        if os.environ.get('SANS_BF16') is None and ('amx_bf16' in cpu or 'avx512_bf16' in cpu):
+            try: self.precision(torch.bfloat16); self.genere('Bon.', B=2, max_s=0.8, pas=3); print('calcul en bf16')
+            except Exception as e: print('bf16 refusé :', repr(e)[:200]); self.precision(torch.float32)
+        self.t = {k: 0 for k in self.t}
+    def precision(self, dt):
+        for n, c in self.m.named_children():
+            if n != 'audio_vae': c.to(dt)                                        # le décodeur de son reste en pleine précision
+        self.dt = dt
     def reference(self, wav):
         """empreinte sonore d'un fichier de référence (voix fabriquée par nous)"""
         if wav not in self.refs: self.refs[wav] = self.m._encode_wav(wav, padding_mode='right', trim_silence_vad=True)
@@ -28,15 +37,15 @@ class Vox:
             a, b, c, d = m._make_ref_prefix(self.reference(ref), 'cpu'); tok, fe, tm, am = torch.cat([a, tok]), torch.cat([b, fe]), torch.cat([c, tm]), torch.cat([d, am])
         if suite:
             q = m._encode_wav(suite[0], padding_mode='left'); k = q.size(0); tok, fe = torch.cat([tok, torch.zeros(k, dtype=torch.int32)]), torch.cat([fe, q]); tm, am = torch.cat([tm, torch.zeros(k, dtype=torch.int32)]), torch.cat([am, torch.ones(k, dtype=torch.int32)]); ctx = min(3, k)
-        L = len(tok); M = int(max_s * 6.25) + 2; G = torch.Generator().manual_seed(int(graine) % (2 ** 31)); tok, fe, tm, am = (z[None] for z in (tok, fe.float(), tm, am))
-        for lm in (m.base_lm, m.residual_lm): lm.setup_cache(B, L + M + 2, 'cpu', torch.float32)
+        L = len(tok); M = int(max_s * 6.25) + 2; G = torch.Generator().manual_seed(int(graine) % (2 ** 31)); dt = self.dt; tok, fe, tm, am = (z[None] for z in (tok, fe.to(dt), tm, am))
+        for lm in (m.base_lm, m.residual_lm): lm.setup_cache(B, L + M + 2, 'cpu', dt)
         t0 = time.time(); emb = m.enc_to_lm_proj(m.feat_encoder(fe)); te = m.base_lm.embed_tokens(tok) * (m.config.lm_config.scale_emb if m.config.lm_config.use_mup else 1.0); x = tm[..., None] * te + am[..., None] * emb
         h, kv = m.base_lm(inputs_embeds=x, is_causal=True); m.base_lm.kv_cache.fill_caches([(a.expand(B, -1, -1, -1), b.expand(B, -1, -1, -1)) for a, b in kv]); h = m.fsq_layer(h) * am[..., None] + h * tm[..., None]
         r, kv = m.residual_lm(inputs_embeds=m.fusion_concat_proj(torch.cat((h, am[..., None] * emb), -1)), is_causal=True); m.residual_lm.kv_cache.fill_caches([(a.expand(B, -1, -1, -1), b.expand(B, -1, -1, -1)) for a, b in kv])
         lh, rh, cond = h[:, -1].expand(B, -1), r[:, -1].expand(B, -1), fe[:, -1].expand(B, -1, -1); self.t['langue'] += time.time() - t0
-        S = [[] for _ in range(B)]; vif = list(range(B)); tete_ctx = [fe[0, -ctx + i] for i in range(ctx)] if ctx else []; dec = m.feat_decoder; span = torch.linspace(1, 0, pas + 1); span = span + 1.0 * (torch.cos(torch.pi / 2 * span) - 1 + span)
+        S = [[] for _ in range(B)]; vif = list(range(B)); tete_ctx = [fe[0, -ctx + i] for i in range(ctx)] if ctx else []; dec = m.feat_decoder; span = torch.linspace(1, 0, pas + 1, dtype=dt); span = span + 1.0 * (torch.cos(torch.pi / 2 * span) - 1 + span)
         for i in range(M):
-            t0 = time.time(); mu = torch.cat((m.lm_to_dit_proj(lh), m.res_to_dit_proj(rh)), -1); z = torch.randn((len(vif), dec.in_channels, P), generator=G) * chaleur
+            t0 = time.time(); mu = torch.cat((m.lm_to_dit_proj(lh), m.res_to_dit_proj(rh)), -1); z = (torch.randn((len(vif), dec.in_channels, P), generator=G) * chaleur).to(dt)
             pf = dec.solve_euler(x=z, t_span=span, mu=mu, cond=cond.transpose(1, 2).contiguous(), cfg_value=cfg, use_cfg_zero_star=True).transpose(1, 2); self.t['dit'] += time.time() - t0; t0 = time.time()
             for k, b in enumerate(vif): S[b].append(pf[k])
             stop = m.stop_head(m.stop_actn(m.stop_proj(lh))).argmax(-1) == 1

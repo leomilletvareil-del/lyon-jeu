@@ -1,7 +1,8 @@
 #!/bin/bash
 # Outils nécessaires à une étape de la ferme du son. torch 2.8 : voxcpm 2.0.3 emploie torch.jit.script, retiré des versions récentes.
-set -x; E="$1"; pip install -q uv; P="uv pip install --system -q"
+set -x; E="$1"; [ "$E" = rien ] && exit 0; pip install -q uv; P="uv pip install --system -q"
 sudo apt-get install -y -qq espeak-ng >/dev/null 2>&1 || { sudo apt-get update -qq; sudo apt-get install -y -qq espeak-ng >/dev/null 2>&1; }
+if [[ "$E" == *paquets* ]]; then which ffmpeg || sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1; $P numpy soundfile librosa scipy pyloudnorm praat-parselmouth; exit 0; fi   # simple mise en paquets : pas de grand modèle
 which ffmpeg || sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1
 $P torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
 $P numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr

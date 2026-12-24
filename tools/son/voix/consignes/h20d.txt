@@ -1,0 +1,41 @@
+01 whispering in an earpiece, focused
+02 whispering, tense
+03 whispering in an earpiece, clever
+04 guru voice on stage, intense, enthusiastic whisper growing loud
+05 whispering, terrified
+06 whispering in an earpiece, encouraging, dry
+[effet_haut] overwhelmed, sobbing with emotion
+[effet_moyen] polite, vaguely interested
+[effet_bas] sceptical, disappointed
+14 guru voice, lukewarm, worried
+15 puzzled, suspicious
+[copie] whispering in an earpiece, tense, impressed
+19 honest, soft, moved, slow
+20 voice close to breaking, slow
+21 choked, very soft
+22 crying for real, frightened, lost
+23 soft, moved, shy
+24 guru voice, overwhelmed, tearful
+25 flat, serious
+26 stunned, stammering
+27 polite, soft
+28 whispering in an earpiece, bitter
+29 whispering in an earpiece, precise
+30 guru voice, absent-minded
+31 inspired, mystical, soft
+32 sugary, absent-minded
+33 worried, mystical
+34 guru voice, suspicious, soft
+35 on stage, improvising, terrified, stammering
+36 on stage, solemn, nervous
+37 on stage, improvising, mystical, nervous
+38 very soft, respectful
+39 surprised, moved, soft
+40 reading aloud, puzzled, then alarmed
+41 guru voice, worried
+42 in an earpiece, urgent
+43 guru voice, icy
+44 icy, commanding
+45 guru voice, puzzled
+46 dignified clerk, moved
+47 dignified clerk, indignant and kind

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Bus } from '../coeur/bus.js';
 import { Entites } from '../coeur/entites.js';
 import { Flux } from '../coeur/flux.js';
+import { compteEnvois } from '../coeur/envois.js';
 import { chargeIndex } from '../core/index_ville.js';
 import { creerMonde } from './monde.js';
 import { chargeModules } from './modules.js';
@@ -55,8 +56,8 @@ function depart(W, save, prologue) {
 export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save = { money: 0, runs: 0 }, ecrit = () => {}, etape = () => {}, choix = {}, reglages = {}, limite, assemble = null, ville = false, mobile = false, economie = false, prologue = false }) {
   const Q = mobile ? (economie ? NIV.economie : NIV.mobile) : NIV[niveau] || NIV.haute, { scene, camera } = R, mesure = new Mesure(R), bus = new Bus(), entites = new Entites(bus), flux = new Flux();
   const J = { x: 0, y: 0, z: 0, cap: 0, v: 0, vx: 0, vz: 0, pied: false, glisse: 0, ayl: 0, modele: save.car || 'berline', casse: 1, L: 4.5, l: 1.8, joueur: true, rapport: 1, regime: 0, boost: 1, vf: 0, heurte: false, entite: null };
-  const jeu = { bus, entites, flux, R, J, mesure, scene, camera, niveau, mobile, economie: mobile && economie, THREE, save, reglages, choix, ui: muette(), son: null, entrees: null, pause: false, pret: false, temps: 0, tImage: -1e9, vitesse: 1, heure: 14, jour: save.jour || 1, ambiance: 'apresmidi', cycle: true, libre: null, photo: null, cameraPrise: null, pharesVoulus: -1, chocPolice: 0, instantane: false, ev: null, /** 0 = lundi */ get jourSemaine() { return (this.jour + 1) % 7; } };
-  const arretePompe = pompe(jeu); etape('Plan de la ville', 0.03); const index = (jeu.index = await chargeIndex(base));
+  const jeu = { /** lieux et applications ajoutés par les équipes : voir docs/equipes/jeu.md, § 7 */ epingles: [], applis: [], bus, entites, flux, R, J, mesure, scene, camera, niveau, mobile, economie: mobile && economie, THREE, save, reglages, choix, ui: muette(), son: null, entrees: null, pause: false, pret: false, temps: 0, tImage: -1e9, vitesse: 1, heure: 14, jour: save.jour || 1, ambiance: 'apresmidi', cycle: true, libre: null, photo: null, cameraPrise: null, pharesVoulus: -1, chocPolice: 0, instantane: false, ev: null, /** 0 = lundi */ get jourSemaine() { return (this.jour + 1) % 7; } };
+  compteEnvois(R.renderer?.getContext?.(), flux); const arretePompe = pompe(jeu); etape('Plan de la ville', 0.03); const index = (jeu.index = await chargeIndex(base));
   const W = (jeu.W = await creerMonde({ base, etape, flux, index, ville }));
   const ctx = (jeu.ctx = { THREE, R, renderer: R.renderer, scene, camera, mat: R.mat, niveau, mobile, monde: W, base, ouvrier, boutiques: false, bus, flux, index, jeu });
   // les façades laissent la bande du rez-de-chaussée aux boutiques si ce module existe
@@ -111,7 +112,12 @@ export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save =
   jeu.physiques = {};
 
   // ---------- autour du joueur
-  const obstacles = new Obstacles(jeu), parapets = new Parapets(jeu), foule = brancheFoule(jeu, M.gens, Q), vue = { x: 0, z: 0, fx: 0, fz: 1 };
+  /** en quittant une pièce, on est dehors : jamais dans l'épaisseur d'un immeuble (portes de métro, halls) */
+  let dehors = 0, tVoile = 1; bus.on('quitte', () => (dehors = 0.2));
+  const ressort = () => { if (!J.pied || W.salle || !W.batimentA(J.x, J.z)) return; for (let r = 1; r < 30; r += 0.75) for (let k = 0; k < 16; k++) { const a = J.cap + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.3927, x = J.x + Math.sin(a) * r, z = J.z + Math.cos(a) * r; if (W.batimentA(x, z) || W.surEau(x, z) || W.batimentA(x + Math.sin(a) * 0.6, z + Math.cos(a) * 0.6)) continue; const h = W.h(x, z, J.y); if (Math.abs(h - J.y) > 1.6) continue; joueur.tp(x, z, a, { pied: true }); return; } };
+  /** ce que la rue cache n'est plus dessiné, ombres gardées (FAÇADES-3D) : objets immobiles des autres modules, relus toutes les deux secondes car les groupes grandissent */
+  const voile = (dt) => { if ((tVoile -= dt) > 0) return; tVoile = 2; const F = M.facades; if (!F?.voileTout) return; for (const n of ['boutiques', 'monuments', 'mobilier', 'vegetation', 'sol']) { const g = M[n]?.groupe || M[n]?.racine; if (g) try { F.voileTout(g); } catch (e) { console.warn('[jeu] voile', n, e.message); F.voileTout = null; return; } } };
+  const obstacles = (jeu.obstacles = new Obstacles(jeu)), parapets = new Parapets(jeu), foule = brancheFoule(jeu, M.gens, Q), vue = { x: 0, z: 0, fx: 0, fz: 1 };
   const autour = (dt, ev) => {
     mesure.debut('circulation'); camera.getWorldDirection(v3); { const l = Math.hypot(v3.x, v3.z) || 1; vue.x = camera.position.x; vue.z = camera.position.z; vue.fx = v3.x / l; vue.fz = v3.z / l; } garees.maj(dt, J); garees.glisse(dt, circulation);
     const ob = circulation.obstacles; ob.length = 0; for (const c of garees.l) if ((c.choc || typeof c.cle !== 'number') && Math.abs(c.x - J.x) < 160 && Math.abs(c.z - J.z) < 160) ob.push(c); if (vehicules.joueur) ob.push(vehicules.joueur); const si = circulation.sirenes; si.length = 0; for (const c of pilotes.l) { ob.push(c); if (c.gyro && c.v > 5) si.push(c); }
@@ -141,17 +147,22 @@ export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save =
     jeu.tImage = performance.now(); if (tRalenti > 0 && jeu.vitesse !== 1 && (tRalenti -= brut) <= 0) jeu.vitesse = 1; dt *= jeu.vitesse; jeu.temps += dt; ev.impact = 0; ev.eau = ev.arrete = false; ev.touche = null; ev.photo = jeu.photoPrise || null; jeu.photoPrise = null;
     mesure.debut('commandes'); const En = jeu.entrees; En?.litManette(); const reg = En ? En.regard(brut) : reg0; mesure.fin();
     mesure.debut('physique'); joueur.physique(dt, jeu.pilote ? jeu.pilote(dt) : En && !jeu.figeUi ? En.conduite() : null, ev); joueur.avance(dt, reg); joueur.traces(dt); entites.maj(); mesure.fin();
-    autour(dt, ev); obstacles.maj(dt); parapets.maj(dt); W.reseau.sousTerre = !!W.souterrains && !W.salle && W.souterrains.sol(J.x, J.z, J.y) !== null && W.relief.solAt(J.x, J.z) > J.y + 2; mesure.debut('missions'); invites.maj(dt); partie.maj(dt, ev); jeu.dialogues.maj(dt); jeu.objets.maj(dt); bilan.maj(dt); reperes.cache = !!(jeu.sceneActive || jeu.photo?.ouvert); reperes.maj(dt, J, R.ambiance.nuit); mesure.fin();
+    autour(dt, ev); obstacles.maj(dt); parapets.maj(dt); if (dehors > 0 && (dehors -= dt) <= 0) ressort(); voile(dt); W.reseau.sousTerre = !!W.souterrains && !W.salle && W.souterrains.sol(J.x, J.z, J.y) !== null && W.relief.solAt(J.x, J.z) > J.y + 2; mesure.debut('missions'); invites.maj(dt); partie.maj(dt, ev); jeu.dialogues.maj(dt); jeu.objets.maj(dt); bilan.maj(dt); reperes.cache = !!(jeu.sceneActive || jeu.photo?.ouvert); reperes.maj(dt, J, R.ambiance.nuit); mesure.fin();
     if (jeu.acteurs?.secours) jeu.acteurs.maj(dt); jeu.combats.maj(dt); systemes.maj(dt); temps.maj(dt); mesure.debut('camera'); placeCamera(dt, brut, reg); mesure.fin();
     if (foule) foule(dt); else if (M.gens.secours) M.gens.foule.regle({ joueur: J, menace: !J.pied ? { x: J.x, y: J.y, z: J.z, vx: J.vx, vz: J.vz, v: J.v } : null });
     mesure.debut('conducteurs'); occupants.maj(dt, circulation.cars, camera, pilotes.l); mesure.fin();
     for (const nom of ORDRE) { const mo = M[nom]; if (!mo) continue; mesure.debut(nom); mo.maj(dt, camera); mesure.fin(); }
-    mesure.debut('flux'); flux.place(J.x, J.z); W.secteurs?.maj(J.x, J.z); flux.maj(brut > 0.024 ? 1.5 : 3.5); mesure.fin();
+    mesure.debut('flux'); flux.place(J.x, J.z); W.secteurs?.maj(J.x, J.z); flux.plafond = flux.ouvert || !jeu.pret ? 0 : mobile ? 3e6 : 4e6; flux.maj(flux.ouvert || (brut > 0.024 ? 1.5 : 3.5)); mesure.fin();
     mesure.debut('lumière'); v3.set(J.x, J.y + 0.7, J.z); { const v = J.pied || jeu.libre || jeu.photo || jeu.cameraPrise ? 0 : J.v; if (typeof R.vitesse === 'function') R.vitesse(v); else R.vitesse = v; R.distanceNette = camera.position.distanceTo(v3) + J.L * 0.6 + 0.4; /* le flou de vitesse épargne la voiture */ } R.maj(dt, jeu.libre ? v3.set(jeu.libre[3], jeu.libre[4], jeu.libre[5]) : v3); mesure.fin();
     return ev;
   };
   jeu.rend = () => { mesure.debut('dessin'); jeu.photo?.expose?.(R); R.rend(); mesure.fin(); };
   /** attend que tout soit monté autour du point (chargement, téléportation, photos) */
+  /** sous un écran noir, après un déplacement : attend que l'image soit complète (nuanceurs de R.doux, façades autour du joueur), `max` secondes au plus. Le noir a le droit de prendre du temps, le jeu non : budgets grands ouverts jusqu'au bout */
+  jeu.arrive = async (max = 5) => {
+    const D = R.doux, F = M.facades, t0 = performance.now(), dors = (ms) => new Promise((r) => setTimeout(r, ms)); let b = null; if (D?.pret) { b = [D.budget, D.premiers]; D.budget = 250; D.premiers = 30; } flux.ouvert = 24;
+    try { await dors(80); while (performance.now() - t0 < max * 1000) { const q = F?.retard?.(110); if (!q || !(q.secteurs || q.immeubles)) break; await dors(60); } if (D?.pret) await D.pret(Math.max(1, max - (performance.now() - t0) / 1000)); } catch (e) { console.warn('[jeu] arrivée', e.message); } finally { if (b) [D.budget, D.premiers] = b; flux.ouvert = 0; }
+  };
   jeu.force = async (p = J, avance) => { const q = new THREE.Vector3(p.x, p.y || 0, p.z), c0 = camera.position.clone(); flux.place(q.x, q.z); await (W.secteurs ? W.secteurs.pret(q.x, q.z, 380) : W.relief.prepare?.(q.x, q.z, 300)); for (const n of ORDRE) if (M[n].force || M[n].pret) try { await (M[n].force ? M[n].force(q, avance) : M[n].pret(q.x, q.z)); } catch (e) { console.warn('[jeu] force', n, e.message); } camera.position.copy(c0); };
   jeu.dispose = () => { arretePompe(); systemes.dispose(); for (const k of ORDRE) M[k]?.dispose?.(); };
   // l'interface, les commandes et le son existent avant les systèmes des équipes : ils peuvent s'en servir dès leur création

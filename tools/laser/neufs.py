@@ -47,7 +47,7 @@ def prismes(m, Z, i0, j0, x0, z0):
     for i in sorted(P, key=lambda i: -h[i]):
         if all(abs(i - j) > 2.6 for j in pics): pics.append(i)
     if not pics: pics = [int(np.argmax(h))]
-    niv = np.array([np.median(v[np.abs(v - e0 - i - .5) < 1.6]) for i in sorted(pics)[:12]]); f = ndi.median_filter(np.where(np.isfinite(z), z, np.nanmedian(v)), 5); q = np.abs(f[..., None] - niv).argmin(-1); q[~m] = -1; out = []; k = np.ones((7, 7), np.uint8)
+    niv = np.array([np.median(v[np.abs(v - e0 - i - .5) < 1.6]) for i in sorted(pics[:14])]); f = ndi.median_filter(np.where(np.isfinite(z), z, np.nanmedian(v)), 5); q = np.abs(f[..., None] - niv).argmin(-1); q[~m] = -1; out = []; k = np.ones((7, 7), np.uint8)
     for a in range(len(niv)):                                                # du plus bas au plus haut : chaque palier porte ceux du dessus
         w = cv2.morphologyEx(cv2.morphologyEx((q >= a).astype(np.uint8), cv2.MORPH_OPEN, k), cv2.MORPH_CLOSE, k)
         for g in contour(w, i0, j0, x0, z0):
