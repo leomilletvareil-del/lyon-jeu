@@ -12,7 +12,7 @@ export function creerDoux(renderer, scene, camera) {
   const D = {
     /** faux : tout se fait sur-le-champ */ actif: false, /** vrai pendant la répétition du chargement : pas de limite */ charge: false, /** faux : la répétition fabrique sans dessiner, donc sans envoyer d'image à la carte (petits appareils : JEU réduit les photos juste après) */ emploie: true,
     budget: 5, premiers: 1, /** essais : images d'attente ajoutées à chaque programme neuf */ retard: 0, /** dessins remis à plus tard à l'image d'avant : 0 = tout est là */ attente: 0,
-    stats: { programmes: 0, remis: 0, repetes: 0, duree: 0 },
+    stats: { programmes: 0, remis: 0, repetes: 0, duree: 0 }, /** les premiers dessins qui ont pris plus de 16 ms en jeu (image ou forme envoyée d'un coup) : [ms, matière, objet] */ lourds: [],
     /** au début de chaque image ; vrai quand une ombre incomplète est à refaire */
     image() { image++; depense = neufs = 0; D.attente = remis; remis = 0; if (ombreSale && image % 12 === 0) { ombreSale = false; return true; } return false; },
     /** attend que plus rien ne manque (sous un fondu au noir, par exemple), `max` secondes au plus */
@@ -35,7 +35,7 @@ export function creerDoux(renderer, scene, camera) {
       if (depense > D.budget && !D.charge) return plusTard(ombre, object); const t = performance.now();
       if (!s) f.etats.set(k, (s = { p: lance(material, object), ne: image, vue: -1, fini: false, pret: false })); const p = s.p;
       if (p && !employes.has(p)) { if (s.vue !== image) { s.vue = image; s.fini = p.isReady() && image - s.ne >= D.retard; } if (!s.fini || (neufs >= D.premiers && !D.charge)) { depense += performance.now() - t; return plusTard(ombre, object); } neufs++; employes.add(p); }
-      s.pret = true; if (D.charge && !D.emploie) return; direct(cam, sc, geometry, material, object, group); depense += performance.now() - t; if (seul) V.set(object, { m: material, v: material.version, f }); return;
+      s.pret = true; if (D.charge && !D.emploie) return; const t1 = performance.now(); direct(cam, sc, geometry, material, object, group); const t2 = performance.now(); depense += t2 - t; if (t2 - t1 > 16 && !D.charge && D.lourds.length < 40) D.lourds.push([Math.round(t2 - t1), material.name || material.type, object.name || object.parent?.name || '']); if (seul) V.set(object, { m: material, v: material.version, f }); return;
     }
     if (seul) V.set(object, { m: material, v: material.version, f }); direct(cam, sc, geometry, material, object, group);
   };
@@ -53,12 +53,12 @@ export function creerDoux(renderer, scene, camera) {
     return { L, rends() { for (const f of remet) f(); } };
   };
   /** répétition générale : passes = [(liste, lumières) => dessine], chacune refaite jusqu'à ce que tous ses programmes soient faits et employés une fois */
-  D.repete = async (passes, max = 40) => {
+  D.repete = async (passes, avance = rien, max = 40) => {
     const t0 = performance.now(), avant = D.actif, { L, rends } = doubles(scene), enfants = scene.children, auto = scene.matrixWorldAutoUpdate, lum = []; scene.traverse((o) => { if (o.isLight) lum.push(o); });
     const file = passes.map(() => L); D.stats.repetes = L.length;
     try { while (file.some((l) => l.length) && performance.now() - t0 < max * 1000) {
       for (let i = 0; i < passes.length; i++) if (file[i].length) { manques = []; D.image(); D.actif = D.charge = true; scene.matrixWorldAutoUpdate = false; try { passes[i](file[i], lum); } finally { scene.children = enfants; scene.matrixWorldAutoUpdate = auto; D.actif = avant; D.charge = false; } file[i] = [...new Set(manques)]; manques = null; }
-      if (file.some((l) => l.length)) await pause(12); }
+      avance(1 - file.reduce((n, l) => n + l.length, 0) / Math.max(1, L.length * passes.length)); if (file.some((l) => l.length)) await pause(12); }
     } finally { rends(); D.stats.duree = Math.round(performance.now() - t0); }
     return file.every((l) => !l.length);
   };

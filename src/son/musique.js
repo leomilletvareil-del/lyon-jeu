@@ -12,7 +12,7 @@ export class Musique {
   async charge() { try { const r = await fetch(this.base + 'musique.json'); if (r.ok) this.som = await r.json(); } catch { /* radio calculée */ } return !!this.som; }
   /** une fois le mixage monté */
   monte() {
-    const M = this.sys.mix, S = this.sys.S, ac = M.ac, on = (n, f) => this.fins.push(this.jeu.bus.on(n, f)); this.l = [new Lecteur(ac, M.musique), new Lecteur(ac, M.musique)]; this.i = 0; this.gRadio = ac.createGain(); this.gRadio.connect(S.radio?.out || M.musique); this.lr = new Lecteur(ac, this.gRadio); this.lr.a.addEventListener('ended', () => this.suivant()); this.branche(S.radio);
+    const M = this.sys.mix, S = this.sys.S, ac = M.ac, on = (n, f) => this.fins.push(this.jeu.bus.on(n, f)); this.l = [new Lecteur(ac, M.musique), new Lecteur(ac, M.musique)]; this.i = 0; this.gRadio = ac.createGain(); this.gRadio.connect(S.radio?.out || M.musique); this.lr = new Lecteur(ac, this.gRadio); this.lr.a.addEventListener('ended', () => this.suivant()); this.fm = ac.createBiquadFilter(); this.fm.type = 'lowpass'; const h = ac.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = 160; this.fm.connect(h).connect(M.lieux); this.lm = new Lecteur(ac, this.fm); this.lm.a.addEventListener('ended', () => { this.lm.fini = true; }); this.branche(S.radio);
     on('musique', (e) => { this.voulue = e.nom ? NOMS[e.nom] || (this.som?.histoire?.[e.nom] ? e.nom : null) : null; this.t = 0; }); on('mission', (e) => { this.mission = /reussi|echec|abandon/.test(String(e.etat)) ? null : e.id; this.voulue = null; this.t = 0; }); on('antenne', (e) => { this.parole = !!e.actif; });
   }
   /** prend la suite de la radio calculée quand la station a de vrais disques */
@@ -25,17 +25,26 @@ export class Musique {
   /** ce qu'il faudrait entendre maintenant : [morceau, volume] */
   choix() {
     const j = this.jeu, n = j.police?.etoiles || j.loi?.n || 0, H = this.som.histoire; if (n > 0) return [n >= 4 ? 'poursuite_3' : n >= 2 ? 'poursuite_2' : 'poursuite_1', n >= 2 ? 0.85 : 0.55]; if (this.voulue === 'poursuite') return ['poursuite_2', 0.8]; if (this.voulue && H[this.voulue]) return [this.voulue, 0.7];
-    const m = this.mission && MISSIONS[this.mission]; if (!m) return [null, 0]; const feu = j.temps - (this.tFeu ?? -99) < 14; if (feu && m[1]) return [m[1], 0.75]; if (!j.J.pied && !j.sceneActive) return [null, 0]; return [m[0], j.sceneActive ? 0.42 : 0.5];
+    const M = this.mission && MISSIONS[this.mission]; if (!M) return [null, 0]; const m = M.map((c) => (c && !H[c] ? SECOURS[c] || c : c)); const feu = j.temps - (this.tFeu ?? -99) < 14; if (feu && m[1]) return [m[1], 0.75]; if (!j.J.pied && !j.sceneActive) return [null, 0]; return [m[0], j.sceneActive ? 0.42 : 0.5];
   }
   maj(dt) {
-    if (!this.som || !this.l) return; if (this.lr.url) { const p = this.sys.mix.parle > 0; this.gRadio.gain.setTargetAtTime(this.cle && this.v > 0.5 ? 0 : p ? 0.3 : 1, this.sys.mix.ac.currentTime, p ? 0.12 : 0.6); } if ((this.t -= dt) > 0) return; this.t = 0.5; const [c, v] = this.choix(); this.v = v;
+    if (!this.som || !this.l) return; if ((this.tL = (this.tL || 0) - dt) <= 0) { this.tL = 0.6; this.lieu(); } if (this.lr.url) { this.gRadio.gain.setTargetAtTime(this.cle && this.v > 0.5 ? 0 : 1, this.sys.mix.ac.currentTime, 0.6); } if ((this.t -= dt) > 0) return; this.t = 0.5; const [c, v] = this.choix(); this.v = v;
     if (c === this.cle) { if (c) { const L = this.l[this.i], q = this.som.histoire[c]; if (L.url && q.s > 20 && L.a.currentTime > q.s - 2.4) { L.baisse(1.7); this.i ^= 1; this.l[this.i].joue(this.base + q.f, { v, boucle: true, fondu: 1.4 }); } /* reprise en fondu : on n’entend pas la boucle */ else L.volume(v); } return; } const d = c && this.som.histoire[c]; if (c && !d) return; const av = this.som.histoire[this.cle], a = this.l[this.i]; let ou = 0; if (d && av && d.bpm === av.bpm && a.url) ou = a.a.currentTime % d.s;                              // poursuites : même tempo, on change d'orchestre sans perdre la mesure
     this.cle = c; if (a.url) a.baisse(c ? 1.6 : 3.2); if (d) { this.i ^= 1; this.l[this.i].joue(this.base + d.f, { v, boucle: true, a: ou, fondu: c.startsWith('poursuite') ? 0.7 : 2.4 }); }
   }
+  /** la musique du lieu, dans un petit haut-parleur au plafond : bouchons, bars, commerces ; elle s'efface devant celle de l'histoire */
+  lieu() {
+    const g = this.jeu.J.salle, A = g && !this.cle ? LIEUX.find(([r]) => r.test(g)) || null : null, L = A && this.som.radios?.[A[1]]; if (A === this.amb && (!A || !this.lm.fini)) return; const change = A !== this.amb; this.amb = A;
+    if (!A || !L?.length) { if (this.lm.url) this.lm.baisse(0.8); return; }
+    this.lm.fini = false; this.fm.frequency.value = A[3]; const d = L[Math.floor(Math.random() * L.length)]; this.lm.joue(this.base + d.f, { v: A[2], a: change ? Math.random() * Math.max(0, d.s - 40) : 0, fondu: 1 });
+  }
   tir() { this.tFeu = this.jeu.temps; }
-  pause(oui) { for (const l of [...(this.l || []), this.lr]) if (l?.url) { if (oui) l.a.pause(); else l.a.play().catch(() => {}); } }
+  pause(oui) { for (const l of [...(this.l || []), this.lr, this.lm]) if (l?.url) { if (oui) l.a.pause(); else l.a.play().catch(() => {}); } }
   /** dans le premier geste, sur iPhone : une balise ne peut jouer que si un doigt l'a lancée une fois */
-  deverrouille() { if (this.libre || !this.l) return; this.libre = true; for (const l of [...this.l, this.lr]) if (!l.url) { l.a.src = MUET; l.a.play().then(() => { if (!l.url) l.a.pause(); }).catch(() => {}); } }
-  dispose() { for (const f of this.fins) f(); for (const l of [...(this.l || []), this.lr]) l?.a.pause(); }
+  deverrouille() { if (this.libre || !this.l) return; this.libre = true; for (const l of [...this.l, this.lr, this.lm]) if (!l.url) { l.a.src = MUET; l.a.play().then(() => { if (!l.url) l.a.pause(); }).catch(() => {}); } }
+  dispose() { for (const f of this.fins) f(); for (const l of [...(this.l || []), this.lr, this.lm]) l?.a.pause(); }
 }
+/** lieu, station, volume, étouffement */
+const LIEUX = [[/^bouchon_|^bar_(navettes|pied_marin|franc_jeu)/, 'Bouchon Swing', 0.2, 3800], [/discotheque/, 'Quatre Heures', 0.9, 11000], [/bar_velours|casino|hotel_/, 'Bouchon Swing', 0.24, 5000], [/^superette|fripes|valcourt|crampon|bitume|salle_sport/, 'Saône FM', 0.13, 3200], [/^salon|barbier|meche|tatoueur|^garage/, 'Radio Traboule', 0.15, 3200]];
+const SECOURS = { tension: 'infiltration', interrogatoire: 'enquete', casse_matinee: 'infiltration', casse_artistes: 'infiltration', combat: 'poursuite_2', toits: 'poursuite_2', deuil: 'theme_nuit', final: 'theme' };      // un thème pas encore composé
 const MUET = 'data:audio/mpeg;base64,//MUxAAAAANIAAAAAExBTUUzLjEwMFVV//MUxAsAAANIAAAAAFVVVVVVVVVVVVVV//MUxBYAAANIAAAAAFVVVVVVVVVVVVVV//MUxCEAAANIAAAAAFVVVVVVVVVVVVVV//MUxCwAAANIAAAAAFVVVVVVVVVVVVVV//MUxDcAAANIAAAAAFVVVVVVVVVVVVVV//MUxEIAAANIAAAAAFVVVVVVVVVVVVVV';
