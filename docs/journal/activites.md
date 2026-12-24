@@ -2,29 +2,32 @@
 
 La référence (comment ça marche, comment ajouter une activité) est dans `docs/equipes/activites.md`. Ici : où j'en suis.
 
-## 23 décembre, 21 h 50 : première vague écrite, jouée sans image, pas encore jugée en images
-| Activité | Écrite | Jouée de bout en bout (Node) | Vue en images |
-|---|---|---|---|
-| Carte vivante : épingles sur la mini-carte et la grande carte, heure, gain, progression gardée | oui | oui | non |
-| Pétanque (4 vrais terrains, 5 adversaires, tirer, pointer, mesurer) | oui | oui, les 5 adversaires | demandé |
-| Courses de nuit (3 en voiture, 1 en montée, 2 à vélo) | oui | circuits vérifiés seul ; course complète à revoir | non |
-| Reportage photo « De Traviole » (16 commandes) | oui | oui, 9 sujets, bonne et mauvaise photo | non |
-| Zou, voiture avec chauffeur (12 clients qui parlent) | oui | oui, 4 clients | non |
-| Debout les colis (4 livraisons, objets fragiles) | oui | oui | non |
+## 24 décembre, 7 h : ce qui a été joué dans la vraie page, sur la ferme
+Le pilote (`tools/activites/page.js`) part de l'épingle, appuie sur les vraies touches ou les vrais boutons, et va au résultat. Images : `shots/activites/{c,e,f,g,h}`.
 
-## Ce qui attend un résultat
-- `shots/smoke/pet_*.jpg` (essai dans le navigateur, file d'attente des images) ; lot de la ferme `activites-211841` : `tools/ferme/reprend.sh activites-211841 shots/activites/f1`.
-- `/tmp/act_course.log` : courses entières sur les nouveaux circuits.
+| Activité | Clavier | Doigt | À savoir |
+|---|---|---|---|
+| Pétanque | jusqu'au lancer ; partie entière jouée avec les vrais personnages (`film.sh petanque --max 1500`) | jusqu'au lancer | tenir le bouton presse le tour adverse |
+| Courses en voiture | « Trois petits tours » jusqu'au tableau des temps ; les six circuits sans image | | chocs trois fois moins chers en course, voiture ménagée |
+| Courses à vélo | les deux sans image | « Critérium des deux ponts » jusqu'au tableau | circulation réduite, on se faisait renverser |
+| Reportage photo | commande, viseur, prise, verdict | même chose | feuille refaite pour téléphone couché |
+| Colis | oui | oui | |
+| La Fonte | trois exercices | trois exercices | tapis et sac posés par nous |
+| Magasins, barbier | oui | oui | |
+| Commerces, logement | achat, caisse, enseigne, lit | même chose | ravitaillement et défense joués sans image |
+| Carnet de Lyon, lumignons | oui | | |
 
 ## La suite, dans l'ordre
-1. Regarder les images, corriger, `npm test`, puis annoncer au CHEF.
-2. Bars : fléchettes, bras de fer. Salle de sport. Stand de tir (déjà fait par ARMES : il ne manque que l'épingle). Parachute depuis Fourvière et la Part-Dieu (feu vert de MOUVEMENT, mode d'emploi dans `demandes.md`, 21 h 25).
-3. Dépenser et posséder : vêtements, coiffeur, tatoueur, garage, appartements, commerces inventés, banque, bourse « La Corbeille ».
-4. Collections : 50 lumignons, murs peints, panoramas, traboules, plaques. Histoires vraies à vérifier une par une sur le web avant de les écrire.
-5. Événements de rue : à pousser dans `jeu.histoire.rue.evenements` (12 existent chez HISTOIRE).
-6. Téléphone : applis Zou, banque, bourse, De Traviole ; billets de Bajafle sur ce que le joueur vient de faire.
+1. Bars : fléchettes et bras de fer (points `flechettes`, `bras_de_fer` des trois bars ; appel de Durance déjà écrit).
+2. Garage : peinture et améliorations ; tatoueur ; banque ; bourse satirique « La Corbeille » (appels de Loïc déjà écrits).
+3. Murs peints et panoramas de plus dans le Carnet (positions relevées dans OpenStreetMap : Bibliothèque de la Cité -99, -899 ; Tony Tollet -354, -1177 ; Route de la Soie -867, -1586 ; Cour des Loges -281, -794 ; histoires à vérifier).
+4. Courses de Choulans et du tunnel de la Croix-Rousse quand toute la ville s'ouvrira.
 
 ## Appris en route
-- La zone jouable d'office s'arrête à x −1100..1000, z −2000..720 : la montée de Choulans et le tunnel de la Croix-Rousse n'y sont pas en entier. Les deux courses demandées attendent que toute la ville s'ouvre.
-- Le pont Bonaparte (épingle au bout) et le quai Jean-Moulin (mur à gauche) bloquent les adversaires : les circuits les évitent.
+- La zone jouable d'office s'arrête à x -1100..1000, z -2000..720.
+- Le pont Bonaparte (épingle au bout) et le quai Jean-Moulin (mur à gauche) bloquent les adversaires : les circuits les évitent. Un point de passage au milieu d'une rue créait un demi-tour : `tracer.js` les enlève.
+- `tools/smoke.mjs` et `tools/photo.mjs` prennent la file d'attente eux-mêmes : ne jamais les lancer derrière `tools/verrou.sh`, ils s'attendraient sans fin et bloqueraient tout le monde.
+- Une faute ne se voyait qu'avec l'image (`this.main`, propriété et méthode du même nom) : passer chaque nouvelle activité par `tools/activites/film.sh` avant la ferme.
+- La police finit par arrêter un pilote automatique qui bouscule les passants : `paix()` dans `page.js` vide la circulation et calme la police pendant les essais.
+- Une classe de style nommée `bas` existe déjà dans le jeu : préfixer les nôtres (`acti-…`).
 - Sous Node, `acteur.parle` de secours se répète sans fin : passer par `A.parle`.
