@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Quad } from '../rendu/quad.js';
 /** zones de l'atlas : pres = devantures nettes, loin = les mêmes en petit, bandeau = enseigne seule. l, h : taille d'une case ; nx, ny : cases */
 export const ATLAS = {
-  haute: { L: 4096, H: 4096, pages: 5, pres: { l: 1024, h: 256, nx: 4, ny: 12 }, loin: { l: 256, h: 64, nx: 16, ny: 12 }, bandeau: { l: 512, h: 64, nx: 8, ny: 4 } },
+  haute: { L: 4096, H: 2816, pages: 5, pres: { l: 1024, h: 256, nx: 4, ny: 8 }, loin: { l: 256, h: 64, nx: 16, ny: 8 }, bandeau: { l: 512, h: 64, nx: 8, ny: 4 } },
   moyenne: { L: 4096, H: 2048, pages: 3, pres: { l: 1024, h: 256, nx: 4, ny: 6 }, loin: { l: 256, h: 64, nx: 16, ny: 4 }, bandeau: { l: 512, h: 64, nx: 8, ny: 4 } },
   legere: { L: 2048, H: 2048, pages: 1, pres: { l: 512, h: 128, nx: 4, ny: 12 }, loin: { l: 256, h: 64, nx: 8, ny: 4 }, bandeau: { l: 512, h: 64, nx: 4, ny: 4 } },
 };

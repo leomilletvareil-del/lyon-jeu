@@ -57,7 +57,7 @@ L = [
  ('superette_vaise', 'superette', 'Vite Vu', 31, 'Grande Rue de Vaise', -1937.6, -1789.2, 0, 0, "Supérette refaite à neuf, caméras partout, près des quais de Saône."),
  ('armurerie_beraud', 'armurerie', 'Armurerie Béraud', 32, 'Rue du Plat', -303.2, 131.6, 0, 1, "Maison de chasse en boiseries sombres, entre Bellecour et Ainay ; stand de tir au sous-sol."),
  ('quincaillerie', 'armurerie', 'Quincaillerie Grenaille', 9, 'Rue du Griffon', 300.9, -1230.6, 0, 1, "Chez la Mère Grenaille : mille tiroirs de bois, échelles sur rail ; derrière, les armes ; en dessous, le stand de tir."),
- ('armurerie_paul_bert', 'armurerie', 'Chasse & Rivière', 36, 'Rue Paul Bert', 1167.1, 131.8, 0, 0, "Pêche, chasse, couteaux ; l'arrière-boutique vend le reste."),
+ ('armurerie_paul_bert', 'armurerie', 'Chasse & Rivière', 45, 'Rue Paul Bert', 1215.1, 98.8, 0, 0, "Pêche, chasse, couteaux ; l'arrière-boutique vend le reste."),
  ('armurerie_vaise', 'armurerie', 'Au Sanglier Vert', 13, 'Rue Marietton', -2018.4, -1869.3, 0, 0, "Grande surface de tir et de plein air, murs de contreplaqué, stand au fond."),
  ('fripes', 'vetements', 'Fripe Canut', 19, 'Rue René Leynaud', 66.3, -1338.3, 0, 0, "Friperie des Pentes, passage Thiaffait : vestes de travail, soies d'occasion, prix doux."),
  ('bitume', 'vetements', 'BITUME', 52, 'Rue de la République', 225.4, -191.3, 0, 0, "Vêtements de rue et baskets, béton et néons, sur l'artère la plus passante."),
@@ -81,7 +81,7 @@ L = [
  ('bar_pied_marin', 'bar', 'Le Pied Marin', 6, 'Quai Arloing', -1812.7, -1695.0, 0, 0, "Bar des mariniers sur le quai de Saône, ouvert très tôt."),
  ('bar_franc_jeu', 'bar', 'Le Franc-Jeu', 12, 'Rue Béchevelin', 814.2, 492.4, 0, 0, "Bar de la Guillotière : bras de fer, paris, télévision allumée."),
  ('bar_velours', 'bar', 'Le Velours', 16, 'Rue des Quatre Chapeaux', 184.2, -452.4, 0, 0, "Bar caché de la Presqu'île : banquettes rouges, lumière basse, bureau à l'étage."),
- ('bijouterie_valmorel', 'bijouterie', 'Joaillerie Valmorel', 98, 'Rue Président Edouard Herriot', 133.6, -156.2, 0, 0, "Tout près de la place Bellecour, dans la rue des grands joailliers : six vitrines, atelier et coffre derrière."),
+ ('bijouterie_valmorel', 'bijouterie', 'Joaillerie Valmorel', 20, 'Rue Gasparin', 83.1, -82.8, 0, 0, "À deux pas de la place Bellecour : six vitrines, atelier et coffre derrière."),
  ('bijouterie_aurelien', 'bijouterie', 'Maison Aurélien', 30, 'Cours Vitton', 1604.5, -1328.7, 0, 0, "Bijoutier discret des Brotteaux, un vigile à la porte."),
  ('banque', 'banque', 'Banque Aubépin', 8, 'Rue de la Bourse', 350.7, -832.6, 0, 0, "Au fond d'une cour de la rue de la Bourse, grand hall de 1890, verrière, guichets de noyer ; salle des coffres au sous-sol, mitoyenne d'une cave."),
  ('casino', 'casino', 'Casino Belle-Rive', 2, 'Quai Général Sarrail', 706.2, -1072.0, 0, 0, "Face au Rhône : salle de jeu à colonnes, salon privé, coffre au sous-sol. Jetons de jeu seulement."),
@@ -121,7 +121,8 @@ FIXES = {'lanterne': dict(x=3176.13, z=1403.57, cap=-.217, adresse='5 impasse de
     'opera': dict(x=312.0, z=-1096.1, cap=.195, adresse='rue Joseph-Serlin', arr='1er', porte='service'),
     'chambre': dict(x=62.0, z=-588.0, cap=0., adresse='sous la Presqu’île', arr='2e', cache=1)}
 # porte exacte d'un local relevé vide par DEVANTURES (public/ville/devantures/vides.json) : x, z, cap
-EXACTS = {'hopital': (363.2, -282.6, -.024), 'meche_courte': (1115.0, 168.65, 2.635)}   # ramenée au nu du mur (vides.json donne le point 1,2 m devant)
+EXACTS = {'hopital': (363.2, -282.6, -.024), 'meche_courte': (1115.0, 168.65, 2.635),
+    'bijouterie_valmorel': (83.11, -82.81, 1.478), 'armurerie_paul_bert': (1215.13, 98.79, .4)}   # ramenée au nu du mur (vides.json donne le point 1,2 m devant)
 PLUS = {'bouchon_mado': P('table_6 table_7 table_8 cadre chambre_froide telephone'), 'quincaillerie': P('tiroirs echelle escalier stand cible_1 cible_2 cible_3'), 'armurerie_beraud': P('escalier stand cible_1 cible_2 cible_3'), 'commissariat': P('miroir chaise_suspect chaise_policier')}
 ALIAS = {'canut_zef': 'planque', 'bouchon': 'bouchon_mado', 'surete': 'commissariat', 'armurerie': 'quincaillerie', 'superette': 'superette_pentes'}
 # traboules : autres sorties (relevé OpenStreetMap), dans l'ordre porte_b, porte_c
