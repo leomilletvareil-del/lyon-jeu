@@ -1,0 +1,1 @@
+[{"outil":"tools/photo.mjs","args":["lab/jeu.js","bellecour,republique,saint_jean,terreaux","--q","haute","--n","2","--t","960x540"],"garde":"shots/jeu"},{"outil":"tools/photo.mjs","args":["lab/jeu.js","bellecour,republique,saint_jean,terreaux","--q","haute","--n","2","--t","960x540","--p","lots=0"],"garde":"shots/jeu"},{"fumee":["--q","haute","--tardifs","5"]}]

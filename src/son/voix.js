@@ -6,9 +6,9 @@ const CLE = /^(.+)_\d+_[a-z0-9]+$/, HOTES = new Set(['josiane', 'mika', 'priscil
 const hexa = (c) => { const n = c.charCodeAt(0); return n < 58 ? n - 48 : n - 87; };
 
 export class Voix {
-  constructor(jeu, sys) { this.jeu = jeu; this.sys = sys; this.P = new Paquets(jeu, (jeu.base || '') + 'assets/son/voix/', { gardes: 5 }); this.som = null; this.l = []; this.ligne = false; this.radio = false; this.compte = { dites: 0, muettes: 0 }; }
+  constructor(jeu, sys) { this.jeu = jeu; this.sys = sys; this.P = new Paquets(jeu, (jeu.base || '') + 'assets/son/voix/', jeu.niveau === 'legere' || jeu.mobile ? { gardes: 3, decodes: 14 } : { gardes: 5 }); this.som = null; this.l = []; this.ligne = false; this.radio = false; this.compte = { dites: 0, muettes: 0 }; }
   async charge() { try { const r = await fetch(`${this.P.base}voix.json`); if (r.ok) this.som = (await r.json()).f; } catch { /* pas de voix : sous-titres */ } return !!this.som; }
-  fichier(cle) { const f = CLE.exec(cle || '')?.[1]; return f && this.som?.[f] ? f : null; }
+  fichier(cle) { const f = CLE.exec(cle || '')?.[1], s = f && this.som?.[f]; if (!s) return null; if (!s.c) return f; const n = +cle.slice(f.length + 1).split('_')[0]; return (s.c.find((q) => n <= q[0]) || s.c[s.c.length - 1])[1]; }          // un gros paquet est coupé en plusieurs (s.c)
   /** au début d'une mission : son paquet arrive pendant le titre */
   prepare(id) { if (!this.som || !id) return; for (const f in this.som) if (f === id || (f.startsWith(id) && /^[a-z]$/.test(f.slice(id.length)))) this.P.ouvre(f, 2).then((p) => { const ac = this.jeu.sonO?.ac; if (p && ac) for (const c of Object.keys(p.r).slice(0, 3)) this.P.decode(ac, f, c); }); /* les premières phrases sont prêtes avant qu’on en ait besoin */ }
   /** entre deux missions : la prochaine mission de l'histoire, si le joueur s'en approche, arrive sans se presser */

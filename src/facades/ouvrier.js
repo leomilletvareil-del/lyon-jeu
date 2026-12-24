@@ -44,8 +44,8 @@ const T = {
     raccords(tuiles.flatMap(([, im]) => im)); if (!S.nlo) S.pk = null;
     return [{ n, nlo: S.nlo, morceaux: [...S.m.keys()] }];
   },
-  /** image lointaine numéro k ; la dernière servie, le paquet n'est plus gardé */
-  async pageLoin(d) { const S = secteurs.get(d.cle), L = await page(S.pk, 'lo_' + d.k, d.page); S.faites = (S.faites || 0) + 1; if (S.faites === S.nlo) S.pk = null; return [{ L }, L.map((a) => a.buffer)]; },
+  /** image lointaine numéro k, à la taille demandée (moitié au loin) ; au téléphone, la dernière servie, le paquet n'est plus gardé */
+  async pageLoin(d) { const S = secteurs.get(d.cle), L = await page(S.pk, 'lo_' + d.k, d.page); S.faites = (S.faites || 0) + 1; if (S.faites === S.nlo && leger) S.pk = null; return [{ L }, L.map((a) => a.buffer)]; },
   /** un morceau du secteur, vu de loin */
   morceau(d) {
     const S = secteurs.get(d.cle), r = lointain(S.m.get(d.m), d.idx0, d.lo, cote, d.sans, leger); S.m.delete(d.m); S.idx0 = d.idx0; S.lo = d.lo; for (const b of r.bats) { S.x.set(b.idx, b.x); delete b.x; }
@@ -54,10 +54,12 @@ const T = {
   prendProche(d) { const S = secteurs.get(d.cle); if (S) S.px = new Paquet(d.buf); return [{}]; },
   async pageProche(d) { const S = secteurs.get(d.cle); if (!S?.px?.a('px_' + d.k)) throw new Error(`page proche ${d.cle}/${d.k} absente`); const L = await page(S.px, 'px_' + d.k, d.page); return [{ L }, L.map((a) => a.buffer)]; },
   oublieProche(d) { const S = secteurs.get(d.cle); if (S) S.px = null; return [{}]; },
-  async immeuble(d) { const S = secteurs.get(d.cle), [t, i] = S.ou.get(d.idx - S.idx0), b = (await tuile(S, t))[i], x = S.x.get(d.idx); b.f.forEach((f, k) => { f._x = x[k]; }); const sign = signature(b, d.niv, d.oeil); if (sign === d.sign) return [{ pareil: true }]; const r = immeuble(b, d.idx, d.niv, { cote, lo: S.lo, px: d.px, boutiques, noel, leger, sale, oeil: d.oeil }); r.sign = sign; return [r, [...tampons(r.mur), ...tampons(r.vitre), ...(r.vitres ? [r.vitres.buffer] : [])]]; },
+  async immeuble(d) { const S = secteurs.get(d.cle), [t, i] = S.ou.get(d.idx - S.idx0), b = (await tuile(S, t))[i], x = S.x.get(d.idx); b.f.forEach((f, k) => { f._x = x[k]; }); const sign = signature(b, d.niv, d.oeil); if (sign === d.sign) return [{ pareil: true }]; const r = immeuble(b, d.idx, d.niv, { cote, lo: S.lo, px: d.px, boutiques, noel, leger, sale, oeil: d.oeil }); r.sign = sign; enMetres(r.mur); enMetres(r.vitre); return [r, [...tampons(r.mur), ...tampons(r.vitre), ...(r.vitres ? [r.vitres.buffer] : [])]]; },
   ferme(d) { secteurs.delete(d.cle); for (const k of [...lus.keys()]) if (k.startsWith(d.cle + '/')) lus.delete(k); return [{}]; },
   async horizon(d) { return horizon(new Paquet(d.buf), d); },
   bilan() { return [{ secteurs: secteurs.size, tuiles: lus.size, proches: [...secteurs.values()].filter((s) => s.px).length }]; },
 };
 let file = Promise.resolve();
 self.onmessage = (e) => { const d = e.data; file = file.then(async () => { try { const [r, tr] = await T[d.t](d); self.postMessage({ n: d.n, r }, tr || []); } catch (x) { self.postMessage({ n: d.n, erreur: String(x.stack || x) }); } }); };
+/** positions en mètres, prêtes à être recopiées d'un bloc dans la réserve : la page n'a plus rien à calculer */
+function enMetres(g) { if (!g) return; const n = g.P.length / 4, W = new Float32Array(n * 3), [x, y, z] = g.o, e = g.e; for (let j = 0, p = 0, q = 0; j < n; j++, p += 3, q += 4) { W[p] = g.P[q] * e + x; W[p + 1] = g.P[q + 1] * e + y; W[p + 2] = g.P[q + 2] * e + z; } g.P = W; }

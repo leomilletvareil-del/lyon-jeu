@@ -13,7 +13,7 @@ export class Horizon {
       o.name = 'horizon'; o.sortObjects = false; o.frustumCulled = false; o.receiveShadow = true; o.matrixAutoUpdate = false; o.layers.set(1);                 // couche 1 : vu par la caméra du jeu, pas par la vue du dessus qui mesure le ciel
       for (const m of r.morceaux) await X.pose(() => this.ajoute(m), X.cam.x, X.cam.z, 'horizon'); if (X.atelier.mort) return;
       // une fois sur la carte graphique, les tableaux ne servent plus
-      const b = o.geometry; for (const q of [b.index, ...Object.values(b.attributes)]) q.onUpload(function () { this.array = new this.array.constructor(0); }); this.regle(); X.gr.add(o); const dessine = o.onBeforeRender, c = DEMI + BORD; o.onBeforeRender = (...q) => { const V = X.voile, oeil = V.pour(q[2]); for (const p of this.L) o.setVisibleAt(p.i, !(oeil && V.cache(p.x - c, p.z - c, p.x + c, p.z + c, p.y1))); dessine.apply(o, q); };     // carrés cachés par la rue, pour la caméra qui dessine
+      const b = o.geometry; for (const q of [b.index, ...Object.values(b.attributes)]) q.onUpload(function () { this.array = new this.array.constructor(0); }); this.regle(); X.pousse(b); X.gr.add(o); const dessine = o.onBeforeRender, c = DEMI + BORD; o.onBeforeRender = (...q) => { const V = X.voile, oeil = V.pour(q[2]); for (const p of this.L) o.setVisibleAt(p.i, !(oeil && V.cache(p.x - c, p.z - c, p.x + c, p.z + c, p.y1))); dessine.apply(o, q); };     // carrés cachés par la rue, pour la caméra qui dessine
     } catch (e) { if (!estAnnule(e)) console.info('façades : pas d’horizon (' + e.message + ')'); } this.pret = true;
   }
   ajoute(m) {

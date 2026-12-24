@@ -38,9 +38,11 @@ function copie(sortie) {
 }
 
 /** sortie : dossier où écrire (dist/ par défaut ; les essais écrivent dans un dossier à eux, pour ne pas se gêner) ; publie : copier aussi public/ */
+const controle_ = { fait: false };
 export async function assemble({ minify = true, publie = true, sortie = DIST } = {}) {
   try { const n = (await import('./src/jeu/donnees/commerces.mjs')).commerces(); if (n > 0) console.log(`commerces : ${n} devantures relevées dans les façades`); } catch (e) { console.warn('commerces non mis à jour :', e.message); }
   try { const { controle } = await import('./tools/lignes.mjs'); for (const x of controle(RAC)) console.error(`[erreur] ${x.f}:${x.ligne} : un commentaire « // » avale la suite de la ligne : ${x.texte}`); } catch { /* acorn absent : tant pis */ }
+  if (!controle_.fait) try { controle_.fait = true; const { controle } = await import('./tools/sims/noms.mjs'); for (const x of controle(RAC)) console.error(`[erreur] ${x.f}:${x.ligne} : « ${x.nom} » n’existe pas ici : ${x.texte}`); } catch { /* acorn absent : tant pis */ }
   mkdirSync(sortie, { recursive: true }); for (const d of ['js', 'w']) rmSync(path.join(sortie, d), { recursive: true, force: true });
   const commun = { bundle: true, minify, format: 'esm', target: 'es2022', legalComments: 'none', logLevel: 'error', define: { 'process.env.NODE_ENV': '"production"' }, loader: { '.glsl': 'text' }, absWorkingDir: RAC, metafile: true };
   const garde = await tolerant(), r = await build({ ...commun, entryPoints: { jeu: 'src/jeu/index.js' }, outdir: path.join(sortie, 'js'), splitting: false, plugins: [garde.greffon, ...greffons] });

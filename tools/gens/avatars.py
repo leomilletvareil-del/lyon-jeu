@@ -54,7 +54,8 @@ def fait(ident):
         # le corps caché sous le manteau (bit 0) : torse et bras bien à l'intérieur du volume
         g = (P0 - champ['lo']) / champ['h']; from_ = ndimage_map(champ['f'], g); dedans = (from_ < -0.004) & (base['page'] != 1); dedans |= (from_ < -0.012); dedans &= P0[:, 1] > R['Pelvis'][1, 3] * .80; base['cache'][dedans] |= 1
         if cfg.get('manteau_toujours'):
-            habits.sort_cheveux(base, len(P0), champ, .026 if genre == 'doudoune' else .010); c['opt'] = 0; vu = ~((base['cache'][base['tri']] & 1).min(1) > 0); base['tri'] = base['tri'][vu]; base['cache'] &= ~1
+            habits.sort_cheveux(base, len(P0), champ, .026 if genre == 'doudoune' else .010); bas = (base['page'] == 2) & (base['P'][:, 1] < R['Neck'][1, 3] - .075) if genre == 'doudoune' else np.zeros(len(base['P']), bool); base['tri'] = base['tri'][~bas[base['tri']].any(1)]  # sous le col épais, les pointes ressortaient plus bas dans le dos
+            c['opt'] = 0; vu = ~((base['cache'][base['tri']] & 1).min(1) > 0); base['tri'] = base['tri'][vu]; base['cache'] &= ~1
         ajoute(base, c)
     base['_toujours'] = None if not cfg.get('manteau_toujours') else 1
     for nom in ('echarpe', 'bonnet', 'sacados', 'sac', 'telephone', 'parapluie', 'tablier'):
