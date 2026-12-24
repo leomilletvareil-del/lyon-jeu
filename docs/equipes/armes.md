@@ -67,7 +67,7 @@ tools/armes/essais/ferme.sh film:pompe,chute+voiture+fin   # un film précis, la
 node tools/photo.mjs lab/armes_film.js duel,chute --t 480x270 --n 1 --q legere --out shots/armes_film   # films image par image dans le vrai jeu (duel, chute, pompe, voiture, vitrine, riposte, sous_le_feu) : pour juger un geste, jamais sur une seule image
 node tools/smoke.mjs --q legere --etapes tools/armes/essais/etapes_acoup.json     # à-coups : programmes compilés et temps par image, de la première arme à l'explosion (attendu : +0 partout)
 node tools/smoke.mjs --mobile --q legere --etapes tools/armes/essais/etapes_boutons.json   # au doigt : chevauchements des boutons, cinq tailles d'écran
-node tools/armes/essais/cout.mjs                 # pire image de mon système sur le fil principal
+node tools/armes/essais/cout.mjs                 # pire image de mon système sur le fil principal (temps vraiment calculé : l'attente d'un cœur et les pauses de mémoire de Node sont retirées, le résultat ne dépend plus de la charge de la machine)
 node tools/armes/essais/serie.mjs                # tous les essais sans image, trois à la fois (ici : derrière tools/verrou.sh)
 node tools/armes/essais/silhouette.mjs carte     # ce qu'une balle voit du corps du joueur, de huit côtés
 node tools/armes/essais/mur.mjs                  # tireur collé à un mur : la balle ne ressort pas derrière
@@ -103,5 +103,15 @@ Règle commune à un coup de feu, quatre couches à mélanger selon la distance 
 Impacts : pierre et béton (éclat sec, gravier qui retombe) ; enduit (mat, poudreux) ; bois (coup sourd, fibre) ; tôle (résonance courte, différente selon la pièce) ; verrière et vitrine (étoile : craquement ; effondrement : cascade de 1 à 2 s, gros morceaux d'abord, puis grésil au sol) ; terre (étouffé) ; eau (plouf bref, gouttes) ; corps (mat, tissu, discret). Ricochet : miaulement qui descend, 0,4 s. Balle qui passe près : fouet bref (« tchic »), panoramique rapide.
 Explosion : coup de poitrine à 30 Hz, déchirure large, débris qui retombent 2 s, alarmes de voitures, puis 1,5 s d'oreilles qui sifflent si l'on est à moins de 8 m. Feu : ronflement plus craquements, plus ample avec le nombre de foyers. Fumigène : sifflement de gaz de 2 s. Grenade : goupille (deux petits « ting »), rebonds selon la matière.
 
+## Où régler les sensations
+- Recul de l'arme et du bras : `RECUL` dans `prises.js` ; secousse de l'image : `CAMERA`, même fichier ; montée en 3 à 4 images : `elan` dans `visee.js`.
+- Victime : `reaction` (buste rejeté, arme qui retombe, pas en arrière) et `arrete` (une balle freine un coureur) dans `systeme.js`.
+- Sang : `corps` dans `effets/index.js`. Au plus deux bouffées et quatre gerbes par victime et par image, sinon une décharge de plombs fait une boule rouge opaque.
+- Fumée de bouche : elle part 50 ms après la flamme (née dedans, elle prend tout l'éclair et blanchit la nuit) et reste légère en rafale.
+- Éclair : `intensite: k * (0.32 - 0.19 * nuit)` ; le rendu le réduit encore au tiers la nuit (`src/rendu/index.js`). Par les yeux, il part de sous le canon, sinon il dore le dessus de la crosse.
+- Vitre : les étoiles posées sur un carreau sont gardées (`e.etoiles`, `vitres.js`) et retirées quand il tombe.
+
 ## Limites
-Voir la fin du journal `docs/journal/armes.md`.
+- Rien n'a été vu sur une vraie carte graphique ni sur un vrai iPhone : l'à-coup de la première arme est prouvé par le compte des programmes (aucun de neuf), pas chronométré.
+- Les sons sont une synthèse, jamais écoutée par quelqu'un ; l'équipe SON a de vraies prises (`paquet armes`) prêtes à la remplacer.
+- Historique : `docs/journal/armes.md`.

@@ -66,7 +66,7 @@ void sommetV() {
   #endif
   {
     vec4 g = fx( F_GABARIT );
-    if ( g.w > .5 ) { mat3 J; vec3 D = treillis( p, g.xyz, J ); float l = length( D ); if ( l > .002 ) { mat3 M = mat3( 1. ) + J; n = normalize( mat3( cross( M[ 1 ], M[ 2 ] ), cross( M[ 2 ], M[ 0 ] ), cross( M[ 0 ], M[ 1 ] ) ) * n ); froisse = clamp( ( length( J[ 0 ] ) + length( J[ 1 ] ) + length( J[ 2 ] ) ) * 1.5 + l * 2.2, 0., 1. ); p += D * ( .82 + .36 * bV( vPosV * 6.5 ) ) + n * ( pliV( vPosV * vec3( 6., 8., 4.4 ) ) - .55 ) * .052 * froisse; } }
+    if ( g.w > .5 ) { mat3 J; vec3 D = treillis( p, g.xyz, J ); float l = length( D ); if ( l > .002 ) { mat3 M = mat3( 1. ) + J; n = normalize( mat3( cross( M[ 1 ], M[ 2 ] ), cross( M[ 2 ], M[ 0 ] ), cross( M[ 0 ], M[ 1 ] ) ) * n ); froisse = clamp( ( length( J[ 0 ] ) + length( J[ 1 ] ) + length( J[ 2 ] ) ) * 1.5 + l * 2.2, 0., 1. ); p += D * ( .82 + .36 * bV( vPosV * 6.5 ) ) + n * ( pliV( vPosV * vec3( 6., 8., 4.4 ) ) - ( aTeinte.a > .5 ? .55 : 1.1 ) ) * .052 * froisse; } }
     #ifndef VITRE
     if ( op > 0 && op < 32 && ! bitV( ident.z, op ) ) cache = true;
     #endif
@@ -89,15 +89,16 @@ void sommetV() {
 const RUE = /* glsl */`
 float hauteurV( vec2 q ) { return texture( lyVouteT, lyVouteUv( q ) ).x; }
 vec4 rueV( vec3 p, vec3 r ) {
-  if ( lyVouteP.w < .5 || r.y > .95 ) return vec4( 0. ); float h = max( length( r.xz ), .04 ), s = r.y / h, t = 1.5, dt = 1.25, a = 0., th = 0.; vec2 d = r.xz / h; float y0 = lySolY; bool couvert = hauteurV( p.xz ) > p.y + 2.4; // sous un arbre ou un auvent : on en sort d'abord, sinon son feuillage passe pour une façade collée à la tôle
+  if ( lyVouteP.w < .5 ) return vec4( 0. ); float courbe = 1. - smoothstep( .10, .34, length( fwidth( r ) ) ); if ( r.y > .95 ) r = normalize( vec3( r.x + .01, .95, r.z ) ); float h = max( length( r.xz ), .04 ), s = r.y / h, t = 1.5, dt = 1.25, a = 0., th = 0.; vec2 d = r.xz / h; float y0 = lySolY; bool couvert = hauteurV( p.xz ) > p.y + 2.4; // sous un arbre ou un auvent : on en sort d'abord, sinon son feuillage passe pour une façade collée à la tôle
   for ( int i = 0; i < 12; i ++ ) { t += dt; float y = p.y + s * t; if ( y > y0 + 48. || y < y0 - 1. ) break; float H = hauteurV( p.xz + d * t ); if ( couvert ) { if ( H > y + 1. ) { dt *= 1.25; continue; } couvert = false; } float k = smoothstep( -.5, 1.1, H - y ) * step( y0 + 3.2, H ); if ( k > a ) { a = k; if ( k > .5 ) { th = t; break; } } dt *= 1.25; }
-  if ( a < .02 ) return couvert && s > .1 ? vec4( lyRebond * vec3( .30, .36, .20 ), .7 ) : vec4( 0. ); if ( th > 0. ) { float lo = th - dt, hi = th; for ( int i = 0; i < 6; i ++ ) { float m = ( lo + hi ) * .5; if ( hauteurV( p.xz + d * m ) > p.y + s * m ) hi = m; else lo = m; } th = hi; a = 1.; } else th = t;
+  vec4 vide = couvert && s > .1 ? vec4( lyRebond * vec3( .30, .36, .20 ), .7 * courbe ) : vec4( 0. ); bool rien = a < .02; if ( th > 0. ) { float lo = th - dt, hi = th; for ( int i = 0; i < 8; i ++ ) { float m = ( lo + hi ) * .5; if ( hauteurV( p.xz + d * m ) > p.y + s * m ) hi = m; else lo = m; } th = hi; a = 1.; } else th = t;
   vec2 q = p.xz + d * th; float y = p.y + s * th - y0; vec2 g = vec2( hauteurV( q + vec2( 1.3, 0. ) ) - hauteurV( q - vec2( 1.3, 0. ) ), hauteurV( q + vec2( 0., 1.3 ) ) - hauteurV( q - vec2( 0., 1.3 ) ) ), n = dot( g, g ) > .5 ? -normalize( g ) : -d; float mu = smoothstep( .5, 6., dot( g, g ) ); // sans mur franc, pas de fenêtres
-  float u = dot( q, vec2( -n.y, n.x ) ); vec2 b = floor( q / 14. ); vec4 br = texture( lyBruit, b * .137 + .21 ); vec3 mur = mix( vec3( .92, .97, 1.03 ), vec3( 1.14, 1., .80 ), br.g ) * ( .62 + .75 * br.r );
+  vec2 b = floor( q / 14. ); float u = dot( q - ( b + .5 ) * 14., vec2( -n.y, n.x ) ); // rangée de fenêtres comptée depuis le milieu de l'immeuble : comptée depuis Bellecour, le moindre arrondi sur l'angle du mur la décalait de plusieurs mètres (lignes de niveau sur la tôle)
+  vec2 dq = fwidth( q ) / 14.; float gros = 1. - smoothstep( .12, .5, max( dq.x, dq.y ) ), dy = max( fwidth( y ), .02 ); vec4 br = mix( vec4( .5 ), textureLod( lyBruit, b * .137 + .21, 0. ), gros ); vec3 mur = mix( vec3( .92, .97, 1.03 ), vec3( 1.14, 1., .80 ), br.g ) * ( .62 + .75 * br.r );
   vec2 e = vec2( u / 2.9, y / 3.35 ), de = fwidth( e ), f = abs( fract( e ) - .5 ), w = clamp( de * 1.2, .015, .4 ); float net = mu * ( 1. - smoothstep( .16, .42, max( de.x, de.y ) ) ); // fenêtres plus fines qu'un point : on n'en garde que la moyenne
   float fe = mix( .21, ( 1. - smoothstep( .17 - w.x, .17 + w.x, f.x ) ) * ( 1. - smoothstep( .31 - w.y, .31 + w.y, f.y ) ), net ) * step( 3.7, y );
-  vec3 so = normalize( vec3( lySoleilDir.x, .001, lySoleilDir.z ) ), c = ( lyRebond * 1.05 + lyRebondDir * 1.9 * max( 0., dot( n, so.xz ) ) ) * mur * ( 1. - .72 * fe ); if ( y < 3.7 ) c *= .5;
-  float al = texture( lyBruit, floor( e ) * .0713 + b * .31 ).b; c += lyTemps.y * vec3( 1., .70, .36 ) * ( fe * mix( .44, step( .56, al ), net ) * .42 + ( y < 3. ? step( .45, br.b ) * .55 * step( .16, f.x ) : 0. ) ); return vec4( c, a );
+  vec3 so = normalize( vec3( lySoleilDir.x, .001, lySoleilDir.z ) ), c = ( lyRebond * 1.05 + lyRebondDir * 1.9 * max( 0., dot( n, so.xz ) ) ) * mur * ( 1. - .72 * fe ); c *= mix( .5, 1., smoothstep( 3.7 - dy, 3.7 + dy, y ) );
+  float al = textureLod( lyBruit, floor( e ) * .0713 + b * .31, 0. ).b; c += lyTemps.y * vec3( 1., .70, .36 ) * ( fe * mix( .44, step( .56, al ), net ) * .42 + ( 1. - smoothstep( 3. - dy, 3. + dy, y ) ) * .55 * mix( .38, step( .45, br.b ) * smoothstep( .16 - w.x, .16 + w.x, f.x ), net * gros ) ); return rien ? vide : vec4( c, a * courbe );
 }
 `;
 export const FRAGMENT = (rue) => defs + LECTURE + /* glsl */`
