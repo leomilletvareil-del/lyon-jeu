@@ -1,0 +1,15 @@
+outils à jour : outils du son 24/12 01:54
+Thu Dec 24 00:58:29 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=rien
++ '[' rien = rien ']'
++ exit 0
+lot {"n": "attente", "etape": "rien", "faire": "attend:jusqua", "heure": "03:10"}
+attend 72 min
+fini en 4291 s
+Thu Dec 24 02:10:00 UTC 2026
