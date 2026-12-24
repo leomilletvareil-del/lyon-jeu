@@ -71,3 +71,27 @@ Lu : REPRISE, CONTRAT, CONTRAT2, VISION, équipes gens / jeu / véhicules, tout 
 - `tools/gens/ferme.mjs` : mes essais sans navigateur sur la ferme.
 ### En cours
 - Ferme `mvt3-205725` (8 lots) -> `shots/gens/ferme3`.
+
+## 2 h 32, 24 décembre (reprise de 1 h 28)
+### Fait
+- **Foule répartie** (demande du chef) : elle marchait en file sur l'axe des tronçons et naissait n'importe où. Largeur vraiment libre, naissance au plus dégagé, place gardée en travers, cap gardé, pauses, caméra contournée. Mesuré vu du dessus, avant -> après 25 s : personnes entassées (5 voisins à moins de 3 m) Terreaux 21 -> 0, République 38 -> 0, Mercière 49 -> 9, Saint-Jean 62 -> 11 à 40 ; temps passé à moins de 1,3 m de la caméra République 57 s -> 0. Vu dans le vrai jeu : `shots/gens/ferme6/f01_terreaux.jpg`, `f02`, `f05`.
+- **Vitesse** : 4,5 -> 2,4 ms rue de la République, 3,4 -> 1,8 Mercière. Cause : des propriétés ajoutées après coup, donc une forme d'objet par passant. Repeuplement et envois à la carte étalés.
+- **Peau** au soleil : `shots/gens/ferme6/d03_helene_dos.jpg`, `f01_terreaux.jpg`.
+- Cheveux d'Hélène : paquets pris au milieu de leur remplacement ; mise en service d'un coup maintenant. Le « voile déchiqueté » est un châle à franges.
+- Chute à moto rejouée : corps entier. L'image de 17 h 07 datait d'avant la réparation des silhouettes lointaines.
+- Caméra : plus de recul minimal de 55 cm à travers un mur ; elle lit aussi les vraies façades et les monuments (`vraiMur`).
+- Cheveux longs par-dessus la doudoune (`female-adult-08`), chemise qui dépassait au poignet (`female-agee-02`).
+### En cours
+- Ferme : `mvt6-015225` (images d'avant les derniers réglages) -> `shots/gens/ferme6` ; `mvt7` -> `shots/gens/ferme7`.
+
+## 7 h 15, 24 décembre (reprise de 6 h 28)
+### Fait
+- **Images compressées** (demande de JEU, 209 -> 75 Mo) : `src/gens/serre.js`, la carte compresse elle-même. Deux défauts trouvés avant publication grâce au vrai jeu sur la ferme : il fallait une caméra à vraie projection (profondeur inversée), et une épreuve au chargement garde tout en clair si un appareil s'y prend mal. Vrai Mac : `shots/gens/mac1`, 44 à 46 dB, aucun personnage abîmé.
+- **Cheveux du niveau moyen** (le vrai défaut d'Hélène, `female-adult-13`, et de `-05`, `-14`) : la simplification reliait des mèches éloignées. Refait dans `lod.mjs`. Le modèle fin va d'abord aux acteurs et aux plus proches.
+- Peau qui perçait le manteau (`female-adult-11`, `-13`) et mèche dans le dos (`-08`).
+- **Parachute** prêt pour ACTIVITÉS (`shots/gens/film/parachute.jpg`), **lèvres** sur les voix de SON.
+- Chute à moto dans le vrai jeu : corps entier, `shots/gens/ferme7/m01_choc.jpg` à `m05_releve.jpg`. Terrasses pleines : `g02_saint_jean.jpg`, `g11_terrasse.jpg`.
+- Vrai Mac du chef (`shots/mac5`, avant ces changements) : `gens` 0,4 à 1,8 ms aux Terreaux, Jacobins, quai ; 6 ms rue de la République quand tout le reste rame (neuf images par seconde).
+### En cours
+- Copie de travail `/tmp/devgens` : graphe des trottoirs repris sans tout refaire quand on avance (2 à 8 ms au lieu de tout reconstruire), foule allégée quand le jeu tourne lentement. À verser dans `src/gens/foule.js` après la publication de 7 h 30.
+- Mac : `mac2` (`lumiere-070627`) -> `shots/gens/mac2`, trois niveaux de près. Ferme : `mvt8`, `mvt9`.

@@ -1,0 +1,11 @@
+// Les habitués des trois bars inventés de BOUTIQUES : fléchettes et bras de fer. Voix sèches, jamais méchantes.
+export const FLECHES = {
+  bar_navettes: { nom: 'Madame Suzon', court: 'Suzon', avatar: 'female-agee-02 female-agee-09', mise: 20, main: 0.030, vise: ['t20', 't19', 'b50'], dit: ['Je ferme un œil. L’autre aussi, des fois.', 'À la retraite, on vise mieux. On a que ça à viser.'], bien: ['Celle-là, elle est pour mon médecin.'], mal: ['Le mur a bougé.', 'C’est la lumière. Ou c’est moi. C’est la lumière.'], gagne: 'Tu reviendras. Ils reviennent tous.', perd: 'Bravo. Ne le dis à personne, je le dirai non plus.' },
+  bar_velours: { nom: 'Côme Aiguille', court: 'Côme', avatar: 'business-male-02 business-male-06', mise: 60, main: 0.019, vise: ['t20', 't20', 't19'], dit: ['Je ne joue jamais pour l’argent. Je joue contre.', 'Silence, s’il vous plaît. Même intérieur.'], bien: ['Voilà.'], mal: ['Intéressant.'], gagne: 'Merci pour le verre. Et pour l’argent.', perd: 'Vous avez triché en étant meilleur. C’est vulgaire.' },
+  bar_franc_jeu: { nom: 'Rachid Compas', court: 'Rachid', avatar: 'male-adult-05 male-adult-12', mise: 35, main: 0.024, vise: ['t19', 't20', 't18'], dit: ['Géomètre, vingt-deux ans. Je vois des angles partout, même chez les gens.', 'La cible est droite. C’est le bar qui penche.'], bien: ['Quarante-cinq degrés. Merci Pythagore.'], mal: ['Erreur de relevé.'], gagne: 'C’était mathématique. Désolé.', perd: 'Il faut que je refasse mes calculs. Tous.' },
+};
+export const BRAS = {
+  bar_navettes: { nom: 'Nono la Presse', court: 'Nono', avatar: 'male-adult-06 male-adult-12', mise: 20, force: 0.92, dit: ['J’ai tenu une imprimerie avec ce bras-là. L’autre, c’est pour le café.'], gagne: 'Tout en papier, les jeunes.', perd: 'Attends. J’étais du mauvais côté du bras.' },
+  bar_velours: { nom: 'Marie-Jo Cric', court: 'Marie-Jo', avatar: 'female-adult-09 female-adult-13', mise: 50, force: 1.03, dit: ['Garagiste. Je change une roue sans poser la voiture.'], gagne: 'Serre pas les dents, ça sert à rien. Serre la main.', perd: 'Tu fais quoi samedi ? J’ai un moteur à descendre.' },
+  bar_franc_jeu: { nom: 'Le Silencieux', court: 'Le Silencieux', avatar: 'male-adult-10 male-adult-07', mise: 90, force: 1.10, dit: ['…'], gagne: 'Bien essayé.', perd: '… Respect.' },
+};
