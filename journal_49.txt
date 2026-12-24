@@ -1,0 +1,19 @@
+(-3, 4) 56 façades à commerces, 86 panoramas utiles, 86 à recaler
+86 / 86 37 s
+86 panoramas, 0 du relevé de la Métropole ; 9 recalés à moins de 11 cm ; 69 douteux ; {'pas assez de murs connus autour': 8} 37 s
+  poses 37 s
+  liaisons : 0 paires, 0 points ; 0 panoramas repris d’après leurs voisins 4 s
+  accord 41 s
+40 / 56 façades, 0 photographiées 0 s
+56 / 56 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-3, 4) 0 façades photographiées, 0.0 Mo, 42 s ; photos gardées 35M
+(-4, 4) 9 façades à commerces, 13 panoramas utiles, 13 à recaler
+13 / 13 16 s
+13 panoramas, 0 du relevé de la Métropole ; 2 recalés à moins de 11 cm ; 11 douteux ; {} 16 s
+  poses 16 s
+  liaisons : 0 paires, 0 points ; 0 panoramas repris d’après leurs voisins 1 s
+  accord 17 s
+9 / 9 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-4, 4) 0 façades photographiées, 0.0 Mo, 18 s ; photos gardées 40M
