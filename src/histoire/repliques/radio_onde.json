@@ -1,0 +1,15 @@
+[
+{"cle":"radio_onde_01_anselme","qui":"anselme","texte":"Onde Fourvière.","jeu":"","contexte":"Une cloche, loin. Rien. Une autre.","bloc":"jingle","genre":"variantes"},
+{"cle":"radio_onde_02_anselme","qui":"anselme","texte":"Onde Fourvière. … Oui.","jeu":"","contexte":"Une cloche, loin. Rien. Une autre.","bloc":"jingle","genre":"variantes"},
+{"cle":"radio_onde_03_anselme","qui":"anselme","texte":"Vous écoutez Onde Fourvière. Nous n’avons rien à vous vendre.","jeu":"","contexte":"Il parle très peu, et très lentement.","bloc":"veille","genre":"variantes"},
+{"cle":"radio_onde_04_anselme","qui":"anselme","texte":"La ville, en bas, a encore quelques fenêtres allumées. J’en compte neuf. Huit.","jeu":"","contexte":"Il parle très peu, et très lentement.","bloc":"veille","genre":"variantes"},
+{"cle":"radio_onde_05_anselme","qui":"anselme","texte":"Respirez, si ce n’est pas déjà fait.","jeu":"","contexte":"Il parle très peu, et très lentement.","bloc":"veille","genre":"variantes"},
+{"cle":"radio_onde_06_anselme","qui":"anselme","texte":"Ce morceau dure trente et une minutes. Ne faites rien d’autre.","jeu":"","contexte":"Il parle très peu, et très lentement.","bloc":"veille","genre":"variantes"},
+{"cle":"radio_onde_07_anselme","qui":"anselme","texte":"Il y a deux fleuves. L’un des deux vous attend.","jeu":"","contexte":"Il parle très peu, et très lentement.","bloc":"veille","genre":"variantes"},
+{"cle":"radio_onde_08_anselme","qui":"anselme","texte":"Nous allons à présent diffuser du silence. Il a été enregistré à l’île Barbe.","jeu":"","contexte":"Il parle très peu, et très lentement.","bloc":"veille","genre":"variantes"},
+{"cle":"radio_onde_09_anselme","qui":"anselme","texte":"C’était du silence. Merci.","jeu":"","contexte":"Il parle très peu, et très lentement.","bloc":"veille","genre":"variantes"},
+{"cle":"radio_onde_10_anselme","qui":"anselme","texte":"La brume est montée jusqu’à la terrasse. Je vous la laisse.","jeu":"","contexte":"Il parle très peu, et très lentement.","bloc":"veille","genre":"variantes"},
+{"cle":"radio_onde_11_anselme","qui":"anselme","texte":"On m’a demandé l’heure. Il est encore tôt, ou déjà tard. Les deux se ressemblent beaucoup.","jeu":"","contexte":"Il parle très peu, et très lentement.","bloc":"veille","genre":"variantes"},
+{"cle":"radio_onde_12_anselme","qui":"anselme","texte":"À vingt-deux heures quarante-cinq, ils éteignent la moitié des réverbères. Je trouve qu’on voit mieux.","jeu":"","contexte":"Il parle très peu, et très lentement.","bloc":"veille","genre":"variantes"},
+{"cle":"radio_onde_13_anselme","qui":"anselme","texte":"Vous écoutez… … … Pardon. J’étais avec vous. J’étais très avec vous.","jeu":"","contexte":"Un silence trop long. Puis un froissement.","bloc":"sommeil"}
+]

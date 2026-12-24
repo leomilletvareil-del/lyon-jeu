@@ -1,0 +1,20 @@
+[
+{"cle":"c1_01_paulo","qui":"paulo","texte":"J’ai un client qui cherche une… Ah, comment ça s’appelle. Elle a des roues, déjà.","jeu":"","contexte":"Au téléphone, une clé à molette dans la bouche.","bloc":"commande","genre":"variantes"},
+{"cle":"c1_02_paulo","qui":"paulo","texte":"Tu vois la petite, là, avec le… Non, pas celle-là. L’autre. Bon, je t’envoie la photo.","jeu":"","contexte":"Au téléphone, une clé à molette dans la bouche.","bloc":"commande","genre":"variantes"},
+{"cle":"c1_03_paulo","qui":"paulo","texte":"C’est pour un monsieur très… Enfin, il paye. Et y veut pas une rayure. Pas UNE. Une, à la rigueur.","jeu":"","contexte":"Au téléphone, une clé à molette dans la bouche.","bloc":"commande","genre":"variantes"},
+{"cle":"c1_04_paulo","qui":"paulo","texte":"Celle-là, j’en ai rêvé. J’étais dedans, et puis… Bref. Elle est garée.","jeu":"","contexte":"Au téléphone, une clé à molette dans la bouche.","bloc":"commande","genre":"variantes"},
+{"cle":"c1_05_paulo","qui":"paulo","texte":"La police m’en demande une. Oui. Non, je sais. Mais y payent bien.","jeu":"","contexte":"Au téléphone, une clé à molette dans la bouche.","bloc":"commande","genre":"variantes"},
+{"cle":"c1_06_paulo","qui":"paulo","texte":"Tu me la ramènes comme si t’étais… Voilà. Comme si t’étais quelqu’un d’autre.","jeu":"","contexte":"Au téléphone, une clé à molette dans la bouche.","bloc":"commande","genre":"variantes"},
+{"cle":"c1_07_zef","qui":"zef","texte":"Oh. Bonjour, toi.","jeu":"","contexte":"La voiture est là.","bloc":"trouvee","genre":"variantes"},
+{"cle":"c1_08_zef","qui":"zef","texte":"C’est elle. Elle dort.","jeu":"","contexte":"La voiture est là.","bloc":"trouvee","genre":"variantes"},
+{"cle":"c1_09_fine","qui":"fine","texte":"Elle correspond. Il manque un enjoliveur, mais elle correspond.","jeu":"","contexte":"La voiture est là.","bloc":"trouvee","genre":"variantes"},
+{"cle":"c1_10_paulo","qui":"paulo","texte":"Oh, elle est… Oh. Oh la la. Non mais regarde-moi ce…","jeu":"","contexte":"Il en fait le tour. Il a les larmes aux yeux.","bloc":"livree_neuve","genre":"variantes"},
+{"cle":"c1_11_paulo","qui":"paulo","texte":"Pas une rayure. T’es malade ? Tu te sens bien ?","jeu":"","contexte":"Il en fait le tour. Il a les larmes aux yeux.","bloc":"livree_neuve","genre":"variantes"},
+{"cle":"c1_12_paulo","qui":"paulo","texte":"C’était déjà… ? Non. Bon. Ça se voit pas trop. De loin. La nuit.","jeu":"","contexte":"Il passe le doigt sur une bosse.","bloc":"livree_bosse","genre":"variantes"},
+{"cle":"c1_13_paulo","qui":"paulo","texte":"Elle a vécu. Le client voulait du vécu. Enfin, je vais lui dire que…","jeu":"","contexte":"Il passe le doigt sur une bosse.","bloc":"livree_bosse","genre":"variantes"},
+{"cle":"c1_14_paulo","qui":"paulo","texte":"Ah ouais. Ah ouais, d’accord.","jeu":"","contexte":"Il ouvre la portière. Elle lui reste dans la main.","bloc":"livree_epave","genre":"variantes"},
+{"cle":"c1_15_paulo","qui":"paulo","texte":"Je peux en faire une… Attends. Un barbecue, peut-être.","jeu":"","contexte":"Il ouvre la portière. Elle lui reste dans la main.","bloc":"livree_epave","genre":"variantes"},
+{"cle":"c1_16_paulo","qui":"paulo","texte":"Six. T’en as ramené six. Moi, à ton âge, j’en avais déjà… Bon, moi c’était neuf. Mais elles étaient à moi.","jeu":"","contexte":"Six voitures livrées.","bloc":"serie"},
+{"cle":"c1_17_paulo","qui":"paulo","texte":"C’est pas grave. Enfin, si. Mais c’est pas… Voilà.","jeu":"","contexte":"La voiture n’existe plus.","bloc":"echec_perdue","genre":"variantes"},
+{"cle":"c1_18_basile","qui":"basile","texte":"Un véhicule a changé de rue. Le propriétaire dort encore.","jeu":"","contexte":"Procès-verbal, B. Mermet.","bloc":"bilan","genre":"variantes"}
+]
