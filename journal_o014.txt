@@ -1,0 +1,56 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 08:05:39 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o014", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+937 répliques restent, ce lot en prend 31
+906 répliques restent, ce lot en prend 25
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 08:07:02.347719030 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 80
+h23_62_leon BON 3.877 {'prises': 9, 'duree': np.float64(1.81), 'per': 0.0, 'mos': 3.99, 'sim': 0.576, 'f0': 106.1, 's': 300.6} 
+h24_66_marinier BON 4.321 {'prises': 3, 'duree': np.float64(2.47), 'per': 0.0, 'mos': 4.58, 'sim': 0.677, 'f0': 98.2, 's': 68.8} 
+h24_50_zef BON 3.807 {'prises': 9, 'duree': np.float64(0.52), 'per': 0.0, 'mos': 4.01, 'sim': 0.553, 'f0': 133.8, 's': 111.9} 
+h24_51_marinier BON 4.196 {'prises': 3, 'duree': np.float64(2.08), 'per': 0.0, 'mos': 3.82, 'sim': 0.725, 'f0': 145.0, 's': 49.3} 
+h26_26_lucien BON 4.136 {'prises': 9, 'duree': np.float64(3.87), 'per': 0.0, 'mos': 4.1, 'sim': 0.737, 'f0': 78.8, 's': 317.9} 
+h00_60_gaston BON 4.378 {'prises': 3, 'duree': np.float64(3.92), 'per': 0.0, 'mos': 4.29, 'sim': 0.69, 'f0': 110.9, 's': 125.4} 
+h34_16_jo BON 4.295 {'prises': 3, 'duree': np.float64(3.71), 'per': 0.0, 'mos': 4.3, 'sim': 0.743, 'f0': 171.5, 's': 101.5} 
+h24_25_zef BON 4.191 {'prises': 3, 'duree': np.float64(1.93), 'per': 0.0, 'mos': 4.19, 'sim': 0.63, 'f0': 153.1, 's': 56.7} 
+h24_85_isere BON 4.263 {'prises': 3, 'duree': np.float64(3.85), 'per': 0.0, 'mos': 4.29, 'sim': 0.638, 'f0': 189.9, 's': 87.2} 
+h24_53_mariniere BON 3.828 {'prises': 9, 'duree': np.float64(3.59), 'per': 0.065, 'mos': 4.12, 'sim': 0.717, 'f0': 180.6, 's': 274.7} Les verts, c'est dans la bleue. Doucement, il y a ceux de sa mère.
+h26_67_fine BON 4.257 {'prises': 6, 'duree': np.float64(1.92), 'per': 0.0, 'mos': 4.24, 'sim': 0.823, 'f0': 194.4, 's': 94.9} 
+h34_17_mado BON 4.18 {'prises': 3, 'duree': np.float64(5.08), 'per': 0.019, 'mos': 4.52, 'sim': 0.683, 'f0': 162.1, 's': 135.0} 
+h00_91_lucien BON 4.182 {'prises': 6, 'duree': np.float64(1.04), 'per': 0.0, 'mos': 4.31, 'sim': 0.728, 'f0': 87.5, 's': 111.1} 
+h00_99_lucien BON 4.429 {'prises': 9, 'duree': np.float64(2.9), 'per': 0.0, 'mos': 4.27, 'sim': 0.809, 'f0': 85.1, 's': 251.6} 
+h24_43_fine BON 4.185 {'prises': 9, 'duree': np.float64(1.96), 'per': 0.0, 'mos': 4.31, 'sim': 0.788, 'f0': 186.8, 's': 219.3} 
+h26_56_fine BON 4.274 {'prises': 6, 'duree': np.float64(0.83), 'per': 0.0, 'mos': 4.12, 'sim': 0.79, 'f0': 181.1, 's': 113.4} 
+h34_47_lucien BON 4.283 {'prises': 9, 'duree': np.float64(3.99), 'per': 0.023, 'mos': 4.12, 'sim': 0.856, 'f0': 94.8, 's': 290.3} 
+temps écoulé
+temps moteur {'langue': 771, 'dit': 1516, 'vae': 119} audio 48 s
+fini en 2793 s
+Thu Dec 24 08:52:40 UTC 2026
