@@ -8,7 +8,7 @@ import { MOTIFS } from './ferronnerie.js';
 export const GRANDE = 60;
 const PARS_V = /* glsl */`
 attribute vec2 aUv; attribute vec2 aPh; attribute vec4 aMat; attribute vec4 aTe; attribute vec2 aBat;
-uniform sampler2D uEtat; uniform sampler2D uFiche;
+uniform sampler2D uEtat; uniform sampler2D uFiche; uniform highp sampler2D uPages;
 varying vec2 vUvm; flat varying vec4 vMur; flat varying vec4 vVrai; varying vec2 vPh; flat varying vec4 vMat; varying float vOcc; varying vec4 vTe; flat varying vec4 vBat; flat varying vec2 vFon; varying vec3 vMonde;
 `;
 // uEtat : r = f1, g = f2 ; le palier 1 occupe la trame [0, f1[, le palier 2 [f1, f2[, le lointain [f2, 1]. vBat : x = palier, z = hasard, w = immeuble
@@ -62,8 +62,8 @@ float croiseeP(vec2 p, vec2 wh, float code, out vec2 carreau) {
 }
 float fer(vec2 p, float motif, float H) { int k = int(motif + .5); if (k == 0 || p.y > H) return 0.; if (k == 7) { vec2 f = fwidth(p); return max(bande(p.y, H - .014, H + .014, f.y), bande(p.y, H * .5 - .014, H * .5 + .014, f.y)); } return texture(uGrille, vec3(p.x / uGl[k], 1. - p.y / H, motif)).g; }
 `;
-export function fabrique(ctx, { etat, etatS, fiche }, atlas, detail, opt) {
-  const u = { uEtat: { value: etat }, uSect: { value: etatS }, uFiche: { value: fiche }, uPho: { value: atlas }, uDet: { value: detail.tex }, uCou: { value: detail.cou }, uChr: { value: detail.chr }, uGrille: { value: grilles(detail.motifs) }, uGl: { value: MOTIFS.map((m) => (m ? m.w : 1)) }, uNuit: { value: 0 }, uPart: { value: .5 }, uTrame: { value: 0 }, uT: { value: 0 }, uMouille: { value: 0 }, uBiais: { value: opt.biais || 0 }, uRue: { value: new THREE.Vector4(13, 17, 0, 1) }, uSoleil: { value: new THREE.Vector3(0, 1, 0) }, uSolC: { value: new THREE.Color(0, 0, 0) } };
+export function fabrique(ctx, { etat, etatS, fiche, pages = null }, atlas, detail, opt) {
+  const u = { uEtat: { value: etat }, uSect: { value: etatS }, uFiche: { value: fiche }, uPages: { value: pages }, uPho: { value: atlas }, uDet: { value: detail.tex }, uCou: { value: detail.cou }, uChr: { value: detail.chr }, uGrille: { value: grilles(detail.motifs) }, uGl: { value: MOTIFS.map((m) => (m ? m.w : 1)) }, uNuit: { value: 0 }, uPart: { value: .5 }, uTrame: { value: 0 }, uT: { value: 0 }, uMouille: { value: 0 }, uBiais: { value: opt.biais || 0 }, uRue: { value: new THREE.Vector4(13, 17, 0, 1) }, uSoleil: { value: new THREE.Vector3(0, 1, 0) }, uSolC: { value: new THREE.Color(0, 0, 0) } };
   const vert = (s, tire, extra = '') => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + BAT_V).replace('#include <project_vertex>', '#include <project_vertex>\nvMonde = (modelMatrix * vec4(transformed, 1.)).xyz;' + tire + extra + CACHE_V); };
   // ----- MUR
   const mur = new THREE.MeshStandardMaterial({ name: 'facades_mur', roughness: 1, metalness: 0 });
@@ -71,13 +71,18 @@ export function fabrique(ctx, { etat, etatS, fiche }, atlas, detail, opt) {
   mur.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     // les fenêtres du lointain sont tirées un peu vers l'œil : jamais de scintillement avec le mur
-    vert(s, `\n{ int dr = int(aMat.z + .5); if ((dr & ${DR.FENETRE}) != 0) { mvPosition.xyz *= .9965; gl_Position = projectionMatrix * mvPosition; } }\n`);
+    vert(s, `\n{ int dr = int(aMat.z + .5); if ((dr & ${DR.FENETRE}) != 0) { mvPosition.xyz *= .9965; gl_Position = projectionMatrix * mvPosition; } else if ((dr & ${DR.GRILLE | DR.RIDEAU}) == 0 && aMat.y < 254.5) { vec4 pg = texelFetch(uPages, ivec2(int(aMat.y + .5), 0), 0); vPh = aPh * pg.z + pg.xy; vMat.y = pg.w; } }\n`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + COMMUN_F + /* glsl */`
 uniform sampler2DArray uPho; uniform sampler2DArray uDet; uniform vec4 uCou[NC]; uniform vec3 uChr[NC]; uniform float uMouille; uniform float uBiais; uniform vec3 uSoleil;
 float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 gNor = vec3(0., 0., 1.); float gBosse = 0.; vec3 gEmi = vec3(0.); vec2 gGri = vec2(0.);
 `).replace('#include <map_fragment>', /* glsl */`#include <map_fragment>
   fondu(); int dr = int(vMat.z + .5); gOcc = vOcc;
   if ((dr & ${DR.FENETRE}) != 0) {                                            // fenêtre lointaine
+    vec2 hx = max(-vUvm, vUvm - vPh * 16.); float he = max(hx.x, hx.y);
+    if (he > 0.) {                                                             // autour de l'ouverture : encadrement de pierre, appui saillant et son ombre
+      vec3 pi = mix(murale(vMur.rgb), vec3(.50, .47, .40), .20); float fe = max(fwidth(he), .004); pi *= vUvm.y < 0. ? mix(.52, 1.12, smoothstep(-.075 - fe, -.045 + fe, vUvm.y)) : mix(1.06, .74, smoothstep(.125 - fe, .15 + fe, he));
+      diffuseColor.rgb = pi; gRug = .9; gSpec = .035; gOcc *= vUvm.y < 0. ? 1. : .97;
+    } else {
     // le tableau est creusé par le calcul : on suit le regard jusqu'à la vitre, en retrait ; sinon c'est la joue du mur que l'on voit
     vec2 wh = vPh * 16., p0 = vUvm, f = max(fwidth(p0), vec2(1e-4)), ca; vec3 Nf = normalize(cross(dFdx(vMonde), dFdy(vMonde))); Nf *= sign(dot(Nf, cameraPosition - vMonde)); vec3 Tf = normalize(vec3(Nf.z, 0., -Nf.x)), rd = normalize(vMonde - cameraPosition);
     float prof = vMur.a, rz = max(-dot(rd, Nf), .07); vec2 vu = vec2(dot(rd, Tf), rd.y) / rz, dv = vu * prof, p = p0 + dv; vec2 a0 = smoothstep(-f, f, p) * smoothstep(-f, f, wh - p); float dans = a0.x * a0.y;
@@ -93,7 +98,7 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
     float lam = mix(.72 + .28 * sin(pv.y * 6.2832 / .055), .72, smoothstep(.01, .03, f.y)); vec3 cv = vec3(.42, .40, .35) * (.6 + .8 * hach1(vBat.w * 1.7)); C = mix(C, cv * lam, ferme); gDir = mix(gDir, q3.x * q3.y, ferme); gOcc = mix(gOcc, vOcc * .86, ferme); verre *= 1. - ferme;
     if (ga > 0) { float g = fer(p0, float(ga), .62) * .9; C = mix(C, vec3(.018), g); gDir = mix(gDir, 1., g); verre *= 1. - g; }
     diffuseColor.rgb = C; gRug = mix(.75, .07, verre); gSpec = mix(.035, .055, verre); gTilt = verre;
-    float al2; vec3 la = lampeDe(lg.x, lg.y, al2); gEmi = la * al2 * verre * uNuit * mix(.42, .62, voile) * (.55 + .45 * smoothstep(0., wh.y, p.y));
+    float al2; vec3 la = lampeDe(lg.x, lg.y, al2); gEmi = la * al2 * verre * uNuit * mix(.42, .62, voile) * (.55 + .45 * smoothstep(0., wh.y, p.y)); }
   } else if ((dr & ${DR.LUMIERE}) != 0) {                                     // ampoules des guirlandes
     diffuseColor.rgb = vTe.rgb * .5; gRug = .3; float cl = .8 + .2 * sin(uT * 1.7 + vMonde.x * 3.); gEmi = vTe.rgb * 7. * cl * smoothstep(.05, .5, uNuit);
   } else if ((dr & ${DR.RIDEAU}) != 0) {                                      // mur-rideau : vitrages, allèges, meneaux ; bureaux allumés le soir
@@ -119,7 +124,7 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
     diffuseColor.rgb = vTe.rgb * (.75 + .5 * smoothstep(.5, .75, g.r)); gRug = .5; gGri = (vec2(texture(uGrille, gq + vec3(.006, 0., 0.)).r, texture(uGrille, gq + vec3(0., .006, 0.)).r) - g.r) * (1. - net); }
   } else if ((dr & ${DR.COULURE}) != 0) {                                      // traînée de pluie : le mur, plus sombre, effiloché vers le bas et sur les bords
     vec2 lo = vPh; float n = texture(uDet, vec3(vUvm.x * .83 + vBat.w * .013, vUvm.y * .045, 1.)).r, n2 = texture(uDet, vec3(vUvm.x * 3.1, vUvm.y * .12 + .3, 0.)).r;
-    float a = pow(lo.y, 1.5) * smoothstep(0., .32, lo.x) * smoothstep(1., .68, lo.x) * smoothstep(.36, .72, n * .72 + n2 * .28); if (fract(trame() + .37) > a * .86) discard;
+    float a = pow(lo.y, 1.5) * smoothstep(0., .32, lo.x) * smoothstep(1., .68, lo.x) * smoothstep(.36, .72, n * .72 + n2 * .28); if (fract(trame() + .37) > a * .58) discard;
     diffuseColor.rgb = murale(vTe.rgb) * vec3(.64, .63, .60); gRug = .96;
   } else {
     int co = int(vMat.x + .5); bool fresque = co == 18; if (fresque) co = 0; vec4 cc = uCou[co]; vec2 q = vUvm * cc.x; vec4 d = texture(uDet, vec3(q.x, -q.y, float(co)));
@@ -129,11 +134,9 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
       if ((dr & ${DR.FLOU}) != 0) { vec3 q3 = vec3(vPh, vMat.y); ph = base * clamp(texture(uPho, q3, 1.).rgb / max(textureLod(uPho, q3, 5.).rgb, vec3(.01)), .72, 1.22); }   // photo brute : on n'en garde que les nuances
       else {
         ph = texture(uPho, vec3(vPh, vMat.y), uBiais).rgb;
-      #ifndef SIMPLE
-        if (vBat.y > .5 && (dr & ${DR.TOIT}) == 0) { vec3 fl = textureLod(uPho, vec3(vPh, vMat.y), 3.6).rgb; const vec3 W0 = vec3(.25, .65, .10); ph *= clamp(pow((dot(ph, W0) + .01) / (dot(fl, W0) + .01), .55), .74, 1.22); }     // de près, on creuse les nuances que la photo contient déjà (moulures, joints, salissures)
-      #endif
-        if ((dr & ${DR.TOIT}) == 0 && !fresque) {                              // garde-fou : un trou noir ou brûlé de la photo revient vers la teinte de l'immeuble
-          vec3 W = vec3(.25, .65, .10); float g = dot(ph, W) / max(dot(vTe.rgb, W), .02), gc = pow(max(g, .001), .82), g2 = gc < .66 ? .66 - (.66 - gc) * .45 : gc > 1.25 ? 1.25 + (gc - 1.25) * .4 : gc; ph = mix(vTe.rgb * g2, ph * (g2 / max(g, .02)), smoothstep(.08, .55, g));
+        if ((dr & ${DR.TOIT}) == 0 && !fresque) {                              // un enduit lyonnais est presque uni : on garde de la photo la couleur et les vrais éléments (chaînes, bandeaux, encadrements, joints), pas ses grandes taches molles (ombres d'arbres et de voisins, salissures brûlées par le soleil)
+          const vec3 W0 = vec3(.25, .65, .10); float lt = max(dot(vTe.rgb, W0), .02), lp = dot(ph, W0) + .004, lf = dot(textureLod(uPho, vec3(vPh, vMat.y), 3.6).rgb, W0) + .004; bool pres1 = vBat.y > .5, uni = co < 2;
+          float g = clamp(pow(lp / lf, pres1 && uni ? .70 : 1.), pres1 && uni ? .74 : .45, 1.28) * clamp(pow(clamp(lf / lt, .1, 4.), pres1 ? (uni ? .16 : .40) : .40), .80, 1.12); ph = mix(vTe.rgb * g, ph * (g * lt / lp), smoothstep(.03, .25, lp / lt) * (uni ? .45 : .70));
         }
       }
       base = mix(base, ph, w);
@@ -148,16 +151,21 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
   #ifndef SIMPLE
     float pres = vBat.y > .5 ? 1. - smoothstep(1.2, 5., vViewPosition.z) : 0., mi = vBat.y > .5 ? 1. - smoothstep(4., 26., vViewPosition.z) : 0.; if (co < 2) fo *= mix(mix(.36, .66, mi), 1., pres);     // un enduit lyonnais est lisse dès qu'on recule de quelques pas
   #else
-    if (co < 2) fo *= .36;
+    if (co < 2) fo *= mix(.36, .85, vBat.y > .5 ? 1. - smoothstep(3., 16., vViewPosition.z) : 0.);
   #endif
     float l = d.r * d.r * 4.; vec3 k = pow(vec3(max(mix(1., l, min(fo * 1.1, 1.)), .02)), uChr[co]); vec2 fin = vec2(0.);
   #ifndef SIMPLE
     if (pres > .01) { float cf = co == 3 || co == 4 ? 2. : float(co); vec4 e = texture(uDet, vec3(q.x * 6.3 + .37, -q.y * 6.3 + .11, cf)); k *= mix(1., e.r * e.r * 4., pres * .75); fin = (e.gb * 2. - 1.) * pres * .8; }     // à bout de nez, le grain reste net
   #endif
-  #ifndef SIMPLE
+  #ifdef SIMPLE
+    if (vBat.y > .5 && (dr & ${DR.SALE}) != 0) {                              // téléphone : mêmes nuances en deux lectures au lieu de quatre
+      float t1 = texture(uDet, vec3(vUvm.yx * .061 + .37, 1.)).r * 2. - 1., t2 = texture(uDet, vec3(vUvm * vec2(.23, .027) + .61, 1.)).r * 2. - 1., abri = smoothstep(.98, .62, vOcc);
+      k *= 1. + t1 * mix(.12, .30, abri) + t2 * mix(.07, .45, abri); base = mix(base, base * vec3(.80, .77, .72), clamp((.92 - vOcc) * 1.1, 0., .4));
+    }
+  #else
     if (vBat.y > .5 && (dr & ${DR.SALE}) != 0) {                              // nuances de l'enduit ; coulures et poussière seulement sous les corniches, sous les appuis et au pied des murs
       vec4 g1 = texture(uDet, vec3(vUvm.yx * .061 + .37, 1.)), g2 = texture(uDet, vec3(vUvm * vec2(.21, .017), 0.), 2.); float t1 = g1.r * 2. - 1., t2 = g2.r * 2. - 1., t3 = texture(uDet, vec3(vUvm * .19 + .61, 1.)).r * 2. - 1.;
-      float abri = smoothstep(.98, .62, vOcc); k *= 1. + t1 * mix(.19, .38, abri) + t3 * .13 + t2 * mix(.09, .60, abri); base = mix(base, base * vec3(.80, .77, .72), clamp((.92 - vOcc) * 1.1, 0., .4));
+      float abri = smoothstep(.98, .62, vOcc); k *= 1. + t1 * mix(.10, .30, abri) + t3 * .07 + t2 * mix(.05, .50, abri); base = mix(base, base * vec3(.80, .77, .72), clamp((.92 - vOcc) * 1.1, 0., .4));
     }
     if ((dr & ${DR.TOIT}) != 0) { float t1 = texture(uDet, vec3(vUvm.yx * .043 + .21, 1.)).r * 2. - 1.; k *= 1. + t1 * .9; }
   #endif
@@ -186,7 +194,7 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
   vitre.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u); vert(s, '', 'vNm = normalize(mat3(modelMatrix) * normal);\n'); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nflat varying vec3 vNm;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + COMMUN_F + /* glsl */`
-flat varying vec3 vNm; uniform vec4 uRue; uniform vec3 uSoleil; uniform vec3 uSolC; float gMen = 0., gTrou = 0.; vec3 gEmi = vec3(0.); vec2 gInc = vec2(0.); vec3 gN0 = vec3(0., 0., 1.);
+flat varying vec3 vNm; uniform vec4 uRue; uniform vec3 uSoleil; uniform vec3 uSolC; float gMen = 0., gTrou = 0., gOmb = 1.; vec3 gEmi = vec3(0.); vec2 gInc = vec2(0.); vec3 gN0 = vec3(0., 0., 1.);
 // pièce vue à travers la vitre (boîte), p en mètres, r = direction dans le repère (droite, haut, dehors)
 vec3 piece(vec2 p, vec2 wh, vec3 r, float a, out float lum) {
   float g = .5 + 1.6 * hach1(a * 71.), dr = .5 + 1.6 * hach1(a * 37. + 2.), so = wh.y > 2.5 ? .05 : .55; vec3 mn = vec3(-g, -so, -(3.2 + 1.8 * hach1(a * 13.))), mx = vec3(wh.x + dr, wh.y + .30 + .3 * hach1(a * 19.), 0.), p3 = vec3(p, 0.);
@@ -228,7 +236,10 @@ vec3 piece(vec2 p, vec2 wh, vec3 r, float a, out float lum) {
     vec2 q = p - wh * .5; float a = atan(q.y, q.x) / 6.2832 + .5, e = min(min(p.x, wh.x - p.x), min(p.y, wh.y - p.y)), k = a * 26., n = hach(vec2(floor(k), lg.y)), m = hach(vec2(floor(k * 2.3), lg.y + 9.)); float bord = .025 + .17 * n * n * (1. - abs(fract(k) * 2. - 1.)) + .05 * m * (1. - abs(fract(k * 2.3) * 2. - 1.)); gTrou = smoothstep(0., .006, e - bord); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.55), (1. - gTrou) * smoothstep(-.012, -.002, e - bord) * .7);
   }
   // bords assombris par le tableau
-  float bo = smoothstep(0., .10, min(min(p.x, wh.x - p.x), wh.y - p.y)); diffuseColor.rgb *= .55 + .45 * bo;
+  float bo = smoothstep(0., .10, min(min(p.x, wh.x - p.x), wh.y - p.y)); diffuseColor.rgb *= .55 + .45 * bo; gOmb = 1.;
+#ifdef SIMPLE
+  if ((dr & ${DR.RDC}) == 0) gOmb = mix(.42, 1., smoothstep(0., .55, wh.y - p.y)) * mix(.62, 1., smoothstep(0., .16, min(p.x, wh.x - p.x)));   // téléphone : l'ombre du linteau et des tableaux est peinte
+#endif
   float fr = 0.; if (men > 0. || (dr & ${DR.PROCEDURAL}) != 0) { if (ga > 0) fr = fer(p, float(ga), .62); gMen = max(men, fr); diffuseColor.rgb = mix(diffuseColor.rgb, vTe.rgb * .9, men); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.02), fr); gEmi *= 1. - gMen; }
   // chaque carreau est un peu de travers : les reflets se cassent d'une vitre à l'autre
   if ((dr & ${DR.PERCE}) != 0 && gMen < .5) discard;                             // logement où l'on entre : la vitre est ouverte sur la vraie pièce
@@ -237,6 +248,7 @@ vec3 piece(vec2 p, vec2 wh, vec3 r, float a, out float lum) {
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  if (gMen < .5) { vec3 tv = normalize((viewMatrix * vec4(T0, 0.)).xyz), bv = normalize((viewMatrix * vec4(B0, 0.)).xyz); normal = normalize(normal + tv * gInc.x + bv * gInc.y); }')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += gEmi;')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n  material.specularColorBlended = mix(vec3(.07), vec3(.04), gMen) * (1. - gTrou); material.specularColor = material.specularColorBlended;')
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n  reflectedLight.indirectDiffuse *= gOmb; reflectedLight.directDiffuse *= gOmb; reflectedLight.indirectSpecular *= .35 + .65 * gOmb; reflectedLight.directSpecular *= gOmb;')
       .replace('#include <lights_fragment_end>', /* glsl */`
 #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
   if (gMen + gTrou < .5 && abs(gN0.y) < .5) {                                          // la façade d'en face se reflète : en bas des rues étroites on ne voit pas que du ciel
@@ -251,7 +263,7 @@ vec3 piece(vec2 p, vec2 wh, vec3 r, float a, out float lum) {
   };
   // ombres : le lointain s'efface là où le proche est monté, sauf dans la plus grande cascade où il suffit ; les grilles sont ajourées
   const fond = () => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }), ombre = fond(), ombreP = fond();
-  ombre.onBeforeCompile = (s) => { s.uniforms.uEtat = u.uEtat; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aBat; attribute vec4 aMat; uniform sampler2D uEtat;').replace('#include <project_vertex>', `#include <project_vertex>\n{ int ib = int(aBat.x + .5), dr = int(aMat.z + .5); vec4 et = texelFetch(uEtat, ivec2(ib & 127, ib >> 7), 0); float v = et.g; if (et.b < .5 || (v > .5 && ${opt.simple ? 'false' : `projectionMatrix[0][0] > ${(1 / GRANDE).toFixed(6)}`}) || (dr & ${DR.FENETRE}) != 0) gl_Position = vec4(0., 0., 2., -1.); }`); };
+  ombre.onBeforeCompile = (s) => { s.uniforms.uEtat = u.uEtat; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aBat; attribute vec4 aMat; uniform sampler2D uEtat;').replace('#include <project_vertex>', `#include <project_vertex>\n{ int ib = int(aBat.x + .5), dr = int(aMat.z + .5); vec4 et = texelFetch(uEtat, ivec2(ib & 127, ib >> 7), 0); float v = et.a; if (et.b < .5 || (v > .5 && ${opt.simple ? 'false' : `projectionMatrix[0][0] > ${(1 / GRANDE).toFixed(6)}`}) || (dr & ${DR.FENETRE}) != 0) gl_Position = vec4(0., 0., 2., -1.); }`); };
   ombreP.onBeforeCompile = (s) => { s.uniforms.uGrille = u.uGrille; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aUv; attribute vec4 aMat; varying vec2 vUvm; flat varying vec2 vMg;').replace('#include <project_vertex>', '#include <project_vertex>\nvUvm = aUv / 200.; vMg = aMat.yz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray; uniform sampler2DArray uGrille; varying vec2 vUvm; flat varying vec2 vMg;').replace('#include <map_fragment>', `if ((int(vMg.y + .5) & ${DR.GRILLE}) != 0 && texture(uGrille, vec3(vUvm.x, 1. - vUvm.y, vMg.x)).r < .5) discard;`); };
   mur.shadowSide = THREE.DoubleSide; const loin = lointaine(u);
   return { u, mur: ctx.mat.prepare(mur) || mur, vitre: ctx.mat.prepare(vitre) || vitre, ombre, ombreP, horizon: ctx.mat.prepare(loin) || loin };

@@ -61,7 +61,7 @@ def principal():
         if g.geom_type != 'LineString' or not Z.intersects(g): continue
         f = famille(p); 
         if f is None or p.get('area') == 'yes': continue
-        V.append((p, np.asarray(g.coords)[:, :2], f, p.get('tunnel') in ('yes', 'covered', 'avalanche_protector') and (g.length > 9 or f not in ('doux',))))
+        V.append((p, np.asarray(g.coords)[:, :2], f, (p.get('tunnel') in ('yes', 'covered', 'avalanche_protector') or p.get('covered') == 'yes' and f == 'route' and p['highway'] != 'service' and g.length > 25) and (g.length > 9 or f not in ('doux',))))
     cle = lambda q: (round(float(q[0]), 1), round(float(q[1]), 1)); libre = {}
     groupe = lambda f: 'rue' if f in ('route', 'doux') else 'metro' if f == 'metro' else 'rail'
     for p, q, f, t in V:
