@@ -1,0 +1,65 @@
+     4 s kit déballé 25 secteurs
+    21 s dalle 18425_51735 17.4 Mpoints 5 + 11 s
+    23 s dalle 18425_51730 22.9 Mpoints 7 + 11 s
+    23 s dalle 18425_51725 23.9 Mpoints 6 + 12 s
+    38 s dalle 18425_51745 19.4 Mpoints 11 + 5 s
+    40 s dalle 18425_51750 22.9 Mpoints 12 + 5 s
+    50 s dalle 18430_51730 22.7 Mpoints 6 + 5 s
+    54 s dalle 18430_51725 24.7 Mpoints 9 + 6 s
+    54 s dalle 18425_51740 14.6 Mpoints 29 + 4 s
+    63 s dalle 18430_51745 19.3 Mpoints 5 + 4 s
+    67 s dalle 18430_51740 23.4 Mpoints 7 + 6 s
+    69 s dalle 18430_51735 23.4 Mpoints 13 + 5 s
+    72 s dalle 18430_51750 18.5 Mpoints 6 + 3 s
+    79 s dalle 18435_51725 22.3 Mpoints 6 + 6 s
+    81 s dalle 18435_51730 23.3 Mpoints 6 + 7 s
+    83 s dalle 18435_51735 23.9 Mpoints 5 + 5 s
+    95 s dalle 18435_51740 24.6 Mpoints 11 + 4 s
+    99 s dalle 18435_51750 24.3 Mpoints 12 + 5 s
+   102 s dalle 18435_51745 24.3 Mpoints 17 + 4 s
+   109 s dalle 18440_51725 25.4 Mpoints 9 + 5 s
+   114 s dalle 18440_51735 26.2 Mpoints 7 + 5 s
+   127 s dalle 18440_51745 25.1 Mpoints 8 + 4 s
+   134 s dalle 18440_51730 27.9 Mpoints 28 + 7 s
+   136 s dalle 18440_51740 26.5 Mpoints 21 + 6 s
+   139 s dalle 18440_51750 24.1 Mpoints 8 + 4 s
+   150 s dalle 18445_51730 26.7 Mpoints 9 + 5 s
+   156 s dalle 18445_51735 25.4 Mpoints 12 + 4 s
+   163 s dalle 18445_51725 25.7 Mpoints 22 + 7 s
+   164 s dalle 18445_51740 25.9 Mpoints 8 + 6 s
+   171 s dalle 18445_51745 23.9 Mpoints 11 + 4 s
+   179 s dalle 18445_51750 23.5 Mpoints 10 + 6 s
+   182 s dalle 18450_51725 27.0 Mpoints 10 + 8 s
+   185 s dalle 18450_51730 27.2 Mpoints 9 + 5 s
+   193 s dalle 18450_51735 28.2 Mpoints 9 + 5 s
+   199 s dalle 18450_51740 26.9 Mpoints 12 + 5 s
+   207 s dalle 18450_51750 26.1 Mpoints 8 + 6 s
+   208 s dalle 18450_51745 26.6 Mpoints 17 + 6 s
+   208 s 36 dalles sur 36
+   210 s neufs (4, 3) 2 neufs (les plus hauts : [('Ordre des avocats', 27.5, 1318), ('', 8.1, 74)]), 3 à retirer 1 s
+   210 s neufs (3, 4) 2 neufs (les plus hauts : [('', 7.0, 39), ('', 4.3, 44)]), 1 à retirer 1 s
+   210 s neufs (3, 3) 4 neufs (les plus hauts : [('', 7.6, 217), ('', 5.9, 45), ('', 5.6, 41), ('Jérôme B. Fleuriste', 3.0, 47)]), 0 à retirer 2 s
+   210 s neufs (4, 4) 3 neufs (les plus hauts : [('', 19.8, 138), ('Parking Bonnefoi', 19.3, 1151), ('', 16.9, 254)]), 3 à retirer 2 s
+   211 s neufs (3, 5) 3 neufs (les plus hauts : [('', 15.3, 491), ('', 5.5, 50), ('', 4.2, 41)]), 1 à retirer 1 s
+   211 s neufs (5, 3) 4 neufs (les plus hauts : [("Cité Administrative d'État", 28.6, 2999), ('', 21.6, 725), ('', 18.3, 141), ('', 4.2, 196)]), 4 à retirer 1 s
+   212 s neufs (5, 4) 4 neufs (les plus hauts : [('', 16.9, 128), ('', 4.7, 98), ('', 3.6, 414), ('', 2.9, 38)]), 1 à retirer 1 s
+   212 s neufs (4, 5) 6 neufs (les plus hauts : [('', 20.0, 227), ('', 18.8, 387), ('', 17.5, 218), ('Résidence Atelier', 16.7, 422)]), 6 à retirer 2 s
+   213 s neufs (3, 6) 9 neufs (les plus hauts : [('', 26.6, 1299), ('Hôtel Meininger Centre Berthelot', 26.3, 708), ('', 25.9, 140), ('', 25.4, 791)]), 8 à retirer 1 s
+   213 s neufs (5, 5) 6 neufs (les plus hauts : [('', 18.5, 782), ('', 10.6, 270), ('', 5.2, 45), ('', 3.7, 33)]), 5 à retirer 1 s
+   213 s neufs (4, 6) 9 neufs (les plus hauts : [('', 26.9, 382), ('', 24.1, 336), ('', 24.1, 166), ('', 24.0, 138)]), 8 à retirer 1 s
+   213 s neufs (6, 3) 11 neufs (les plus hauts : [('Tour To-Lyon', 170.4, 1810), ('Tour Silex 2', 110.1, 3326), ('Hôtel Pullman', 34.9, 2002), ('', 34.4, 216)]), 13 à retirer 2 s
+   214 s neufs (6, 4) 4 neufs (les plus hauts : [('', 32.9, 518), ('Parking loueurs', 28.8, 2765), ('', 5.0, 972), ('', 4.0, 126)]), 6 à retirer 1 s
+   214 s neufs (3, 7) 5 neufs (les plus hauts : [('emlyon business school', 22.2, 11734), ('', 20.3, 450), ('', 20.2, 300), ('Collège Gisèle Halimi', 12.7, 4347)]), 4 à retirer 1 s
+   214 s neufs (5, 6) 13 neufs (les plus hauts : [('', 27.1, 392), ('', 24.1, 822), ('', 23.8, 535), ('', 20.0, 261)]), 6 à retirer 1 s
+   215 s neufs (6, 5) 6 neufs (les plus hauts : [('New Age', 35.9, 2081), ('New Age', 31.6, 628), ('', 6.6, 50), ('', 6.0, 418)]), 3 à retirer 1 s
+   215 s neufs (4, 7) 7 neufs (les plus hauts : [('', 25.6, 857), ('', 25.1, 819), ('siège social du Groupe LIP', 15.2, 1328), ('Gare de Jean-Macé', 11.2, 106)]), 4 à retirer 1 s
+   215 s neufs (7, 3) 3 neufs (les plus hauts : [('Le Constellation', 24.4, 744), ('', 21.7, 821), ('', 9.4, 59)]), 2 à retirer 1 s
+   216 s neufs (6, 6) 0 neufs (les plus hauts : []), 0 à retirer 1 s
+   216 s neufs (7, 4) 11 neufs (les plus hauts : [('Orange Lyon Lumière - Nord', 35.6, 2481), ('Orange Lyon Lumière - Sud', 32.9, 2207), ('', 18.1, 32), ('', 14.3, 36)]), 10 à retirer 1 s
+   216 s neufs (7, 5) 3 neufs (les plus hauts : [('', 11.3, 1170), ('', 4.0, 34), ('', 3.4, 197)]), 1 à retirer 1 s
+   217 s neufs (6, 7) 3 neufs (les plus hauts : [('', 28.3, 707), ('', 18.2, 401), ('', 2.8, 35)]), 0 à retirer 1 s
+   217 s neufs (5, 7) 21 neufs (les plus hauts : [('', 26.5, 65), ('', 25.4, 47), ('', 23.5, 151), ('', 23.2, 445)]), 19 à retirer 2 s
+   217 s neufs (7, 6) 5 neufs (les plus hauts : [('', 26.9, 884), ('', 18.2, 152), ('', 17.6, 518), ('', 6.2, 91)]), 1 à retirer 1 s
+   217 s neufs (7, 7) 18 neufs (les plus hauts : [('', 26.9, 1324), ('Lumière Monplaisir', 23.9, 244), ('Le Cosy', 23.7, 278), ('Basic-Fit', 18.9, 892)]), 12 à retirer 1 s
+   217 s neufs 25 sur 25
+   218 s fini

@@ -1,0 +1,74 @@
+     4 s kit déballé 24 secteurs
+    27 s dalle 18405_51710 28.6 Mpoints 7 + 14 s
+    28 s dalle 18405_51715 30.1 Mpoints 9 + 13 s
+    30 s dalle 18405_51720 31.6 Mpoints 16 + 9 s
+    47 s dalle 18410_51700 24.3 Mpoints 11 + 8 s
+    49 s dalle 18410_51705 25.4 Mpoints 11 + 8 s
+    51 s dalle 18405_51725 34.5 Mpoints 13 + 11 s
+    57 s dalle 18410_51715 18.0 Mpoints 5 + 3 s
+    63 s dalle 18410_51720 18.1 Mpoints 9 + 3 s
+    69 s dalle 18415_51700 11.7 Mpoints 3 + 2 s
+    77 s dalle 18415_51705 13.8 Mpoints 5 + 3 s
+    79 s dalle 18410_51725 19.4 Mpoints 18 + 4 s
+    83 s dalle 18410_51710 22.0 Mpoints 32 + 4 s
+    87 s dalle 18415_51710 16.2 Mpoints 5 + 4 s
+    88 s dalle 18415_51715 17.5 Mpoints 5 + 4 s
+    90 s dalle 18415_51720 16.1 Mpoints 3 + 3 s
+   100 s dalle 18420_51705 24.1 Mpoints 6 + 4 s
+   105 s dalle 18420_51700 20.5 Mpoints 13 + 3 s
+   113 s dalle 18415_51725 19.7 Mpoints 21 + 5 s
+   117 s dalle 18420_51710 25.1 Mpoints 10 + 7 s
+   117 s dalle 18420_51715 23.8 Mpoints 6 + 6 s
+   128 s dalle 18425_51700 17.3 Mpoints 7 + 4 s
+   130 s dalle 18420_51725 20.6 Mpoints 9 + 5 s
+   142 s dalle 18425_51705 22.2 Mpoints 9 + 5 s
+   143 s dalle 18425_51710 24.4 Mpoints 7 + 6 s
+   154 s dalle 18425_51720 23.4 Mpoints 7 + 4 s
+   170 s dalle 18420_51720 25.6 Mpoints 52 + 6 s
+   173 s dalle 18425_51715 24.3 Mpoints 26 + 6 s
+   175 s dalle 18425_51725 23.9 Mpoints 15 + 6 s
+   185 s dalle 18425_51785 31.7 Mpoints 10 + 6 s
+   190 s dalle 18425_51790 21.8 Mpoints 12 + 4 s
+   204 s dalle 18425_51805 27.6 Mpoints 8 + 6 s
+   207 s dalle 18425_51800 25.1 Mpoints 16 + 5 s
+   223 s dalle 18430_51780 27.8 Mpoints 11 + 5 s
+   228 s dalle 18425_51795 28.6 Mpoints 48 + 5 s
+   253 s dalle 18430_51785 30.0 Mpoints 24 + 5 s
+   274 s dalle 18430_51790 32.2 Mpoints 37 + 9 s
+   274 s dalle 18430_51775 29.6 Mpoints 62 + 8 s
+   288 s dalle 18430_51805 18.9 Mpoints 9 + 5 s
+   289 s dalle 18430_51800 21.5 Mpoints 9 + 6 s
+   303 s dalle 18435_51775 18.9 Mpoints 12 + 3 s
+   318 s dalle 18430_51795 24.3 Mpoints 58 + 7 s
+   318 s dalle 18440_51775 24.1 Mpoints 9 + 6 s
+   343 s dalle 18435_51780 33.0 Mpoints 48 + 6 s
+   357 s dalle 18445_51780 24.3 Mpoints 10 + 4 s
+   364 s dalle 18445_51775 22.9 Mpoints 42 + 5 s
+   367 s dalle 18440_51780 26.8 Mpoints 44 + 5 s
+   367 s 46 dalles sur 46
+   369 s neufs (1, 8) 11 neufs (les plus hauts : [('« Lumen, la Cité Lumière »', 34.4, 854), ('Work #1', 34.0, 900), ('', 27.1, 803), ('', 26.7, 466)]), 2 à retirer 2 s
+   370 s neufs (2, 8) 10 neufs (les plus hauts : [('Epure', 32.3, 1261), ('', 27.1, 1754), ('', 27.0, 401), ('', 26.7, 598)]), 6 à retirer 2 s
+   370 s neufs (-1, 8) 17 neufs (les plus hauts : [('', 16.6, 706), ('', 16.0, 310), ('', 15.6, 300), ('', 13.2, 601)]), 0 à retirer 2 s
+   370 s neufs (0, 8) 20 neufs (les plus hauts : [('Tour Ycone', 61.0, 800), ('', 53.4, 314), ('', 33.4, 6544), ('Ydeal - Arabesk', 31.2, 872)]), 6 à retirer 2 s
+   371 s neufs (1, 9) 2 neufs (les plus hauts : [('', 26.6, 157), ('', 14.8, 38)]), 2 à retirer 1 s
+   371 s neufs (2, 9) 5 neufs (les plus hauts : [('', 21.9, 687), ('', 17.3, 541), ('', 17.2, 965), ('', 17.2, 508)]), 0 à retirer 1 s
+   371 s neufs (0, 9) 1 neufs (les plus hauts : [('', 5.0, 74)]), 3 à retirer 1 s
+   372 s neufs (1, 10) 5 neufs (les plus hauts : [('', 24.8, 1237), ('', 24.8, 4282), ('Centre international de Recherche sur le Cancer', 21.6, 3467), ('M8', 19.7, 833)]), 1 à retirer 1 s
+   372 s neufs (2, 10) 11 neufs (les plus hauts : [('', 31.8, 309), ('', 29.5, 1287), ('', 26.4, 669), ('', 25.6, 360)]), 2 à retirer 1 s
+   372 s neufs (0, 10) 8 neufs (les plus hauts : [('', 18.4, 539), ('Aquarium de Lyon', 17.6, 2088), ('', 9.9, 80), ('', 9.8, 454)]), 1 à retirer 1 s
+   373 s neufs (1, 11) 6 neufs (les plus hauts : [('', 24.9, 3752), ('', 22.2, 679), ('', 21.4, 735), ('', 21.3, 873)]), 4 à retirer 1 s
+   373 s neufs (-1, 9) 46 neufs (les plus hauts : [('', 29.9, 599), ('', 27.4, 871), ('', 26.9, 2019), ('', 24.5, 2106)]), 0 à retirer 3 s
+   374 s neufs (2, 12) 0 neufs (les plus hauts : []), 1 à retirer 1 s
+   374 s neufs (2, 11) 21 neufs (les plus hauts : [('Virage Sud', 25.0, 4122), ('Virage Nord', 24.6, 4130), ('Tribune Jean-Jaurès', 15.8, 3259), ('Tribune Jean-Bouin', 15.7, 3307)]), 1 à retirer 2 s
+   375 s neufs (1, 12) 0 neufs (les plus hauts : []), 1 à retirer 1 s
+   375 s neufs (0, 11) 39 neufs (les plus hauts : [('', 21.0, 1064), ('', 19.3, 246), ('', 18.4, 2176), ('', 18.2, 169)]), 0 à retirer 2 s
+   377 s neufs (-1, 10) 91 neufs (les plus hauts : [('', 34.8, 1667), ('', 34.6, 387), ('', 31.6, 391), ('', 31.3, 566)]), 0 à retirer 5 s
+   379 s neufs (0, 12) 94 neufs (les plus hauts : [('Hall 6', 27.2, 3631), ('Hall 1', 20.9, 10464), ('Hall 8', 17.9, 6324), ('Hall 5', 17.7, 5170)]), 0 à retirer 5 s
+   381 s neufs (6, -3) 56 neufs (les plus hauts : [('', 37.3, 1739), ('', 35.8, 325), ('', 35.8, 453), ('Hôtel ibis', 34.8, 1122)]), 0 à retirer 4 s
+   381 s neufs (4, -3) 123 neufs (les plus hauts : [('', 27.8, 425), ('', 27.0, 1003), ('', 25.2, 638), ('', 23.2, 526)]), 0 à retirer 7 s
+   382 s neufs (3, -6) 14 neufs (les plus hauts : [('', 16.0, 642), ('', 14.9, 146), ('', 13.8, 769), ('', 10.7, 860)]), 0 à retirer 2 s
+   382 s neufs (5, -3) 164 neufs (les plus hauts : [('', 35.2, 346), ('', 29.2, 643), ('', 26.2, 723), ('', 25.4, 98)]), 0 à retirer 7 s
+   383 s neufs (3, -5) 62 neufs (les plus hauts : [('', 23.7, 386), ('', 22.8, 368), ('', 22.3, 323), ('', 20.4, 1148)]), 0 à retirer 4 s
+   384 s neufs (3, -7) 58 neufs (les plus hauts : [('', 13.7, 315), ('', 13.0, 222), ('', 12.1, 276), ('', 12.0, 224)]), 0 à retirer 3 s
+   384 s neufs 24 sur 24
+   384 s fini

@@ -1,0 +1,61 @@
+     3 s kit déballé 22 secteurs
+    65 s dalle 18380_51770 28.2 Mpoints 53 + 7 s
+    69 s dalle 18380_51780 28.0 Mpoints 60 + 5 s
+    73 s dalle 18380_51775 27.5 Mpoints 65 + 4 s
+    92 s dalle 18385_51755 28.3 Mpoints 19 + 5 s
+    95 s dalle 18385_51760 30.7 Mpoints 16 + 5 s
+   141 s dalle 18385_51750 29.0 Mpoints 72 + 4 s
+   198 s dalle 18385_51770 28.4 Mpoints 99 + 4 s
+   211 s dalle 18385_51775 27.6 Mpoints 66 + 4 s
+   228 s dalle 18385_51780 30.9 Mpoints 25 + 4 s
+   244 s dalle 18385_51785 31.8 Mpoints 28 + 5 s
+   255 s dalle 18390_51750 31.3 Mpoints 20 + 7 s
+   256 s dalle 18385_51765 32.7 Mpoints 156 + 7 s
+   279 s dalle 18390_51760 28.2 Mpoints 20 + 4 s
+   291 s dalle 18390_51755 30.6 Mpoints 42 + 5 s
+   307 s dalle 18390_51765 29.4 Mpoints 47 + 4 s
+   331 s dalle 18390_51775 27.5 Mpoints 36 + 4 s
+   336 s dalle 18390_51770 29.4 Mpoints 52 + 4 s
+   367 s dalle 18390_51785 30.6 Mpoints 30 + 5 s
+   369 s dalle 18395_51750 28.6 Mpoints 28 + 5 s
+   388 s dalle 18395_51760 21.8 Mpoints 16 + 3 s
+   404 s dalle 18395_51765 23.2 Mpoints 10 + 6 s
+   404 s dalle 18395_51755 28.3 Mpoints 30 + 7 s
+   407 s dalle 18390_51780 28.5 Mpoints 93 + 6 s
+   476 s dalle 18395_51780 28.4 Mpoints 65 + 4 s
+   486 s dalle 18395_51770 28.1 Mpoints 78 + 4 s
+   505 s dalle 18395_51775 26.8 Mpoints 96 + 4 s
+   519 s dalle 18400_51750 37.7 Mpoints 27 + 6 s
+   535 s dalle 18400_51760 29.4 Mpoints 12 + 4 s
+   564 s dalle 18395_51785 37.8 Mpoints 82 + 7 s
+   566 s dalle 18400_51765 29.4 Mpoints 26 + 5 s
+   570 s dalle 18400_51755 32.0 Mpoints 60 + 5 s
+   626 s dalle 18400_51775 34.0 Mpoints 53 + 6 s
+   627 s dalle 18400_51770 28.8 Mpoints 58 + 5 s
+   637 s dalle 18400_51780 44.4 Mpoints 60 + 7 s
+   712 s dalle 18400_51785 44.9 Mpoints 79 + 7 s
+   712 s 35 dalles sur 35
+   713 s neufs (-4, 2) 2 neufs (les plus hauts : [('', 27.8, 1370), ('', 27.8, 504)]), 0 à retirer 1 s
+   713 s neufs (-3, 2) 4 neufs (les plus hauts : [('', 4.6, 42), ('', 4.4, 52), ('', 3.7, 84), ('', 3.6, 60)]), 1 à retirer 1 s
+   713 s neufs (-3, 0) 9 neufs (les plus hauts : [('', 20.8, 53), ('', 19.9, 69), ('', 15.8, 192), ('', 15.2, 165)]), 6 à retirer 1 s
+   713 s neufs (-3, 1) 9 neufs (les plus hauts : [('', 21.3, 1354), ('', 20.2, 530), ('', 16.9, 468), ('', 15.1, 658)]), 6 à retirer 1 s
+   714 s neufs (-3, -1) 4 neufs (les plus hauts : [('', 17.2, 711), ('', 12.6, 1684), ('', 9.2, 98), ('', 4.4, 83)]), 3 à retirer 1 s
+   714 s neufs (-3, -2) 0 neufs (les plus hauts : []), 1 à retirer 1 s
+   714 s neufs (-4, 1) 11 neufs (les plus hauts : [('', 29.8, 759), ('Espace Victor Hugo', 24.7, 1768), ('', 24.6, 347), ('', 21.5, 706)]), 2 à retirer 1 s
+   716 s neufs (-4, -1) 48 neufs (les plus hauts : [('', 25.6, 434), ('', 11.6, 101), ('', 11.1, 1685), ('', 10.8, 128)]), 0 à retirer 3 s
+   716 s neufs (-4, 0) 65 neufs (les plus hauts : [('', 27.1, 576), ('', 21.3, 920), ('', 21.0, 315), ("Val d'Écully", 19.7, 264)]), 3 à retirer 3 s
+   717 s neufs (-5, 1) 52 neufs (les plus hauts : [('', 29.6, 748), ('', 25.3, 565), ('', 25.1, 1064), ('', 19.3, 404)]), 0 à retirer 3 s
+   719 s neufs (-4, -2) 60 neufs (les plus hauts : [('', 22.6, 604), ('', 22.6, 760), ('', 21.1, 701), ('', 17.5, 351)]), 1 à retirer 3 s
+   720 s neufs (-5, 2) 145 neufs (les plus hauts : [('La Mésangerie', 24.7, 1315), ('Le Parc de Montribloud', 22.5, 675), ('Le Vallombreuse', 18.5, 661), ('', 17.2, 456)]), 1 à retirer 6 s
+   721 s neufs (-3, -3) 4 neufs (les plus hauts : [("Château d'eau de La Duchère", 40.8, 664), ('', 10.4, 257), ('', 8.6, 102), ('', 7.5, 82)]), 0 à retirer 1 s
+   721 s neufs (-5, -2) 91 neufs (les plus hauts : [('', 23.9, 574), ('', 15.7, 572), ('', 14.8, 82), ('', 12.5, 107)]), 0 à retirer 4 s
+   721 s neufs (-5, -1) 113 neufs (les plus hauts : [('', 34.2, 574), ('', 31.8, 589), ('', 27.4, 471), ('', 24.6, 486)]), 0 à retirer 5 s
+   723 s neufs (-6, -2) 99 neufs (les plus hauts : [('', 17.8, 1304), ('', 16.4, 1219), ('', 12.8, 266), ('', 12.1, 189)]), 0 à retirer 4 s
+   724 s neufs (-4, -3) 78 neufs (les plus hauts : [('', 30.3, 501), ('', 30.2, 506), ('', 21.7, 869), ('', 16.3, 336)]), 2 à retirer 4 s
+   725 s neufs (-3, -4) 74 neufs (les plus hauts : [('', 20.6, 153), ('', 16.5, 186), ('', 16.2, 257), ('', 15.4, 284)]), 0 à retirer 4 s
+   726 s neufs (-5, -3) 44 neufs (les plus hauts : [('', 43.4, 477), ('', 43.3, 481), ('', 40.8, 585), ('', 40.6, 602)]), 2 à retirer 3 s
+   727 s neufs (-6, -3) 53 neufs (les plus hauts : [('', 40.5, 489), ('', 24.6, 960), ('', 23.0, 738), ('', 22.7, 1439)]), 0 à retirer 2 s
+   729 s neufs (-4, -4) 225 neufs (les plus hauts : [('', 20.7, 598), ('', 18.7, 167), ('', 18.4, 523), ('', 18.3, 639)]), 0 à retirer 8 s
+   731 s neufs (-5, -4) 220 neufs (les plus hauts : [('', 40.7, 578), ('Église Saint-Louis-Roi', 23.4, 361), ('', 19.2, 871), ('', 18.2, 2370)]), 0 à retirer 7 s
+   731 s neufs 22 sur 22
+   731 s fini

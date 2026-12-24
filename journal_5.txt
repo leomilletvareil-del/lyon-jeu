@@ -1,0 +1,59 @@
+     3 s kit déballé 22 secteurs
+    24 s dalle 18450_51735 28.2 Mpoints 9 + 11 s
+    25 s dalle 18450_51730 27.2 Mpoints 11 + 9 s
+    25 s dalle 18450_51725 27.0 Mpoints 14 + 6 s
+    39 s dalle 18450_51745 26.6 Mpoints 10 + 4 s
+    44 s dalle 18450_51740 26.9 Mpoints 16 + 4 s
+    49 s dalle 18455_51725 25.1 Mpoints 7 + 3 s
+    60 s dalle 18455_51730 27.0 Mpoints 12 + 4 s
+    63 s dalle 18455_51735 25.7 Mpoints 10 + 4 s
+    74 s dalle 18455_51740 25.3 Mpoints 10 + 4 s
+    77 s dalle 18455_51745 25.8 Mpoints 10 + 4 s
+    86 s dalle 18450_51750 26.1 Mpoints 57 + 3 s
+    96 s dalle 18460_51725 24.7 Mpoints 16 + 4 s
+   102 s dalle 18460_51730 26.1 Mpoints 11 + 5 s
+   104 s dalle 18455_51750 26.5 Mpoints 25 + 5 s
+   110 s dalle 18460_51735 24.5 Mpoints 10 + 4 s
+   116 s dalle 18460_51740 26.2 Mpoints 11 + 4 s
+   124 s dalle 18460_51745 27.3 Mpoints 17 + 4 s
+   141 s dalle 18460_51750 25.2 Mpoints 28 + 4 s
+   162 s dalle 18465_51730 32.3 Mpoints 33 + 5 s
+   176 s dalle 18465_51735 31.7 Mpoints 28 + 7 s
+   177 s dalle 18465_51740 30.1 Mpoints 9 + 6 s
+   192 s dalle 18465_51745 31.5 Mpoints 10 + 6 s
+   195 s dalle 18465_51725 33.2 Mpoints 73 + 6 s
+   211 s dalle 18470_51735 34.0 Mpoints 10 + 6 s
+   213 s dalle 18470_51730 34.8 Mpoints 14 + 7 s
+   226 s dalle 18470_51745 32.3 Mpoints 7 + 5 s
+   230 s dalle 18470_51725 34.2 Mpoints 47 + 7 s
+   232 s dalle 18470_51740 31.5 Mpoints 16 + 6 s
+   246 s dalle 18475_51725 27.2 Mpoints 15 + 6 s
+   247 s dalle 18475_51735 26.2 Mpoints 10 + 5 s
+   264 s dalle 18475_51740 24.9 Mpoints 13 + 6 s
+   265 s dalle 18475_51730 28.9 Mpoints 28 + 6 s
+   273 s dalle 18475_51745 25.1 Mpoints 23 + 3 s
+   273 s 33 dalles sur 33
+   274 s neufs (8, 6) 1 neufs (les plus hauts : [('', 3.1, 33)]), 0 à retirer 1 s
+   275 s neufs (8, 5) 9 neufs (les plus hauts : [('', 20.5, 274), ('Villa Sisley', 17.0, 216), ('', 15.2, 378), ('', 14.8, 73)]), 9 à retirer 1 s
+   275 s neufs (8, 4) 10 neufs (les plus hauts : [('', 20.0, 166), ('', 18.3, 542), ('La Métallurgie', 17.8, 356), ('', 17.5, 272)]), 5 à retirer 1 s
+   276 s neufs (9, 5) 13 neufs (les plus hauts : [('', 15.3, 251), ('', 15.1, 315), ('', 12.4, 398), ('', 11.8, 96)]), 11 à retirer 1 s
+   277 s neufs (8, 7) 6 neufs (les plus hauts : [('', 24.5, 225), ('', 24.3, 402), ('Résidence Ecrin Lumière', 23.5, 292), ('', 20.7, 1139)]), 6 à retirer 1 s
+   277 s neufs (8, 3) 85 neufs (les plus hauts : [('Résidence Sangnier', 31.5, 934), ('', 25.5, 442), ('', 25.4, 289), ('', 25.3, 68)]), 1 à retirer 4 s
+   278 s neufs (9, 6) 7 neufs (les plus hauts : [('', 18.3, 478), ('', 17.8, 569), ('', 16.3, 530), ('', 14.4, 361)]), 8 à retirer 1 s
+   279 s neufs (9, 7) 1 neufs (les plus hauts : [('Villa Lucia', 18.0, 266)]), 2 à retirer 1 s
+   280 s neufs (9, 4) 134 neufs (les plus hauts : [('', 30.6, 1068), ('', 28.8, 486), ('', 28.1, 232), ('', 26.9, 582)]), 1 à retirer 5 s
+   280 s neufs (10, 5) 12 neufs (les plus hauts : [('', 24.2, 379), ('', 22.1, 141), ('', 18.2, 248), ('Residence 3ème Art', 13.4, 558)]), 11 à retirer 1 s
+   281 s neufs (10, 6) 12 neufs (les plus hauts : [('', 27.7, 452), ('', 22.9, 245), ('', 14.4, 352), ('', 14.4, 219)]), 6 à retirer 1 s
+   282 s neufs (10, 7) 5 neufs (les plus hauts : [('', 4.2, 45), ('Bâtiment modulaire 41', 3.7, 909), ('', 3.6, 198), ('', 3.4, 58)]), 1 à retirer 1 s
+   283 s neufs (9, 3) 198 neufs (les plus hauts : [('', 34.5, 1133), ('', 32.6, 2997), ('', 31.2, 365), ('', 28.9, 516)]), 0 à retirer 8 s
+   283 s neufs (11, 5) 8 neufs (les plus hauts : [('', 13.8, 65), ('', 9.6, 326), ('', 9.3, 113), ('', 8.8, 285)]), 5 à retirer 1 s
+   284 s neufs (11, 6) 4 neufs (les plus hauts : [('', 7.0, 246), ('', 6.9, 144), ('', 6.5, 35), ('', 4.1, 49)]), 0 à retirer 1 s
+   285 s neufs (11, 7) 10 neufs (les plus hauts : [('', 25.4, 1162), ('', 7.8, 1088), ('', 7.5, 205), ('', 7.3, 197)]), 1 à retirer 1 s
+   285 s neufs (10, 4) 223 neufs (les plus hauts : [('', 30.6, 408), ('', 29.4, 421), ('', 27.5, 291), ('', 26.4, 501)]), 1 à retirer 8 s
+   287 s neufs (11, 4) 177 neufs (les plus hauts : [('', 27.5, 404), ('', 27.2, 269), ('', 26.6, 329), ('', 25.9, 586)]), 2 à retirer 7 s
+   288 s neufs (12, 6) 24 neufs (les plus hauts : [('', 30.7, 585), ('', 30.3, 7643), ('Bâtiment A1', 25.2, 1377), ('Bâtiment A4', 14.2, 1174)]), 0 à retirer 2 s
+   288 s neufs (12, 4) 91 neufs (les plus hauts : [('M', 28.9, 589), ('Le mirage', 25.1, 2463), ('Vinci Construction France', 23.8, 1092), ('Bâtiment A', 22.0, 597)]), 0 à retirer 4 s
+   289 s neufs (12, 5) 109 neufs (les plus hauts : [('', 33.8, 9570), ('', 24.1, 254), ('', 19.7, 508), ('', 19.4, 962)]), 6 à retirer 4 s
+   290 s neufs (12, 7) 75 neufs (les plus hauts : [('Chapelle de l’Hôpital du Vinatier', 23.2, 707), ('', 19.0, 2476), ('Médecine du travail', 17.5, 434), ('Bibliothèque du Vinatier', 16.5, 1157)]), 0 à retirer 2 s
+   290 s neufs 22 sur 22
+   290 s fini
