@@ -1,0 +1,67 @@
+outils à jour : outils du son 24/12 06:47
+Thu Dec 24 05:56:58 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o108", "etape": "vox", "faire": "voix.prod:ouvrier"}
+618 répliques restent, ce lot en prend 47
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 05:58:10.790166003 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 55
+h29_56_durance BON 2.49 {'prises': 9, 'duree': np.float64(0.6), 'per': 0.0, 'mos': 3.29, 'sim': 0.275, 'f0': 168.3, 's': 147.0} 
+h17_33_aime BON 3.148 {'prises': 3, 'duree': np.float64(1.14), 'per': 0.0, 'mos': 3.66, 'sim': 0.61, 'f0': 115.7, 's': 48.0} 
+h09_37_zef BON 3.873 {'prises': 9, 'duree': np.float64(0.5), 'per': 0.0, 'mos': 4.04, 'sim': 0.523, 'f0': 89.7, 's': 129.2} 
+h20e_02_fine BON 2.412 {'prises': 9, 'duree': np.float64(0.3), 'per': 0.0, 'mos': 2.84, 'sim': 0.356, 'f0': 184.8, 's': 118.1} 
+h14_152_zef BON 3.041 {'prises': 6, 'duree': np.float64(0.73), 'per': 0.0, 'mos': 2.76, 'sim': 0.61, 'f0': 103.1, 's': 100.1} 
+h15d_06_ferlay BON 3.006 {'prises': 9, 'duree': np.float64(1.07), 'per': 0.0, 'mos': 3.11, 'sim': 0.448, 'f0': 224.3, 's': 87.8} 
+h14_26_zef BON 2.755 {'prises': 9, 'duree': np.float64(0.57), 'per': 0.0, 'mos': 2.93, 'sim': 0.379, 'f0': 111.2, 's': 118.4} 
+h32c_46_jo BON 3.176 {'prises': 3, 'duree': np.float64(0.92), 'per': 0.0, 'mos': 3.16, 'sim': 0.581, 'f0': 163.2, 's': 64.8} 
+h32c_15_zef BON 3.078 {'prises': 3, 'duree': np.float64(1.44), 'per': 0.0, 'mos': 3.34, 'sim': 0.523, 'f0': 102.3, 's': 36.6} 
+h34_20_zef BON 3.626 {'prises': 6, 'duree': np.float64(1.04), 'per': 0.0, 'mos': 3.32, 'sim': 0.591, 'f0': 128.7, 's': 123.7} 
+h15d_52_aime BON 2.511 {'prises': 9, 'duree': np.float64(0.81), 'per': 0.0, 'mos': 3.27, 'sim': 0.233, 'f0': 163.5, 's': 161.0} 
+s13_29_ben BON 3.208 {'prises': 3, 'duree': np.float64(0.65), 'per': 0.0, 'mos': 3.69, 'sim': 0.443, 'f0': 255.0, 's': 36.3} 
+h34_36_zef BON 3.475 {'prises': 3, 'duree': np.float64(0.72), 'per': 0.0, 'mos': 3.36, 'sim': 0.585, 'f0': 116.1, 's': 48.8} 
+h14_128_zef BON 2.999 {'prises': 3, 'duree': np.float64(0.63), 'per': 0.0, 'mos': 3.39, 'sim': 0.332, 'f0': 113.5, 's': 28.1} 
+h14_145_philomene BON 3.834 {'prises': 3, 'duree': np.float64(0.72), 'per': 0.0, 'mos': 3.35, 'sim': 0.717, 'f0': 213.7, 's': 34.9} 
+h17_25_aime BON 3.517 {'prises': 9, 'duree': np.float64(2.42), 'per': 0.083, 'mos': 4.34, 'sim': 0.52, 'f0': 124.3, 's': 201.6} Harp-Sul, la garce
+h14_42_zelie FAIBLE -0.388 {'prises': 9, 'duree': np.float64(0.64), 'per': 0.5, 'mos': 3.13, 'sim': 0.307, 'f0': 324.6, 's': 122.3} Pine.
+h18_42_zef BON 2.878 {'prises': 9, 'duree': np.float64(0.96), 'per': 0.167, 'mos': 4.43, 'sim': 0.429, 'f0': 188.3, 's': 123.4} Il nous suit.
+h15b_05_zef BON 3.192 {'prises': 3, 'duree': np.float64(0.45), 'per': 0.0, 'mos': 3.25, 'sim': 0.577, 'f0': 106.1, 's': 41.6} 
+h03_23_fine BON 3.467 {'prises': 6, 'duree': np.float64(1.74), 'per': 0.1, 'mos': 4.12, 'sim': 0.756, 'f0': 190.4, 's': 175.7} Danse un piano.
+h29_03_jo BON 3.047 {'prises': 3, 'duree': np.float64(0.77), 'per': 0.0, 'mos': 2.98, 'sim': 0.574, 'f0': 146.6, 's': 49.5} 
+h03_77_zef BON 3.274 {'prises': 6, 'duree': np.float64(0.85), 'per': 0.0, 'mos': 2.83, 'sim': 0.649, 'f0': 108.0, 's': 111.4} 
+h20d_16_fine BON 3.538 {'prises': 3, 'duree': np.float64(1.72), 'per': 0.077, 'mos': 4.32, 'sim': 0.59, 'f0': 204.7, 's': 54.1} Untier. Continue.
+h28_09_zef BON 3.148 {'prises': 3, 'duree': np.float64(1.1), 'per': 0.059, 'mos': 3.46, 'sim': 0.582, 'f0': 95.9, 's': 62.8} Alors ils sont debout sur quoi ?
+h10_17_fine BON 3.53 {'prises': 3, 'duree': np.float64(2.85), 'per': 0.0, 'mos': 4.25, 'sim': 0.513, 'f0': 193.4, 's': 84.8} 
+h03_108_zef BON 3.013 {'prises': 3, 'duree': np.float64(1.65), 'per': 0.0, 'mos': 3.48, 'sim': 0.342, 'f0': 125.2, 's': 63.1} 
+h07_43_grenaille BON 3.736 {'prises': 3, 'duree': np.float64(0.66), 'per': 0.0, 'mos': 3.76, 'sim': 0.64, 'f0': 224.4, 's': 38.5} 
+h08_26_zef BON 3.672 {'prises': 9, 'duree': np.float64(1.0), 'per': 0.0, 'mos': 3.8, 'sim': 0.492, 'f0': 150.1, 's': 121.4} 
+h15d_85_hortense BON 3.337 {'prises': 3, 'duree': np.float64(1.07), 'per': 0.0, 'mos': 3.28, 'sim': 0.622, 'f0': 157.7, 's': 57.4} 
+temps écoulé
+temps moteur {'langue': 783, 'dit': 1270, 'vae': 103} audio 34 s
+fini en 2648 s
+Thu Dec 24 06:41:30 UTC 2026
