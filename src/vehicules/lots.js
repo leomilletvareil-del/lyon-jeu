@@ -13,7 +13,7 @@ export class Reserve {
   /** m = { n, position, normal, aTeinte, aPbr, aCanal, uv, index } */
   ajoute(m) {
     const ni = m.index.length; if (this.v + m.n > this.cv || this.i + ni > this.ci) this.fait(Math.max(this.cv, Math.ceil((this.v + m.n) * 1.5)), Math.max(this.ci, Math.ceil((this.i + ni) * 1.5)));
-    const g = this.geo; for (const [k, [, n]] of Object.entries(DEF)) { const b = g.attributes[k]; b.array.set(m[k], this.v * n); if (b.version) b.addUpdateRange(this.v * n, m.n * n); b.needsUpdate = true; } const ix = g.index.array; for (let q = 0; q < ni; q++) ix[this.i + q] = m.index[q] + this.v; if (g.index.version) g.index.addUpdateRange(this.i, ni); g.index.needsUpdate = true;
+    const g = this.geo; for (const [k, [, n]] of Object.entries(DEF)) { const b = g.attributes[k]; b.array.set(m[k], this.v * n); b.addUpdateRange(this.v * n, m.n * n); b.needsUpdate = true; } const ix = g.index.array; for (let q = 0; q < ni; q++) ix[this.i + q] = m.index[q] + this.v; g.index.addUpdateRange(this.i, ni); g.index.needsUpdate = true; // toujours dire ce qui change : un tampon encore vide a pu partir vers la carte graphique (préchauffage), et le premier morceau n'y arriverait jamais
     const r = { debut: this.i, nombre: ni }; this.v += m.n; this.i += ni; return r;
   }
   vide() { this.v = this.i = 0; }
