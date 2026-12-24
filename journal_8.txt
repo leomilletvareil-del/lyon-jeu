@@ -1,0 +1,43 @@
+     4 s kit déballé 6 secteurs
+    25 s dalle 18425_51720 23.4 Mpoints 8 + 13 s
+    26 s dalle 18425_51710 24.4 Mpoints 11 + 10 s
+    26 s dalle 18425_51715 24.3 Mpoints 12 + 9 s
+    41 s dalle 18430_51715 23.4 Mpoints 11 + 4 s
+    56 s dalle 18430_51720 23.9 Mpoints 8 + 7 s
+    57 s dalle 18425_51725 23.9 Mpoints 25 + 7 s
+    66 s dalle 18430_51710 24.3 Mpoints 35 + 5 s
+    69 s dalle 18430_51725 24.7 Mpoints 9 + 5 s
+    82 s dalle 18435_51720 22.9 Mpoints 9 + 4 s
+    87 s dalle 18435_51715 22.1 Mpoints 17 + 4 s
+    95 s dalle 18435_51725 22.3 Mpoints 9 + 4 s
+   105 s dalle 18435_51710 24.1 Mpoints 44 + 5 s
+   105 s 12 dalles sur 12
+   116 s relief (3, 8) h -8.5 -0.9 sol vu 0.77 dont 2023 0.619 points levés 97491 10 s
+   117 s relief (3, 9) h -8.4 -1.5 sol vu 0.751 dont 2023 0.628 points levés 39491 11 s
+   117 s relief (4, 8) h -6.4 6.5 sol vu 0.798 dont 2023 0.687 points levés 9047 11 s
+   117 s relief (4, 9) h -7.3 2.4 sol vu 0.781 dont 2023 0.741 points levés 4905 11 s
+   121 s relief (3, 10) h -6.6 -1.1 sol vu 0.798 dont 2023 0.664 points levés 39874 5 s
+   121 s relief (4, 10) h -6.6 2.7 sol vu 0.772 dont 2023 0.652 points levés 10473 5 s
+   121 s 6 reliefs sur 6
+   126 s arbres (4, 8) 567 arbres [54, 2, 507, 4] 741 buissons 32 haies 4 s
+   126 s arbres (4, 9) 670 arbres [5, 26, 627, 12] 802 buissons 37 haies 4 s
+   126 s arbres (3, 9) 1412 arbres [117, 41, 1247, 7] 1357 buissons 85 haies 5 s
+   126 s arbres (3, 8) 1810 arbres [460, 33, 1249, 68] 1495 buissons 64 haies 5 s
+   127 s arbres (4, 10) 1265 arbres [389, 35, 806, 35] 1007 buissons 34 haies 1 s
+   127 s arbres (3, 10) 1483 arbres [177, 257, 1031, 18] 1167 buissons 63 haies 1 s
+   127 s arbres 6 sur 6
+   131 s toits (4, 9) 15 immeubles, souches 49, lucarnes 0, édicules 6, démolis 2, refaits 0, écart médian 0.03 m 3 s
+   131 s toits (4, 8) 34 immeubles, souches 160, lucarnes 15, édicules 42, démolis 1, refaits 2, écart médian 0.00 m 3 s
+   132 s toits (3, 9) 152 immeubles, souches 707, lucarnes 42, édicules 51, démolis 2, refaits 3, écart médian 0.07 m 4 s
+   132 s toits (3, 8) 82 immeubles, souches 541, lucarnes 20, édicules 58, démolis 1, refaits 6, écart médian 0.08 m 4 s
+   132 s toits (4, 10) 22 immeubles, souches 198, lucarnes 16, édicules 12, démolis 1, refaits 0, écart médian -0.01 m 1 s
+   132 s toits (3, 10) 44 immeubles, souches 462, lucarnes 12, édicules 35, démolis 3, refaits 1, écart médian 0.04 m 1 s
+   132 s toits 6 sur 6
+   134 s neufs (4, 9) 2 neufs (les plus hauts : [('Welink', 23.2, 4012), ('Metro', 18.4, 5505)]), 2 à retirer 2 s
+   135 s neufs (4, 8) 9 neufs (les plus hauts : [('France Travail Lyon Jean-Jaurès', 17.6, 705), ('MBWay', 17.6, 685), ('', 17.5, 1429), ('', 13.7, 53)]), 3 à retirer 2 s
+   135 s neufs (3, 9) 20 neufs (les plus hauts : [('', 29.9, 401), ('', 27.1, 661), ('', 24.3, 304), ('', 21.9, 96)]), 5 à retirer 3 s
+   135 s neufs (3, 10) 0 neufs (les plus hauts : []), 4 à retirer 1 s
+   135 s neufs (3, 8) 23 neufs (les plus hauts : [('', 47.9, 605), ('', 35.5, 1375), ('', 34.7, 1697), ('', 33.3, 1283)]), 7 à retirer 3 s
+   136 s neufs (4, 10) 1 neufs (les plus hauts : [('', 17.0, 2973)]), 1 à retirer 1 s
+   136 s neufs 6 sur 6
+   136 s fini

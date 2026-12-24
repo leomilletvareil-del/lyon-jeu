@@ -1,0 +1,43 @@
+     3 s kit déballé 6 secteurs
+    18 s dalle 18420_51750 18.0 Mpoints 8 + 6 s
+    19 s dalle 18420_51745 17.8 Mpoints 10 + 5 s
+    22 s dalle 18420_51740 22.8 Mpoints 15 + 3 s
+    25 s dalle 18425_51740 14.6 Mpoints 6 + 2 s
+    30 s dalle 18425_51745 19.4 Mpoints 9 + 2 s
+    38 s dalle 18425_51750 22.9 Mpoints 13 + 4 s
+    39 s dalle 18430_51745 19.3 Mpoints 6 + 3 s
+    49 s dalle 18430_51750 18.5 Mpoints 9 + 2 s
+    61 s dalle 18435_51745 24.3 Mpoints 9 + 3 s
+    73 s dalle 18430_51740 23.4 Mpoints 44 + 4 s
+    74 s dalle 18435_51750 24.3 Mpoints 10 + 4 s
+   118 s dalle 18435_51740 24.6 Mpoints 76 + 3 s
+   118 s 12 dalles sur 12
+   126 s relief (3, 4) h -6.0 3.6 sol vu 0.806 dont 2023 0.411 points levés 57908 8 s
+   126 s relief (3, 3) h -6.0 5.0 sol vu 0.762 dont 2023 0.447 points levés 46673 8 s
+   126 s relief (2, 4) h -6.0 1.2 sol vu 0.659 dont 2023 0.549 points levés 49348 8 s
+   127 s relief (2, 3) h -6.0 2.0 sol vu 0.68 dont 2023 0.392 points levés 56663 8 s
+   132 s relief (4, 3) h -5.8 2.3 sol vu 0.678 dont 2023 0.544 points levés 55217 6 s
+   132 s relief (4, 4) h -3.7 2.7 sol vu 0.664 dont 2023 0.53 points levés 79789 6 s
+   132 s 6 reliefs sur 6
+   135 s arbres (3, 3) 523 arbres [345, 24, 148, 6] 202 buissons 10 haies 2 s
+   135 s arbres (2, 3) 286 arbres [176, 30, 54, 26] 89 buissons 6 haies 2 s
+   135 s arbres (2, 4) 692 arbres [416, 31, 239, 6] 265 buissons 19 haies 2 s
+   135 s arbres (3, 4) 432 arbres [238, 49, 137, 8] 209 buissons 13 haies 3 s
+   136 s arbres (4, 3) 808 arbres [213, 54, 535, 6] 737 buissons 26 haies 1 s
+   136 s arbres (4, 4) 711 arbres [293, 42, 335, 41] 362 buissons 14 haies 1 s
+   136 s arbres 6 sur 6
+   138 s toits (3, 4) 116 immeubles, souches 894, lucarnes 54, édicules 29, démolis 1, refaits 0, écart médian 0.14 m 2 s
+   138 s toits (3, 3) 113 immeubles, souches 964, lucarnes 62, édicules 33, démolis 0, refaits 0, écart médian 0.13 m 2 s
+   139 s toits (2, 3) 376 immeubles, souches 2128, lucarnes 122, édicules 47, démolis 1, refaits 2, écart médian 0.15 m 2 s
+   139 s toits (2, 4) 202 immeubles, souches 2117, lucarnes 93, édicules 69, démolis 0, refaits 0, écart médian 0.26 m 3 s
+   139 s toits (4, 4) 341 immeubles, souches 2079, lucarnes 125, édicules 75, démolis 0, refaits 3, écart médian 0.10 m 1 s
+   139 s toits (4, 3) 244 immeubles, souches 1809, lucarnes 149, édicules 119, démolis 1, refaits 2, écart médian 0.10 m 1 s
+   139 s toits 6 sur 6
+   140 s neufs (3, 4) 2 neufs (les plus hauts : [('', 7.0, 39), ('', 4.3, 44)]), 1 à retirer 1 s
+   140 s neufs (3, 3) 4 neufs (les plus hauts : [('', 7.6, 217), ('', 5.9, 45), ('', 5.6, 41), ('Jérôme B. Fleuriste', 3.0, 47)]), 0 à retirer 1 s
+   140 s neufs (2, 3) 4 neufs (les plus hauts : [('', 24.1, 363), ('', 4.3, 38), ('', 3.6, 42), ('', 3.3, 88)]), 3 à retirer 1 s
+   141 s neufs (2, 4) 6 neufs (les plus hauts : [('', 23.8, 162), ('', 23.3, 203), ('', 7.3, 42), ('', 3.6, 40)]), 0 à retirer 1 s
+   141 s neufs (4, 3) 2 neufs (les plus hauts : [('Ordre des avocats', 27.5, 1318), ('', 8.1, 74)]), 3 à retirer 0 s
+   141 s neufs (4, 4) 3 neufs (les plus hauts : [('', 19.8, 138), ('Parking Bonnefoi', 19.3, 1151), ('', 16.9, 254)]), 3 à retirer 1 s
+   141 s neufs 6 sur 6
+   141 s fini

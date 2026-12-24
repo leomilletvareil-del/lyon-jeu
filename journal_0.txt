@@ -1,0 +1,59 @@
+     3 s kit déballé 9 secteurs
+    16 s dalle 18420_51730 16.3 Mpoints 6 + 7 s
+    17 s dalle 18420_51725 20.6 Mpoints 7 + 7 s
+    17 s dalle 18420_51735 20.9 Mpoints 10 + 4 s
+    30 s dalle 18420_51740 22.8 Mpoints 10 + 4 s
+    32 s dalle 18425_51725 23.9 Mpoints 11 + 4 s
+    35 s dalle 18425_51730 22.9 Mpoints 15 + 3 s
+    37 s dalle 18425_51735 17.4 Mpoints 5 + 2 s
+    39 s dalle 18425_51740 14.6 Mpoints 6 + 2 s
+    47 s dalle 18430_51730 22.7 Mpoints 7 + 3 s
+    50 s dalle 18430_51735 23.4 Mpoints 8 + 3 s
+    59 s dalle 18430_51740 23.4 Mpoints 8 + 4 s
+    61 s dalle 18430_51725 24.7 Mpoints 21 + 5 s
+    62 s dalle 18435_51725 22.3 Mpoints 8 + 4 s
+    73 s dalle 18435_51730 23.3 Mpoints 9 + 6 s
+    74 s dalle 18435_51735 23.9 Mpoints 8 + 6 s
+    75 s dalle 18435_51740 24.6 Mpoints 7 + 6 s
+    75 s 16 dalles sur 16
+    83 s relief (4, 5) h -9.5 1.3 sol vu 0.644 dont 2023 0.492 points levés 146008 8 s
+    83 s relief (2, 5) h -6.0 2.9 sol vu 0.733 dont 2023 0.362 points levés 38324 8 s
+    83 s relief (3, 5) h -6.0 2.3 sol vu 0.749 dont 2023 0.465 points levés 87648 8 s
+    83 s relief (2, 6) h -6.9 7.0 sol vu 0.866 dont 2023 0.435 points levés 32369 8 s
+    87 s relief (3, 7) h -6.1 5.4 sol vu 0.784 dont 2023 0.614 points levés 47166 4 s
+    87 s relief (3, 6) h -6.2 5.1 sol vu 0.735 dont 2023 0.601 points levés 102088 4 s
+    87 s relief (2, 7) h -7.5 4.5 sol vu 0.891 dont 2023 0.685 points levés 19090 4 s
+    88 s relief (4, 6) h -7.2 4.8 sol vu 0.739 dont 2023 0.62 points levés 92454 5 s
+    90 s relief (4, 7) h -4.3 6.0 sol vu 0.781 dont 2023 0.675 points levés 33607 3 s
+    90 s 9 reliefs sur 9
+    93 s arbres (2, 5) 416 arbres [204, 18, 173, 21] 164 buissons 11 haies 3 s
+    93 s arbres (2, 6) 534 arbres [158, 66, 290, 20] 346 buissons 8 haies 3 s
+    93 s arbres (3, 5) 736 arbres [216, 15, 453, 52] 589 buissons 27 haies 3 s
+    93 s arbres (4, 5) 835 arbres [167, 15, 629, 24] 658 buissons 23 haies 3 s
+    94 s arbres (3, 6) 713 arbres [121, 45, 507, 40] 541 buissons 35 haies 1 s
+    94 s arbres (4, 6) 992 arbres [208, 38, 699, 47] 861 buissons 31 haies 1 s
+    94 s arbres (3, 7) 1178 arbres [292, 17, 770, 99] 926 buissons 51 haies 1 s
+    94 s arbres (2, 7) 1275 arbres [253, 9, 949, 64] 1064 buissons 41 haies 1 s
+    95 s arbres (4, 7) 827 arbres [107, 10, 703, 7] 920 buissons 37 haies 1 s
+    95 s arbres 9 sur 9
+    97 s toits (2, 6) 63 immeubles, souches 473, lucarnes 24, édicules 11, démolis 0, refaits 0, écart médian 0.18 m 2 s
+    97 s toits (3, 5) 172 immeubles, souches 1175, lucarnes 112, édicules 42, démolis 1, refaits 0, écart médian 0.10 m 2 s
+    97 s toits (2, 5) 273 immeubles, souches 2070, lucarnes 77, édicules 39, démolis 0, refaits 1, écart médian 0.22 m 2 s
+    98 s toits (4, 5) 460 immeubles, souches 2200, lucarnes 120, édicules 51, démolis 2, refaits 4, écart médian 0.08 m 3 s
+    98 s toits (2, 7) 18 immeubles, souches 123, lucarnes 8, édicules 19, démolis 1, refaits 0, écart médian 0.02 m 1 s
+    98 s toits (3, 6) 255 immeubles, souches 1480, lucarnes 90, édicules 57, démolis 2, refaits 6, écart médian 0.10 m 1 s
+    98 s toits (4, 6) 230 immeubles, souches 1479, lucarnes 54, édicules 93, démolis 1, refaits 7, écart médian 0.10 m 1 s
+    98 s toits (4, 7) 56 immeubles, souches 316, lucarnes 14, édicules 19, démolis 1, refaits 3, écart médian 0.10 m 1 s
+    98 s toits (3, 7) 81 immeubles, souches 592, lucarnes 10, édicules 66, démolis 0, refaits 4, écart médian 0.13 m 1 s
+    98 s toits 9 sur 9
+   100 s neufs (2, 6) 1 neufs (les plus hauts : [('', 9.5, 45)]), 0 à retirer 1 s
+   100 s neufs (3, 5) 3 neufs (les plus hauts : [('', 15.3, 491), ('', 5.5, 50), ('', 4.2, 41)]), 1 à retirer 1 s
+   100 s neufs (4, 5) 6 neufs (les plus hauts : [('', 20.0, 227), ('', 18.8, 387), ('', 17.5, 218), ('Résidence Atelier', 16.7, 422)]), 6 à retirer 1 s
+   100 s neufs (2, 5) 28 neufs (les plus hauts : [('', 25.6, 478), ('', 25.4, 411), ('', 25.0, 132), ('', 24.2, 445)]), 1 à retirer 1 s
+   100 s neufs (3, 6) 9 neufs (les plus hauts : [('', 26.6, 1299), ('Hôtel Meininger Centre Berthelot', 26.3, 708), ('', 25.9, 140), ('', 25.4, 791)]), 8 à retirer 1 s
+   101 s neufs (2, 7) 7 neufs (les plus hauts : [('', 34.5, 418), ('', 34.3, 540), ('', 33.1, 593), ('', 30.3, 791)]), 1 à retirer 1 s
+   101 s neufs (4, 6) 9 neufs (les plus hauts : [('', 26.9, 382), ('', 24.1, 336), ('', 24.1, 166), ('', 24.0, 138)]), 8 à retirer 1 s
+   101 s neufs (3, 7) 5 neufs (les plus hauts : [('emlyon business school', 22.2, 11734), ('', 20.3, 450), ('', 20.2, 300), ('Collège Gisèle Halimi', 12.7, 4347)]), 4 à retirer 1 s
+   101 s neufs (4, 7) 6 neufs (les plus hauts : [('', 25.6, 857), ('siège social du Groupe LIP', 15.2, 1328), ('Gare de Jean-Macé', 11.2, 106), ('', 4.9, 77)]), 4 à retirer 1 s
+   101 s neufs 9 sur 9
+   101 s fini

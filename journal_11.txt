@@ -1,0 +1,38 @@
+     3 s kit déballé 5 secteurs
+    21 s dalle 18435_51700 23.4 Mpoints 5 + 10 s
+    21 s dalle 18435_51710 24.1 Mpoints 6 + 10 s
+    32 s dalle 18440_51700 22.0 Mpoints 5 + 6 s
+    32 s dalle 18440_51705 25.2 Mpoints 5 + 6 s
+    46 s dalle 18445_51700 23.2 Mpoints 6 + 8 s
+    47 s dalle 18435_51705 24.3 Mpoints 34 + 9 s
+    48 s dalle 18440_51710 26.7 Mpoints 8 + 8 s
+    55 s dalle 18445_51705 24.5 Mpoints 5 + 4 s
+    62 s dalle 18445_51710 26.4 Mpoints 10 + 5 s
+    73 s dalle 18450_51710 25.0 Mpoints 13 + 5 s
+    76 s dalle 18450_51705 25.8 Mpoints 24 + 4 s
+    76 s 11 dalles sur 11
+    88 s relief (6, 11) h 0.1 6.7 sol vu 0.888 dont 2023 0.753 points levés 916 10 s
+    88 s relief (7, 11) h 3.1 10.0 sol vu 0.853 dont 2023 0.746 points levés 1607 10 s
+    88 s relief (5, 12) h -6.1 6.0 sol vu 0.92 dont 2023 0.792 points levés 1996 11 s
+    88 s relief (5, 11) h -5.5 6.4 sol vu 0.928 dont 2023 0.837 points levés 916 11 s
+    91 s relief (6, 12) h 1.5 11.5 sol vu 0.843 dont 2023 0.763 points levés 666 3 s
+    91 s 5 reliefs sur 5
+    96 s arbres (7, 11) 1568 arbres [52, 11, 1505, 0] 1701 buissons 69 haies 5 s
+    96 s arbres (5, 11) 1812 arbres [0, 0, 1812, 0] 1962 buissons 62 haies 5 s
+    96 s arbres (5, 12) 1560 arbres [0, 5, 1555, 0] 3045 buissons 74 haies 5 s
+    97 s arbres (6, 11) 2374 arbres [155, 0, 2198, 21] 2596 buissons 90 haies 5 s
+    98 s arbres (6, 12) 1988 arbres [23, 1, 1963, 1] 1727 buissons 84 haies 1 s
+    98 s arbres 5 sur 5
+    98 s toits (6, 11) 0 immeubles, souches 0, lucarnes 0, édicules 0, démolis 0, refaits 0, écart médian 0.00 m 0 s
+   101 s toits (7, 11) 1 immeubles, souches 5, lucarnes 0, édicules 0, démolis 0, refaits 0, écart médian 0.21 m 3 s
+   101 s toits (5, 11) 1 immeubles, souches 1, lucarnes 0, édicules 2, démolis 0, refaits 0, écart médian 0.04 m 3 s
+   101 s toits (6, 12) 1 immeubles, souches 2, lucarnes 0, édicules 0, démolis 0, refaits 0, écart médian -0.01 m 3 s
+   101 s toits (5, 12) 8 immeubles, souches 98, lucarnes 0, édicules 7, démolis 0, refaits 0, écart médian -0.04 m 3 s
+   101 s toits 5 sur 5
+   102 s neufs (5, 11) 1 neufs (les plus hauts : [('Maison des usagers', 3.8, 90)]), 0 à retirer 1 s
+   103 s neufs (5, 12) 8 neufs (les plus hauts : [('', 19.8, 201), ('', 8.9, 129), ('', 8.3, 379), ('', 7.9, 858)]), 0 à retirer 2 s
+   108 s neufs (7, 11) 133 neufs (les plus hauts : [('', 42.7, 428), ('', 34.6, 426), ('', 34.5, 425), ('SFR Netcenter Vénissieux', 25.3, 3795)]), 0 à retirer 7 s
+   109 s neufs (6, 11) 244 neufs (les plus hauts : [('', 30.0, 1569), ('', 27.8, 656), ('Gai Logis - Bâtiment A', 25.9, 508), ('', 20.1, 1287)]), 0 à retirer 8 s
+   110 s neufs (6, 12) 190 neufs (les plus hauts : [('Résidence Honoré de Balzac II', 45.6, 378), ('', 20.7, 247), ('', 20.6, 280), ('', 20.2, 364)]), 0 à retirer 7 s
+   110 s neufs 5 sur 5
+   110 s fini

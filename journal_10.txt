@@ -1,0 +1,38 @@
+     2 s kit déballé 5 secteurs
+    15 s dalle 18425_51695 16.2 Mpoints 5 + 7 s
+    16 s dalle 18425_51700 17.3 Mpoints 5 + 7 s
+    16 s dalle 18425_51705 22.2 Mpoints 7 + 6 s
+    22 s dalle 18430_51695 15.7 Mpoints 4 + 2 s
+    27 s dalle 18425_51710 24.4 Mpoints 9 + 3 s
+    30 s dalle 18430_51705 19.3 Mpoints 5 + 2 s
+    39 s dalle 18430_51700 18.8 Mpoints 18 + 5 s
+    40 s dalle 18430_51710 24.3 Mpoints 7 + 6 s
+    40 s dalle 18435_51700 23.4 Mpoints 5 + 6 s
+    50 s dalle 18435_51710 24.1 Mpoints 7 + 3 s
+    54 s dalle 18435_51705 24.3 Mpoints 11 + 3 s
+    54 s 11 dalles sur 11
+    60 s relief (3, 12) h -6.0 5.6 sol vu 0.889 dont 2023 0.515 points levés 27683 6 s
+    61 s relief (4, 12) h -7.1 1.4 sol vu 0.939 dont 2023 0.869 points levés 14368 6 s
+    61 s relief (3, 11) h -7.9 4.3 sol vu 0.895 dont 2023 0.7 points levés 54358 7 s
+    61 s relief (4, 11) h -7.7 2.5 sol vu 0.903 dont 2023 0.79 points levés 31527 7 s
+    62 s relief (3, 13) h -6.0 4.2 sol vu 0.953 dont 2023 0.45 points levés 55 2 s
+    62 s 5 reliefs sur 5
+    65 s arbres (3, 12) 230 arbres [0, 3, 227, 0] 275 buissons 10 haies 2 s
+    65 s arbres (3, 11) 780 arbres [26, 82, 670, 2] 536 buissons 29 haies 2 s
+    65 s arbres (4, 11) 1749 arbres [184, 120, 1435, 10] 1608 buissons 76 haies 3 s
+    65 s arbres (4, 12) 1422 arbres [156, 21, 1238, 7] 2747 buissons 84 haies 3 s
+    65 s arbres (3, 13) 93 arbres [0, 2, 91, 0] 449 buissons 12 haies 0 s
+    65 s arbres 5 sur 5
+    67 s toits (3, 11) 17 immeubles, souches 46, lucarnes 3, édicules 20, démolis 1, refaits 1, écart médian 0.04 m 2 s
+    67 s toits (4, 11) 23 immeubles, souches 87, lucarnes 1, édicules 37, démolis 1, refaits 0, écart médian 0.04 m 2 s
+    67 s toits (4, 12) 8 immeubles, souches 6, lucarnes 1, édicules 0, démolis 3, refaits 0, écart médian -0.10 m 2 s
+    67 s toits (3, 12) 9 immeubles, souches 23, lucarnes 2, édicules 4, démolis 1, refaits 0, écart médian 0.06 m 2 s
+    68 s toits (3, 13) 4 immeubles, souches 0, lucarnes 0, édicules 0, démolis 3, refaits 0, écart médian -0.09 m 0 s
+    68 s toits 5 sur 5
+    68 s neufs (3, 12) 2 neufs (les plus hauts : [('CMF Berthet Acier', 9.9, 7239), ('', 5.1, 319)]), 1 à retirer 1 s
+    69 s neufs (4, 11) 5 neufs (les plus hauts : [('Work In Park', 23.6, 4067), ('', 14.4, 1157), ('', 12.1, 885), ('', 11.2, 1221)]), 1 à retirer 1 s
+    69 s neufs (4, 12) 7 neufs (les plus hauts : [('Work In Park', 23.5, 2789), ('', 18.7, 1097), ('', 18.1, 2947), ('', 15.8, 2127)]), 3 à retirer 1 s
+    69 s neufs (3, 11) 6 neufs (les plus hauts : [('', 22.6, 4218), ('', 18.3, 1869), ('', 18.1, 1443), ('Hôtel logistique urbain', 15.3, 13453)]), 2 à retirer 1 s
+    69 s neufs (3, 13) 6 neufs (les plus hauts : [('Prolians logistics', 18.6, 8601), ('', 17.2, 208), ('', 11.4, 675), ('', 8.4, 60)]), 3 à retirer 0 s
+    69 s neufs 5 sur 5
+    69 s fini

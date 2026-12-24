@@ -1,0 +1,530 @@
+     4 s kit déballé 4 secteurs
+  1034 s dalle 18425_51685 ABANDONNÉE
+  1034 s dalle 18425_51690 ABANDONNÉE
+  1034 s dalle 18425_51695 ABANDONNÉE
+  2062 s dalle 18430_51695 ABANDONNÉE
+  2062 s dalle 18430_51685 ABANDONNÉE
+  2062 s dalle 18430_51690 ABANDONNÉE
+  3090 s dalle 18435_51690 ABANDONNÉE
+  3090 s dalle 18435_51685 ABANDONNÉE
+  3090 s dalle 18435_51695 ABANDONNÉE
+  3090 s 0 dalles sur 9
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 252, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1115, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 853, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 261, in _new_conn
+    raise ConnectTimeoutError(
+    ...<2 lines>...
+    ) from e
+urllib3.exceptions.ConnectTimeoutError: (<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e4e816d0>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 252, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/retry.py", line 564, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='download.data.grandlyon.com', port=443): Max retries exceeded with url: /files/grandlyon/imagerie/mnt2018/lidar/ept/ept-data/0-0-0-0.laz (Caused by ConnectTimeoutError(<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e4e816d0>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1115, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 853, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 261, in _new_conn
+    raise ConnectTimeoutError(
+    ...<2 lines>...
+    ) from e
+urllib3.exceptions.ConnectTimeoutError: (<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e99ac410>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/retry.py", line 564, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='download.data.grandlyon.com', port=443): Max retries exceeded with url: /files/grandlyon/imagerie/mnt2018/lidar/ept/ept-data/0-0-0-0.laz (Caused by ConnectTimeoutError(<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e99ac410>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 32, in un_relief
+    S_.sans_centre = 0 <= q[0] <= 3 and 0 <= q[1] <= 5; S_.nuage = sol2018.Nuage([q]); S_.nuage.prepare(q); t = time.time(); d, n, _ = R.calcule2(S_, *q); S_.nuage.ex.shutdown(wait=False)
+                                                                                                                                       ~~~~~~~~~~^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/relief.py", line 191, in calcule2
+    ox, oz = origine(I, J); x0, z0 = ox - M, oz - M; t = time.time(); F = S.nuage.fenetre((I, J)); import dalles as DA
+                                                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 51, in fenetre
+    for k in s.n[q]: p, c = s.noeud(k); P.append(p); C.append(c)
+                            ~~~~~~~^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 43, in noeud
+    if k in s.f: s.f.pop(k).result()
+                 ~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 33, in _prend
+    raise err
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 31, in _prend
+    try: r = s.loc.s.get(E.B + f'ept-data/{k}.laz', timeout=90); r.raise_for_status(); open(f + '.tmp', 'wb').write(r.content); os.replace(f + '.tmp', f); return
+             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 717, in send
+    raise ConnectTimeout(e, request=request)
+requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='download.data.grandlyon.com', port=443): Max retries exceeded with url: /files/grandlyon/imagerie/mnt2018/lidar/ept/ept-data/0-0-0-0.laz (Caused by ConnectTimeoutError(<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e4e816d0>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)'))
+  3663 s relief (4, 15) ÉCHEC
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 32, in un_relief
+    S_.sans_centre = 0 <= q[0] <= 3 and 0 <= q[1] <= 5; S_.nuage = sol2018.Nuage([q]); S_.nuage.prepare(q); t = time.time(); d, n, _ = R.calcule2(S_, *q); S_.nuage.ex.shutdown(wait=False)
+                                                                                                                                       ~~~~~~~~~~^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/relief.py", line 191, in calcule2
+    ox, oz = origine(I, J); x0, z0 = ox - M, oz - M; t = time.time(); F = S.nuage.fenetre((I, J)); import dalles as DA
+                                                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 51, in fenetre
+    for k in s.n[q]: p, c = s.noeud(k); P.append(p); C.append(c)
+                            ~~~~~~~^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 43, in noeud
+    if k in s.f: s.f.pop(k).result()
+                 ~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 33, in _prend
+    raise err
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 31, in _prend
+    try: r = s.loc.s.get(E.B + f'ept-data/{k}.laz', timeout=90); r.raise_for_status(); open(f + '.tmp', 'wb').write(r.content); os.replace(f + '.tmp', f); return
+             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 717, in send
+    raise ConnectTimeout(e, request=request)
+requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='download.data.grandlyon.com', port=443): Max retries exceeded with url: /files/grandlyon/imagerie/mnt2018/lidar/ept/ept-data/0-0-0-0.laz (Caused by ConnectTimeoutError(<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e99ac410>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)'))
+  3663 s relief (3, 14) ÉCHEC
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 252, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1115, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 853, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 261, in _new_conn
+    raise ConnectTimeoutError(
+    ...<2 lines>...
+    ) from e
+urllib3.exceptions.ConnectTimeoutError: (<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e50b5bd0>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/retry.py", line 564, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='download.data.grandlyon.com', port=443): Max retries exceeded with url: /files/grandlyon/imagerie/mnt2018/lidar/ept/ept-data/0-0-0-0.laz (Caused by ConnectTimeoutError(<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e50b5bd0>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 252, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1115, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 853, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 261, in _new_conn
+    raise ConnectTimeoutError(
+    ...<2 lines>...
+    ) from e
+urllib3.exceptions.ConnectTimeoutError: (<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e99acf50>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 32, in un_relief
+    S_.sans_centre = 0 <= q[0] <= 3 and 0 <= q[1] <= 5; S_.nuage = sol2018.Nuage([q]); S_.nuage.prepare(q); t = time.time(); d, n, _ = R.calcule2(S_, *q); S_.nuage.ex.shutdown(wait=False)
+                                                                                                                                       ~~~~~~~~~~^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/relief.py", line 191, in calcule2
+    ox, oz = origine(I, J); x0, z0 = ox - M, oz - M; t = time.time(); F = S.nuage.fenetre((I, J)); import dalles as DA
+                                                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 51, in fenetre
+    for k in s.n[q]: p, c = s.noeud(k); P.append(p); C.append(c)
+                            ~~~~~~~^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 43, in noeud
+    if k in s.f: s.f.pop(k).result()
+                 ~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 33, in _prend
+    raise err
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 31, in _prend
+    try: r = s.loc.s.get(E.B + f'ept-data/{k}.laz', timeout=90); r.raise_for_status(); open(f + '.tmp', 'wb').write(r.content); os.replace(f + '.tmp', f); return
+             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 717, in send
+    raise ConnectTimeout(e, request=request)
+requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='download.data.grandlyon.com', port=443): Max retries exceeded with url: /files/grandlyon/imagerie/mnt2018/lidar/ept/ept-data/0-0-0-0.laz (Caused by ConnectTimeoutError(<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e50b5bd0>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)'))
+  3663 s relief (4, 14) ÉCHEC
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/retry.py", line 564, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='download.data.grandlyon.com', port=443): Max retries exceeded with url: /files/grandlyon/imagerie/mnt2018/lidar/ept/ept-data/0-0-0-0.laz (Caused by ConnectTimeoutError(<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e99acf50>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 32, in un_relief
+    S_.sans_centre = 0 <= q[0] <= 3 and 0 <= q[1] <= 5; S_.nuage = sol2018.Nuage([q]); S_.nuage.prepare(q); t = time.time(); d, n, _ = R.calcule2(S_, *q); S_.nuage.ex.shutdown(wait=False)
+                                                                                                                                       ~~~~~~~~~~^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/relief.py", line 191, in calcule2
+    ox, oz = origine(I, J); x0, z0 = ox - M, oz - M; t = time.time(); F = S.nuage.fenetre((I, J)); import dalles as DA
+                                                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 51, in fenetre
+    for k in s.n[q]: p, c = s.noeud(k); P.append(p); C.append(c)
+                            ~~~~~~~^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 43, in noeud
+    if k in s.f: s.f.pop(k).result()
+                 ~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 33, in _prend
+    raise err
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/sol2018.py", line 31, in _prend
+    try: r = s.loc.s.get(E.B + f'ept-data/{k}.laz', timeout=90); r.raise_for_status(); open(f + '.tmp', 'wb').write(r.content); os.replace(f + '.tmp', f); return
+             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 717, in send
+    raise ConnectTimeout(e, request=request)
+requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='download.data.grandlyon.com', port=443): Max retries exceeded with url: /files/grandlyon/imagerie/mnt2018/lidar/ept/ept-data/0-0-0-0.laz (Caused by ConnectTimeoutError(<HTTPSConnection(host='download.data.grandlyon.com', port=443) at 0x7f20e99acf50>, 'Connection to download.data.grandlyon.com timed out. (connect timeout=90)'))
+  3663 s relief (3, 15) ÉCHEC
+  3663 s 0 reliefs sur 4
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 38, in une_suite
+    try: m = __import__(nom); t = time.time(); dit(nom, q, m.fait(*q), round(time.time() - t), 's'); return 1
+                                                           ~~~~~~^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/arbres.py", line 168, in fait
+    r = calcule(*origine(I, J))
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/arbres.py", line 81, in calcule
+    x0, z0 = ox - MARGE, oz - MARGE; F = DA.fenetre(x0, z0, cote + 2 * MARGE, ('sol', 'soln', 'veg', 'vegn', 'vegm', 'bati', 'autrex', 'eau'))
+                                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/dalles.py", line 112, in fenetre
+    X0, X1 = (x0 - 1 + OX) / 100, (x0 + cote + 1 + OX) / 100; Y0_, Y1 = (OY - z0 - cote - 1) / 100, (OY - z0 + 1) / 100; tout = {f[:-4] for f in os.listdir(D) if f.endswith('.npz') and '.tmp' not in f}
+                                                                                                                                                 ~~~~~~~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/raw/laser/dalles/'
+  8817 s arbres (3, 14) ÉCHEC
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 38, in une_suite
+    try: m = __import__(nom); t = time.time(); dit(nom, q, m.fait(*q), round(time.time() - t), 's'); return 1
+                                                           ~~~~~~^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/arbres.py", line 168, in fait
+    r = calcule(*origine(I, J))
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/arbres.py", line 81, in calcule
+    x0, z0 = ox - MARGE, oz - MARGE; F = DA.fenetre(x0, z0, cote + 2 * MARGE, ('sol', 'soln', 'veg', 'vegn', 'vegm', 'bati', 'autrex', 'eau'))
+                                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/dalles.py", line 112, in fenetre
+    X0, X1 = (x0 - 1 + OX) / 100, (x0 + cote + 1 + OX) / 100; Y0_, Y1 = (OY - z0 - cote - 1) / 100, (OY - z0 + 1) / 100; tout = {f[:-4] for f in os.listdir(D) if f.endswith('.npz') and '.tmp' not in f}
+                                                                                                                                                 ~~~~~~~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/raw/laser/dalles/'
+  8817 s arbres (3, 15) ÉCHEC
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 38, in une_suite
+    try: m = __import__(nom); t = time.time(); dit(nom, q, m.fait(*q), round(time.time() - t), 's'); return 1
+                                                           ~~~~~~^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 38, in une_suite
+    try: m = __import__(nom); t = time.time(); dit(nom, q, m.fait(*q), round(time.time() - t), 's'); return 1
+                                                           ~~~~~~^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/arbres.py", line 168, in fait
+    r = calcule(*origine(I, J))
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/arbres.py", line 168, in fait
+    r = calcule(*origine(I, J))
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/arbres.py", line 81, in calcule
+    x0, z0 = ox - MARGE, oz - MARGE; F = DA.fenetre(x0, z0, cote + 2 * MARGE, ('sol', 'soln', 'veg', 'vegn', 'vegm', 'bati', 'autrex', 'eau'))
+                                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/arbres.py", line 81, in calcule
+    x0, z0 = ox - MARGE, oz - MARGE; F = DA.fenetre(x0, z0, cote + 2 * MARGE, ('sol', 'soln', 'veg', 'vegn', 'vegm', 'bati', 'autrex', 'eau'))
+                                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/dalles.py", line 112, in fenetre
+    X0, X1 = (x0 - 1 + OX) / 100, (x0 + cote + 1 + OX) / 100; Y0_, Y1 = (OY - z0 - cote - 1) / 100, (OY - z0 + 1) / 100; tout = {f[:-4] for f in os.listdir(D) if f.endswith('.npz') and '.tmp' not in f}
+                                                                                                                                                 ~~~~~~~~~~^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/dalles.py", line 112, in fenetre
+    X0, X1 = (x0 - 1 + OX) / 100, (x0 + cote + 1 + OX) / 100; Y0_, Y1 = (OY - z0 - cote - 1) / 100, (OY - z0 + 1) / 100; tout = {f[:-4] for f in os.listdir(D) if f.endswith('.npz') and '.tmp' not in f}
+                                                                                                                                                 ~~~~~~~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/raw/laser/dalles/'
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/raw/laser/dalles/'
+  8817 s arbres (4, 14) ÉCHEC
+  8817 s arbres (4, 15) ÉCHEC
+  8817 s arbres 0 sur 4
+  8818 s toits (4, 15) 0 immeubles, souches 0, lucarnes 0, édicules 0, démolis 0, refaits 0, écart médian 0.00 m 0 s
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 38, in une_suite
+    try: m = __import__(nom); t = time.time(); dit(nom, q, m.fait(*q), round(time.time() - t), 's'); return 1
+                                                           ~~~~~~^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/toits.py", line 86, in fait
+    r, _ = calcule(I, J)
+           ~~~~~~~^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/toits.py", line 46, in calcule
+    ox, oz = origine(I, J); x0, z0 = ox - MG, oz - MG; F = DA.fenetre(x0, z0, COTE + 2 * MG, ('bati', 'sol', 'soln'))
+                                                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/dalles.py", line 112, in fenetre
+    X0, X1 = (x0 - 1 + OX) / 100, (x0 + cote + 1 + OX) / 100; Y0_, Y1 = (OY - z0 - cote - 1) / 100, (OY - z0 + 1) / 100; tout = {f[:-4] for f in os.listdir(D) if f.endswith('.npz') and '.tmp' not in f}
+                                                                                                                                                 ~~~~~~~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/raw/laser/dalles/'
+  8818 s toits (3, 14) ÉCHEC
+  8818 s toits (3, 15) 0 immeubles, souches 0, lucarnes 0, édicules 0, démolis 0, refaits 0, écart médian 0.00 m 0 s
+  8818 s toits (4, 14) 0 immeubles, souches 0, lucarnes 0, édicules 0, démolis 0, refaits 0, écart médian 0.00 m 0 s
+  8818 s toits 3 sur 4
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 38, in une_suite
+    try: m = __import__(nom); t = time.time(); dit(nom, q, m.fait(*q), round(time.time() - t), 's'); return 1
+                                                           ~~~~~~^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/neufs.py", line 105, in fait
+    r = calcule(I, J)
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/neufs.py", line 68, in calcule
+    ox, oz = origine(I, J); x0, z0 = ox - MG, oz - MG; F = DA.fenetre(x0, z0, COTE + 2 * MG, ('bati', 'sol'))
+                                                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/dalles.py", line 112, in fenetre
+    X0, X1 = (x0 - 1 + OX) / 100, (x0 + cote + 1 + OX) / 100; Y0_, Y1 = (OY - z0 - cote - 1) / 100, (OY - z0 + 1) / 100; tout = {f[:-4] for f in os.listdir(D) if f.endswith('.npz') and '.tmp' not in f}
+                                                                                                                                                 ~~~~~~~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/raw/laser/dalles/'
+  8818 s neufs (3, 14) ÉCHEC
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 38, in une_suite
+    try: m = __import__(nom); t = time.time(); dit(nom, q, m.fait(*q), round(time.time() - t), 's'); return 1
+                                                           ~~~~~~^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/neufs.py", line 105, in fait
+    r = calcule(I, J)
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/neufs.py", line 68, in calcule
+    ox, oz = origine(I, J); x0, z0 = ox - MG, oz - MG; F = DA.fenetre(x0, z0, COTE + 2 * MG, ('bati', 'sol'))
+                                                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/dalles.py", line 112, in fenetre
+    X0, X1 = (x0 - 1 + OX) / 100, (x0 + cote + 1 + OX) / 100; Y0_, Y1 = (OY - z0 - cote - 1) / 100, (OY - z0 + 1) / 100; tout = {f[:-4] for f in os.listdir(D) if f.endswith('.npz') and '.tmp' not in f}
+                                                                                                                                                 ~~~~~~~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/raw/laser/dalles/'
+  8818 s neufs (4, 15) ÉCHEC
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 38, in une_suite
+    try: m = __import__(nom); t = time.time(); dit(nom, q, m.fait(*q), round(time.time() - t), 's'); return 1
+                                                           ~~~~~~^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/laser_lot.py", line 38, in une_suite
+    try: m = __import__(nom); t = time.time(); dit(nom, q, m.fait(*q), round(time.time() - t), 's'); return 1
+                                                           ~~~~~~^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/neufs.py", line 105, in fait
+    r = calcule(I, J)
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/neufs.py", line 68, in calcule
+    ox, oz = origine(I, J); x0, z0 = ox - MG, oz - MG; F = DA.fenetre(x0, z0, COTE + 2 * MG, ('bati', 'sol'))
+                                                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/neufs.py", line 105, in fait
+    r = calcule(I, J)
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/neufs.py", line 68, in calcule
+    ox, oz = origine(I, J); x0, z0 = ox - MG, oz - MG; F = DA.fenetre(x0, z0, COTE + 2 * MG, ('bati', 'sol'))
+                                                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/dalles.py", line 112, in fenetre
+    X0, X1 = (x0 - 1 + OX) / 100, (x0 + cote + 1 + OX) / 100; Y0_, Y1 = (OY - z0 - cote - 1) / 100, (OY - z0 + 1) / 100; tout = {f[:-4] for f in os.listdir(D) if f.endswith('.npz') and '.tmp' not in f}
+                                                                                                                                                 ~~~~~~~~~~^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/laser/dalles.py", line 112, in fenetre
+    X0, X1 = (x0 - 1 + OX) / 100, (x0 + cote + 1 + OX) / 100; Y0_, Y1 = (OY - z0 - cote - 1) / 100, (OY - z0 + 1) / 100; tout = {f[:-4] for f in os.listdir(D) if f.endswith('.npz') and '.tmp' not in f}
+                                                                                                                                                 ~~~~~~~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/raw/laser/dalles/'
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/raw/laser/dalles/'
+  8818 s neufs (3, 15) ÉCHEC
+  8818 s neufs (4, 14) ÉCHEC
+  8818 s neufs 0 sur 4
+  8818 s fini

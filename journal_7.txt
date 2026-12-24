@@ -1,0 +1,43 @@
+     3 s kit déballé 6 secteurs
+    20 s dalle 18435_51750 24.3 Mpoints 9 + 7 s
+    23 s dalle 18435_51740 24.6 Mpoints 16 + 4 s
+    36 s dalle 18440_51740 26.5 Mpoints 11 + 5 s
+    37 s dalle 18440_51745 25.1 Mpoints 10 + 4 s
+    48 s dalle 18440_51750 24.1 Mpoints 9 + 3 s
+    56 s dalle 18435_51745 24.3 Mpoints 46 + 6 s
+    57 s dalle 18445_51740 25.9 Mpoints 14 + 6 s
+    59 s dalle 18445_51745 23.9 Mpoints 6 + 5 s
+    67 s dalle 18445_51750 23.5 Mpoints 7 + 4 s
+    71 s dalle 18450_51745 26.6 Mpoints 7 + 6 s
+    72 s dalle 18450_51740 26.9 Mpoints 9 + 6 s
+    78 s dalle 18450_51750 26.1 Mpoints 8 + 4 s
+    78 s 12 dalles sur 12
+    89 s relief (6, 3) h -6.6 6.7 sol vu 0.753 dont 2023 0.6 points levés 28357 9 s
+    89 s relief (6, 4) h -6.0 5.3 sol vu 0.8 dont 2023 0.672 points levés 38078 9 s
+    89 s relief (5, 4) h -3.9 3.6 sol vu 0.714 dont 2023 0.594 points levés 56856 9 s
+    89 s relief (5, 3) h -6.0 9.5 sol vu 0.676 dont 2023 0.571 points levés 45384 10 s
+    92 s relief (7, 4) h -3.3 3.2 sol vu 0.773 dont 2023 0.642 points levés 34214 3 s
+    92 s relief (7, 3) h -5.2 4.0 sol vu 0.789 dont 2023 0.674 points levés 36833 3 s
+    92 s 6 reliefs sur 6
+    96 s arbres (6, 3) 507 arbres [154, 50, 158, 145] 201 buissons 10 haies 3 s
+    96 s arbres (5, 4) 1124 arbres [176, 90, 756, 102] 1011 buissons 29 haies 3 s
+    96 s arbres (5, 3) 1112 arbres [368, 108, 602, 34] 933 buissons 29 haies 3 s
+    96 s arbres (6, 4) 1115 arbres [134, 54, 805, 122] 1296 buissons 28 haies 3 s
+    97 s arbres (7, 3) 1639 arbres [285, 56, 1210, 88] 1361 buissons 78 haies 1 s
+    97 s arbres (7, 4) 1533 arbres [254, 60, 1157, 62] 1281 buissons 39 haies 1 s
+    97 s arbres 6 sur 6
+   100 s toits (6, 3) 31 immeubles, souches 403, lucarnes 0, édicules 112, démolis 5, refaits 8, écart médian 0.12 m 3 s
+   100 s toits (6, 4) 101 immeubles, souches 823, lucarnes 55, édicules 90, démolis 4, refaits 2, écart médian 0.15 m 3 s
+   100 s toits (5, 3) 117 immeubles, souches 904, lucarnes 73, édicules 144, démolis 0, refaits 4, écart médian 0.07 m 3 s
+   100 s toits (5, 4) 199 immeubles, souches 1327, lucarnes 64, édicules 147, démolis 0, refaits 1, écart médian 0.11 m 3 s
+   101 s toits (7, 3) 110 immeubles, souches 707, lucarnes 29, édicules 133, démolis 1, refaits 1, écart médian 0.18 m 1 s
+   101 s toits (7, 4) 199 immeubles, souches 1054, lucarnes 55, édicules 77, démolis 3, refaits 7, écart médian 0.19 m 1 s
+   101 s toits 6 sur 6
+   102 s neufs (5, 3) 4 neufs (les plus hauts : [("Cité Administrative d'État", 28.6, 2999), ('', 18.3, 141), ('', 7.8, 725), ('', 4.2, 196)]), 4 à retirer 1 s
+   102 s neufs (6, 4) 4 neufs (les plus hauts : [('', 32.9, 518), ('Parking loueurs', 28.8, 2765), ('', 5.0, 972), ('', 4.0, 126)]), 6 à retirer 1 s
+   102 s neufs (5, 4) 4 neufs (les plus hauts : [('', 16.9, 128), ('', 4.7, 98), ('', 3.6, 414), ('', 2.9, 38)]), 1 à retirer 1 s
+   103 s neufs (6, 3) 11 neufs (les plus hauts : [('Tour To-Lyon', 170.4, 1810), ('Tour Silex 2', 36.0, 3326), ('Hôtel Pullman', 34.9, 2002), ('', 34.4, 216)]), 13 à retirer 1 s
+   103 s neufs (7, 3) 3 neufs (les plus hauts : [('Le Constellation', 24.4, 744), ('', 21.7, 821), ('', 9.4, 59)]), 2 à retirer 1 s
+   103 s neufs (7, 4) 11 neufs (les plus hauts : [('Orange Lyon Lumière - Nord', 35.6, 2481), ('Orange Lyon Lumière - Sud', 32.9, 2207), ('', 18.1, 32), ('', 14.3, 36)]), 10 à retirer 1 s
+   103 s neufs 6 sur 6
+   103 s fini
