@@ -1,0 +1,48 @@
+outils à jour : outils du son 24/12 01:29
+Thu Dec 24 00:33:20 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "rv2", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 4, "graine": 31, "minutes": 40, "voix": ["bebert", "dede", "marinier.0", "jeando"]}
+[0;93m2026-12-24 00:33:48.077232161 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+bebert~vox310 4.453 {'duree': np.float64(6.49), 'per': 0.022, 'mos': 4.04, 'f0': 96.2, 'f0_etendue': 9.9, 'voise': 0.47, 'trou': 0.4} Pas contre toi, hein. C'est pour le principe. On a dit qu'on votait, alors on vote. Et si 
+bebert~vox311 4.075 {'duree': np.float64(6.4), 'per': 0.033, 'mos': 3.73, 'f0': 110.5, 'f0_etendue': 11.0, 'voise': 0.25, 'trou': 0.21} Ce n'est pas contre toi, c'est pour le principe. On a dit qu'on votait, alors on vote. Et 
+bebert~vox312 4.508 {'duree': np.float64(9.62), 'per': 0.0, 'mos': 4.25, 'f0': 117.1, 'f0_etendue': 9.1, 'voise': 0.42, 'trou': 1.37} C'est pas contre toi, hein. C'est pour le principe. On a dit qu'on votait, alors on vote. 
+bebert~vox313 4.646 {'duree': np.float64(7.9), 'per': 0.0, 'mos': 4.37, 'f0': 124.1, 'f0_etendue': 7.9, 'voise': 0.41, 'trou': 1.23} C'est pas contre toi, hein. C'est pour le principe. On a dit qu'on votait, alors on vote. 
+dede~vox310 4.995 {'duree': np.float64(8.03), 'per': 0.037, 'mos': 4.64, 'f0': 135.6, 'f0_etendue': 11.5, 'voise': 0.6, 'trou': 0.4} J'ai plus de voix, j'ai plus de genou, mais j'ai mon écharpe, 40 ans que je viens. Je m'as
+dede~vox311 3.665 {'duree': np.float64(6.25), 'per': 0.037, 'mos': 4.02, 'f0': 155.0, 'f0_etendue': 10.6, 'voise': 0.47, 'trou': 0.27} J'ai plus de voix, j'ai plus de genoux, mais j'ai mon écharpe, car en tant que je viens, j
+dede~vox312 3.319 {'duree': np.float64(6.4), 'per': 0.012, 'mos': 4.01, 'f0': 165.8, 'f0_etendue': 11.0, 'voise': 0.51, 'trou': 0.33} J'ai plus de voix, j'ai plus de genou, mais j'ai mon écharpe. 40 ans que je viens, je m'as
+dede~vox313 2.851 {'duree': np.float64(6.51), 'per': 0.012, 'mos': 3.76, 'f0': 171.1, 'f0_etendue': 14.6, 'voise': 0.56, 'trou': 0.2} J'ai plus de voix, j'ai plus de genoux mais j'ai mon écharpe car en tant que je viens, je 
+marinier.0~vox310 3.402 {'duree': np.float64(8.08), 'per': 0.044, 'mos': 3.4, 'f0': 86.5, 'f0_etendue': 3.7, 'voise': 0.37, 'trou': 0.01} T'es sur la mare, pas celle-là l'autre. Voilà. Le fleuve attend pas, mon gars. Il n'a jama
+marinier.0~vox311 3.482 {'duree': np.float64(6.89), 'per': 0.044, 'mos': 3.92, 'f0': 137.3, 'f0_etendue': 8.0, 'voise': 0.34, 'trou': 0.98} Terre sur la mare. Passer là l'autre, voilà. Le fleuve attend pas, mon gars. Il n'a jamais
+marinier.0~vox312 4.498 {'duree': np.float64(7.28), 'per': 0.074, 'mos': 4.46, 'f0': 117.4, 'f0_etendue': 6.8, 'voise': 0.48, 'trou': 0.14} Voilà. Le fleuve attend pas, mon gars. Il a jamais attendu personne, le fleuve.
+marinier.0~vox313 2.35 {'duree': np.float64(7.8), 'per': 0.088, 'mos': 2.5, 'f0': 129.6, 'f0_etendue': 27.4, 'voise': 0.21, 'trou': 0.0} D'ailleurs sur la mare, passez-la à l'autre. Voilà. Le fleuve attend pas, mon gars. Il n'a
+jeando~vox310 1.326 {'duree': np.float64(6.74), 'per': 0.034, 'mos': 3.38, 'f0': 246.0, 'f0_etendue': 7.9, 'voise': 0.53, 'trou': 0.13} Ah exactement et je rappelle à nos auditeurs que j'ai dormi dans ma voiture donc je suis t
+jeando~vox311 3.43 {'duree': np.float64(8.15), 'per': 0.08, 'mos': 3.29, 'f0': 172.6, 'f0_etendue': 16.1, 'voise': 0.57, 'trou': 0.05} Ah! Exactly. And I rappelle à nos auditors que j'ai dormi dans ma voiture, donc je suis tr
+jeando~vox312 2.452 {'duree': np.float64(8.32), 'per': 0.011, 'mos': 3.11, 'f0': 206.4, 'f0_etendue': 10.9, 'voise': 0.67, 'trou': 0.14} Exactement. Et je rappelle à nos auditeurs que j'ai dormi dans ma voiture, donc je suis tr
+jeando~vox313 1.187 {'duree': np.float64(6.92), 'per': 0.045, 'mos': 3.25, 'f0': 246.7, 'f0_etendue': 10.0, 'voise': 0.63, 'trou': 0.03} AAAAAH exactement ! Et je rappelle à nos auditeurs que j'ai dormi dans ma voiture donc je 
+fini en 965 s
+Thu Dec 24 00:49:54 UTC 2026
