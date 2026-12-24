@@ -252,11 +252,12 @@ def moderne(f, b, d, e, p, n, vis, ppm):
     pas_ = float(np.median(np.diff(et))) if len(et) > 1 else 3.3; pl = cv2.resize((p[3] + p[12] + .7 * p[4]).astype(np.float32), (w, h)); lim = int(max(0, min(h, (f['v1'] - bas) * ppm))); zone = vis[:lim]; verre = float((pl[:lim] > .4)[zone].mean()) if zone.sum() > 40 * ppm else 0.; aire = sum(o[3] * o[4] for o in k) / max(1., L * H)
     if H > 5 and L > 5 and (verre > .60 or aire > .60):
         ha = float(np.median([o[4] for o in k])); lg = float(np.median([o[3] for o in k])); e['mr'] = dict(y0=r2(bas), y1=r2(min(f['v1'] - .1, max(o[2] + o[4] for o in k) + .3)), et=r2(np.clip(pas_, 2.6, 4.5)), tr=r2(np.clip(lg if lg < 2.2 else lg / max(1, round(lg / 1.4)), .9, 2.2)), al=r2(np.clip(pas_ - ha, 0, 1.4))); e['ou'] = []; e['li'] = [l for l in e['li'] if l[0] != 'balcon']; return
-    if not (b['usage'] or 'Résidentiel').startswith('Résidentiel'):
+    if b.get('neuf') or not (b['usage'] or 'Résidentiel').startswith('Résidentiel'):
         W_, H_ = np.array([o[3] for o in k]), np.array([o[4] for o in k])      # bureaux récents tout en verre : les reflets donnent des ouvertures de toutes tailles, sans rang ni travée
         if (b['an'] or 1900) >= 1985 and len(k) > 11 and W_.std() > .45 * W_.mean() and H_.std() > .45 * H_.mean() and H > 7 and L > 5:
             et_ = b['h'] / b['niv'] if b.get('niv') and b['niv'] > 2 and 2.9 < b['h'] / b['niv'] < 4.6 else 3.5; e['mr'] = dict(y0=r2(bas), y1=r2(f['v1'] - .3), et=r2(et_), tr=1.35, al=.35, br=1); e['ou'] = []; e['li'] = [l for l in e['li'] if l[0] == 'corniche']
-        return
+            return
+        if not b.get('neuf'): return
     for l in e['li']:                                         # balcons déjà lus : seul leur garde-corps manque
         if l[0] == 'balcon' and len(l) == 6: l.append('barreaux' if (b['an'] or 1900) < 1965 else 'verre' if al(b['id'] + 'gc') < .35 else 'barreaux')
     larges = [o for o in e['ou'] if o[3] > 2.2 and .8 < o[4] < 2.7]
@@ -340,7 +341,7 @@ def facade(b, f, P, sans_px=False):
     if rue and not sans_px:                                   # le mur seul : la 3D pose fenêtres, volets et balcons ; sous rd.y, l'équipe boutiques dessine
         if e['rd']: mur_[min(len(mur_), lim + int(.5 * ppm)):] = Tv
         r_['px'] = enc(reduit(np.clip(mur_, 0, 255), f, ppm_proche(f)))
-    r_.update(T=Tv, etat='bon' if r['vu'] > .72 else 'partiel', Ly=[tuple(v / ppm for v in t) for t in r['Ly']], Lx=[tuple(v / ppm for v in t) for t in r['Lx']], rd=d['rd'], bas=d['bas'])
+    r_.update(T=Tv, v=VERSION, etat='bon' if r['vu'] > .72 else 'partiel', Ly=[tuple(v / ppm for v in t) for t in r['Ly']], Lx=[tuple(v / ppm for v in t) for t in r['Lx']], rd=d['rd'], bas=d['bas'])
     if rue and r['vu'] > .8 and len(r['Ly']) > 1 and len(r['Lx']) > 1 and a['res'] > 9: r_['don'] = 1
     return r_
 

@@ -1,0 +1,99 @@
+@ s10 « Ruban » — Zef, de jour, après l'acte 1. Florimond Clappier, adjoint aux Perspectives : trois inaugurations, neuf minutes, une seule paire de ciseaux.
+
+== annonce [sms:clappier]
+clappier : Cher administré, la Ville cherche un chauffeur ponctuel et silencieux. Vous êtes disponible, cela suffira.
+
+== rendezvous | Place des Terreaux. Un homme en écharpe, un coussin de velours, une paire de ciseaux dorés dessus.
+clappier : Vous êtes le chauffeur ?
+zef : On s'est déjà vus, nous.
+clappier : On me le dit partout. C'est l'affiche.
+zef : Il est passé où, l'ancien chauffeur ?
+clappier : Il a démissionné pendant mon discours sur l'écoute.
+zef : C'est payé ?
+clappier : Huit cents euros, ligne « rayonnement ». Trois inaugurations, neuf minutes.
+zef : Et les ciseaux, c'est qui qui les tient ?
+clappier (solennel) : Vous. Jamais la pointe vers le peuple.
+
+== route_banc [route] | En voiture. Les ciseaux sont sur les genoux de Clappier, sur leur coussin.
+zef : On commence par quoi ?
+clappier : Un banc. Participatif.
+zef : C'est quoi, un banc participatif ?
+clappier : On s'assoit dessus.
+zef : Et après ?
+clappier : Une vue. On a retiré ce qu'il y avait devant.
+zef : Y avait quoi ?
+clappier : Un arbre. Mais il faisait très arbre.
+
+== discours_banc | Un banc, un ruban, onze personnes.
+clappier (il se place) : Chers concitoyens. Un banc, c'est quoi ?
+clappier : C'est une chaise qui a renoncé à la solitude.
+clappier : Certains s'assoient. D'autres hésitent. Ce banc les réconcilie.
+clappier : On me dit : et le dossier ? Le dossier est à l'étude.
+clappier (il s'éloigne du micro, revient) : Un dernier mot. Ce n'est pas le dernier.
+clappier : Je déclare ce banc… assis.
+
+== route_vue [route] | En voiture.
+zef : Vous préparez, ou ça vous vient ?
+clappier : Ça me vient. Après, ça ne repart plus.
+zef : Ça se voit que vous aimez ça.
+clappier : Un discours, c'est un pont. On ne s'arrête pas au milieu.
+zef : Et sur la bande d'arrêt d'urgence ?
+
+== discours_vue | Une souche, un ruban, la même foule, qui a suivi.
+clappier (il ouvre les bras) : Ici, il y avait un arbre. Aujourd'hui, il y a une perspective.
+clappier : Regardez. On voit le parking. On ne l'avait jamais vu d'ici.
+clappier : Cet arbre n'est pas mort. Il est devenu un rapport.
+clappier : Deux cents pages. C'est vous dire s'il était grand.
+clappier : Certains l'aimaient. Nous les avons consultés, le lendemain.
+clappier : J'inaugure donc… une absence.
+
+== route_rien [route] | En voiture. Il reste peu de temps.
+zef : Et le troisième, c'est quoi ?
+clappier : Un emplacement.
+zef : Pour quoi faire ?
+clappier : C'est la question que pose le lieu.
+
+== discours_rien | Un carré peint par terre. Un ruban autour de rien.
+clappier (il montre le sol) : Vous ne voyez rien ? C'est normal. C'est un projet.
+clappier : Dans dix ans, ici, il y aura quelque chose. Ou une étude.
+clappier : On me demande combien. Je réponds : quelle hauteur !
+clappier : Un vide, ça se remplit. Un emplacement, ça se mérite.
+clappier : Derrière ce ruban, tout est possible. Devant aussi, remarquez.
+clappier : Je coupe. Et je pense à vous.
+
+== tousse [variantes] | Zef, au premier rang, les ciseaux à la main.
+zef (il tousse) : Hum. HUM.
+zef (il tousse) : Pardon. C'est le velours.
+zef : Oh là là. L'heure.
+zef (il applaudit tout seul) : Bravo !
+
+== reprend [variantes] | On l'a coupé au milieu d'une phrase. Il recommence.
+clappier : Je vous sens émus. Je reprends.
+clappier : On m'interrompt. C'est la démocratie. Je recommence.
+clappier : Où en étais-je ? Au début, je crois.
+
+== foule [fond] | Onze personnes, un ruban.
+passante : C'est pour quoi, le ruban ? Y a eu un crime ?
+passant : C'est fini ? On peut s'asseoir ?
+passant : Je viens pour le vin. Y a pas de vin ?
+passante : Il parle bien. Il dit quoi ?
+passant : Moi, je l'aimais bien, l'arbre.
+
+== coupe [variantes] | Le ruban tombe.
+clappier : Voilà. …Quelle sobriété.
+clappier : Applaudissez. Non ? Ce n'est pas grave. Pensez-le.
+
+== fin | Le troisième ruban est par terre. Un pigeon marche dessus.
+clappier : Trois symboles en neuf minutes ! On n'avait jamais dépassé deux. Et il pleuvait.
+zef : Et l'arbre, vous l'avez mis où ?
+clappier : En copeaux, dans les bacs à fleurs. Il participe.
+zef (il rend les ciseaux, par les anneaux) : Tenez. Avant que j'inaugure quelque chose.
+
+== echec_temps [variantes] | Trop tard.
+clappier : Dix minutes ! La presse est partie ! Enfin, le monsieur est parti !
+
+== echec_voiture [variantes] | La voiture ne roule plus.
+clappier : Une panne ? Parfait. Nous allons l'inaugurer.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+basile : Un banc, une vue, un vide : inaugurés. L'arbre était excusé.

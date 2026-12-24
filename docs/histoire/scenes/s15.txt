@@ -1,0 +1,100 @@
+@ s15 « En direct » — Zef, de jour. Ben a branché onze mille personnes sur le volant. Elles votent, il conduit.
+
+== annonce [sms:ben]
+ben : Frérot, j'ai eu une idée. Bon, c'est eux qui ont eu l'idée. Place Colbert. Prends pas de petit déjeuner.
+
+== rendezvous | Place Colbert. Ben, un téléphone sur le front, un autre à la main, une batterie en bandoulière.
+ben : Aujourd'hui, c'est plus moi qui décide. C'est eux.
+zef : Eux qui ?
+ben : Onze mille personnes. Elles votent, tu conduis.
+zef : Elles ont le permis ?
+ben : Statistiquement, y en a.
+zef : Et si elles votent un mur ?
+ben : Y a une modératrice.
+zef : Sérieuse ?
+ben : C'est ma mère.
+
+== depart | Dans la voiture. Un compteur tourne sur le tableau de bord.
+ben : On est en direct dans trois, deux… Ah, on y était déjà.
+
+== gauche [variantes] | Le vote est tombé.
+ben : À gauche ! Soixante et un pour cent !
+ben : Gauche ! C'est serré, mais c'est gauche !
+ben : Gauche, gauche, gauche ! Y en a un qui vote avec le nez !
+
+== droite [variantes] | Le vote est tombé.
+ben : Droite ! C'est historique !
+ben : À droite ! Le peuple a parlé !
+ben : Droite ! Ma mère demande poliment !
+
+== vite [variantes] | Le vote est tombé.
+ben : Plus vite ! Quatre-vingt-dix-huit pour cent ! Les deux autres, c'est ma mère !
+ben : Ils veulent soixante-dix ! Je leur ai dit que c'était cher !
+
+== chante [variantes] | Le vote est tombé.
+ben : Klaxonne ! Ils veulent un refrain !
+ben : Un concert ! Au klaxon ! Allez, avec du sentiment !
+
+== recule [variantes] | Le vote est tombé.
+ben : Marche arrière ! Y a un monsieur qui a payé pour ça !
+ben : Recule ! Ils trouvent que ça allait trop bien !
+
+== freine [variantes] | Le vote est tombé.
+ben : Stop ! Arrête tout ! Bouge plus !
+ben : À l'arrêt ! Ils veulent voir si t'écoutes !
+
+== demitour [variantes] | Le vote est tombé.
+ben : Demi-tour ! Ils ont changé d'avis ! C'est un peuple !
+ben : Dans l'autre sens ! On a oublié quelqu'un, il paraît !
+
+== bravo [variantes] | Ils ont aimé.
+ben : Douze mille ! Ils t'aiment ! Enfin, ils cliquent !
+ben : Y en a une qui pleure ! De joie, elle précise !
+ben : « Il conduit comme mon ex. » C'est un compliment, je crois !
+ben : Ma mère a mis un cœur ! Elle en met jamais !
+zef : Ils sont où, là ? Assis ?
+zef : Dis-leur que ça secoue !
+
+== rate [variantes] | Ils n'ont pas aimé.
+ben : On en perd ! On en perd mille !
+ben : « Il écoute rien. » C'est écrit. Avec trois fautes.
+ben : Ils demandent un autre chauffeur ! Y a un sondage !
+zef : C'est un sens interdit, ton peuple !
+zef : Et personne vote « doucement » ?
+
+== police [variantes] | Une sirène, derrière.
+ben : La police ! ON DOUBLE L'AUDIENCE !
+ben : Souris ! Non, pas toi, monsieur l'agent !
+
+== entracte [route] | Une minute sans vote. Onze mille personnes vont boire un verre d'eau.
+zef : Pourquoi tu fais ça, Ben ?
+ben : Parce que le soir, quand j'éteins, y a personne dans l'appartement.
+zef (un temps) : T'as qu'à venir manger.
+ben : Où ça ?
+zef : Chez ma mère. Elle vote pas, elle sert.
+
+== finale | Le compteur s'emballe.
+ben : Dernier vote ! C'est la finale ! Ils sont trente mille !
+
+== arret | La voiture est arrêtée. Quelque chose fume. Ben regarde ses deux téléphones.
+ben : Trente-quatre mille. On a battu le monsieur qui repasse des chemises.
+zef : Ils veulent quoi, maintenant ?
+ben : Ils votent… « Merci ». Soixante-douze pour cent.
+zef : Et les autres ?
+ben : « Encore ».
+zef : Et ta mère ?
+ben (il montre l'écran) : « Mets ton écharpe. »
+
+== arret_petit | La voiture est arrêtée. Ben secoue son téléphone.
+ben : Il en reste quatre cents. C'est une communauté. C'est plus intime.
+zef : Ils veulent quoi ?
+ben : Ils veulent savoir si c'est fini.
+
+== echec_voiture [variantes] | La voiture ne roule plus.
+ben : On est toujours en direct. Dis quelque chose. Quelque chose de VENDABLE.
+
+== echec_audience [variantes] | Il n'y a plus personne.
+ben : Zéro. Même ma mère est partie. Elle avait un truc sur le feu.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+basile : Onze mille conducteurs, un volant. Le secrétaire a voté « frein ». Il était minoritaire.

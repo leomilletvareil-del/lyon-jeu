@@ -1,0 +1,129 @@
+@ s23 « Course de nuit » — La nuit, Zef seul. Karim n'a plus de voiture libre. Une cliente veut rouler, sans dire où. Moment calme : on roule, elle parle, et à la fin elle paie avec un secret.
+
+== annonce [sms:karim]
+karim : T'es réveillé ? J'ai une cliente. Elle veut rouler. J'ai demandé où, elle a dit « oui ».
+
+== karim [tel:karim] | Vingt-trois heures quarante. Karim, sur un parking.
+karim : Place Ampère, sous l'arbre. Un manteau vert. Tu la fais rouler.
+zef : Où ?
+karim : Justement.
+zef : Elle est bizarre ?
+karim : Elle est polie. Moi, ça m'a perturbé.
+
+== monte | Place Ampère. Une femme de soixante et un ans, manteau vert, un sac tenu à deux mains.
+vialle : Bonsoir. Je peux monter devant ?
+zef : Vous montez où vous voulez. On va où ?
+vialle : Un peu partout. J'ai jusqu'au matin.
+zef : Et ça se trouve où, un peu partout ?
+vialle : Roulez. Je vous dirai les arrêts.
+
+== premiere | Le premier arrêt qu'elle a annoncé. Zef a failli freiner.
+zef : …Refaites ?
+vialle : C'est un arrêt. Je dis les arrêts.
+zef : C'est vous. LA VOIX ! Dans le métro, c'est vous !
+vialle : C'était moi. Dix-neuf ans. En mars, ils ont pris une machine.
+zef : Elle est bien ?
+vialle : Elle est parfaite. Elle respire pas.
+
+== ampere | Ils passent place Ampère.
+vialle (une autre voix, claire, posée, celle des quais) : Ampère.
+vialle : J'avais demandé qui c'était. On m'a dit : un savant. Alors je l'ai dite debout.
+
+== bellecour | Ils passent place Bellecour.
+vialle (la voix des quais) : Bellecour.
+vialle : Je l'enregistrais en premier. J'avais encore le café dans la voix.
+zef : Je prenais celui de sept heures douze. Je l'entendais, votre café.
+
+== cordeliers | Ils passent place des Cordeliers.
+vialle (la voix des quais) : Cordeliers.
+vialle : Un monsieur m'a écrit que j'avalais le d. J'ai recommencé. Il a plus jamais écrit.
+zef : Il était content.
+vialle : Oui. C'est bien dommage.
+
+== hotel | Ils passent devant l'Hôtel de Ville.
+vialle (la voix des quais) : Hôtel de Ville.
+vialle : Là, deux lignes se croisent. Faut parler plus fort, à cause des pas.
+
+== paquet | Ils montent vers Croix-Paquet.
+vialle (la voix des quais, qui penche un peu) : Croix-Paquet.
+vialle : Celle-là, elle est en pente. Si vous la dites à plat, les gens tombent.
+
+== rousse | Ils arrivent sur le plateau.
+vialle (la voix des quais) : Croix-Rousse.
+zef : Moi, je descends là.
+vialle : Tout le monde descend là comme si on l'attendait.
+zef (un temps) : Ben… oui.
+
+== vieux | Ils passent près de la cathédrale.
+vialle (la voix des quais ; elle sourit, et ça s'entend) : Vieux Lyon.
+vialle : Vous avez entendu ? Je souriais. La nouvelle, elle montre les dents.
+
+== perrache | Ils passent sous la gare.
+vialle (la voix des quais) : Perrache.
+vialle : Onze prises. Y a des mots tristes, on y peut rien. J'ai fini par la dire vite.
+
+== guillotiere | Ils passent la place, de l'autre côté du Rhône.
+vialle (la voix des quais, une demi-seconde trop tard) : Guillotière.
+vialle : Ce jour-là, ma mère était à l'hôpital. Ça s'entend sur le « t ». Écoutez bien, la prochaine fois.
+vialle (un temps) : Ah non. C'est vrai.
+
+== foch | Ils passent avenue Foch.
+vialle (la voix des quais) : Foch.
+vialle : C'est court. On a peur de le rater. J'en ai fait neuf, ils ont gardé la première.
+
+== guichard | Ils passent place Guichard.
+vialle (la voix des quais) : Place Guichard.
+vialle : Un soir, dans la rame, un homme s'est réveillé à ma voix. Il a dit merci, il est descendu. C'était pas son arrêt.
+
+== saxe | Ils passent au croisement de Saxe et Gambetta.
+vialle (la voix des quais) : Saxe, Gambetta.
+vialle : Ces deux-là, je les ai jamais imaginés s'entendre. J'ai laissé une petite place entre les deux.
+
+== chemin [variantes] | On roule. La ville est vide, elle regarde par la vitre.
+zef : Vous le prenez encore ?
+vialle : Une fois. Je suis descendue tout de suite. C'était comme croiser quelqu'un avec mon manteau.
+zef : Et à la maison, vous parlez ?
+vialle : J'ai un chat. Il descend jamais.
+vialle : Vous conduisez bien. On sent quelqu'un qui a écouté des arrêts.
+vialle : Elles sont gardées où, les vieilles voix ? Quelqu'un les range ?
+
+== reste [variantes] | Il ne s'est rien passé depuis un moment.
+vialle : Continuez. Y en a encore.
+vialle : Prenez par où vous voulez. Je les connais toutes par-dessous.
+
+== assez | Le ciel est moins noir du côté de la Part-Dieu.
+vialle : Ça va être le premier métro. Arrêtez-vous où vous voulez.
+zef : Où je veux ?
+vialle : N'importe où, c'est un arrêt. Il suffit de le dire.
+
+== terminus | Il s'est arrêté. Elle ne détache pas sa ceinture tout de suite.
+vialle : Je n'ai pas d'argent sur moi. J'ai autre chose. Vous êtes un Passot.
+zef : À quoi vous voyez ça ?
+vialle : Vous dites pardon aux feux rouges. Lui aussi.
+vialle : Le mardi, je prenais le dernier, pour m'écouter. Il y était. Quand je disais l'arrêt, il disait merci.
+zef (il rit) : Ça, c'est lui.
+vialle : Et il avait deux tickets.
+zef : Deux ?
+vialle : Toujours deux. Même tout seul.
+
+== terminus_avant | Zef ne trouve rien à dire.
+zef : Il devait se tromper.
+vialle (doucement) : Dix-neuf ans de suite ?
+
+== terminus_apres | Zef sait, maintenant.
+zef (un temps) : Je sais pour qui, l'autre.
+vialle : Elle l'a eu ?
+zef : Non. Je vais lui dire. Pour les tickets.
+
+== descend | Elle ouvre la portière. Elle remet son sac sous son bras.
+vialle (la voix des quais, une dernière fois) : Terminus. Tous les voyageurs sont invités à descendre.
+zef (quand la portière s'est refermée) : …Merci.
+
+== jo [sms:jo] | Beaucoup plus tard.
+jo : Il les gardait dans sa poche gauche. J'ai toujours cru qu'il oubliait de les jeter.
+
+== echec_voiture [variantes] | La voiture ne roule plus.
+vialle : Ce n'est rien. Un incident d'exploitation. Je sais le dire aussi.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+basile : Une passagère, douze arrêts, aucun métro. Le secrétaire a écouté dans le noir.
