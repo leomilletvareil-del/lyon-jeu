@@ -1,0 +1,78 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 04:43:28 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o076", "etape": "vox", "faire": "voix.prod:ouvrier"}
+1142 répliques restent, ce lot en prend 41
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 04:44:49.683937570 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 61
+ambiance_police_51_agente BON 3.642 {'prises': 2, 'duree': np.float64(2.1), 'per': 0.0, 'mos': 4.16, 'sim': 0.511, 'f0': 188.0, 's': 132.9} 
+ambiance_police_52_agent BON 3.601 {'prises': 2, 'duree': np.float64(2.56), 'per': 0.0, 'mos': 3.35, 'sim': 0.663, 'f0': 71.2, 's': 56.2} 
+ambiance_police_53_agente BON 4.236 {'prises': 2, 'duree': np.float64(2.17), 'per': 0.0, 'mos': 4.16, 'sim': 0.658, 'f0': 258.7, 's': 44.4} 
+ambiance_police_54_agent BON 4.311 {'prises': 2, 'duree': np.float64(2.89), 'per': 0.0, 'mos': 4.08, 'sim': 0.717, 'f0': 78.9, 's': 50.8} 
+ambiance_police_55_agente BON 3.84 {'prises': 2, 'duree': np.float64(3.22), 'per': 0.0, 'mos': 3.92, 'sim': 0.636, 'f0': 200.4, 's': 47.2} 
+ambiance_police_56_agent BON 3.148 {'prises': 2, 'duree': np.float64(2.15), 'per': 0.077, 'mos': 3.11, 'sim': 0.636, 'f0': 85.3, 's': 44.6} Et c'est fini. Tournez-vous.
+ambiance_police_57_agente BON 3.877 {'prises': 2, 'duree': np.float64(2.02), 'per': 0.0, 'mos': 3.92, 'sim': 0.655, 'f0': 173.9, 's': 43.0} 
+ambiance_police_58_agent BON 4.03 {'prises': 2, 'duree': np.float64(2.21), 'per': 0.0, 'mos': 3.91, 'sim': 0.734, 'f0': 94.8, 's': 47.1} 
+ambiance_police_59_agente BON 4.056 {'prises': 2, 'duree': np.float64(3.09), 'per': 0.0, 'mos': 3.61, 'sim': 0.714, 'f0': 177.8, 's': 47.1} 
+ambiance_police_60_agent BON 4.237 {'prises': 2, 'duree': np.float64(3.79), 'per': 0.0, 'mos': 4.35, 'sim': 0.72, 'f0': 99.2, 's': 71.8} 
+ambiance_police_61_agente BON 3.991 {'prises': 2, 'duree': np.float64(1.31), 'per': 0.0, 'mos': 3.94, 'sim': 0.602, 'f0': 193.7, 's': 31.2} 
+ambiance_police_62_agent BON 4.067 {'prises': 2, 'duree': np.float64(2.3), 'per': 0.0, 'mos': 4.29, 'sim': 0.596, 'f0': 129.1, 's': 38.7} 
+ambiance_police_63_agente BON 3.775 {'prises': 2, 'duree': np.float64(1.62), 'per': 0.0, 'mos': 3.31, 'sim': 0.661, 'f0': 192.7, 's': 32.3} 
+ambiance_police_64_agent FAIBLE 2.894 {'prises': 4, 'duree': np.float64(2.8), 'per': 0.138, 'mos': 3.23, 'sim': 0.677, 'f0': 143.7, 's': 121.9} Il remonte la rue à Contres. À Contres.
+ambiance_police_65_agente BON 3.906 {'prises': 2, 'duree': np.float64(5.05), 'per': 0.0, 'mos': 4.42, 'sim': 0.626, 'f0': 159.4, 's': 70.0} 
+ambiance_police_66_agent BON 3.978 {'prises': 2, 'duree': np.float64(3.62), 'per': 0.023, 'mos': 4.21, 'sim': 0.673, 'f0': 125.2, 's': 60.4} 
+ambiance_police_67_agente BON 3.421 {'prises': 2, 'duree': np.float64(2.41), 'per': 0.0, 'mos': 3.15, 'sim': 0.54, 'f0': 270.4, 's': 45.3} 
+ambiance_police_68_agent BON 2.683 {'prises': 2, 'duree': np.float64(3.04), 'per': 0.08, 'mos': 2.83, 'sim': 0.503, 'f0': 145.2, 's': 45.0} Il a coupé par la place, il y a une terrasse !
+ambiance_police_69_agente BON 3.664 {'prises': 2, 'duree': np.float64(2.85), 'per': 0.0, 'mos': 3.65, 'sim': 0.655, 'f0': 147.5, 's': 46.2} 
+ambiance_police_70_agent BON 3.335 {'prises': 2, 'duree': np.float64(3.09), 'per': 0.0, 'mos': 2.9, 'sim': 0.589, 'f0': 90.4, 's': 55.9} 
+ambiance_police_71_agente BON 3.829 {'prises': 2, 'duree': np.float64(2.39), 'per': 0.0, 'mos': 3.62, 'sim': 0.665, 'f0': 156.2, 's': 39.1} 
+ambiance_police_72_agent BON 4.362 {'prises': 2, 'duree': np.float64(4.86), 'per': 0.0, 'mos': 4.05, 'sim': 0.759, 'f0': 105.4, 's': 66.7} 
+ambiance_police_73_agente BON 4.184 {'prises': 2, 'duree': np.float64(2.7), 'per': 0.0, 'mos': 4.1, 'sim': 0.677, 'f0': 200.7, 's': 38.7} 
+ambiance_police_74_agent BON 3.423 {'prises': 2, 'duree': np.float64(3.74), 'per': 0.033, 'mos': 3.39, 'sim': 0.571, 'f0': 132.6, 's': 63.3} 
+ambiance_police_75_agente BON 4.41 {'prises': 2, 'duree': np.float64(2.39), 'per': 0.0, 'mos': 4.42, 'sim': 0.704, 'f0': 177.6, 's': 45.3} 
+ambiance_police_76_agent BON 3.24 {'prises': 2, 'duree': np.float64(3.27), 'per': 0.0, 'mos': 3.1, 'sim': 0.575, 'f0': 66.2, 's': 60.1} 
+ambiance_police_77_agente BON 4.187 {'prises': 2, 'duree': np.float64(5.19), 'per': 0.0, 'mos': 4.36, 'sim': 0.736, 'f0': 211.8, 's': 77.5} 
+ambiance_police_78_greffe BON 4.22 {'prises': 2, 'duree': np.float64(5.13), 'per': 0.0, 'mos': 4.43, 'sim': 0.595, 'f0': 246.7, 's': 105.1} 
+ambiance_police_79_greffe BON 4.265 {'prises': 2, 'duree': np.float64(3.95), 'per': 0.0, 'mos': 4.62, 'sim': 0.654, 'f0': 198.4, 's': 61.2} 
+ambiance_police_80_greffe BON 4.187 {'prises': 2, 'duree': np.float64(3.9), 'per': 0.0, 'mos': 4.15, 'sim': 0.702, 'f0': 208.3, 's': 61.9} 
+ambiance_police_81_greffe BON 3.556 {'prises': 2, 'duree': np.float64(4.51), 'per': 0.025, 'mos': 4.08, 'sim': 0.544, 'f0': 202.6, 's': 78.9} 
+ambiance_police_82_greffe BON 4.305 {'prises': 2, 'duree': np.float64(3.68), 'per': 0.0, 'mos': 4.38, 'sim': 0.748, 'f0': 194.8, 's': 60.7} 
+ambiance_police_83_greffe BON 3.936 {'prises': 2, 'duree': np.float64(2.59), 'per': 0.0, 'mos': 3.89, 'sim': 0.694, 'f0': 230.4, 's': 41.8} 
+ambiance_police_84_greffe BON 3.439 {'prises': 2, 'duree': np.float64(5.95), 'per': 0.0, 'mos': 4.17, 'sim': 0.422, 'f0': 196.7, 's': 89.5} 
+ambiance_police_85_greffe BON 3.412 {'prises': 2, 'duree': np.float64(3.0), 'per': 0.0, 'mos': 3.92, 'sim': 0.471, 'f0': 165.8, 's': 51.5} 
+ambiance_police_86_greffe BON 4.009 {'prises': 2, 'duree': np.float64(3.9), 'per': 0.027, 'mos': 4.56, 'sim': 0.615, 'f0': 182.9, 's': 67.7} 
+ambiance_police_87_greffe BON 4.191 {'prises': 2, 'duree': np.float64(4.41), 'per': 0.0, 'mos': 4.35, 'sim': 0.59, 'f0': 213.8, 's': 86.9} 
+ambiance_police_88_greffe BON 3.986 {'prises': 2, 'duree': np.float64(3.76), 'per': 0.024, 'mos': 4.26, 'sim': 0.585, 'f0': 199.0, 's': 60.5} 
+ambiance_police_89_greffe BON 4.1 {'prises': 2, 'duree': np.float64(3.64), 'per': 0.0, 'mos': 4.59, 'sim': 0.607, 'f0': 177.5, 's': 62.8} 
+ambiance_police_90_greffe BON 3.549 {'prises': 2, 'duree': np.float64(5.95), 'per': 0.049, 'mos': 3.92, 'sim': 0.635, 'f0': 205.7, 's': 91.3} 
+ambiance_police_91_greffe BON 4.115 {'prises': 2, 'duree': np.float64(3.87), 'per': 0.0, 'mos': 4.46, 'sim': 0.642, 'f0': 188.2, 's': 61.4} 
+temps moteur {'langue': 870, 'dit': 1370, 'vae': 113} audio 143 s
+fini en 2570 s
+Thu Dec 24 05:26:52 UTC 2026
