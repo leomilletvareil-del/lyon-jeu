@@ -26,7 +26,7 @@ export class TextureMorceaux {
     const gl = renderer.getContext(), T2 = gl.TEXTURE_2D; Object.assign(this, { r: renderer, gl, cote, depart, bc, niveaux: Math.log2(cote) - 1 });
     this.f = bc === 'etc' ? FORMAT_SRGB : bc ? gl.getExtension('WEBGL_compressed_texture_s3tc_srgb').COMPRESSED_SRGB_S3TC_DXT1_EXT : gl.SRGB8_ALPHA8; this.h = gl.createTexture(); this.lie(); gl.texStorage2D(T2, this.niveaux, this.f, cote, cote);
     gl.texParameteri(T2, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(T2, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(T2, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(T2, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(T2, gl.TEXTURE_MAX_LEVEL, this.niveaux - 1);
-    const x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameterf(T2, x.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(aniso, gl.getParameter(x.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); this.net(depart);
+    const x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameterf(T2, x.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(aniso, renderer.capabilities.getMaxAnisotropy())); this.net(depart);
     this.tex = new THREE.ExternalTexture(this.h); this.tex.colorSpace = THREE.SRGBColorSpace;
   }
   lie() { const { gl, r } = this, st = r.state; st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, this.h); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.bindBuffer(gl.PIXEL_UNPACK_BUFFER, null); }

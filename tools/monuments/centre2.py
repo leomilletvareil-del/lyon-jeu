@@ -241,6 +241,7 @@ def beaux_arts(m):
         if q.y1 > 25 and q.L > 15 and q.y0 < 2: m.corniche(q, 0, q.L, 24.55, .7, .75); modillons(m, q, 0, q.L, 24.1, .45, .4, .2, .62)
         if q.y0 > 20 and q.y1 > 31 and q.L > 10: cs = (2.55, 7.05, 11.4); m.sculpte(q, [R(rect(u - .68, 27.55, u + .68, 30.2), -.28, img=fen, mat='verre') for u in cs]); [m.corniche(q, u - 1.05, u + 1.05, 30.35, .28, .32) for u in cs]; m.corniche(q, 0, q.L, 27.05, .35, .3); m.corniche(q, 0, q.L, 31.55, .6, .65); modillons(m, q, 0, q.L, 31.15, .4, .4, .2, .62)
     q = Q_     # grand portail
+    m.ajoute(m.mappe(m.en_place(boite(21.52, .7, -1.35, 21.82, 24.6, -.5), q, 0, 0, 0), 'pierre'), 'taille', L=2)      # fente de 10 cm entre deux corps de la maquette : on voyait le ciel au travers
     if q.y0 < 2:
         fronton(m, q, 6.75, 2.95, 10.1, 1.6, .9, .1); d = q.n[[0, 2]]                                    # colonnes de marbre gris et perron : photo de la maquette, vues de rue 2022, sol au laser (place 1,90 m, seuil 2,80 m)
         for u in (4.46, 9.34): m.ajoute(m.mappe(m.en_place(boite(-.6, 1.2, -.3, .6, 2.45, .78), q, u, 0, 0), 'mur'), 'taille', L=2); m.ajoute(m.mappe(m.en_place(colonne(6.05, .40, 20, 'ionique'), q, u, 2.45, .28), 'marbre'), L=1); m.ajoute(m.mappe(m.en_place(boite(-.56, 8.5, -.3, .56, 10.1, .74), q, u, 0, 0), 'pierre'), 'taille', L=1)

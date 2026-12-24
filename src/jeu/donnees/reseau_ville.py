@@ -16,6 +16,7 @@ BBX = box(-1250, -2150, 1150, 870); dm = lambda v: int(round(v * 10)); cle = lam
 def nombre(s, d=None):
     try: return float(str(s).replace(',', '.').split(';')[0].split(' ')[0].replace('m', ''))
     except (ValueError, TypeError): return d
+COUVERTS = {'5005981', '397868774'}   # quai Perrache, sous l'échangeur : « covered » dans OpenStreetMap, de vrais tunnels pour nous (LASER, 24 décembre)
 def oui(p, k): return p.get(k) not in (None, 'no')
 def dehors(p): return not oui(p, 'indoor') and p.get('tunnel') not in ('building_passage_', 'culvert') and p.get('location') != 'underground' and not oui(p, 'covered_')
 
@@ -28,6 +29,7 @@ vus = set(); V = []; SIG = []; BUS = []
 for f in sorted(glob.glob(SRC + 'osm_*.pkl')):
     for p, t, L in pickle.load(open(f, 'rb')):
         i = p.get('_id'); h = p.get('highway')
+        if str(i).lstrip('w') in COUVERTS: p = {**p, 'tunnel': 'yes'}
         if not h or i in vus: continue
         if t == 'P':
             vus.add(i)
