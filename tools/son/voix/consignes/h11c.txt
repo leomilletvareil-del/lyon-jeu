@@ -1,0 +1,44 @@
+01 drunk puppet, mocking
+02 polite, composed
+03 outraged puppet, loud
+04 polite, addressing the silent man
+05 puppet shouting, protective
+06 puppet bargaining, conspiratorial, tipsy
+07 stiff, sincere panic
+08 puppet, triumphant philosophy
+09 puppet on stage, loud, slapstick
+10 on stage, dry comic timing
+11 on stage, dry, sleepy sarcasm
+12 on stage, refusing, stiff
+13 puppet to the audience, complaining loudly
+14 on stage, dry comic timing
+15 on stage, dry, precise
+16 on stage, administrative, stiff
+17 puppet, threatening, loud
+18 on stage, calm superb threat
+19 on stage, dry, decisive
+20 on stage, administrative threat
+21 laughing woman in an audience, delighted
+22 laughing man in an audience, proud
+23 bored spectator, half voice
+24 half voice, pitying
+25 puppet, suddenly gruff and tender
+26 sincere, simple
+27 puppet, after a silence, low, embarrassed tenderness
+28 whispering, scared
+29 whispering, dry
+30 whispering, protesting
+31 whispering, expert
+32 whispering to a big dog, squeezed, tender
+33 whispering, proud
+34 hushed, bored night guard
+35 hushed, philosophical night guard
+36 bored, wondering
+37 vague
+38 flat
+39 whispering, straining
+40 whispering, dry
+41 shouting, waking up
+42 shouting back, running
+43 reading minutes, breathless, delighted
+44 reading minutes, breathless, sad for the dog

@@ -1,0 +1,63 @@
+01 low, in the fog, quoting
+02 professional, low, examining a lock
+03 uneasy, low
+04 deadpan
+05 choking slightly, embarrassed
+06 surprised, soft
+07 weak excuse
+08 gentle statement
+09 talking too fast to hide his fear
+10 dry, kind
+11 teasing back, relieved
+12 shouting up to a grate, echoing
+13 shouting from afar, worried
+14 shouting, annoyed
+15 shouting, panicking
+16 shouting an order
+17 concentrated, listening, precise
+18 concentrated, encouraging
+19 calling out, alarmed
+20 calling out, sharp
+21 dry, calling out
+22 lost, talking loudly in the fog
+23 embarrassed, driving
+24 anxious, calling to the ground
+25 anxious, tender, pleading
+26 dry, distant, from below
+27 relieved, tender, breath out
+28 furious neighbour shouting from a window
+29 shouting back, sincere
+30 after a pause, disarmed, polite
+31 hushed, dreamy guard
+32 hushed, convinced
+33 hushed, argumentative
+34 hushed, bureaucratic
+35 hushed, worried
+36 hushed, blasé
+37 hushed, offended
+38 yelling, heartbroken
+39 very embarrassed, polite
+40 low, deducing
+41 low, intrigued
+42 very low, troubled, one word
+43 reading with her fingertips, low, slow
+44 shouting from afar, panicked
+45 shouting from afar, scrupulous
+46 shouting from afar, exasperated
+47 public speech, pompous, building up
+48 public speech, stopped in mid-phrase, astonished
+49 exhausted, polite, soaked
+50 public speech, instantly enthusiastic
+51 between his teeth, smiling, furious whisper
+52 exhausted, dry
+53 eager, soft
+54 tired, precise
+55 worried
+56 tired, solving it
+57 joking, then not so sure
+58 soft, noticing her silence
+59 dreamy, tired, soft
+60 frightened, trying to stay calm, echo
+61 very small, frightened
+62 calm despair, dignified, low
+63 reading minutes, breathless, discreet complicity
