@@ -5,7 +5,7 @@ const MANGE = /restaurant|bouchon|brasserie|bistro|caf[eé]|bar\b|pub\b|pizz|cr[
 /** nappes : paquet, son, volume de base, étouffée par la voiture */
 const NAPPES = {
   rue: ['amb_rue', 0.62], terrasse: ['amb_terrasse', 0.6], marche: ['amb_marche', 0.8], place: ['amb_place', 0.4], trafic: ['amb_circulation', 0.55], loin: ['amb_loin', 0.4], quai: ['amb_quai', 0.55], parc: ['amb_parc', 0.5], vent: ['amb_vent', 0.45], haut: ['amb_vent_haut', 0.5],
-  pluie: ['amb_pluie', 0.62], averse: ['amb_pluie_forte', 0.6], toit: ['amb_pluie_toit', 0.7], gouttes: ['amb_gouttes', 0.55], metro: ['amb_metro', 0.6], gare: ['amb_gare', 0.55], bistrot: ['amb_bistrot', 0.6], salle: ['amb_salle', 0.3], eglise: ['amb_eglise', 0.45], stade: ['amb_stade', 0.6],
+  pluie: ['amb_pluie', 0.55], averse: ['amb_pluie_forte', 0.55], toit: ['amb_pluie_toit', 0.55], gouttes: ['amb_gouttes', 0.55], metro: ['amb_metro', 0.6], gare: ['amb_gare', 0.55], bistrot: ['amb_bistrot', 0.6], salle: ['amb_salle', 0.3], eglise: ['amb_eglise', 0.45], stade: ['amb_stade', 0.6],
 };
 export class Ville {
   constructor(jeu, sys) { this.jeu = jeu; this.sys = sys; this.n = new Map(); this.t = 0; this.pts = null; this.c = { nuit: 0, pluie: 0 }; this.hasard = { klaxon: 14, sirene: 90, chien: 40, pigeon: 9, oiseau: 6, voix: 25, volet: 30, moto: 35 }; this.cl = { h: -1, q: -1 }; this.fixes = []; }

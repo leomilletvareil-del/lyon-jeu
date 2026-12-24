@@ -24,7 +24,7 @@ Tout est dans `src/rendu/`. Aucune bibliothèque d'effets : les passes d'image s
 ## Interface
 `R = { renderer, scene, camera, mat, niveau, ambiance, regle(nom, duree), maj(dt, cible), rend(), taille(l, h) }`, plus :
 - `R.lampes.ajoute([{ x, y, z, couleur, portee, intensite, dir?, angle?, douceur?, halo?, actif? }])` rend `{ lampes, change(), retire() }`. Pour des phares : modifier `lampes[i].x…` puis `change()`. Intensité 1 = un lampadaire. `dir` + `angle` (rad) = faisceau. `halo: 0` = pas de halo.
-- `R.vitesse` (m/s, flou de mouvement au-dessus de 4), `R.distanceNette` (m, ce qui est plus près reste net : la voiture du joueur), `R.post.dof = { distance, ouverture, max }` ou `null` (vues fixes), `R.expoAuto` (force de l'œil, 0,33 ; 0 = exposition fixe).
+- `R.vitesse` (m/s, flou de mouvement au-dessus de 4), `R.distanceNette` (m, ce qui est plus près reste net : la voiture du joueur), `R.post.dof = { distance, ouverture, max }` ou `null` (vues fixes), `R.expoAuto` (force de l’œil, sinon `vif` du moment ; 0 = exposition fixe).
 - `R.echelle`, `R.echelleMin`, `R.dynamique` : définition interne. `await R.precompile()` une fois, à la fin du chargement (voir « Rien ne se fige »).
 - `R.doux.attente` : nombre d'objets pas encore montrés parce que leur programme se fabrique (0 = l'image est complète) ; `await R.doux.pret(6)` attend ce moment, six secondes au plus : utile sous un écran noir. `R.carte` : nom de la carte graphique ; `R.simulee` : vrai dans nos essais sans carte.
 - `R.cadence.texte()` (une ligne pour l'affichage de contrôle), `R.cadence.etat()` -> `{ gpu, duree, limite: 'carte graphique' | 'processeur' | '', echelle, palier, passes }` en millisecondes ; `R.cadence.detail = true` mesure aussi chaque étape. La définition ne baisse que si c'est la carte graphique qui peine ; `R.cadence.cible = 1 / 120` pour un écran rapide. `R.cadence.conseil()` : le niveau qui conviendrait à cette machine (null pendant les 20 premières secondes).
@@ -109,12 +109,24 @@ Fabriquer un programme de la carte graphique prend de 20 ms à une seconde, et s
 - **Les autres équipes n'ont rien à faire**, sauf : ne pas mettre `needsUpdate = true` sur une matière déjà montrée si cela change sa forme (poser une image blanche dès le début, puis changer l'image), et partager les matières plutôt qu'en créer une par objet.
 - Une heure, un temps, un effet ne changent que des nombres : jamais un programme. Essai : `tools/rendu/programmes.js` (compte les programmes ajoutés par l'heure, la pluie, la neige, une explosion, cinq lieux, puis compare l'image douce à l'image directe).
 - Dans nos essais (carte simulée), rien n'est remis à plus tard et les fautes des nuanceurs sont lues ; sur une vraie carte on ne les demande pas, chaque question l'arrêterait.
-- Le nombre de points par pixel (MSAA) ne change jamais en jeu : sur un Mac, cela refait tous les programmes.
+- Le nombre de points par pixel (MSAA) ne change jamais en jeu : sur un Mac, cela refait tous les programmes. Il est choisi avant la partie : 4, ou 2 au-delà de 3,2 millions de points.
+- **Safari** (`R.doux.prudent`) : demander si un programme est prêt attend que la carte ait vidé toute sa file (mesuré : 1,4 à 2 s). On en fabrique donc un seul à la fois en jeu, quatre au chargement, et on ne pose la question qu'une demi-seconde plus tard.
+- `R.doux.lourds` : les premiers dessins qui ont pris plus de 16 ms en jeu, avec la matière et l'objet ; c'est là qu'une image ou une forme est envoyée d'un coup.
+- Mesuré sur un Mac de GitHub sous Chrome (24 décembre, 6 h 37) : 87 programmes faits au chargement ; ensuite une journée entière, cinq temps, une explosion et cinq lieux n'en ajoutent que deux.
+
+## Aucune valeur folle à l'écran
+Une division par zéro, `atan(0, 0)`, `normalize` d'un vecteur nul ou `pow` d'un négatif ne donnent pas un nombre : Chrome s'en remet, Safari affiche du blanc éclatant au soleil (vu sur les monuments le 24 décembre). `lyFou(x)` (dans `COMMUN`) le détecte par ses bits, car `isnan()` est supprimé par un compilateur pressé. La lumière commune remplace une normale, une rugosité, un métal ou une couleur folle avant de s'en servir, et borne la couleur finale à 400. C'est un filet, pas une solution : la cause est toujours à corriger dans le nuanceur fautif. Souvent, un commentaire `//` au milieu d'une ligne a avalé un calcul : `/* … */`, toujours.
+
+## Mémoire de la carte
+- Photos des matières : couleur et hauteur `A`, normale, rugosité et occlusion `B`. Au niveau haut, `B` est en demi-taille (45 Mo au lieu de 181), exacte.
+- `A` peut être comprimée en BC3 (45 Mo au lieu de 181) : montrée d'abord en demi-taille, puis échangée d'un coup pendant la partie quand l'ouvrier (`src/rendu/ouvrier.js`, `bc3.js`) a rendu ses 34 couches. Si l'ouvrier échoue, les photos entières reviennent. Interrupteur : `SERRE` dans `materiaux.js` ; `?serre` l'essaie, `?serre=panne` essaie le secours ; `tools/rendu/essai_serre.js`.
+- L'atlas d'ombres n'a plus qu'une image d'un octet par point à côté de sa profondeur (24 Mo au lieu de 96).
+- Ombres au-delà de 200 m : ni mobilier, ni devantures, ni passants, ni voitures, ni arbres proches, ni détails de monuments ; une seule grande cascade par image.
 
 ## Étalonner l'image contre de vraies photos
 L'image est réglée hors ligne : `tools/rendu/decompose.js` donne, pour chaque vue, trois images HDR (tout, sans soleil, sans soleil ni rebond) ; `tools/rendu/etalonne.py` les recombine et les compare aux vraies rues de `shots/compare/` (`tools/ferme/compare.py`). But : clarté L* de 5, 14, 25, 40, 60, 74, 91 aux centiles 2, 10, 25, 50, 75, 90, 98 en moyenne, couleur moyenne faible (C* de 6). Ne pas toucher à `JOUR` sans refaire cet essai. Planches : `python3 tools/rendu/planche.py`.
 - `chaud`, `froid` (JOUR) : part de leur couleur que gardent le soleil et la lumière diffuse du ciel. À midi une pierre blanche reste blanche, au couchant tout dore.
-- `cle` : clarté moyenne (logarithmique) pour laquelle l'œil ne corrige rien : 0,085 de jour, 0,135 la nuit. En dessous il s'ouvre, au-dessus il se ferme, à la puissance `R.expoAuto` (0,33), entre 0,60 et `monte`. Une valeur loin de la vraie clarté bloque l'œil sur sa limite : c'était le défaut du 23 décembre (places trop blanches, rues à l'ombre trop sombres).
+- `cle` : clarté moyenne (logarithmique) pour laquelle l'œil ne corrige rien : 0,085 de jour, 0,135 la nuit. En dessous il s'ouvre, au-dessus il se ferme, à la puissance `vif` (environ 0,5), entre 0,55 et `monte`. Une valeur loin de la vraie clarté bloque l'œil sur sa limite : c'était le défaut du 23 décembre (places trop blanches, rues à l'ombre trop sombres).
 - **Charte de gris** : vues `charte_midi`, `charte_matin`, `charte_apresmidi`, `charte_soir` de `tools/rendu/vues.js`. Au soleil de midi, à plat : le gris 18 % doit être lu entre 130 et 150, le blanc 90 % entre 236 et 246, jamais 255 ; à l'ombre, le gris 18 % entre 70 et 95.
 - `contraste` : pente des clairs ; `pied` : pente des ombres ; `blanc` : point blanc ; `local`, `monte` : exposition locale et plafond de l'exposition automatique (les monter aplatit l'image).
 - `LY_SOL` : la clarté des sols est plafonnée (environ 0,35) ; `LY_CONTACT` : ombres de contact d'écran, niveau haut seulement.
@@ -124,8 +136,10 @@ L'image est réglée hors ligne : `tools/rendu/decompose.js` donne, pour chaque 
 tools/ferme/images.sh lumiere shots/lumiere/lot "$(cat lots.json)" & tools/rendu/recolte.sh lumiere-<heure> shots/lumiere/apres "0 1 2"     # images sur la ferme, reprises lot par lot sans attendre la fin
 node tools/rendu/verifie_glsl.mjs [haute|moyenne|legere]          # 5 s, sans navigateur : lit tous les shaders et fait tourner le code ; À LANCER AVANT CHAQUE PHOTO
 node tools/rendu/essai_ciel.mjs a.jpg "heuredoree:275:20" "apresmidi:330:22:meteo.nuages=.5,heure=14"     # aperçu du ciel sans navigateur (nom:azimut:site:réglages)
+LOTS=lots.json OUTIL=tools/rendu/mac_lots.mjs tools/rendu/mac.sh shots/lumiere/macphotos      # les mêmes lots sur une vraie carte : cinquante vues en dix minutes
+OUTIL=tools/rendu/mac_safari.mjs tools/rendu/mac.sh shots/lumiere/safari haute 1512x945 webkit  # contrôle rapide dans Safari : fautes, points brûlés, à-coups, six lieux
 tools/verrou.sh node tools/photo.mjs lab/jeu.js jacobins --brut && python3 tools/rendu/developpe.py b.jpg shots/jeu/jacobins.f16 --p expo=1.3,contraste=1.1    # courbe réglée hors ligne sur l'image HDR
-tools/verrou.sh python3 tools/rendu/nuages.py                     # bruits des nuages (public/assets/ciel/nuages.pk)
+tools/verrou.sh python3 tools/rendu/nuages.py [--cirrus]          # bruits des nuages (public/assets/ciel/nuages.pk) ; --cirrus : seulement les nappes d'altitude
 tools/verrou.sh python3 tools/rendu/lueurs.py [apercu.png]         # lampadaires et circulation au loin (public/assets/ciel/lueurs.pk) ; à refaire quand RUES change ses lampadaires
 node tools/photo.mjs lab/jeu.js fourviere_or --js "$(cat tools/rendu/vues.js)"     # vues à caméra libre du vrai jeu (Fourvière, toits, quais), et bilan des programmes
 tools/verrou.sh python3 tools/rendu/alpes.py                      # horizon de montagnes d'après les sommets d'OpenStreetMap

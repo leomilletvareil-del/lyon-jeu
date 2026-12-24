@@ -1,0 +1,64 @@
+@ c2 « Sous la bâche » — Contrat à répétition. Les Mariniers ont toujours quelque chose à déplacer, et une raison de ne pas regarder. Quatre chargements, quatre façons de conduire.
+
+== commande_civelles [variantes] | Quai Maréchal-Joffre. Nono, des Mariniers, chuchote même quand il est seul.
+1 marinier~Nono : C'est vivant. Si tu freines, elles changent d'avis.
+2 marinier~Nono : Des civelles. Y en a une qui s'appelle Sylvie. On sait plus laquelle.
+
+== commande_vin [variantes] | Quai Maréchal-Joffre. Nono chuchote.
+3 marinier~Nono : Douze caisses. Y dort. Un virage trop sec, tu le réveilles.
+4 marinier~Nono : À plat. Toute la route à plat. C'est un vin qui a le mal de mer.
+
+== commande_fromage [variantes] | Quai Maréchal-Joffre. Nono chuchote, un mouchoir sur le nez.
+5 marinier~Nono : Des saint-marcellins. T'arrête pas. Si tu t'arrêtes, y descendent.
+6 marinier~Nono : Tant que tu roules, ça sent derrière. À l'arrêt, ça sent partout.
+
+== commande_truffes [variantes] | Quai Maréchal-Joffre. Nono chuchote, et il regarde l'heure.
+7 marinier~Nono : Des truffes. Ça perd un pour cent à la minute. Et le client, y pèse.
+8 marinier~Nono : C'est noir, c'est moche, et ça vaut plus que le camion. File.
+
+== monte [variantes] | La camionnette est bâchée. Nono a déjà regardé ailleurs.
+9 marinier~Nono : La bâche, tu la soulèves pas. Même si ça parle.
+10 marinier~Nono : T'es jamais venu. Et moi, je suis pas là.
+
+== civelles_mal [variantes] | Une secousse.
+11 zef : Pardon ! Pardon, les filles !
+12 zef : Ça clapote. J'aime pas quand ça clapote.
+13 fine : Elles se sont toutes tournées du même côté. Je les entends.
+
+== vin_mal [variantes] | Un virage trop pris.
+14 zef : Y tinte. Un vin qui tinte, c'est un vin qui pleure.
+15 fine : C'était un la. Une bouteille entière, c'est un la.
+16 fine : Et celle-là, un si bémol. Elle est fendue.
+
+== fromage_mal [variantes] | On est arrêté. Les gens se retournent.
+17 passant : Oh, ça cocotte ! C'est quoi, là-dedans ?
+18 passante : Monsieur, y a quelqu'un de mort dans votre camion ?
+19 passant : Avancez ! Avancez, par pitié !
+20 zef : C'est pas moi, c'est le chargement !
+
+== truffes_mal [variantes] | Une minute de plus.
+21 zef : Y maigrissent. Je les entends maigrir.
+22 fine : Un pour cent de plus. Enfin, de moins.
+
+== attaque [variantes] | Dans la radio de bord, tout bas.
+23 marinier~Nono : T'as du monde derrière. C'est pas nous. Nous, on klaxonne.
+24 marinier~Nono : Une camionnette, deux blancs. Y viennent pour la bâche.
+
+== semes [variantes] | Il n'y a plus personne dans le rétroviseur.
+25 zef : Perdus. Et j'ai presque pas freiné.
+26 fine : Ils ont pris à gauche. Nous aussi, mais pas la même.
+
+== livre_bien [variantes] | Le client soulève un coin de la bâche.
+27 passant~Le client : Rien de cassé ? Rien de mort ? Vous êtes sûr que vous venez de chez les Mariniers ?
+28 passant~Le client : Parfait. Je vous ai jamais vu. À la semaine prochaine.
+
+== livre_mal [variantes] | Le client soulève un coin de la bâche. Il le repose.
+29 passant~Le client : On va dire que c'est un assortiment.
+30 passant~Le client : Je prends. Je prends, mais je souffre.
+
+== echec [variantes] | Le chargement est perdu.
+31 marinier~Nono : C'est foutu. J'entends d'ici que c'est foutu.
+32 marinier~Nono : Je dirai à Gaston que t'as eu un malheur. Je dirai pas que c'est toi, le malheur.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+33 basile : Un chargement, provenance inconnue, destination inconnue. Livré. J'ai signé illisible.

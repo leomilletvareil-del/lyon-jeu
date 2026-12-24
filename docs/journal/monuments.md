@@ -2,6 +2,7 @@
 
 ## 24 décembre, 6 h 50 (reprise de 6 h 28)
 **Faute trouvée dans `fabrique.trouve()`** : depuis la création de `centre3.py`, hier soir, cinq monuments étaient refaits avec leur vieille version de `details.py` (importée en chaîne), au lieu de celle de `centre2.py` : Fourvière, palais Saint-Pierre, Bourse, gare Saint-Paul, hôtel des Postes. Corrigé (la fonction doit être écrite dans le module) ; les cinq sont refaits ce matin.
+**Ma faute de 1 h 45** : un commentaire `//` posé au milieu d'une ligne du nuanceur (`matieres.js`, `MAP`) avalait le calcul de la normale. La version mise en ligne dans la nuit a donc perdu joints, grain et relief des monuments, et donnait des murs blancs sous Safari. Trouvée par LUMIÈRE, réparée par le CHEF à 7 h 07. Dans un nuanceur écrit sur de longues lignes : `/* … */` seulement, et `node tools/lignes.mjs` après chaque retouche.
 **Murs sans photo** : `centre3.pignons` (enduit uni) pour les murs de côté où la photo aérienne plaque les toits voisins. Fait à Saint-Polycarpe et Saint-Just ; à étendre là où l'on voit une coulée noire.
 
 ## 24 décembre, 2 h 15 (reprise de 1 h 28)

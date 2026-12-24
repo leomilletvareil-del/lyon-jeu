@@ -72,6 +72,7 @@ export const PERSONNAGES = {
   mouton: P('Brigadier Mouton', 'Régis Mouton', 53, 'brigadier-chef', '#8f9bb0', 'male-adult-13', V('h', 53, -1, 0.82, 'lente, placide, la bouche un peu pleine'), { camp: 'police', ideal: 'male-adult-14', lieu: 'surete', habits: { couleurs: { manteau: 0x2a3342 } }, relations: { jo: 'sait, et se tait' } }),
 
   // ---------- les originaux
+  vialle: P('Madame Vialle', 'Odile Vialle', 61, 'la voix des arrêts, remplacée', '#6fae8f', 'female-adult-02', V('f', 61, 0, 0.9, 'claire, posée, placée ; quand elle dit un arrêt, c’est la voix des quais : nette, égale, un sourire au bout'), { ideal: 'female-agee-09', lieu: 'ampere', habits: { manteau: 1, sac: 1, longueur: 0.6, couleurs: { manteau: 0x2f6b4c, bas: 0x2a2c33 } } }),
   hippolyte: P('Gnafron', 'Hippolyte, et surtout Gnafron', 66, 'marionnettiste muet', '#b5533c', 'business-male-07', V('h', 66, 2, 1.1, 'celle de la marionnette : avinée, insolente'), { lieu: 'ficelle' }),
   sidoine: P('Sidoine', 'Sidoine Mercurol', 35, 'guide de la Lyon mystérieuse', '#8d7ab8', 'male-adult-02', V('h', 35, -1, 0.9, 'mystique de bazar'), { ideal: 'male-adult-09', lieu: 'saint_jean', habits: { echarpe: 1, manteau: 1 } }),
   ambroise: P('Chef Cardon', 'Ambroise Cardon', 51, 'deux étoiles', '#d8d2c4', 'business-male-06', V('h', 51, 0, 1.05, 'tragique'), { lieu: 'cardon' }),
