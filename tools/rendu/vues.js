@@ -15,7 +15,7 @@
     toits_nuit: { amb: 'nuit', sol: [60, -200], cam: [40, 60, 40], vers: [-560, 90, -480], fov: 48, autour: [[-330, -480]] },
   };
   // charte de gris (3, 9, 18, 36, 90 % de clarté, à plat et debout), au soleil et sous un auvent, au milieu de la place des Terreaux : la page écrit les valeurs lues à l'écran
-  for (const [suf, h] of [['midi', 13.7], ['apresmidi', 15.6], ['matin', 9], ['soir', 19.62]]) VUES['charte_' + suf] = { heure: h, temps: h > 19 ? 'soir' : h < 10 ? 'matin' : 'beau', sol: [92, -1046], cam: [86, 1.75, -1052], vers: [86, 0, -1055.4], fov: 66, charte: true };
+  for (const [suf, h] of [['midi', 13.7], ['apresmidi', 15.6], ['matin', 9], ['soir', 19.62]]) VUES['charte_' + suf] = { heure: h, temps: h > 19 ? 'soir' : h < 10 ? 'matin' : 'beau', sol: [104, -1070], cam: [96, 1.75, -1078], vers: [96, 0, -1081.4], fov: 66, charte: true };
   // rue Gentil, en voiture : une explosion 14 m devant, à plusieurs instants ; et la même rue sans rien (occlusion sous la voiture)
   for (const [suf, amb] of [['jour', 'apresmidi'], ['nuit', 'nuit']]) for (const t of [.06, .2, .5, 1.2, 2.6]) VUES[`boum_${suf}_${String(t).replace('.', '')}`] = { amb, place: [330, -806, 218, -792], boum: 14, t };
   VUES.gentil = { amb: 'apresmidi', place: [330, -806, 218, -792], roule: 7 };
@@ -23,8 +23,8 @@
   /** pose la charte devant la caméra et rend la lecture : { sol, mur } au soleil et à l'ombre, en 0-255 */
   const charte = (v) => {
     let mod; R.scene.traverse((o) => { if (!mod && o.type === 'Mesh' && o.material?.type === 'MeshStandardMaterial' && o.geometry?.index) mod = o; });
-    const rang = (c, n) => { const L = []; while (c && c.prototype) { L.push(c); c = Object.getPrototypeOf(c); } return L[L.length - 1 - n]; };
-    const Mesh = rang(mod.constructor, 2), Mat = rang(mod.material.constructor, 2), Geo = rang(mod.geometry.constructor, 1), Att = rang(mod.geometry.index.constructor, 0), V3 = R.camera.position.constructor;
+    const haut = (c, m) => { let r = null; for (; c && c.prototype; c = Object.getPrototypeOf(c)) if (Object.hasOwn(c.prototype, m)) r = c; return r; }; // les classes de three, retrouvées depuis un objet de la scène
+    const Mesh = haut(mod.constructor, 'updateMorphTargets'), Mat = mod.material.constructor, Geo = haut(mod.geometry.constructor, 'setAttribute'), Att = haut(mod.geometry.index.constructor, 'getX'), V3 = R.camera.position.constructor;
     const plaque = (l, h, debout) => { const g = new Geo(), a = l / 2, b = h / 2, P = debout ? [-a, -b, 0, a, -b, 0, a, b, 0, -a, b, 0] : [-a, 0, b, a, 0, b, a, 0, -b, -a, 0, -b], n = debout ? [0, 0, 1] : [0, 1, 0]; g.setAttribute('position', new Att(new Float32Array(P), 3)); g.setAttribute('normal', new Att(new Float32Array([...n, ...n, ...n, ...n]), 3)); g.setAttribute('uv', new Att(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2)); g.setIndex(new Att(new Uint16Array([0, 1, 2, 0, 2, 3]), 1)); return g; };
     const pose = (g, c, x, y, z) => { const m = new Mat({ roughness: .92, metalness: 0 }); m.color.setRGB(c, c, c); m.side = 2; R.mat.prepare(m); const o = new Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; R.scene.add(o); o.updateMatrixWorld(true); return o; };
     const [X, , Z] = v.cam, G = [.03, .09, .18, .36, .90], lire = [], s = R.ambiance.soleil;

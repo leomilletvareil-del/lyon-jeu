@@ -1,5 +1,23 @@
 # Journal de l'équipe JEU
 
+## 24 décembre, 2 h 40 (reprise de 1 h 28)
+**La version en ligne (1 h 24) arrête le joueur** : avec le nouveau sol, 8 ponts sur 13 et 171 escaliers sur 482 ne se passent pas. Réparé dans l'état commun (`src/jeu/monde.js`, `solDessine`, `fente`, `rampeCulee`, `mondeAPied`) : 480 escaliers sur 482 (`node tools/sims/escaliers.mjs`), 13 ponts (`node tools/sims/ponts.mjs`), 13 marches de plus de 35 cm sur 87 km de rues (`node tools/sims/rues_sol.mjs`).
+
+**Figements sur Mac** (`shots/mac2` à `mac4`, mesures de la version en ligne) :
+- nuanceurs : LUMIÈRE (`src/rendu/doux.js`), rien n'est dessiné avant d'être prêt ;
+- chargement : images envoyées une à une avec la barre qui avance (`chauffe.js`), puis le jeu se dessine derrière l'écran jusqu'à ce que rien ne manque (`src/jeu/index.js`) ;
+- fondus au noir : `jeu.arrive()` attend façades et nuanceurs ;
+- en jeu : `src/coeur/envois.js` compte les octets envoyés à la carte ; la file s'arrête à 4 Mo par image (3 au téléphone) et saute une image après un gros envoi ;
+- encore ouvert : `gl.getError` de MONUMENTS (jusqu'à 1,3 s par modèle, demande de 2 h 16) ; cinq secondes d'arrêt de la carte à République, sous Chrome seulement, cause inconnue (l'appel qui attend est la palette des squelettes, 428 Ko).
+
+**Mémoire de la carte au niveau haut : 2 400 Mo au départ** (`--memoire`). Plafond par équipe dans `demandes.md` (2 h 34), but 1 200 Mo. Avant de jouer, 127 à 137 Mo téléchargés, pour un but de 45.
+
+**Aussi** : perrons des 54 monuments montables (`W.perrons`) ; accroches carte et téléphone ; `voileTout` ; reprise seule après une perte d'image sur ordinateur ; le son ne plante plus quand SON remplace une nappe.
+
+**Contrôles** : départ au niveau haut sans erreur, trois fois (2 h 07 deux fois sur la ferme, 2 h 17 ici). Contrôle complet au téléphone en file locale (`/tmp/jeu/s10.log`). Sur la ferme : `jeu-022949` (h05, jeu libre 2, traversées, vues de l'écran titre `accueil2` à `accueil6`) : `tools/ferme/reprend.sh jeu-022949 /tmp/jeu/n3`.
+
+**Reste** : image de l'écran titre à choisir ; ouvrir toute la ville quand RUES a refait ses 234 secteurs ; étape 5.
+
 ## 23 décembre, 21 h 40 (reprise de 20 h 28)
 **En attente pour publier** : `src/gens/marcheur.js` ligne 75 (à MOUVEMENT), un commentaire avale la fin de la ligne et la caméra à pied plante depuis 21 h 31. Dès que c'est corrigé, relancer `node tools/smoke.mjs --mobile --iphone --q legere --etapes /tmp/jeu/trem.json --libre 7,120` ; si « OK », publier.
 

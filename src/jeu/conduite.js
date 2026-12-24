@@ -54,7 +54,7 @@ export class Voiture {
   pas(dt, e) {
     const W = this.W, f = this.f; let ev = null;
     if (this.coule > 0) {
-      this.coule += dt; const fond = W.YEAU - 2.6; this.y = Math.max(fond, this.y - dt * (0.5 + this.coule * 2.6)); this.x += this.vx * dt; this.z += this.vz * dt; this.vx *= 1 - 1.6 * dt; this.vz *= 1 - 1.6 * dt; this.tang += (-0.35 - this.tang) * dt * 0.8; this.glisse = 0;
+      this.coule += dt; const fond = (this.eauY ?? W.YEAU) - 2.6; this.y = Math.max(fond, this.y - dt * (0.5 + this.coule * 2.6)); this.x += this.vx * dt; this.z += this.vz * dt; this.vx *= 1 - 1.6 * dt; this.vz *= 1 - 1.6 * dt; this.tang += (-0.35 - this.tang) * dt * 0.8; this.glisse = 0;
       return this.coule > 2.4 ? 'noye' : null;
     }
     let gaz = e.gaz || 0, frein = e.frein || 0, main = !!e.main, vol = borne(e.volant || 0, -1, 1);
@@ -126,7 +126,7 @@ export class Voiture {
     s = Math.sin(this.cap); c = Math.cos(this.cap); this.vf = this.vx * s + this.vz * c; this.vl = this.vx * c - this.vz * s;
     // escaliers : on passe, mais lentement et secoué
     if ((this.tMar = (this.tMar || 0) - dt) <= 0) { this.tMar = 0.09; this.marches = this.contact > 0.4 && !!W.surMarches?.(this.x, this.z); } if (this.marches && this.vitesse > 0.6) { const k = Math.exp(-dt * Math.max(0, this.vitesse - 3.2) * 0.75); this.vx *= k; this.vz *= k; this.secousse = Math.max(this.secousse, Math.min(0.5, 0.1 + this.vitesse * 0.045)); this.vt += Math.sin(this.tour * 3) * dt * 7; }
-    if (W.surEau(this.x, this.z) && this.y < W.YEAU + 0.5) { this.coule = 0.001; this.vy = 0; return 'eau'; }
+    const nv = W.niveauEau ? W.niveauEau(this.x, this.z) : W.surEau(this.x, this.z) ? W.YEAU : null; if (nv !== null && this.y < nv + 0.5) { this.eauY = nv; this.coule = 0.001; this.vy = 0; return 'eau'; }
     this.tSur += dt;
     if (this.tSur > 0.8 && this.contact > 0.9 && this.vitesse > 0.5 && Math.abs(this.solT) < 0.35) { const q = W.reseau.proche(this.x, this.z, 9, (o) => o.t <= 7); this.tSur = 0; if (q && q.d < q.e.width / 2 + 1) this.sur = { x: this.x, z: this.z, cap: this.cap, y: this.y }; }
     return ev;

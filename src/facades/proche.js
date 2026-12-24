@@ -2,7 +2,7 @@
 import { Maille, C, DR, triangule, plan, affine, graine, tirage, aire2, dedans, croise } from './maille.js';
 import { Dessin } from './dessin.js';
 import { repere, bornes, photoMur, oclMur, pieds, allonge, retours, COUCHE_TOIT } from './lointain.js';
-import { style, coucheMur, coucheBas, reglagesOuverture, codeFenetre } from './styles.js';
+import { style, coucheMur, coucheBas, reglagesOuverture, codeFenetre, aleaFenetre } from './styles.js';
 import { contour, tableau, croisee, vitre, volets, encadrement, gardeCorps, grille, pierreDe, peint, FER, coulures, trainee, libre } from './pieces.js';
 import { souches, habilleToits } from './toits.js';
 import { releves } from './releves.js';
@@ -27,7 +27,8 @@ const CORNICHE = {
 const PRES = 46, LOIN = 130, DOS = 12;
 /** place de l'œil devant une façade : d = distance au rectangle, n = distance au plan (négative derrière le mur), u = position le long du mur */
 function ecart(f, o, u0, u1, y0, y1) { const x = o[0] - f.o[0], z = o[2] - f.o[1], u = x * f.d[0] + z * f.d[1], n = z * f.d[0] - x * f.d[1]; return { u, n, d: Math.hypot(Math.max(u0 - u, 0, u - u1), Math.max(y0 - o[1], 0, o[1] - y1) * .8, n) }; }
-export function niveauDe(f, niv, o) { if (!o || niv > 2) return niv; const b = f._b || (f._b = bornes(f.p)), e = ecart(f, o, 0, f.L, b.v0, b.v1); if (e.n < -DOS) return 3; return niv === 1 && e.d <= PRES ? 1 : e.d <= LOIN ? 2 : 3; }
+export function niveauDe(f, niv, o) { if (!o || niv > 3) return niv; if (niv === 3) { const b = f._b || (f._b = bornes(f.p)), e = ecart(f, o, 0, f.L, b.v0, b.v1); return e.n < -DOS || e.d > 62 ? 4 : 3; }                // téléphone : le relief (3) seulement là où l'on peut le voir ; 4 = murs, vitres et volets
+  const b = f._b || (f._b = bornes(f.p)), e = ecart(f, o, 0, f.L, b.v0, b.v1); if (e.n < -DOS) return 3; return niv === 1 && e.d <= PRES ? 1 : e.d <= LOIN ? 2 : 3; }
 /** niveaux de toutes les façades pour cette place de l'œil : tant que cette signature ne change pas, inutile de remonter l'immeuble */
 export function signature(b, niv, o) { let s = ''; for (const f of b.f) { if (!f.p || f.p.length < 3) continue; const k = niveauDe(f, niv, o); s += k; if (k === 1 && f.L > 50) s += '(' + Math.round(ecart(f, o, 0, f.L, 0, 0).u / 18) + ')'; } return s + (o && o[1] > (b.y0 || 0) + (b.h || 0) ? '^' : ''); }
 export function immeuble(b, idx, niv, opt) {
@@ -40,7 +41,7 @@ export function immeuble(b, idx, niv, opt) {
     const n1 = niv === 1, q = repere(f), bo = f._b, oc = oclMur(f, bo), rue = f.c === 0, H = bo.v1 - bo.v0;
     const lay = rue && f.px && opt.px[f.px[0]] !== undefined ? opt.px[f.px[0]] : f.lo ? opt.lo[f.lo[0]] ?? 255 : 255, ph = lay === 255 ? null : photoMur(f, rue && f.px && opt.px[f.px[0]] !== undefined ? f.px : f.lo, cote);
     const flou = f.q !== undefined && f.q < .45 && !f.syn ? DR.FLOU : 0, cm = coucheMur(b, f, g), D = new Dessin(m, q, ph); D.du = (g % 97) * .13;
-    const mur = (c = cm, k = 1) => { m.couche = c; m.te = b.te; m.photo = lay; m.pw = ph ? k : 0; m.drap = (rue ? DR.SALE : 0) | flou; }, taille = () => { m.couche = C.pierre; m.te = pierre; m.photo = lay; m.pw = ph ? .7 : 0; m.drap = DR.SALE | flou; };
+    const mur = (c = cm, k = 1) => { m.couche = c; m.te = b.te; m.photo = lay; m.pw = ph ? k : 0; m.drap = DR.SALE | flou; }, taille = () => { m.couche = C.pierre; m.te = pierre; m.photo = lay; m.pw = ph ? .7 : 0; m.drap = DR.SALE | flou; };
     const pan = (p, trous) => { const { pts, tri } = triangule(p, trous), i0 = m.n; for (const [u, y] of pts) { m.ao = oc(y); D.p(allonge(f, u), y, 0, 0, 0, 1, u + D.du, y); } for (let i = 0; i < tri.length; i += 3) m.t(i0 + tri[i], i0 + tri[i + 1], i0 + tri[i + 2]); };
     let cp = f.p; if (aire2(cp) < 0) cp = cp.slice().reverse();
     // muret sous le sol
@@ -56,19 +57,22 @@ export function immeuble(b, idx, niv, opt) {
       if (rd && R.y < yr + .06) { const d = yr + .06 - R.y; R.y += d; R.h -= d; if (R.h < .4) continue; } const e = .03;
       if (!dedans(haut, R.u + R.w / 2, R.y + R.h / 2) || croise(haut, R.u - e, R.y - e, R.u + R.w + e, R.y + R.h + e)) continue; if (O.some((p) => p.u < R.u + R.w + e && p.u + p.w > R.u - e && p.y < R.y + R.h + e && p.y + p.h > R.y - e)) continue; O.push(R); }
     if (R0(O)) for (const R of O) { let l = 9; for (const p of O) if (p !== R && Math.abs(p.y - R.y) < 1) l = Math.min(l, p.u > R.u ? p.u - R.u - R.w : R.u - p.u - p.w); if (l < 1.36) R.battant = false; l = Math.min(l * .42, .30); R.larg = Math.min(R.larg, Math.max(.05, l)); }
+    const plate = !f.mr && (niv === 4 || (niv === 3 && !(opt.leger && rue)));                         // façade lointaine ou vue de dos : fenêtres dessinées par le shader sur un mur plein, comme au lointain (2 triangles au lieu de 16)
     const nc = n1 ? 12 : 6, det = rue ? niv : Math.max(2, niv); if (!rue) for (const R of O) { R.enc = 0; R.tab = .16; R.garde = R.garde && 7; }
     mur(); if (f.mr) for (const [p, y0] of tranches(haut, f.mr)) { if (y0 === null) { mur(); pan(p, []); continue; }
       modeRideau(m, f.mr); m.te = b.te; const { pts, tri } = triangule(p), i0 = m.n, sauve = D.ph; D.ph = phRideau(f.mr); for (const [u, y] of pts) { m.ao = oc(y); D.p(allonge(f, u), y, 0, 0, 0, 1, u, y - y0); } D.ph = sauve; for (let i = 0; i < tri.length; i += 3) m.t(i0 + tri[i], i0 + tri[i + 1], i0 + tri[i + 2]); }
-    else if (haut.length > 2) pan(haut, O.map((R) => contour(R, nc)));
+    else if (haut.length > 2) pan(haut, plate ? [] : O.map((R) => contour(R, nc)));
     if (f.mr && niv < 3) relief(D, f, f.mr, det, b);
     // filants
     const on = rue ? onglets(b, f) : [{ m: 0 }, { m: 0 }], ferme0 = !on[0].g, ferme1 = !on[1].g; const li = f.li || []; const plat = haut.filter((p) => p[1] > bo.v1 - .12), larg = plat.length > 1 ? Math.max(...plat.map((p) => p[0])) - Math.min(...plat.map((p) => p[0])) : 0;
     const filant = larg > f.L * .8;
     const bal = [];
-    const tel = !!opt.leger && rue && niv === 3;                                                      // téléphone : dalles, garde-corps et corniches seulement
+    const tel = !!opt.leger && rue && niv === 3 && opt.relief !== false;                              // téléphone : filants, encadrements, appuis et volets en relief, ombres de contact peintes
+    // ombre de contact : le mur lui-même, assombri juste sous ce qui dépasse (deux triangles ; sur téléphone les petites ombres portées n'existent pas)
+    const jupe = (u0, u1, y, h, a, k = 1) => { h = libre(O, u0, u1, y, h); if (h < .10) return; mur(); const e = m.fin; m.fin = true; m.ao = oc(y - h * .5); D.quad([u0 + h * .12, y - h, .004], [u1 - h * .12, y - h, .004], [u1, y, .004], [u0, y, .004], [k, k, a, a]); m.fin = e; };
     if (((rue || b.gen) && niv < 3) || tel) for (const [type, y, ug, ud, sa, hh, genre] of li) {
-      if (tel && type !== 'balcon' && type !== 'corniche') continue;
-      const u0 = ug < .12 ? -f._x[0] : ug, u1 = ud > f.L - .12 ? f.L + f._x[1] : ud;
+      if (tel && type === 'soubassement' && rd) continue;
+      const u0 = ug < .12 ? -f._x[0] : ug, u1 = ud > f.L - .12 ? f.L + f._x[1] : ud; if (tel && type !== 'soubassement' && u1 - u0 > .3) jupe(u0, u1, type === 'balcon' ? y - Math.max(0, hh - .16) : y, type === 'balcon' ? .95 : type === 'corniche' ? .80 : .24, type === 'bandeau' ? .62 : .42);
       const a = u0 < .12 && on[0].g ? on[0].m : 0, z = u1 > f.L - .12 && on[1].g ? on[1].m : 0, c0 = !a, c1 = !z; m.ao = oc(y); taille();
       if (opt.sale && niv < 3 && !f.mr && (type === 'corniche' || type === 'bandeau') && u1 - u0 > 1.2) { m.te = b.te; const a2 = m.ao; m.ao = 1; for (let u = u0, k = 0; u < u1 - .2; k++) { const l = Math.min(u1 - u, 2.1 + 1.3 * ((g >>> (k % 11)) & 3) / 3); const h = libre(O, u - .3, u + l + .3, y, (type === 'corniche' ? .8 : .45) + .5 * ((g >>> (k % 13 + 3)) & 3) / 3); if (h > .16) trainee(D, u - .3, l + .6, y + .01, h); u += l; } m.ao = a2; taille(); }
       if (type === 'corniche' && hh > .05) {
@@ -90,17 +94,21 @@ export function immeuble(b, idx, niv, opt) {
       for (const R of O) if (R.y > y - .4 && R.y < y + .7 && R.u > u0 - .2 && R.u + R.w < u1 + .2) { R.garde = 0; R.balconFil = true; }
     }
     // ouvertures
-    for (const R of O) {
+    if (plate) { m.fin = true; m.drap = DR.FENETRE | DR.PROCEDURAL; for (const R of O) { [m.couche, m.photo] = codeFenetre(R); m.te = R.cadre; m.pw = R.vf; m.ao = oc(R.y) * .9; m.alea = aleaFenetre(R, R.n); const j = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([a, c]) => m.s(q.ox + q.dx * (R.u + a * R.w), R.y + c * R.h, q.oz + q.dz * (R.u + a * R.w), q.nx, 0, q.nz, a * R.w, c * R.h, R.w / 16, R.h / 16)); m.t(j[0], j[1], j[2]); m.t(j[0], j[2], j[3]); } m.alea = g & 16383; m.fin = false; m.drap = 0; m.photo = 255; m.pw = 0; }
+    else for (const R of O) {
       m.ao = oc(R.y); mur(); m.pw *= .8; m.drap = flou; tableau(D, R, nc); const code = codeFenetre(R), h16 = Math.max(0, (R.y - (f.s ? f.s[0] : 0)));
       const dr = det === 1 && recul(f, R.u, R.u + R.w, R.y, R.y + R.h) > PRES ? 2 : det;
-      if (dr === 1) { croisee(D, R); m.ao = oc(R.y); if (R.volet) volets(D, R, 1); m.ao = oc(R.y); gardeCorps(D, R, 1); } else if ((niv < 3 || (opt.leger && rue)) && R.volet) volets(D, R, 2);
+      if (dr === 1) { croisee(D, R); m.ao = oc(R.y); if (R.volet) volets(D, R, 1); m.ao = oc(R.y); gardeCorps(D, R, 1); } else if ((niv < 3 || (opt.leger && rue)) && R.volet) {
+        if (tel && R.volet === 1 && R.battant && R.vf < .6) { const l = Math.min(R.w / 2, .62), y1 = R.y + R.h - R.f; mur(); m.fin = true; m.ao = oc(R.y) * .46; for (const a of [R.u - l - .03, R.u + R.w + .03]) D.quad([a - .05, R.y - .05, .003], [a + l + .05, R.y - .05, .003], [a + l + .05, y1, .003], [a - .05, y1, .003]); m.fin = false; m.ao = oc(R.y); }   // ombre des volets rabattus sur le mur
+        volets(D, R, tel ? 3 : 2); }
       VI.push(kf, R.n, V.n); vitre(V, D, R, code, h16, dr !== 1); m.ao = oc(R.y); if (rue && niv < 3) { encadrement(D, R, dr, taille); if (opt.sale && !R.balconFil && !f.mr) { m.te = b.te; m.ao = 1; coulures(D, R, O); } }
+      else if (tel) { encadrement(D, R, 3, taille); if (!R.balconFil) jupe(R.u - .09, R.u + R.w + .09, R.y - .08, .36, .50); }
     }
     if (niv < 3 && f.c < 2) habite(D, b, f, O, bal, g, det, opt.noel && rue, oc);
     // chaînes d'angle
-    if (rue && niv < 3 && b.an < 1920 && b.st !== 'canut' && (g >>> 11) % 3 !== 2) for (const s of [0, 1]) { const w = on[s]; if (!(w.g && w.g.c === 0 && w.m > .3)) continue; const y0 = rd ? yr + .1 : bo.v0, y1 = bo.v1 - .7; let i = 0; for (let y = y0; y + .3 < y1; y += .36, i++) { const l = (i + s) % 2 ? .62 : .38; taille(); m.ao = oc(y); if (s) D.profil([[0, 0], [.035, .015], [.035, .325], [0, .34]], f.L - l, f.L + f._x[1], y, 0, w.m, true, false); else D.profil([[0, 0], [.035, .015], [.035, .325], [0, .34]], -f._x[0], l, y, w.m, 0, false, true); } }
+    if (rue && (niv < 3 || tel) && b.an < 1920 && b.st !== 'canut' && (g >>> 11) % 3 !== 2) for (const s of [0, 1]) { const w = on[s]; if (!(w.g && w.g.c === 0 && w.m > .3)) continue; const y0 = rd ? yr + .1 : bo.v0, y1 = bo.v1 - .7; let i = 0; for (let y = y0; y + .3 < y1; y += .36, i++) { const l = (i + s) % 2 ? .62 : .38; taille(); m.ao = oc(y); if (tel) { m.fin = true; if (s) D.quad([f.L - l, y + .01, .012], [f.L + .012, y + .01, .012], [f.L + .012, y + .35, .012], [f.L - l, y + .35, .012], [.8, .8, 1, 1]); else D.quad([-.012, y + .01, .012], [l, y + .01, .012], [l, y + .35, .012], [-.012, y + .35, .012], [.8, .8, 1, 1]); m.fin = false; } else if (s) D.profil([[0, 0], [.035, .015], [.035, .325], [0, .34]], f.L - l, f.L + f._x[1], y, 0, w.m, true, false); else D.profil([[0, 0], [.035, .015], [.035, .325], [0, .34]], -f._x[0], l, y, w.m, 0, false, true); } }
     // descente d'eau pluviale
-    if (rue && niv < 3 && f.L > 5 && filant && !b.mo) { const u = ferme0 && (g >>> 4) % 2 ? .16 : ferme1 ? f.L - .16 : ferme0 ? .16 : -1; if (u > 0 && !O.some((R) => R.u < u + .12 && R.u + R.w > u - .12) && !bal.some((q) => q[1] < u + .1 && q[2] > u - .1)) { peint(m, b.an > 1950 ? [176, 176, 170] : [132, 136, 134], C.zinc); const bas = Math.max(f.s ? Math.min(...f.s) : bo.v0, bo.v0), e = .11, k = n1 ? 8 : 4; m.ao = .85; D.tuyau(u, bas + (rd ? 1.7 : 0), bo.v1 - .35, e, .05, k); if (rd) { peint(m, [58, 62, 60], C.fonte); D.tuyau(u, bas, bas + 1.75, e, .058, k); } if (n1) for (let y = bas + 2.2; y < bo.v1 - .5; y += 1.9) { peint(m, [120, 122, 120], C.zinc); D.boite(u - .062, u + .062, y, y + .035, 0, e + .062, 'agdbh'); } } }
+    if (rue && (niv < 3 || tel) && f.L > 5 && filant && !b.mo) { const u = ferme0 && (g >>> 4) % 2 ? .16 : ferme1 ? f.L - .16 : ferme0 ? .16 : -1; if (u > 0 && !O.some((R) => R.u < u + .12 && R.u + R.w > u - .12) && !bal.some((q) => q[1] < u + .1 && q[2] > u - .1)) { peint(m, b.an > 1950 ? [176, 176, 170] : [132, 136, 134], C.zinc); const bas = Math.max(f.s ? Math.min(...f.s) : bo.v0, bo.v0), e = .11, k = n1 ? 8 : 4; m.ao = .85; D.tuyau(u, bas + (rd ? 1.7 : 0), bo.v1 - .35, e, .05, k); if (rd) { peint(m, [58, 62, 60], C.fonte); D.tuyau(u, bas, bas + 1.75, e, .058, k); } if (n1) for (let y = bas + 2.2; y < bo.v1 - .5; y += 1.9) { peint(m, [120, 122, 120], C.zinc); D.boite(u - .062, u + .062, y, y + .035, 0, e + .062, 'agdbh'); } } }
     // câble discret au-dessus du rez-de-chaussée
     if (n1 && rd && b.an < 1960 && g % 3) { peint(m, [62, 60, 58], C.metal_peint); m.ao = .8; const y = yr + .34, k = Math.max(1, Math.round(f.L / 2.4)); for (let i = 0; i < k; i++) { const a = f.L * i / k, z = f.L * (i + 1) / k; if (O.some((R) => R.y < y && R.u < z && R.u + R.w > a)) continue; D.quad([a, y - .01, .10], [z, y - .012, .10], [z, y + .008, .10], [a, y + .01, .10]); D.quad([a, y + .01, .10], [z, y + .008, .10], [z, y + .008, .08], [a, y + .01, .08]); } }
     // rez-de-chaussée
@@ -137,6 +145,7 @@ function rez(D, V, b, f, cp, yr, niv, { mur, taille, oc, g, opt, pan, n1 }) {
     // la devanture est aux boutiques ; derrière elle, une niche de la couleur du mur, dans l'ombre : jamais de trou, et jamais rien qui traverse une façade voisine (c'était la bande noire à 1,20 m des angles)
     const y0 = Math.min(...s) - .5, [P, i0, i1] = niche(b, f), F = (a, b, ao) => { m.ao = ao; D.quad([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], yr, b[1]], [a[0], yr, a[1]]); };
     mur(coucheBas(b, g)); m.pw = 0; F([i0, -P], [f.L - i1, -P], .20); F([0, 0], [i0, -P], .32); F([f.L - i1, -P], [f.L, 0], .32); m.ao = .20; D.quad([i0, yr, -P], [f.L - i1, yr, -P], [f.L, yr, 0], [0, yr, 0]);
+    peint(m, [92, 89, 84], C.beton); m.ao = .45; D.quad([0, s[0] - .07, .07], [f.L, s[1] - .07, .07], [f.L - i1, s[1] - .07, -P], [i0, s[0] - .07, -P]); mur(coucheBas(b, g)); m.pw = 0;     // le sol de la niche : entre le trottoir et le bas d'une devanture on voyait le ciel (filet blanc ou bleu au pied des vitrines)
     const a = oc(yr) * .92; F([-Math.min(.3, f._x[0]), -.025], [.10, -.025], a); F([f.L - .10, -.025], [f.L + Math.min(.3, f._x[1]), -.025], a); return;   // les deux bouts, où les lots ne vont jamais
   }
   const r = tirage(g ^ 0x33), DEV = [[44, 58, 52], [58, 40, 36], [36, 44, 58], [66, 62, 56], [30, 30, 32], [96, 88, 74], [70, 26, 30], [112, 108, 98]], O = [];

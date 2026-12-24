@@ -61,7 +61,7 @@ def principal():
         if g.geom_type != 'LineString' or not Z.intersects(g): continue
         f = famille(p); 
         if f is None or p.get('area') == 'yes': continue
-        V.append((p, np.asarray(g.coords)[:, :2], f, p.get('tunnel') in ('yes', 'covered', 'avalanche_protector') and (g.length > 9 or f not in ('doux',))))
+        V.append((p, np.asarray(g.coords)[:, :2], f, (p.get('tunnel') in ('yes', 'covered', 'avalanche_protector') or p.get('covered') == 'yes' and f == 'route' and p['highway'] != 'service' and g.length > 25) and (g.length > 9 or f not in ('doux',))))
     cle = lambda q: (round(float(q[0]), 1), round(float(q[1]), 1)); libre = {}
     groupe = lambda f: 'rue' if f in ('route', 'doux') else 'metro' if f == 'metro' else 'rail'
     for p, q, f, t in V:
@@ -79,7 +79,8 @@ def principal():
     P = np.array(N); sol = L.sol(P[:, 0], P[:, 1]); eau = L.eau(P[:, 0], P[:, 1]); pont = L.pont(P[:, 0], P[:, 1]); y = np.full(len(P), np.nan); fixe = np.zeros(len(P), bool); plafond = np.full(len(P), 1e3); portails = []
     for p, f, t, I, lg in T:
         h = nombre(p.get('maxheight')) or {'route': 4.3, 'doux': 2.8, 'metro': 4.5, 'tram': 5, 'train': 6, 'funiculaire': 4}.get(f, 4); m = np.array(I); c = np.where(np.isfinite(eau[m]), eau[m] - 9 - h, sol[m] - h - 1)
-        if t: plafond[m] = np.fmin(plafond[m], c)
+        if t and p.get('tunnel') in (None, 'no'): pass                       # quai couvert : tout droit d'une sortie à l'autre, ce qui le couvre est assez haut
+        elif t: plafond[m] = np.fmin(plafond[m], c)
         elif f == 'metro': y[m] = np.where(np.isfinite(pont[m]), pont[m], sol[m]); fixe[m] = np.isfinite(y[m])
     for (g, k), i in id_.items():                                          # portails : là où le tunnel rencontre une voie à l'air libre
         if not isinstance(k, tuple) or (g, k) not in libre: continue

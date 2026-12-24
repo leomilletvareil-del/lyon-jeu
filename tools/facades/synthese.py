@@ -90,7 +90,7 @@ def compose(b, f, r, don, teinte=None):
     if rue and yrd is not None:
         d = dict(rd=yrd, bas=bas, ou=[dict(x0=a * 10, x1=z * 10, c=q) for q, (a, z, _) in enumerate(RX)], li=[]); vis = np.zeros((taille(f, 10)[1], taille(f, 10)[0]), bool); e['rd'] = rez(f, b, d, None, vis, None, 10); lo = peint_rez(lo, f, e['rd'], bas, teinte, np.zeros(lo.shape[:2], bool), k)
     r['lo'] = enc(lo); r['px'] = None
-    if rue and rd_['px'] and v1 - v0 > 2.5 and L > 1.2: r['px'] = enc(reteinte(image_(rd_['px'], ppm_proche(f), None, None)[0], T, teinte))
+    if rue and rd_['px'] and v1 - v0 > 2.5 and L > 1.2: w_, h_ = taille(f, ppm_proche(f)); r['px'] = enc(reteinte(image_(rd_['px'], ppm_proche(f), None, None)[0], T, teinte)) if rd_.get('v', 0) >= 12 else enc(np.broadcast_to(np.float32(teinte), (h_, w_, 3)))      # modèle d'avant la version 12 : son mur portait encore des taches, on met un mur uni
     r.update(e=e, T=teinte, etat='synthèse'); return r
 
 def choisit(b, f, D):
@@ -116,7 +116,11 @@ def harmonise(b, F, C):
         t = lab(t); n = r.get('n') or 1.; k = n / (n + (12 if f['cl'] == 'rue' else 25 if f['cl'] == 'cour' else 40)); e = float(np.hypot(*(t - lp)[1:])); k *= .55 if e < 7 else .8 if e < 13 else 1.; out.append(bgr(lp + (t - lp) * k))
     return out
 NEUVES = [(228, 226, 220), (236, 234, 230), (214, 208, 196), (198, 196, 192), (226, 216, 200), (176, 172, 168), (150, 112, 92), (92, 92, 94)]      # enduits, béton clair, terre cuite et métal des immeubles d'après 2018 (sRGB)
-def teinte_neuve(b): g = al(b['id'] + 'neuve'); return np.array(NEUVES[int(g ** 1.35 * len(NEUVES)) % len(NEUVES)][::-1], float)
+CLAIRES = [(198, 200, 202), (178, 180, 182), (214, 214, 212)]       # métal et verre des tours et des bureaux
+def teinte_neuve(b):
+    g = al(b['id'] + 'neuve')
+    if b['h'] > 48 or b['usage'] == 'Tertiaire': return np.array(CLAIRES[int(g * 3) % 3][::-1], float)
+    return np.array(NEUVES[int(g ** 1.35 * len(NEUVES)) % len(NEUVES)][::-1], float)
 def verriere(b, f, r):
     """immeuble construit après les photos : bureaux, hôtels et tours en façade vitrée (mur-rideau), logements d'après une façade contemporaine"""
     e = r['e']; bas = e['rd']['y'] if e.get('rd') else f['v0']; H = f['v1'] - bas; g = al(b['id'] + 'verre')
