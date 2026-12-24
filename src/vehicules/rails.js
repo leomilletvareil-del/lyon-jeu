@@ -90,7 +90,7 @@ export class Rails {
     for (const v of j.circulation?.cars || []) if (Math.abs(v.x - m.x) < 60 && Math.abs(v.z - m.z) < 60 && (v.v || 0) < 2.5 && vu(v.x, v.z, .8)) return true; return false;
   }
   /** silhouettes dans les rames où il n'y a pas de vrais personnages : conducteur devant, voyageurs selon l'heure */
-  occupe(occ) { const n = this.service(); this.sousTerre?.occupe(occ); for (const r of this.rames.values()) { if (this.passagers.l.has(r.cle + ':c') || this.dans?.r === r) continue; r.mods.forEach((m, i) => { const b = (i ? 0 : 1) | (n && (n < 3 || i % 2) ? 2 : 0); if (b) occ.set(m.id, b); }); } }
+  occupe(occ) { const n = this.service(); this.sousTerre?.occupe(occ); for (const r of this.rames.values()) { const vrai = this.passagers.l.has(r.cle + ':c'); r.mods.forEach((m, i) => { const b = (i || vrai ? 0 : 1) | (n && (n < 3 || i % 2) ? 2 : 0); if (b) occ.set(m.id, b); }); } }
   // ---------- monter, voyager, descendre
   invite(J) {
     if (this.dans) { const r = this.dans.r, a = r.arret; return { d: 0, priorite: 3, texte: a ? `Descendre à ${a.nom}` : r.v > .3 ? `Prochain arrêt : ${this.suivant(r)?.nom || 'terminus'}` : 'Descendre', action: () => (a || r.v < .3 ? this.descend() : null) }; }
@@ -106,13 +106,13 @@ export class Rails {
   }
   /** le voyageur suit sa caisse ; la vue tourne avec elle */
   suit() {
-    const D = this.dans, m = D.m, j = this.jeu, M = j.marcheur, s = Math.sin(m.cap), c = Math.cos(m.cap), t = Math.tan(m.tang) * D.z, x = m.x + c * D.x + s * D.z, z = m.z - s * D.x + c * D.z, y = m.y + D.y + t, R = M.r; if (R) { R.x = x; R.z = z; R.y = y; R.synchro?.(); } M.position?.set?.(x, y, z); const J = j.J; J.x = x; J.y = y; J.z = z; J.entite.x = x; J.entite.y = y; J.entite.z = z; const d = Math.atan2(Math.sin(m.cap - D.cap0), Math.cos(m.cap - D.cap0)); D.cap0 = m.cap; if (d && 'lacet' in M) M.lacet += d; const n = this.suivant(D.r); if (n && D.r.v > 2 && D.dit !== n) { D.dit = n; j.ui?.toast?.(`Prochain arrêt : ${n.nom}`); }
+    const D = this.dans, m = D.m, j = this.jeu, M = j.marcheur; M.montre?.(false); const s = Math.sin(m.cap), c = Math.cos(m.cap), t = Math.tan(m.tang) * D.z, x = m.x + c * D.x + s * D.z, z = m.z - s * D.x + c * D.z, y = m.y + D.y + t, R = M.r; if (R) { R.x = x; R.z = z; R.y = y; R.synchro?.(); } M.position?.set?.(x, y, z); const J = j.J; J.x = x; J.y = y; J.z = z; J.entite.x = x; J.entite.y = y; J.entite.z = z; const d = Math.atan2(Math.sin(m.cap - D.cap0), Math.cos(m.cap - D.cap0)); D.cap0 = m.cap; if (d && 'lacet' in M) M.lacet += d; const n = this.suivant(D.r); if (n && D.r.v > 2 && D.dit !== n) { D.dit = n; j.ui?.toast?.(`Prochain arrêt : ${n.nom}`); }
   }
   regarde(c) { const D = this.dans; if (!D) return; if (D.r.q.genre !== 'tram') this.ombre(D.r.q.sous(D.r.s + D.z)); const M = this.jeu.marcheur, a = M.lacet ?? D.m.cap, h = borne(M.hauteur ?? 0, -.9, .6), J = this.jeu.J, b = Math.sin((this.jeu.temps || 0) * 7) * .004 * Math.min(1, D.r.v / 6); /* l'œil penche avec la caisse : dans un funiculaire, c'est la ville qui est de travers */ const m = D.m, p = m.tang * .9, hp = h + p * Math.cos(a - m.cap), sp = Math.sin(p); c.up.set(-Math.sin(m.cap) * sp, Math.cos(p), -Math.cos(m.cap) * sp); c.position.set(J.x, J.y + 1.60 + b, J.z); c.fov = 66; c.lookAt(J.x + Math.sin(a) * Math.cos(hp), J.y + 1.60 + b + Math.sin(hp), J.z + Math.cos(a) * Math.cos(hp)); }
   descend() {
     const D = this.dans, j = this.jeu; if (!D) return; if (D.r.q.genre === 'funi' && D.r.arret && j.ui?.fondu && !D.sort) { D.sort = true; const e = { x: D.m.x, z: D.m.z, a: D.r.arret }; this.porte(e); j.ui.fondu(D.r.arret.nom, () => this.pose(e.x, j.W.h(e.x, e.z), e.z, D.m.cap)); return; }
     const m = D.m, s = Math.sin(m.cap), c = Math.cos(m.cap), W = j.W, a = D.r.arret; let g = -1; if (a) { const q = this.arretsPres.find((e) => e.nom === a.nom); if (q) g = Math.sign((q.x - m.x) * c - (q.z - m.z) * s) || -1; } // on descend du côté du quai
-    const lib = (k) => { const x = m.x + c * k * 2.15 + s * D.z, z = m.z - s * k * 2.15 + c * D.z; return W.batimentA?.(x, z) || W.surEau?.(x, z) ? null : [x, z]; }, p = lib(g) || lib(-g) || [m.x + c * g * 2.15, m.z - s * g * 2.15]; this.pose(p[0], W.h(p[0], p[1], m.y), p[1], m.cap + g * Math.PI / 2);
+    const lib = (k) => { const x = m.x + c * k * 2.15 + s * D.z, z = m.z - s * k * 2.15 + c * D.z; return W.batimentA?.(x, z) || W.surEau?.(x, z) ? null : [x, z]; }, p = lib(g) || lib(-g) || [m.x + c * g * 2.15, m.z - s * g * 2.15]; const q = (p[0] - m.x) * c - (p[1] - m.z) * s > 0 ? 1 : -1; this.pose(p[0], W.h(p[0], p[1], m.y), p[1], m.cap + (q > 0 ? Math.PI : 0)); // le long du tram, qu'on garde à main gauche : la vue de dos reste sur le trottoir
   }
   /** rend le joueur à la rue */
   pose(x, y, z, cap) { const D = this.dans, j = this.jeu, M = j.marcheur; this.dans = null; this.ombre(false); this.otGaine(); if (D && j.cameraPrise === D.cam) j.cameraPrise = null; j.piloteMarche = null; M.place(x, y, z, cap); M.montre?.(true); if (j.cam) j.cam.saut = true; j.son?.('portiere'); }
@@ -150,7 +150,7 @@ export class Rails {
   // ---------- à chaque pas
   maj(dt) {
     if (!this.trajets.length) return; const j = this.jeu; if ((this.t -= dt) <= 0) { this.t = .5; if (!j.J.salle) { this.veille(); this.poseVoies(); } }
-    if (!j.J.salle) { for (const [c, r] of this.rames) { this.avance(r, dt); if (r.fini) { if (this.dans?.r === r) this.descend(); this.retire(c); } } if (this.dans) this.suit(); else this.heurts(); this.passagers.maj(dt, this.rames); } if (this.sousTerre || /^metro_/.test(j.J.salle || '')) (this.sousTerre ||= new Metro(j)).maj(dt);
+    if (!j.J.salle) { for (const [c, r] of this.rames) { this.avance(r, dt); if (r.fini) { if (this.dans?.r === r) this.descend(); this.retire(c); } } if (this.dans) this.suit(); else this.heurts(); this.passagers.maj(dt, this.rames, this.dans?.r); } if (this.sousTerre || /^metro_/.test(j.J.salle || '')) (this.sousTerre ||= new Metro(j)).maj(dt);
   }
   /** une rame ne se traverse pas : voiture repoussée, piéton écarté ou renversé */
   heurts() {

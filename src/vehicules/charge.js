@@ -6,7 +6,7 @@ import { mesurePieces } from './debris.js';
 import { prepareCoque } from './parties.js';
 import { PIECES } from './trame.js';
 import FICHES from './fiches.js';
-import { conducteur, passagers } from './mannequins.js';
+import { aSalle, conducteur, garnit, passagers } from './mannequins.js';
 /** centres des optiques avant et arrière, d'après les feux portés par les sommets */
 function lampes(m) {
   const P = m.position, C = m.aCanal, S = {}; let zav = -9, zar = 9; for (let i = 0; i < m.n; i++) { const c = C[i * 4], x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; if (z > zav) zav = z; if (z < zar) zar = z; if (c !== 1 && c !== 3) continue; const k = c + (x > .12 ? 'g' : x < -.12 ? 'd' : 'c'), s = S[k] ||= [0, 0, 0, 0]; s[0] += x; s[1] += y; s[2] += z; s[3]++; }
@@ -28,14 +28,19 @@ export class Chargeur {
   }
   async telecharge(nom, priorite = 0) { const u = this.dossier + nom + '.glb', fl = this.ctx.flux || this.ctx.jeu?.flux; const b = await (fl ? fl.telecharge(u, { priorite }) : fetch(u).then((r) => { if (!r.ok) throw new Error(`${u} : ${r.status}`); return r.arrayBuffer(); })); this.octets += b.byteLength; return b; }
   async communs() {
-    const [r, a] = await Promise.all([this.telecharge('roues', 3), this.telecharge('accessoires', 3).catch(() => null)]); const R = await this.decode(r); this.bufRoues = R; for (const [k, m] of Object.entries(R)) if (k.endsWith('_2')) this.roues[k.slice(0, -2)] = this.corps.ajoute(m); else if (k.endsWith('_3')) this.roues3[k.slice(0, -2)] = m;
+    const [r, a, g] = await Promise.all([this.telecharge('roues', 3), this.telecharge('accessoires', 3).catch(() => null), this.telecharge('voyageurs', 3).catch(() => null)]); if (g) await this.decode(g).then(garnit, (e) => console.warn('[vehicules] voyageurs', e.message)); const R = await this.decode(r); this.bufRoues = R; for (const [k, m] of Object.entries(R)) if (k.endsWith('_2')) this.roues[k.slice(0, -2)] = this.corps.ajoute(m); else if (k.endsWith('_3')) this.roues3[k.slice(0, -2)] = m;
     if (a) for (const [k, m] of Object.entries(await this.decode(a))) this.toits[k] = Object.assign(this.corps.ajoute(m), { tab: m });
+  }
+  /** ceux qu'on voit à bord : hommes[0] et gens[0] de près, [1] de loin, plusieurs variantes au niveau haut ; sur téléphone, les corps légers partout */
+  peuple(m, f) {
+    const nv = this.ctx.niveau, fin = nv !== 'legere', N = fin ? (nv === 'moyenne' ? 2 : 3) : 1, range = (fn, max) => { const l = [[], []]; for (let n = 0; n < max; n++) { const p = fin ? fn(f, 'p', n) : fn(f, 'l', n) || fn(f, 'p', n), q = fin ? fn(f, 'l', n) : null; if (!p) break; const a = this.corps.ajoute(p); l[0].push(a); l[1].push(q ? this.corps.ajoute(q) : a); } return l[0].length ? l : null; };
+    m.hommes = range(conducteur, N); m.gens = range(passagers, aSalle(f.nom) ? 1 : Math.min(2, N)); if (m.hommes) m.homme = m.hommes[0][0];
   }
   pret(nom) { const m = this.M.get(nom); return m?.pret ? m : null; }
   /** demande un modèle ; le même appel deux fois rend la même promesse */
   demande(nom, priorite = 0) {
     let m = this.M.get(nom); if (m) return m.p; const fiche = FICHES[nom]; if (!fiche) return Promise.reject(new Error('véhicule inconnu : ' + nom)); m = { nom, fiche, pret: false }; this.M.set(nom, m);
-    m.p = this.telecharge(nom, priorite).then(async (b) => { m.buf = b; const o = await this.decode(b); m.lampes = lampes(o.L0); m.L0 = this.corps.ajoute(o.L0); m.L1 = this.corps.ajoute(o.L1); m.L2 = this.corps.ajoute(o.L2); if (fiche.helico) m.O = this.corps.ajoute(sansPiece(o.L1, 'mobile4')); if (o.L0_v) m.V0 = this.vitres.ajoute(o.L0_v); { const f = { nom, ...fiche }, a = conducteur(f), b = passagers(f); if (a) m.homme = this.corps.ajoute(a); if (b) m.gens = this.corps.ajoute(b); } m.coque = prepareCoque({ P: o.L2.position, F: o.L2.index, C: o.L2.aCanal }); m.pieces = mesurePieces(o.L0); m.rayon = Math.hypot(fiche.longueur, fiche.hauteur) / 2 + .3; m.pret = true; return m; }).catch((e) => { this.M.delete(nom); console.warn('[vehicules]', e.message); throw e; });
+    m.p = this.telecharge(nom, priorite).then(async (b) => { m.buf = b; const o = await this.decode(b); m.lampes = lampes(o.L0); m.L0 = this.corps.ajoute(o.L0); m.L1 = this.corps.ajoute(o.L1); m.L2 = this.corps.ajoute(o.L2); if (fiche.helico) m.O = this.corps.ajoute(sansPiece(o.L1, 'mobile4')); if (o.L0_v) m.V0 = this.vitres.ajoute(o.L0_v); this.peuple(m, { nom, ...fiche }); m.coque = prepareCoque({ P: o.L2.position, F: o.L2.index, C: o.L2.aCanal }); m.pieces = mesurePieces(o.L0); m.rayon = Math.hypot(fiche.longueur, fiche.hauteur) / 2 + .3; m.pret = true; return m; }).catch((e) => { this.M.delete(nom); console.warn('[vehicules]', e.message); throw e; });
     return m.p;
   }
   /** modèle détaillé, pour le joueur : { H, H_v } (ou null s'il n'existe pas) ; on garde les quatre derniers */

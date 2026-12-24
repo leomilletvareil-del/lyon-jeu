@@ -17,7 +17,7 @@ const a = {
 };
 
 /** les fenêtres de la tournée : bloc, place, verres */
-const FENETRES = [['ferlay', [118, -1427]], ['noe', [22, -1400]], ['paulo', [46, -1509]], ['basile', [-58, -1512]], ['ines', [186, -1616]], ['zelie', [313, -1928]], ['leon', [226, -1842]]];
+const FENETRES = [['ferlay', [118, -1427]], ['noe', [22, -1400]], ['paulo', [46, -1511.4]], ['basile', [-64, -1512]], ['ines', [186, -1616]], ['zelie', [313, -1928]], ['leon', [226, -1842]]];
 const b = {
   id: 'h32b', ossature: 'tournée de bougies, moment calme', titre: 'Lumignons', icone: 'M', de: 'mado', genre: 'histoire', une: true, apres: ['h32a'], depart: 'thiaffait_bas', desc: 'Huit cents petits verres. Les rouges, c’est pour tourner. Les blanches, c’est tout droit.',
   *recit(m) {

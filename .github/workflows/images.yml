@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere,vh"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux,vh", "q": "legere"}]
+        lot: [{"outil": "tools/photo.mjs", "args": ["lab/jeu.js", "rue_victor_hugo,j_republique,v_bellecour,quai_saint_antoine,rue_emile_zola,n_victor_hugo,n_terreaux", "--t", "960x540", "--n", "3", "--out", "shots/lumiere/g_0", "--attente", "900", "--js", "Object.assign(window.__VUES, {\"rue_victor_hugo\": [-70.77, 197.37, -49.27, 141.35, true, \"apresmidi\", null, {\"de\": [-70.77, 197.37, 2.45], \"vers\": [-49.27, 141.35, 2.45], \"fov\": 62}], \"j_republique\": [277, -470, 279, -650, true, \"apresmidi\"], \"v_bellecour\": [62, 86, -200, 60, false, \"apresmidi\", \"poursuite\"], \"quai_saint_antoine\": [-15.88, -592.32, -17.84, -532.35, true, \"apresmidi\", null, {\"de\": [-15.88, -592.32, 2.45], \"vers\": [-17.84, -532.35, 2.45], \"fov\": 62}], \"rue_emile_zola\": [39.99, -104.96, 27.22, -46.34, true, \"apresmidi\", null, {\"de\": [39.99, -104.96, 2.45], \"vers\": [27.22, -46.34, 2.45], \"fov\": 62}], \"n_victor_hugo\": [-70.77, 197.37, -49.27, 141.35, true, \"nuit\", null, {\"de\": [-70.77, 197.37, 2.45], \"vers\": [-49.27, 141.35, 2.45], \"fov\": 62}], \"n_terreaux\": [70, -1062, 200, -1098, true, \"nuit\"]});"], "garde": "shots/lumiere/g_0"}, {"fumee": ["--q", "haute"]}, {"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00"]}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }

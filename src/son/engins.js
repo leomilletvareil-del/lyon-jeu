@@ -10,10 +10,21 @@ export class Engins {
     for (const c of j.circulation?.cars || []) if (/^(bus|trolleybus)/.test(c.modele || '')) met(c, 'bus', c, c.v); const h = j.loi?.forces?.helico; if (h?.actif && h.x !== undefined) met(h, 'helico', h, 20); return L.sort((a, b) => a.n - b.n).slice(0, 3);
   }
   maj(dt) {
-    const B = this.sys.banque, M = this.sys.mix, j = this.jeu; if (!B.som || j.W.salle) { if (this.l.size) for (const k of [...this.l.keys()]) this.tait(k); return; }
+    const B = this.sys.banque, M = this.sys.mix, j = this.jeu; if (B.som && ((this.tm = (this.tm || 0) - dt) <= 0)) { this.tm = 0.1; this.metro(B, M); } if (!B.som || j.W.salle) { if (this.l.size) for (const k of [...this.l.keys()]) this.tait(k); return; }
     if ((this.t -= dt) <= 0) { this.t = 0.4; const L = this.autour(); for (const [k] of this.l) if (!L.some((q) => q.cle === k)) this.tait(k); for (const q of L) { const e = this.l.get(q.cle); if (e) { if (q.genre === 'bus' && e.v > 2.5 && q.v < 0.4) B.joue('freins_air', { x: q.o.x, z: q.o.z, v: 0.5, r: 9, echo: 0.3 }); e.v = q.v; e.o = q.o; } else this.lance(q); } }
     const t = M.ac.currentTime; for (const e of this.l.values()) if (e.g) { const [, v, r] = GENRES[e.genre], q = M.place(e.o.x, e.o.y ?? j.camera.position.y, e.o.z), f = e.genre === 'helico' ? 1 : 0.22 + 0.78 * borne(e.v / 8); e.g.gain.setTargetAtTime((v * f * (j.J.pied ? 1 : 0.55)) / (1 + (q.d / r) ** 1.7), t, 0.15); e.p.pan.setTargetAtTime(q.pan, t, 0.1); e.f.frequency.setTargetAtTime(14000 / (1 + Math.max(0, q.d - r) * 0.05), t, 0.2); if (e.genre !== 'helico') e.s.playbackRate.setTargetAtTime(0.86 + 0.26 * borne(e.v / 12), t, 0.4); }
     this.passages(dt, B); this.pneus(dt, B);
+  }
+  /** le métro : la rame qu'on entend venir du tunnel, ses portes, son départ ; à bord, le roulement selon la vitesse */
+  metro(B, M) {
+    const R = this.jeu.systemes?.get?.('vehicules')?.rails, Q = R?.sousTerre, S = Q?.station; if (!S || S.x === undefined) { this.quai = null; this.roule(0); return; }
+    const o = { x: S.x, y: S.y + 1, z: S.z, r: 12, echo: 0.6, dedans: 1 }; if (S.etat !== this.quai) { const av = this.quai; this.quai = S.etat; if (S.etat === 'part' && av === 'quai' && !Q.bord) B.joue('metro_part', { ...o, v: 0.8, duree: 11, montee: false }); }
+    const po = S.po > 0.02 && S.po < 0.98; if (po && !this.portes) B.joue('metro_portes', { ...(Q.bord ? { v: 0.5 } : { ...o, v: 0.7 }), duree: 4, montee: false }); this.portes = po; this.roule(Q.bord ? borne(Math.abs(S.v || 0) / 11) : 0); void M;
+  }
+  /** à bord : une seule boucle, dont le volume et la hauteur suivent la vitesse */
+  async roule(k) {
+    const M = this.sys.mix, ac = M.ac, B = this.sys.banque; if (!this.bordS) { if (k < 0.03 || this.bordC) return; this.bordC = true; const V = B.variantes('amb_metro_dedans'), b = V.length ? await B.boucle(V[0]) : null; this.bordC = false; if (!b) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = true; g.gain.value = 0; s.connect(g).connect(M.lieux); s.start(); this.bordS = { s, g, m: 0 }; }
+    const t = ac.currentTime, o = this.bordS; o.g.gain.setTargetAtTime(k > 0.03 ? 0.25 + 0.75 * k : 0, t, 0.5); o.s.playbackRate.setTargetAtTime(0.8 + 0.25 * k, t, 0.6); o.m = k > 0.03 ? 0 : o.m + 1; if (o.m > 200) { o.s.stop(); o.g.disconnect(); this.bordS = null; }
   }
   async lance(q) {
     const B = this.sys.banque, M = this.sys.mix, ac = M.ac, e = { genre: q.genre, o: q.o, v: q.v }; this.l.set(q.cle, e); const V = B.variantes(GENRES[q.genre][0]); if (!V.length) return; const b = await B.boucle(V[Math.floor(Math.random() * V.length)]); if (!b || this.l.get(q.cle) !== e) return;

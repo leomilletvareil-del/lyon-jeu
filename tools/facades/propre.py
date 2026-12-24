@@ -24,7 +24,7 @@ def ecarts(T, lum):
 def teinte_vraie(T, lum, decal=(0., 0., 0.), st=None):
     """couleur du mur sans la lumière du vol ; decal = écarts habituels du quartier et de l'orientation (couleurs.py)"""
     r, b, l = ecarts(T, lum); m = MOYS.get(st, MOY)
-    if lum == 'rue': return depuis(m[2] - 32 * max(0., r - .09) - 4 * max(0., -b - .12), MOY[0] + r, MOY[1] + b)
+    if lum == 'rue': return depuis(m[2] - 32 * max(0., r - .09) - 4 * max(0., -b - .12), float(np.clip(MOY[0] + r, -.08, .85)), float(np.clip(MOY[1] + b, -.9, .08)))      # plus bleu que cela, c'est le reflet du ciel dans les vitres
     r, b = float(np.interp(r - decal[0], *RG[lum])), float(np.interp(b - decal[1], *BG[lum]))
     return depuis(m[2] + float(np.interp(l - decal[2], *CL[lum])) - 32 * max(0., r - .09) - 4 * max(0., -b - .12), m[0] + r, m[1] + b)      # un enduit rouge ou ocre est plus sombre qu'un enduit crème
 def neutre(T, lum, Tv, decal=(0., 0., 0.)):

@@ -14,13 +14,14 @@ def porte_rail(E, v, z, l=1.30, y0=.40, y1=2.46, w=1.2, seuil='orange'):
     for s_ in (1, -1): E.boite((s_*(w-.06), y0-.025, z), (.14, .025, l), seuil, .006); E.boite((s_*(w+.004), y1+.10, z), (.012, .03, l*.8), 'led', .004, feu='decor')
 def salle(E, zf, zr, w=1.2, y=.36, haut=2.92, portes=(), assise=(.10, .16, .30), pas=.86, large=True):
     """Plancher, plafond lumineux, sièges dos à dos, barres."""
-    m, L = (zf+zr)/2, zf-zr; E.boite((0, y-.02, m), (2*w-.12, .05, L-.06), 'plastique', .008); E.boite((0, haut, m), (2*w-.25, .03, L-.10), 'plastique_clair', .008); [E.boite((s_*.55, haut-.025, m), (.14, .02, L-.35), 'blanc', .006, feu='plafond') for s_ in (1, -1)]
+    m, L = (zf+zr)/2, zf-zr; E.boite((0, y-.02, m), (2*w-.12, .05, L-.06), 'plastique', .008); E.boite((0, haut, m), (2*w-.25, .03, L-.10), 'ciel', .008); [E.boite((s_*.55, haut-.025, m), (.14, .02, L-.35), 'blanc', .006, feu='plafond') for s_ in (1, -1)]
     z = zf-.55
     while z > zr+.45:
         if not any(abs(z-p) < 1.05 for p in portes):
             for s_ in (1, -1): [E.siege(s_*x, y+.36, z, .88, 'tissu', 1, assise) for x in ((w-.30, w-.76) if large else (w-.30,))]
         z -= pas
-    for s_ in (1, -1): E.tube([(s_*.34, haut-.42, zf-.25), (s_*.34, haut-.42, zr+.25)], .016, 'satin', 7)
+    hb = max(haut-.42, min(y+1.92, haut-.10)) # au-dessus des têtes : à hauteur d'yeux, elle barrait la vue du voyageur
+    for s_ in (1, -1): E.tube([(s_*.34, hb, zf-.25), (s_*.34, hb, zr+.25)], .016, 'satin', 9)
     for p in portes: [E.tube([(q*.42, y, p+d), (q*.42, haut, p+d)], .018, 'satin', 8) for q in (1, -1) for d in (.72, -.72)]
 def poste(E, z, y, x=0.0):
     """Poste de conduite : pupitre, siège, manipulateur."""
@@ -46,7 +47,7 @@ def tram_tete(h=None):
     E.boite((.84, .845, zf-.26), (.07, .06, .04), 'orange', .012, feu='clign_*', cotes='gd'); E.tube([(.40, .725, zf-.055), (.88, .80, zf-.27)], .010, 'rouge', 6, 3, feu='stop', cotes='gd'); E.tube([(.30, 1.16, zf-.055), (-.38, 1.20, zf-.055)], .012, 'noir', 5)
     for s_ in (1, -1): E.boite((s_*1.235, 2.55, zf-1.75), (.07, .09, .16), 'plastique', .02)
     v.baie(flanc(zf-2.35, zf-1.35, 1.12, 2.42, .16), 'avg', bord=.03, mat='verre'); porte_rail(E, v, zf-3.05, .86); flanc_t(v, [(zf-3.60, zf-4.85), (zf-4.92, zr+.12)], 3); essieux_rail(E, (zf-3.35, zf-5.05)); E.boite((0, .34, zf-4.2), (1.7, .22, 3.2), 'dessous', .04); toit_rail(E, zf-2.5, zr+.15, n=1)
-    salle(E, zf-2.45, zr, portes=(zf-3.05,)); E.boite((0, 1.62, zf-2.42), (2.2, 2.5, .04), 'plastique', .01); c = poste(E, zf-1.75, .38); v.coupe('peau', lambda P: P[:, 1]-.40, 'bas'); V = finit_rail(E, v, c, places={'avd': [-.55, .95, round(zf-1.9, 3)]}); V.meta['bogies'] = [round(zf-4.2, 3)]; return V
+    salle(E, zf-2.45, zr, portes=(zf-3.05,)); E.boite((0, 1.62, zf-2.42), (2.2, 2.5, .04), 'ciel', .01); c = poste(E, zf-1.75, .38); v.coupe('peau', lambda P: P[:, 1]-.40, 'bas'); V = finit_rail(E, v, c, places={'avd': [-.55, .95, round(zf-1.9, 3)]}); V.meta['bogies'] = [round(zf-4.2, 3)]; return V
 def flanc_t(v, B, o=3, y0=1.02, y1=2.46):
     for i, (a, b) in enumerate(B): v.baie(flanc(b, a, y0, y1, .06), 'v%d' % (o+i % 7), mat='verre_teinte', cadre='laque', bord=.018, prof=.006)
 def coupe_bouts(v, zf, zr): v.coupe('peau', lambda P: np.minimum(zf-.012-P[:, 2], P[:, 2]-zr-.012), 'bout'); v.Z['bout'] = v.Z['bout'][:0]
@@ -70,7 +71,7 @@ def metro_corps(E, L, cabine):
     for z in (zf-3.0, zr+3.0):  # bogies à pneus : roues porteuses, roues de guidage
         E.boite((0, .52, z), (1.9, .30, 2.9), 'dessous', .05); [(E.cyl((s_*.86, .48, z+d), (s_*1.14, .48, z+d), .48, 'pneu', 26), E.cyl((s_*1.13, .48, z+d), (s_*1.15, .48, z+d), .24, 'acier', 18)) for s_ in (1, -1) for d in (.92, -.92)]
     E.boite((0, .60, 0), (2.3, .42, L-9.4), 'dessous', .05); [E.boite((s_*1.16, .56, z), (.05, .36, 1.5), 'plastique', .01) for s_ in (1, -1) for z in (-1.2, .9)]
-    salle(E, zf-(1.7 if cabine else .05), zr, 1.42, 1.16, 3.18, P, (.42, .13, .02), .92); E.boite((0, 2.1, zr+.02), (.95, 1.95, .05), 'verre_teinte' if False else 'plastique', .01); return v, zf, zr
+    salle(E, zf-(1.7 if cabine else .05), zr, 1.42, 1.16, 3.18, P, (.42, .13, .02), .92); E.boite((0, 2.1, zr+.02), (.95, 1.95, .05), 'ciel', .01); return v, zf, zr
 def metro(h=None):
     """Motrice de métro sur pneus, 17,2 m : face vitrée, trois portes doubles."""
     E = Engin('metro'); v, zf, zr = metro_corps(E, 17.2, True); v.baie(bloc('z', [(-1.16, 1.86), (1.16, 1.86), (1.05, 2.92), (-1.05, 2.92)], .14, zf-.9), 'pare_brise', bord=.05, prof=.008); v.rentre(bloc('z', rect(-.55, .55, 3.00, 3.20), .03, zf-1.2), .01, 'ecran', 'noir', feu='girouette', uv=lambda P: np.stack([(P[:, 0]+.55)/1.10, (P[:, 1]-3.0)/.20], 1))

@@ -97,3 +97,11 @@ Lot d'images `shots/lumiere/lot2/` (après) ; planches de feu, fumée, poussièr
 - Vu, pas à moi : sur Mac, rue Gentil la nuit, deux couleurs se battent sur la tôle du fourgon et de la voiture (`macphotos2/5/boum_nuit_02.jpg`) ; rue Saint-Jean la nuit, un mur moucheté de points blancs (`lot8/1/n_saint_jean.jpg`, code de 6 h 34).
 - En file : `images/lumu-063209` (lots 0, 2, 3), `images/lumserre-064004`, `mac/lumiere-063702` (tout le jeu de vues, `shots/lumiere/macphotos3`).
 
+## 24 décembre, 7 h 30
+- **Blanc éclatant de Safari** : cause trouvée chez MONUMENTS (un `//` au milieu d'une ligne de nuanceur avalait le calcul de la normale ; réparé par le chef à 7 h 01). Filet posé dans la lumière commune : `lyFou` (`glsl.js`), `SURFACE` et `BRUME` (`branche.js`). Pas encore vu dans Safari par moi : contrôle du chef, `shots/mac_c6/`.
+- `doux.js` sous Safari : un programme à la fois en jeu, quatre au chargement, délai avant la question appris en jouant. Essai sans écran, horloge simulée : `node tools/rendu/essai_doux.mjs` (cinq cas, tout finit par être dessiné).
+- `cadence.js` demandait `GPU_DISJOINT` à chaque image : cela arrêtait le jeu (580 ms vus sur Mac rue de la République). Retiré, une mesure sur huit images.
+- Nuit : téléphone, rue de la République, clarté du sol 14 -> 21 (`lot11/0`) ; un mur sous sa lanterne est retenu sous le blanc (écrit à 7 h 13, à voir) ; oeil plus fort la nuit (0,62). Jour : rues à l'ombre un peu plus ouvertes (`lot13/1`) : sol de la rue de la République 22 -> 25, rue Saint-Jean 33 ; charte inchangée (154 pour le gris 18 %, 234 pour le blanc).
+- Matières comprimées : échange vu sans carte (4,6 s, image identique, `lot9/1`), secours vu aussi (`lot12/0`). Toujours coupé ; l'envoi `mac/lumiere-072152` les allume sur une vraie carte, et mesure ce que coûte chaque partie de l'image (`shots/lumiere/mac_passes`).
+- À comparer avec prudence : entre `shots/mac4` (avant `doux.js`) et `shots/mac5` (avec), les grands arrêts tombent de 5 065 à 1 205 ms au pire, mais les images par seconde baissent aussi (conduite 44 -> 19). Machine partagée, donc pas sûr ; suspects chez moi : la question `GPU_DISJOINT` et le MSAA qui ne descend plus à 2 quand la carte peine.
+
