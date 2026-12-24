@@ -1,0 +1,234 @@
+[
+{
+"nom": "2e, Quai de la Pêcherie",
+"x": -47.59,
+"z": -782.0,
+"ngf": 168.489,
+"repere": "20220110_GPS_0003",
+"tolerance": 0.3
+},
+{
+"nom": "2e, Quai Rambaud",
+"x": -1073.22,
+"z": 1275.75,
+"ngf": 165.971,
+"repere": "20220110_GPS_0108",
+"tolerance": 0.3
+},
+{
+"nom": "2e, Quai Rambaud",
+"x": -1259.03,
+"z": 2248.4,
+"ngf": 165.756,
+"repere": "20220110_GPS_0127",
+"tolerance": 0.3
+},
+{
+"nom": "3e, Avenue des Acacias",
+"x": 3842.14,
+"z": 514.88,
+"ngf": 178.749,
+"repere": "20230529_GPS_0139",
+"tolerance": 0.3
+},
+{
+"nom": "3e, Rue Trarieux",
+"x": 4025.88,
+"z": 1346.42,
+"ngf": 181.825,
+"repere": "20230213_GPS_0188",
+"tolerance": 0.3
+},
+{
+"nom": "3e, Rue Antoine Charial",
+"x": 3444.85,
+"z": 19.05,
+"ngf": 174.07,
+"repere": "20230213_GPS_0267",
+"tolerance": 0.3
+},
+{
+"nom": "3e, Rue des Dahlias",
+"x": 3139.29,
+"z": 938.02,
+"ngf": 177.136,
+"repere": "20230213_GPS_0313",
+"tolerance": 0.3
+},
+{
+"nom": "4e, Rue Anselme",
+"x": -969.13,
+"z": -1696.24,
+"ngf": 238.912,
+"repere": null,
+"tolerance": 0.3
+},
+{
+"nom": "4e, Impasse Chazière",
+"x": -1309.61,
+"z": -2536.86,
+"ngf": 235.67,
+"repere": "20200806_GPS_0127",
+"tolerance": 0.3
+},
+{
+"nom": "4e, Rue Marie Henriette",
+"x": -150.73,
+"z": -2341.66,
+"ngf": 249.073,
+"repere": "20200806_GPS_0080",
+"tolerance": 0.3
+},
+{
+"nom": "5e, Rue Appian",
+"x": -1541.29,
+"z": 164.35,
+"ngf": 263.65,
+"repere": null,
+"tolerance": 0.3
+},
+{
+"nom": "5e, Avenue Général Dwight Eisenhower",
+"x": -3890.59,
+"z": 713.49,
+"ngf": 257.925,
+"repere": null,
+"tolerance": 0.3
+},
+{
+"nom": "5e, Rue Docteur Albéric Pont",
+"x": -2537.61,
+"z": 519.16,
+"ngf": 276.063,
+"repere": "20220310_GPS_0460",
+"tolerance": 0.3
+},
+{
+"nom": "5e, Montée Nicolas de Lange",
+"x": -777.7,
+"z": -647.0,
+"ngf": 288.13,
+"repere": null,
+"tolerance": 0.3
+},
+{
+"nom": "6e, Rue de Créqui",
+"x": 1143.76,
+"z": -724.81,
+"ngf": 167.856,
+"repere": "20200219_GPS_0276",
+"tolerance": 0.3
+},
+{
+"nom": "6e, Rue Masséna",
+"x": 1724.21,
+"z": -1132.63,
+"ngf": 168.232,
+"repere": "20200527_STATION TOTALE_0023",
+"tolerance": 0.3
+},
+{
+"nom": "6e, Rue Sully",
+"x": 1412.83,
+"z": -1539.4,
+"ngf": 167.767,
+"repere": "20200527_STATION TOTALE_0012",
+"tolerance": 0.3
+},
+{
+"nom": "7e, Rue Jean Baldassini",
+"x": 382.52,
+"z": 3330.73,
+"ngf": 164.586,
+"repere": "20210129_GPS_0146",
+"tolerance": 0.3
+},
+{
+"nom": "7e, Rue Jaboulay",
+"x": 722.67,
+"z": 1157.37,
+"ngf": 165.738,
+"repere": "20210129_GPS_0417",
+"tolerance": 0.3
+},
+{
+"nom": "7e, Rue du Rhône",
+"x": -234.89,
+"z": 2554.05,
+"ngf": 163.814,
+"repere": "20210220_GPS_0238",
+"tolerance": 0.3
+},
+{
+"nom": "7e, Rue des Girondins",
+"x": 352.59,
+"z": 2213.19,
+"ngf": 165.53,
+"repere": "20210129_GPS_0275",
+"tolerance": 0.3
+},
+{
+"nom": "8e, Rue Varichon",
+"x": 2910.9,
+"z": 2896.32,
+"ngf": 174.81,
+"repere": "20221109_PLANS-MDL_0289",
+"tolerance": 0.3
+},
+{
+"nom": "8e, Boulevard des États-Unis",
+"x": 3108.23,
+"z": 3590.97,
+"ngf": 176.853,
+"repere": "20220615_GPS_0104",
+"tolerance": 0.3
+},
+{
+"nom": "8e, Rue Seignemartin",
+"x": 3767.51,
+"z": 1932.23,
+"ngf": 174.7,
+"repere": "20221109_PLANS-MDL_0088",
+"tolerance": 0.3
+},
+{
+"nom": "8e, Rue du Général Gouraud",
+"x": 1516.47,
+"z": 2537.76,
+"ngf": 170.514,
+"repere": "20220718_GPS_0001",
+"tolerance": 0.3
+},
+{
+"nom": "9e, Gorge de Loup",
+"x": -2196.4,
+"z": -835.42,
+"ngf": 194.333,
+"repere": "20210220_GPS_0678",
+"tolerance": 0.3
+},
+{
+"nom": "9e, Boulevard Antoine de Saint-Exupéry",
+"x": -1863.17,
+"z": -1529.24,
+"ngf": 179.045,
+"repere": "20210129_GPS_0754",
+"tolerance": 0.3
+},
+{
+"nom": "9e, Rue du Béal",
+"x": -3005.91,
+"z": -1513.16,
+"ngf": 172.533,
+"repere": "20210220_GPS_0804",
+"tolerance": 0.3
+},
+{
+"nom": "9e, Rue Docteur Rafin",
+"x": -1356.86,
+"z": -844.44,
+"ngf": 220.701,
+"repere": "20210129_GPS_0644",
+"tolerance": 0.3
+}
+]

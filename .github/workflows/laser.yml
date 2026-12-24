@@ -1,0 +1,57 @@
+# Ferme du laser : relief définitif, arbres, toits et immeubles nouveaux de Lyon, secteur par secteur, sur les machines gratuites de GitHub. Lancé par tools/ferme/laser.sh, jamais à la main.
+name: laser
+on:
+  push:
+    branches: ['calcul-laser-**']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      lots: ${{ steps.p.outputs.lots }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
+      - id: p
+        run: echo "lots=$(jq -c .lots tools/ferme/commande_laser.json)" >> "$GITHUB_OUTPUT"
+  secteurs:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        lot: ${{ fromJSON(needs.plan.outputs.lots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: bibliothèques
+        run: |
+          sudo mkdir -p /home/claude/raw && sudo chown -R "$USER" /home/claude
+          pip install -q numpy==2.5.3 scipy==1.18.1 shapely==2.2.0 numba==0.68.1 opencv-python-headless==5.0.0.93 scikit-image==0.26.0 mapbox_earcut==2.1.0 pyproj laspy==2.7.0 lazrs==0.9.0 imagecodecs requests
+      - name: secteurs
+        env: { LOT: '${{ toJSON(matrix.lot) }}' }
+        run: |
+          mkdir -p sortie
+          python -W ignore tools/ferme/laser_lot.py > sortie/journal_${{ strategy.job-index }}.txt 2>&1 || true
+          tail -40 sortie/journal_${{ strategy.job-index }}.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1, compression-level: 0, overwrite: true }
+      - name: machine sans accès au serveur de la Métropole, à relancer ailleurs (laser_recolte.sh)
+        run: "! grep -q 'ne joint pas' sortie/journal_*.txt"
+  range:
+    needs: secteurs
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/r, merge-multiple: true }
+      - name: renvoi sur une branche de résultats
+        run: |
+          mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
+          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "$GITHUB_REF_NAME"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/$GITHUB_REF_NAME"
