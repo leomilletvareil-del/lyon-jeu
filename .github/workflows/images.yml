@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux", "q": "legere"}]
+        lot: [{"fumee": ["--q", "moyenne"], "etapes": [{"nom": "eau", "js": "const g=__game; await g.tp(-170,-560,3,{pied:true}); g.setPreset('apresmidi'); return [g.jeu.J.x,g.jeu.J.y,g.jeu.J.z]", "avance": 3, "photo": "nage_a"}, {"nom": "etat", "js": "const m=__game.jeu.marcheur; return { y:m.y, camD:m.camD, vis:m.fig?.visible, act:m.actions?.nom, eau:m.dansEau, prof:m.actions?.prof, camP:m.camP, fig:[m.fig?.x,m.fig?.y,m.fig?.z], c0:m.sol(m.x,m.z,m.y) }"}, {"nom": "avance", "js": "__game.jeu.piloteMarche = () => ({ avance: 1, cote: 0 }); return 1", "avance": 4, "photo": "nage_b"}, {"nom": "etat2", "js": "const m=__game.jeu.marcheur; return { y:m.y, camD:m.camD, vis:m.fig?.visible, act:m.actions?.nom, eau:m.dansEau, camP:m.camP, fig:[m.fig?.x,m.fig?.y,m.fig?.z] }"}, {"nom": "court", "js": "__game.jeu.piloteMarche = () => ({ avance: 1, cote: 0, court: true }); return 1", "avance": 4, "photo": "nage_c"}]}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
@@ -31,26 +31,3 @@ jobs:
           tail -40 sortie/journal_${{ strategy.job-index }}.txt
       - uses: actions/upload-artifact@v4
         with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1 }
-  range:
-    needs: photo
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
-      - uses: actions/download-artifact@v4
-        with: { path: /tmp/r, merge-multiple: true }
-      - name: renvoi des images sur une branche de résultats
-        run: |
-          N="${GITHUB_REF_NAME#images/}"
-          mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
-          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "images $N"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/$N"
-      - name: ménage des branches temporaires (celles de plus de deux heures, et celle de cet envoi)
-        run: |
-          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; M=$(TZ=Europe/Paris date +%H:%M | awk -F: '{print $1*60+$2}')
-          git push -q "$U" --delete "$GITHUB_REF_NAME" || true
-          for b in $(git ls-remote --heads "$U" 'refs/heads/images/*' 'refs/heads/resultats/*' | sed 's#.*refs/heads/##'); do
-            case "$b" in resultats/facades-*|resultats/sol-*|resultats/devantures-*|resultats/voix-*|resultats/calcul-*) continue;; esac   # longs calculs : gardés jusqu'à leur récolte
-            h=${b##*-}; case "$h" in [0-9][0-9][0-9][0-9][0-9][0-9]) a=$(( (M - (10#${h:0:2}*60 + 10#${h:2:2}) + 1440) % 1440 )); [ $a -gt 120 ] && [ $a -lt 1430 ] && git push -q "$U" --delete "$b" || true;; esac
-          done
