@@ -5,6 +5,7 @@ import { Bus } from '../coeur/bus.js';
 import { Entites } from '../coeur/entites.js';
 import { Flux } from '../coeur/flux.js';
 import { compteEnvois } from '../coeur/envois.js';
+import { lotsDroits, tournantes, reglage as reglageLots } from '../coeur/lots.js';
 import { chargeIndex } from '../core/index_ville.js';
 import { creerMonde } from './monde.js';
 import { chargeModules } from './modules.js';
@@ -58,7 +59,7 @@ export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save =
   const J = { x: 0, y: 0, z: 0, cap: 0, v: 0, vx: 0, vz: 0, pied: false, glisse: 0, ayl: 0, modele: save.car || 'berline', casse: 1, L: 4.5, l: 1.8, joueur: true, rapport: 1, regime: 0, boost: 1, vf: 0, heurte: false, entite: null };
   const jeu = { /** lieux et applications ajoutés par les équipes : voir docs/equipes/jeu.md, § 7 */ epingles: [], applis: [], bus, entites, flux, R, J, mesure, scene, camera, niveau, mobile, economie: mobile && economie, THREE, save, reglages, choix, ui: muette(), son: null, entrees: null, pause: false, pret: false, temps: 0, tImage: -1e9, vitesse: 1, heure: 14, jour: save.jour || 1, ambiance: 'apresmidi', cycle: true, libre: null, photo: null, cameraPrise: null, pharesVoulus: -1, chocPolice: 0, instantane: false, ev: null, /** 0 = lundi */ get jourSemaine() { return (this.jour + 1) % 7; } };
   const coeurs = globalThis.navigator?.hardwareConcurrency || 6;
-  compteEnvois(R.renderer?.getContext?.(), flux); const arretePompe = pompe(jeu); etape('Plan de la ville', 0.03); const index = (jeu.index = await chargeIndex(base));
+  compteEnvois(R.renderer?.getContext?.(), flux); const lots = !/[?&]lots=0/.test(globalThis.location?.search || ''); jeu.lots = reglageLots; if (lots) lotsDroits(R.renderer); let tTourne = 5, pair = true; const arretePompe = pompe(jeu); etape('Plan de la ville', 0.03); const index = (jeu.index = await chargeIndex(base));
   const W = (jeu.W = await creerMonde({ base, etape, flux, index, ville })); W.joueur = J;
   const ctx = (jeu.ctx = { THREE, R, renderer: R.renderer, scene, camera, mat: R.mat, niveau, mobile, monde: W, base, ouvrier, boutiques: false, bus, flux, index, jeu });
   // les façades laissent la bande du rez-de-chaussée aux boutiques si ce module existe
@@ -153,11 +154,11 @@ export async function creerJeu({ R, base = '', niveau = 'haute', ouvrier, save =
     if (foule) foule(dt); else if (M.gens.secours) M.gens.foule.regle({ joueur: J, menace: !J.pied ? { x: J.x, y: J.y, z: J.z, vx: J.vx, vz: J.vz, v: J.v } : null });
     mesure.debut('conducteurs'); occupants.maj(dt, circulation.cars, camera, pilotes.l); mesure.fin();
     for (const nom of ORDRE) { const mo = M[nom]; if (!mo) continue; mesure.debut(nom); mo.maj(dt, camera); mesure.fin(); }
-    mesure.debut('flux'); flux.place(J.x, J.z); W.secteurs?.maj(J.x, J.z); flux.plafond = flux.ouvert || !jeu.pret ? 0 : mobile ? 3e6 : 4e6; flux.simultanes = flux.ouvert || !jeu.pret ? 6 : coeurs > 6 ? 5 : coeurs > 4 ? 3 : 2; /* chaque fichier reçu occupe un ouvrier : sur une petite machine, trop d'un coup prennent le processeur au jeu */ flux.maj(flux.ouvert || (brut > 0.024 ? 1.5 : 3.5)); mesure.fin();
+    mesure.debut('flux'); flux.place(J.x, J.z); W.secteurs?.maj(J.x, J.z); flux.plafond = flux.ouvert || !jeu.pret ? 0 : mobile ? 3e6 : 4e6; flux.simultanes = flux.ouvert || !jeu.pret ? 6 : coeurs > 6 ? 5 : coeurs > 4 ? 3 : 2; /* chaque fichier reçu occupe un ouvrier : sur une petite machine, trop d'un coup prennent le processeur au jeu */ if (lots && jeu.pret && jeu.temps > tTourne) { tTourne = jeu.temps + (pair ? 1.5 : 45); pair = !pair; const nImages = jeu.nImages; flux.tache(function* () { tournantes(R, scene, nImages); }, { nom: 'tournantes' }); } flux.maj(flux.ouvert || (brut > 0.024 ? 1.5 : 3.5)); mesure.fin();
     mesure.debut('lumière'); v3.set(J.x, J.y + 0.7, J.z); { const v = J.pied || jeu.libre || jeu.photo || jeu.cameraPrise ? 0 : J.v; if (typeof R.vitesse === 'function') R.vitesse(v); else R.vitesse = v; R.distanceNette = camera.position.distanceTo(v3) + J.L * 0.6 + 0.4; /* le flou de vitesse épargne la voiture */ } R.maj(dt, jeu.libre ? v3.set(jeu.libre[3], jeu.libre[4], jeu.libre[5]) : v3); mesure.fin();
     return ev;
   };
-  jeu.rend = () => { mesure.debut('dessin'); jeu.photo?.expose?.(R); R.rend(); mesure.fin(); };
+  jeu.nImages = 0; jeu.rend = () => { jeu.nImages++; mesure.debut('dessin'); jeu.photo?.expose?.(R); R.rend(); mesure.fin(); };
   /** attend que tout soit monté autour du point (chargement, téléportation, photos) */
   /** sous un écran noir, après un déplacement : attend que l'image soit complète (nuanceurs de R.doux, façades autour du joueur), `max` secondes au plus. Le noir a le droit de prendre du temps, le jeu non : budgets grands ouverts jusqu'au bout */
   jeu.arrive = async (max = 5) => {
