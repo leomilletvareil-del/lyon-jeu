@@ -4,6 +4,7 @@ import { studio } from '../studio.mjs'; import { creer } from '../../../src/gens
 const S = await studio({ L: 190, Ht: 250 }), sys = await creer(S.jeu), A = S.jeu.acteurs, film = process.argv.includes('film'), detail = process.argv.includes('detail'); S.camera([4, 1.4, 4], [0, 1, 0]);
 // [durée, vitesse, cap de la commande (degrés), cap du corps imposé (visée) ou null, options]
 const SC = {
+  lent: [[0.5, 0, 0], [4.2, 0.6, 0], [1.4, 0, 0]], flane: [[0.5, 0, 0], [4, 0.95, 0], [1.4, 0, 0]],
   marche: [[0.6, 0, 0], [2.4, 1.5, 0], [1.2, 0, 0]], trot: [[0.5, 0, 0], [2.6, 3.3, 0], [1.3, 0, 0]], sprint: [[0.5, 0, 0], [3, 6, 0], [1.6, 0, 0]], virage: [[0.4, 0, 0], [1.5, 1.5, 0], [1.6, 1.5, 90], [1.6, 1.5, -30], [0.8, 0, 0]], virage_course: [[0.4, 0, 0], [1.6, 3.6, 0], [1.6, 3.6, 90], [1.6, 3.6, 0], [1, 0, 0]],
   demitour: [[0.4, 0, 0], [1.6, 1.5, 0], [1.8, 1.5, 180], [0.8, 0, 0]], demitour_course: [[0.4, 0, 0], [1.6, 4, 0], [2, 4, 180], [1, 0, 0]], cercle: [[0.4, 0, 0], ...Array.from({ length: 24 }, (_, i) => [0.15, 3.2, i * 15]), [0.8, 0, 0]], surplace: [[0.6, 0, 0], [1.4, 0, 0, 90], [1.4, 0, 0, -45], [0.6, 0, 0, -45]],
   vise: [[0.5, 0, 0, 0, { arme: 1 }], [1.6, 1.4, 0, 0], [1.6, 1.4, 90, 0], [1.6, 1.4, 180, 0], [1.6, 1.4, -90, 0], [0.8, 0, 0, 0]], accroupi: [[0.5, 0, 0, null, { acc: 1 }], [2, 1.2, 0], [1.6, 1.2, 90], [1, 0, 0]], boite: [[0.5, 0, 0, null, { boite: 99 }], [3, 0.8, 0], [1, 0, 0]], hesite: [[0.4, 0, 0], ...Array.from({ length: 12 }, (_, i) => [0.35, i % 3 ? 1.5 : 3.4, [0, 80, 200, -40, 150, 20][i % 6]]), [0.8, 0, 0]],
