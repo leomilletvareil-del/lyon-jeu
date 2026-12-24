@@ -1,0 +1,86 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 05:19:16 UTC 2026
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      135%
+avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o035", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+204 répliques restent, ce lot en prend 48
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 05:21:16.554333950 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 127
+ambiance_bienveillance_07_collaborateur BON 3.921 {'prises': 2, 'duree': np.float64(1.34), 'per': 0.062, 'mos': 4.12, 'sim': 0.694, 'f0': 398.9, 's': 117.6} On se respecte et en tire !
+ambiance_bienveillance_08_collaborateur BON 4.472 {'prises': 2, 'duree': np.float64(1.62), 'per': 0.0, 'mos': 4.15, 'sim': 0.768, 'f0': 294.2, 's': 15.6} 
+ambiance_bienveillance_09_collaborateur BON 3.356 {'prises': 4, 'duree': np.float64(0.94), 'per': 0.0, 'mos': 3.4, 'sim': 0.448, 'f0': 323.0, 's': 36.3} 
+ambiance_bienveillance_10_collaborateur BON 3.66 {'prises': 2, 'duree': np.float64(1.8), 'per': 0.05, 'mos': 3.74, 'sim': 0.672, 'f0': 315.8, 's': 16.9} 
+ambiance_bienveillance_11_collaborateur BON 3.802 {'prises': 2, 'duree': np.float64(1.48), 'per': 0.0, 'mos': 3.27, 'sim': 0.688, 'f0': 337.8, 's': 14.6} 
+ambiance_bienveillance_12_collaborateur BON 4.013 {'prises': 2, 'duree': np.float64(1.86), 'per': 0.0, 'mos': 3.58, 'sim': 0.702, 'f0': 309.4, 's': 18.1} 
+ambiance_bienveillance_13_collaborateur BON 3.188 {'prises': 2, 'duree': np.float64(2.62), 'per': 0.091, 'mos': 3.62, 'sim': 0.606, 'f0': 406.5, 's': 23.3} Mes grands coupures ! Je reviens vers toi !
+ambiance_bienveillance_14_collaborateur BON 3.522 {'prises': 2, 'duree': np.float64(1.72), 'per': 0.0, 'mos': 4.06, 'sim': 0.486, 'f0': 414.9, 's': 15.7} 
+ambiance_bienveillance_15_collaborateur BON 3.864 {'prises': 2, 'duree': np.float64(1.69), 'per': 0.0, 'mos': 3.58, 'sim': 0.634, 'f0': 228.1, 's': 22.8} 
+ambiance_bienveillance_16_collaborateur BON 3.987 {'prises': 2, 'duree': np.float64(1.06), 'per': 0.0, 'mos': 3.89, 'sim': 0.718, 'f0': 152.2, 's': 17.2} 
+ambiance_bienveillance_17_collaborateur BON 3.894 {'prises': 2, 'duree': np.float64(2.63), 'per': 0.059, 'mos': 3.87, 'sim': 0.759, 'f0': 195.3, 's': 26.5} On se met à intelligence collective. Toi à gauche.
+ambiance_bienveillance_18_collaborateur BON 3.528 {'prises': 4, 'duree': np.float64(1.51), 'per': 0.0, 'mos': 3.19, 'sim': 0.579, 'f0': 174.6, 's': 31.0} 
+ambiance_bienveillance_19_collaborateur BON 3.784 {'prises': 2, 'duree': np.float64(2.65), 'per': 0.059, 'mos': 3.77, 'sim': 0.711, 'f0': 149.1, 's': 23.8} On a perdu Kevin. C'était notre meilleur référent.
+ambiance_bienveillance_20_collaborateur BON 4.284 {'prises': 2, 'duree': np.float64(2.02), 'per': 0.033, 'mos': 4.52, 'sim': 0.68, 'f0': 192.0, 's': 17.7} 
+ambiance_bienveillance_21_collaborateur BON 3.478 {'prises': 2, 'duree': np.float64(1.27), 'per': 0.0, 'mos': 3.38, 'sim': 0.613, 'f0': 224.2, 's': 15.1} 
+ambiance_bienveillance_22_collaborateur BON 4.297 {'prises': 2, 'duree': np.float64(2.52), 'per': 0.0, 'mos': 3.98, 'sim': 0.731, 'f0': 199.9, 's': 21.3} 
+ambiance_bienveillance_23_collaborateur BON 3.609 {'prises': 2, 'duree': np.float64(2.18), 'per': 0.048, 'mos': 3.86, 'sim': 0.579, 'f0': 112.3, 's': 19.4} 
+ambiance_bienveillance_24_collaborateur BON 3.574 {'prises': 2, 'duree': np.float64(1.0), 'per': 0.0, 'mos': 3.92, 'sim': 0.549, 'f0': 192.6, 's': 10.7} 
+ambiance_bienveillance_25_collaborateur BON 3.791 {'prises': 2, 'duree': np.float64(1.45), 'per': 0.0, 'mos': 3.08, 'sim': 0.726, 'f0': 110.1, 's': 17.2} 
+ambiance_bienveillance_26_collaborateur BON 3.531 {'prises': 2, 'duree': np.float64(1.04), 'per': 0.0, 'mos': 3.52, 'sim': 0.634, 'f0': 83.7, 's': 13.2} 
+ambiance_bienveillance_27_collaborateur BON 3.732 {'prises': 2, 'duree': np.float64(1.37), 'per': 0.0, 'mos': 2.98, 'sim': 0.724, 'f0': 104.1, 's': 14.0} 
+ambiance_bienveillance_28_collaborateur BON 4.638 {'prises': 2, 'duree': np.float64(2.48), 'per': 0.0, 'mos': 4.35, 'sim': 0.8, 'f0': 89.2, 's': 24.0} 
+ambiance_bienveillance_29_collaborateur BON 4.543 {'prises': 2, 'duree': np.float64(5.04), 'per': 0.0, 'mos': 4.39, 'sim': 0.74, 'f0': 94.7, 's': 40.9} 
+ambiance_bienveillance_30_collaborateur BON 4.539 {'prises': 2, 'duree': np.float64(3.18), 'per': 0.0, 'mos': 4.58, 'sim': 0.691, 'f0': 132.9, 's': 30.9} 
+ambiance_bienveillance_31_collaborateur BON 3.319 {'prises': 2, 'duree': np.float64(1.38), 'per': 0.0, 'mos': 2.93, 'sim': 0.549, 'f0': 197.2, 's': 17.6} 
+ambiance_bienveillance_32_collaborateur BON 4.198 {'prises': 2, 'duree': np.float64(1.76), 'per': 0.0, 'mos': 4.36, 'sim': 0.591, 'f0': 141.8, 's': 17.6} 
+ambiance_bienveillance_33_collaborateur BON 4.297 {'prises': 2, 'duree': np.float64(1.17), 'per': 0.0, 'mos': 4.43, 'sim': 0.675, 'f0': 104.7, 's': 13.9} 
+ambiance_bienveillance_34_collaborateur BON 4.082 {'prises': 2, 'duree': np.float64(2.08), 'per': 0.0, 'mos': 4.2, 'sim': 0.594, 'f0': 365.8, 's': 18.1} 
+ambiance_bienveillance_35_collaborateur BON 3.164 {'prises': 2, 'duree': np.float64(1.07), 'per': 0.0, 'mos': 3.4, 'sim': 0.361, 'f0': 263.7, 's': 10.3} 
+ambiance_bienveillance_36_collaborateur BON 3.878 {'prises': 2, 'duree': np.float64(1.8), 'per': 0.0, 'mos': 3.67, 'sim': 0.652, 'f0': 387.2, 's': 16.5} 
+ambiance_bienveillance_37_collaborateur BON 3.215 {'prises': 2, 'duree': np.float64(1.61), 'per': 0.0, 'mos': 2.94, 'sim': 0.499, 'f0': 340.4, 's': 19.3} 
+ambiance_bienveillance_38_collaborateur BON 3.069 {'prises': 2, 'duree': np.float64(2.79), 'per': 0.045, 'mos': 3.07, 'sim': 0.525, 'f0': 273.6, 's': 25.1} 
+ambiance_bienveillance_39_collaborateur BON 3.823 {'prises': 2, 'duree': np.float64(2.06), 'per': 0.0, 'mos': 3.93, 'sim': 0.587, 'f0': 353.9, 's': 25.3} 
+ambiance_bienveillance_40_collaborateur BON 3.974 {'prises': 2, 'duree': np.float64(2.46), 'per': 0.033, 'mos': 3.84, 'sim': 0.826, 'f0': 282.5, 's': 24.9} 
+ambiance_bienveillance_41_collaborateur BON 4.716 {'prises': 2, 'duree': np.float64(2.16), 'per': 0.0, 'mos': 4.47, 'sim': 0.799, 'f0': 257.5, 's': 23.2} 
+ambiance_bienveillance_42_collaborateur BON 4.63 {'prises': 2, 'duree': np.float64(2.52), 'per': 0.0, 'mos': 4.31, 'sim': 0.823, 'f0': 224.5, 's': 22.1} 
+ambiance_bienveillance_43_collaborateur BON 4.577 {'prises': 2, 'duree': np.float64(3.43), 'per': 0.02, 'mos': 4.43, 'sim': 0.827, 'f0': 130.9, 's': 28.5} 
+ambiance_bienveillance_44_collaborateur BON 3.89 {'prises': 2, 'duree': np.float64(2.01), 'per': 0.0, 'mos': 3.62, 'sim': 0.636, 'f0': 168.3, 's': 19.5} 
+ambiance_bienveillance_45_collaborateur BON 4.049 {'prises': 2, 'duree': np.float64(2.91), 'per': 0.0, 'mos': 3.52, 'sim': 0.765, 'f0': 115.8, 's': 24.4} 
+ambiance_bienveillance_46_collaborateur BON 3.905 {'prises': 2, 'duree': np.float64(2.43), 'per': 0.115, 'mos': 4.25, 'sim': 0.799, 'f0': 131.4, 's': 23.7} Respect, encore. Voilà, maintenant pars.
+ambiance_bienveillance_47_collaborateur BON 4.613 {'prises': 2, 'duree': np.float64(2.02), 'per': 0.0, 'mos': 4.41, 'sim': 0.767, 'f0': 168.8, 's': 22.4} 
+ambiance_bienveillance_48_collaborateur BON 4.596 {'prises': 2, 'duree': np.float64(3.83), 'per': 0.0, 'mos': 4.32, 'sim': 0.793, 'f0': 131.3, 's': 33.1} 
+ambiance_bienveillance_49_collaborateur BON 4.204 {'prises': 2, 'duree': np.float64(2.98), 'per': 0.049, 'mos': 4.35, 'sim': 0.801, 'f0': 104.7, 's': 30.5} 
+ambiance_bienveillance_50_collaborateur BON 4.486 {'prises': 2, 'duree': np.float64(3.37), 'per': 0.0, 'mos': 4.38, 'sim': 0.717, 'f0': 149.0, 's': 29.4} 
+ambiance_bienveillance_51_collaborateur BON 4.333 {'prises': 2, 'duree': np.float64(2.73), 'per': 0.0, 'mos': 4.15, 'sim': 0.773, 'f0': 123.6, 's': 24.7} 
+ambiance_bienveillance_52_collaborateur BON 4.407 {'prises': 2, 'duree': np.float64(3.97), 'per': 0.037, 'mos': 4.47, 'sim': 0.823, 'f0': 91.4, 's': 33.0} 
+ambiance_bienveillance_53_collaborateur BON 4.35 {'prises': 2, 'duree': np.float64(3.25), 'per': 0.0, 'mos': 4.24, 'sim': 0.69, 'f0': 97.6, 's': 27.7} 
+ambiance_bienveillance_54_collaborateur BON 4.636 {'prises': 2, 'duree': np.float64(2.68), 'per': 0.0, 'mos': 4.32, 'sim': 0.811, 'f0': 99.6, 's': 25.1} 
+temps moteur {'langue': 379, 'dit': 603, 'vae': 59} audio 110 s
+fini en 1291 s
+Thu Dec 24 05:41:23 UTC 2026
