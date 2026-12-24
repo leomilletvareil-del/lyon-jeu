@@ -1,0 +1,75 @@
+(-3, -1) 15 façades à commerces, 32 panoramas utiles, 32 à recaler
+32 / 32 31 s
+32 panoramas, 0 du relevé de la Métropole ; 22 recalés à moins de 11 cm ; 9 douteux ; {'pas assez de murs connus autour': 1} 31 s
+  poses 31 s
+  liaisons : 79 paires, 1998 points ; 0 panoramas repris d’après leurs voisins 2 s
+  liaisons : 88 paires, 1903 points ; 12 panoramas repris d’après leurs voisins 4 s
+  glissement le long de la rue, séquence 0 : [-5.25, -5.25] gain 0.676 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 1 : [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.25, -0.5, -0.25, -0.25, -0.25, 1.75, 1.75, 1.5, 1.25, 0.75, 0.75, 0.75, 0.75, 0.75, 0.5, 0.25] gain 0.088 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 2 : [-1.0, -1.25, -1.0, -0.75, -0.5, 0.0, 6.5] gain 0.72 ; 0 votes du relevé, écart 0.0 m
+   6 s
+  liaisons : 102 paires, 2152 points ; 12 panoramas repris d’après leurs voisins 7 s
+  accord entre prises 0.084 m ; vraies fenêtres 0.055 m, tenues à part 0.059 m ( 126 ) ; relevé de la Métropole déplacé de [0.0, 0.0] m 9 s
+  hauteurs d’appareil {1663: 2.31, 2163: 2.4, 3009: 1.95}
+  accord 41 s
+15 / 15 façades, 7 photographiées 18 s
+  enseignes :  0 façades décalées de 0 m, refaites
+  photos (-3, -1) {'échecs': 0, 'intrus effacés': 14, 'façades mal calées': 1, 'façades recalées': 2, 'façades': 7, 'noms lus': 3, 'mesurées': 6, 'boutiques': 6, 'refusées : autre enseigne': 2, 'refusées : photo ancienne sans enseigne lue': 2, 'refusées : floue': 0, 'livrées': 2, 'refusées : enseigne coupée': 1} 1 pages, 0.04 Mo 5 s
+(-3, -1) 7 façades photographiées, 0.4 Mo, 64 s ; photos gardées 19M
+(-2, -2) 14 façades à commerces, 20 panoramas utiles, 20 à recaler
+20 / 20 18 s
+20 panoramas, 19 du relevé de la Métropole ; 19 recalés à moins de 11 cm ; 0 douteux ; {'pas de mur connu autour': 1} 18 s
+  poses 18 s
+  liaisons : 0 paires, 0 points ; 0 panoramas repris d’après leurs voisins 1 s
+  accord 19 s
+14 / 14 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-2, -2) 0 façades photographiées, 0.0 Mo, 19 s ; photos gardées 23M
+(-1, -3) 16 façades à commerces, 4 panoramas utiles, 4 à recaler
+4 / 4 5 s
+4 panoramas, 4 du relevé de la Métropole ; 4 recalés à moins de 11 cm ; 0 douteux ; {} 5 s
+  poses 5 s
+  liaisons : 8 paires, 222 points ; 0 panoramas repris d’après leurs voisins 0 s
+  liaisons : 9 paires, 268 points ; 0 panoramas repris d’après leurs voisins 1 s
+   1 s
+  liaisons : 10 paires, 281 points ; 0 panoramas repris d’après leurs voisins 1 s
+  hauteurs d’appareil {13: 2.15, 91: 2.15}
+  accord 7 s
+16 / 16 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-1, -3) 0 façades photographiées, 0.0 Mo, 7 s ; photos gardées 25M
+(-4, -2) 18 façades à commerces, 0 panoramas utiles, 0 à recaler
+0 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {} 0 s
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_lot.py", line 15, in lot
+    poses(I, J, duree=duree - (t - t0)); D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); print('  poses', round(time.time() - t), 's', flush=True); Q = accorde(I, J, D); pickle.dump(Q, open(f'{EQ}poses/a_{I}_{J}.pkl', 'wb')); print('  accord', round(time.time() - t), 's', flush=True); r = robes(I, J, hd='LYON_SD' not in os.environ)
+                                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raw/eq_devantures/poses/s_-4_-2.pkl'
+ÉCHEC -4,-2
+(-4, 0) 11 façades à commerces, 21 panoramas utiles, 21 à recaler
+21 / 21 12 s
+21 panoramas, 0 du relevé de la Métropole ; 8 recalés à moins de 11 cm ; 4 douteux ; {'pas assez de murs connus autour': 9} 12 s
+  poses 12 s
+  liaisons : 11 paires, 259 points ; 0 panoramas repris d’après leurs voisins 1 s
+  liaisons : 3 paires, 69 points ; 4 panoramas repris d’après leurs voisins 1 s
+  glissement le long de la rue, séquence 0 : [-2.5, -2.5, 0.0, 0.0, 0.0] gain 0.077 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 1 : [0.0] gain 0.0 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 2 : [2.25, 1.0, 0.5, 0.5, 0.5] gain 0.489 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 3 : [1.25] gain 0.406 ; 0 votes du relevé, écart 0.0 m
+   1 s
+  liaisons : 6 paires, 152 points ; 4 panoramas repris d’après leurs voisins 2 s
+  accord entre prises 0.047 m ; vraies fenêtres 0.04 m, tenues à part 0.053 m ( 50 ) ; relevé de la Métropole déplacé de [0.0, 0.0] m 3 s
+  hauteurs d’appareil {939: 2.13, 1599: 2.2, 1663: 1.88, 3184: 2.1}
+  accord 15 s
+11 / 11 façades, 2 photographiées 6 s
+  enseignes :  0 façades décalées de 0 m, refaites
+  photos (-4, 0) {'échecs': 0, 'intrus effacés': 0, 'façades mal calées': 0, 'façades recalées': 0, 'refusées : floue': 0, 'mesurées': 1, 'boutiques': 1, 'refusées : autre enseigne': 0, 'refusées : photo ancienne sans enseigne lue': 1, 'façades': 2, 'noms lus': 0} 0 pages, 0.0 Mo 2 s
+(-4, 0) 2 façades photographiées, 0.0 Mo, 22 s ; photos gardées 31M
+(-4, 1) 0 façades à commerces, 0 panoramas utiles, 0 à recaler
+0 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {} 0 s
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_lot.py", line 15, in lot
+    poses(I, J, duree=duree - (t - t0)); D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); print('  poses', round(time.time() - t), 's', flush=True); Q = accorde(I, J, D); pickle.dump(Q, open(f'{EQ}poses/a_{I}_{J}.pkl', 'wb')); print('  accord', round(time.time() - t), 's', flush=True); r = robes(I, J, hd='LYON_SD' not in os.environ)
+                                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raw/eq_devantures/poses/s_-4_1.pkl'
+ÉCHEC -4,1
