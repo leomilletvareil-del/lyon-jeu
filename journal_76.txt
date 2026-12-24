@@ -1,0 +1,76 @@
+(-3, 5) 3 façades à commerces, 20 panoramas utiles, 20 à recaler
+20 / 20 20 s
+20 panoramas, 0 du relevé de la Métropole ; 4 recalés à moins de 11 cm ; 10 douteux ; {'pas assez de murs connus autour': 6} 20 s
+  poses 20 s
+  liaisons : 0 paires, 0 points ; 0 panoramas repris d’après leurs voisins 1 s
+  accord 21 s
+3 / 3 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-3, 5) 0 façades photographiées, 0.0 Mo, 21 s ; photos gardées 11M
+(-5, 4) 12 façades à commerces, 62 panoramas utiles, 62 à recaler
+62 / 62 14 s
+62 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 9 douteux ; {'pas assez de murs connus autour': 53} 14 s
+  poses 14 s
+  liaisons : 1 paires, 30 points ; 0 panoramas repris d’après leurs voisins 1 s
+  liaisons : 3 paires, 89 points ; 7 panoramas repris d’après leurs voisins 1 s
+  glissement le long de la rue, séquence 0 : [-0.75, -0.75, -0.75, -0.75, -1.0, -1.0, -1.0, -1.0, -1.0] gain 0.083 ; 0 votes du relevé, écart 0.0 m
+   2 s
+  liaisons : 2 paires, 60 points ; 7 panoramas repris d’après leurs voisins 2 s
+  hauteurs d’appareil {2510: 2.15}
+  accord 18 s
+[0;93m2026-12-24 00:24:26.160463947 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 00:24:26.186880978 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 00:24:26.186880998 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+12 / 12 façades, 3 photographiées 5 s
+  enseignes :  0 façades décalées de 0 m, refaites
+[0;93m2026-12-24 00:24:30.928082085 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  photos (-5, 4) {'échecs': 0, 'intrus effacés': 8, 'façades mal calées': 1, 'façades recalées': 2, 'façades': 3, 'noms lus': 0, 'refusées : floue': 0, 'mesurées': 1, 'boutiques': 1, 'refusées : autre enseigne': 0, 'refusées : photo ancienne sans enseigne lue': 1} 0 pages, 0.0 Mo 4 s
+(-5, 4) 3 façades photographiées, 0.1 Mo, 27 s ; photos gardées 18M
+(-3, 3) 7 façades à commerces, 75 panoramas utiles, 75 à recaler
+75 / 75 14 s
+75 panoramas, 0 du relevé de la Métropole ; 7 recalés à moins de 11 cm ; 7 douteux ; {'pas assez de murs connus autour': 61} 14 s
+  poses 14 s
+  liaisons : 2 paires, 52 points ; 0 panoramas repris d’après leurs voisins 1 s
+  liaisons : 1 paires, 19 points ; 0 panoramas repris d’après leurs voisins 1 s
+  glissement le long de la rue, séquence 0 : [-1.0, -1.0, -1.0, -1.0, -0.75, -0.75, -0.75, -1.0, -1.0, -0.5, -0.5, -0.5, -0.5, -0.25] gain 0.484 ; 0 votes du relevé, écart 0.0 m
+   2 s
+  liaisons : 1 paires, 21 points ; 0 panoramas repris d’après leurs voisins 3 s
+  accord entre prises 0.033 m ; vraies fenêtres 0.036 m, tenues à part 0.049 m ( 40 ) ; relevé de la Métropole déplacé de [0.0, 0.0] m 4 s
+  hauteurs d’appareil {710: 2.21}
+  accord 18 s
+7 / 7 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-3, 3) 0 façades photographiées, 0.0 Mo, 19 s ; photos gardées 29M
+(-6, 5) 8 façades à commerces, 24 panoramas utiles, 24 à recaler
+24 / 24 16 s
+24 panoramas, 0 du relevé de la Métropole ; 3 recalés à moins de 11 cm ; 8 douteux ; {'pas assez de murs connus autour': 13} 16 s
+  poses 16 s
+  liaisons : 0 paires, 0 points ; 0 panoramas repris d’après leurs voisins 1 s
+  accord 17 s
+8 / 8 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-6, 5) 0 façades photographiées, 0.0 Mo, 17 s ; photos gardées 35M
+(-2, 3) 2 façades à commerces, 3 panoramas utiles, 3 à recaler
+3 / 3 3 s
+3 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 2 douteux ; {'pas assez de murs connus autour': 1} 3 s
+  poses 3 s
+  accord 3 s
+2 / 2 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-2, 3) 0 façades photographiées, 0.0 Mo, 4 s ; photos gardées 36M
+(-1, 3) 4 façades à commerces, 6 panoramas utiles, 6 à recaler
+6 / 6 8 s
+6 panoramas, 0 du relevé de la Métropole ; 2 recalés à moins de 11 cm ; 4 douteux ; {} 8 s
+  poses 8 s
+  liaisons : 1 paires, 27 points ; 0 panoramas repris d’après leurs voisins 1 s
+  liaisons : 1 paires, 30 points ; 0 panoramas repris d’après leurs voisins 1 s
+  glissement le long de la rue, séquence 0 : [0.25, 0.25, 0.0, 0.0, -0.25, -0.5] gain 0.188 ; 0 votes du relevé, écart 0.0 m
+   1 s
+  liaisons : 2 paires, 58 points ; 0 panoramas repris d’après leurs voisins 2 s
+  accord entre prises 0.034 m ; vraies fenêtres 0.025 m, tenues à part 0.017 m ( 13 ) ; relevé de la Métropole déplacé de [0.0, 0.0] m 3 s
+  hauteurs d’appareil {1365: 2.2}
+  accord 11 s
+4 / 4 façades, 1 photographiées 8 s
+  enseignes :  0 façades décalées de 0 m, refaites
+  photos (-1, 3) {'échecs': 0, 'intrus effacés': 0, 'façades mal calées': 1, 'façades recalées': 0, 'mesurées': 1, 'boutiques': 1, 'refusées : autre enseigne': 0, 'refusées : photo ancienne sans enseigne lue': 0, 'façades': 1, 'noms lus': 1} 0 pages, 0.0 Mo 6 s
+(-1, 3) 1 façades photographiées, 0.1 Mo, 25 s ; photos gardées 39M
