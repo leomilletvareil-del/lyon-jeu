@@ -86,7 +86,7 @@ class Bloc:
                 p = f'{NEUFS}{I}_{J}'
                 if not (os.path.exists(p + '.json') and os.path.exists(p + '.pkl')): continue
                 partis |= set(json.load(open(p + '.json')).get('demolis', [])); q = f'{RAW}laser/toits/{I}_{J}.json'
-                if os.path.exists(q): refaits |= {i for i, v in json.load(open(q)).items() if 'refait' in v and 'demoli' not in v}
+                if os.path.exists(q): refaits |= {(i, abs(v.get('dy', 0))) for i, v in json.load(open(q)).items() if 'refait' in v and 'demoli' not in v}
                 for b in pickle.load(open(p + '.pkl', 'rb')):
                     g = [q['rings'][0] for q in b['surfs'] if q['t'] == 'R']
                     if not g: continue
@@ -97,9 +97,13 @@ class Bloc:
                     if s.dans(b['c'][0], b['c'][2], MARGE + 60): neufs.append(b)
         # un immeuble « refait » ne part que si un volume neuf couvre vraiment sa place ; sinon l'ancien reste, avec sa photo
         sol = lambda b: unary_union([Polygon(q['rings'][0][:, [0, 2]]).buffer(0) for q in b['surfs'] if q['t'] == 'R' and len(q['rings'][0]) > 3]); N = [sol(b) for b in neufs]; T = STRtree(N) if N else None; gardes = set()
+        refaits = dict(refaits); bd = sources()['bdnb']
+        def annee(g):
+            q = max(bd['arbre'].query(g), key=lambda i: bd['geo'][i].intersection(g).area, default=None); return None if q is None else ent((bd['ffo'].get(bd['fid'][q]) or {}).get('annee_construction'))
         for b in s.bats:
             if b['id'] in partis and b['id'] in refaits:
-                g = sol(b)
+                g = sol(b); a = annee(g)
+                if a and a < 2016 and refaits[b['id']] < 8: gardes.add(b['id']); continue      # hauteur mal connue en 2018, pas une reconstruction (21 rue Juiverie, 1750) : sa vraie photo vaut mieux qu'un volume nu
                 if T is None or sum(N[k].intersection(g).area for k in T.query(g)) < .35 * g.area: gardes.add(b['id'])
         vieux = [sol(b) for b in s.bats if b['id'] in gardes]      # et un volume neuf posé sur un immeuble gardé ne le double pas
         if vieux: V = unary_union(vieux); neufs = [b for b, g in zip(neufs, N) if g.is_empty or g.intersection(V).area < .5 * g.area]

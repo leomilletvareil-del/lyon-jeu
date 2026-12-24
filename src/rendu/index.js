@@ -40,7 +40,7 @@ export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmi
     /** relief du monde (monde.hAt), donné par le jeu : R.monde = W */ monde: null,
   };
   R.apres.matrixWorldAutoUpdate = true; R.doux = creerDoux(renderer, scene, camera);
-  R.ombres = creerOmbres(renderer, niveau, U, inverse); R.filtres = creerFiltres(R, U);
+  R.ombres = creerOmbres(renderer, niveau, U, inverse); R.ombres.etale = !simulee; R.filtres = creerFiltres(R, U);
   [R.mat, R.ciel] = await Promise.all([creerMateriaux({ renderer, niveau, base, U, inverse, reflets: niveau === 'haute', ultra, mobile }), creerCiel(R, U, { base, niveau, inverse, nom: ambiance })]);
   R.glsl = { ...glsl, DEFS: R.mat.prepare.defs.join('\n') + '\n' };
   R.lampes = creerLampes(R, U, niveau); R.voute = creerVoute(R, U, niveau); R.pluie = creerPluie(R, U, niveau); R.post = creerImage(R, U, niveau, inverse);
@@ -77,7 +77,7 @@ export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmi
   let tOeil = 0; const reg = new THREE.Vector3(), clair = (c) => .2126 * c.x + .7152 * c.y + .0722 * c.z; R.oeil = 1; const oeil = (dt) => {
     if ((tOeil -= dt) > 0) return; tOeil = .15; const g = R.image, a = R.ambiance, p = camera.position; camera.getWorldDirection(reg); let e = 0; for (const [d, k] of [[3, .3], [8, .4], [17, .3]]) e += k * R.lampes.eclairement(p.x + reg.x * d, p.y - 1.7, p.z + reg.z * d);
     const surface = .34 * (clair(U.lyCielC.value) * .45 * U.lyAmbiP.value.y + clair(U.lySoleilC.value) * Math.max(a.soleil.y, 0) * .5 * (a.nuit < .5 ? 1 : .3) + e) / Math.PI + clair(U.lyRebond.value) * .25, Q = U.lyBrumeQ.value, br = 1 - Math.exp(-Q.x * 80 * Math.exp(-Q.y * Math.max(p.y + 6, 0))), vue = (surface + (clair(U.lyBrumeF.value) - surface) * br * .75) * (1 - int.k) + (.3 * int.lum + .02) * int.k;
-    const v = Math.min(g.monte ?? 1.6, Math.max(.60, ((g.cle ?? .09) / Math.max(vue * .39, 1e-4)) ** (R.expoAuto ?? .33))); R.oeil += (v - R.oeil) * (dt > .3 || !oeil.vu ? 1 : .22); oeil.vu = true; };
+    const v = Math.min(g.monte ?? 1.6, Math.max(.60, ((g.cle ?? .09) / Math.max(vue * .39, 1e-4)) ** (R.expoAuto ?? g.vif ?? .33))); R.oeil += (v - R.oeil) * (dt > .3 || !oeil.vu ? 1 : .22); oeil.vu = true; };
   R.rend = () => {
     const dt = Math.min(cumul, 6), t = performance.now(); cumul = 0; if (R.doux.image()) { R.ombres.neuf = true; R.ombres.presque(); } if (derniere && t - derniere > 2) R.cadence.regle((t - derniere) / 1000); derniere = t; renderer.info.reset(); camera.updateMatrixWorld(); const saut = pos.distanceToSquared(camera.position) > 400; pos.copy(camera.position); if (saut) { R.post.oublie?.(); R.ombres.toutRefaire(); }
     { const n = Math.min(1, R.ambiance.nuit / .8), k = Math.max(n * n * (3 - 2 * n), int.k * .8); eclairs.maj(dt, camera.position, .045 + .30 * k); /* en plein jour, un tir ou une explosion n'ajoutent au mur d'en face qu'une à deux fois la lumière de l'ombre */ U.lyJourC.value = .14 + .86 * k; } P.remplit(); Dq.maj(dt, camera); R.filtres.maj(dt, camera);
@@ -93,17 +93,18 @@ export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmi
   /** 0 : tout ; 1 : rais de lumière coupés, ciel et ombres lointaines plus lents ; 2 : deuxième cascade une image sur deux. Jamais le nombre de points par pixel : sur un Mac, le changer refait tous les programmes (plusieurs secondes d'arrêt). */
   R.allege = (k) => { R.ombres.lenteur = k; R.ciel.lenteur = k; if (R.post.rayons) R.post.rayons.coupe = k > 0; };
   /** avant la partie : fabrique et emploie une fois tout ce que contient la scène, visible ou non (image, ombres, vue du dessus, effets, traitement d'image, de jour comme de nuit). Ensuite, ce qui arrive de neuf ne fige plus rien (voir doux.js). */
-  R.precompile = async () => {
+  R.precompile = async (avance = () => {}) => {
     const c = renderer.getRenderTarget(), T = R.post.cibleScene, act = R.ombres.actif, om = scene.overrideMaterial, coin = (rt, f) => { if (!rt) { const v = renderer.getViewport(new THREE.Vector4()); renderer.setRenderTarget(null); renderer.setViewport(0, 0, 8, 8); f(); renderer.setViewport(v); return; } const v = rt.viewport.clone(); rt.viewport.set(0, 0, 8, 8); renderer.setRenderTarget(rt); f(); rt.viewport.copy(v); };
     try {
       R.ombres.actif = false; renderer.setRenderTarget(T); renderer.compile(new THREE.Object3D(), camera, scene); // compte les lumières avant la première ombre
-      R.doux.emploie = !mobile; await R.doux.repete([
-        (l, lum) => { scene.children = [...lum, ...l]; coin(T, () => renderer.render(scene, camera)); },
+      R.doux.emploie = !mobile; await R.doux.repete([ // les ombres d'abord : l'image les lit
         (l, lum) => { scene.children = lum; R.ombres.repetition = l; coin(T, () => renderer.render(scene, camera)); },
+        (l, lum) => { scene.children = [...lum, ...l]; coin(T, () => renderer.render(scene, camera)); },
         (l, lum) => { scene.children = [...lum, ...l]; const e = scene.environment, b = scene.background; scene.background = null; scene.overrideMaterial = R.voute.matiere; coin(R.voute.a, () => renderer.render(scene, camera)); scene.overrideMaterial = om; scene.environment = e; scene.background = b; },
-      ]);
+      ], (f) => avance(f * .8));
       renderer.setRenderTarget(T); await renderer.compileAsync(R.apres, camera); await R.post.precompile?.();
     } finally { scene.overrideMaterial = om; R.ombres.repetition = null; R.ombres.actif = act; renderer.setRenderTarget(c); R.ombres.toutRefaire(); R.doux.actif = R.doux.force ?? !simulee; }
+    if (!simulee) R.cadence.etalonne(() => { R.maj(1 / 60); R.rend(); });
   };
   return R;
 }

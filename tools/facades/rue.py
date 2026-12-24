@@ -158,6 +158,7 @@ def contours(c, ppm, k=8):
     for dx, dy in ((1, 0), (0, 1)): S = np.abs(cv2.Sobel(z, cv2.CV_32F, dx, dy, ksize=3)); E.append(S / (cv2.boxFilter(S, -1, (33, 33)) + .03))
     return cv2.GaussianBlur(np.dstack(E), (0, 0), 1.2)
 ACCORD = .20
+RECENT = 1677628800                                            # immeuble construit après 2018 : seulement des vues d'après mars 2023
 def cale(Er, mr, Ea, ma, uc, yc, dw, k=8):
     """petit décalage (du, dy, dw en m) qui superpose les contours vus de la rue à ceux de la photo d'avion, là où les deux voient le mur -> ((du, dy, dw), gain de corrélation) ; uc, yc : pied de l'appareil dans l'image (px)"""
     h, w = ma.shape; best = (-9., (0, 0, 0)); c0 = 0.
@@ -254,7 +255,7 @@ def pose_vraie(k, im, tg, rl_, L, s):
 def prepare_vues(I, J, F, besoins=None, fils=6):
     """télécharge les panoramas utiles aux façades `besoins` d'un secteur (F : toutes ses façades sur rue, repères pour recaler les poses), les recale, écrit eq_photo/rues/plan_I_J.pkl = ({cle: [panoramas]}, {panorama: (tangage, roulis, x, y, z, cap)})
     -> (façades servies, panoramas demandés, panoramas sûrs)"""
-    P = panos(); S = _sol(); N = [f for f in F if besoins is None or f['cle'] in besoins]; sur = np.nonzero(P['dens'] == 99)[0]; RECENT = 1677628800; Nn = [f for f in N if f.get('neuf')]; N = [f for f in N if not f.get('neuf')]; V = plan_vues(N, sur) if len(sur) else {};      # immeuble construit après 2018 : seulement des vues d'après mars 2023 T = {k for K in V.values() for k in K}; reste = [f for f in N if len(V.get(f['cle'], [])) < 2 * max(1, round(f['L'] / 8)) and f['L'] > 11 or f['cle'] not in V]; W = plan_vues(reste, np.nonzero(P['dens'] == 23)[0]); T |= {k for K in W.values() for k in K}      # poses accordées d'abord, relevé en voiture ensuite
+    P = panos(); S = _sol(); N = [f for f in F if besoins is None or f['cle'] in besoins]; sur = np.nonzero(P['dens'] == 99)[0]; Nn = [f for f in N if f.get('neuf')]; N = [f for f in N if not f.get('neuf')]; V = plan_vues(N, sur) if len(sur) else {}; T = {k for K in V.values() for k in K}; reste = [f for f in N if len(V.get(f['cle'], [])) < 2 * max(1, round(f['L'] / 8)) and f['L'] > 11 or f['cle'] not in V]; W = plan_vues(reste, np.nonzero(P['dens'] == 23)[0]); T |= {k for K in W.values() for k in K}      # poses accordées d'abord, relevé en voiture ensuite
     if Nn: T |= {k for K in plan_vues(Nn, np.nonzero((P['t'] > RECENT) & (P['dens'] != 16))[0]).values() for k in K}
     T = sorted(T); os.makedirs(RUES, exist_ok=True)
     def un(k): im = image_pano(P['id'][k]); return (k, aplomb(im) if P['dens'][k] != 99 else tuple(P['pose'][k][4:6])) if im is not None and im.shape[:2] == (HS, LS) else None
