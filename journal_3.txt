@@ -1,0 +1,63 @@
+     4 s kit déballé 24 secteurs
+    24 s dalle 18425_51700 17.3 Mpoints 7 + 11 s
+    24 s dalle 18425_51705 22.2 Mpoints 6 + 12 s
+    25 s dalle 18425_51710 24.4 Mpoints 10 + 8 s
+    36 s dalle 18425_51725 23.9 Mpoints 6 + 5 s
+    40 s dalle 18425_51720 23.4 Mpoints 10 + 5 s
+    46 s dalle 18425_51715 24.3 Mpoints 15 + 6 s
+    46 s dalle 18430_51700 18.8 Mpoints 6 + 5 s
+    59 s dalle 18430_51705 19.3 Mpoints 14 + 5 s
+    60 s dalle 18430_51715 23.4 Mpoints 8 + 6 s
+    72 s dalle 18430_51720 23.9 Mpoints 7 + 6 s
+    73 s dalle 18430_51725 24.7 Mpoints 8 + 6 s
+    86 s dalle 18435_51700 23.4 Mpoints 8 + 6 s
+    90 s dalle 18430_51710 24.3 Mpoints 36 + 7 s
+    91 s dalle 18435_51705 24.3 Mpoints 11 + 7 s
+   104 s dalle 18435_51710 24.1 Mpoints 9 + 9 s
+   104 s dalle 18435_51715 22.1 Mpoints 7 + 8 s
+   105 s dalle 18435_51720 22.9 Mpoints 7 + 7 s
+   115 s dalle 18435_51725 22.3 Mpoints 6 + 5 s
+   117 s dalle 18440_51700 22.0 Mpoints 8 + 5 s
+   122 s dalle 18440_51705 25.2 Mpoints 12 + 5 s
+   144 s dalle 18440_51720 26.6 Mpoints 17 + 5 s
+   159 s dalle 18440_51715 24.4 Mpoints 37 + 5 s
+   165 s dalle 18440_51710 26.7 Mpoints 45 + 5 s
+   178 s dalle 18445_51705 24.5 Mpoints 8 + 5 s
+   183 s dalle 18440_51725 25.4 Mpoints 35 + 5 s
+   218 s dalle 18445_51700 23.2 Mpoints 55 + 4 s
+   231 s dalle 18445_51715 25.0 Mpoints 40 + 8 s
+   232 s dalle 18445_51720 24.9 Mpoints 6 + 8 s
+   235 s dalle 18445_51710 26.4 Mpoints 50 + 7 s
+   242 s dalle 18445_51725 25.7 Mpoints 7 + 5 s
+   248 s dalle 18450_51705 25.8 Mpoints 10 + 6 s
+   251 s dalle 18450_51710 25.0 Mpoints 11 + 5 s
+   259 s dalle 18450_51715 26.8 Mpoints 11 + 5 s
+   269 s dalle 18450_51725 27.0 Mpoints 9 + 8 s
+   269 s dalle 18450_51720 28.0 Mpoints 13 + 8 s
+   269 s 35 dalles sur 35
+   271 s neufs (5, 8) 15 neufs (les plus hauts : [('', 21.2, 315), ('', 18.8, 296), ('', 18.8, 238), ('', 18.3, 266)]), 9 à retirer 2 s
+   271 s neufs (4, 8) 9 neufs (les plus hauts : [('France Travail Lyon Jean-Jaurès', 17.6, 705), ('MBWay', 17.6, 685), ('', 17.5, 1429), ('', 13.7, 53)]), 3 à retirer 2 s
+   271 s neufs (3, 9) 20 neufs (les plus hauts : [('', 29.9, 401), ('', 27.1, 661), ('', 24.3, 304), ('', 21.9, 96)]), 5 à retirer 2 s
+   272 s neufs (3, 8) 23 neufs (les plus hauts : [('', 47.9, 605), ('', 35.5, 1375), ('', 34.7, 1697), ('', 33.3, 1283)]), 7 à retirer 3 s
+   272 s neufs (6, 8) 3 neufs (les plus hauts : [('', 18.1, 103), ('', 17.9, 43), ('', 16.2, 85)]), 4 à retirer 1 s
+   272 s neufs (4, 9) 2 neufs (les plus hauts : [('Welink', 23.2, 4012), ('Metro', 18.4, 5505)]), 2 à retirer 1 s
+   273 s neufs (3, 10) 0 neufs (les plus hauts : []), 4 à retirer 1 s
+   273 s neufs (7, 8) 7 neufs (les plus hauts : [('', 27.3, 516), ('', 24.0, 352), ('Faubourg 108', 23.6, 687), ('', 20.6, 201)]), 11 à retirer 1 s
+   273 s neufs (5, 9) 23 neufs (les plus hauts : [('', 32.2, 941), ('', 26.2, 425), ('', 26.1, 425), ('', 26.1, 416)]), 3 à retirer 2 s
+   274 s neufs (4, 10) 1 neufs (les plus hauts : [('', 17.0, 2973)]), 1 à retirer 1 s
+   274 s neufs (7, 9) 3 neufs (les plus hauts : [('', 23.7, 263), ("Trait d'union", 21.6, 566), ('', 15.2, 461)]), 8 à retirer 1 s
+   274 s neufs (6, 9) 34 neufs (les plus hauts : [('D1', 24.2, 715), ('', 23.6, 849), ('', 21.6, 70), ('', 21.1, 52)]), 19 à retirer 2 s
+   275 s neufs (5, 10) 13 neufs (les plus hauts : [('', 21.5, 237), ('', 20.8, 421), ('', 20.8, 352), ('', 20.2, 679)]), 3 à retirer 2 s
+   275 s neufs (4, 11) 5 neufs (les plus hauts : [('Work In Park', 23.6, 4067), ('', 14.4, 1157), ('', 12.1, 885), ('', 11.2, 1221)]), 1 à retirer 1 s
+   276 s neufs (3, 11) 6 neufs (les plus hauts : [('', 22.6, 4218), ('', 18.3, 1877), ('', 18.1, 1443), ('Hôtel logistique urbain', 15.3, 13453)]), 2 à retirer 1 s
+   276 s neufs (5, 11) 1 neufs (les plus hauts : [('Maison des usagers', 3.8, 90)]), 0 à retirer 1 s
+   277 s neufs (3, 12) 2 neufs (les plus hauts : [('CMF Berthet Acier', 9.9, 7239), ('', 5.1, 319)]), 1 à retirer 1 s
+   278 s neufs (4, 12) 7 neufs (les plus hauts : [('Work In Park', 23.5, 2789), ('', 18.7, 1097), ('', 18.1, 2947), ('', 15.8, 2127)]), 3 à retirer 1 s
+   279 s neufs (7, 10) 33 neufs (les plus hauts : [('', 27.0, 175), ('', 23.1, 521), ('', 20.1, 239), ('', 20.0, 167)]), 2 à retirer 3 s
+   280 s neufs (5, 12) 8 neufs (les plus hauts : [('', 19.8, 201), ('', 8.9, 129), ('', 8.3, 379), ('', 7.9, 858)]), 0 à retirer 1 s
+   284 s neufs (6, 10) 223 neufs (les plus hauts : [('', 30.7, 2667), ('', 30.7, 1100), ('', 29.8, 1596), ('', 29.7, 1325)]), 0 à retirer 10 s
+   285 s neufs (7, 11) 133 neufs (les plus hauts : [('', 42.7, 428), ('', 34.6, 426), ('', 34.5, 425), ('SFR Netcenter Vénissieux', 25.3, 3795)]), 0 à retirer 7 s
+   286 s neufs (6, 11) 244 neufs (les plus hauts : [('', 30.0, 1569), ('', 27.8, 656), ('Gai Logis - Bâtiment A', 25.9, 508), ('', 20.1, 1287)]), 0 à retirer 11 s
+   287 s neufs (6, 12) 190 neufs (les plus hauts : [('Résidence Honoré de Balzac II', 45.6, 378), ('', 20.7, 247), ('', 20.6, 280), ('', 20.2, 364)]), 0 à retirer 7 s
+   287 s neufs 24 sur 24
+   287 s fini

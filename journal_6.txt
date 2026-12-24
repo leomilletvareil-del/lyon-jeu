@@ -1,0 +1,55 @@
+     4 s kit déballé 20 secteurs
+    32 s dalle 18375_51735 27.7 Mpoints 12 + 15 s
+    33 s dalle 18375_51740 25.4 Mpoints 17 + 11 s
+    33 s dalle 18375_51730 30.2 Mpoints 13 + 14 s
+    52 s dalle 18380_51730 26.2 Mpoints 13 + 7 s
+    56 s dalle 18380_51725 25.3 Mpoints 16 + 7 s
+    59 s dalle 18380_51735 26.8 Mpoints 20 + 6 s
+    71 s dalle 18380_51745 25.6 Mpoints 11 + 5 s
+    76 s dalle 18380_51740 25.7 Mpoints 19 + 5 s
+    91 s dalle 18385_51730 24.1 Mpoints 9 + 10 s
+    92 s dalle 18385_51725 31.6 Mpoints 22 + 11 s
+    93 s dalle 18385_51735 23.7 Mpoints 9 + 8 s
+   118 s dalle 18385_51740 27.3 Mpoints 16 + 12 s
+   119 s dalle 18385_51750 29.0 Mpoints 14 + 12 s
+   119 s dalle 18385_51745 31.0 Mpoints 16 + 12 s
+   135 s dalle 18390_51730 27.0 Mpoints 10 + 6 s
+   140 s dalle 18390_51735 27.2 Mpoints 13 + 8 s
+   141 s dalle 18390_51725 28.0 Mpoints 16 + 8 s
+   159 s dalle 18390_51745 30.7 Mpoints 12 + 6 s
+   177 s dalle 18395_51725 25.3 Mpoints 8 + 11 s
+   177 s dalle 18390_51740 28.6 Mpoints 32 + 11 s
+   180 s dalle 18390_51750 31.3 Mpoints 27 + 11 s
+   196 s dalle 18395_51740 26.9 Mpoints 11 + 5 s
+   215 s dalle 18395_51735 26.1 Mpoints 29 + 9 s
+   218 s dalle 18395_51745 26.0 Mpoints 13 + 9 s
+   219 s dalle 18395_51730 26.1 Mpoints 33 + 9 s
+   233 s dalle 18395_51750 28.6 Mpoints 11 + 6 s
+   238 s dalle 18400_51730 33.9 Mpoints 13 + 7 s
+   252 s dalle 18400_51740 32.9 Mpoints 13 + 6 s
+   262 s dalle 18400_51745 34.1 Mpoints 14 + 10 s
+   264 s dalle 18400_51735 31.8 Mpoints 36 + 9 s
+   275 s dalle 18400_51750 37.7 Mpoints 16 + 7 s
+   275 s 31 dalles sur 31
+   277 s neufs (-4, 3) 2 neufs (les plus hauts : [('', 16.1, 923), ('', 6.6, 195)]), 0 à retirer 2 s
+   277 s neufs (-3, 3) 7 neufs (les plus hauts : [('', 20.6, 715), ('', 19.6, 544), ('', 19.4, 540), ('', 18.9, 412)]), 0 à retirer 2 s
+   278 s neufs (-3, 4) 16 neufs (les plus hauts : [('', 21.6, 252), ("L'Égérie", 19.2, 486), ('', 19.0, 118), ('', 18.4, 144)]), 8 à retirer 2 s
+   279 s neufs (-3, 5) 19 neufs (les plus hauts : [('Grange Bruyère', 17.7, 847), ('', 14.0, 547), ('', 11.8, 252), ('', 10.7, 356)]), 1 à retirer 3 s
+   279 s neufs (-4, 4) 10 neufs (les plus hauts : [('', 17.2, 203), ('', 16.7, 608), ('', 16.5, 141), ('', 10.1, 138)]), 2 à retirer 2 s
+   279 s neufs (-4, 5) 6 neufs (les plus hauts : [('', 11.8, 669), ('', 6.3, 110), ('', 6.2, 100), ('', 4.0, 209)]), 1 à retirer 1 s
+   281 s neufs (-5, 4) 13 neufs (les plus hauts : [('', 42.1, 613), ('', 38.1, 1248), ('', 25.2, 1136), ('', 10.2, 165)]), 0 à retirer 2 s
+   282 s neufs (-5, 5) 9 neufs (les plus hauts : [('', 15.0, 395), ('', 15.0, 474), ('', 15.0, 496), ('', 14.9, 447)]), 1 à retirer 2 s
+   284 s neufs (-5, 3) 63 neufs (les plus hauts : [('', 25.8, 804), ('', 23.2, 655), ('', 22.0, 668), ('Chantepie', 21.2, 688)]), 0 à retirer 5 s
+   285 s neufs (-3, 6) 106 neufs (les plus hauts : [('', 27.0, 382), ('Le Champagne', 26.7, 743), ('Le Savoie', 26.4, 1098), ('Le Dauphiné', 26.3, 1094)]), 0 à retirer 8 s
+   287 s neufs (-4, 6) 112 neufs (les plus hauts : [('Mésanges 1', 21.4, 385), ('Mésanges II', 20.5, 404), ('', 20.4, 437), ('', 17.2, 198)]), 0 à retirer 8 s
+   287 s neufs (-5, 6) 22 neufs (les plus hauts : [('Église Sainte-Thérèse', 18.1, 483), ('', 15.4, 518), ('', 14.3, 177), ('', 14.3, 314)]), 6 à retirer 2 s
+   290 s neufs (-6, 5) 35 neufs (les plus hauts : [('', 31.6, 482), ('', 25.2, 495), ('', 18.3, 355), ('', 18.1, 686)]), 0 à retirer 3 s
+   293 s neufs (-4, 7) 146 neufs (les plus hauts : [('', 17.9, 737), ('', 17.4, 1093), ('', 16.9, 198), ('', 15.8, 60)]), 0 à retirer 11 s
+   294 s neufs (-6, 4) 112 neufs (les plus hauts : [('', 30.6, 477), ('', 27.0, 680), ('', 25.3, 493), ('', 25.2, 969)]), 0 à retirer 8 s
+   294 s neufs (-6, 6) 52 neufs (les plus hauts : [('', 9.3, 261), ('', 8.8, 136), ("Établissement et service d'aide par le travail Odette Witkowska", 8.6, 764), ('', 8.6, 103)]), 1 à retirer 4 s
+   298 s neufs (-5, 7) 178 neufs (les plus hauts : [('Séminaire Saint-Irénée', 20.9, 2268), ('Fleury', 18.9, 570), ('Maison Saint-Joseph', 16.7, 661), ('', 11.3, 97)]), 1 à retirer 11 s
+   300 s neufs (-7, 5) 91 neufs (les plus hauts : [('', 37.1, 544), ('', 24.7, 464), ('', 24.7, 463), ('', 24.6, 469)]), 0 à retirer 7 s
+   300 s neufs (-6, 7) 134 neufs (les plus hauts : [('Résidence la Falconnière', 26.8, 613), ('Résidence la Falconnière', 26.4, 665), ('Les Pinsons', 22.5, 1024), ('', 20.6, 365)]), 0 à retirer 7 s
+   301 s neufs (-7, 6) 107 neufs (les plus hauts : [('', 21.9, 433), ('', 21.9, 512), ('', 13.0, 996), ('', 11.8, 881)]), 0 à retirer 7 s
+   301 s neufs 20 sur 20
+   301 s fini

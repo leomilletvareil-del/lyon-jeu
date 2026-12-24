@@ -1,0 +1,63 @@
+     4 s kit déballé 24 secteurs
+    29 s dalle 18400_51730 33.9 Mpoints 14 + 10 s
+    41 s dalle 18400_51735 31.8 Mpoints 30 + 6 s
+    51 s dalle 18400_51745 34.1 Mpoints 16 + 6 s
+    57 s dalle 18400_51740 32.9 Mpoints 46 + 6 s
+    79 s dalle 18405_51725 34.5 Mpoints 22 + 6 s
+    96 s dalle 18405_51730 33.2 Mpoints 31 + 8 s
+    98 s dalle 18405_51735 28.7 Mpoints 13 + 6 s
+   111 s dalle 18405_51745 28.5 Mpoints 5 + 7 s
+   113 s dalle 18405_51740 29.6 Mpoints 8 + 8 s
+   118 s dalle 18400_51750 37.7 Mpoints 70 + 7 s
+   121 s dalle 18410_51725 19.4 Mpoints 5 + 3 s
+   127 s dalle 18410_51730 21.1 Mpoints 5 + 4 s
+   137 s dalle 18410_51735 23.3 Mpoints 11 + 6 s
+   140 s dalle 18410_51740 28.3 Mpoints 7 + 6 s
+   153 s dalle 18410_51745 27.6 Mpoints 11 + 5 s
+   164 s dalle 18415_51725 19.7 Mpoints 7 + 3 s
+   189 s dalle 18415_51730 26.1 Mpoints 18 + 7 s
+   189 s dalle 18405_51750 29.7 Mpoints 70 + 8 s
+   200 s dalle 18415_51735 21.4 Mpoints 8 + 4 s
+   218 s dalle 18415_51740 25.2 Mpoints 23 + 6 s
+   219 s dalle 18415_51745 25.9 Mpoints 13 + 6 s
+   229 s dalle 18410_51750 28.6 Mpoints 82 + 7 s
+   229 s dalle 18420_51725 20.6 Mpoints 5 + 5 s
+   239 s dalle 18420_51730 16.3 Mpoints 4 + 6 s
+   240 s dalle 18415_51750 32.2 Mpoints 12 + 9 s
+   240 s dalle 18420_51735 20.9 Mpoints 5 + 6 s
+   249 s dalle 18420_51750 18.0 Mpoints 4 + 4 s
+   250 s dalle 18420_51745 17.8 Mpoints 6 + 4 s
+   259 s dalle 18425_51730 22.9 Mpoints 5 + 4 s
+   261 s dalle 18425_51725 23.9 Mpoints 8 + 4 s
+   270 s dalle 18425_51740 14.6 Mpoints 7 + 2 s
+   280 s dalle 18425_51745 19.4 Mpoints 7 + 3 s
+   286 s dalle 18420_51740 22.8 Mpoints 43 + 4 s
+   289 s dalle 18425_51750 22.9 Mpoints 5 + 4 s
+   293 s dalle 18425_51735 17.4 Mpoints 31 + 3 s
+   293 s 35 dalles sur 35
+   295 s neufs (1, 4) 0 neufs (les plus hauts : []), 2 à retirer 2 s
+   295 s neufs (1, 3) 4 neufs (les plus hauts : [('', 21.1, 148), ('', 16.5, 71), ('', 14.6, 122), ('', 10.7, 313)]), 1 à retirer 2 s
+   295 s neufs (2, 3) 4 neufs (les plus hauts : [('', 24.1, 363), ('', 4.3, 38), ('', 3.6, 42), ('', 3.3, 88)]), 3 à retirer 2 s
+   295 s neufs (2, 4) 6 neufs (les plus hauts : [('', 23.8, 162), ('', 23.3, 203), ('', 7.3, 42), ('', 3.6, 40)]), 0 à retirer 2 s
+   296 s neufs (0, 3) 4 neufs (les plus hauts : [('', 14.7, 172), ('', 12.2, 418), ('', 4.0, 44), ('', 3.9, 165)]), 1 à retirer 1 s
+   296 s neufs (0, 4) 5 neufs (les plus hauts : [('', 9.3, 301), ('', 9.1, 99), ('', 6.7, 104), ('', 3.7, 54)]), 3 à retirer 1 s
+   296 s neufs (1, 5) 6 neufs (les plus hauts : [('', 25.2, 341), ('', 24.1, 321), ('', 21.3, 321), ('', 8.2, 43)]), 2 à retirer 1 s
+   297 s neufs (-1, 3) 1 neufs (les plus hauts : [('Lunette de Loyasse', 10.3, 976)]), 0 à retirer 1 s
+   297 s neufs (2, 5) 28 neufs (les plus hauts : [('', 25.6, 478), ('', 25.4, 411), ('', 25.0, 132), ('', 24.2, 445)]), 1 à retirer 2 s
+   297 s neufs (0, 5) 3 neufs (les plus hauts : [('B', 22.2, 389), ('A', 17.8, 314), ('', 5.3, 62)]), 1 à retirer 1 s
+   298 s neufs (-1, 4) 6 neufs (les plus hauts : [('', 17.5, 291), ('', 17.4, 66), ('', 14.8, 73), ('', 4.8, 92)]), 3 à retirer 1 s
+   298 s neufs (2, 6) 4 neufs (les plus hauts : [('', 23.2, 187), ('', 13.3, 197), ('', 9.5, 45), ('', 5.6, 38)]), 0 à retirer 1 s
+   298 s neufs (-1, 5) 2 neufs (les plus hauts : [('', 8.4, 98), ('', 7.4, 55)]), 1 à retirer 1 s
+   299 s neufs (-2, 3) 6 neufs (les plus hauts : [('', 8.6, 34), ('', 8.4, 353), ('', 7.8, 464), ('', 7.7, 330)]), 2 à retirer 1 s
+   299 s neufs (1, 6) 18 neufs (les plus hauts : [('', 23.5, 92), ('', 20.7, 111), ('', 16.5, 334), ('Gare de Lyon Perrache', 16.2, 5765)]), 3 à retirer 2 s
+   299 s neufs (0, 6) 13 neufs (les plus hauts : [('', 17.8, 192), ('', 17.3, 138), ('', 17.3, 198), ('', 14.7, 92)]), 2 à retirer 1 s
+   299 s neufs (-2, 4) 6 neufs (les plus hauts : [('', 15.1, 369), ('Commandant Charcot', 12.4, 430), ('', 9.0, 313), ('', 8.2, 176)]), 3 à retirer 1 s
+   300 s neufs (2, 7) 7 neufs (les plus hauts : [('', 34.5, 418), ('', 34.3, 540), ('', 33.1, 593), ('', 30.3, 791)]), 1 à retirer 1 s
+   300 s neufs (1, 7) 11 neufs (les plus hauts : [('', 53.1, 484), ('Pylote', 28.1, 751), ('', 24.7, 222), ('', 23.4, 496)]), 3 à retirer 1 s
+   302 s neufs (0, 7) 16 neufs (les plus hauts : [('Parking Confluence', 33.3, 3978), ('', 32.5, 2902), ('', 30.3, 1121), ('', 28.3, 315)]), 4 à retirer 2 s
+   302 s neufs (-2, 5) 48 neufs (les plus hauts : [('Grange Bruyère', 17.7, 1323), ('', 10.8, 99), ('', 9.9, 91), ('', 9.7, 77)]), 1 à retirer 3 s
+   303 s neufs (-1, 6) 77 neufs (les plus hauts : [('', 43.7, 443), ('', 23.1, 1604), ('', 20.7, 222), ('', 20.5, 260)]), 0 à retirer 4 s
+   304 s neufs (-1, 7) 35 neufs (les plus hauts : [('', 15.0, 270), ('', 14.3, 295), ('', 13.6, 281), ('', 13.1, 219)]), 2 à retirer 2 s
+   305 s neufs (-2, 6) 97 neufs (les plus hauts : [('Le Bretagne', 27.2, 712), ('Anjou', 26.7, 1400), ('', 26.3, 1404), ('', 22.8, 522)]), 0 à retirer 4 s
+   305 s neufs 24 sur 24
+   305 s fini

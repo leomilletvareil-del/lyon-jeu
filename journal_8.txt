@@ -1,0 +1,68 @@
+     4 s kit déballé 24 secteurs
+    24 s dalle 18410_51700 24.3 Mpoints 7 + 12 s
+    25 s dalle 18410_51695 25.7 Mpoints 5 + 14 s
+    25 s dalle 18415_51690 25.0 Mpoints 9 + 11 s
+    31 s dalle 18415_51700 11.7 Mpoints 3 + 3 s
+    33 s dalle 18415_51695 19.5 Mpoints 4 + 4 s
+    37 s dalle 18420_51695 11.4 Mpoints 3 + 3 s
+    37 s dalle 18420_51690 20.7 Mpoints 7 + 5 s
+    42 s dalle 18425_51690 10.9 Mpoints 3 + 2 s
+    49 s dalle 18425_51700 17.3 Mpoints 4 + 3 s
+    63 s dalle 18425_51695 16.2 Mpoints 21 + 4 s
+    63 s dalle 18450_51705 25.8 Mpoints 9 + 6 s
+    67 s dalle 18420_51700 20.5 Mpoints 31 + 4 s
+    79 s dalle 18450_51710 25.0 Mpoints 7 + 9 s
+    80 s dalle 18450_51715 26.8 Mpoints 8 + 9 s
+    81 s dalle 18450_51720 28.0 Mpoints 6 + 8 s
+    90 s dalle 18450_51725 27.0 Mpoints 6 + 6 s
+    92 s dalle 18455_51705 25.1 Mpoints 6 + 5 s
+   103 s dalle 18455_51715 24.7 Mpoints 6 + 5 s
+   106 s dalle 18455_51700 24.1 Mpoints 22 + 4 s
+   119 s dalle 18455_51710 24.2 Mpoints 20 + 9 s
+   119 s dalle 18455_51720 24.4 Mpoints 7 + 9 s
+   120 s dalle 18455_51725 25.1 Mpoints 6 + 7 s
+   133 s dalle 18460_51705 24.9 Mpoints 10 + 5 s
+   144 s dalle 18460_51715 24.9 Mpoints 6 + 4 s
+   149 s dalle 18460_51700 24.4 Mpoints 26 + 4 s
+   160 s dalle 18460_51720 24.9 Mpoints 10 + 6 s
+   161 s dalle 18460_51725 24.7 Mpoints 6 + 6 s
+   166 s dalle 18460_51710 24.8 Mpoints 42 + 4 s
+   180 s dalle 18465_51700 32.6 Mpoints 12 + 8 s
+   182 s dalle 18465_51710 32.1 Mpoints 8 + 7 s
+   193 s dalle 18465_51715 32.8 Mpoints 7 + 6 s
+   209 s dalle 18465_51725 33.2 Mpoints 9 + 6 s
+   222 s dalle 18465_51720 33.1 Mpoints 32 + 7 s
+   224 s dalle 18465_51705 32.3 Mpoints 56 + 7 s
+   241 s dalle 18470_51710 38.6 Mpoints 10 + 7 s
+   272 s dalle 18470_51705 32.5 Mpoints 45 + 5 s
+   283 s dalle 18470_51700 33.1 Mpoints 68 + 6 s
+   290 s dalle 18470_51720 35.7 Mpoints 12 + 6 s
+   296 s dalle 18470_51725 34.2 Mpoints 8 + 6 s
+   334 s dalle 18470_51715 38.9 Mpoints 86 + 7 s
+   334 s 40 dalles sur 40
+   336 s neufs (9, 9) 3 neufs (les plus hauts : [('', 27.7, 274), ('Élégance8', 27.3, 1436), ('', 27.2, 665)]), 9 à retirer 2 s
+   336 s neufs (8, 9) 6 neufs (les plus hauts : [('Résidence sociale Monplaisir', 25.9, 757), ('Résidence Paso Doble', 22.6, 429), ('Résidence Acte 1', 19.8, 346), ('', 5.9, 667)]), 2 à retirer 2 s
+   336 s neufs (9, 8) 10 neufs (les plus hauts : [('', 17.2, 352), ('', 16.4, 127), ('', 15.0, 187), ('', 14.7, 344)]), 12 à retirer 2 s
+   336 s neufs (8, 8) 10 neufs (les plus hauts : [('', 38.2, 272), ('École La Mache', 32.7, 688), ('', 27.3, 667), ('', 21.2, 476)]), 3 à retirer 2 s
+   337 s neufs (8, 10) 4 neufs (les plus hauts : [("L'atelier 103", 17.5, 367), ('', 14.0, 414), ('', 7.6, 384), ('', 6.6, 129)]), 2 à retirer 1 s
+   337 s neufs (10, 8) 7 neufs (les plus hauts : [('Adéno', 24.3, 620), ('', 19.3, 550), ('', 19.0, 320), ('', 7.9, 130)]), 3 à retirer 1 s
+   338 s neufs (9, 10) 14 neufs (les plus hauts : [('', 18.3, 390), ('', 17.9, 528), ('', 17.5, 227), ('', 16.8, 351)]), 12 à retirer 2 s
+   338 s neufs (10, 9) 14 neufs (les plus hauts : [('Le Flyer', 26.8, 498), ('Andromede', 20.4, 535), ('Perseus', 20.4, 537), ('Cassiopée', 20.4, 548)]), 4 à retirer 1 s
+   340 s neufs (10, 10) 16 neufs (les plus hauts : [('', 20.8, 186), ('', 20.5, 175), ('', 20.5, 186), ('', 17.9, 484)]), 26 à retirer 2 s
+   341 s neufs (8, 11) 51 neufs (les plus hauts : [('', 32.2, 1572), ('', 26.6, 318), ('', 26.3, 320), ('', 25.9, 1244)]), 1 à retirer 4 s
+   342 s neufs (9, 11) 85 neufs (les plus hauts : [('', 18.8, 349), ('', 18.1, 901), ('', 17.0, 308), ('', 12.9, 280)]), 19 à retirer 4 s
+   342 s neufs (10, 11) 12 neufs (les plus hauts : [('Séquence Parc', 21.1, 263), ('', 18.0, 543), ('', 17.3, 511), ('', 9.1, 590)]), 5 à retirer 1 s
+   344 s neufs (11, 8) 128 neufs (les plus hauts : [('Care', 27.0, 543), ('', 24.4, 1981), ('Buenos Aires', 24.1, 622), ('', 23.4, 1066)]), 1 à retirer 7 s
+   344 s neufs (9, 12) 15 neufs (les plus hauts : [('Initial', 34.9, 1983), ('Essenciel', 27.4, 1394), ('Leroy Merlin', 13.6, 17923), ('', 12.7, 1985)]), 0 à retirer 2 s
+   348 s neufs (10, 12) 45 neufs (les plus hauts : [('Odyssey', 30.6, 909), ('Essenciel', 27.4, 2766), ('', 26.9, 263), ('', 26.8, 579)]), 0 à retirer 3 s
+   348 s neufs (11, 9) 145 neufs (les plus hauts : [('', 38.3, 1330), ('Essarts III', 37.6, 1619), ('Essarts VI', 37.5, 2032), ('', 16.6, 1496)]), 0 à retirer 8 s
+   349 s neufs (2, 13) 7 neufs (les plus hauts : [('', 8.6, 531), ('', 8.6, 61), ('', 7.1, 555), ('', 3.9, 112)]), 1 à retirer 1 s
+   350 s neufs (1, 13) 3 neufs (les plus hauts : [('', 7.7, 4724), ('', 6.2, 222), ('', 4.1, 154)]), 2 à retirer 1 s
+   350 s neufs (11, 10) 166 neufs (les plus hauts : [('', 20.3, 482), ('', 18.6, 199), ('', 18.3, 597), ('', 18.0, 75)]), 0 à retirer 8 s
+   352 s neufs (2, 14) 7 neufs (les plus hauts : [('', 25.3, 130), ('', 13.3, 612), ('', 11.4, 57), ('', 8.7, 450)]), 1 à retirer 1 s
+   354 s neufs (11, 11) 205 neufs (les plus hauts : [('', 26.3, 466), ('', 25.9, 405), ('', 22.2, 448), ('', 22.2, 450)]), 1 à retirer 9 s
+   355 s neufs (1, 14) 51 neufs (les plus hauts : [('', 15.2, 990), ('', 14.8, 1782), ('', 13.5, 628), ('', 13.4, 800)]), 0 à retirer 3 s
+   356 s neufs (0, 13) 107 neufs (les plus hauts : [('', 20.8, 180), ('', 19.9, 383), ('', 18.5, 326), ('', 18.2, 323)]), 0 à retirer 6 s
+   358 s neufs (11, 12) 259 neufs (les plus hauts : [('', 24.8, 444), ('', 22.3, 458), ('', 22.2, 224), ('', 22.0, 438)]), 0 à retirer 10 s
+   358 s neufs 24 sur 24
+   358 s fini

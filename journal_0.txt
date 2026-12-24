@@ -1,0 +1,65 @@
+     4 s kit déballé 25 secteurs
+    26 s dalle 18400_51755 32.0 Mpoints 10 + 11 s
+    29 s dalle 18400_51750 37.7 Mpoints 15 + 9 s
+    35 s dalle 18400_51760 29.4 Mpoints 24 + 6 s
+    44 s dalle 18400_51770 28.8 Mpoints 10 + 5 s
+    50 s dalle 18400_51765 29.4 Mpoints 17 + 7 s
+    53 s dalle 18400_51775 34.0 Mpoints 10 + 8 s
+    61 s dalle 18405_51750 29.7 Mpoints 11 + 5 s
+    71 s dalle 18405_51760 25.0 Mpoints 14 + 5 s
+    78 s dalle 18405_51765 24.4 Mpoints 14 + 4 s
+    83 s dalle 18405_51770 20.5 Mpoints 8 + 4 s
+    94 s dalle 18405_51775 23.2 Mpoints 11 + 5 s
+   100 s dalle 18405_51755 32.3 Mpoints 41 + 9 s
+   103 s dalle 18410_51750 28.6 Mpoints 12 + 8 s
+   105 s dalle 18410_51755 20.9 Mpoints 7 + 4 s
+   116 s dalle 18410_51760 27.1 Mpoints 11 + 5 s
+   125 s dalle 18410_51765 29.9 Mpoints 16 + 6 s
+   131 s dalle 18410_51770 28.6 Mpoints 19 + 7 s
+   132 s dalle 18410_51775 24.0 Mpoints 9 + 6 s
+   147 s dalle 18415_51755 24.7 Mpoints 9 + 7 s
+   149 s dalle 18415_51750 32.2 Mpoints 16 + 8 s
+   162 s dalle 18415_51765 27.1 Mpoints 9 + 6 s
+   164 s dalle 18415_51770 25.7 Mpoints 8 + 7 s
+   167 s dalle 18415_51760 26.2 Mpoints 30 + 5 s
+   177 s dalle 18420_51750 18.0 Mpoints 8 + 4 s
+   177 s dalle 18415_51775 27.9 Mpoints 9 + 7 s
+   181 s dalle 18420_51755 19.3 Mpoints 11 + 3 s
+   193 s dalle 18420_51760 24.2 Mpoints 8 + 7 s
+   194 s dalle 18420_51765 24.5 Mpoints 10 + 7 s
+   195 s dalle 18420_51770 23.3 Mpoints 7 + 6 s
+   209 s dalle 18425_51755 23.2 Mpoints 8 + 6 s
+   209 s dalle 18425_51750 22.9 Mpoints 10 + 5 s
+   215 s dalle 18420_51775 23.8 Mpoints 18 + 4 s
+   225 s dalle 18425_51760 25.1 Mpoints 8 + 7 s
+   226 s dalle 18425_51765 24.5 Mpoints 9 + 7 s
+   228 s dalle 18425_51770 24.6 Mpoints 7 + 6 s
+   258 s dalle 18425_51775 25.5 Mpoints 29 + 4 s
+   258 s 36 dalles sur 36
+   260 s neufs (1, 2) 4 neufs (les plus hauts : [('Maison Renaissance', 26.2, 104), ('', 12.6, 55), ('', 10.7, 184), ('', 7.1, 30)]), 4 à retirer 2 s
+   260 s neufs (1, 1) 3 neufs (les plus hauts : [('Bâtiment des 6ème-5ème', 7.0, 331), ('', 6.8, 46), ('', 6.2, 64)]), 0 à retirer 2 s
+   260 s neufs (2, 2) 5 neufs (les plus hauts : [('', 7.5, 66), ('', 7.0, 43), ('', 7.0, 39), ('', 6.9, 48)]), 2 à retirer 2 s
+   261 s neufs (2, 1) 3 neufs (les plus hauts : [('', 17.0, 143), ('', 7.2, 72), ('', 3.5, 41)]), 0 à retirer 2 s
+   261 s neufs (0, 2) 2 neufs (les plus hauts : [('', 13.4, 81), ('', 5.7, 33)]), 1 à retirer 1 s
+   262 s neufs (0, 1) 5 neufs (les plus hauts : [('', 24.0, 288), ('', 17.7, 230), ('', 16.3, 42), ('', 8.5, 389)]), 2 à retirer 1 s
+   262 s neufs (-1, 2) 2 neufs (les plus hauts : [('', 9.8, 34), ('', 4.2, 76)]), 0 à retirer 1 s
+   262 s neufs (2, 0) 12 neufs (les plus hauts : [('', 18.8, 418), ('', 17.8, 516), ('', 14.9, 533), ('', 14.7, 158)]), 2 à retirer 2 s
+   262 s neufs (1, 0) 17 neufs (les plus hauts : [('', 16.2, 287), ('', 15.3, 292), ('', 14.9, 39), ('', 13.7, 90)]), 9 à retirer 2 s
+   262 s neufs (0, 0) 1 neufs (les plus hauts : [('', 3.5, 34)]), 2 à retirer 1 s
+   263 s neufs (-1, 1) 3 neufs (les plus hauts : [('', 16.2, 56), ('', 4.3, 62), ('', 3.7, 59)]), 0 à retirer 1 s
+   263 s neufs (-1, 0) 0 neufs (les plus hauts : []), 0 à retirer 1 s
+   264 s neufs (1, -1) 10 neufs (les plus hauts : [('', 23.1, 592), ('', 22.4, 198), ('', 20.7, 994), ('', 20.0, 69)]), 8 à retirer 1 s
+   264 s neufs (-2, 2) 1 neufs (les plus hauts : [('', 21.6, 1128)]), 1 à retirer 1 s
+   264 s neufs (2, -1) 15 neufs (les plus hauts : [('Pavillon Saint-Denis', 19.1, 346), ('', 18.7, 212), ('', 18.6, 187), ('', 18.5, 220)]), 9 à retirer 2 s
+   264 s neufs (0, -1) 6 neufs (les plus hauts : [('', 20.2, 389), ('', 19.9, 428), ('', 17.8, 3267), ('', 15.0, 128)]), 5 à retirer 1 s
+   265 s neufs (-2, 1) 8 neufs (les plus hauts : [('Fiducial', 22.0, 698), ('', 21.4, 801), ('', 20.8, 556), ('', 20.7, 484)]), 8 à retirer 1 s
+   265 s neufs (-1, -1) 5 neufs (les plus hauts : [('', 3.9, 68), ('', 3.8, 75), ('', 3.8, 76), ('', 3.7, 55)]), 1 à retirer 1 s
+   266 s neufs (0, -2) 4 neufs (les plus hauts : [('', 9.0, 140), ('', 4.6, 44), ('', 3.0, 34), ('', 2.9, 44)]), 1 à retirer 1 s
+   266 s neufs (-2, 0) 4 neufs (les plus hauts : [('', 19.7, 991), ('Coeur Valmy', 15.2, 357), ('', 14.5, 175), ('', 7.8, 478)]), 4 à retirer 1 s
+   267 s neufs (-2, -1) 5 neufs (les plus hauts : [('', 24.5, 418), ('', 20.1, 349), ('', 18.8, 735), ('', 6.3, 138)]), 0 à retirer 1 s
+   267 s neufs (-1, -2) 2 neufs (les plus hauts : [('Solutec', 19.0, 2848), ('', 5.3, 64)]), 6 à retirer 1 s
+   268 s neufs (-2, -2) 13 neufs (les plus hauts : [('', 39.8, 897), ('', 26.0, 586), ('', 25.9, 371), ('', 25.8, 1915)]), 6 à retirer 1 s
+   270 s neufs (1, -2) 143 neufs (les plus hauts : [('', 33.9, 566), ('', 29.2, 706), ('', 29.1, 651), ('', 24.8, 424)]), 4 à retirer 6 s
+   271 s neufs (2, -2) 164 neufs (les plus hauts : [('', 27.7, 998), ('', 27.6, 818), ('', 26.9, 324), ('', 26.7, 1336)]), 0 à retirer 7 s
+   271 s neufs 25 sur 25
+   271 s fini
