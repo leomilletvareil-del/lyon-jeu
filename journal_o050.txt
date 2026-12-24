@@ -1,0 +1,46 @@
+outils à jour : outils du son 24/12 06:47
+Thu Dec 24 05:48:49 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o050", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+8 répliques restent, ce lot en prend 8
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 05:50:11.720837853 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 65
+ambiance_passants_325_passant BON 3.946 {'prises': 2, 'duree': np.float64(4.23), 'per': 0.0, 'mos': 3.84, 'sim': 0.645, 'f0': 96.4, 's': 32.0} 
+ambiance_passants_326_passante BON 4.41 {'prises': 2, 'duree': np.float64(4.88), 'per': 0.0, 'mos': 4.26, 'sim': 0.769, 'f0': 159.8, 's': 20.0} 
+ambiance_passants_327_passant BON 3.605 {'prises': 2, 'duree': np.float64(1.94), 'per': 0.0, 'mos': 4.34, 'sim': 0.458, 'f0': 212.9, 's': 12.3} 
+ambiance_passants_328_passante BON 4.168 {'prises': 2, 'duree': np.float64(5.86), 'per': 0.034, 'mos': 4.51, 'sim': 0.703, 'f0': 217.1, 's': 26.3} 
+ambiance_passants_329_passant BON 3.401 {'prises': 2, 'duree': np.float64(4.48), 'per': 0.116, 'mos': 3.34, 'sim': 0.826, 'f0': 97.9, 's': 17.6} Des façadiers, il y en a partout en ce moment. Ils ne repeignent rien. Ils regar
+ambiance_passants_330_passant FAIBLE 3.423 {'prises': 4, 'duree': np.float64(4.62), 'per': 0.025, 'mos': 4.33, 'sim': 0.337, 'f0': 333.1, 's': 37.8} 
+h34_24_mado FAIBLE 2.935 {'prises': 9, 'duree': np.float64(1.13), 'per': 0.231, 'mos': 4.44, 'sim': 0.638, 'f0': 210.0, 's': 29.4} Yem meilleur carouan ?
+h34_30_zelie FAIBLE 1.029 {'prises': 9, 'duree': np.float64(2.3), 'per': 0.524, 'mos': 4.49, 'sim': 0.581, 'f0': 373.6, 's': 71.7} Il est où Lucien?
+temps moteur {'langue': 58, 'dit': 87, 'vae': 23} audio 30 s
+fini en 315 s
+Thu Dec 24 05:54:29 UTC 2026
