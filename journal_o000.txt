@@ -1,0 +1,93 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 07:34:57 UTC 2026
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      157%
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o000", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+159 répliques restent, ce lot en prend 54
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 07:36:40.793310397 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 73
+s20_30_dede BON 1.598 {'prises': 3, 'duree': np.float64(0.98), 'per': 0.167, 'mos': 2.7, 'sim': 0.341, 'f0': 132.0, 's': 32.5} You regard.
+s20_31_zef BON 3.619 {'prises': 3, 'duree': np.float64(1.6), 'per': 0.053, 'mos': 4.33, 'sim': 0.541, 'f0': 188.4, 's': 22.5} Et regarde, tu veux pas te retourner ?
+s20_32_dede BON 3.065 {'prises': 3, 'duree': np.float64(1.67), 'per': 0.0, 'mos': 2.86, 'sim': 0.451, 'f0': 171.0, 's': 12.2} 
+s20_33_zef BON 3.485 {'prises': 3, 'duree': np.float64(3.5), 'per': 0.108, 'mos': 4.18, 'sim': 0.632, 'f0': 162.2, 's': 24.5} Il y en a un qui lit tout. Il y en a deux debout. Le chauffeur ralentit.
+s20_34_dede FAIBLE 0.947 {'prises': 6, 'duree': np.float64(0.38), 'per': 0.333, 'mos': 3.47, 'sim': 0.327, 'f0': 129.0, 's': 29.0} Il rit ?
+s20_35_zef BON 2.485 {'prises': 3, 'duree': np.float64(0.53), 'per': 0.0, 'mos': 2.74, 'sim': 0.34, 'f0': 101.2, 's': 9.4} 
+s20_36_dede BON 4.392 {'prises': 3, 'duree': np.float64(3.64), 'per': 0.0, 'mos': 3.94, 'sim': 0.784, 'f0': 172.8, 's': 29.7} 
+s20_37_zef BON 4.045 {'prises': 3, 'duree': np.float64(2.46), 'per': 0.061, 'mos': 4.25, 'sim': 0.715, 'f0': 172.6, 's': 14.3} Y'en a un qui a demandé si c'était écrit exprès.
+s20_38_dede BON 2.741 {'prises': 3, 'duree': np.float64(1.16), 'per': 0.0, 'mos': 2.87, 'sim': 0.385, 'f0': 214.0, 's': 10.9} 
+s20_39_zef BON 3.007 {'prises': 3, 'duree': np.float64(0.65), 'per': 0.0, 'mos': 3.69, 'sim': 0.217, 'f0': 132.6, 's': 8.7} 
+s20_41_dede BON 3.956 {'prises': 3, 'duree': np.float64(3.96), 'per': 0.03, 'mos': 4.08, 'sim': 0.694, 'f0': 173.9, 's': 22.3} 
+s20_42_basile BON 4.142 {'prises': 3, 'duree': np.float64(6.74), 'per': 0.02, 'mos': 4.16, 'sim': 0.775, 'f0': 138.8, 's': 46.8} 
+s23_02_karim BON 4.137 {'prises': 3, 'duree': np.float64(5.3), 'per': 0.028, 'mos': 4.13, 'sim': 0.697, 'f0': 101.2, 's': 48.7} 
+s23_03_zef BON 2.332 {'prises': 6, 'duree': np.float64(0.35), 'per': 0.0, 'mos': 2.99, 'sim': 0.085, 'f0': 229.3, 's': 25.8} 
+s23_04_karim BON 2.951 {'prises': 3, 'duree': np.float64(1.05), 'per': 0.0, 'mos': 2.48, 'sim': 0.494, 'f0': 171.9, 's': 10.6} 
+s23_05_zef BON 3.366 {'prises': 3, 'duree': np.float64(0.63), 'per': 0.0, 'mos': 3.79, 'sim': 0.431, 'f0': 237.4, 's': 9.7} 
+s23_06_karim BON 3.54 {'prises': 3, 'duree': np.float64(3.67), 'per': 0.0, 'mos': 2.86, 'sim': 0.667, 'f0': 169.6, 's': 30.7} 
+s23_07_vialle BON 4.101 {'prises': 3, 'duree': np.float64(2.15), 'per': 0.0, 'mos': 4.5, 'sim': 0.699, 'f0': 240.3, 's': 20.0} 
+s23_08_zef BON 4.008 {'prises': 3, 'duree': np.float64(1.62), 'per': 0.0, 'mos': 3.85, 'sim': 0.632, 'f0': 167.6, 's': 13.4} 
+s23_09_vialle BON 4.434 {'prises': 3, 'duree': np.float64(2.53), 'per': 0.0, 'mos': 4.42, 'sim': 0.814, 'f0': 211.4, 's': 16.4} 
+s23_10_zef BON 3.949 {'prises': 3, 'duree': np.float64(1.66), 'per': 0.0, 'mos': 4.25, 'sim': 0.505, 'f0': 199.5, 's': 12.9} 
+s23_11_vialle BON 3.115 {'prises': 3, 'duree': np.float64(2.65), 'per': 0.059, 'mos': 3.82, 'sim': 0.681, 'f0': 202.1, 's': 19.2} Vous les ? Je vous dirai les arrêts.
+s23_12_zef BON 3.63 {'prises': 6, 'duree': np.float64(0.52), 'per': 0.0, 'mos': 3.61, 'sim': 0.584, 'f0': 112.4, 's': 24.3} 
+s23_13_vialle BON 3.668 {'prises': 3, 'duree': np.float64(1.65), 'per': 0.0, 'mos': 3.42, 'sim': 0.678, 'f0': 264.9, 's': 14.8} 
+s23_14_zef BON 4.11 {'prises': 3, 'duree': np.float64(3.1), 'per': 0.0, 'mos': 4.32, 'sim': 0.561, 'f0': 146.0, 's': 20.5} 
+s23_15_vialle BON 3.843 {'prises': 3, 'duree': np.float64(5.23), 'per': 0.028, 'mos': 4.49, 'sim': 0.726, 'f0': 209.1, 's': 30.7} 
+s23_16_zef FAIBLE 2.733 {'prises': 6, 'duree': np.float64(0.48), 'per': 0.0, 'mos': 2.73, 'sim': 0.456, 'f0': 106.0, 's': 29.4} 
+s23_17_vialle BON 3.816 {'prises': 3, 'duree': np.float64(2.54), 'per': 0.053, 'mos': 4.2, 'sim': 0.704, 'f0': 248.0, 's': 19.6} Elle est parfaite. Elle ne respire pas.
+s23_18_vialle BON 3.339 {'prises': 3, 'duree': np.float64(0.65), 'per': 0.0, 'mos': 4.0, 'sim': 0.395, 'f0': 198.1, 's': 8.7} 
+s23_19_vialle BON 4.175 {'prises': 3, 'duree': np.float64(5.99), 'per': 0.024, 'mos': 4.44, 'sim': 0.829, 'f0': 211.4, 's': 40.0} 
+s23_20_vialle BON 3.395 {'prises': 3, 'duree': np.float64(0.72), 'per': 0.0, 'mos': 3.38, 'sim': 0.523, 'f0': 194.0, 's': 8.5} 
+s23_21_vialle BON 4.278 {'prises': 3, 'duree': np.float64(3.32), 'per': 0.0, 'mos': 4.31, 'sim': 0.765, 'f0': 243.8, 's': 25.1} 
+s23_22_zef BON 4.147 {'prises': 3, 'duree': np.float64(3.82), 'per': 0.057, 'mos': 4.42, 'sim': 0.708, 'f0': 121.3, 's': 21.5} Je prenais celui de 7h12. Je l'entendais, votre café.
+s23_23_vialle BON 3.624 {'prises': 3, 'duree': np.float64(0.85), 'per': 0.0, 'mos': 3.8, 'sim': 0.47, 'f0': 229.2, 's': 9.9} 
+s23_24_vialle BON 3.997 {'prises': 3, 'duree': np.float64(4.71), 'per': 0.064, 'mos': 4.42, 'sim': 0.806, 'f0': 208.9, 's': 30.2} En monsieur m'a écrit que j'avalai le dit. J'ai recommencé. Il n'a plus jamais é
+s23_25_zef BON 4.044 {'prises': 3, 'duree': np.float64(1.03), 'per': 0.0, 'mos': 4.02, 'sim': 0.722, 'f0': 105.2, 's': 12.3} 
+s23_26_vialle BON 4.352 {'prises': 3, 'duree': np.float64(1.66), 'per': 0.0, 'mos': 4.42, 'sim': 0.739, 'f0': 207.1, 's': 12.1} 
+s23_27_vialle BON 3.127 {'prises': 3, 'duree': np.float64(1.02), 'per': 0.0, 'mos': 3.64, 'sim': 0.418, 'f0': 185.1, 's': 9.7} 
+s23_28_vialle BON 4.479 {'prises': 3, 'duree': np.float64(3.73), 'per': 0.0, 'mos': 4.57, 'sim': 0.807, 'f0': 216.2, 's': 27.9} 
+s23_29_vialle BON 2.685 {'prises': 3, 'duree': np.float64(0.74), 'per': 0.125, 'mos': 3.81, 'sim': 0.386, 'f0': 297.4, 's': 11.8} Cropake.
+s23_30_vialle BON 4.594 {'prises': 3, 'duree': np.float64(3.53), 'per': 0.0, 'mos': 4.58, 'sim': 0.821, 'f0': 206.7, 's': 23.3} 
+s23_31_vialle BON 2.93 {'prises': 3, 'duree': np.float64(0.82), 'per': 0.0, 'mos': 3.88, 'sim': 0.28, 'f0': 226.2, 's': 9.2} 
+s23_32_zef BON 4.368 {'prises': 3, 'duree': np.float64(0.84), 'per': 0.0, 'mos': 4.4, 'sim': 0.658, 'f0': 151.6, 's': 9.6} 
+s23_33_vialle BON 4.424 {'prises': 3, 'duree': np.float64(1.74), 'per': 0.0, 'mos': 4.54, 'sim': 0.78, 'f0': 186.5, 's': 14.2} 
+s23_34_zef BON 2.99 {'prises': 6, 'duree': np.float64(1.65), 'per': 0.0, 'mos': 3.41, 'sim': 0.37, 'f0': 97.9, 's': 34.7} 
+s23_35_vialle BON 3.286 {'prises': 3, 'duree': np.float64(0.66), 'per': 0.0, 'mos': 3.05, 'sim': 0.538, 'f0': 230.0, 's': 9.8} 
+s23_36_vialle BON 4.117 {'prises': 3, 'duree': np.float64(4.49), 'per': 0.0, 'mos': 4.52, 'sim': 0.795, 'f0': 187.5, 's': 28.9} 
+s23_37_vialle BON 1.565 {'prises': 3, 'duree': np.float64(0.73), 'per': 0.2, 'mos': 3.4, 'sim': 0.35, 'f0': 200.0, 's': 10.7} Parash.
+s23_38_vialle BON 3.931 {'prises': 3, 'duree': np.float64(4.64), 'per': 0.067, 'mos': 4.41, 'sim': 0.771, 'f0': 185.5, 's': 31.6} On se prise, il y a des mots tristes, on n'y peut rien. J'ai fini par la dire vi
+s23_39_vialle BON 3.258 {'prises': 3, 'duree': np.float64(0.85), 'per': 0.0, 'mos': 3.53, 'sim': 0.371, 'f0': 183.8, 's': 8.2} 
+s23_40_vialle BON 4.478 {'prises': 3, 'duree': np.float64(7.78), 'per': 0.0, 'mos': 4.71, 'sim': 0.853, 'f0': 208.7, 's': 46.8} 
+s23_41_vialle BON 3.811 {'prises': 3, 'duree': np.float64(1.64), 'per': 0.0, 'mos': 3.8, 'sim': 0.696, 'f0': 214.3, 's': 13.4} 
+s23_42_vialle BON 3.136 {'prises': 6, 'duree': np.float64(0.4), 'per': 0.0, 'mos': 3.77, 'sim': 0.417, 'f0': 195.5, 's': 23.4} 
+s23_43_vialle BON 4.476 {'prises': 3, 'duree': np.float64(6.1), 'per': 0.0, 'mos': 4.55, 'sim': 0.808, 'f0': 216.1, 's': 34.7} 
+temps moteur {'langue': 311, 'dit': 483, 'vae': 115} audio 135 s
+fini en 1203 s
+Thu Dec 24 07:55:38 UTC 2026
