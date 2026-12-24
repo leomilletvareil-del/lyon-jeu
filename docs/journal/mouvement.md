@@ -71,3 +71,15 @@ Lu : REPRISE, CONTRAT, CONTRAT2, VISION, équipes gens / jeu / véhicules, tout 
 - `tools/gens/ferme.mjs` : mes essais sans navigateur sur la ferme.
 ### En cours
 - Ferme `mvt3-205725` (8 lots) -> `shots/gens/ferme3`.
+
+## 2 h 32, 24 décembre (reprise de 1 h 28)
+### Fait
+- **Foule répartie** (demande du chef) : elle marchait en file sur l'axe des tronçons et naissait n'importe où. Largeur vraiment libre, naissance au plus dégagé, place gardée en travers, cap gardé, pauses, caméra contournée. Mesuré vu du dessus, avant -> après 25 s : personnes entassées (5 voisins à moins de 3 m) Terreaux 21 -> 0, République 38 -> 0, Mercière 49 -> 9, Saint-Jean 62 -> 11 à 40 ; temps passé à moins de 1,3 m de la caméra République 57 s -> 0. Vu dans le vrai jeu : `shots/gens/ferme6/f01_terreaux.jpg`, `f02`, `f05`.
+- **Vitesse** : 4,5 -> 2,4 ms rue de la République, 3,4 -> 1,8 Mercière. Cause : des propriétés ajoutées après coup, donc une forme d'objet par passant. Repeuplement et envois à la carte étalés.
+- **Peau** au soleil : `shots/gens/ferme6/d03_helene_dos.jpg`, `f01_terreaux.jpg`.
+- Cheveux d'Hélène : paquets pris au milieu de leur remplacement ; mise en service d'un coup maintenant. Le « voile déchiqueté » est un châle à franges.
+- Chute à moto rejouée : corps entier. L'image de 17 h 07 datait d'avant la réparation des silhouettes lointaines.
+- Caméra : plus de recul minimal de 55 cm à travers un mur ; elle lit aussi les vraies façades et les monuments (`vraiMur`).
+- Cheveux longs par-dessus la doudoune (`female-adult-08`), chemise qui dépassait au poignet (`female-agee-02`).
+### En cours
+- Ferme : `mvt6-015225` (images d'avant les derniers réglages) -> `shots/gens/ferme6` ; `mvt7` -> `shots/gens/ferme7`.

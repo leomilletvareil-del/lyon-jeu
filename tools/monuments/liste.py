@@ -60,6 +60,8 @@ SITES_NOMS = {      # fabriqués sans maquette : theatres.py
     'odeon_antique': 'Odéon antique de Fourvière',
     'amphitheatre_trois_gaules': 'Amphithéâtre des Trois-Gaules',
     'gros_caillou': 'Le Gros Caillou',
+    'porte_enfants_rhone': 'Porte des Enfants du Rhône',
+    'tour_to_lyon': 'Tour To-Lyon',
 }
 
 
@@ -109,3 +111,7 @@ PONTS.update(PONTS_VILLE)
 # bâtiments anciens à fenêtres et portes de bois : menuiseries dessinées au net à la place de la photo
 ANCIENS = {'prefecture', 'mairie_1', 'mairie_2', 'mairie_3', 'mairie_4', 'mairie_5', 'mairie_6', 'mairie_7', 'mairie_8', 'gare_perrache', 'gare_brotteaux', 'gare_saint_paul', 'douane', 'universite_catholique', 'universite_quais', 'lycee_saint_just', 'conservatoire', 'institut_lumiere', 'brasserie_perrache',
            'manufacture_tabacs', 'bourse_travail', 'hotel_des_postes', 'monoprix', 'palais_justice', 'celestins', 'bourse', 'beaux_arts', 'hotel_dieu', 'hotel_de_ville', 'saint_polycarpe', 'saint_just', 'fourviere', 'saint_jean', 'saint_nizier'}
+
+NEUFS = {      # construits après la maquette de 2018 : contour, pied, hauteur (OpenStreetMap et laser 2023), identifiants chez LASER et FAÇADES
+    'tour_to_lyon': dict(ids=['Na2101275732'], poly=[(2060.5, -204.4), (2110.1, -211.7), (2115.3, -176.6), (2065.7, -169.3)], y0=-.6, h=170.6),
+}

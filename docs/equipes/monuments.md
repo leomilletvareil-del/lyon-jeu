@@ -9,7 +9,10 @@
 | moyen | `s_<I>_<J>.pk`, un par secteur de 512 m | 900 / 550 / 260 m | un appel par monument, image de 512² |
 | près, relief complet | `<cle>.glb` | 110 / 65 / jamais (léger : à 45 m, image nette `<cle>.tel.webp` sur le modèle moyen) | deux maillages : gros œuvre, pièces fines (cachées à 75 m) |
 
-Décodage hors du fil principal (`ouvrier.js`), images compressées pour la carte graphique, passage d'un niveau à l'autre par trame. `monuments[cle]` = `{ cle, nom, genre, min, max, etat, vu, d }`. `force(p)` charge tout de suite ce qui entoure un point.
+Décodage hors du fil principal (`ouvrier.js`, travaux dans `travaux.js`), images compressées pour la carte graphique, passage d'un niveau à l'autre par trame.
+
+**Rien ne fige** (règles de JEU, 24 décembre) : l'ouvrier rend les modèles en morceaux de 40 000 triangles (2,5 Mo au plus), l'image proche en 1 024 pixels puis par bandes de 256 Ko, et les volumes de collisions déjà montés. Un morceau part par image ; le modèle moyen reste affiché tant que le dernier n'est pas parti (`m.dessine`, compté par `info.render.calls`). En jeu, aucune question à la carte : ni `getError`, ni `readPixels`. `R.precompile` fabrique le programme commun grâce à un triangle caché (`monuments_temoin`). Photos et cartes simulées : preuve en pixels à la place (`pixels`) ; `?vraie` y force le chemin des vraies cartes. Ordre : le monument que le joueur a devant lui d'abord (`m.rang`).
+ `monuments[cle]` = `{ cle, nom, genre, min, max, etat, vu, d }`. `force(p)` charge tout de suite ce qui entoure un point.
 
 ### Tirs, marche, escalade (volumes simples, chargés avec le niveau moyen ; sous Node aussi, par `src/monuments/collisions.js`)
 - `rayon(o, d, portee)` -> `{ t, x, y, z, nx, ny, nz, matiere, quoi: 'monument', cle }` ou `null`

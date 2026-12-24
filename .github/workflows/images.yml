@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux", "q": "legere"}]
+        lot: [{"outil": "tools/photo.mjs", "args": ["lab/lumiere.js", "mur,sol,rue_apresmidi", "--t", "960x540", "--n", "2", "--out", "shots/lumiere/p_0", "--attente", "900", "--p", "serre=panne", "--js", "// Mati\u00e8res comprim\u00e9es : lance l'ouvrier, attend l'\u00e9change, dit combien de temps et combien de m\u00e9moire. node tools/photo.mjs lab/lumiere.js mur,sol --p serre=1 --js \"$(cat tools/rendu/essai_serre.js)\" --out shots/lumiere/serre\n(async () => { const R = (window.__L || window.__jeu).R, S = R.mat.serre, t = performance.now(); S.depart(); while (!/fait|sans|secours/.test(S.etat) && performance.now() - t < 400000) await new Promise((r) => setTimeout(r, 200)); const T = [R.mat.textures.A.value, R.mat.textures.B.value].map((x) => x.image.width + ' x ' + x.image.depth + (x.isCompressedTexture ? ' comprim\u00e9' : '')); return S.etat + ', ' + S.couches + ' couches, ' + Math.round(performance.now() - t) + ' ms ; A ' + T[0] + ' ; B ' + T[1]; })()\n"], "garde": "shots/lumiere/p_0"}, {"outil": "tools/photo.mjs", "args": ["lab/lumiere.js", "mur,sol,rue_apresmidi", "--t", "960x540", "--n", "2", "--out", "shots/lumiere/p_1", "--attente", "900", "--p", "serre=1", "--js", "// Mati\u00e8res comprim\u00e9es : lance l'ouvrier, attend l'\u00e9change, dit combien de temps et combien de m\u00e9moire. node tools/photo.mjs lab/lumiere.js mur,sol --p serre=1 --js \"$(cat tools/rendu/essai_serre.js)\" --out shots/lumiere/serre\n(async () => { const R = (window.__L || window.__jeu).R, S = R.mat.serre, t = performance.now(); S.depart(); while (!/fait|sans|secours/.test(S.etat) && performance.now() - t < 400000) await new Promise((r) => setTimeout(r, 200)); const T = [R.mat.textures.A.value, R.mat.textures.B.value].map((x) => x.image.width + ' x ' + x.image.depth + (x.isCompressedTexture ? ' comprim\u00e9' : '')); return S.etat + ', ' + S.couches + ' couches, ' + Math.round(performance.now() - t) + ' ms ; A ' + T[0] + ' ; B ' + T[1]; })()\n", "--q", "moyenne"], "garde": "shots/lumiere/p_1"}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
@@ -31,26 +31,3 @@ jobs:
           tail -40 sortie/journal_${{ strategy.job-index }}.txt
       - uses: actions/upload-artifact@v4
         with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1 }
-  range:
-    needs: photo
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
-      - uses: actions/download-artifact@v4
-        with: { path: /tmp/r, merge-multiple: true }
-      - name: renvoi des images sur une branche de résultats
-        run: |
-          N="${GITHUB_REF_NAME#images/}"
-          mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
-          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "images $N"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/$N"
-      - name: ménage des branches temporaires (celles de plus de deux heures, et celle de cet envoi)
-        run: |
-          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; M=$(TZ=Europe/Paris date +%H:%M | awk -F: '{print $1*60+$2}')
-          git push -q "$U" --delete "$GITHUB_REF_NAME" || true
-          for b in $(git ls-remote --heads "$U" 'refs/heads/images/*' 'refs/heads/resultats/*' | sed 's#.*refs/heads/##'); do
-            case "$b" in resultats/facades-*|resultats/sol-*|resultats/devantures-*|resultats/voix-*|resultats/calcul-*) continue;; esac   # longs calculs : gardés jusqu'à leur récolte
-            h=${b##*-}; case "$h" in [0-9][0-9][0-9][0-9][0-9][0-9]) a=$(( (M - (10#${h:0:2}*60 + 10#${h:2:2}) + 1440) % 1440 )); [ $a -gt 120 ] && [ $a -lt 1430 ] && git push -q "$U" --delete "$b" || true;; esac
-          done
