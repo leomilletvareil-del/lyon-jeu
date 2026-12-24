@@ -340,7 +340,7 @@ def facade(b, f, P, sans_px=False):
     if rue and not sans_px:                                   # le mur seul : la 3D pose fenêtres, volets et balcons ; sous rd.y, l'équipe boutiques dessine
         if e['rd']: mur_[min(len(mur_), lim + int(.5 * ppm)):] = Tv
         r_['px'] = enc(reduit(np.clip(mur_, 0, 255), f, ppm_proche(f)))
-    r_.update(T=Tv, etat='bon' if r['vu'] > .72 else 'partiel', Ly=[tuple(v / ppm for v in t) for t in r['Ly']], Lx=[tuple(v / ppm for v in t) for t in r['Lx']], rd=d['rd'], bas=d['bas'])
+    r_.update(T=Tv, v=VERSION, etat='bon' if r['vu'] > .72 else 'partiel', Ly=[tuple(v / ppm for v in t) for t in r['Ly']], Lx=[tuple(v / ppm for v in t) for t in r['Lx']], rd=d['rd'], bas=d['bas'])
     if rue and r['vu'] > .8 and len(r['Ly']) > 1 and len(r['Lx']) > 1 and a['res'] > 9: r_['don'] = 1
     return r_
 
