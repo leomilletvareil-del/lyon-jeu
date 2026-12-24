@@ -19,12 +19,12 @@ export const PIECE = (cle, p) => POINTS[cle]?.pivots?.[p] || [0, 0, 0];
 
 export class Arsenal {
   static async cree(ctx, dossier = (ctx.base || '') + 'assets/armes/') { const a = new Arsenal(ctx, dossier); await a.prepare(); return a; }
-  constructor(ctx, dossier) { this.ctx = ctx; this.dossier = dossier; this.cache = new Map(); this.pret = false; this.vues = new Set(); }
+  constructor(ctx, dossier) { this.ctx = ctx; this.dossier = dossier; this.cache = new Map(); this.pret = false; this.vues = new Set(); this.prets = []; }
   async prepare() { this.details = await chargeDetails(this.dossier + 'details.webp', this.ctx.renderer || this.ctx.R?.renderer); this.pret = true; }
   existe(cle) { return !!POINTS[cle]; }
   /** géométries et masque d'une arme (partagés) */
   charge(cle) {
-    if (!this.cache.has(cle)) this.cache.set(cle, chargeGLB(this.dossier + cle + '.glb').then((g) => { const P = {}; let masque = null; g.scene.updateMatrixWorld(true); g.scene.traverse((o) => { if (!o.isMesh) return; const q = o.geometry; if (!o.matrixWorld.equals(ID)) deplace(q, o.matrixWorld); if (!q.attributes.uv) q.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(q.attributes.position.count * 2), 2)); P[o.name] = q; masque ||= o.material.aoMap; }); if (masque) { masque.anisotropy = 4; masque.colorSpace = THREE.NoColorSpace; } return { cle, P, masque, fiche: g.parser.json.asset.extras?.fiche || {} }; }).catch((e) => { this.cache.delete(cle); throw e; }));
+    if (!this.cache.has(cle)) this.cache.set(cle, chargeGLB(this.dossier + cle + '.glb').then((g) => { const P = {}; let masque = null; g.scene.updateMatrixWorld(true); g.scene.traverse((o) => { if (!o.isMesh) return; const q = o.geometry; if (!o.matrixWorld.equals(ID)) deplace(q, o.matrixWorld); if (!q.attributes.uv) q.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(q.attributes.position.count * 2), 2)); P[o.name] = q; masque ||= o.material.aoMap; }); if (masque) { masque.anisotropy = 4; masque.colorSpace = THREE.NoColorSpace; } const d = { cle, P, masque, fiche: g.parser.json.asset.extras?.fiche || {} }; this.prets.push(d); return d; }).catch((e) => { this.cache.delete(cle); throw e; }));
     return this.cache.get(cle);
   }
   /** toutes les pièces en un seul maillage : armes des autres personnages (un appel de dessin au lieu de six) */
@@ -34,6 +34,8 @@ export class Arsenal {
   }
   async montre(cle, o = {}) { const d = await this.charge(cle), acc = []; for (const k of o.accessoires || []) if (k !== 'chargeur_long' && this.existe(k)) acc.push([k, await this.charge(k).catch(() => null)]); const m = new ArmeVue(this, d, acc, o); this.vues.add(m); return m; }
   libere(m) { this.vues.delete(m); m.dispose(); }
+  /** Mémoire de la carte graphique : 5 Mo par arme à feu. On n'y garde que les armes qu'on voit et les deux dernières servies ; une arme reprise y retourne en quelques millisecondes, hors du dessin (Armes.envoie) */
+  menage(garde = 2) { const vus = new Set(); for (const m of this.vues) for (const d of m.sources) vus.add(d); const L = this.prets.filter((d) => d.masque && !vus.has(d)).sort((a, b) => (b.vu || 0) - (a.vu || 0)); for (const d of L.slice(garde)) if (d.envoye !== false) { d.masque.dispose(); d.envoye = false; } }
   dispose() { for (const m of [...this.vues]) this.libere(m); this.details?.dispose(); }
 }
 const ID = new THREE.Matrix4(), v = new THREE.Vector3(), q0 = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), Z = new THREE.Vector3(0, 0, 1);
@@ -42,7 +44,7 @@ function deplace(g, m) { const p = g.attributes.position, a = new Float32Array(p
 
 export class ArmeVue {
   constructor(A, d, acc, o) {
-    this.A = A; this.cle = d.cle; this.d = d; this.jeu = JEU[d.cle] || {}; this.groupe = new THREE.Group(); this.groupe.name = 'arme_' + d.cle; this.pieces = {}; this.mats = []; this.t = 0; this.tT = 9; this.tP = 9; this.R = null; this.tourne = 0; this.vise = 0; this.ouvert = false; this.reste = o.reste ?? 1; this.acc = acc.map((x) => x[0]);
+    this.A = A; this.cle = d.cle; this.d = d; this.jeu = JEU[d.cle] || {}; this.groupe = new THREE.Group(); this.groupe.name = 'arme_' + d.cle; this.pieces = {}; this.mats = []; this.t = 0; this.tT = 9; this.tP = 9; this.R = null; this.tourne = 0; this.vise = 0; this.ouvert = false; this.reste = o.reste ?? 1; this.acc = acc.map((x) => x[0]); this.sources = [d, ...acc.map((x) => x[1]).filter(Boolean)];
     const teinte = d.fiche.teinte, l = LUEURS[d.cle], mat = (this.mat = creerMatiere(A.ctx, A.details, { masque: d.masque, teinte, usure: (o.usure ?? 0.45) * (d.fiche.usure ?? (d.cle === 'grenade' || d.cle === 'fumigene' ? 0.25 : 1)), lueur: l?.[0], force: l?.[1] })); this.mats.push(mat); this.teinteBase = teinte; this.regleTeinte(o.teinte);
     if (o.simple) { this.met('tout', A.fusion(d), mat, [0, 0, 0]); if (d.P.verre) this.met('verre', d.P.verre, this.vitre(d), [0, 0, 0]); } else for (const [n, g] of Object.entries(d.P)) this.met(n, g, n === 'verre' ? this.vitre(d) : mat, PIECE(d.cle, n));
     for (const [k, a] of acc) if (a) { const p = this.ancre(k); if (!p) continue; const L = LUEURS[k], m = creerMatiere(A.ctx, A.details, { masque: a.masque, usure: 0.35, lueur: L?.[0], force: L?.[1] }); this.mats.push(m); const G = new THREE.Group(); G.position.set(...p); for (const [n, g] of Object.entries(a.P)) { const x = new THREE.Mesh(g, n === 'verre' ? this.vitre(a) : m); x.castShadow = n !== 'verre'; x.receiveShadow = true; G.add(x); } (k === 'point_rouge' || k === 'lunette' ? this.pieces.culasse && /pistolet/.test(d.cle) && d.cle === 'pistolet' ? this.pieces.culasse.o : this.groupe : this.groupe).add(G); if (G.parent !== this.groupe) { const c = PIECE(d.cle, 'culasse'); G.position.set(p[0] - c[0], p[1] - c[1], p[2] - c[2]); } this.pieces['+' + k] = { o: G, p: G.position.clone() }; }

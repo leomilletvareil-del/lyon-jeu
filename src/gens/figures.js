@@ -5,6 +5,7 @@
 // Mémoire vidéo (F.memoire(), Mo) : 245 au niveau haut, 85 au moyen, 50 au léger, 40 sur téléphone (« logis » : nombre de modèles gardés à la fois).
 //   ombres : deux appels par passe (maillages moyens et lointains).
 import * as THREE from 'three';
+import { Serre } from './serre.js';
 import { chargePaquet } from '../core/paquet.js';
 import { Etat } from './anim.js';
 export const LP = 57 * 3; const LM = 2048, SEG = 10;                   // largeur de la texture des poses, largeur des textures de maillage, segments
@@ -95,7 +96,7 @@ void RE_Direct_G(const in IncidentLight directLight, const in vec3 geometryPosit
 const CARTE = /* glsl */`
   vec4 cG; gRug = 0.82;
 #ifdef PRES
-  vec3 nG; if (vPage < 2) { cG = texture(uCouleur, vec3(vUvG, float(vPage))); nG = texture(uNormale, vec3(vUvG, float(vPage))).xyz; } else if (vPage == 2) { cG = texture(uNormale, vec3(vUvG, 2.0)); cG.rgb *= cG.rgb * (cG.rgb * 0.305306 + 0.682171) + 0.012523; nG = vec3(0.5, 0.5, 0.55); /* cheveux : rangés avec les reliefs, ramenés du sRGB au linéaire */ } else { cG = texture(uCommun, vec3(vUvG, float(vPage - 3))); nG = texture(uCommunN, vec3(vUvG, float(vPage - 3))).xyz; }
+  vec3 nG; if (vPage < 2) { cG = texture(uCouleur, vec3(vUvG, float(vPage))); nG = RELIEF(texture(uNormale, vec3(vUvG, float(vPage)))); } else if (vPage == 2) { cG = texture(uNormale, vec3(vUvG, 2.0)); cG.rgb *= cG.rgb * (cG.rgb * 0.305306 + 0.682171) + 0.012523; nG = vec3(0.5, 0.5, 0.55); /* cheveux : rangés avec les reliefs, ramenés du sRGB au linéaire */ } else { cG = texture(uCommun, vec3(vUvG, float(vPage - 3))); nG = RELIEF(texture(uCommunN, vec3(vUvG, float(vPage - 3)))); }
   gRug = vPage == 2 ? 0.74 : nG.z; if ((vPage == 1 || vPage == 2) && cG.a < 0.42) discard;
 #else
   cG = texture(uCouleur, vec3(vUvG, float(vCouche))); if ((vPage == 1 || vPage == 2) && cG.a < 0.40) discard; gRug = vPage == 2 ? 0.74 : vPage == 5 ? 0.5 : mix(0.86, 0.55, vPeau);
@@ -111,9 +112,9 @@ const CARTE = /* glsl */`
 
 /** taches de sang sur les vêtements : éteintes tant que la vraie page ne les a pas validées ; F.taches(true) les allume */
 export const PLAIES = { oui: false };
-function habille(mat, u, pres) { // branche la lecture des sommets sur un matériau standard ou de profondeur
+function habille(mat, u, pres, bc = false) { // branche la lecture des sommets sur un matériau standard ou de profondeur
   mat.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, u); const def = (pres ? '#define PRES\n' : '') + (mat.isMeshStandardMaterial && PLAIES.oui ? '#define PLAIES\n' : '');
+    Object.assign(s.uniforms, u); const def = (pres ? '#define PRES\n#define RELIEF(t) ' + (bc ? '(t).agr' : '(t).xyz') + '\n' : '') + (mat.isMeshStandardMaterial && PLAIES.oui ? '#define PLAIES\n' : '');
     s.vertexShader = def + s.vertexShader.replace('#include <common>', '#include <common>\n' + COMMUN);
     if (mat.isMeshStandardMaterial) {
       s.vertexShader = s.vertexShader.replace('#include <beginnormal_vertex>', 'sommetG(); vec3 objectNormal = gNor;').replace('#include <begin_vertex>', 'vec3 transformed = gPos;').replace('#include <project_vertex>', '#include <project_vertex>\n if (gVide) gl_Position = vec4(0.0, 0.0, -2.0, 1.0);');
@@ -121,7 +122,7 @@ function habille(mat, u, pres) { // branche la lecture des sommets sur un matér
         .replace('#include <normal_fragment_maps>', `#ifdef DOUBLE_SIDED\n if (vPage == 2) { normal *= faceDirection; nonPerturbedNormal = normal; }\n #endif\n #ifdef PRES\n if (vPage != 2 && vOeil < 0.5) normal = releveG(normal, -vViewPosition, vUvG, nG.xy * 2.0 - 1.0, faceDirection);\n #endif\n#include <normal_fragment_maps>`);
     } else s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', 'sommetG(); gPos -= gNor * iInfo.w; vec3 transformed = gPos;').replace('#include <project_vertex>', '#include <project_vertex>\n if (gVide) gl_Position = vec4(0.0, 0.0, -2.0, 1.0);');
   };
-  const cle = (mat.isMeshStandardMaterial ? 'gens' : 'gens-ombre') + (pres ? '-pres' : '-loin'); mat.customProgramCacheKey = () => cle + (PLAIES.oui ? '-p' : ''); return mat;
+  const cle = (mat.isMeshStandardMaterial ? 'gens' : 'gens-ombre') + (pres ? '-pres' : '-loin'); mat.customProgramCacheKey = () => cle + (bc ? '-b' : '') + (PLAIES.oui ? '-p' : ''); return mat;
 }
 const tableau = (t, n, srgb) => { const x = new THREE.DataArrayTexture(null, t, t, n); x.format = THREE.RGBAFormat; x.type = THREE.UnsignedByteType; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.minFilter = THREE.LinearMipmapLinearFilter; x.magFilter = THREE.LinearFilter; x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.generateMipmaps = true; x.anisotropy = 4; x.source.dataReady = false; x.needsUpdate = true; return x; };
 const entiers = (d, h) => { const x = new THREE.DataTexture(d, LM, h, THREE.RGBAIntegerFormat, THREE.UnsignedIntType); x.internalFormat = 'RGBA32UI'; x.minFilter = x.magFilter = THREE.NearestFilter; x.needsUpdate = true; return x; };
@@ -132,7 +133,7 @@ export const rgb = (c) => { const x = typeof c === 'string' ? parseInt(c.replace
 /** Une personne affichée. Position au sol (x, y, z), cap, échelle, état d'animation (etat), vêtements (seg = segments visibles, coul). */
 class Figure {
   constructor(F, ligne, av, o) { this.F = F; this.ligne = ligne; this.av = av; this.inf = F.info.avatars[av]; this.sq = F.anims.sq[this.inf.sexe]; this.etat = new Etat(F.anims, this.sq); this.x = this.y = this.z = this.cap = 0; this.ech = o.echelle ?? 1; this.visible = true; this.force = !!o.toujoursPres; this.d2 = 1e9; this.niv = 3; this.tPose = 0; this.tCligne = Math.random() * 4; this.neuf = true;
-    /* toutes les propriétés dès la naissance : une seule forme, bien plus rapide à relire à chaque image */ this.r2 = 1e9 + 0.1; this.vu = this.pr = this.parle = this.statique = this.joueur = this.actif = this.mort = this.sansTete = this.aPlaies = false; this.figee = 0; this.plaies = this.acteur = this.arme = null; this.tx = this.ty = this.tz = this.tc = NaN; this.tOeil = this.ox = this.oy = this.tMine = this.ms = this.mb = this.sourire = this.sourcils = this.tp = 0.1; this.tOeil = this.ox = this.oy = this.tMine = this.ms = this.mb = this.sourire = this.sourcils = this.tp = 0; this.habits(o.habits || {}); }
+    /* toutes les propriétés dès la naissance : une seule forme, bien plus rapide à relire à chaque image */ this.r2 = 1e9 + 0.1; this.vu = this.pr = this.parle = this.statique = this.joueur = this.actif = this.mort = this.sansTete = this.aPlaies = false; this.figee = 0; this.plaies = this.acteur = this.arme = this.levres = null; this.tx = this.ty = this.tz = this.tc = NaN; this.tOeil = this.ox = this.oy = this.tMine = this.ms = this.mb = this.sourire = this.sourcils = this.tp = 0.1; this.tOeil = this.ox = this.oy = this.tMine = this.ms = this.mb = this.sourire = this.sourcils = this.tp = 0; this.habits(o.habits || {}); }
   /** h = { manteau, echarpe, bonnet, sacados, sac, telephone, parapluie : booléens ; motif 0..5, longueur 0..1 (0,39 = coupe d'origine, 0 = moitié, 1 = triple), couleurs: {haut, bas, manteau, echarpe, divers} en 0xRRGGBB } */
   habits(h) {
     const a = this.inf, op = a.options, t = a.teintes, s = (v) => (v ? (Math.round(v[0] * 255) << 16) | (Math.round(v[1] * 255) << 8) | Math.round(v[2] * 255) : 0x808080);
@@ -146,7 +147,7 @@ class Figure {
 export class Figures {
   static async charge(ctx, info, anims, pq) { const F = new Figures(ctx, info, anims, pq); await F.prepare(); return F; }
   constructor(ctx, info, anims, pq) {
-    this.ctx = ctx; this.info = info; this.anims = anims; this.pq = pq; this.N = { ...(NIVEAUX[ctx.niveau] || NIVEAUX.haute), ...(ctx.mobile ? TELEPHONE : {}) }; this.R = ctx.R.renderer; this.liste = []; this.libres = Array.from({ length: this.N.max }, (_, i) => this.N.max - 1 - i); this.groupe = new THREE.Group(); this.groupe.name = 'gens'; ctx.scene.add(this.groupe); this.stats = { pres: 0, moyen: 0, loin: 0, ms: 0 }; this.im = 0; this.fr = new THREE.Frustum(); this.m4 = new THREE.Matrix4(); this.sph = new THREE.Sphere(); this.taches = [];
+    this.ctx = ctx; this.info = info; this.anims = anims; this.pq = pq; this.N = { ...(NIVEAUX[ctx.niveau] || NIVEAUX.haute), ...(ctx.mobile ? TELEPHONE : {}) }; this.R = ctx.R.renderer; this.liste = []; this.libres = Array.from({ length: this.N.max }, (_, i) => this.N.max - 1 - i); this.groupe = new THREE.Group(); this.groupe.name = 'gens'; ctx.scene.add(this.groupe); this.stats = { pres: 0, moyen: 0, loin: 0, ms: 0 }; this.im = 0; this.fr = new THREE.Frustum(); this.m4 = new THREE.Matrix4(); this.sph = new THREE.Sphere(); this.serre = new Serre(this.R);
     this.poses = new Float32Array(LP * this.N.max * 4); this.tPoses = new THREE.DataTexture(this.poses, LP, this.N.max, THREE.RGBAFormat, THREE.FloatType); this.tPoses.minFilter = this.tPoses.magFilter = THREE.NearestFilter; this.tPoses.needsUpdate = true;
   }
   async prepare() {
@@ -155,27 +156,29 @@ export class Figures {
     const buf = await pq.bin('loin.bin'); let o = 0, tot = 0; for (const a of info.avatars) for (const l of a.loin) tot += l.t * 3; if (tot > 1048575) console.error('[gens] table lointaine trop grande : ' + tot + ' coins, 20 bits au plus'); const h = Math.ceil(tot / LM), D = new Uint32Array(LM * h * 4); let c = 0; this.segs = [];
     for (const a of info.avatars) { const s = []; for (const l of a.loin) { const v = colonnes(buf, o, l.v, 4); o += l.v * 16; const ix = indices(buf, o, l.t * 3); o += l.t * 6; const t = []; let p = c; for (const n of l.seg) { t.push(((n << 20) | p) >>> 0); p += n * 3; } for (let i = 0; i < ix.length; i++, c++) { const q = ix[i] * 4; D[c * 4] = v[q]; D[c * 4 + 1] = v[q + 1]; D[c * 4 + 2] = v[q + 2]; D[c * 4 + 3] = v[q + 3]; } s.push(t); } this.segs.push(s); }
     const nl = this.logis = Math.min(nav, N.logis || nav); this.rang = new Int16Array(nav).fill(-1); this.habite = new Array(nl).fill(-1); this.pretLoin = new Uint8Array(nav); this.vuLoin = new Float64Array(nl);
-    this.tLoin = entiers(D, h); this.couleurs = tableau(T, nl * 2 + 4, true); this.nCommun = nl * 2;
+    this.tLoin = entiers(D, h); this.couleurs = this.tableau(T, nl * 2 + 4, true); this.nCommun = nl * 2;
     if (nl === nav) for (let i = 0; i < nav; i++) { this.rang[i] = this.habite[i] = i; this.pretLoin[i] = 1; }
     await this.couches(this.couleurs, [...(nl === nav ? info.avatars.flatMap((a, i) => [[a.id + '.corps', i * 2], [a.id + '.tete', i * 2 + 1]]) : []), ...['acc', 'manteau', 'doudoune', 'parka'].map((n, i) => ['commun.' + n, nl * 2 + i])], T, pq);
-    const tc = N.taille; this.commun = tableau(tc, 4, true); this.communN = tableau(tc >> 1, 4, false); await this.couches(this.commun, ['acc', 'manteau', 'doudoune', 'parka'].map((n, i) => ['commun.' + n, i]), tc, pq); await this.couches(this.communN, ['acc', 'manteau', 'doudoune', 'parka'].map((n, i) => ['commun.' + n + '_n', i]), tc >> 1, pq);
+    const tc = N.taille; this.commun = this.tableau(tc, 4, true); this.communN = this.tableau(tc >> 1, 4, false); await this.couches(this.commun, ['acc', 'manteau', 'doudoune', 'parka'].map((n, i) => ['commun.' + n, i]), tc, pq); await this.couches(this.communN, ['acc', 'manteau', 'doudoune', 'parka'].map((n, i) => ['commun.' + n + '_n', i]), tc >> 1, pq);
     const uL = { uPoses: this.uP, uMaille: { value: this.tLoin }, uCouleur: { value: this.couleurs } };
     const mat = this.matLoin = this.ctx.mat.prepare(habille(new THREE.MeshStandardMaterial({ name: 'gens-loin', side: THREE.DoubleSide, roughness: 1, metalness: 0 }), uL, false)); this.matOmbre = habille(new THREE.MeshDepthMaterial({ side: THREE.DoubleSide }), uL, false);
     this.moyen = this.lot(mat); this.loin = this.lot(mat); if (N.ombre) { this.ombres = [this.lot(mat), this.lot(mat)]; for (const m of this.ombres) { m.castShadow = true; m.receiveShadow = false; m.customDepthMaterial = this.matOmbre; m.customDistanceMaterial = undefined; m.onBeforeShadow = () => { m.geometry.instanceCount = m.userData.n; }; m.onAfterShadow = () => { m.geometry.instanceCount = 0; }; } }
     this.uPresCommun = { uPoses: this.uP, uCommun: { value: this.commun }, uCommunN: { value: this.communN } }; this.places = Array.from({ length: N.places + 1 }, (_, i) => this.place(!i, !i && !N.logis)); this.etatAv = info.avatars.map(() => ({ geo: null, charge: null, place: null }));
   }
   /** Envoie des images dans les couches d'une texture tableau (une par une, sans bloquer l'affichage). */
+  /** compressé par la carte si elle sait (serre.js), en clair sinon */
+  tableau(t, n, srgb) { return this.serre.ok ? this.serre.tableau(t, n, srgb ? 'couleur' : 'relief') : tableau(t, n, srgb); }
   creneau() { if (!this.enJeu) return null; const p = (this.file || Promise.resolve()).then(() => new Promise((ok) => { const t = setTimeout(ok, 120); this.passe = () => { clearTimeout(t); ok(); }; })); this.file = p; return p; }
   async couches(tex, liste, taille, pq) {
-    const R = this.R, vide = new THREE.Vector3(); tex.generateMipmaps = true; R.initTexture(tex);
-    for (let k = 0; k < liste.length; k++) { const bmp = await pq.image(liste[k][0], { resizeWidth: taille, resizeHeight: taille, resizeQuality: 'high' }); if (this.enJeu) await this.creneau(); const s = new THREE.Texture(bmp); s.flipY = false; s.generateMipmaps = false; tex.generateMipmaps = k === liste.length - 1; R.copyTextureToTexture(s, tex, null, vide.set(0, 0, liste[k][1])); s.dispose(); bmp.close(); }
-    tex.generateMipmaps = true;
+    const R = this.R, vide = new THREE.Vector3(), bc = !!tex.isCompressedArrayTexture; tex.generateMipmaps = !bc; R.initTexture(tex);
+    for (let k = 0; k < liste.length; k++) { const bmp = await pq.image(liste[k][0], { resizeWidth: taille, resizeHeight: taille, resizeQuality: 'high' }); if (this.enJeu) await this.creneau(); if (bc) { this.serre.envoie(bmp, tex, liste[k][1], liste[k][0].endsWith('.cheveux')); bmp.close(); continue; } const s = new THREE.Texture(bmp); s.flipY = false; s.generateMipmaps = false; tex.generateMipmaps = k === liste.length - 1; R.copyTextureToTexture(s, tex, null, vide.set(0, 0, liste[k][1])); s.dispose(); bmp.close(); }
+    tex.generateMipmaps = !bc;
   }
   attributs(g, n, seg) { const u = {}; for (const [nom, T, k] of [['iPose', Float32Array, 4], ['iInfo', Float32Array, 4], ['iCoul', Uint32Array, 4], ...(seg ? [['iSegA', Uint32Array, 4], ['iSegB', Uint32Array, 4]] : [])]) { const a = new THREE.InstancedBufferAttribute(new T(n * k), k); a.setUsage(THREE.DynamicDrawUsage); if (T === Uint32Array) a.gpuType = THREE.IntType; g.setAttribute(nom, a); u[nom] = a; } g.userData.at = u; g.setAttribute('normal', new THREE.BufferAttribute(new Uint8Array(3), 3)); /* jamais lue : sans elle, three passe en facettes */ g.instanceCount = 0; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e5); }
   lot(mat) { const g = new THREE.InstancedBufferGeometry(); const mx = 5200 * 3; g.setAttribute('position', new THREE.BufferAttribute(new Uint8Array(mx), 1)); this.attributs(g, this.N.max, true); const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.receiveShadow = true; m.castShadow = false; this.groupe.add(m); return m; }
   place(plein, fin = false) { // emplacement haute définition : corps et tête en couleur ; reliefs et cheveux deux fois plus petits (sauf l'emplacement « plein », celui du joueur) ; un maillage
-    const t = this.N.taille, p = { av: -1, vu: 0, pret: false, plein, tn: fin ? t : t >> 1, col: tableau(t, 2, true), nor: tableau(fin ? t : t >> 1, 3, false), maille: entiers(new Uint32Array(LM * 20 * 4), 20) };
-    const u = { ...this.uPresCommun, uMaille: { value: p.maille }, uCouleur: { value: p.col }, uNormale: { value: p.nor } }; p.mat = this.ctx.mat.prepare(habille(new THREE.MeshStandardMaterial({ name: 'gens-pres', side: THREE.DoubleSide, roughness: 1, metalness: 0 }), u, true));
+    const t = this.N.taille, p = { av: -1, vu: 0, pret: false, plein, tn: fin ? t : t >> 1, col: this.tableau(t, 2, true), nor: this.tableau(fin ? t : t >> 1, 3, false), maille: entiers(new Uint32Array(LM * 20 * 4), 20) };
+    const u = { ...this.uPresCommun, uMaille: { value: p.maille }, uCouleur: { value: p.col }, uNormale: { value: p.nor } }; p.mat = this.ctx.mat.prepare(habille(new THREE.MeshStandardMaterial({ name: 'gens-pres', side: THREE.DoubleSide, roughness: 1, metalness: 0 }), u, true, this.serre.ok));
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Uint8Array(26000), 1)); this.attributs(g, 8, false); p.mesh = new THREE.Mesh(g, p.mat); p.mesh.frustumCulled = false; p.mesh.receiveShadow = true; p.mesh.visible = false; this.groupe.add(p.mesh); return p;
   }
   /** Demande le modèle fin d'un avatar ; renvoie une promesse tenue quand il est affichable. */
@@ -195,7 +198,7 @@ export class Figures {
     if (H[k] >= 0) { this.rang[H[k]] = -1; this.pretLoin[H[k]] = 0; } H[k] = av; this.rang[av] = k; this.vuLoin[k] = this.im; const id = this.info.avatars[av].id; this.enVol = (this.enVol || Promise.resolve()).then(() => this.couches(this.couleurs, [[id + '.corps', k * 2], [id + '.tete', k * 2 + 1]], this.N.loin, this.pq)).then(() => { if (this.habite[k] === av) this.pretLoin[av] = 1; }).catch(() => {}); return av;
   }
   /** Mémoire vidéo prise par les personnes, en Mo. */
-  memoire() { const t = (x) => x.image.width * x.image.height * (x.image.depth || 1) * (x.isDataArrayTexture ? 4 * 4 / 3 : 16) / 1048576; let n = t(this.couleurs) + t(this.commun) + t(this.communN) + t(this.tLoin) + t(this.tPoses); for (const p of this.places) n += t(p.col) + t(p.nor) + t(p.maille); return Math.round(n); }
+  memoire() { const t = (x) => x.image.width * x.image.height * (x.image.depth || 1) * (x.isCompressedArrayTexture ? 4 / 3 : x.isDataArrayTexture ? 4 * 4 / 3 : 16) / 1048576; let n = t(this.couleurs) + t(this.commun) + t(this.communN) + t(this.tLoin) + t(this.tPoses); for (const p of this.places) n += t(p.col) + t(p.nor) + t(p.maille); return Math.round(n); }
   cree(o) { if (!this.libres.length) return null; const av = this.loge(typeof o.avatar === 'string' ? this.info.avatars.findIndex((a) => a.id === o.avatar) : o.avatar); const f = new Figure(this, this.libres.pop(), av, o); this.poses[f.ligne * LP * 4 + 679] = this.poses[f.ligne * LP * 4 + 683] = 0; this.liste.push(f); return f; }
   retire(f) { const i = this.liste.indexOf(f); if (i < 0) return; this.liste[i] = this.liste[this.liste.length - 1]; this.liste.pop(); this.libres.push(f.ligne); }
   met(m, f, k, seg) { // inscrit une personne dans un lot
@@ -224,7 +227,7 @@ export class Figures {
     if (poses) this.tPoses.needsUpdate = true; const s = this.stats; s.pres = np; s.moyen = nm; s.loin = nl; s.poses = poses; s.ms += (performance.now() - t0 - s.ms) * 0.1;
   }
   /** De combien d'images en images la pose est refaite : chaque image de près, puis une sur deux, trois, cinq ; moins espacé quand le jeu tourne lentement. */
-  pas(f, dt) { if (f.neuf || f.force || f.joueur || f.pr || f.r2 < 169) return 1; const n = f.vu ? (f.r2 < this.N.fin * this.N.fin ? 2 : f.r2 < 3600 ? 3 : 5) : 5; return dt > 0.03 ? Math.max(1, Math.round(n * 0.55)) : n; }
+  pas(f, dt) { if (f.neuf || f.force || f.joueur || f.pr || f.r2 < Math.min(169, this.N.fin * this.N.fin)) return 1; const n = f.vu ? (f.r2 < this.N.fin * this.N.fin ? 2 : f.r2 < 3600 ? 3 : 5) : 5; return dt > 0.03 ? Math.max(1, Math.round(n * 0.55)) : n; }
   /** Calcule tout de suite la pose d'une personne (nb : 22 os de loin, 56 de près). */
   calcule(f, nb = 56) { const o = f.ligne * LP * 4; f.etat.pose(this.poses, o, nb > 22, f.ech); this.poses[o + 672] = f.sourire || 0; this.poses[o + 673] = f.sourcils || 0; this.poses[o + 674] = f.sq.haut; const T = f.plaies; if (T || f.aPlaies) { f.aPlaies = !!T; for (let k = 0; k < 2; k++) { const w = T?.[k], b = o + 676 + k * 4; if (!w) { this.poses[b + 3] = 0; continue; } const a = (performance.now() - w.t) / 1000, r = w.r * (0.35 + 0.65 * Math.min(1, a / 2.6)) * (w.part ? Math.max(0, 1 - Math.max(0, a - 25) / 35) : 1); this.poses[b] = w.x; this.poses[b + 1] = w.y; this.poses[b + 2] = w.z; this.poses[b + 3] = r; } } }
   /** allume ou éteint les taches de sang (recompile les matières des personnes) */
@@ -239,7 +242,7 @@ export class Figures {
     const e = f.etat; f.tCligne -= dt; if (f.tCligne < 0) f.tCligne = 1.6 + Math.random() * 4.2; const c = f.tCligne; e.cligne = c < 0.16 ? f.inf.paupiere * Math.sin(Math.PI * c / 0.16) : f.inf.paupiere * 0.10; f.tOeil = (f.tOeil ?? 0) - dt; if (f.tOeil < 0) { f.tOeil = 0.7 + Math.random() * 2.2; f.ox = (Math.random() - 0.5) * 0.30; f.oy = (Math.random() - 0.4) * 0.12; } const k = Math.min(1, dt * 22); e.oeilX += ((f.ox || 0) + (e.regardX || 0) - e.oeilX) * k; e.oeilY += ((f.oy || 0) + (e.regardY || 0) - e.oeilY) * k;
     // expression : légère et changeante au repos, plus marquée quand on parle, rit ou proteste
     f.tMine = (f.tMine ?? 0) - dt; if (f.tMine < 0) { const n = e.nom || '', col = n === 'proteste' || n === 'fache', gai = n === 'rit' || n === 'applaudit' || n === 'salue'; f.tMine = 0.8 + Math.random() * 2.6; f.ms = col ? -0.35 : gai ? 0.85 : f.parle ? Math.random() * 0.7 : Math.random() < 0.35 ? 0.15 + Math.random() * 0.35 : Math.random() * 0.12 - 0.04; f.mb = col ? -0.5 : f.parle ? Math.random() * 0.4 - 0.1 : Math.random() < 0.2 ? 0.22 : Math.random() * 0.12 - 0.12; } const km = Math.min(1, dt * 5); f.sourire = (f.sourire || 0) + ((f.ms || 0) - (f.sourire || 0)) * km; f.sourcils = (f.sourcils || 0) + ((f.mb || 0) - (f.sourcils || 0)) * km;
-    f.tp = (f.tp || 0) + dt; const b = f.parle ? Math.max(0, Math.sin(f.tp * 17) * 0.5 + Math.sin(f.tp * 11.3) * 0.5) * 0.13 : 0; e.bouche += (b - e.bouche) * Math.min(1, dt * 18);
+    f.tp = (f.tp || 0) + dt; const L = f.levres, b = L ? L[0] * 0.15 : f.parle ? Math.max(0, Math.sin(f.tp * 17) * 0.5 + Math.sin(f.tp * 11.3) * 0.5) * 0.13 : 0; e.bouche += (b - e.bouche) * Math.min(1, dt * (L ? 36 : 18)); if (L) f.sourire += ((f.ms || 0) * 0.5 - L[1] * 0.38 - f.sourire) * Math.min(1, dt * 16); /* voix enregistrée : bouche arrondie (o, ou) ou étirée (i, é) */
   }
-  dispose() { this.ctx.scene.remove(this.groupe); for (const t of [this.tPoses, this.tLoin, this.couleurs, this.commun, this.communN]) t?.dispose(); for (const p of this.places || []) { p.col.dispose(); p.nor.dispose(); p.maille.dispose(); p.mat.dispose(); p.mesh.geometry.dispose(); } }
+  dispose() { this.ctx.scene.remove(this.groupe); for (const t of [this.tPoses, this.tLoin, this.couleurs, this.commun, this.communN]) t?.dispose(); for (const p of this.places || []) { p.col.dispose(); p.nor.dispose(); p.maille.dispose(); p.mat.dispose(); p.mesh.geometry.dispose(); } this.serre.dispose(); }
 }

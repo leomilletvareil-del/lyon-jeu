@@ -51,7 +51,7 @@ export class Armes {
     const c = r.getRenderTarget(); let p = null; r.setRenderTarget(R.post?.cibleScene || null); try { p = r.compileAsync(this.echantillon, R.camera, this.ctx.scene); } finally { r.setRenderTarget(c); } await p;
   }
   /** texture d'une arme envoyée à la carte graphique hors du dessin */
-  envoie(d) { try { if (d?.masque && !d.envoye) { d.envoye = true; this.R.renderer.initTexture?.(d.masque); } } catch { /* sans image */ } }
+  envoie(d) { if (d) d.vu = this.t; try { if (d?.masque && !d.envoye) { d.envoye = true; this.R.renderer.initTexture?.(d.masque); } } catch { /* sans image */ } }
 
   /** comptoirs d'armurerie : dans les lieux de l'équipe INTÉRIEURS, sinon devant la porte. Première partie : une batte et un petit pistolet, rangés */
   comptoirs() {
@@ -90,7 +90,7 @@ export class Armes {
   enVoiture() { const c = this.courante; this.avantVoiture = null; if (!this.auVolant(c)) { const l = this.sac.liste().filter((k) => k !== 'poing' && this.auVolant(k)), k = l.includes(this.precedente) ? this.precedente : l.find((k) => ARMES[k].genre === 'pm') || l[0]; this.avantVoiture = c; this.prend(k || 'poing', true); } this.range(); }
   horsVoiture() { const c = this.avantVoiture; this.avantVoiture = null; if (c && this.sac.a(c) && this.sac.utile(c)) this.prend(c, true); }
   /** les modèles des armes que l'on possède arrivent d'avance, un par un : aucune attente en ouvrant la roue */
-  precharge() { if (!this.arsenal || (this.nPre = (this.nPre || 0) + 1) % 40) return; for (const c of this.sac.liste()) if (c !== 'poing' && this.arsenal.existe(c) && !this.arsenal.cache.has(c) && !(this.rates?.get(c) > 2)) { this.arsenal.charge(c).then((d) => this.envoie(d)).catch((e) => { (this.rates ||= new Map()).set(c, (this.rates.get(c) || 0) + 1); console.warn('[armes]', c, e.message); }); return; } }
+  precharge() { if (!this.arsenal || (this.nPre = (this.nPre || 0) + 1) % 40) return; if (this.nPre % 320 === 0) this.arsenal.menage(); for (const c of this.sac.liste()) if (c !== 'poing' && this.arsenal.existe(c) && !this.arsenal.cache.has(c) && !(this.rates?.get(c) > 2)) { this.arsenal.charge(c).then((d) => { if (this.arsenal.prets.filter((q) => q.envoye).length < 3) this.envoie(d); }).catch((e) => { (this.rates ||= new Map()).set(c, (this.rates.get(c) || 0) + 1); console.warn('[armes]', c, e.message); }); return; } }
   async montreArme(cle, f) {
     if (!this.arsenal) return; if (this.vue) { this.arsenal.libere(this.vue); this.vue = null; } this.vueCle = cle; if (cle === 'poing' || !this.arsenal.existe(cle)) return; const o = { accessoires: Object.values(f?.acc || {}), teinte: f?.teinte, usure: f?.usure ?? 0.45, reste: this.etat.chargeur }; const m = await this.arsenal.montre(cle, o).catch((e) => { console.warn('[armes]', cle, e.message); return null; }); if (!m) return; if (this.vueCle !== cle) { this.arsenal.libere(m); return; } this.envoie(m.d); this.vue = m; m.groupe.matrixAutoUpdate = false; m.groupe.visible = false; this.ctx.scene.add(m.groupe); if (cle === 'bouteille' && m.pieces.tesson) m.pieces.tesson.o.visible = !!f?.cassee; if (m.pieces.fond && cle === 'bouteille') m.pieces.fond.o.visible = !f?.cassee;
   }
