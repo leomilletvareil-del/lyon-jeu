@@ -1,0 +1,38 @@
+(7, 7) 24 façades à commerces, 85 panoramas utiles, 85 à recaler
+85 / 85 40 s
+85 panoramas, 55 du relevé de la Métropole ; 77 recalés à moins de 11 cm ; 8 douteux ; {} 40 s
+  poses 40 s
+  liaisons : 324 paires, 8004 points ; 0 panoramas repris d’après leurs voisins 5 s
+  liaisons : 328 paires, 8272 points ; 4 panoramas repris d’après leurs voisins 10 s
+  glissement le long de la rue, séquence 0 : [-1.75, -0.5] gain -0.157 ; 8 votes du relevé, écart 0.25 m
+  glissement le long de la rue, séquence 1 : [-2.0, -2.0, -2.0, 1.25, 1.25, 1.25, 1.5, 1.5] gain 0.099 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 5 : [0.0, 0.0, 0.0, 0.25, 0.0, 0.25] gain 0.086 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 6 : [2.5, 2.5, 2.75, 2.75, -3.0, -3.25, 0.75, 1.0, 0.75] gain 0.194 ; 3 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 7 : [-0.25, -0.25, -0.25, -0.25, 0.25] gain 0.24 ; 0 votes du relevé, écart 0.0 m
+   14 s
+  liaisons : 361 paires, 8808 points ; 4 panoramas repris d’après leurs voisins 19 s
+  accord entre prises 0.118 m ; vraies fenêtres 0.046 m, tenues à part 0.051 m ( 197 ) ; relevé de la Métropole déplacé de [0.52, 0.69] m 24 s
+  hauteurs d’appareil {408: 1.58, 1289: 2.19, 1726: 2.16, 2134: 1.95, 2295: 2.17, 3050: 2.09, 3111: 2.19, 3275: 2.32}
+  accord 63 s
+24 / 24 façades, 11 photographiées 82 s
+  enseignes :  0 façades décalées de 0 m, refaites
+  photos (7, 7) {'échecs': 0, 'intrus effacés': 19, 'façades mal calées': 0, 'façades recalées': 4, 'boutiques': 14, 'refusées : autre enseigne': 4, 'refusées : photo ancienne sans enseigne lue': 4, 'façades': 11, 'noms lus': 6, 'mesurées': 13, 'refusées : floue': 0, 'livrées': 5} 1 pages, 0.05 Mo 20 s
+(7, 7) 11 façades photographiées, 0.6 Mo, 166 s ; photos gardées 39M
+(8, 8) 31 façades à commerces, 76 panoramas utiles, 76 à recaler
+76 / 76 43 s
+76 panoramas, 0 du relevé de la Métropole ; 44 recalés à moins de 11 cm ; 28 douteux ; {'pas assez de murs connus autour': 4} 43 s
+  poses 43 s
+  liaisons : 54 paires, 1006 points ; 0 panoramas repris d’après leurs voisins 4 s
+  liaisons : 40 paires, 724 points ; 38 panoramas repris d’après leurs voisins 7 s
+  glissement le long de la rue, séquence 0 : [0.25, 0.0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.25, -0.25, -0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25] gain 0.038 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 1 : [-1.0, -0.25, -0.75, -0.25, -0.25, 0.25, 0.0, 0.25, 0.75, 1.5, 2.0, 2.0, 2.0] gain 0.119 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 2 : [-3.0, -3.0, -2.25, -1.0, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0, -0.5, 0.25] gain 0.215 ; 0 votes du relevé, écart 0.0 m
+   10 s
+  liaisons : 70 paires, 1399 points ; 38 panoramas repris d’après leurs voisins 14 s
+  accord entre prises 0.068 m ; vraies fenêtres 0.047 m, tenues à part 0.061 m ( 208 ) ; relevé de la Métropole déplacé de [0.0, 0.0] m 17 s
+  hauteurs d’appareil {1289: 3.06, 2869: 2.02, 3111: 1.96}
+  accord 60 s
+31 / 31 façades, 9 photographiées 40 s
+  enseignes :  0 façades décalées de 0 m, refaites
+  photos (8, 8) {'échecs': 0, 'intrus effacés': 23, 'façades mal calées': 1, 'façades recalées': 2, 'boutiques': 15, 'refusées : autre enseigne': 0, 'refusées : photo ancienne sans enseigne lue': 5, 'refusées : floue': 0, 'mesurées': 14, 'livrées': 8, 'façades': 9, 'noms lus': 11, 'refusées : enseigne coupée': 1} 1 pages, 0.09 Mo 10 s
+(8, 8) 9 façades photographiées, 0.6 Mo, 111 s ; photos gardées 68M
