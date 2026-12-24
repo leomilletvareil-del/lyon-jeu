@@ -1,0 +1,132 @@
+@ h25 « Les veuves » — Mardi 1er décembre, 5 h 30, puis 7 h 30, purée de pois. Chez Mado, quai Romain-Rolland, rue Burdeau. Mado conduit, Hélène tire.
+# Deux femmes de plus de soixante ans qui préparent une évasion comme on prépare un repas. Elles ne plaisantent jamais.
+
+== cafe | Chez Mado, volets fermés. Deux cafés. Au milieu de la salle, trois cents kilos d'oignons pelés. Elles ont épluché toute la nuit.
+1 helene (elle s'essuie les yeux, très droite) : Je ne pleure pas. Ce sont les oignons.
+2 mado : Moi aussi, c'est les oignons. Depuis vingt-huit jours.
+3 helene (elle repose sa tasse) : Vous savez conduire, madame ?
+4 mado : J'ai eu mon permis en 83. Et vous, tirer ?
+5 helene : Mon père chassait la bécasse.
+6 mado : Et alors ?
+7 helene : Nous en mangions beaucoup.
+8 mado : Ils le transfèrent à sept heures et demie. De la place Ampère au palais.
+9 helene : De qui le tenez-vous ?
+10 mado : De quelqu'un qui a téléphoné à quatre heures, qui a dit ça, et qui a raccroché.
+11 helene (un temps) : Avec une très belle diction ?
+12 mado : Ouais.
+13 helene : Elle ne m'a pas appelée, moi.
+14 mado : Elle a demandé si vous aviez dormi.
+
+== route [route] | Gisèle, chargée jusqu'au toit, descend dans le brouillard. Deux femmes devant, trois cents kilos derrière.
+15 helene : Votre fils conduit cela tous les jours ?
+16 mado : Il dit qu'elle s'appelle Gisèle.
+17 helene (au tableau de bord) : Enchantée.
+18 mado (après un silence) : Le jeudi, y mangeait quoi, chez vous ?
+19 helene : Du poisson. Il disait que cela le reposait.
+20 mado : Il déteste le poisson.
+21 helene : …Trente-quatre ans de quenelles de brochet.
+22 mado : Chez moi, le lundi, y finissait pas son gratin. « J'ai mangé à midi. »
+23 helene : Le dimanche, je faisais un gratin.
+24 mado (elle met son clignotant) : Y disait qu'il était bon ?
+25 helene : Il disait en avoir mangé un meilleur, une fois. À Roanne.
+26 mado (contente, le cache) : …À Roanne.
+
+== vitesse [variantes] | Mado a dépassé cinquante.
+27 helene : Cinquante-trois, madame.
+28 helene : Je me permets. C'est limité à cinquante.
+29 mado : Oui, oui. J'y vois.
+30 helene : Nous transportons des oignons, pas un blessé.
+
+== place | Quai Romain-Rolland, devant les vingt-quatre colonnes. On en voit six. Le reste est dans le brouillard.
+31 mado (elle coupe le moteur) : Bon. Vous, la passerelle. Moi, les oignons.
+32 helene (elle prend un étui à violon sous la banquette) : Quatre pneus. J'ai pris six cartouches.
+33 mado : Pourquoi six ?
+34 helene : J'ai soixante-quatre ans.
+35 mado : Touchez personne.
+36 helene (offensée) : Madame.
+
+== oignons | Elle ouvre les deux battants. Trois cents kilos d'oignons roulent sur le quai, doucement, avec un bruit de billes.
+37 mado (elle les regarde partir) : Allez. Faites pleurer le monde.
+
+== seule | La passerelle, le brouillard, l'eau dessous. Hélène a étalé son mouchoir pour y poser le genou.
+38 helene (la joue contre la crosse, tout bas) : Papa, excusez-moi. Ce sont des pneumatiques.
+
+== convoi [fond] | Le convoi s'est arrêté devant les oignons. Tout le monde est descendu. Tout le monde pleure.
+39 agent : C'est quoi, ça ? C'est QUOI, ça ?
+40 agente (en larmes) : Des oignons.
+41 mouton (un mouchoir) : Y sont épluchés.
+42 agent : Et alors ?
+43 mouton : Trois cents kilos. À la main. C'est quelqu'un de bien.
+44 agente : Je vois rien ! Je vois plus rien !
+
+== pneus | Un sifflement, une voiture qui s'agenouille.
+45 helene : Et d'un.
+46 helene : Celui-ci était lisse. C'est un service.
+47 mado~Mado, au téléphone (très calme) : L'autre aussi, pendant que vous y êtes.
+48 helene : Je ne vous ai pas attendue, madame.
+
+== manque [variantes] | La balle est partie dans la Saône.
+49 helene : C'est le brouillard.
+50 helene : Celle-là était pour me chauffer.
+51 helene : Respire, Hélène.
+
+== echec_agent [variantes] | Un agent est tombé.
+52 helene : Ah non. C'est extrêmement regrettable.
+53 helene (elle baisse le fusil) : Papa ne me l'eût jamais pardonné.
+
+== echec_cartouches | L'étui est vide.
+54 helene : Je n'en ai plus. Je suis confuse.
+
+== fourgon | L'arrière du fourgon. Elle a une clé, un torchon sur le bras. Personne ne la voit : ils pleurent tous.
+55 mado (elle ouvre) : Descends de là.
+56 zef (les mains devant lui) : …Maman ?
+57 mado : Attention à la marche.
+
+== derriere | Dans Gisèle. Zef est à l'arrière, assis par terre, entre un cageot et son enfance.
+58 zef : Qui c'est qui a tiré ?
+59 helene (elle referme l'étui à violon) : Bonjour, Joseph.
+60 zef : …Bonjour, madame.
+61 mado : Attache-toi.
+62 zef : Y a pas de ceinture, derrière.
+63 mado : Alors tiens-toi.
+
+== fuite [route] | Quarante-neuf à l'heure. Des sirènes passent dans l'autre sens, très vite.
+64 zef : Maman, y sont derrière nous !
+65 mado : Eh ben, qu'y doublent.
+66 helene : Vous avez oublié votre clignotant, madame.
+67 mado : Y a personne.
+68 helene : Justement.
+69 zef : On peut pas… je sais pas… accélérer ?
+70 mado : Y cherchent des gens qui se sauvent. On a l'air de se sauver ?
+71 helene : Nous avons l'air de rentrer du marché.
+72 zef (après un silence) : Maman. C'était une veillée.
+73 mado : J'y sais. Y avait ma marmite.
+74 zef : …
+75 helene (très doucement) : Regardez la route, madame.
+
+== cinquante [variantes] | Plus de cinquante. Une voiture de police ralentit à leur hauteur.
+76 helene : Madame. Le compteur.
+77 mado : Oui ben y descend.
+78 zef : Cinquante-quatre, maman.
+79 helene : On ne court pas, quand on n'a rien fait.
+
+== accroc [variantes] | Un choc. Un rétroviseur s'en va.
+80 mado : Y était déjà comme ça !
+81 helene : Laissez un mot, madame.
+
+== echec_vitesse [variantes] | On les a reconnues.
+82 mado : Voilà. On a couru. On a eu l'air.
+83 helene : Nous eussions dû prendre le funiculaire.
+
+== cuisine | La cuisine de Mado, après la cave et le passage. Une assiette de soupe, une serviette pliée. Elles le regardent manger.
+84 zef : …Vous m'engueulez pas ?
+85 mado (elle épluche) : Mange.
+86 zef : Maman.
+87 mado : Mange, ça refroidit.
+88 helene (elle pose la fourchette à sa bonne place) : Votre sœur a téléphoné. À quatre heures.
+89 zef : Elle est où ?
+90 helene : Elle n'a pas laissé d'adresse.
+91 mado (elle épluche un oignon ; on n'en a plus besoin) : Elle a dit que t'aurais faim.
+
+== bilan | Procès-verbal, B. Mermet.
+92 basile : Trois cents kilos d'oignons, quatre pneus, un évadé. Le secrétaire a pleuré. C'était les oignons.

@@ -22,6 +22,9 @@ attribute vec4 iPose; attribute vec4 iInfo; attribute uvec4 iCoul;
 attribute uvec4 iSegA; attribute uvec4 iSegB;
 #endif
 varying vec2 vUvG; flat varying int vPage; flat varying int vCouche; flat varying vec3 vTeinte; varying float vPeau; flat varying float vOeil; flat varying int vMotif;
+#ifdef PLAIES
+varying vec4 vRep;
+#endif
 vec3 gPos, gNor; bool gVide;
 vec3 octG(vec2 e){ e = e * 2.0 - 1.0; vec3 v = vec3(e, 1.0 - abs(e.x) - abs(e.y)); if (v.z < 0.0) v.xy = (1.0 - abs(v.yx)) * vec2(v.x >= 0.0 ? 1.0 : -1.0, v.y >= 0.0 ? 1.0 : -1.0); return normalize(v); }
 vec3 coulG(uint c){ return pow(vec3(uvec3(c & 255u, (c >> 8u) & 255u, (c >> 16u) & 255u)) / 255.0, vec3(2.2)); }
@@ -51,6 +54,9 @@ void sommetG(){
   if ((fl & 7u) == 1u) p += mimG(b.z) * vis.x + mimG(b.w) * vis.y;
 #endif
   if (sg == 3u) { float h = vis.z * 1.10; if (p.y < h) p.y = h - (h - p.y) * 0.5 * pow(6.0, float(xt >> 3u) / 31.0); } vMotif = int(xt & 7u); // longueur du manteau
+#ifdef PLAIES
+  vRep = vec4(p, float(ligne));
+#endif
   p = vec4(p, 1.0) * m; n = vec4(n, 0.0) * m; float cs = cos(iPose.w), sn = sin(iPose.w);
   gPos = vec3(p.x * cs + p.z * sn, p.y, p.z * cs - p.x * sn) + iPose.xyz; gNor = normalize(vec3(n.x * cs + n.z * sn, n.y, n.z * cs - n.x * sn));
   vUvG = vec2(float(a.z & 65535u), float(a.z >> 16u)) / 65535.0 * 2.0 - 0.25; int pg = int(fl & 7u); vPage = pg; uint zo = (fl >> 7u) & 3u; vPeau = float((fl >> 9u) & 1u); vOeil = float((fl >> 10u) & 1u);
@@ -64,6 +70,9 @@ uniform highp sampler2DArray uNormale; uniform highp sampler2DArray uCommun; uni
 #endif
 varying vec2 vUvG; flat varying int vPage; flat varying int vCouche; flat varying vec3 vTeinte; varying float vPeau; flat varying float vOeil; flat varying int vMotif;
 float gRug, gPeau;
+#ifdef PLAIES
+uniform highp sampler2D uPoses; varying vec4 vRep;
+#endif
 vec3 releveG(vec3 n, vec3 pos, vec2 uv, vec2 d, float dir){ // normale de détail sans tangentes
   vec3 q0 = dFdx(pos), q1 = dFdy(pos); vec2 s0 = dFdx(uv), s1 = dFdy(uv); vec3 a = cross(q1, n), b = cross(n, q0); vec3 T = a * s0.x + b * s1.x, B = a * s0.y + b * s1.y;
   float l = max(dot(T, T), dot(B, B)); float e = l == 0.0 ? 0.0 : dir / sqrt(l); return normalize(T * d.x * e + B * d.y * e + n * sqrt(max(0.05, 1.0 - dot(d, d)))); }
@@ -92,11 +101,19 @@ const CARTE = /* glsl */`
   cG = texture(uCouleur, vec3(vUvG, float(vCouche))); if ((vPage == 1 || vPage == 2) && cG.a < 0.40) discard; gRug = vPage == 2 ? 0.74 : vPage == 5 ? 0.5 : mix(0.86, 0.55, vPeau);
 #endif
   gPeau = vPeau * step(0.5, float(3 - vPage)); float mG = (vPage == 0 || vPage > 2) ? saturate(cG.a * 1.3333 - 0.3333) : 0.0; vec3 tG = vTeinte; if (vMotif > 0 && mG > 0.5 && vPage >= 3) tG *= motifG(); cG.rgb = mix(cG.rgb, min(vec3(1.0), tG * cG.rgb * 4.67), mG);
-  gRug = mix(max(gRug, 0.50 * gPeau), 0.08, step(0.5, vOeil)); diffuseColor.rgb *= cG.rgb;`;
+  gRug = mix(max(gRug, 0.50 * gPeau), 0.08, step(0.5, vOeil));
+#ifdef PLAIES
+  for (int k = 0; k < 2; k++) { vec4 w = texelFetch(uPoses, ivec2(169 + k, int(vRep.w + 0.5)), 0); if (w.w > 0.0) { // sang bu par le tissu : bord déchiqueté, coulure vers le bas, plus luisant
+    vec3 d = vRep.xyz - w.xyz; d.y *= d.y < 0.0 ? 0.45 : 1.0; vec3 q = vRep.xyz * 58.0; float b = sin(q.x + 1.7 * sin(q.y * 1.3)) * sin(q.y * 1.1 + 2.1 * sin(q.z)) + 0.5 * sin(q.z * 2.3 + 1.3 * sin(q.x * 1.9)) * sin(q.y * 2.9), r = length(d) / w.w + b * 0.24, t = 1.0 - smoothstep(0.74, 1.0, r);
+    cG.rgb = mix(cG.rgb, vec3(0.058, 0.004, 0.003) * (0.7 + 0.6 * smoothstep(0.2, 0.9, r)), t * 0.94); gRug = mix(gRug, 0.30, t * 0.85); } }
+#endif
+  diffuseColor.rgb *= cG.rgb;`;
 
+/** taches de sang sur les vêtements : éteintes tant que la vraie page ne les a pas validées ; F.taches(true) les allume */
+export const PLAIES = { oui: false };
 function habille(mat, u, pres) { // branche la lecture des sommets sur un matériau standard ou de profondeur
   mat.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, u); const def = pres ? '#define PRES\n' : '';
+    Object.assign(s.uniforms, u); const def = (pres ? '#define PRES\n' : '') + (mat.isMeshStandardMaterial && PLAIES.oui ? '#define PLAIES\n' : '');
     s.vertexShader = def + s.vertexShader.replace('#include <common>', '#include <common>\n' + COMMUN);
     if (mat.isMeshStandardMaterial) {
       s.vertexShader = s.vertexShader.replace('#include <beginnormal_vertex>', 'sommetG(); vec3 objectNormal = gNor;').replace('#include <begin_vertex>', 'vec3 transformed = gPos;').replace('#include <project_vertex>', '#include <project_vertex>\n if (gVide) gl_Position = vec4(0.0, 0.0, -2.0, 1.0);');
@@ -104,7 +121,7 @@ function habille(mat, u, pres) { // branche la lecture des sommets sur un matér
         .replace('#include <normal_fragment_maps>', `#ifdef DOUBLE_SIDED\n if (vPage == 2) { normal *= faceDirection; nonPerturbedNormal = normal; }\n #endif\n #ifdef PRES\n if (vPage != 2 && vOeil < 0.5) normal = releveG(normal, -vViewPosition, vUvG, nG.xy * 2.0 - 1.0, faceDirection);\n #endif\n#include <normal_fragment_maps>`);
     } else s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', 'sommetG(); gPos -= gNor * iInfo.w; vec3 transformed = gPos;').replace('#include <project_vertex>', '#include <project_vertex>\n if (gVide) gl_Position = vec4(0.0, 0.0, -2.0, 1.0);');
   };
-  const cle = (mat.isMeshStandardMaterial ? 'gens' : 'gens-ombre') + (pres ? '-pres' : '-loin'); mat.customProgramCacheKey = () => cle; return mat;
+  const cle = (mat.isMeshStandardMaterial ? 'gens' : 'gens-ombre') + (pres ? '-pres' : '-loin'); mat.customProgramCacheKey = () => cle + (PLAIES.oui ? '-p' : ''); return mat;
 }
 const tableau = (t, n, srgb) => { const x = new THREE.DataArrayTexture(null, t, t, n); x.format = THREE.RGBAFormat; x.type = THREE.UnsignedByteType; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.minFilter = THREE.LinearMipmapLinearFilter; x.magFilter = THREE.LinearFilter; x.wrapS = THREE.RepeatWrapping; x.wrapT = THREE.ClampToEdgeWrapping; x.generateMipmaps = true; x.anisotropy = 4; x.source.dataReady = false; x.needsUpdate = true; return x; };
 const entiers = (d, h) => { const x = new THREE.DataTexture(d, LM, h, THREE.RGBAIntegerFormat, THREE.UnsignedIntType); x.internalFormat = 'RGBA32UI'; x.minFilter = x.magFilter = THREE.NearestFilter; x.needsUpdate = true; return x; };
@@ -175,7 +192,7 @@ export class Figures {
   }
   /** Mémoire vidéo prise par les personnes, en Mo. */
   memoire() { const t = (x) => x.image.width * x.image.height * (x.image.depth || 1) * (x.isDataArrayTexture ? 4 * 4 / 3 : 16) / 1048576; let n = t(this.couleurs) + t(this.commun) + t(this.communN) + t(this.tLoin) + t(this.tPoses); for (const p of this.places) n += t(p.col) + t(p.nor) + t(p.maille); return Math.round(n); }
-  cree(o) { if (!this.libres.length) return null; const av = this.loge(typeof o.avatar === 'string' ? this.info.avatars.findIndex((a) => a.id === o.avatar) : o.avatar); const f = new Figure(this, this.libres.pop(), av, o); this.liste.push(f); return f; }
+  cree(o) { if (!this.libres.length) return null; const av = this.loge(typeof o.avatar === 'string' ? this.info.avatars.findIndex((a) => a.id === o.avatar) : o.avatar); const f = new Figure(this, this.libres.pop(), av, o); this.poses[f.ligne * LP * 4 + 679] = this.poses[f.ligne * LP * 4 + 683] = 0; this.liste.push(f); return f; }
   retire(f) { const i = this.liste.indexOf(f); if (i < 0) return; this.liste[i] = this.liste[this.liste.length - 1]; this.liste.pop(); this.libres.push(f.ligne); }
   met(m, f, k, seg) { // inscrit une personne dans un lot
     const a = m.geometry.userData.at, i = k * 4, P = a.iPose.array, I = a.iInfo.array; P[i] = f.x; P[i + 1] = f.y; P[i + 2] = f.z; P[i + 3] = f.cap; I[i] = f.ligne; I[i + 1] = this.nCommun; I[i + 2] = this.rang[f.av] * 2; I[i + 3] = seg ? (seg === 1 ? 0.013 : 0.022) : f.sansTete ? f.seg | 32768 : f.seg; a.iCoul.array.set(f.coul, i);
@@ -186,8 +203,9 @@ export class Figures {
   maj(dt, camera) {
     const t0 = performance.now(), { N, liste } = this; this.im++; const e = camera.matrixWorld.elements, cx = e[12], cy = e[13], cz = e[14]; camera.updateMatrixWorld(); this.fr.setFromProjectionMatrix(this.m4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     const zoom = Math.max(1, 1 / Math.tan((camera.fov || 55) * Math.PI / 360) / 1.92), z2 = 1 / (zoom * zoom); let np = 0, nm = 0, nl = 0, tm = 0, tl = 0, o1 = 0, o2 = 0, t1 = 0, t2 = 0, poses = 0; const cand = this._c || (this._c = []); cand.length = 0; for (const p of this.places) p.n = 0;
+    const K = this.ctx.jeu?.M?.facades?.cache;
     if (this.im % 30 === 0) { for (const p of this.places) p.garde = false; for (const f of liste) { this.vuLoin[this.rang[f.av]] = this.im; if (f.force) { const p = this.etatAv[f.av].place; if (p) p.garde = true; } } }
-    for (const f of liste) { const dx = f.x - cx, dy = f.y + 1 - cy, dz = f.z - cz; f.r2 = dx * dx + dy * dy + dz * dz; f.d2 = f.force ? 0 : f.r2 * z2; this.sph.center.set(f.x, f.y + 0.95, f.z); this.sph.radius = 1.35; f.vu = f.visible && this.pretLoin[f.av] > 0 && (f.joueur || dx * dx + dz * dz > 0.36 || Math.abs(dy) > 1.6) && this.fr.intersectsSphere(this.sph); f.pr = false; if (f.vu && f.d2 < N.dPres * N.dPres * (f.niv === 0 ? 1.25 : 1)) cand.push(f); }
+    for (const f of liste) { const dx = f.x - cx, dy = f.y + 1 - cy, dz = f.z - cz; f.r2 = dx * dx + dy * dy + dz * dz; f.d2 = f.force ? 0 : f.r2 * z2; this.sph.center.set(f.x, f.y + 0.95, f.z); this.sph.radius = 1.35; f.vu = f.visible && this.pretLoin[f.av] > 0 && (f.joueur || dx * dx + dz * dz > 0.36 || Math.abs(dy) > 1.6) && this.fr.intersectsSphere(this.sph); if (K && f.vu && f.r2 > 144 && K(f.x - 1.1, f.z - 1.1, f.x + 1.1, f.z + 1.1, f.y + 2.3)) f.vu = false; /* derrière les murs de la rue */ f.pr = false; if (f.vu && f.d2 < N.dPres * N.dPres * (f.niv === 0 ? 1.25 : 1)) cand.push(f); }
     cand.sort((a, b) => a.d2 - b.d2); for (let i = 0; i < cand.length && np < N.pres + 1; i++) { const f = cand[i], s = this.etatAv[f.av]; this.demande(f.av, f.force); if (s.place?.pret && s.place.n < 8) { f.pr = true; f.niv = 0; np++; s.place.vu = this.im; this.met(s.place.mesh, f, s.place.n++, 0); } }
     for (const p of this.places) { if (p.pret) this.finit(p.mesh, p.n); p.mesh.visible = p.pret && p.n > 0; }
     for (const f of liste) {
@@ -201,7 +219,15 @@ export class Figures {
     if (poses) this.tPoses.needsUpdate = true; const s = this.stats; s.pres = np; s.moyen = nm; s.loin = nl; s.poses = poses; s.ms += (performance.now() - t0 - s.ms) * 0.1;
   }
   /** Calcule tout de suite la pose d'une personne (nb : 22 os de loin, 56 de près). */
-  calcule(f, nb = 56) { const o = f.ligne * LP * 4; f.etat.pose(this.poses, o, nb > 22, f.ech); this.poses[o + 672] = f.sourire || 0; this.poses[o + 673] = f.sourcils || 0; this.poses[o + 674] = f.sq.haut; }
+  calcule(f, nb = 56) { const o = f.ligne * LP * 4; f.etat.pose(this.poses, o, nb > 22, f.ech); this.poses[o + 672] = f.sourire || 0; this.poses[o + 673] = f.sourcils || 0; this.poses[o + 674] = f.sq.haut; const T = f.plaies; if (T || f.aPlaies) { f.aPlaies = !!T; for (let k = 0; k < 2; k++) { const w = T?.[k], b = o + 676 + k * 4; if (!w) { this.poses[b + 3] = 0; continue; } const a = (performance.now() - w.t) / 1000, r = w.r * (0.35 + 0.65 * Math.min(1, a / 2.6)) * (w.part ? Math.max(0, 1 - Math.max(0, a - 25) / 35) : 1); this.poses[b] = w.x; this.poses[b + 1] = w.y; this.poses[b + 2] = w.z; this.poses[b + 3] = r; } } }
+  /** allume ou éteint les taches de sang (recompile les matières des personnes) */
+  taches(oui = true) { PLAIES.oui = oui; for (const m of [this.matLoin, ...this.places.map((p) => p.mat)]) m.needsUpdate = true; }
+  /** Une balle ou une lame a touché l'os b au point (x, y, z) du monde : la tache suit le vêtement (point ramené à la pose de repos). r en mètres ; part : s'efface avec le temps (joueur). */
+  tache(f, b, x, y, z, r = 0.055, part = false) {
+    if (f.seg & 8 || f.inf.couvert) r += 0.022; // le manteau est à deux ou trois centimètres du corps
+    const P = this.poses, o = f.ligne * LP * 4 + b * 12, s = Math.sin(f.cap), c = Math.cos(f.cap), dx = x - f.x, dz = z - f.z, X = dx * c - dz * s - P[o + 3], Y = y - f.y - P[o + 7], Z = dx * s + dz * c - P[o + 11], e2 = P[o] * P[o] + P[o + 1] * P[o + 1] + P[o + 2] * P[o + 2]; if (!(e2 > 0.2)) return;
+    const w = { x: (P[o] * X + P[o + 4] * Y + P[o + 8] * Z) / e2, y: (P[o + 1] * X + P[o + 5] * Y + P[o + 9] * Z) / e2, z: (P[o + 2] * X + P[o + 6] * Y + P[o + 10] * Z) / e2, r, t: performance.now(), part }; const T = f.plaies || (f.plaies = []); if (T.length > 1) T.shift(); T.push(w); f.figee = 0;
+  }
   visage(f, dt) { // clignement, regard vivant, bouche quand on parle
     const e = f.etat; f.tCligne -= dt; if (f.tCligne < 0) f.tCligne = 1.6 + Math.random() * 4.2; const c = f.tCligne; e.cligne = c < 0.16 ? f.inf.paupiere * Math.sin(Math.PI * c / 0.16) : f.inf.paupiere * 0.10; f.tOeil = (f.tOeil ?? 0) - dt; if (f.tOeil < 0) { f.tOeil = 0.7 + Math.random() * 2.2; f.ox = (Math.random() - 0.5) * 0.30; f.oy = (Math.random() - 0.4) * 0.12; } const k = Math.min(1, dt * 22); e.oeilX += ((f.ox || 0) + (e.regardX || 0) - e.oeilX) * k; e.oeilY += ((f.oy || 0) + (e.regardY || 0) - e.oeilY) * k;
     // expression : légère et changeante au repos, plus marquée quand on parle, rit ou proteste

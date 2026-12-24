@@ -8,15 +8,15 @@ const NT = 128, DT = 32, NB = 16, DB = 8, CB = 2048, PORTEE = { haute: 2400, moy
 export async function creerLoin(ctx, racine, ordre = (m, ici) => Promise.resolve(ici())) {
   const base = (ctx.base || '') + 'ville/sol/', flux = ctx.flux || null, a = (A, B) => (ctx.index ? ctx.index.a('sol/loin', A, B) : false), G = new THREE.Group(); G.name = 'sol lointain'; racine.add(G);
   const carte = (n) => { const d = new Uint8Array(n * n), t = new THREE.DataTexture(d, n, n, THREE.RedFormat); t.needsUpdate = true; return { d, t, n }; }, mt = carte(NT), mb = carte(NB), blocs = new Map(), R = PORTEE[ctx.niveau] ?? 2400;
-  const matiere = (map, global) => {
-    const m = new THREE.MeshStandardMaterial({ name: 'sol_lointain', map, roughness: 0.96 });
+  let perce = null; const matiere = (map, global) => {
+    const m = new THREE.MeshStandardMaterial({ name: 'sol_lointain', map, color: new THREE.Color(0.84, 0.84, 0.84), roughness: 0.96 });
     m.onBeforeCompile = (s) => {
       s.uniforms.uT = { value: mt.t }; s.uniforms.uB = { value: mb.t };
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vTu;').replace('#include <begin_vertex>', `#include <begin_vertex>\nvTu = ((modelMatrix * vec4(position, 1.0)).xz - vec2(${TX0.toFixed(1)}, ${TZ0.toFixed(1)})) / ${TUILE.toFixed(1)};`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vTu; uniform sampler2D uT, uB;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         { ivec2 t = ivec2(floor(vTu)) + ${DT}; if (t.x >= 0 && t.y >= 0 && t.x < ${NT} && t.y < ${NT} && texelFetch(uT, t, 0).r > 0.5) discard; ${global ? `ivec2 b = ivec2(floor(vTu / 16.0)) + ${DB}; if (b.x >= 0 && b.y >= 0 && b.x < ${NB} && b.y < ${NB} && texelFetch(uB, b, 0).r > 0.5) discard;` : ''} }`);
     };
-    m.customProgramCacheKey = () => 'sol-loin' + (global ? 'g' : ''); return ctx.mat.prepare(m);
+    m.customProgramCacheKey = () => 'sol-loin' + (global ? 'g' : ''); ctx.mat.prepare(m); return perce ? perce(m) : m;
   };
   async function maille(pk, global) {
     const q = await pk.json('meta'), m = { genre: 'loin', q, p: await pk.bin('p'), i: await pk.bin('i') }, { P, U, N, ix, y } = await ordre(m, () => monteMaille(m));
@@ -31,6 +31,7 @@ export async function creerLoin(ctx, racine, ordre = (m, ici) => Promise.resolve
   return {
     masque(i, j, fait) { const u = i + DT, v = j + DT; if (u < 0 || v < 0 || u >= NT || v >= NT) return; mt.d[v * NT + u] = fait ? 255 : 0; mt.t.needsUpdate = true; },
     choisit(x, z) { if (!R) return; const d = (A, B) => Math.hypot(Math.max(TX0 + A * CB - x, 0, x - TX0 - (A + 1) * CB), Math.max(TZ0 + B * CB - z, 0, z - TZ0 - (B + 1) * CB)); for (let A = Math.floor((x - R - TX0) / CB); A <= Math.floor((x + R - TX0) / CB); A++) for (let B = Math.floor((z - R - TZ0) / CB); B <= Math.floor((z + R - TZ0) / CB); B++) if (d(A, B) < R && !blocs.has(A + '_' + B) && a(A, B)) bloc(A, B); for (const [k, b] of blocs) { const [A, B] = k.split('_').map(Number); if (d(A, B) > R + 500) { b.mort = true; if (b.o) { jette(b.o); note(A, B, 0); } blocs.delete(k); } } },
+    /** les bouches de tunnel percent aussi le fond */ perce(f) { perce = f; for (const o of G.children) if (o.material?.name === 'sol_lointain') { f(o.material); o.material.needsUpdate = true; } },
     enCours: () => [...blocs.values()].filter((b) => !b.o && !b.mort && !b.rate).length,
     dispose() { for (const b of blocs.values()) { b.mort = true; if (b.o) jette(b.o); } if (fond) jette(fond); racine.remove(G); mt.t.dispose(); mb.t.dispose(); for (const e of eaux) e.dispose(); },
   };

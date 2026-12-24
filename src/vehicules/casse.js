@@ -1,7 +1,7 @@
 // Casse d'un véhicule : pneus, vitres une à une, panneaux qui battent puis s'arrachent, tôle froissée, moteur, réservoir, feu, carcasse. Aucune image ici : tourne aussi sous Node.
 // Le même objet sert à la flotte et à la voiture du joueur ; il passe de l'une à l'autre quand on change de véhicule (casse.lie).
 // Repère du véhicule : x à gauche, y en haut, z devant, sol y = 0. Force 0 à 1 (1 ≈ choc à 90 km/h).
-import { FIXE, PIECES, VITRES, TREILLIS, NOEUDS, MAX_IMPACTS, texelPiece } from './trame.js';
+import { FIXE, PIECES, VITRES, TREILLIS, NOEUDS, MAX_IMPACTS, texelPiece, glisse } from './trame.js';
 const [NX, NY, NZ] = TREILLIS, borne = (x, a, b) => (x < a ? a : x > b ? b : x), lisse = (a, b, x) => { const t = borne((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 /** nom d'une partie visée -> numéro de vitre */
 export const numVitre = (n) => VITRES.indexOf(n.replace(/^vitre_/, ''));
@@ -24,7 +24,7 @@ export class Casse {
   delie() { this.p = null; this.reg = null; }
   ecrit() {
     const r = this.reg, l = this.p?.l; if (!r || l === undefined || l < 0) return; this.sale = false; const T = FIXE, f = this.f; r.met(l, T.ETAT, this.brule, this.brisees, this.etoilees, this.p.teinteVitres || 0); r.met(l, T.CASSE, this.feux, this.impacts.length, this.rayures, f.deuxRoues ? 1 : 0); r.met(l, T.GABARIT, f.largeur, f.hauteur, f.longueur, this.T ? 1 : 0); this.impacts.forEach((q, i) => r.met(l, T.IMPACT + i, q[0], q[1], q[2], q[3]));
-    for (const [k, q] of Object.entries(this.pieces)) { const i = PIECES.indexOf(k), a = f.pieces[k]; const t = texelPiece(i); r.met(l, t, a.pivot[0], a.pivot[1], a.pivot[2], q.angle); r.met(l, t + 1, a.axe[0], a.axe[1], a.axe[2], q.partie ? 0 : 1); }
+    for (const [k, q] of Object.entries(this.pieces)) { const i = PIECES.indexOf(k), a = f.pieces[k]; const t = texelPiece(i); r.met(l, t, a.pivot[0], a.pivot[1], a.pivot[2], q.angle); r.met(l, t + 1, a.axe[0], a.axe[1], a.axe[2], q.partie ? 0 : glisse(f, k) ? 2 : 1); }
     if (this.rouesParties) this.rouesParties.forEach((x, i) => { if (x && f.roues[i]) r.met(l, T.ROUE + i, f.roues[i][0], f.roues[i][1], f.roues[i][2], 0); }); if (this.saleT) { this.saleT = false; r.treillis(l, this.T); }
   }
   dit(type, o = {}) { const e = { type, ...o }; this.file.push(e); this.quand?.(e); return e; }

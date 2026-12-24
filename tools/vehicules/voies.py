@@ -1,9 +1,11 @@
 """Lignes de tram, métro et funiculaire, et arrêts de bus : tracés OpenStreetMap (voies orientées) + arrêts officiels de la Métropole (dessertes par ligne et par sens). -> public/assets/vehicules/rails.json
     curl … /ws/rdata/tcl_sytral.tclarret/all.json -> raw/eq_vehicules/tcl/tclarret-rd.json (licence ouverte) ; python3 -I n'est pas possible ici (modules numpy, pyproj)."""
-import json, re, heapq, collections, os, math
+import json, re, heapq, collections, os, math, sys
 import numpy as np
 from pyproj import Transformer
 OSM = '/home/claude/raw/osm/lyon_entier.geojsonseq'; ARR = '/home/claude/raw/eq_vehicules/tcl/tclarret-rd.json'; SOR = '/home/claude/lyon-jeu/public/assets/vehicules/rails.json'
+EXTRAIT = '/home/claude/raw/eq_vehicules/tcl/rails.geojsonseq'  # les seules voies ferrées urbaines : grep -aE '"railway": ?"(tram|subway|funicular)"' sur l'extrait complet
+if os.path.exists(EXTRAIT): OSM = EXTRAIT
 T = Transformer.from_crs(4326, 3946, always_xy=True)
 def jeu(lon, lat): X, Y = T.transform(np.asarray(lon, float), np.asarray(lat, float)); return np.stack([X-1842511.1137, -(Y-5174721.0176)], -1)
 VOIES = []
@@ -81,9 +83,21 @@ def lignes(nom, genre, rayon=28, tous=False):
             if d < rayon: A.append((t, n))
         A.sort(); z = simplifie(q); O.append(dict(pts=[int(round(v*10)) for v in z.ravel()], arrets=[[round(pose(z, q[int(np.abs(s0-t).argmin())])[1], 1), n] for t, n in A])); print(nom, len(A), '/', len(S), 'arrêts', round(s0[-1]), 'm', len(z), 'points :', A[0][1], '->', A[-1][1])
     return O
+def couvert(O, genres={'tram': 'tram', 'funi': 'funicular'}):
+    """Parties en tunnel et sur pont de chaque trajet : [[début, fin], …] en mètres (attributs tunnel et bridge des voies OpenStreetMap)."""
+    for g, r in genres.items():
+        V = [(1 if p.get('tunnel') in ('yes', 'building_passage') else 2 if p.get('bridge') == 'yes' or p.get('covered') == 'yes' else 0, q) for p, q in VOIES if p['railway'] == r]; A = np.concatenate([q[:-1] for _, q in V]); B = np.concatenate([q[1:] for _, q in V]); K = np.concatenate([np.full(len(q)-1, k) for k, q in V])
+        for n, L in O[g].items():
+            for t in L:
+                z = np.array(t['pts'], float).reshape(-1, 2)/10; s = long_(z); u = np.arange(0, s[-1], 2.0); q = np.stack([np.interp(u, s, z[:, k]) for k in (0, 1)], 1); e = B-A; k = np.zeros(len(u), int)
+                for i, x in enumerate(q): w = np.clip(((x-A)*e).sum(1)/np.maximum((e*e).sum(1), 1e-9), 0, 1); d = np.hypot(*(A+e*w[:, None]-x).T); c = np.flatnonzero(d < d.min()+.6); k[i] = K[c].max() if (K[c] == 1).sum() == 0 else 1
+                for cle, v in (('tunnels', 1), ('ponts', 2)):
+                    m = np.r_[0, (k == v).astype(int), 0]; a, b = np.flatnonzero(np.diff(m) == 1), np.flatnonzero(np.diff(m) == -1); R = [[float(u[i]), float(min(s[-1], u[j-1]+2))] for i, j in zip(a, b) if j-i >= 3]; t.pop(cle, None)
+                    if R: t[cle] = [[round(x, 1) for x in y] for y in R]; print(n, t['arrets'][-1][1], cle, t[cle])
+if __name__ == '__main__' and sys.argv[1:] == ['--tunnels']: O = json.load(open(SOR)); couvert(O); json.dump(O, open(SOR+'.neuf', 'w'), ensure_ascii=False, separators=(',', ':')); os.replace(SOR+'.neuf', SOR); sys.exit()
 if __name__ == '__main__':
     O = dict(tram={}, metro={}, funi={}, bus=[])
     for n in ('T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'): O['tram'][n] = lignes(n, 'tram')
     for n in 'ABCD': O['metro'][n] = lignes(n, 'subway', 70, True)
     for n in ('F1', 'F2'): O['funi'][n] = lignes(n, 'funicular', 90, True)
-    O['bus'] = [[int(round(x[0]*10)), int(round(x[1]*10)), n, ' '.join(b[:6])] for n, x, b in BUS.values()]; json.dump(O, open(SOR+'.neuf', 'w'), ensure_ascii=False, separators=(',', ':')); os.replace(SOR+'.neuf', SOR); print('arrêts de bus', len(O['bus']), round(os.path.getsize(SOR)/1e3), 'Ko')
+    O['bus'] = [[int(round(x[0]*10)), int(round(x[1]*10)), n, ' '.join(b[:6])] for n, x, b in BUS.values()]; couvert(O); json.dump(O, open(SOR+'.neuf', 'w'), ensure_ascii=False, separators=(',', ':')); os.replace(SOR+'.neuf', SOR); print('arrêts de bus', len(O['bus']), round(os.path.getsize(SOR)/1e3), 'Ko')

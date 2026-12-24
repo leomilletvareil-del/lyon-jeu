@@ -61,6 +61,12 @@ def vitrages(V_, lot):
         if k - j < .55 * ppm: continue
         cad = cv2.blur(cadre[:, x0:x1].mean(1)[:, None], (1, max(1, int(.035 * ppm)))).ravel(); n = len(cad)            # la vitre va jusqu'à la première traverse, au-dessus et en dessous
         while k < n - 1 and cad[k] < .72: k += 1
+        v_ = vu[Y0:Y1, X0:X1][:, x0:x1].mean(1); lim = n - int(.10 * ppm); m_ = max(1, int(.20 * ppm)); j2 = lim                       # et, plus bas qu'une simple tablette, jusqu'au vrai soubassement : le dernier passage de 20 cm qui n'est pas du cadre
+        while j2 - m_ > k and not (cad[j2 - m_:j2] < .62).mean() > .8: j2 -= max(1, int(.02 * ppm))
+        if j2 - m_ > k: k = j2
+        elif k < lim and (v_[k:lim] < .5).mean() > .5: k = max(k, n - int(.30 * ppm))                                                    # bas caché par une table ou une voiture : 30 cm du sol
+        b25 = n - int(.25 * ppm)
+        if k < b25 and cad[k:n - int(.08 * ppm)].mean() < .78: k = b25                                                                  # pas de vrai soubassement dessous : la glace descend presque au sol
         while j > 0 and cad[j - 1] < .72: j -= 1
         G.append([u0, u1, haut - k / ppm, haut - j / ppm])
     out = []
@@ -75,7 +81,7 @@ def vitrages(V_, lot):
         for i in (2, 3):
             ys = np.arange(p[i] - .09, p[i] + .091, 1. / ppm); e = [np.abs(V_.H[min(py(v), g.shape[0] - 1), c0:c1]).mean() if c1 > c0 else 0 for v in ys]; p[i] = float(ys[int(np.argmax(e))])
         p[0] += .02; p[1] -= .02
-    out = [p for p in out if p[1] - p[0] > .2 and p[3] - p[2] > .45]; bas = [p for p in out if p[2] < s0 + .26 and p[3] > s0 + 1.8 and .55 < p[1] - p[0] < 2.6]; P = []
+    out = [p for p in out if p[1] - p[0] > .28 and p[3] - p[2] > .6 and (p[1] - p[0]) * (p[3] - p[2]) > .42]; bas = [p for p in out if p[2] < s0 + .26 and p[3] > s0 + 1.8 and .55 < p[1] - p[0] < 2.6]; P = []
     for u, w, y in f['seuils']:
         if not (a - .1 < u < b + .1 and .6 < w < 3.4): continue
         k = min(bas, key=lambda p: abs((p[0] + p[1]) / 2 - u), default=None)
@@ -83,3 +89,11 @@ def vitrages(V_, lot):
     if not P and bas:                                             # pas de seuil relevé : l'ouverture qui descend jusqu'au sol, de la largeur d'une porte
         v = [p for p in bas if .65 < p[1] - p[0] < 1.95]; P = [min(v, key=lambda p: abs((p[1] - p[0]) - .95) + .08 * abs((p[0] + p[1] - a - b) / 2))] if v else []
     return [p for p in out if p not in P], P
+def vantaux(r, f, lot):
+    """porte d'allée pleine : son rectangle [u0, u1, y0, y1], lu sur la photo"""
+    S, k = r['seg'], r['net'].shape[1] / r['seg'].shape[1]; s0 = float(np.interp((lot['u0'] + lot['u1']) / 2, [0, f['L']], f['s'])); p = r['ppm'] / k; c0, c1 = int((lot['u0'] + .4) * p), int((lot['u1'] + .4) * p) + 1; Z = (S[:, max(c0, 0):c1] == 4).astype(np.float32); y = lambda i: r['y1'] - (i + .5) / p; col = Z[max(0, int((r['y1'] - s0 - 2.2) * p)):int((r['y1'] - s0 - .4) * p)].mean(0) if Z.size else np.zeros(1); b = np.nonzero(col > .45)[0]
+    if len(b) * .9 / p < .55: return [r2_(lot['u0'] + .05), r2_(lot['u1'] - .05), r2_(s0), r2_(s0 + 2.5)]
+    a0, a1 = b[0], b[-1] + 1; li = Z[:, a0:a1].mean(1); i = int((r['y1'] - s0 - 1.6) * p); i = min(max(i, 0), len(li) - 1)
+    while i > 0 and li[i - 1] > .35 and y(i - 1) < s0 + 4.6: i -= 1
+    return [r2_((max(c0, 0) + a0) / p - .4), r2_((max(c0, 0) + a1) / p - .4), r2_(s0), r2_(max(y(i), s0 + 2.0))]
+def r2_(v): return round(float(v), 2)

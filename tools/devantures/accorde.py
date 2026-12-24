@@ -39,7 +39,7 @@ def vote(a, b, du=8.5, dy=1.3):
     D = (a[3].astype(np.float32) / 400) @ (b[3].astype(np.float32).T / 400); U = b[0][None] - a[0][:, None]; D = np.where((np.abs(U) < du) & (np.abs(b[1][None] - a[1][:, None]) < dy), D, 0); r = np.arange(len(D)); j = D.argmax(1); ok = (D[r, j] > .70) & (D.argmax(0)[j] == r)
     if ok.sum() < 8: return None
     d = U[r, j][ok]; y = (b[1][j] - a[1])[ok]; g = np.arange(-du, du + .01, .1); H = np.exp(-.5 * ((g[:, None] - d[None]) / .16) ** 2); Y = np.arange(-dy, dy + .01, .2); K = (H[:, None] * np.exp(-.5 * ((Y[:, None] - y[None]) / .2) ** 2)[None]).sum(2); i, q = np.unravel_index(K.argmax(), K.shape); v = K[i, q]; loin = np.abs(g - g[i]) > .8; second = K[loin].max()
-    return (float(g[i]), float(v)) if v > 7 and v > 1.5 * second else None
+    return (float(g[i]), float(v)) if v > 8 and v > 1.6 * second else None
 def _axes(d, p): s, c = np.sin(p[:, 3]), np.cos(p[:, 3]); ct, st, cr, sr = np.cos(p[:, 4]), np.sin(p[:, 4]), np.cos(p[:, 5]), np.sin(p[:, 5]); a, b = cr * d[:, 0] - sr * d[:, 1], sr * d[:, 0] + cr * d[:, 1]; e, g = ct * b + st * d[:, 2], -st * b + ct * d[:, 2]; return c * a + s * g, e, s * a - c * g
 def coupe(d, p, O, Dd, N):
     """rayons d (n, 3) des appareils p (n, 6) -> (u, y) sur les murs (O origine, Dd direction, N normale)"""
@@ -135,7 +135,9 @@ def glisse(Q, sq, tm, gl, n, dit, VO=(), Q1=None):
         if sq[i] == sq[j] and axe[i] @ axe[j] < 0: axe[j] *= -1
     E_['Q'], E_['axe'] = Q, axe; M = carte(_emission, range(n)); m = len(GRILLE); out, gain = np.zeros(n), np.zeros(n); anc = np.zeros((n, m)); nv = np.zeros(n, int)
     for _, a, k, du, v in VO:                                     # le vote dit de combien le mur vu par a doit avancer de du le long de f['d'] : l'appareil avance d'autant
-        d = np.array(F[k]['d']) * du; x = float((Q1[a, [0, 2]] + d - Q[a, [0, 2]]) @ axe[a]); anc[a] += min(v / 12., 2.) * np.exp(-.5 * ((GRILLE - x) / .3) ** 2); nv[a] += 1
+        c = float(np.dot(F[k]['d'], axe[a]))
+        if abs(c) < .85: continue                                 # un mur de la rue de travers ne dit rien du décalage le long de celle-ci
+        x = du * c + float((Q1[a, [0, 2]] - Q[a, [0, 2]]) @ axe[a]); anc[a] += min(v / 12., 2.) * np.exp(-.5 * ((GRILLE - x) / .3) ** 2); nv[a] += 1
     for s in np.unique(sq):
         L = [i for i in o if sq[i] == s]
         if gl[L[0]]: continue

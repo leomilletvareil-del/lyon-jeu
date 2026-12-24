@@ -68,7 +68,7 @@ void sommetV() {
     #ifndef VITRE
     if ( op > 0 && op < 32 && ! bitV( ident.z, op ) ) cache = true;
     #endif
-    int pk = pi < 16 ? F_PIECE + pi * 2 : F_PIECE2 + ( pi - 16 ) * 2; vec4 a = fx( pk ), b = fx( pk + 1 ); if ( b.w < .5 ) cache = true; vec4 d3 = dyV( 3 ); float an = pi == 11 ? a.w * d0.y : pi == 13 && casse.w > .5 ? a.w * d3.w : a.w; if ( an != 0. ) { p = autour( p - a.xyz, b.xyz, an ) + a.xyz; n = autour( n, b.xyz, an ); }
+    int pk = pi < 16 ? F_PIECE + pi * 2 : F_PIECE2 + ( pi - 16 ) * 2; vec4 a = fx( pk ), b = fx( pk + 1 ); if ( b.w < .5 ) cache = true; vec4 d3 = dyV( 3 ); float an = pi == 11 ? a.w * d0.y : pi == 13 && casse.w > .5 ? a.w * d3.w : a.w; if ( an != 0. ) { if ( b.w > 1.5 ) p += vec3( sign( a.x ) * .085 * smoothstep( 0., .12, abs( an ) ), 0., - abs( an ) ); else { p = autour( p - a.xyz, b.xyz, an ) + a.xyz; n = autour( n, b.xyz, an ); } }
     p.y += d3.z + p.z * d3.x + p.x * d3.y;
   }
   int lampe = ( vPosV.z > 0. ? 0 : 2 ) + ( vPosV.x > 0. ? 0 : 1 ); vec4 f = dyV( 1 ); vFeu = emission( feu, f, ident.x ); if ( feu > 0 && ( feu < 8 || feu == 14 ) && bitV( casse.x, lampe ) || etat.x > .25 ) vFeu = vec3( 0. );
@@ -115,17 +115,25 @@ float motV( vec4 r, vec2 q ) { if ( q.x <= 0. || q.x >= 1. || q.y <= 0. || q.y >
 //@LIVREES
 // peinture : au soleil une teinte vive doit rester profonde ; on resserre donc les couleurs saturées
 vec3 pigment( vec3 c ) { float mx = max( c.r, max( c.g, c.b ) ), mn = min( c.r, min( c.g, c.b ) ), sa = 1. - mn / max( mx, 1e-4 ); return mx * pow( c / max( mx, 1e-4 ), vec3( 1. + .7 * sa ) ) * mix( .90, .52, sa * smoothstep( .03, .30, mx ) ); }
-` + (rue ? RUE : '');
+` + TENUES + (rue ? RUE : '');
+/** vêtements, casque, cheveux et peau des silhouettes (src/vehicules/mannequins.js) : c = matière, g = graine, z = rang dans la salle */
+export const TENUES = /* glsl */`
+vec3 tenueV( int c, float g, float pro ) {
+  const vec3 V[10] = vec3[10]( vec3( .018 ), vec3( .020, .034, .085 ), vec3( .16 ), vec3( .42, .41, .39 ), vec3( .68, .66, .62 ), vec3( .16, .018, .022 ), vec3( .070, .080, .036 ), vec3( .40, .31, .20 ), vec3( .060, .105, .19 ), vec3( .42, .05, .03 ) ), B[5] = vec3[5]( vec3( .030, .048, .105 ), vec3( .016 ), vec3( .11 ), vec3( .08, .13, .23 ), vec3( .30, .23, .15 ) ), K[5] = vec3[5]( vec3( .72 ), vec3( .014 ), vec3( .46, .02, .02 ), vec3( .025, .07, .33 ), vec3( .24 ) ), H[5] = vec3[5]( vec3( .012, .010, .009 ), vec3( .045, .024, .012 ), vec3( .12, .066, .034 ), vec3( .32, .21, .095 ), vec3( .34, .33, .32 ) ), P[5] = vec3[5]( vec3( .56, .34, .24 ), vec3( .44, .25, .16 ), vec3( .28, .145, .088 ), vec3( .115, .058, .038 ), vec3( .62, .41, .31 ) );
+  float r = fract( sin( g * 91.7 + float( c ) * 37.3 ) * 43758.5453 ); if ( c == 22 ) return pro > .5 ? vec3( .016, .026, .070 ) : V[ int( r * 9.99 ) ]; if ( c == 23 ) return B[ int( r * 4.99 ) ]; if ( c == 24 ) return pro > .5 ? vec3( .72 ) : K[ int( r * 4.99 ) ]; if ( c == 25 ) return H[ int( r * 4.99 ) ]; return P[ int( r * 4.99 ) ];
+}
+`;
 /** couleur, rugosité, métal, vernis de chaque point ; pose aussi ecranV, feuK, relief (perturbation de la normale) */
 export const COULEUR = /* glsl */`
 lgV = vIds.x; int cV = vIds.y, opV = vIds.w; vec4 c1 = fx( F_COUL1 ), idV = fx( F_IDENT ), etV = fx( F_ETAT ), caV = fx( F_CASSE ); vec3 ecranV = vec3( 0. ), reliefV = vec3( 0. ); float feuK = 1.; bool dosV = ! gl_FrontFacing; float finV = c1.a, peint = vTeinte.a;
 vec3 baseV = vTeinte.rgb * vTeinte.rgb, coulV = c1.rgb; if ( opV == 33 ) { vec4 j = fx( F_ROUES ); if ( j.y >= 0. ) baseV = j.yzw; } if ( peint > .5 ) { vec4 c2 = fx( F_COUL2 ); if ( opV == 32 && c2.a > .5 ) coulV = c2.rgb; vec4 l = livreeV( int( idV.y + .5 ), int( c2.a + .5 ), c2.rgb, vPosV, normalize( vNoV ), fx( F_GABARIT ).xyz, idV.x ); coulV = mix( coulV, l.rgb, l.a ); if ( l.a > .5 ) finV = 0.; }
 coulV = pigment( coulV ); float metP = finV > .5 && finV < 2.5 ? 1. : 0.; vec3 colV = mix( baseV, baseV * coulV, peint );
 float rugV = vPbr.r, metV = mix( vPbr.g, metP * .60, peint ), verV = vPbr.b, aoV = max( vPbr.a, .04 ); rugV = mix( rugV, metP > .5 ? .33 : .42, peint ); if ( finV > 2.5 ) { verV *= 1. - peint; rugV = mix( rugV, .50, peint ); }
+if ( cV > 21 && cV < 27 ) { colV = tenueV( cV, idV.x + floor( vPosV.z / .8 + 40. ) * step( 3.3, fx( F_GABARIT ).z - 3.2 ) * .137 + step( 0., vPosV.x ) * .271 + step( .69, abs( vPosV.x ) ) * .413, step( .5, idV.y ) ); rugV = cV == 24 ? .22 : .9; verV = cV == 24 ? .8 : 0.; metV = 0.; }
 if ( cV == 15 ) colV = plaque( vUvV.xy, idV.x );
 if ( cV == 17 || cV == 8 ) { vec3 a = texture2D( uAtlas, AT( vUvV.xy ) ).rgb; colV *= .2; ecranV = a * ( vUvV.z > .5 ? mix( 1.1, 1.4, uNuit ) : 0. ); }
 if ( cV == 12 ) { float t = texture2D( uAtlas, AT( vec2( .5 + vUvV.x * .25, .125 + vUvV.y * .125 ) ) ).r * step( .001, vUvV.x + vUvV.y ); colV = mix( colV, vec3( .01 ), t ); feuK = 1. - t; }
-if ( cV == 9 ) { float l = floor( tirage( idV.x, 3. ) * 6.99 ); ecranV = texture2D( uAtlas, AT( vec2( vUvV.x, .5 - ( l + 1. - vUvV.y ) / 32. ) ) ).rgb * mix( 2.2, 3.2, uNuit ); colV *= .1; }
+if ( cV == 9 ) { float ln = fx( F_NEON ).a; int n = ln > 1.5 ? int( ln - 1.5 ) : int( tirage( idV.x, 3. ) * 7.99 ); ecranV = texture2D( uAtlas, AT( vec2( ( float( n % 3 ) + clamp( vUvV.x, .004, .996 ) ) / 3., .5 - ( float( n / 3 ) + 1. - vUvV.y ) / 32. ) ) ).rgb * mix( 2.2, 3.2, uNuit ); colV *= .1; }
 if ( cV == 18 ) { // calandre : nid d'abeille, ou lames si l'option vaut 1
   vec2 g = vUvV.xy * 42., fw = fwidth( g ); float net = 1. - clamp( max( fw.x, fw.y ) * .9, 0., 1. ), m; if ( opV == 40 ) { float y = abs( fract( g.y * .62 ) - .5 ); m = smoothstep( .16, .26, y ); } else { vec2 r = vec2( 1., 1.732 ), h = r * .5, a = mod( g, r ) - h, b = mod( g - h, r ) - h, q = dot( a, a ) < dot( b, b ) ? a : b; q = abs( q ); m = smoothstep( .36, .44, max( dot( q, normalize( r ) ), q.x ) ); }
   m = mix( .38, m, net ); colV = mix( vec3( .0022 ), colV * 1.25, m ); rugV = mix( .95, rugV, m ); aoV *= mix( .35, 1., m ); }
@@ -159,6 +167,15 @@ salV = clamp( salV, 0., .92 ) * ( 1. - .6 * uPluie ); if ( cV > 0 && cV != 15 ) 
 #endif
 if ( etV.x > .01 ) { // brûlé : la peinture cloque, noircit, puis la rouille orangée des carcasses
   float n = bV( vPosV * 3.1 ) * .55 + bV( vPosV * 12. ) * .3 + bV( vPosV * 45. ) * .15, k = smoothstep( n - .10, n + .22, etV.x * 1.25 ); vec3 ch = mix( vec3( .010, .009, .009 ), vec3( .060, .052, .047 ), bV( vPosV * 21. ) ); ch = mix( ch, vec3( .17, .085, .040 ), smoothstep( .52, .74, bV( vPosV * 4.7 + 3. ) ) * smoothstep( .85, 1., etV.x ) * .75 ); ch = mix( ch, vec3( .26, .25, .24 ), smoothstep( .66, .80, bV( vPosV * 8.3 + 9. ) ) * .55 ); colV = mix( colV, ch, k ); rugV = mix( rugV, .96, k ); metV *= 1. - k; verV *= 1. - k; ecranV *= 1. - k; }
+// salle éclairée la nuit : tout ce qui est dans la caisse d'un bus ou d'une rame ; de loin, les vitres peintes s'allument
+vec3 lumV = vec3( 0. ); { vec4 inV = fx( F_NEON ); if ( inV.a > .5 && vUvV.z > .5 && uNuit > .02 && etV.x < .1 ) { vec3 gV = fx( F_GABARIT ).xyz, aV2 = abs( vPosV ); vec3 so = vNoV * sign( vPosV );
+  float dehors = max( step( .3, so.x ) * step( gV.x * .5 - .34, aV2.x ), step( .3, so.z ) * step( gV.z * .5 - .95, aV2.z ) ); if ( dosV ) dehors = 0.; float dans = ( 1. - dehors ) * step( .34, vPosV.y ) * step( vPosV.y, gV.y - .22 );
+  float verre = step( vPbr.r, .085 ) * step( dot( vTeinte.rgb, vec3( .3333 ) ), .30 ) * step( .9, vPosV.y ) * dehors; // vitres peintes des versions lointaines
+  lumV = inV.rgb * uNuit * ( dans * ( colV * .80 + .012 ) * mix( .55, 1.15, smoothstep( .5, gV.y - .5, vPosV.y ) ) * mix( .5, 1., aoV )
+  #ifdef LOIN
+    + verre * .30
+  #endif
+  ); } }
 if ( dosV ) { colV = mix( colV, mix( vec3( .012 ), vec3( .13, .13, .125 ), smoothstep( .60, .68, vPosV.y / haV ) ) * ( 1. - .8 * etV.x ), peint ); verV = 0.; rugV = max( rugV, .85 ); metV *= .3; }
 diffuseColor.rgb = colV; diffuseColor.a = 1.;
 `;

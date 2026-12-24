@@ -1,0 +1,43 @@
+@ h32a « Trois trucs » — Nuit du lundi 7 au mardi 8 décembre, 1 h. Le Théâtre de la Ficelle. Tout le monde est là, même ceux qui ne sortent pas.
+
+== plan | Sur le castelet, une place en carton : l'hôtel de ville, l'Opéra, une fontaine de la taille d'un bouchon. Gnafron la regarde comme un général.
+1 hippolyte : Trois trucs à voler, le même soir, dans la même maison. C'est pas un casse, ça. C'est un déménagement.
+2 fine : L'acte. Dans sa veste. Il le gardera sur lui jusqu'au dessert.
+3 zef : L'argent. Trois fourgons, rue Joseph-Serlin, derrière l'Opéra.
+4 jo : L'image. Dans la régie, sur la place. À vingt et une heures, il l'envoie sur les façades. Devant quarante mille personnes.
+5 mado : Et le repas, c'est qui qui le fait ?
+6 zef : C'est lui, maman.
+7 mado (elle hoche la tête, elle respecte) : Trois cents couverts.
+8 helene : Je joue pendant le dîner. J'ai insisté.
+9 karim (il regarde le plafond) : C'est haut, ici aussi.
+10 hippolyte : Bon. On entre comment ? Par la lumière, ou par l'eau ?
+
+== approches | Fine pose un doigt sur la place en carton.
+11 fine : Par la lumière : on l'éteint. Toute la place. Trois minutes.
+12 zef : Par l'eau : la galerie, sous les Terreaux. On sort par la plaque.
+
+== lumiere | On vole dans le noir.
+13 fine : Trois minutes. Moi, ça me suffit. Je n'ai jamais eu besoin d'y voir.
+
+== eau | On sort par en dessous.
+14 zef (il a pâli) : J'ai dit ça, moi ?
+
+== tour_soyeux | Edmond s'incline.
+15 edmond : Madame placera mademoiselle à sa table. Entre le consul et le saumon.
+== tour_mutuelle | Solène a déjà le papier.
+16 solene : La Mutuelle tient les rues. C'est voté. Ça a pris quatre minutes. On en a pleuré.
+== tour_mariniers | Durance, au fond, contre le mur.
+17 durance : L'eau, c'est nous. Si elle bouge, on le saura.
+== tour_bienveillance | Côme joint les mains.
+18 come : J'éteins les caméras. Je les remercie, et je les éteins.
+
+== rester | Les autres sont partis. Jo a la main sur la porte.
+19 zef : Tu restes pas ?
+20 jo : Je suis de service, demain.
+21 fine : Demain, c'est mardi.
+22 jo (elle lâche la porte) : …C'est vrai.
+23 hippolyte (doucement, d'une autre voix) : Il aurait fallu un quatrième fauteuil.
+24 zef : Non. Trois, ça va.
+
+== bilan | Procès-verbal, B. Mermet.
+25 basile : Quinze personnes, une marionnette, un plan. Le secrétaire a tout noté, puis il a mangé la feuille.

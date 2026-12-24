@@ -3,7 +3,7 @@
 //   chargeur : où la main gauche va chercher le chargeur ; longueur : de la paume à la bouche (m)
 import { ARMES } from './catalogue.js';
 import POINTS from './points.js';
-const RECUL = { pistolet: [1.9, 5.0], gros_pistolet: [3.0, 8.5], revolver: [3.0, 9.2], impulsion: [0.4, 0.9], pm: [0.8, 0.9], pompe: [6.2, 7.0], assaut: [1.2, 1.1], carabine: [2.8, 3.2], precision: [5.6, 5.4], mitrailleuse: [1.1, 0.6], lance_grenades: [4.0, 3.4], lance_roquettes: [2.4, 1.6] }; // filmé image par image (lab/armes_film.js) : en dessous, le geste ne se voit pas à trois mètres
+const RECUL = { pistolet: [2.1, 8.0], gros_pistolet: [3.4, 14.5], revolver: [3.4, 16.5], impulsion: [0.4, 1.2], pm: [0.8, 1.1], pompe: [6.4, 11.0], assaut: [1.3, 1.5], carabine: [2.9, 4.6], precision: [6.0, 8.5], mitrailleuse: [1.1, 0.8], lance_grenades: [4.2, 5.0], lance_roquettes: [2.4, 2.0] }; // filmé image par image (lab/armes_film.js) : en dessous, le geste ne se voit pas à trois mètres
 // secousse de la caméra au départ du coup (rad/s, amortie par MOUVEMENT) : le poids de l'arme se sent aussi à l'image
 const CAMERA = { pistolet: 0.45, gros_pistolet: 1.05, revolver: 1.1, impulsion: 0.1, pm: 0.28, pompe: 1.6, assaut: 0.34, carabine: 0.75, precision: 1.9, mitrailleuse: 0.42, lance_grenades: 1.0, lance_roquettes: 1.7 };
 // pose de recharge (repère du buste) : p paume droite, z canon, y haut de l'arme ; l'arme reste devant la poitrine, basculée vers la main gauche

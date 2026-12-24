@@ -12,7 +12,7 @@ const ENTRE = { superette: 'Entrer', banque: 'Entrer', metro: 'Descendre', cave:
 export async function creer(jeu) {
   const { W, J, bus, R, ctx } = jeu, base = ctx.base || '', d = await fetch(base + 'assets/interieurs/lieux.json').then((r) => r.json());
   const L = d.lieux.map((l) => ({ ...l, pret: false })), par = new Map(L.map((l) => [l.cle, l])), alias = d.alias || {}, etat = new Map(), services = [], fermes = new Map(Object.entries({})); let courant = null, enCours = null, index = {};
-  try { const r = await fetch(base + 'assets/interieurs/reels.json'); if (r.ok) index = await r.json(); } catch { /* aucun lieu fabriqué */ } for (const c in index) if (par.has(c)) par.get(c).pret = true;
+  try { const essai = typeof location === 'undefined' ? null : new URLSearchParams(location.search || '').get('reels'), r = await fetch(`${base}assets/interieurs/reels${essai ? '_' + essai.replace(/\W/g, '') : ''}.json`); if (r.ok) index = await r.json(); } catch { /* aucun lieu fabriqué */ } for (const c in index) if (par.has(c)) par.get(c).pret = true;
   const vraie = (c) => (par.has(c) ? c : alias[c] || null), affiche = typeof document !== 'undefined' && !!R?.scene;
   // ---------- plan et place : sans rien dessiner
   const lieuE = (c) => {
@@ -31,10 +31,14 @@ export async function creer(jeu) {
     const e = lieuE(c); if (!e) return null; if (!affiche || e.dessin) return e; if (e.attend) return e.attend;
     return (e.attend = (async () => {
       if (index[e.cle]) try { const { dessinReel } = await import('./reel.js'); e.dessin = await dessinReel(ctx, e, index[e.cle]); } catch (x) { console.error('[interieurs]', e.cle, x.stack || x); e.reelKo = true; delete index[e.cle]; const p = etat.get(e.cle); e.plan = planSimple(e.l); e.F = repere({ x: e.l.x, y: e.seuil + PROFOND, z: e.l.z, cap: e.l.cap }); e.salle = creerSalle(e.cle, e.plan, e.F, () => J.y); void p; }
-      if (!e.dessin) { const lum = await rangee(e); e.dessin = dessinSimple(ctx, e.plan, e.salle, e.F, graineDe(e.cle), lum); } const g = e.dessin.groupe; g.position.set(e.F.x, e.F.y, e.F.z); g.rotation.y = e.F.cap === undefined ? e.l.cap : e.F.capPorte; g.updateMatrixWorld(true); g.visible = false; R.scene.add(g); e.attend = null; e.vu = jeu.temps; return e;
+      if (!e.dessin) { const [lum, g] = await Promise.all([rangee(e), formes(e)]); e.dessin = dessinSimple(ctx, e.plan, e.salle, e.F, graineDe(e.cle), lum, g); } const g = e.dessin.groupe; g.position.set(e.F.x, e.F.y, e.F.z); g.rotation.y = e.F.cap === undefined ? e.l.cap : e.F.capPorte; g.updateMatrixWorld(true); g.visible = false; R.scene.add(g); e.attend = null; e.vu = jeu.temps; return e;
     })());
   };
   /** lumière calculée d'avance (tools/interieurs/lumieres.mjs) ; sans elle, ou si elle tarde, la pièce calcule la sienne */
+  /** formes d'une pièce, fabriquées par l'ouvrier ; null (absent, en panne, trop lent) = le jeu les fabrique lui-même */
+  let ouv = null; const attente = new Map(), formes = (e) => new Promise((ok) => {
+    try { if (!ouv) { ouv = ctx.ouvrier ? ctx.ouvrier('src/interieurs/ouvrier.js') : false; if (ouv) { ouv.onmessage = ({ data: d }) => { const f = attente.get(d.n); attente.delete(d.n); if (d.erreur) console.warn('[interieurs] ouvrier :', d.erreur.slice(0, 200)); f?.(d.g || null); }; ouv.onerror = () => { ouv = false; for (const f of attente.values()) f(null); attente.clear(); }; } } } catch { ouv = false; }
+    if (!ouv) return ok(null); const n = e.cle; attente.set(n, ok); ouv.postMessage({ n, l: JSON.parse(JSON.stringify(e.l)), noms: ctx.mat.noms, graine: graineDe(e.cle) }); setTimeout(() => { if (attente.get(n) === ok) { attente.delete(n); ok(null); } }, 6000); });
   const rangee = (e) => Promise.race([chargePaquet(`${base}assets/interieurs/lum/${e.cle}.pk`, ctx.flux || null, { x: e.l.x, z: e.l.z, priorite: 2, garde: false }).then(async (pk) => { const meta = await pk.json('meta'); return { meta, l: (await Promise.all(meta.n.map((_, j) => pk.bin('l' + j)))).map((b) => new Uint8Array(b)) }; }).catch(() => null), new Promise((ok) => setTimeout(ok, 4000, null))]);
   const montre = (e, oui) => { if (e?.dessin) e.dessin.groupe.visible = oui; };
   const libere = (e) => { if (!e.dessin || e.cle === courant) return; R.scene.remove(e.dessin.groupe); e.dessin.dispose?.(); e.dessin = null; };
@@ -103,6 +107,8 @@ export async function creer(jeu) {
     objet: (c, nom) => lieuE(c)?.dessin?.mobiles?.get(nom) || null,
     async anime(c, nom, geste = 'ouvre') { const e = lieuE(c); if (!e) return false; const casse = /arrache|casse|ouvre|tombe/.test(geste); e.salle.ote(nom, casse); const m = e.dessin?.anime?.(nom, geste); if (m?.then) await m; return true; },
     /** position monde d'un point du repère local du lieu, et cadrages de photo */
+    /** toile de projection d'une salle de cinéma (maillage nommé « ecran », 16/9) : poser une texture dans material.map et material.color à blanc */
+    ecran: (c) => etat.get(vraie(c))?.dessin?.ecran || null,
     monde: (c, p) => lieuE(c).F.monde(p[0], p[1], p[2]), cadrages: (c) => { const e = lieuE(c); if (!e) return null; if (e.plan.cadrages) return e.plan.cadrages; const s = e.plan.sols[0], h = Math.min(1.7, e.plan.H * .55); return { 0: { de: [s[1] - .5, s[2] + .6, s[4] + h], vers: [s[0] + 1, s[3] - 1, s[4] + 1], fov: 72 }, 1: { de: [s[0] + .5, s[3] - .5, s[4] + h], vers: [s[1] - 1, s[2] + 1, s[4] + .9], fov: 72 } }; },
     maj(dt) {
       peuple.maj(dt, courant && etat.get(courant)); if (courant) etat.get(courant).dessin?.maj?.(dt, (nom) => chute(etat.get(courant), nom)); if ((t -= dt) > 0) return; t = .5; if (courant) { const e = etat.get(courant); if (affiche && (!jeu.R.dedans || e.dessin?.regle)) allume(e, .5); if (!e.salle.dans(J.x, J.z, J.y) && !enCours && !jeu.libre) { const v = pt(courant, 'dedans'); if (Math.hypot(J.x - v.x, J.z - v.z) > 60) { range(); bus.emet('quitte', { interieur: e.cle, genre: e.l.genre, par: 'tp' }); } else place(v); } return; }

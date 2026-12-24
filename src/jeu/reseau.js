@@ -48,10 +48,11 @@ export class Reseau {
     }
   }
   /** tronçon le plus proche : { e, s, d } */
+  /** rue la plus proche. Les tunnels ne comptent que si le joueur est dessous (`sousTerre`, tenu par index.js) : au-dessus, sur la colline, on ne les voit pas */
   proche(x, z, rayon = 60, filtre = null) {
-    const S = this.hash.s, M = this.hash.meta; let bd = rayon, bi = -1, bt = 0;
+    const S = this.hash.s, M = this.hash.meta, dessous = this.sousTerre; let bd = rayon, bi = -1, bt = 0;
     this.hash.autour(x, z, rayon, (id) => {
-      if (filtre && !filtre(this.edges[Math.floor(M[id] / 4096)])) return;
+      const o = this.edges[Math.floor(M[id] / 4096)]; if ((o.tunnel && !dessous) || (filtre && !filtre(o))) return;
       const ax = S[id * 4], az = S[id * 4 + 1], ex = S[id * 4 + 2] - ax, ez = S[id * 4 + 3] - az, t = borne(((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1), 0, 1);
       const d = Math.hypot(x - ax - ex * t, z - az - ez * t); if (d < bd) { bd = d; bi = id; bt = t; }
     });

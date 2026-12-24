@@ -38,3 +38,11 @@
 - **Poursuites** (`talonne`) : le fuyard ne peut plus rester coincé contre un banc ou contre le joueur.
 - **Nouvelle mission** : h17 « Pianissimo » (l'Opéra, 119 répliques) : on marche quand l'orchestre joue fort, on se fige quand il se tait ; musique fabriquée par `src/histoire/orchestre.js`. Les trois lieux demandés à INTÉRIEURS sont là (carrière, chambre du milieu, Opéra).
 - Reste : revoir h10 au navigateur, contrôler h13 à h17 à l'image, puis h22, h23, h28 (lieux prêts) et les missions hors du centre dès que la ville entière est ouverte.
+
+## 23 décembre, 21 h 42 : l'histoire va jusqu'au bout
+- **De h00 à h34, avec les trois fins.** Nouvelles missions jouables : h24 « Le mauvais quai », h25 « Les veuves », h26 « Filature » (on découvre Jo), h27 « Quatre manteaux », h28 « Façadisme », h29 « La Nappe », h30 « Signer ici », h31 « Opération escargot », h32a à c « Le 8 » (dernier grand coup), h33 « Claque », h34 « Pan » (épilogue, message de Lucien, générique, Roanne). Textes dans `docs/histoire/scenes/`. Tout passe `verifie.mjs` et `joue.mjs`.
+- Manquent h18 à h21 (acte 2 : Tête d'Or, Part-Dieu, métro) : h22 suit h17 en attendant.
+- **Première heure revue plan par plan** (outil `tools/histoire/plans.mjs` : une image au milieu de chaque plan). Mise en scène refaite dans `recit.js` : distance de conversation, personne dans personne, chacun tourné vers l'autre, ce qui bouche l'objectif n'est pas dessiné (`masque`). **Poursuite ajoutée au prologue** (le fourgon blanc, vers 5 min 30). Petits objets : `accessoires.js` (tabouret, civelles, petite porte, fenêtre éclairée, chaises, bougies, barque…).
+- **Trouvé et signalé** : éclats de triangles sur les nouveaux corps (table des segments sur 19 bits), corrigé par le chef.
+- **À récolter** (ferme) : `tools/ferme/reprend.sh histoire6-205823 shots/histoire/ferme6 histoire8-212957 shots/histoire/ferme8 <histoire9-…> shots/histoire/ferme9` (nom exact dans `/tmp/h-ferme9.txt`). histoire6 : h00, h02 à h04, h13 à h17, h22, h23 ; histoire8 : h24 à h31 ; histoire9 : h32 à h34.
+- Demandé à INTÉRIEURS : `lanterne`, le cinéma de la mission 26 (en attendant : plateau de `ficelle`).

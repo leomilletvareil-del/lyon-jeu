@@ -11,3 +11,4 @@
 | Plan de corps de rue simplifié (PCRS), numéros de voirie | Métropole de Lyon | Licence Ouverte 2.0 | https://download.data.grandlyon.com/ | seuils des portes, numéros de rue |
 | OpenVINO | Intel Corporation | Apache 2.0 | https://github.com/openvinotoolkit/openvino | exécution du réseau de lecture (outil, non distribué avec le jeu) |
 | ONNX Runtime | Microsoft | MIT | https://github.com/microsoft/onnxruntime | secours du précédent (outil, non distribué avec le jeu) |
+| Panoramas de rue de la Métropole de Lyon (Panoramax, instance de l'IGN) | Métropole de Lyon et contributeurs | Licence Ouverte 2.0 (etalab-2.0) | https://panoramax.ign.fr/ | couleur vraie des murs, étages et rez-de-chaussée cachés à l'avion (lus à la demande, jamais livrés avec le jeu) |

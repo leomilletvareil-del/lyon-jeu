@@ -15,20 +15,8 @@ Projet commencé le 14 novembre 2026 dans une conversation Claude (projet « GTA
 3. **Relief et monuments** : zone de 2,1 × 2,7 km (7 774 bâtiments, 2 873 tronçons, 9 065 arbres, 721 feux) ; Fourvière à 113 m et Croix-Rousse à 67 m au-dessus de la Presqu'île ; maquette réelle des Terreaux ; modèles dédiés (basilique de Fourvière, tour métallique, cathédrale Saint-Jean, Hôtel-Dieu, Palais de Justice, Saint-Nizier, Saint-Bruno, clocher de la Charité, fontaines, Gros Caillou, passerelles) ; 20 églises en forme d'église ; façades monumentales ; toits en tuiles.
 4. **Le jeu** : GPS par les rues ; missions taxi, livraison express, contre-la-montre (4 circuits, médailles, records), fuite ; état de la voiture, panne, 5 garages, 4 voitures à acheter, 8 couleurs ; boost, primes de dérapage et de frôlement, 41 lieux à découvrir ; bruitages.
 
-## Limites connues
+5. **Version 5, reprise complète** (22 et 23 décembre 2026) : tout est refait par une quinzaine d'équipes. Vrais immeubles de la maquette de la Métropole (24 503 bâtiments des neuf arrondissements, façades lues sur photos, couleurs étalonnées sur les vues de rue), sol d'après le plan topographique officiel et la photo 2023, relief au laser, arbres et mobilier relevés, commerces du jour (OpenStreetMap, registre des entreprises, vues de rue), monuments d'après la maquette, personnages, parc de véhicules, armes, police, histoire en trois actes, téléphone, intérieurs. Mis en ligne le 23 décembre 2026 sur Cloudflare, à partir de GitHub.
 
-- Les missions n'ont été jouées qu'en pilote automatique : difficulté et gains à régler d'après les parties de Léo.
-- Fluidité jamais mesurée sur un vrai ordinateur.
-- Relief à 90 m de précision : collines plus arrondies qu'en vrai, ni escaliers ni murs de soutènement.
-- Hors Terreaux, monuments construits d'après leurs proportions, pas relevés. Façades dessinées, pas photographiées.
-- Pas de tunnels (Croix-Rousse, Fourvière) ni de funiculaires.
-- On ne peut pas sortir de la voiture ; pas de missions scénarisées avec personnages ; pas de dégâts visibles sur la carrosserie.
+## Où en est le jeu
 
-## Pistes, par ordre de priorité
-
-1. Retour de Léo : images par seconde en qualité Équilibrée, ressenti de conduite, difficulté et gains des missions.
-2. Maquettes CityGML des 1er, 2e, 4e et 5e arrondissements depuis data.grandlyon.com (à télécharger par Léo) pour donner à tous les bâtiments leur forme réelle.
-3. Photos de façades et de sols prises par Léo (il est photographe) pour les lieux principaux.
-4. Sortir de la voiture et marcher, missions scénarisées, dégâts visibles.
-5. Escaliers, murs de soutènement, tunnels, funiculaires.
-6. Hébergement gratuit du jeu (par exemple Cloudflare Pages ou GitHub Pages) si Léo veut le partager hors de claude.ai.
+L'état de chaque domaine est dans `docs/journal/<équipe>.md`, la mesure de l'exactitude dans `docs/EXACTITUDE.md`. Les limites et les pistes des prototypes 1 à 4 ne valent plus.

@@ -1,0 +1,57 @@
+# Ferme des voix et des sons : synthèse vocale et musique par des modèles libres, sur les machines gratuites de GitHub (4 cœurs, sans carte graphique). Lancé par tools/son/ferme.sh, jamais à la main.
+#   plan : tools/son/commande.json = { phases: [[lots], [lots]] } ; un lot = une machine = { n, etape, faire, … } ; la seconde phase attend la fin de la première
+#   lot  : tools/son/lot.sh installe ce qu'il faut pour l'étape, calcule, et renvoie aussitôt ses fichiers sur sa propre branche resultats/voix-<nom>-<n>
+name: voix
+on:
+  push:
+    branches: ['voix/**']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      un: ${{ steps.p.outputs.un }}
+      deux: ${{ steps.p.outputs.deux }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/son, fetch-depth: 1 }
+      - id: p
+        run: |
+          echo "un=$(jq -c '[.phases[0][].n]' tools/son/commande.json)" >> "$GITHUB_OUTPUT"
+          echo "deux=$(jq -c '[(.phases[1] // [])[].n]' tools/son/commande.json)" >> "$GITHUB_OUTPUT"
+  un:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        n: ${{ fromJSON(needs.plan.outputs.un) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: calcul
+        env: { JETON: '${{ github.token }}', DEPOT: '${{ github.repository }}', N: '${{ matrix.n }}' }
+        run: bash tools/son/lot.sh "$N"
+  deux:
+    needs: [plan, un]
+    if: ${{ !cancelled() && needs.plan.outputs.deux != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        n: ${{ fromJSON(needs.plan.outputs.deux) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: calcul
+        env: { JETON: '${{ github.token }}', DEPOT: '${{ github.repository }}', N: '${{ matrix.n }}' }
+        run: bash tools/son/lot.sh "$N"

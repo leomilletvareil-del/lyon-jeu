@@ -20,7 +20,7 @@ vEt = vec2(1., 0.);
   #endif
   #ifdef B_NUIT
   if (abs(aInf.z - ${CODE.PHOTO}.) < .5) { vec4 e = texelFetch(uEtat, ivec2(int(aInf.w + .5), int(getIndirectIndex(gl_DrawID))), 0); float c = floor(e.b * 255. + .5) - 1.; vEt = vec2(c, e.g); if (c >= 0.) vUvm = caseUv(1000. + c, aUv); }
-  if (abs(aInf.z - ${CODE.ROBE}.) < .5) { int li = int(getIndirectIndex(gl_DrawID)); float c = floor(texelFetch(uEtat, ivec2(int(aInf.w + .5), li), 0).a * 255. + .5) - 1.; vEt.x = c; vEt.y = aInf.x < 31.5 ? texelFetch(uEtat, ivec2(int(aInf.x + .5), li), 0).g : 0.; if (c >= 0.) vUvm = caseUv(c, aUv); vInf.x = float(ENDUIT); }
+  if (abs(aInf.z - ${CODE.ROBE}.) < .5) { int li = int(getIndirectIndex(gl_DrawID)); float c = floor(texelFetch(uEtat, ivec2(int(aInf.w + .5), li), 0).a * 255. + .5) - 1.; vEt.x = c; vEt.y = aInf.x < 31.5 ? texelFetch(uEtat, ivec2(int(aInf.x + .5), li), 0).g : 0.; vUvm = c >= 0. ? caseUv(c, vec2(aUv.x, 1. - aUv.y)) : aUv * vec2(18., 4.); vInf.x = float(ENDUIT); }
   #endif
   #ifdef B_LETTRE
   if (aInf.y > .5) { vec4 e = texelFetch(uEtat, ivec2(int(aInf.y - .5), ${ETATS.haut} + int(getIndirectIndex(gl_DrawID))), 0); if (abs(aInf.x - ${T.LUEUR}.) < .5) vEt.x = e.a; else if (e.b > .001) transformed = vec3(0.); } // lueur : lampes de la boutique ; nom : la photo du bandeau le porte déjà
@@ -71,7 +71,7 @@ mat3 bRep(vec3 p, vec3 n, vec2 uv) { vec3 a = dFdx(p), b = dFdy(p); vec2 s = dFd
     vec2 b = smoothstep(vec2(.034), vec2(.012), e) * (1. - c) * smoothstep(.030, .006, w.yy); bNor = normalize(vec3(bNor.xy + vec2(sign(fract(x) - .5), sign(fract(y) - .5)) * b * .85, bNor.z)); }
   if (cd == ${CODE.PHOTO} && vEt.x > -.5) { base = texture2D(uEns, vUvm).rgb; bRug = .55; bMet = 0.; bNor = vec3(0., 0., 1.); bEmi = base * .55 * uNuit * vEt.y; }
   if (cd == ${CODE.ROBE} && vEt.x > -.5) { // devanture entière en vraie photo ; vitrage non percé = verre sombre ; la nuit, le bandeau est éclairé quand la boutique l'est
-    vec4 t = texture2D(uEns, vUvm); float v = smoothstep(.62, .38, t.a); base = mix(t.rgb, vec3(.014, .016, .018), v); bRug = mix(.72, .07, v); bMet = 0.; bNor = vec3(0., 0., 1.); bEmi = t.rgb * vEt.y * uNuit * .5 * (1. - v); }
+    vec4 t = texture2D(uEns, vUvm); float v = smoothstep(.62, .38, t.a); float lp = dot(t.rgb, vec3(.2126, .7152, .0722)); t.rgb = mix(vec3(lp), t.rgb, .9) / (1. + max(0., lp - .28)); base = mix(t.rgb, vec3(.014, .016, .018), v); bRug = mix(.72, .07, v); bMet = 0.; bNor = vec3(0., 0., 1.); bEmi = t.rgb * vEt.y * uNuit * .5 * (1. - v); }
   if (cd == 0 || cd == ${CODE.NUIT} || cd == ${CODE.REFEND}) { // usure : bas des murs sali, voile de poussière
     #ifdef B_LIB
     float g = textureGrad(uLibA, vec3(vMo.xz * .11 + vMo.y * .07, 4.), dx * .1, dy * .1).g / uMoy[4].g, g2 = textureGrad(uLibA, vec3(vUvm * .37 + .2, 5.), dx * .4, dy * .4).g / uMoy[5].g;
@@ -105,17 +105,19 @@ mat3 bRep(vec3 p, vec3 n, vec2 uv) { vec3 a = dFdx(p), b = dFdy(p); vec2 s = dFd
 uniform sampler2DArray uPie, uFon; uniform highp sampler2D uPan; uniform float uJour; uniform vec4 uRue; uniform vec3 uSol; uniform float uMouille; vec3 pEmi = vec3(0.); vec3 pN = vec3(0., 0., 1.), pRd = vec3(0.); float pOp = 0., pNu = 0.; vec3 pDif = vec3(0.);
 #ifdef SIMPLE
 #define NUITF .45
+#define RASE 1.9
 #else
 #define NUITF 1.
+#define RASE 2.7
 #endif
 vec2 proj(vec3 p) { float k = 5. / (5. + p.z); return vec2(.5 + p.x * .2 * k, .5 - (p.y - 1.6015) / 3.203 * k); }
 /** pièce en deux calques : devant, les objets proches de la glace, chacun rattaché à un plan (de face, horizontal ou de côté) que le rayon coupe exactement ; derrière, le fond sans eux, plaqué sur les murs, le sol et le plafond.
     Aucun pas à pas : ni hachures ni images doubles, quel que soit l'angle. Au loin, un seul plan moyen. Rend la couleur, et la profondeur touchée (m). */
 vec4 lisPiece(vec3 p0, vec3 r, float c, float lod0, bool envers) {
-  int ic = int(c + .5), k1 = -1; r /= max(r.z, 1e-3); r.xy /= sqrt(1. + dot(r.xy, r.xy) / 3.4); // en vue rasante, la profondeur se tasse
+  int ic = int(c + .5), k1 = -1; r /= max(r.z, 1e-3); float rase = length(r.xy); r.xy /= sqrt(1. + rase * rase / 3.4); // en vue rasante, la profondeur se tasse
   vec4 fk = texelFetch(uPan, ivec2(6, ic), 0); float zm = fk.x; if (abs(r.x) > 1e-3) zm = min(zm, (2.5 - sign(r.x) * p0.x) / abs(r.x)); if (abs(r.y) > 1e-3) zm = min(zm, (r.y > 0. ? 3.2 - p0.y : p0.y) / abs(r.y)); zm = clamp(zm, .02, fk.x);
   vec2 uf = clamp(proj(p0 + r * zm), vec2(.003), vec2(.997)), g = vec2(0.); vec3 f = textureLod(uFon, vec3(uf, c), clamp(lod0 - 1. + zm * .16, 0., 6.)).rgb, o = vec3(0.); float z = zm, s = 0.; bool cache = false;
-  if (lod0 > 1.35) { z = min(fk.z, zm); g = proj(p0 + r * z); if (abs(g.x - .5) < .498 && abs(g.y - .5) < .498) s = smoothstep(.38, .58, textureLod(uFon, vec3(g, c), clamp(lod0 - 1., 0., 5.)).a); }
+  if (lod0 > 1.35 || rase > RASE) { z = min(fk.z, zm); g = proj(p0 + r * z); if (abs(g.x - .5) < .498 && abs(g.y - .5) < .498) s = smoothstep(.38, .58, textureLod(uFon, vec3(g, c), clamp(lod0 - 1., 0., 5.)).a); }
   else {
     int nk = int(fk.y + .5); vec2 ta = vec2(textureSize(uPie, 0).xy);
     for (int k = 0; k < 15; k++) {

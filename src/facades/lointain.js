@@ -57,8 +57,11 @@ const plat = (b) => (b._plat ??= b.t.filter((t) => t.m === 'toit_bitume').length
 export function lointain(tuiles, idx0, lo, cote, sans = { ids: new Set(), cles: new Set() }, leger = false) {
   const m = new Maille(1 << 16), bats = [], so = new Solides();
   const dehors = { fac: 0, fen: 0 };
-  for (const [cle, im, rang] of tuiles) for (let ib = 0; ib < im.length; ib++) {
-    const b = im[ib], id = idx0 + rang + ib, cache = sans.ids.has(b.id) || !!(b.mo && sans.cles.has(b.mo)), n0 = m.n, k0 = m.k, j0 = m.j, g = graine(b.id), r = tirage(g); m.bat = id; m.pal = 0; m.alea = g & 16383;
+  // paquets d'immeubles voisins (cases de 64 m), triés à part au moment de dessiner ; dans chacun : le volume (murs, toits), les fenêtres, puis les détails de toit
+  const amas = [], DE = []; let AM = null; const details = () => { if (!DE.length) return; m.tout = true; for (const [b, plans, g, id] of DE) { m.bat = id; m.pal = 0; m.alea = g & 16383; m.drap = 0; m.photo = 255; m.pw = 0; m.ao = 1; if (!leger) { traitsLoin(m, b, plans); if (b.gen) chassisLoin(m, b, plans, g); } souches(m, b, plans, g, leger ? -1 : 0); releves(m, b, plans, g, 0); } m.tout = false; DE.length = 0; if (AM) AM.f = m.j; };
+  const place = (b) => { let x = 0, z = 0, n = 0; for (const f of b.f) if (f.p && f.p.length > 2) { x += f.o[0]; z += f.o[1]; n++; } return n ? Math.floor(x / n / 64) * 4096 + Math.floor(z / n / 64) : 0; };
+  for (const [cle, im, rang] of tuiles) { const cases = im.map(place), ordre = im.map((_, i) => i).sort((p, q) => cases[p] - cases[q] || p - q); for (const ib of ordre) {
+    if (AM && AM.c !== cle + cases[ib]) details(); const b = im[ib], id = idx0 + rang + ib, cache = sans.ids.has(b.id) || !!(b.mo && sans.cles.has(b.mo)), n0 = m.n, k0 = m.k, j0 = m.j, g = graine(b.id), r = tirage(g); m.bat = id; m.pal = 0; m.alea = g & 16383;
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9; const pages = new Set();
     for (const f of b.f) {
       if (!f.p || f.p.length < 3) continue; const q = repere(f), bo = f._b = bornes(f.p), oc = oclMur(f, bo); dehors.fac++;
@@ -114,10 +117,10 @@ export function lointain(tuiles, idx0, lo, cote, sans = { ids: new Set(), cles: 
       so.toit(bats.length, pp, m.couche); pp.forEach((p) => { if (p[1] > y1) y1 = p[1]; if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[2] < z0) z0 = p[2]; if (p[2] > z1) z1 = p[2]; if (p[1] < y0) y0 = p[1]; });
       plans.push({ t, pl }); if (b.gen) { terrasse(m, b, t, pl, g, 0); m.drap = DR.TOIT; }
     }
-    m.drap = 0; m.photo = 255; m.pw = 0;
-    if (!leger) { traitsLoin(m, b, plans); if (b.gen) chassisLoin(m, b, plans, g); } souches(m, b, plans, g, leger ? -1 : 0); releves(m, b, plans, g, 0);
+    m.drap = 0; m.photo = 255; m.pw = 0; if (!cache) DE.push([b, plans, g, id]);
     if (cache) { m.n = n0; m.k = k0; m.j = j0; }
+    else if (m.k > k0 || m.j > j0) { const c = cle + cases[ib]; if (AM?.c !== c) amas.push(AM = { c, x0, y0, z0, x1, y1, z1, a: k0, b: m.k, d: j0, e: m.j }); else { AM.x0 = Math.min(AM.x0, x0); AM.y0 = Math.min(AM.y0, y0); AM.z0 = Math.min(AM.z0, z0); AM.x1 = Math.max(AM.x1, x1); AM.y1 = Math.max(AM.y1, y1); AM.z1 = Math.max(AM.z1, z1); AM.b = m.k; AM.e = m.j; } }
     bats.push({ x: b.f.map((f) => f._x), cache, id: b.id, idx: id, cle, bb: [x0, y0, z0, x1, y1, z1], sol: b.y0, pages: [...pages], st: b.st, adr: b.adr, te: b.te, tv: b.tv || (b.co ? b.te : null), prof: style(b).tab });
-  }
-  return { geo: m.emballe(), bats, solides: so.emballe(), stats: { ...dehors, tri: (m.k + m.j) / 3, som: m.n } };
+  } }
+  details(); return { geo: m.emballe(), amas: new Float32Array(amas.flatMap((q) => [q.x0 - 1.2, q.y0 - 3, q.z0 - 1.2, q.x1 + 1.2, q.y1 + 6, q.z1 + 1.2, q.a, q.b, q.d, q.e, q.f ?? q.e])), bats, solides: so.emballe(), stats: { ...dehors, tri: (m.k + m.j) / 3, som: m.n } };
 }

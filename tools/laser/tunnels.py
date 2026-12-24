@@ -37,6 +37,24 @@ def tend(y, fixe, plafond, A, B, D, n):
             v = min(y[i] + 1.9 * (s / w - y[i]), plafond[i]); m = max(m, abs(v - y[i])); y[i] = v
         if m < 1e-4: break
     return y
+def garde_centre(O, PO):
+    """au centre, le sol est déjà bâti sur les altitudes publiées : elles ne bougent pas ; au-dehors, l'écart s'installe sur 80 m"""
+    f = RAC + '/public/ville/relief/tunnels.json'
+    if not os.path.exists(f): return
+    v = json.load(open(f)); T = {o['cle']: o for o in v['tunnels']}; hors = lambda x, z: math.hypot(max(CENTRE[0] - x, 0, x - CENTRE[2]), max(CENTRE[1] - z, 0, z - CENTRE[3])); n = 0
+    for o in O:
+        a = T.get(o['cle'])
+        if not a: continue
+        c = np.array(a['axe'])
+        for q in o['axe']:
+            d = np.hypot(c[:, 0] - q[0], c[:, 1] - q[1]); i = int(d.argmin())
+            if len(c) > 1: j = min(max(i, 0), len(c) - 1); k = min((k for k in (j - 1, j + 1) if 0 <= k < len(c)), key=lambda k: d[k]); w = d[k] / max(d[k] + d[j], 1e-6); y = c[j, 2] * w + c[k, 2] * (1 - w)
+            else: y = c[0, 2]
+            w = min(1., hors(q[0], q[1]) / 80); w = w * w * (3 - 2 * w); n += w < 1; q[2] = round(float(y + (q[2] - y) * w), 2)
+    P = {(p['x'], p['z']): p['y'] for p in v['portails']}
+    for p in PO:
+        w = min(1., hors(p['x'], p['z']) / 80); w = w * w * (3 - 2 * w); y = P.get((p['x'], p['z']), p['y']); p['y'] = round(y + (p['y'] - y) * w, 2)
+    print('altitudes gardées au centre :', n, 'points')
 def principal():
     t0 = time.time(); L = Lecteur(); Z = arrondissements().buffer(900); V = []; vus = set()
     for p, g in osm.lit('voies'):
@@ -110,6 +128,6 @@ def principal():
             if p.get(q): o[c] = p[q]
         pente = np.abs(np.diff(v[i])) / np.maximum(np.hypot(*np.diff(x, axis=0).T), .1); o['pente'] = round(float(pente.max()) * 100, 1); O.append(o)
     utiles = {tuple(q[:2]) for o in O for q in (o['axe'][0], o['axe'][-1])}; PO = [dict(x=round(float(P[i, 0]), 2), z=round(float(P[i, 1]), 2), y=round(float(v[i]), 2), cap=round(c, 3), famille=g) for i, g, c in portails if (round(float(P[i, 0]), 2), round(float(P[i, 1]), 2)) in utiles]
-    assert np.isfinite([q for o in O for a in o['axe'] for q in a]).all(); ecrit_json(RAC + '/public/ville/relief/tunnels.json', dict(version=1, tunnels=O, portails=PO)); print(len(O), 'tunnels,', len(PO), 'portails,', os.path.getsize(RAC + '/public/ville/relief/tunnels.json') // 1024, 'Ko', round(time.time() - t0, 1), 's')
+    garde_centre(O, PO); assert np.isfinite([q for o in O for a in o['axe'] for q in a]).all(); ecrit_json(RAC + '/public/ville/relief/tunnels.json', dict(version=1, tunnels=O, portails=PO)); print(len(O), 'tunnels,', len(PO), 'portails,', os.path.getsize(RAC + '/public/ville/relief/tunnels.json') // 1024, 'Ko', round(time.time() - t0, 1), 's')
     for o in sorted(O, key=lambda o: -math.hypot(o['axe'][0][0] - o['axe'][-1][0], o['axe'][0][1] - o['axe'][-1][1]))[:40]: print(f"{o['genre']:12s}{o['nom'][:44]:46s}{o['axe'][0]} -> {o['axe'][-1]} bas {min(q[2] for q in o['axe'])} pente {o['pente']} % {o['bouts']}")
 if __name__ == '__main__': principal()

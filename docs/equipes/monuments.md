@@ -38,7 +38,10 @@ La chaussée et les trottoirs appartiennent à l'équipe rues (`pontAt`). Chaque
 | `maquette.py`, `soupe.py` | lecture des maquettes, triangulation, images ouvertes puis refermées (`PLAFOND`, `REDUIT` pour les aperçus) |
 | `plans.py`, `formes.py`, `statues.py`, `outils.py` | façades redressées et sculptées, moulures, colonnes, statues, vitraux, portes, remplages |
 | `monument.py` | classe `Monument` : annexes, photos corrigées, marches, socles, occlusion |
-| `details.py`, `centre2.py`, `theatres.py`, `ville3.py` | une fonction par monument ; `auto` pour les autres |
+| `details.py`, `centre2.py`, `centre3.py`, `theatres.py`, `sites.py`, `ville3.py` | une fonction par monument, sinon `auto` (la vraie photo, menuiseries redessinées sur l'ancien) ; `sites.py` : ruines tirées du laser |
+| `depuis_ordinaire.py` | prend un immeuble ordinaire comme monument quand la maquette remarquable n'existe pas (Saint-Polycarpe, Saint-Just, loge du Change, serres du parc) ; `ORDINAIRES` dans `liste.py` |
+| `redresse.py`, `exactitude.py`, `ortho.py` | corrections au laser 2023, mesure des écarts, photo aérienne 2023 pour placer un objet |
+| `kit.py`, `ferme.sh`, `ferme.mjs`, `recolte.py` | fabrication sur la ferme (ci-dessous) |
 | `fabrique.py` | un monument -> `<cle>.glb` + étape (`raw/eq_monuments/etapes/`) + aperçu `/tmp/v/ap_<cle>.jpg` |
 | `rangement.py` | `loin.pk`, secteurs, `monuments.json`, `emprises.json` ; sans danger à tout moment |
 | `un.sh` / `lot.sh` | quelques prioritaires dans la file normale / longue série en place de fond |
@@ -48,3 +51,12 @@ tools/monuments/un.sh fourviere saint_jean            # fabrique et range, un pa
 tools/verrou.sh flock /tmp/mon_equipe env LYON_VERROU=1 node tools/photo.mjs lab/monuments.js fourviere,nuit_fourviere
 ```
 Un nouveau monument : une ligne dans `liste.py`, `remplace.py` puis `extrait_ordinaires.py`, `emprises.py`, `un.sh <cle>` ; une fonction du même nom dans `ville3.py` pour le soigner. Mémoire : un monument à la fois, 300 à 600 Mo.
+
+## Fabriquer sur la ferme (tout Lyon en dix minutes, rien sur la machine commune)
+1. `python3 tools/monuments/kit.py` (la ville) ou `kit.py --centre` : maquettes, photos et relevés utiles, données ouvertes seulement, vers la branche `kit/monuments` ou `kit/monuments-centre`. À refaire quand `liste.py` gagne un monument.
+2. `nohup setsid tools/monuments/ferme.sh <nom> <clé,clé> <clé> … > /tmp/v/f.log 2>&1 &` : un groupe = une machine, un processus par monument ; au retour, `recolte.py` contrôle chaque modèle et le met en place, puis `rangement.py`.
+3. Machine éteinte entre-temps : `tools/ferme/reprend.sh mon-<nom>-<heure> <dossier>`, puis `python3 tools/monuments/recolte.py <dossier>`.
+4. Regarder les aperçus `<dossier>/ap/*.jpg`, puis le vrai jeu par `tools/ferme/images.sh`.
+
+## Redessiner une façade (méthode)
+`centre3.facade_nette(m, f, panneaux)` : un panneau par ouverture, profondeurs comptées depuis le plan de la façade ; `pilastre`, `piedestal`, `corniche`, `garde_balustres`, `marches` par-dessus. Hauteurs lues sur la photo (elle est plaquée au plan du toit : ce qui est en retrait y paraît 0,7 à 1,6 m trop haut), sol, palier et marches lus au laser. Verrières : `ville3.verriere` carrelle chaque pan de vitrages nets.

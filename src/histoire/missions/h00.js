@@ -42,7 +42,7 @@ export default {
 
     // un crochet : une cuisine éclairée, une voix
     yield* h.trajet('helene', 'Reprends la voiture, monte jusqu’à la montée Saint-Barthélemy', { cause: 'route_fourviere', apres: 4, ecart: 2, coupe: 24, titre: '22 h 25', heure: 22.4, rayon: 14 }); const F = h.mur('helene'); yield* h.agit([F[0] + Math.sin(F[2]) * 1.2, F[1] + Math.cos(F[2]) * 1.2, F[2] + Math.PI], 'Sonner', { ligne: 'On t’attend dans une cuisine', r: 2.4 });
-    yield* h.facade('cuisine', { porte: F, h: 5.2, recul: 10 }); yield* h.ellipse('', { heure: 22.72, ambiance: 'nuit' }); h.joue('dehors'); yield* h.marche('haut_chazeaux', 'Rentre à pied, par la montée des Chazeaux', { rayon: 3 });
+    yield* h.facade('cuisine', { porte: F, h: 4.4, recul: 8.5, fenetre: true }); yield* h.ellipse('', { heure: 22.72, ambiance: 'nuit' }); h.joue('dehors'); yield* h.marche('haut_chazeaux', 'Rentre à pied, par la montée des Chazeaux', { rayon: 3 });
 
     // le téléphone, sous les cloches : on ne saura ce qu'il a dit qu'à la toute fin
     const L = h.l('telephone'), moi = h.moi(), dit = (r) => [{ qui: 'lucien', nom: 'Lucien', voix: 'lucien', parle: moi.parle }, r.texte, { cle: r.cle }], B = h.pt('haut_chazeaux'); m.jeu.bus.emet('cloches', { x: B.x, z: B.z, moins: 15 });

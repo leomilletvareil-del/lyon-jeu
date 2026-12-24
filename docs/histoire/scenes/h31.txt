@@ -1,0 +1,71 @@
+@ h31 « Opération escargot » — Lundi 7 décembre, 17 h 30, heure de pointe. La Presqu'île et ses ponts. Zef, et une voix.
+# Karim dirige quarante taxis depuis des années, d’une pièce sans fenêtre. Il n'en sort pas. Personne ne le dit.
+
+== annonce [sms:karim] | Lundi, midi. Karim n'écrit jamais.
+1 karim : Onze millions, ça pèse lourd. Ça arrive ce soir, par le sud, en trois fourgons. J'ai quarante voitures et une ville étroite. Appelle.
+
+== central [tel:karim] | Zef, en scooter, à l'arrêt. L'oreillette. Derrière la voix de Karim, une pendule et quarante moteurs.
+2 karim : Allô la Colline. À tous. Ce soir, on ne prend pas de clients.
+3 zef : Tu leur as dit quoi ?
+4 karim : La vérité. Que c'est pour toi.
+5 zef : Et y viennent ?
+6 karim : Y en a trois qui ont demandé si y avait un pourboire. Les autres roulent déjà.
+7 karim : Je te mets la carte sous les yeux. Moi, je l'ai sous les paupières.
+
+== nasse [variantes] | Une voiture se met en travers.
+8 karim : Taxi douze, pont Bonaparte. Tombe en panne. Avec conviction.
+9 karim : Taxi vingt-sept. Vous cherchez votre lentille de contact. Au milieu.
+10 karim : Taxi quatre. Accident léger, avec une collègue. Prenez le temps du constat.
+11 karim : Taxi trente et un, ouvrez le capot. Regardez-le tristement.
+12 karim : Taxi neuf, demi-tour. En onze fois.
+
+== nasse_ok | Plus rien ne bouge, de la Saône au Rhône.
+13 karim (un temps) : Écoute-moi ça. Le silence d'une ville qui klaxonne.
+
+== echec_coule [variantes] | Ils sont passés.
+14 karim : Allô la Colline, ça coule. Ça coule par le sud.
+15 karim : On a un trou dans la nasse. C'est ma faute. On recommence.
+
+== balises | Quai après quai, pare-chocs contre pare-chocs. Trois fourgons gris, quelque part au milieu.
+16 karim : Une balise sur chacun. Sous l'aile. Ils ont le chauffage, ils ne descendront pas.
+17 zef : Et s'ils descendent ?
+18 karim : Alors tu livres une pizza.
+
+== balise [variantes] | Une balise de plus.
+19 zef : Et d'une.
+20 zef : Pardon, monsieur. Lacet.
+21 zef : Et de trois. Je sens plus mes doigts.
+
+== chauffeur [variantes] | Une vitre se baisse.
+22 ravaleur : Oh ! Tu fais quoi, là ?
+23 ravaleur : Il a touché au fourgon ! Le petit au bonnet !
+
+== force | Le troisième fourgon a compris. Il monte sur le trottoir.
+24 karim : Le trois décroche ! Il prend le quai à l'envers !
+25 zef : Il va où ?
+26 karim : Il a le choix entre moi et la Saône.
+27 karim (il coupe tous les autres ; plus bas) : Zef. Il me manque une voiture. Au dernier barrage. J'ai plus personne.
+28 zef : T'as quarante voitures !
+29 karim : Trente-neuf.
+
+== karim_sort | Le bout du quai. Le fourgon arrive. Rien pour l'arrêter. Alors, de la rue d'à côté, une très vieille berline beige sort au pas, tous phares allumés, et se met en travers. Le fourgon s'arrête à un mètre.
+30 zef : C'est qui, ça ?
+31 karim (sa voix ne vient plus de l'oreillette ; elle vient de la berline) : …Allô la Colline.
+
+== karim_visage | Il est descendu. Il se tient à la portière. Il a un gilet, des pantoufles, et il regarde le ciel comme on regarde l'heure.
+32 zef : Karim ?
+33 karim : C'est haut.
+34 zef : Quoi ?
+35 karim : Le plafond.
+36 zef (longtemps après) : Ça fait combien de temps ?
+37 karim : Six ans. Je connaissais les rues. Je savais pas qu'y avait du vent dedans.
+38 zef : Tu veux que je te ramène ?
+39 karim (il réfléchit) : Non. Prends les quais. Je vais regarder.
+
+== dorment | La carte, sur le téléphone. Trois points gris s'arrêtent, l'un après l'autre, au même endroit.
+40 karim : Ils dorment derrière l'Opéra. Rue Joseph-Serlin. Tous les trois.
+41 zef : L'Opéra.
+42 karim : Demain soir, il y a un dîner sur la scène. Trois cents couverts. J'ai deux clients qui ont pleuré pour y être.
+
+== bilan | Procès-verbal, B. Mermet.
+43 basile : Quarante taxis, zéro course. Le secrétaire a mis deux heures dix pour rentrer. À pied.

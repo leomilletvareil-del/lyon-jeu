@@ -37,8 +37,15 @@ function plan(s, i) {
 const hPan = (s, i, x, z) => { const k = plan(s, i), a = s.t[k] * 3; return s.pl[k] * (x - s.p[a]) + s.pl[k + 1] * (z - s.p[a + 2]) + s.pl[k + 2] + s.p[a + 1]; };
 export class Collisions {
   constructor() { this.S = new Set(); this.vus = new Set(); }
-  ajoute(s, bats) { if (!s) return null; s.bats = bats; this.S.add(s); return s; }                 // bats : numéro local -> immeuble
-  retire(s) { if (s) this.S.delete(s); }
+  ajoute(s, bats) { if (!s) return null; s.bats = bats; this.S.add(s); this.tour = (this.tour || 0) + 1; return s; }                 // bats : numéro local -> immeuble
+  retire(s) { if (s) { this.S.delete(s); this.tour = (this.tour || 0) + 1; } }
+  /** murs au sol à moins de r mètres, pour le voile : 6 nombres chacun (x, z, direction, longueur, hauteur la plus basse du haut du mur) */
+  ecrans(x, z, r) {
+    const O = []; for (const s of this._pres(x, z, r)) { s.hm ||= new Float32Array(s.nf).fill(NaN); this._cases(s, x, z, r, (i) => {
+      if (i >= s.nf) return; const k = i * NF, f = s.f, L = f[k + 4]; if (!(f[k + 9] & 64) || L < 1.2 || s.bats[f[k + 11]]?.cache) return;
+      if (Number.isNaN(s.hm[i])) { let m = 1e9; const a = f[k + 7], n = f[k + 8]; for (let q = 0; q <= 8; q++) { const u = L * (.004 + .992 * q / 8); let h = -1e9; for (let p = a, j = a + n - 1; p < a + n; j = p++) { const u0 = s.c[j * 2], u1 = s.c[p * 2]; if ((u0 > u) === (u1 > u)) continue; const y = s.c[j * 2 + 1] + (s.c[p * 2 + 1] - s.c[j * 2 + 1]) * (u - u0) / (u1 - u0); if (y > h) h = y; } if (h < m) m = h; } s.hm[i] = m; }
+      if (s.hm[i] - f[k + 5] > 2.5) O.push(f[k], f[k + 1], f[k + 2], f[k + 3], L, s.hm[i]); }); } return { W: new Float32Array(O), n: O.length / 6 };
+  }
   /** pour chaque morceau dont la boîte touche le carré ; fn(s, i) sur les objets des cases */
   *_pres(x, z, r) { for (const s of this.S) if (x + r > s.x0 && x - r < s.x1 && z + r > s.z0 && z - r < s.z1) yield s; }
   _cases(s, x, z, r, fn) { const v = this.vus; v.clear(); for (let a = Math.max(0, Math.floor((x - r) / P) - s.gx); a <= Math.min(s.nx - 1, Math.floor((x + r) / P) - s.gx); a++) for (let b = Math.max(0, Math.floor((z - r) / P) - s.gz); b <= Math.min(s.nz - 1, Math.floor((z + r) / P) - s.gz); b++) { const k = b * s.nx + a; for (let q = s.tete[k]; q < s.tete[k + 1]; q++) { const i = s.liste[q]; if (!v.has(i)) { v.add(i); fn(i); } } } }

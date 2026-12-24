@@ -2,6 +2,16 @@
 
 **Pour reprendre** : `cd /home/claude/raw/eq_photo && nohup setsid ./boucle.sh >> boucle.log 2>&1 &` : le centre (30 secteurs, le plus vu d'abord) puis toute la ville, tout seul ; une seconde boucle s'arrête d'elle-même. État : `eq_photo/etat.json` (par secteur : version, secondes de processeur, Mo). Après toute modification validée des outils : `./fige.sh` (la boucle travaille sur la copie figée `eq_photo/chaine/`).
 
+## 23 décembre, 21 h
+**Fait**
+- 20 h 30 : **toute la ville récoltée et posée en version 9** : 223 secteurs, 24 503 immeubles, `s_*` 101 Mo + `p_*` 42 Mo, aucun refusé. 40 263 façades ont leur couleur mesurée depuis la rue. Chef prévenu (« ville posée »).
+- Horizon relancé avec les vraies teintes des neuf arrondissements (`eq_photo/horizon.log`).
+**En cours : version 10, les vues de la rue dans la lecture** (`rue.py`, `marie()`) : là où un toit ou un arbre cache le mur à l'avion (48 415 façades, liste `besoins.json` faite par `facades_kit.py`), la façade est redressée depuis un panorama de la Métropole et prend la place de la partie cachée. La pose de chaque panorama est d'abord recalée sur les façades bien vues d'avion (`pose_vraie` : écart typique 1 à 2 m, deux caps sur vingt-quatre à l'envers). Vus ainsi : vrais premiers étages, vraies vitrines, vraies portes.
+- **Partis sur la ferme, à récolter (dans n'importe quel ordre, ils se complètent) : `centre-213956`** (les 30 secteurs du centre) **et `ville-214505`** (les 193 autres), tous deux en version 11 : vues de rue du relevé en voiture partout, panoramas à pied accordés par DEVANTURES au centre (`poses_accord.npz` : `python3 tools/facades/rue.py accordes` après une nouvelle récolte de leur part), immeubles neufs et communes voisines du LASER (7 857 volumes). `tools/ferme/facades.sh recolte <nom>`, puis planches de contrôle du centre dans `raw/eq_photo/ferme/recu/centre-213956/essai_I_J.jpg`. (`ville-211336` et `essai2-211630` : annulés, dépassés.)
+- Essai `essai-205114` (secteurs 2_5, 2_3, 5_1, 9_9) : part bien lue 2_5 49 -> 68 %, 2_3 41 -> 58 %, 5_1 -> 90 %, 9_9 -> 89 %. Les photos des maquettes sont reprises du travail 51373185637 (trois jours de garde, mêmes lots) : `PHOTOS_DU_TRAVAIL=51373185637 NOM=ville tools/ferme/facades_kit.py ville tout`, puis `facades.sh envoie ville`.
+**Prochain pas** : juger les planches, envoyer toute la ville en version 10 avant 22 h 15, récolter ; comptage sur 60 façades (`echantillon.py 60 1`, planches `eq_photo/pl/v9_*.jpg`).
+**La boucle locale est en pause** (`raw/eq_photo/pause`) : tout passe par la ferme.
+
 ## 23 décembre, 16 h 50 : TOUTE LA VILLE EST PARTIE SUR LA FERME
 **Envoi : `ville-164512`** (branche `facades/ville-164512`, version 9, 14 lots, 223 secteurs, centre compris). **Pour récolter, même après un arrêt du serveur : `tools/ferme/facades.sh recolte ville-164512`** (contrôle chaque secteur, installe, refait les sommaires, efface les deux branches). État du travail : `gh run list -R leomilletvareil-del/lyon-jeu --workflow facades.yml`.
 **Fait depuis 11 h**

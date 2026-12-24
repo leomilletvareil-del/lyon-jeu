@@ -7,7 +7,7 @@ from toits import toiture, souches
 from propre import carte, pose, masques_mur, mesure_teinte, teinte_vraie, neutre, CAL
 from rue import marie
 warnings.filterwarnings('ignore', category=RuntimeWarning)
-VERSION = 10
+VERSION = 11
 def signature(b):
     """tout ce qui, dans un immeuble, décide de ses images : murs, photos, commerces, portes, étages (un immeuble inchangé n'est pas refait quand son bloc est réassemblé)"""
     return hashlib.md5(repr([[(f['cl'], r2(f['L']), r2(f['v0']), r2(f['v1']), len(f['poly']), [r2(v) for v in f['o']], [round(v) for v in f['sol'] or ()], len(f['src']), [(q.get('nom'), q.get('cat'), q.get('u')) for q in f['boutiques']], f.get('nums'), f.get('seuils'), f.get('peint'), f.get('rue')) for f in b['facades']], b['an'], b['niv'], b['style'], len(b['toits'])]).encode()).hexdigest()[:12]
@@ -314,6 +314,7 @@ def facade(b, f, P, sans_px=False):
             x0, x1, y0, y1 = [int(v) for v in (o['x0'], o['x1'], o['y0'], o['y1'])]; z = im[y0 + 2:y0 + max(5, int((y1 - y0) * o['vf']) - 1), x0 + 2:max(x0 + 3, x1 - 2)]
             if z.size: o['cv'] = [int(v) for v in np.median(z.reshape(-1, 3), 0)[::-1]]; o['vf'] = 0. if max(o['cv']) < .44 * float(np.max(Tv)) else o['vf']      # vitre sombre et unie, pas un volet
     e['ou'] = ouvertures(f, b, d); e['li'] = lignes(f, b, d); e['q'] = r2(r['vu'])
+    if 'rue' in a or 'seul' in a: e['vr'] = 1                  # complétée (ou lue) depuis la rue
     if rue: e['rd'] = rez(f, b, d, p, vis, im, ppm, Tv)
     if rue: moderne(f, b, d, e, p, n, vis, ppm)
     lim = r['lim']; loin = fenetres(mur_.copy(), im, d, Tv, ppm)

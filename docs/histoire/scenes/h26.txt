@@ -1,0 +1,118 @@
+@ h26 « Filature » — Mardi 1er décembre, 17 h 30, brouillard. De la Sûreté à Monplaisir. Fine, seule. La capitaine, Mouton, Lucien sur un écran.
+# Le brouillard mange tout à quinze pas : on suit quelqu'un qu'on ne voit pas, à l'oreille. Ne rien expliquer dans la salle : Fine entend « Papa » avant de comprendre.
+
+== annonce [sms:mado] | Mardi, midi. Un message de Mado, tapé avec un doigt.
+1 mado : Il dort. Il a mangé deux fois. Elle est où ma fille. Enfin, sa fille. Enfin toi.
+
+== guet | Rue Jarente, en face de la Sûreté. On ne voit pas la porte. On l'entend.
+2 fine (son téléphone contre l'oreille, un vieux message) : « Mademoiselle Passot, ici la capitaine Vallon. » Encore.
+3 fine : Là. Derrière la voix. Un oiseau.
+4 fine : Mi, sol dièse. Et elle raccroche.
+5 fine : Le mardi, elle n'est jamais là. Le mardi, personne ne sait où elle est.
+
+== sort | La porte. Des talons plats.
+6 fine (tout bas) : Trente-huit. Du pied gauche, elle hésite.
+
+== suivre [route] | Le brouillard. Des réverbères sans pied. Les pas, devant.
+7 fine : Elle marche comme quelqu'un qui a rendez-vous avec un mort.
+8 fine : Elle ne regarde pas derrière. Elle sait faire. C'est pire.
+9 fine : Rue Victor-Hugo. Elle ralentit.
+
+== vitrine | Elle s'est arrêtée. Une lumière jaune, une clochette de porte.
+10 fine : Une boulangerie.
+11 fine (la clochette, encore) : Une tarte. Ficelle dorée. Pralines.
+12 fine (quelque chose vient de bouger en elle) : …Non.
+
+== pres [variantes] | Trop près. Les pas se sont arrêtés.
+13 fine : Recule. Recule.
+14 fine : Elle m'a entendue respirer.
+
+== loin [variantes] | On ne les entend presque plus.
+15 fine : Je la perds.
+16 fine : Un camion. Tais-toi, le camion.
+
+== quai | La station, le quai. Il y a moins de brouillard ici, et plus de gens. Sur un banc, un homme placide finit une brioche. Il lève les yeux, il voit Fine. Il regarde ses chaussures.
+17 mouton (à ses chaussures) : Faudrait que je les cire.
+18 mouton (sans lever la tête) : Le wagon de queue. On y est mieux, pour descendre sans être vu.
+19 fine (un temps) : …Merci.
+20 mouton : J'ai rien dit. Je parle à mes pieds.
+
+== porte | Monplaisir. Une rue calme, un cinéma fermé depuis longtemps. Au-dessus de la porte, il reste quatre lettres : LA L.
+21 fine (à genoux devant une porte de service) : Bonjour, toi.
+22 fine : Trois goupilles, un ressort fatigué. Il m'avait dit : elle n'ouvre rien. C'est pour t'apprendre.
+
+== couloir | Un couloir, des bobines, une odeur de poussière chaude. Quelque part, un moteur tourne, avec un petit claquement régulier.
+23 fine : Vingt-quatre par seconde.
+
+== prises | La salle. Un seul fauteuil occupé, au quatrième rang. Sur l'écran, Lucien est assis sur une chaise, une écharpe jaune, les mains sur les genoux. L'image tremble un peu. À chaque prise, il se rassoit.
+24 lucien~Lucien, sur l'écran : « Mes enfants… » Non.
+25 lucien~Lucien, sur l'écran : « Mes gones… » Non plus.
+26 lucien~Lucien, sur l'écran : Asseyez-vous. Non. Restez debout, ça ira plus vite.
+27 lucien~Lucien, sur l'écran : « Quand j'étais jeune, j'ai pris un tramway. » …C'est long, comme début.
+28 lucien~Lucien, sur l'écran (il se lève, il se rassoit) : « Vous êtes trois. » Là, c'est sec.
+29 lucien~Lucien, sur l'écran : « J'ai une chose à vous dire, et si vous pouviez ne pas répondre tout de suite… »
+30 jo~Une voix, derrière la caméra (basse, elle sourit) : Papa. C'est la septième.
+31 lucien~Lucien, sur l'écran : Je sais compter, Jo.
+32 lucien~Lucien, sur l'écran : « Zef. Fine. Et celle qui tient l'appareil. Elle aime pas qu'on la filme. »
+33 lucien~Lucien, sur l'écran (il défait son écharpe) : Coupe. J'y dirai de vive voix. On a le temps.
+
+== sifflet | L'écran est blanc. La bobine claque dans le vide. Au quatrième rang, on siffle. Mi, sol dièse.
+34 fine (malgré elle) : …Si.
+
+== armes | Deux armes levées. Ni l'une ni l'autre ne tremble.
+35 jo (debout, dans le faisceau) : Vous avez refermé derrière vous ?
+36 fine : Oui.
+37 jo : C'est bien. Il y a des courants d'air.
+38 fine : Vous sifflez comme lui.
+39 jo : Non. Lui, il s'arrêtait à la deuxième. Pour que je finisse.
+40 fine (sa voix casse d'un quart de ton) : « Papa. C'est la septième. »
+41 jo : Vous avez une bonne oreille.
+42 fine : Je n'ai que ça. Depuis quand ?
+43 jo : Trente-six ans.
+44 fine : Nous en avons trente-trois.
+45 jo : Je sais. Je n'ai qu'un seul dossier pour vous deux.
+46 fine (elle ne baisse pas son arme) : Il disait qu'il était en tournée. Le mardi.
+47 jo : Vous aviez un soir sur deux. Moi, j'avais le mardi.
+
+== escalier | Le faisceau éclaire la poussière entre elles.
+48 fine : Le 3 novembre, c'était un mardi.
+49 jo (longtemps après) : J'étais en bas, rue du Bœuf. Moteur tournant. Il descendait. Il sifflait.
+50 jo : Deux notes. J'ai sifflé la troisième. Et ils ont éteint la lumière.
+51 fine : Qui l'a poussé ?
+52 jo : Personne. Il pleuvait. C'est une marche.
+53 fine : Vous êtes montée.
+54 jo : Il a dit : « Jo. » Et puis il n'a plus rien dit.
+55 jo : Depuis, je vous écoute tous les deux. Pour savoir lequel il appelait.
+56 fine : Et vous êtes partie.
+57 jo : Une capitaine de police, le passeur des quatre maisons, tous les mardis. Oui. Je suis partie.
+58 jo : Un mot de moi, et il n'y avait pas de guerre. Je ne l'ai pas dit.
+
+== film | Fine a baissé son arme. Elle ne s'en est pas aperçue.
+59 fine : Les photographies. Les cirés, les bleus de travail.
+60 jo : Valfleury. Une caméra, sur un de ses immeubles. Il a tout. Il change le manteau, et il l'envoie.
+61 fine : À vous aussi ?
+62 jo : À moi, il a envoyé la vraie.
+63 fine (après un silence) : Il a téléphoné à Zef. Deux minutes avant.
+64 jo (elle s'est assise) : …Quoi ?
+65 fine : Il y a un message. Une minute douze. Il ne l'a pas écouté.
+66 jo : Pourquoi ?
+67 fine : Parce qu'après, il n'y en aura plus.
+
+== tarte | Dans la cabine, un oiseau. Mi, sol dièse, si. En entier.
+68 fine : C'est lui, au téléphone. Derrière vous.
+69 jo : Il s'appelle Mardi. Il ne sait faire que ça.
+70 fine : Il le fait juste.
+71 jo (elle défait la ficelle dorée ; elle coupe la tarte au couteau de poche) : J'en prends une toutes les semaines. J'ai pas trouvé comment on arrête.
+72 fine (elle s'assoit, un fauteuil plus loin) : Vous l'avez coupée en trois.
+73 jo : J'ai toujours coupé en trois.
+74 fine (elle change de fauteuil) : …Trente-huit. C'était vous, à la première porte. Le papier violet.
+75 jo : Mangez. Ça coule.
+
+== echec_perdue [variantes] | Le brouillard s'est refermé.
+76 fine : Plus rien. Une ville entière, et plus rien.
+
+== echec_vue [variantes] | Quelqu'un lui a pris le bras, par-derrière, sans serrer.
+77 jo : Mademoiselle Passot. Vous marchez en si bémol.
+
+== bilan | Procès-verbal, B. Mermet.
+78 basile : Le secrétaire n'était pas invité. Il signale qu'il manque une chaise.

@@ -66,7 +66,7 @@ for t, p, c in V:
     for i in range(1, len(c)):
         if cnt[cle(c[i])] > 1 or i == len(c) - 1:
             q = c[de:i + 1]; de = i; g = LineString(q)
-            if g.length < .5 or g.intersects(BBX): continue
+            if g.length < .5 or (g.intersects(BBX) and not (oui(p, 'tunnel') and t <= 5)): continue   # le réseau du centre n'a pas les tunnels : ils viennent d'ici
             pts = np.array(g.simplify(.15).coords)
             if inv: pts = pts[::-1]
             a, b = noeud(pts[0]), noeud(pts[-1])

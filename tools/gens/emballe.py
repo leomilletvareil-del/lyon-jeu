@@ -39,7 +39,7 @@ def lit_etape(i):
     for c in 'LR':
         a = R[c + ' Forearm'][:3, 3]; d = R[c + ' Hand'][:3, 3] - a; t = (P - a) @ d / (d @ d); f = OS.index(c + ' Forearm'); m = man & np.isin(B, (f, OS.index(c + ' Hand')))
         if m.sum() < 20: continue
-        fin = np.percentile(t[m], 97); cov |= corps & (B == OS.index(c + ' UpperArm')); cov |= corps & (B == f) & (t < fin - .13)
+        fin = np.percentile(t[m], 97); cov |= corps & (B == OS.index(c + ' UpperArm')); cov |= corps & (B == f) & (t < fin - .07)
     if cfg.get('manteau_toujours'): b['tri'] = b['tri'][~cov[b['tri']].all(1)]
     else: b['cache'] = b['cache'].copy(); b['cache'][cov] |= 1
     b['couvert'] = cov if cfg.get('manteau_toujours') else np.zeros(len(P), bool); return b

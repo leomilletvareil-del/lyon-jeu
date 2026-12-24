@@ -1,0 +1,110 @@
+@ h32c « Le 8 » — Mardi 8 décembre, 20 h. L'Opéra, la rue Joseph-Serlin, la place des Terreaux. Fine, puis Zef, puis Jo. Quarante mille personnes dehors, trois cents à table.
+
+== table | La scène de l'Opéra. On a dressé trente tables rondes dans le décor : une rue peinte, une lune en toile. Valfleury, en veste blanche de cuisinier, passe entre les convives, la main sur les épaules.
+1 valfleury (à tous) : Mes amis. On m'a demandé pourquoi une rue. Parce qu'on peut y mettre qui l'on veut, aux fenêtres.
+2 valfleury (plus bas, à Fine) : Mademoiselle Joséphine. Vous êtes venue. Vous avez pris du poisson ?
+3 fine : Mon père détestait ça.
+4 valfleury (sincère) : Je sais. Je lui en ai fait pendant quarante ans. Il finissait toujours.
+5 valfleury (il tapote sa poche de poitrine) : Neuf heures, demain matin. Et après, plus personne ne descendra.
+
+== edmond_danse | Hélène a ouvert le piano. Edmond ôte ses gants, l'un après l'autre. C'est la première fois qu'on voit ses mains.
+6 edmond : Mademoiselle me ferait-elle l'honneur ?
+7 fine : Vous conduisez ?
+8 edmond : Je conduis. Vous volez.
+== hippolyte_danse | Hélène a ouvert le piano. Un vieil homme muet, un nœud papillon de travers, tend la main à Fine. Dans sa poche, une petite voix.
+9 hippolyte : Il dit que vous êtes belle. Moi, je dis : la poche gauche.
+
+== valse [variantes] | On tourne. La veste blanche passe, et repasse.
+10 fine (dans un souffle) : Encore un tour.
+11 edmond~Votre cavalier : Il se retourne. Souriez.
+12 fine : Il sent la noix de muscade.
+
+== rate_valse [variantes] | Trop tôt.
+13 valfleury : Vous dansez comme votre père ouvrait les portes. Trop vite.
+
+== acte | Une feuille pliée en trois. Elle est tiède.
+14 fine (à l'oreille) : J'ai l'acte.
+15 zef~Zef, à l'oreille : J'ai un autre problème.
+
+== serlin | La rue Joseph-Serlin. Trois fourgons gris, huit hommes en blanc. Zef est couché sous une remorque de décors.
+16 zef (à l'oreille) : Y sont huit.
+17 fine~Fine, à l'oreille : On avait dit six.
+18 zef : Oui ben y se sont reproduits.
+19 karim~Karim, à l'oreille : La balise dit : le gris du milieu. Il est plus bas que les autres. De onze millions.
+
+== noir | Zef a la main sur un gros interrupteur de théâtre. Il y a écrit « NE PAS ».
+20 zef : Pardon, tout le monde.
+== noir_apres | Toute la place s'éteint. Il ne reste que les fenêtres, et des milliers de petites flammes.
+64 passant~Quarante mille personnes : Oh.
+65 jo~Jo, à l'oreille : C'est plus beau comme ça.
+
+== plaque | Une plaque de fonte se soulève au milieu de la rue. Une main, une manche jaune.
+21 durance : Passe. Vite. Ça sent le fromage, en bas.
+
+== argent | Les portes du fourgon. Des sacs, des sacs, des sacs.
+22 zef : C'est moche, onze millions. On dirait du terreau.
+23 mado (elle est là ; derrière elle, douze dames et douze chariots à commissions) : Allez, les filles. Comme au marché.
+24 zef : Maman, tu fais quoi ?
+25 mado : Mes courses.
+
+== regie | La régie du spectacle, au pied de l'hôtel de ville : un conteneur, des écrans, un jeune homme avec un casque trop grand.
+26 loic (il se lève d'un bond) : Capitaine. Je n'ai rien vu. Enfin, j'ai vu. J'ai tout vu. C'est horrible.
+27 jo : Tu as l'original ?
+28 loic : Il passe dans quatre minutes. C'est programmé. Il y a un compte à rebours. C'est Monsieur Valfleury qui a la clé.
+29 jo (elle sort de son manteau une bobine, une étiquette jaune) : Et ça, tu saurais le passer ?
+
+== choix_film | Quarante mille personnes, le nez en l'air. Trois, deux, un.
+
+== montre_pere | Sur la façade de l'hôtel de ville, haut comme quatre étages, un homme est assis sur une chaise, une écharpe jaune autour du cou.
+30 lucien~Lucien, sur quatre étages : « Mes enfants… » Non.
+31 passante~Une dame, dans la foule : C'est la Navette !
+32 lucien~Lucien, sur quatre étages : Asseyez-vous. Non. Restez debout, ça ira plus vite.
+33 passant~Un homme, dans la foule (la voix qui part) : Il me portait mes commissions.
+34 lucien~Lucien, sur quatre étages : « J'ai une chose à vous dire, et si vous pouviez ne pas répondre tout de suite… »
+35 jo (elle ne regarde pas l'image ; elle regarde les gens) : …Il aurait détesté ça.
+36 loic : Il y a quarante mille personnes qui sourient, capitaine.
+
+== montre_noir | L'écran reste noir. Quarante mille personnes attendent. Puis, sans que personne ne l'ait demandé, on lève les bougies.
+37 jo : C'est mieux.
+38 loic : C'est quoi, le titre ?
+39 jo : Mardi.
+
+== montre_vrai | L'escalier, la nuit. Un vieil homme descend. Il n'y a personne derrière lui. La lumière s'éteint. Quarante mille personnes se taisent.
+40 passante~Une dame, dans la foule (très bas) : Y a personne. Y avait personne.
+41 loic : Capitaine, sur le bord de l'image. En bas. C'est… c'est vous.
+42 jo : Oui.
+
+== image | Elle retire la bobine de la machine. Elle la glisse contre elle.
+43 jo (à l'oreille) : J'ai l'image.
+44 zef~Zef, à l'oreille : J'ai l'argent. Enfin, maman l'a.
+45 fine~Fine, à l'oreille : J'ai l'acte. Et il vient de mettre la main dans sa poche.
+
+== foule | Ils se retrouvent au milieu de la place, tous les trois, sans se regarder. Dans la foule, des hommes en blanc fendent les gens comme une étrave.
+46 jo : On ne court pas.
+47 fine : Les verres rouges. C'est pour tourner.
+48 zef : Et s'ils nous coincent ?
+49 fine : On siffle.
+
+== siffle [variantes] | Trois notes. Quelqu'un les reprend, à deux mètres. Puis dix personnes. On ne sait plus d'où ça vient.
+50 passant : Mi, sol dièse… C'est quoi, déjà, cet air ?
+51 passante : Il passait le mardi, celui qui sifflait ça.
+52 ravaleur : Par là ! …Non. Par là !
+53 passant : Toute la rue le connaît, monsieur.
+
+== porte | Rue Burdeau. La porte de la cave. Les chariots attendent, sagement, en file. Mado compte ses dames.
+54 mado : Douze. Et onze millions. Y a une roue qui couine.
+55 zef (il rit ; il n'en revient pas) : On l'a fait. On a les trois.
+56 fine (elle a posé la main sur la porte) : Taisez-vous.
+57 jo : Quoi ?
+58 fine : Vous n'entendez pas ?
+59 zef : …Non.
+60 fine : C'est la Saône.
+
+== echec_vu [variantes] | Une main blanche s'est posée sur une épaule.
+61 ravaleur : Mademoiselle. Monsieur. On vous cherche pour le dessert.
+
+== echec_gardes [variantes] | Rue Joseph-Serlin, toutes les lampes s'allument.
+62 ravaleur : Le voilà ! Sous la remorque !
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+63 basile : Volés : un acte, de l'argent, une image. Présents : quarante mille. Le secrétaire a sifflé. Faux, mais il a sifflé.

@@ -26,6 +26,7 @@ def publie_emprises(cles):
 
 
 def main():
+    import fcntl; verrou = open('/tmp/mon_range', 'w'); fcntl.flock(verrou, fcntl.LOCK_EX)          # un rangement à la fois, même si une fabrication est en cours
     info, noeuds, S = [], [], {}; cases, im = {128: [], 256: []}, []; memo = os.path.join(ETAPES, 'range'); os.makedirs(memo, exist_ok=True)
     def place(c):                                                       # case libre dans une couche 512²
         if not cases[c]: im.append(np.full((512, 512, 3), 127, np.uint8)); cases[c] = [(len(im) - 1, x, y) for y in range(0, 512, c) for x in range(0, 512, c)][::-1]
@@ -36,17 +37,22 @@ def main():
         z = np.load(f)
         if 'format' not in z.files: continue
         c = 256 if cle in GRANDS else 128; k, x, y = place(c); im[k][y:y + c, x:x + c] = cv2.resize(z['img'], (c, c), interpolation=cv2.INTER_AREA); nu = z['nuit']; lo, hi = z['lo'], z['hi']; ce = (lo + hi) / 2; I, J = int(np.floor((ce[0] + 1280) / 512)), int(np.floor((ce[2] + 2176) / 512))
-        noeuds.append(dict(nom=cle, prims=[dict(attrs={a[2:]: z[a] for a in z.files if a.startswith('l_') and a != 'l_idx'}, idx=z['l_idx'], mat=0)]))
-        info.append(dict(cle=cle, nom=nom, genre=genre, s=[I, J], min=lo.round(1).tolist(), max=hi.round(1).tolist(), bas=nu[:3].round(3).tolist(), haut=nu[3:6].round(3).tolist(), force=round(float(nu[6]), 2), im=[k, x, y, c], tri=len(z['l_idx']) // 3, pres=os.path.getsize(DEST + cle + '.glb')))
+        at, idl = {a[2:]: z[a] for a in z.files if a.startswith('l_') and a != 'l_idx'}, z['l_idx']; cap = 3000 if cle in GRANDS else 700
+        if len(idl) > cap * 3.9:                                            # au-delà : « loin.pk » dépasserait ses 3 Mo ; résultat gardé d'une fois sur l'autre
+            r = os.path.join(memo, cle + '.loin.npz')
+            if not os.path.exists(r) or os.path.getmtime(r) < os.path.getmtime(f): from fabrique import allege; at, idl = allege(at, idl.reshape(-1).astype('u4'), cap, cle + '_l', None, .6); np.savez(r, idx=idl, **at)
+            else: q = np.load(r); at, idl = {a: q[a] for a in q.files if a != 'idx'}, q['idx']
+        noeuds.append(dict(nom=cle, prims=[dict(attrs=at, idx=idl, mat=0)]))
+        info.append(dict(cle=cle, nom=nom, genre=genre, s=[I, J], min=lo.round(1).tolist(), max=hi.round(1).tolist(), bas=nu[:3].round(3).tolist(), haut=nu[3:6].round(3).tolist(), force=round(float(nu[6]), 2), im=[k, x, y, c], tri=len(idl) // 3, pres=os.path.getsize(DEST + cle + '.glb')))
         g = os.path.join(memo, cle)                                                                # niveau moyen compressé, gardé d'une fois sur l'autre
         if not os.path.exists(g + '.g') or os.path.getmtime(g + '.g') < os.path.getmtime(f):
             open(g + '.g', 'wb').write(compresse([dict(nom=cle, prims=[dict(attrs={a[2:]: z[a] for a in z.files if a.startswith('m_') and a != 'm_idx'}, idx=z['m_idx'], mat=0)])])); open(g + '.im', 'wb').write(atlas.webp(z['img'], 80))
             V, T, M = z['c_V'], z['c_I'], z['c_M']; q = np.round((V - ce) * 50).clip(-32767, 32767).astype('<i2').tobytes(); i = T.astype('<u2' if len(V) < 65536 else '<u4').tobytes(); q += b'\0' * (-len(q) % 4); i += b'\0' * (-len(i) % 4); open(g + '.c', 'wb').write(struct.pack('<IIfff', len(V), len(T), *ce) + q + i + M.astype('u1').tobytes())
-        for e, t in (('g', 'bin'), ('im', 'webp'), ('c', 'bin.gz')): S.setdefault((I, J), {})[f'{cle}.{e}'] = (open(f'{g}.{e}', 'rb').read(), t)
+        for e, t in (('g', 'bin.gz'), ('im', 'webp'), ('c', 'bin.gz')): S.setdefault((I, J), {})[f'{cle}.{e}'] = (open(f'{g}.{e}', 'rb').read(), t)
     for k, i in S.items(): atomique(f'{DEST}s_{k[0]}_{k[1]}.pk', i)
     for f in glob.glob(DEST + 's_*_*.pk'):
         if tuple(int(v) for v in os.path.basename(f)[2:-3].split('_')) not in S: os.remove(f)
-    atomique(DEST + 'loin.pk', dict(info=(info, 'json.gz'), g=(compresse(noeuds), 'bin'), **{f'im_{k}': (atlas.webp(a, 78), 'webp') for k, a in enumerate(im)}))
+    atomique(DEST + 'loin.pk', dict(info=(info, 'json.gz'), g=(compresse(noeuds), 'bin.gz'), **{f'im_{k}': (atlas.webp(a, 78), 'webp') for k, a in enumerate(im)}))
     vieux = {i['cle'] for i in json.load(open(DEST + 'monuments.json'))} if os.path.exists(DEST + 'monuments.json') else set(); neufs = {i['cle'] for i in info}
     if vieux <= neufs: json.dump(info, open(DEST + 'monuments.json.part', 'w'), ensure_ascii=False, separators=(',', ':')); os.replace(DEST + 'monuments.json.part', DEST + 'monuments.json')
     else: print('monuments.json laissé tel quel, il manque encore :', *sorted(vieux - neufs))

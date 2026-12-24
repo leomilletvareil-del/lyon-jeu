@@ -13,14 +13,17 @@ const VIES = {
 const dans = (h, a, b) => (a < b ? h >= a && h < b : h >= a || h < b);
 
 export class Distribution {
-  constructor(jeu) { this.jeu = jeu; this.cle = 'zef'; this.ouverts = ['zef']; this.places = {}; this.tenues = {}; this.occupe = false; }
+  constructor(jeu) { this.jeu = jeu; this.cle = 'zef'; this.ouverts = ['zef']; this.places = {}; this.tenues = {}; this.occupe = false; this.fermes = {}; }
   fiche(cle) { const p = PERSONNAGES[cle]; if (!p) return null; const t = this.tenues[cle] || {}; return { cle, nom: p.nom, complet: p.complet, couleur: p.couleur, voix: cle, avatar: t.avatar || (p.ideal && this.corps(p.ideal) ? p.ideal : p.avatar), habits: t.habits || p.habits, competence: p.competence, ouvert: this.ouverts.includes(cle) }; }
   corps(id) { return !!this.jeu.M?.gens?.info?.avatars?.some?.((a) => a.id === id); }
   get courant() { return (this.c_ && this.c_.cle === this.cle ? this.c_ : (this.c_ = this.fiche(this.cle))); }
   /** les cases de la roue, dans l'ordre : gauche, milieu, droite. Celle du milieu reste vide tant que l'histoire ne l'a pas remplie. */
   get liste() { return ['zef', 'jo', 'fine'].map((k) => (this.ouverts.includes(k) ? this.fiche(k) : { cle: k, nom: '', vide: true, ouvert: false })); }
   ouvre(cle) { if (!this.ouverts.includes(cle)) this.ouverts.push(cle); }
-  peut(cle) { const j = this.jeu; return cle !== this.cle && this.ouverts.includes(cle) && !this.occupe && !j.partie.m && !j.sceneActive && !(j.police?.etoiles > 0) && !j.J.entite.mort && !j.marcheur?.occupe && !(j.V?.vitesse > 25); }
+  /** quelqu'un qu'on ne peut plus jouer pour l'instant (en cellule, disparu) ; raison : écrite dans la roue. Si c'était lui, on passe à un autre. */
+  ferme(cle, raison = 'Injoignable') { this.fermes[cle] = raison; if (this.cle === cle) { const a = this.ouverts.find((k) => !this.fermes[k]); if (a) this.impose(a); } }
+  rouvre(cle) { delete this.fermes[cle]; }
+  peut(cle) { const j = this.jeu; return cle !== this.cle && this.ouverts.includes(cle) && !this.fermes[cle] && !this.occupe && !j.partie.m && !j.sceneActive && !(j.police?.etoiles > 0) && !j.J.entite.mort && !j.marcheur?.occupe && !(j.V?.vitesse > 25); }
   /** changement immédiat, sans mise en scène : corps, tenue, nom */
   impose(cle, tenue = null) { if (!PERSONNAGES[cle]) return; const avant = this.cle; if (tenue) this.tenues[cle] = tenue; this.cle = cle; this.c_ = null; const c = this.courant; try { this.jeu.marcheur?.r?.apparence?.({ avatar: c.avatar, habits: c.habits }); } catch (e) { console.error('[histoire] apparence', e.stack || e); } if (avant !== cle) this.jeu.bus.emet('personnage', { cle, avant }); }
   tenue(cle, t) { this.tenues[cle] = t; if (cle === this.cle) this.impose(cle); }
@@ -39,10 +42,10 @@ export class Distribution {
   monte(j, haut) { return new Promise((ok) => { const J = j.J, x = J.x, z = J.z, y = J.y; let t = 0; const D = 0.9; j.cameraPrise = (cam, dt, brut) => { t += brut || dt || 0.016; const k = Math.min(1, t / D), e = haut ? k * k : 1 - (1 - k) * (1 - k), q = haut ? e : 1 - e; cam.up.set(0, 1, 0); cam.position.set(x - 0.6, (haut ? y : j.J.y) + 3 + q * 85, z + 3.4 - q * 1.5); if (!haut) { cam.position.x += j.J.x - x; cam.position.z += j.J.z - z; } cam.lookAt(haut ? x : j.J.x, haut ? y : j.J.y, haut ? z : j.J.z); cam.fov = 52; if (k >= 1) { j.cameraPrise = null; j.cam.saut = true; ok(); } }; setTimeout(() => { if (t < D) { j.cameraPrise = null; ok(); } }, 2500); }); }
   /** la roue : trois cases, dont celle du milieu, vide */
   roue() {
-    const j = this.jeu; if (j.partie.m || j.figeUi || this.ouverts.length < 2) return null; const l = this.liste; return j.ui.roue?.({ titre: '', courant: this.cle, cases: l.map((c) => ({ cle: c.cle, nom: c.nom, svg: silhouette(c), detail: '', bloque: !!c.vide || (c.cle !== this.cle && !this.peut(c.cle)) })), choix: (k) => this.passe(k) });
+    const j = this.jeu; if (j.partie.m || j.figeUi || this.ouverts.length < 2) return null; const l = this.liste; return j.ui.roue?.({ titre: '', courant: this.cle, cases: l.map((c) => ({ cle: c.cle, nom: c.nom, svg: silhouette(c), detail: this.fermes[c.cle] || '', bloque: !!c.vide || (c.cle !== this.cle && !this.peut(c.cle)) })), choix: (k) => this.passe(k) });
   }
-  sauve() { return { cle: this.cle, ouverts: this.ouverts, tenues: this.tenues }; }
-  charge(o) { if (!o) return; this.ouverts = o.ouverts || ['zef']; this.tenues = o.tenues || {}; if (o.cle && o.cle !== this.cle) this.impose(o.cle); }
+  sauve() { return { cle: this.cle, ouverts: this.ouverts, tenues: this.tenues, fermes: this.fermes }; }
+  charge(o) { if (!o) return; this.ouverts = o.ouverts || ['zef']; this.tenues = o.tenues || {}; this.fermes = o.fermes || {}; if (o.cle && o.cle !== this.cle) this.impose(o.cle); }
 }
 /** profil dessiné d'un trait ; la case vide n'a qu'un contour pointillé */
 const silhouette = (c) => (c.vide ? '<svg width="50" height="50" viewBox="0 0 50 50"><circle cx="25" cy="25" r="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 5" opacity=".45"/></svg>' : c.cle === 'fine' ? '<svg width="50" height="50" viewBox="0 0 50 50" fill="currentColor"><path d="M25 5c6 0 10 4 10 10 0 7-4 12-10 12S15 22 15 15C15 9 19 5 25 5zm-3-4h6v4h-6z"/><path d="M9 47c1-11 7-17 16-17s15 6 16 17z"/></svg>' : c.cle === 'zef' ? '<svg width="50" height="50" viewBox="0 0 50 50" fill="currentColor"><path d="M14 13C14 6 19 3 25 3s11 3 11 10v2H14z"/><path d="M16 17h18c0 6-4 11-9 11s-9-5-9-11z"/><path d="M8 47c1-11 8-16 17-16s16 5 17 16z"/></svg>' : '<svg width="50" height="50" viewBox="0 0 50 50" fill="currentColor"><path d="M25 4c6 0 10 5 10 11s-4 12-10 12-10-6-10-12S19 4 25 4z"/><path d="M8 47l3-14 10-3 4 6 4-6 10 3 3 14z"/></svg>');

@@ -13,15 +13,15 @@ export function creerEffets(jeu) {
   P.recette?.('flammes_pied', { base: 'feu', planche: 'feu', n: 2, vie: [.5, 1.0], vitesse: [.3, .9], taille0: [.45, .7], taille1: [.25, .4], cone: .5, etale: .42, monte: 2.4, frein: 1.2, turb: 1.4, vrot: .4, emission: [36, 6], chute: 1.4, additif: .7 });
   const vue = () => R.camera.position, loin = (x, y, z) => { const c = vue(); return Math.hypot(c.x - x, c.y - y, c.z - z); };
   const plus = (t, f) => retards.push({ t, f });
-  let nImpact = 0, tFrame = 0;
+  let nImpact = 0, tFrame = 0; const sangVu = new Map();
   const F = {
     plus,
     /** départ du coup : b = bouche {x,y,z}, d = direction, e = fenêtre d'éjection, cote = vecteur vers la droite de l'arme */
     bouche(a, b, d, { ejection = null, droite = null, haut = null, vx = 0, vz = 0, yeux = false } = {}) {
       const dist = loin(b.x, b.y, b.z); if (dist > 220) return; const E = a.eclair || {}, k = E.intensite || 3, sourd = a.sourd, o = { x: b.x, y: b.y, z: b.z, nx: d.x, ny: d.y, nz: d.z, vx, vz }, t = Math.min(1.5, 0.55 + k * 0.10), nuit = R.ambiance.nuit;
       if (a.type === 'impulsion') { R.eclair({ x: b.x, y: b.y, z: b.z, couleur: E.couleur, rayon: 5, intensite: 1.1, duree: 0.12, vacille: 0.6 }); P.emet('etincelles', { ...o, n: 0.4, force: 0.4, taille: 0.6, couleur: 0x9fd0ff }); return; }
-      if (!sourd) { if (yeux) { const f = { ...o, x: b.x + d.x * 0.06, y: b.y + d.y * 0.06, z: b.z + d.z * 0.06 }; P.emet('eclat_bouche', { ...f, taille: t * 0.36 }); P.emet('flamme_yeux', { ...f, y: f.y + 0.012, taille: t }); } /* dans l'axe du canon, une flamme de profil serait dessinée de travers */ else { P.emet('flamme_bouche', { ...o, taille: t }); if (dist < 60) P.emet('eclat_bouche', { ...o, taille: t }); } R.eclair({ x: b.x + d.x * 0.25, y: b.y + d.y * 0.25 + 0.03, z: b.z + d.z * 0.25, couleur: E.couleur, rayon: (E.rayon || 8) * 0.8, intensite: k * (0.32 - 0.26 * nuit), duree: 0.055 }); } // de nuit l'image est posée bien plus clair : un vingtième suffit
-      if (dist < 45) P.emet('fumee_bouche', { ...o, taille: t * (sourd ? 0.6 : 0.9) * (yeux ? 0.6 : 1), n: (a.genre === 'pompe' ? 2 : 1) * (yeux ? 0.6 : 1), opacite: yeux ? 0.5 : a.mode === 'auto' ? 0.42 : 0.85, duree: a.mode === 'auto' ? 0.6 : 0.85 }); // en rafale, la fumée ne doit pas voiler la cible
+      if (!sourd) { if (yeux) { const f = { ...o, x: b.x + d.x * 0.06, y: b.y + d.y * 0.06, z: b.z + d.z * 0.06 }; P.emet('eclat_bouche', { ...f, taille: t * 0.36 }); P.emet('flamme_yeux', { ...f, y: f.y + 0.012, taille: t }); } /* dans l'axe du canon, une flamme de profil serait dessinée de travers */ else { P.emet('flamme_bouche', { ...o, taille: t }); if (dist < 60) P.emet('eclat_bouche', { ...o, taille: t }); } R.eclair({ x: b.x + d.x * 0.25, y: b.y + d.y * 0.25 + 0.03, z: b.z + d.z * 0.25, couleur: E.couleur, rayon: (E.rayon || 8) * 0.8, intensite: k * (0.32 - 0.19 * nuit), duree: 0.055 }); } // de nuit l’image est posée plus clair (LUMIÈRE réduit déjà au tiers) : il en faut moins
+      if (dist < 45) { const auto = a.mode === 'auto', f = { ...o, taille: t * (sourd ? 0.6 : 0.9) * (yeux ? 0.6 : 1) * (auto ? 0.8 : 1) * (1 - 0.25 * nuit), n: (a.genre === 'pompe' ? 2 : 1) * (yeux ? 0.6 : 1), opacite: (yeux ? 0.5 : auto ? 0.28 : 0.8) * (1 - 0.5 * nuit), duree: auto ? 0.55 : 0.85 }; if (sourd) P.emet('fumee_bouche', f); else plus(0.05, () => { f.x += vx * 0.05; f.z += vz * 0.05; P.emet('fumee_bouche', f); }); } // la fumée suit la flamme : née dedans, elle prendrait tout l'éclair et ferait une boule blanche ; en rafale, elle ne doit pas voiler la cible
       const n = DOUILLE[a.cle]; if (n && ejection && droite && dist < 30 && a.mode !== 'pompe' && a.mode !== 'verrou') F.douille(n, ejection, droite, haut, d, vx, vz, yeux);
     },
     douille(n, e, dr, ha, d, vx = 0, vz = 0, yeux = false) { const h = ha || { x: 0, y: 1, z: 0 }, k = 0.75; let x = dr.x * k + h.x * 0.36 - d.x * 0.22, y = dr.y * k + h.y * 0.36 + 0.06, z = dr.z * k + h.z * 0.36 - d.z * 0.22; /* basse et vers l'arrière : elle ne passe pas devant le viseur */ const l = Math.hypot(x, y, z); P.emet(n, { x: e.x + (yeux ? d.x * 0.12 + dr.x * 0.05 : 0), y: e.y, z: e.z + (yeux ? d.z * 0.12 + dr.z * 0.05 : 0), nx: x / l, ny: y / l, nz: z / l, vx, vz, taille: yeux ? 0.7 : 1, force: yeux ? 1.7 : 1 }); }, // tout près de l'œil, une douille à sa taille cacherait la rue
@@ -36,9 +36,11 @@ export function creerEffets(jeu) {
     corps(coup, e) {
       const dist = loin(coup.x, coup.y, coup.z); if (dist > 90) return; const k = Math.min(1.6, 0.5 + (coup.degats || 10) / 40), tete = coup.partie === 'tete'; if (coup.type === 'impulsion') { P.emet('etincelles', { x: coup.x, y: coup.y, z: coup.z, nx: -coup.dx, ny: 0.3, nz: -coup.dz, n: 0.8, force: 0.5, couleur: 0x9fd0ff }); return; }
       if (coup.type === 'poing' || coup.type === 'objet') { if ((coup.degats || 0) > 18 && Math.random() < 0.5) P.emet('sang', { x: coup.x, y: coup.y, z: coup.z, nx: coup.dx, ny: 0.4, nz: coup.dz, n: 0.4, force: 0.6 }); return; }
+      // une décharge de plombs part d'un seul coup : deux bouffées et quatre gerbes au plus, sinon huit nuages au même endroit font une boule rouge opaque
+      const cle = e?.id ?? e ?? 0, deja = sangVu.get(cle) || 0; sangVu.set(cle, deja + 1); if (deja > 3) return;
       if (e?.gilet > 0 && !tete && coup.type === 'balle') { P.emet('poussiere_enduit', { x: coup.x, y: coup.y, z: coup.z, nx: -coup.dx, ny: 0.2, nz: -coup.dz, n: 0.4, taille: 0.4, opacite: 0.5 }); return; }
-      P.emet('brume_sang', { x: coup.x, y: coup.y, z: coup.z, nx: -coup.dx, ny: -coup.dy + 0.15, nz: -coup.dz, taille: 0.8 * k, n: 1 }); P.emet('sang', { x: coup.x + coup.dx * 0.18, y: coup.y + coup.dy * 0.18, z: coup.z + coup.dz * 0.18, nx: coup.dx, ny: coup.dy + 0.1, nz: coup.dz, n: tete ? 1.4 : 0.8, force: k });
-      if (coup.type === 'balle' || coup.type === 'lame') { const o = { x: coup.x + coup.dx * 0.3, y: coup.y + coup.dy * 0.3, z: coup.z + coup.dz * 0.3 }, dir = { x: coup.dx, y: coup.dy - 0.12, z: coup.dz }, l = Math.hypot(dir.x, dir.y, dir.z); dir.x /= l; dir.y /= l; dir.z /= l; const m = W.rayon?.(o, dir, 3.2, TMP); if (m) D.pose({ x: m.x, y: m.y, z: m.z, nx: m.nx, ny: m.ny, nz: m.nz, type: m.t < 1.4 ? 'sang' : 'sang_gouttes', taille: al(0.35, 0.6) * k * (1 + m.t * 0.25), angle: Math.random() * 6.28, opacite: 1 - m.t * 0.2, duree: 120 }); }
+      if (deja < 2) P.emet('brume_sang', { x: coup.x, y: coup.y, z: coup.z, nx: -coup.dx, ny: -coup.dy + 0.15, nz: -coup.dz, taille: 0.44 * k, n: 1.5, force: 1.25, opacite: 0.8, duree: 0.68 }); P.emet('sang', { x: coup.x + coup.dx * 0.18, y: coup.y + coup.dy * 0.18, z: coup.z + coup.dz * 0.18, nx: coup.dx, ny: coup.dy + 0.1, nz: coup.dz, n: tete ? 1.4 : 0.8, force: k });
+      if (coup.type === 'balle' || coup.type === 'lame') { const o = { x: coup.x + coup.dx * 0.3, y: coup.y + coup.dy * 0.3, z: coup.z + coup.dz * 0.3 }, dir = { x: coup.dx, y: coup.dy - 0.12, z: coup.dz }, l = Math.hypot(dir.x, dir.y, dir.z); dir.x /= l; dir.y /= l; dir.z /= l; const m = W.rayon?.(o, dir, 3.2, TMP); if (m) D.pose({ x: m.x, y: m.y, z: m.z, nx: m.nx, ny: m.ny, nz: m.nz, type: m.t < 1.4 ? 'sang' : 'sang_gouttes', taille: al(0.35, 0.6) * k * (1 + m.t * 0.25), angle: Math.random() * 6.28, opacite: 1 - m.t * 0.2, duree: 120, profondeur: Math.abs(m.ny) < 0.5 ? 0.14 : undefined }); } // trace peu épaisse au mur : elle ne déborde pas sur celui qui s'y adosse
     },
     trait(x0, y0, z0, x1, y1, z1, a) { traits?.ajoute(x0, y0, z0, x1, y1, z1, a); },
     /** o = { x, y, z, rayon, force } */
@@ -58,7 +60,7 @@ export function creerEffets(jeu) {
     },
     /** efface ce qui était prévu (changement de lieu, photo) */
     vide() { retards.length = 0; },
-    maj(dt) { nImpact = Math.max(0, nImpact - 14 * dt * 6); tFrame += dt; for (let i = retards.length - 1; i >= 0; i--) { const q = retards[i]; if ((q.t -= dt) <= 0) { retards.splice(i, 1); q.f(); } } traits?.maj(dt); },
+    maj(dt) { if (sangVu.size) sangVu.clear(); nImpact = Math.max(0, nImpact - 14 * dt * 6); tFrame += dt; for (let i = retards.length - 1; i >= 0; i--) { const q = retards[i]; if ((q.t -= dt) <= 0) { retards.splice(i, 1); q.f(); } } traits?.maj(dt); },
     dispose() { traits?.dispose(); retards.length = 0; },
   };
   void bus; return F;

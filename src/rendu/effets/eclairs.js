@@ -19,7 +19,7 @@ export function creerEclairs(U, niveau, horloge) {
       if (e.vacille) { const s = t * 11 + e.g0, a = Math.floor(s), f = s - a; k *= 1 - e.vacille * (.55 * (hasard(a) * (1 - f) + hasard(a + 1) * f) + .45 * hasard(Math.floor(s * 3.7) + 9)); }
       e.k = k * e.intensite; e.poids = e.k * e.rayon / (4 + Math.hypot(e.x - cam.x, e.y - cam.y, e.z - cam.z)); e.vu++; }
     if (vifs.length > MAX) vifs.sort((a, b) => b.poids - a.poids);
-    for (const e of vifs) { if (n >= MAX) break; if (e.k <= 0) continue; const f = Math.min(e.k, 10 + 90 * dose) * LUM * dose; A[n].set(e.x, e.y, e.z, 1 / (e.rayon * e.rayon)); if (e.dir) { const l = Math.hypot(...e.dir) || 1, ce = Math.cos(e.angle), ci = Math.cos(e.angle * .5); C[n].set(e.dir[0] / l, e.dir[1] / l, e.dir[2] / l, ce); B[n].set(e.r * f, e.g * f, e.b * f, 1 / Math.max(ci - ce, 1e-3)); } else { C[n].set(0, 0, 0, -1); B[n].set(e.r * f, e.g * f, e.b * f, 1); } n++; }
+    for (const e of vifs) { if (n >= MAX) break; if (e.k <= 0) continue; const f = Math.min(e.k, 10 + 260 * dose) * LUM * dose; A[n].set(e.x, e.y, e.z, 1 / (e.rayon * e.rayon)); if (e.dir) { const l = Math.hypot(...e.dir) || 1, ce = Math.cos(e.angle), ci = Math.cos(e.angle * .5); C[n].set(e.dir[0] / l, e.dir[1] / l, e.dir[2] / l, ce); B[n].set(e.r * f, e.g * f, e.b * f, 1 / Math.max(ci - ce, 1e-3)); } else { C[n].set(0, 0, 0, -1); B[n].set(e.r * f, e.g * f, e.b * f, 1); } n++; }
     U.lyEclN.value = n; E.n = n;
   };
   const E = { eclair, maj, vifs, MAX, n: 0, vide() { vifs.length = 0; U.lyEclN.value = 0; } }; return E;

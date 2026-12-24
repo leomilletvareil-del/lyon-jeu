@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { DR } from './maille.js';
 import { MOTIFS } from './ferronnerie.js';
 /** demi-côté (m) à partir duquel une cascade d'ombre se contente du lointain */
-export const GRANDE = 200;
+export const GRANDE = 60;
 const PARS_V = /* glsl */`
 attribute vec2 aUv; attribute vec2 aPh; attribute vec4 aMat; attribute vec4 aTe; attribute vec2 aBat;
 uniform sampler2D uEtat; uniform sampler2D uFiche;
@@ -117,6 +117,10 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
       if (mix(g.r - .5, g.g - (fract(tram(gl_FragCoord.xy + 17.) + uTrame) * .9 + .05), net) < 0.) discard;
     #endif
     diffuseColor.rgb = vTe.rgb * (.75 + .5 * smoothstep(.5, .75, g.r)); gRug = .5; gGri = (vec2(texture(uGrille, gq + vec3(.006, 0., 0.)).r, texture(uGrille, gq + vec3(0., .006, 0.)).r) - g.r) * (1. - net); }
+  } else if ((dr & ${DR.COULURE}) != 0) {                                      // traînée de pluie : le mur, plus sombre, effiloché vers le bas et sur les bords
+    vec2 lo = vPh; float n = texture(uDet, vec3(vUvm.x * .83 + vBat.w * .013, vUvm.y * .045, 1.)).r, n2 = texture(uDet, vec3(vUvm.x * 3.1, vUvm.y * .12 + .3, 0.)).r;
+    float a = pow(lo.y, 1.5) * smoothstep(0., .32, lo.x) * smoothstep(1., .68, lo.x) * smoothstep(.36, .72, n * .72 + n2 * .28); if (fract(trame() + .37) > a * .86) discard;
+    diffuseColor.rgb = murale(vTe.rgb) * vec3(.64, .63, .60); gRug = .96;
   } else {
     int co = int(vMat.x + .5); bool fresque = co == 18; if (fresque) co = 0; vec4 cc = uCou[co]; vec2 q = vUvm * cc.x; vec4 d = texture(uDet, vec3(q.x, -q.y, float(co)));
     vec3 base = vTe.rgb; float w = vTe.a;
@@ -125,6 +129,9 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
       if ((dr & ${DR.FLOU}) != 0) { vec3 q3 = vec3(vPh, vMat.y); ph = base * clamp(texture(uPho, q3, 1.).rgb / max(textureLod(uPho, q3, 5.).rgb, vec3(.01)), .72, 1.22); }   // photo brute : on n'en garde que les nuances
       else {
         ph = texture(uPho, vec3(vPh, vMat.y), uBiais).rgb;
+      #ifndef SIMPLE
+        if (vBat.y > .5 && (dr & ${DR.TOIT}) == 0) { vec3 fl = textureLod(uPho, vec3(vPh, vMat.y), 3.6).rgb; const vec3 W0 = vec3(.25, .65, .10); ph *= clamp(pow((dot(ph, W0) + .01) / (dot(fl, W0) + .01), .55), .74, 1.22); }     // de près, on creuse les nuances que la photo contient déjà (moulures, joints, salissures)
+      #endif
         if ((dr & ${DR.TOIT}) == 0 && !fresque) {                              // garde-fou : un trou noir ou brûlé de la photo revient vers la teinte de l'immeuble
           vec3 W = vec3(.25, .65, .10); float g = dot(ph, W) / max(dot(vTe.rgb, W), .02), gc = pow(max(g, .001), .82), g2 = gc < .66 ? .66 - (.66 - gc) * .45 : gc > 1.25 ? 1.25 + (gc - 1.25) * .4 : gc; ph = mix(vTe.rgb * g2, ph * (g2 / max(g, .02)), smoothstep(.08, .55, g));
         }
@@ -139,7 +146,7 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
     if ((dr & ${DR.TOIT}) == 0 && co < 8) base = fresque ? base * .85 : murale(base);
     float fo = cc.w;                                                         // force du grain
   #ifndef SIMPLE
-    float pres = vBat.y > .5 ? 1. - smoothstep(1.2, 5., vViewPosition.z) : 0.; if (co < 2) fo *= mix(.36, 1., pres);     // un enduit lyonnais est lisse dès qu'on recule de quelques pas
+    float pres = vBat.y > .5 ? 1. - smoothstep(1.2, 5., vViewPosition.z) : 0., mi = vBat.y > .5 ? 1. - smoothstep(4., 26., vViewPosition.z) : 0.; if (co < 2) fo *= mix(mix(.36, .66, mi), 1., pres);     // un enduit lyonnais est lisse dès qu'on recule de quelques pas
   #else
     if (co < 2) fo *= .36;
   #endif
@@ -149,8 +156,8 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
   #endif
   #ifndef SIMPLE
     if (vBat.y > .5 && (dr & ${DR.SALE}) != 0) {                              // nuances de l'enduit ; coulures et poussière seulement sous les corniches, sous les appuis et au pied des murs
-      vec4 g1 = texture(uDet, vec3(vUvm.yx * .061 + .37, 1.)), g2 = texture(uDet, vec3(vUvm * vec2(.21, .017), 0.), 2.); float t1 = g1.r * 2. - 1., t2 = g2.r * 2. - 1.;
-      float abri = smoothstep(.98, .62, vOcc); k *= 1. + t1 * mix(.12, .34, abri) + t2 * .55 * abri; base = mix(base, base * vec3(.80, .77, .72), clamp((.92 - vOcc) * 1.1, 0., .4));
+      vec4 g1 = texture(uDet, vec3(vUvm.yx * .061 + .37, 1.)), g2 = texture(uDet, vec3(vUvm * vec2(.21, .017), 0.), 2.); float t1 = g1.r * 2. - 1., t2 = g2.r * 2. - 1., t3 = texture(uDet, vec3(vUvm * .19 + .61, 1.)).r * 2. - 1.;
+      float abri = smoothstep(.98, .62, vOcc); k *= 1. + t1 * mix(.19, .38, abri) + t3 * .13 + t2 * mix(.09, .60, abri); base = mix(base, base * vec3(.80, .77, .72), clamp((.92 - vOcc) * 1.1, 0., .4));
     }
     if ((dr & ${DR.TOIT}) != 0) { float t1 = texture(uDet, vec3(vUvm.yx * .043 + .21, 1.)).r * 2. - 1.; k *= 1. + t1 * .9; }
   #endif

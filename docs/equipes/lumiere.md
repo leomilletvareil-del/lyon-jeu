@@ -101,8 +101,15 @@ Projetés sur ce qui est vraiment dessiné (profondeur de l'image) : ils épouse
 - Le panorama des nuages garde des parts de lumière (soleil, ciel, sol), pas des couleurs : l'heure et la foudre changent la teinte sans rien recalculer.
 - Second dessin (`R.apres`) : après la scène, sur l'image déjà réunie (sans MSAA), avec relecture de la vraie profondeur : décalques, particules, puis rais de lumière.
 
+## Étalonner l'image contre de vraies photos
+L'image est réglée hors ligne : `tools/rendu/decompose.js` donne, pour chaque vue, trois images HDR (tout, sans soleil, sans soleil ni rebond) ; `tools/rendu/etalonne.py` les recombine et les compare aux vraies rues de `shots/compare/` (`tools/ferme/compare.py`). But : clarté L* de 5, 14, 25, 40, 60, 74, 91 aux centiles 2, 10, 25, 50, 75, 90, 98 en moyenne, couleur moyenne faible (C* de 6). Ne pas toucher à `JOUR` sans refaire cet essai. Planches : `python3 tools/rendu/planche.py`.
+- `chaud`, `froid` (JOUR) : part de leur couleur que gardent le soleil et la lumière diffuse du ciel. À midi une pierre blanche reste blanche, au couchant tout dore.
+- `contraste` : pente des clairs ; `pied` : pente des ombres ; `blanc` : point blanc ; `local`, `monte` : exposition locale et plafond de l'exposition automatique (les monter aplatit l'image).
+- `LY_SOL` : la clarté des sols est plafonnée (environ 0,35) ; `LY_CONTACT` : ombres de contact d'écran, niveau haut seulement.
+
 ## Régénérer et vérifier
 ```bash
+tools/ferme/images.sh lumiere shots/lumiere/lot "$(cat lots.json)" & tools/rendu/recolte.sh lumiere-<heure> shots/lumiere/apres "0 1 2"     # images sur la ferme, reprises lot par lot sans attendre la fin
 node tools/rendu/verifie_glsl.mjs [haute|moyenne|legere]          # 5 s, sans navigateur : lit tous les shaders et fait tourner le code ; À LANCER AVANT CHAQUE PHOTO
 node tools/rendu/essai_ciel.mjs a.jpg "heuredoree:275:20" "apresmidi:330:22:meteo.nuages=.5,heure=14"     # aperçu du ciel sans navigateur (nom:azimut:site:réglages)
 tools/verrou.sh node tools/photo.mjs lab/jeu.js jacobins --brut && python3 tools/rendu/developpe.py b.jpg shots/jeu/jacobins.f16 --p expo=1.3,contraste=1.1    # courbe réglée hors ligne sur l'image HDR

@@ -22,10 +22,10 @@ Elle vaut pour **toutes les équipes** et passe avant la fantaisie : un Lyonnais
 | FAÇADES-PHOTO | Murs peints | OpenStreetMap et photos 2018 | vrai (la photo elle-même) | 112 fresques nommées à Lyon |
 | FAÇADES-3D | Volumes et toits de tout Lyon (24 492 immeubles) | maquettes 2018 de la Métropole ; laser 2023 pour les immeubles neufs ou disparus | vrai | 100 % des immeubles des maquettes ; corrections de 2023 appliquées au fil des dalles laser |
 | FAÇADES-3D | Souches de cheminées, lucarnes, édicules | laser 2023 (équipe LASER) ; sinon ombre sur la photo ; sinon placées sur les faîtages | vrai / déduit | souches mesurées sur 350 immeubles sur 376 dans le secteur 2_3 |
-| FAÇADES-3D | Façades des secteurs que la photo n'a pas encore atteints | volume, année, étages et couleur réels ; percements composés selon le style | déduit, remplacé dès que la photo arrive | voir `gen: 1` |
+| FAÇADES-3D | Façades de 3 secteurs sans photo, en bordure de ville | volume, année, étages et couleur réels ; percements composés selon le style | déduit | voir `gen: 1` ; les 223 autres secteurs ont leurs vraies façades |
 | FAÇADES-3D | Communes voisines à l'horizon (Villeurbanne, Caluire…) | emprises BDNB, hauteurs BD TOPO | emprise et hauteur vraies, toit et couleur déduits | environ 11 100 immeubles |
 | FAÇADES-3D | Menuiseries, ferronneries, volets quand la photo ne les montre pas ; linge, plantes, rideaux, silhouettes, guirlandes de décembre | style lyonnais de l'époque de l'immeuble | inventé | aucun élément nominatif |
-| FAÇADES-3D | Couleur des murs | photo aérienne de 2018, corrigée du jaune du soleil d'après 16 vraies vues de rue (Métropole, Licence Ouverte) | déduit : juste en moyenne, pas encore immeuble par immeuble | saturation médiane 12,4 -> 7,8, vrai 6,9 ; les rez-de-chaussée des boutiques restent à reprendre |
+| FAÇADES-3D | Couleur des murs | couleurs de FAÇADES-PHOTO, étalonnées sur les panoramas de rue (tuiles `co: 1`, toute la ville) ; sinon photo de 2018 corrigée de son jaune (`src/facades/teinte.js`) | vrai en moyenne par immeuble | saturation médiane sur 16 vues comparées : 12,4 au départ, 6,5 le 23 décembre à 17 h, vrai 6,9 |
 | FAÇADES-3D | Façade de l'église Saint-Polycarpe (départ du jeu) | panorama de rue d'avril 2023 redressé, hauteurs de la maquette | ordre, portail, horloge et corniche vrais ; sculptures absentes, perron de 5 marches au lieu de 8, mur avancé de 1,3 m | en attendant le modèle de MONUMENTS |
 | BOUTIQUES | Nom, métier, place des commerces de rue | lots de FAÇADES-PHOTO (OpenStreetMap), puis registre DEVANTURES | vrai | un lieu inventé ne peut plus couvrir un commerce nommé (garde-fou dans `ouvrier.js`) |
 | BOUTIQUES | Horaires, rideau, lumière | OpenStreetMap (`opening_hours`) ; heures habituelles du métier à défaut | vrai / déduit | 9 105 commerces de Lyon avec horaires relevés, 1 % illisibles |
@@ -41,6 +41,26 @@ Elle vaut pour **toutes les équipes** et passe avant la fantaisie : un Lyonnais
 | MONUMENTS | Statues, vitraux, portes | place et taille : maquettes ; formes modelées, vitraux et rosaces dessinés dans l’esprit | déduit (statues, portes), inventé (scènes des vitraux) | aucune œuvre protégée recopiée |
 | MONUMENTS | Louis XIV, place Bellecour | piédestal : maquette 2018 ; cavalier : relevé 3D libre d’une autre statue équestre du roi | piédestal vrai, cavalier déduit | à remplacer si un relevé libre de l’original existe |
 | MONUMENTS | Éclairage de nuit | teintes connues (Fourvière blanche et bleue, cathédrale dorée) | déduit | à comparer à des photos de nuit |
+| MONUMENTS | Façades redessinées en relief : Saint-Polycarpe (départ du jeu), Saint-Just (première mission), loge du Change, Opéra | volume des maquettes 2018, ordre et hauteurs lus sur leur photo, sol et perrons au laser 2023 | ordonnance, baies, corniches, horloges, marches vraies ; profils, chapiteaux et teintes déduits | Saint-Polycarpe et loge du Change : palier et nombre de marches relevés à 5 cm près |
+| MONUMENTS | Ruines romaines : grand théâtre, odéon, amphithéâtre des Trois-Gaules | laser 2023 à 50 cm, photo aérienne 2023 | vrai (gradins, murs, arène) ; dos des murs déduit | poteaux, visiteurs et bornes retirés |
+| MONUMENTS | Grands équipements hors du centre (tours de la Part-Dieu, préfecture, musée des Confluences, gares, ponts, églises, piscines, stades…) | maquettes remarquables 2018 de la Métropole | volume et place vrais ; photo d'origine, ou trame de façade mesurée sur elle quand elle est trop floue de près | To-Lyon et la nouvelle gare de la Part-Dieu sont plus récents que la maquette : absents, à tirer du laser |
+| MONUMENTS | Grandes serres du parc de la Tête d’Or | maquette 2018 (cinq nefs) | volume vrai ; carreaux et fers redessinés | pas des vitrages déduit de la photo |
+| RUES | Arbres : place, essence, hauteur, couronne | inventaire de la Métropole, plan au 10 cm, OpenStreetMap, laser 2023 | vrai ; essence déduite du voisin quand la source ne la dit pas (plan et laser) | 27 939 arbres de l'inventaire posés sur 28 019 (100 %), essence, hauteur et couronne officielles ; plus 19 781 du plan, 13 070 d'OpenStreetMap, 43 659 du laser ; 18 modèles pour toutes les essences (les rares sont approchées) |
+| RUES | Lampadaires | plan au 10 cm (candélabres levés), OpenStreetMap | place vraie ; modèle approché selon le quartier et la largeur de rue ; consoles de façade déduites là où rien n'est levé | 27 583 posés sur 25 305 levés ; 3 134 consoles déduites ; modèles à vérifier sur les vues de rue |
+| RUES | Bancs | OpenStreetMap et Métropole | place vraie, orientation vraie si connue, sinon déduite | 6 390 sur 6 131 (104 %) |
+| RUES | Corbeilles | Métropole (nettoiement) | vrai | 5 569 sur 5 957 (93 %), plus 1 731 d'OpenStreetMap |
+| RUES | Arceaux à vélos | Métropole | vrai | 21 804 sur 22 034 (99 %) |
+| RUES | Bornettes Vélo'v | Métropole (nombre de bornettes par station) | vrai | 6 189 sur 6 296 (98 %) |
+| RUES | Abris de bus | Métropole | vrai | 641 sur 676 (95 %) |
+| RUES | Silos à verre | Métropole | vrai | 792 sur 855 (93 %), plus 279 d'OpenStreetMap |
+| RUES | Bornes-fontaines | Eau du Grand Lyon | vrai | 93 sur 102 (91 %), plus 258 d'OpenStreetMap |
+| RUES | Potelets et bornes | plan au 10 cm (cercles levés), OpenStreetMap | place vraie, taille d'après le diamètre levé | 9 683 du plan, 518 d'OpenStreetMap |
+| RUES | Feux | OpenStreetMap (carrefours) et plan au 10 cm (poteaux) | vrai si un poteau est levé, sinon place déduite | 471 sur un vrai poteau, 171 déduits |
+| RUES | Plaques de rue | OpenStreetMap (nom), façade d'angle du plan | nom vrai, place déduite (angle de rue) | 5 444 plaques |
+| RUES | Panneaux | OpenStreetMap (stop, cédez), sens uniques, zones 30 et 20 de la Métropole, places réservées | vrai ou déduit de la règle de circulation | 6 726 panneaux |
+| RUES | Trottoirs, bordures, marches, murs | plan au 10 cm | vrai (polygones et altitudes levés) | 34 379 marches posées une à une ; 196 698 hauteurs de bordure mesurées |
+| RUES | Marquages au sol | photo aérienne 2023 à 5 cm | vrai là où la photo voit la chaussée ; rien d'inventé sous les arbres et les véhicules | 2 048 199 éléments relevés |
+| RUES | Sens de circulation | OpenStreetMap | vrai | tous les tronçons du réseau |
 
 ## Images et signes
 - Une photo de rue sous licence ouverte peut servir de texture telle quelle. On ne redessine jamais un logo : sans photo utilisable, le nom s'écrit en lettres simples.

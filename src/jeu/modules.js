@@ -23,7 +23,7 @@ const delai = (p, ms, nom) => Promise.race([p, new Promise((_, ko) => setTimeout
 
 /** charge tout ; avance(titre, fraction 0..1) ; choix = { nom: false } pour en écarter, 'secours' pour forcer la version simple */
 export async function chargeModules(ctx, { avance = () => {}, choix = {}, limite = 90000 } = {}) {
-  const noms = Object.keys(TABLE), total = noms.reduce((s, n) => s + TABLE[n].poids, 0), M = {}, etat = {}; let fait = 0;
+  const noms = Object.keys(TABLE), total = noms.reduce((s, n) => s + TABLE[n].poids, 0), M = {}, etat = {}; let fait = 0; /** cette boîte est-elle entièrement derrière les murs de la rue, à cette image ? (FAÇADES-3D) */ ctx.cache = (...a) => !!M.facades?.cache?.(...a);
   const un = async (nom) => {
     const T = TABLE[nom], t = performance.now(); let m = null;
     if (T.si && !T.si(etat)) { M[nom] = NEUTRE; etat[nom] = 'dans le sol'; fait += T.poids; return; }

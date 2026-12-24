@@ -41,7 +41,7 @@ export class Aide {
   /** le joueur, vu comme un acteur : pour la caméra et les lèvres */
   moi() { if (this.moi_) return this.moi_; const j = this.jeu, J = j.J, C = () => j.marcheur?.r, ess = (f) => { try { return f(); } catch { /* corps absent ou geste inconnu */ } }; return (this.moi_ = { joueur: true, get qui() { return j.personnages?.courant?.cle; }, get x() { return J.x; }, get y() { return J.y; }, get z() { return J.z; }, get cap() { return J.cap; }, get entite() { return J.entite; }, h: 1.76, parle: (t, o) => ess(() => C()?.parle?.(t, o)), joue: (n, o) => ess(() => C()?.joue?.(n, o)), regarde: (p) => ess(() => C()?.regarde?.(p)) }); }
   /** le corps de quelqu'un : acteur présent, joueur, ou null (voix seule) */
-  corps(cle, nom = null) { if (cle && typeof cle === 'object') return cle; if (this.jeu.personnages?.courant?.cle === cle) return this.moi(); const L = this.m.acteurs.filter((q) => q.qui === cle && !q.entite?.mort && !q.parti), v = this.a[cle]; if (nom) { const r = L.find((q) => q.role === nom); if (r) return r; } if (L.length > 1 && /^(passante?|mutualiste|marinier|collaborateur|portegant|ravaleur|agent)$/.test(cle)) return L.reduce((b, q) => (ecart(q, this.J) < ecart(b, this.J) ? q : b)); return L.includes(v) ? v : L[L.length - 1] || null; }
+  corps(cle, nom = null) { if (cle && typeof cle === 'object') return cle; if (this.jeu.personnages?.courant?.cle === cle) return this.moi(); const L = this.m.acteurs.filter((q) => q.qui === cle && !q.entite?.mort && !q.parti), v = this.a[cle]; if (nom) { const r = L.find((q) => q.role === nom); if (r) return r; } if (L.length > 1 && /^(passante?|mutualiste|marinier|mariniere|collaborateur|portegant|ravaleur|agente?)$/.test(cle)) return L.reduce((b, q) => (ecart(q, this.J) < ecart(b, this.J) ? q : b)); return L.includes(v) ? v : L[L.length - 1] || null; }
   voix(r) { const p = PERSONNAGES[r.qui] || {}; return { cle: r.qui, nom: r.nom || p.nom || r.qui, couleur: p.couleur || '#5a6272', voix: r.qui, acteur: levres(this.corps(r.qui, r.nom)) }; }
   dis(r, o = {}) { if (this.rapide || !r) return FINI; const q = this.D.dis(this.voix(r), r.texte, { voix: r.qui, cle: r.cle, ...o }); return attente(() => q.fini); }
   *suite(L, fn = null) { let i = 0; for (const r of L) { if (r.silence) yield* this.m.attend(r.silence); fn?.[i++]?.(); yield* this.dis(r); } }
@@ -128,6 +128,8 @@ export class Aide {
     const inv = j.invites.point({ x: c.x, z: c.z, y: c.y, r, priorite: 4, texte, action: () => { tenu = doigt() ? !tenu : true; } }), fin = () => { inv.retire(); if (en) try { j.marcheur?.r?.actions?.coupe?.(); } catch { /* corps simple */ } }; m.defait.push(fin); m.P.but(c, { pied: true, libre: true });
     for (;;) { if (tenu && !doigt() && !essai && !j.entrees?.k?.action) tenu = false; if (tenu && (ecart(c, this.J) > r + 0.5 || (essai && doux()))) tenu = false; inv.texte = tenu ? lache : texte; if (tenu !== en) { en = tenu; if (en) this.moi().joue(geste, { duree: 90 }); else try { j.marcheur?.r?.actions?.coupe?.(); } catch { /* corps simple */ } } if (f(m.dt, tenu)) break; yield; } fin(); en = false; m.P.but(null);
   }
+  /** tourne quelqu'un vers un point ou quelqu'un d'autre (sans effet sur un corps simple) */
+  vers(a, p) { try { if (typeof a?.tourne === 'function') a.tourne(p); else a?.regarde?.(p); } catch { /* corps simple */ } }
   /** plusieurs gestes possibles : { cle: { ref, texte, si } } -> la clé choisie (retenue en cas de reprise) */
   *agitUn(choix, { ligne = null, r = 2 } = {}) { if (ligne) this.m.ligne = ligne; return yield* this.m.note(this.agitUn_(choix, r), Object.keys(choix)[0]); }
   *agitUn_(choix, r) {
@@ -264,7 +266,7 @@ export class Aide {
   /** caméra posée devant le pare-brise d'un véhicule : on voit les deux de face */
   cabine(v, o = {}) { return { cadre: 'cabine', sur: v, ...o }; }
   /** scène entendue derrière une façade : la caméra regarde la fenêtre (éclairée, deux ombres à table) et s'approche très lentement */
-  *facade(b, { porte, h = 4.6, recul = 9, fenetre = true, ...o } = {}) {
+  *facade(b, { porte, h = 4.6, recul = 9, fenetre = false, ...o } = {}) {
     this.bavarde?.arrete();
     const [x, z, c] = Array.isArray(porte) ? porte : PORTES_INTERIEURS[porte] || [this.J.x, this.J.z, 0], sol = this.jeu.W.h(x + Math.sin(c), z + Math.cos(c)); let L = null; if (fenetre && !this.rapide) { objet(this, 'fenetre_cuisine', { x: x + Math.sin(c) * 0.02, z: z + Math.cos(c) * 0.02, y: sol + h - 0.95, cap: c }); try { L = this.jeu.R?.lampes?.ajoute([{ x: x + Math.sin(c) * 0.9, y: sol + h + 0.1, z: z + Math.cos(c) * 0.9, couleur: 0xffb765, portee: 6, intensite: 0.35, halo: 0, jour: 1 }]); this.m.defait.push(() => L?.retire()); } catch { /* sans lampes */ } } yield* this.m.scene(this.plans(this.l(b, o), { ...o, camera: { cadre: 'facade', sur: [x, this.jeu.W.h(x + Math.sin(c), z + Math.cos(c)) + h, z, c], recul } }, b), { passable: true });
   }

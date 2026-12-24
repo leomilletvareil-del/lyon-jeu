@@ -34,6 +34,11 @@ def photographiees(I, J, im):
     for f in glob.glob(f'{SOR}[rb]_{I}_{J}_*.webp'):
         if os.path.basename(f) not in voulues: os.remove(f)
     return n
+def murs():
+    """teinte vraie des murs relevée dans la rue (r, v, b ; balance des blancs corrigée par le gris du sol ; clarté de la photo) -> raw/eq_devantures/murs.json, pour FAÇADES-PHOTO"""
+    M = {}
+    for p in glob.glob(PAGES + 'h_*.json.gz'): M.update({c: dict(c=v[0], n=v[1]) for c, v in json.load(gzip.open(p, 'rt'))['murs'].items() if v})
+    pose_j(EQ + 'murs.json', M); return len(M)
 def a_faire(force=False):
     S = []
     for q in sorted(glob.glob(tu.FAC + 's_*.pk')):
@@ -73,7 +78,7 @@ if __name__ == '__main__':
             t = time.time()
             try: b, ab, n = secteur(I, J); print(time.strftime('%H:%M'), (I, J), dict(b), len(ab), 'sans place', round(n / 1000), 'Ko', round(time.time() - t, 1), 's', flush=True)
             except Exception as e: print('ÉCHEC', (I, J), repr(e), flush=True)
-        if L: print('ville :', *ville_entiere(), 'commerces et locaux vides', flush=True); subprocess.run([sys.executable, R + '/tools/index_ville.py'], cwd=R, stdout=subprocess.DEVNULL)
+        if L: print('ville :', *ville_entiere(), 'commerces et locaux vides ;', murs(), 'murs relevés', flush=True); subprocess.run([sys.executable, R + '/tools/index_ville.py'], cwd=R, stdout=subprocess.DEVNULL)
         if '--veille' not in a: break
         for f in (registre, affectation, fiche): f.cache_clear()
         a = [x for x in a if x != '--force']; time.sleep(120)

@@ -30,7 +30,9 @@ export class Segments {
     }
   }
   /** rend la place de segments devenus inutiles (secteur quitté) */
-  libere(ids) { for (const id of ids) { this.parcourt(id, false); this.retire(id); this.libres.push(id); } }
+  libere(ids) { for (const id of ids) { this.parcourt(id, false); this.retire(id); this.libres.push(id); if (this.mince) this.mince[id] = 0; } }
+  /** segment bas (muret, garde-corps) : un regard à plat (rayon) ne le voit pas, seuls ceux qui lisent les hauteurs */
+  abaisse(id) { if (!this.mince || this.mince.length <= id) { const t = new Uint8Array(Math.max(this.s.length / 4, id + 1)); if (this.mince) t.set(this.mince); this.mince = t; } this.mince[id] = 1; }
   retire(id) { this.s[id * 4] = this.s[id * 4 + 2] = 1e7; this.s[id * 4 + 1] = this.s[id * 4 + 3] = 1e7; }
   /** appelle cb(id) une fois par segment proche */
   autour(x, z, r, cb) {
@@ -41,10 +43,11 @@ export class Segments {
   }
   /** part du trajet (0..1) parcourue avant le premier mur ; 1 = rien */
   rayon(x0, z0, x1, z1) {
-    const dx = x1 - x0, dz = z1 - z0, L = Math.hypot(dx, dz), n = Math.max(1, Math.ceil(L / this.pas)), S = this.s; let tm = 1;
+    const dx = x1 - x0, dz = z1 - z0, L = Math.hypot(dx, dz), n = Math.max(1, Math.ceil(L / this.pas)), S = this.s, bas = this.mince; let tm = 1;
     for (let k = 0; k <= n; k++) {
       if (k / n > tm + 0.1) break;
       this.autour(x0 + (dx * k) / n, z0 + (dz * k) / n, this.pas * 0.6, (id) => {
+        if (bas && bas[id]) return;
         const ax = S[id * 4], az = S[id * 4 + 1], ex = S[id * 4 + 2] - ax, ez = S[id * 4 + 3] - az, den = dx * ez - dz * ex;
         if (Math.abs(den) < 1e-9) return;
         const t = ((ax - x0) * ez - (az - z0) * ex) / den, u = ((ax - x0) * dz - (az - z0) * dx) / den;

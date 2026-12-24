@@ -6,4 +6,5 @@ for f in sorted(os.listdir(D)):
     if f.endswith('.pk') and os.path.exists(f'{D}/{c}.plan.json'): shutil.copy(f'{D}/{f}', P + f + '.tmp'); os.replace(P + f + '.tmp', P + f); J[c] = json.load(open(f'{D}/{c}.plan.json')); n += 1; print(c, os.path.getsize(P + f) // 1000, 'ko')
     elif f.endswith('.png') or (f.endswith('.json') and not f.endswith('.plan.json')): shutil.copy(f'{D}/{f}', '/home/claude/raw/eq_boutiques/interieurs/' + f)
 if n: open(R + '.tmp', 'w').write(json.dumps(J, ensure_ascii=False, separators=(',', ':'))); os.replace(R + '.tmp', R)
+if n: import subprocess; subprocess.run([sys.executable, RAC + '/tools/interieurs/matieres.py'])
 print(n, 'intérieurs rangés')

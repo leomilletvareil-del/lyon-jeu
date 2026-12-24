@@ -1,6 +1,9 @@
 @ h24 « Le mauvais quai » — Lundi 30 novembre, 22 h. Pluie battante. Du quai Saint-Antoine aux berges du Rhône, rive gauche. Zef, Fine, les Ravat.
 # Personne ici n'a tort sur les faits. Personne n'attaque. La mission laisse au joueur le premier coup de feu, et ne lui en dit rien.
 
+== annonce [sms:inconnu] | Lundi soir. Un numéro masqué. Une photographie, et une ligne.
+122 inconnu : Escalier des Chazeaux, 3 novembre, 22 h 46. Vous reconnaîtrez le ciré.
+
 == photo | Gisèle, garée à l'endroit de la première nuit. La pluie, l'essuie-glace de droite qui ne va pas jusqu'au bout. Sur le téléphone de Zef, une photo : l'escalier des Chazeaux, la nuit, un ciré jaune, de dos.
 1 zef : J'ai reçu ça.
 2 fine : De qui ?

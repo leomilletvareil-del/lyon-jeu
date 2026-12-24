@@ -5,7 +5,7 @@ import time, threading, concurrent.futures as cf
 import requests
 from commun import *
 import ept as E, dalles as DA
-D = LAS + 'ept/n/'; PROF = 9; CL = {2: 0, 10: 1, 9: 2}
+D = LAS + f"ept/n{os.environ.get('LASER_N', '')}/"; PROF = 9; CL = {2: 0, 10: 1, 9: 2}
 def liste_noeuds(marge, prof=PROF):
     """{secteur: [nœuds]} pour tous les secteurs fins, calculé une fois"""
     import pickle; g = LAS + 'ept/noeuds.pkl'

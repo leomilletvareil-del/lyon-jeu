@@ -1,0 +1,30 @@
+[
+ {
+  "nom": "prepare",
+  "js": "const j = __game.jeu, S = j.armes, J = j.J; j.loi.muet = true; j.cycle = false; await j.tp(276, -470, 3.12, { pied: true }); __game.avance(1); J.entite.invincible = true; S.donne('assaut', { munitions: 90 }); S.sac.a('assaut'); const A = S.sac.fiche('assaut'); window.__ev = []; j.bus.on('explosion', () => __ev.push(['explosion', j.temps])); j.bus.on('vitre', (e) => e.v && __ev.push(['vitre', j.temps])); window.__neuve = (d) => { const v = j.vehicules.cree({ modele: 'berline', couleur: '#456', x: J.x, z: J.z - d, cap: Math.PI / 2, garde: true }); __game.avance(0.5); return v; }; window.__balle = (v, a, l, y, de = null) => { const s = Math.sin(v.cap), c = Math.cos(v.cap), x = v.x + s * a + c * l, z = v.z + c * a - s * l, g = Math.sign(l) || 1; const o = de ? { x: v.x + s * de[0] + c * de[1], y: v.y + de[2], z: v.z + c * de[0] - s * de[1] } : { x: x + c * g * 6, y: v.y + y, z: z - s * g * 6 }, dx = x - o.x, dy = v.y + y - o.y, dz = z - o.z, n = Math.hypot(dx, dy, dz); S.feu(S.etats.get('assaut')?.a || S.etat.a, o, { x: dx / n, y: dy / n, z: dz / n }, 0.0005, { de: J.entite, silence: true }); __game.avance(0.09); }; S.prend('assaut', true); __game.avance(0.3); return S.courante"
+ },
+ {
+  "nom": "pneu, pare-brise",
+  "js": "const v = (window.__v1 = __neuve(14)), C0 = __balle, R = v.casse?.f?.roues; __balle(v, 0.2, 0.95, 0.6); const C = v.casse, r = C.f.roues; __balle(v, r[0][2], r[0][0], 0.3); __balle(v, 0.55, 0.1, 1.15, [6, 0.2, 1.5]); __balle(v, 0.55, -0.1, 1.15, [6, 0.2, 1.5]); __balle(v, 0.55, 0.0, 1.12, [6, 0.2, 1.5]); return ['pneus ' + Object.values(C.butPneus).join(''), 'vitres étoilées ' + C.etoilees, 'brisées ' + C.brisees, 'impacts ' + C.impacts.length]",
+  "avance": 0.2,
+  "photo": "auto_pneu"
+ },
+ {
+  "nom": "réservoir",
+  "js": "const v = __v1, C = v.casse, b = C.boites.reservoir, z = (b[2] + b[5]) / 2; let n = 0; while (!C.feu && n < 30) { __balle(v, z, 0.95, (b[1] + b[4]) / 2); n++; } const t0 = __game.jeu.temps; __game.avance(2.5); return [n + ' balles', 'feu ' + C.feu.toFixed(2), 'réservoir ' + C.reservoir.toFixed(0), window.__t0 = t0]",
+  "photo": "auto_feu",
+  "avance": 0.1
+ },
+ {
+  "nom": "explosion",
+  "js": "const j = __game.jeu; for (let i = 0; i < 60 && !__ev.some((e) => e[0] === 'explosion'); i++) __game.avance(0.3); const e = __ev.find((q) => q[0] === 'explosion'); return e ? (e[1] - __t0).toFixed(1) + ' s après le feu' : 'jamais'",
+  "avance": 0.05,
+  "photo": "auto_boum"
+ },
+ {
+  "nom": "après",
+  "js": "__game.avance(4); return __v1.etat",
+  "avance": 0.1,
+  "photo": "auto_epave"
+ }
+]

@@ -32,7 +32,7 @@ def besoins(seuil=.9):
     """{I_J: [immeuble/façade]} : façades sur rue que l'avion voit mal, d'après les paquets en place"""
     sys.path.insert(0, R + '/tools/ville'); from paquet import lit; D = {}
     for f in sorted(glob.glob(R + '/public/ville/facades/s_*.pk')):
-        L = [f"{b['id']}/{j}" for k, v in lit(f).items() if k.startswith('t_') for b in v['im'] for j, x in enumerate(b['f']) if x['c'] == 0 and x['L'] > 2 and (x.get('syn') or (x.get('q') or 0) < seuil) and max(p[1] for p in x['p']) - min(p[1] for p in x['p']) > 4]
+        L = [f"{b['id']}/{j}" for k, v in lit(f).items() if k.startswith('t_') for b in v['im'] for j, x in enumerate(b['f']) if x['c'] == 0 and x['L'] > 2 and (x.get('syn') or x.get('vr') or (x.get('q') or 0) < seuil) and max(p[1] for p in x['p']) - min(p[1] for p in x['p']) > 4]
         if L: D[os.path.basename(f)[2:-3]] = L
     return D
 def kit():
@@ -48,7 +48,7 @@ def kit():
     archive('laser', sorted(glob.glob(RAW + 'laser/neufs/*.pkl') + glob.glob(RAW + 'laser/neufs/*.json') + glob.glob(RAW + 'laser/toits/*.json')))
     archive('lecture', [EQ + 'modeles/cmp3.onnx', EQ + 'modeles_facades.pkl'] + sorted(f for f in glob.glob(EQ + 'calib/*.npy') if 'tmp' not in f))
     archive('rue', sorted(glob.glob(EQ + 'rue/*.pkl')), extra=[('eq_photo/besoins.json', json.dumps(besoins()).encode())])      # couleurs déjà relevées depuis la rue, façades mal vues d'avion à relire dans les panoramas
-    archive('panos', [EQ + 'panos.npz'])                      # index allégé des vues de rue de la Métropole (vraies couleurs, rue.py)
+    archive('panos', [f for f in (EQ + 'panos.npz', EQ + 'poses_accord.npz') if os.path.exists(f)])                      # index allégé des vues de rue de la Métropole (vraies couleurs, rue.py)
     return photos()
 def commande(nom, choix):
     """regroupe les blocs en lots : un petit bloc rejoint un voisin ; un lot = une machine"""
@@ -68,6 +68,9 @@ def commande(nom, choix):
         if l: arr.append(dict(a=int(a), lots=l))
     assert all(len(x['lots']) <= 12 for x in arr), 'plus de 12 lots pour un arrondissement : ajouter des étapes dans facades.yml'
     from traite import VERSION
+    if os.environ.get('SAUF_CENTRE'):                          # le centre (30 secteurs) est parti à part
+        for x in lots: x['secteurs'] = [s for s in x['secteurs'] if not (0 <= int(s.split('_')[0]) < 5 and 0 <= int(s.split('_')[1]) < 6)]
+        lots = [x for x in lots if x['secteurs']]
     E = [s for s in os.environ.get('ESSAI', '').split(',') if s]
     if E:                                                      # essai : quelques secteurs seulement, avec des planches de contrôle ; les numéros de lots ne changent pas (photos déjà partagées par lot)
         for x in lots: x['secteurs'] = [s for s in x['secteurs'] if s in E]; x['blocs'] = sorted({f"{int(s.split('_')[0]) // 4},{int(s.split('_')[1]) // 4}" for s in x['secteurs']})

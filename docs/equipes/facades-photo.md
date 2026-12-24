@@ -2,13 +2,15 @@
 
 Entrée : maquettes photographiées de 2018, fiches BDNB, OpenStreetMap, plan à 10 cm, numéros de rue, relief laser. Sortie, par secteur : `public/ville/facades/s_I_J.pk` (géométrie, lecture, images lointaines) et `p_I_J.pk` (images proches). Format : `docs/IMMEUBLES.md`.
 
-## Marche seule
+## Toute la ville : la ferme GitHub (45 minutes)
 ```bash
-cd /home/claude/raw/eq_photo && nohup setsid ./boucle.sh >> boucle.log 2>&1 &   # le centre (trous d'abord), puis toute la ville ; une seule boucle à la fois ; relancée par demarre.sh
-./fige.sh                       # la boucle travaille sur une copie des outils (chaine/) : la refaire après chaque modification validée
-tail boucle.log ; cat etat.json # secteur -> v (version), n (immeubles), c (secondes de processeur), mo [s, p], h (heure), echec
+PHOTOS_DU_TRAVAIL=<numéro> NOM=ville python3 tools/ferme/facades_kit.py ville tout   # kit (100 Mo) et commande ; la clé, facultative, reprend les photos d'un travail de moins de trois jours (30 min gagnées)
+N=$(tools/ferme/facades.sh envoie ville)      # branche facades/<N> : 14 machines, une par lot de blocs
+tools/ferme/facades.sh recolte $N             # contrôle chaque secteur, l'installe, met à jour etat.json, teintes_ville.pkl, sommaires, efface les branches
+ESSAI=2_5,5_1 NOM=essai python3 tools/ferme/facades_kit.py essai tout                 # quelques secteurs, avec planches essai_I_J.jpg dans raw/eq_photo/ferme/recu/<N>/
 ```
-Changer `VERSION` (`traite.py`) refait tout, trous d'abord. Un secteur qui échoue est repris trois fois, puis laissé de côté (`echec: 3` : corriger, remettre à 0).
+Suivi : `gh run list -R <dépôt> --workflow facades.yml`. Changer `VERSION` (`traite.py`) quand la lecture change. Dans une tuile, `co: 1` = couleurs étalonnées sur la rue ; sur une façade, `vr: 1` = complétée ou lue depuis la rue.
+La boucle locale (`raw/eq_photo/boucle.sh`, relancée par `demarre.sh`) est en pause tant que le fichier `raw/eq_photo/pause` existe.
 
 ## À la main
 ```bash
@@ -26,7 +28,8 @@ python3 tools/facades/echantillon.py 60 1                   # planches de contr�
 2. **`base.py`** : photo redressée. **`lumiere.py`** : rayons du mur vers l'avion dans la carte des toits = parties cachées, au demi-mètre ; arbres d'après leur couleur ; ombre portée prédite par le soleil du vol, calée au pixel.
 3. **`lecture.py`** : SegFormer CMP Facade (24 px/m, OpenVINO, ONNX en secours), puis géométrie : rangs et travées, arêtes recalées sur la photo, rangs coupés par un toit voisin rétablis, travées et étages cachés déduits du pas et du nombre d'étages officiel, haut du rez-de-chaussée, bandeaux, corniche, balcons, frontons, volets.
 4. **`propre.py`** : le mur propre = couleur par zone x moulures bornées ; ni ombre, ni tache, ni trace de fenêtre. **`refait.py`** : la partie cachée reprend un étage visible de la même façade.
-5. **`couleurs.py`** : étalonnage quartier par quartier et orientation par orientation (un mur à l'ombre et son voisin au soleil retrouvent la même teinte) ; `harmonise` (`synthese.py`) accorde les murs d'un immeuble.
+5. **`couleurs.py`** : étalonnage quartier par quartier et orientation par orientation ; **`rue.py`** : vraie couleur de 40 000 façades, relevée entre leurs fenêtres dans les panoramas de la Métropole (chaussée prise pour neutre) : elle l'emporte sur la photo d'avion, un mur non mesuré suit son immeuble (`de_la_rue`).
+   Depuis la version 10, `rue.marie()` complète aussi la photo d'avion : pose de chaque panorama recalée sur les façades bien vues (`pose_vraie`), façade redressée, superposée à la photo d'avion (`cale`, refusée si les contours ne s'accordent pas), mise à la place de ce que cachait un toit ou un arbre.
 6. **`synthese.py`** : façade illisible = vraie façade voisine du même style et de la même époque (réserve de la ville : `modeles_facades.pkl`), aux bonnes dimensions, dans la teinte de l'immeuble. Marquée `syn: 1`.
 7. **`traite.py`** : portes d'allée aux vrais numéros et seuils, murs-rideaux (`mr`), murs peints gardés en photo (`mp`). **`toits.py`** : toits et souches. **`export.py`** : pages d'images, identifiants des locaux, corrections.
 

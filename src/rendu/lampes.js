@@ -22,12 +22,14 @@ export function creerLampes(R, U, niveau) {
   const toutes = new Set(), poids = new Float32Array(G * G * PAR), nb = new Uint8Array(G * G); let sale = true, cx = 1e9, cz = 1e9, nuitVue = 0, deJour = 0;
   const norme = (l) => {
     const c = l.couleur ?? 0xffc98a; if (Array.isArray(c)) tmp.fromArray(c); else tmp.set(c);
-    const o = { x: l.x, y: l.y, z: l.z, r: tmp.r, g: tmp.g, b: tmp.b, portee: (l.portee ?? 22) * ((l.portee ?? 22) > 12 ? 1.25 : 1), intensite: l.intensite ?? 1, actif: l.actif ?? true, halo: l.halo ?? 1, cone: l.cone ?? 0, dx: 0, dy: -1, dz: 0, cosE: -2, cosI: -1, jour: l.jour ?? 0 };
+    const o = { x: l.x, y: l.y, z: l.z, r: tmp.r, g: tmp.g, b: tmp.b, portee: (l.portee ?? 22) * ((l.portee ?? 22) > 12 && niveau !== 'legere' ? 1.25 : 1), intensite: l.intensite ?? 1, actif: l.actif ?? true, halo: l.halo ?? 1, cone: l.cone ?? 0, dx: 0, dy: -1, dz: 0, cosE: -2, cosI: -1, jour: l.jour ?? 0 };
     if (l.dir) { [o.dx, o.dy, o.dz] = l.dir; const n = Math.hypot(o.dx, o.dy, o.dz) || 1; o.dx /= n; o.dy /= n; o.dz /= n; const a = l.angle ?? .5; o.cosE = Math.cos(a); o.cosI = Math.cos(a * (1 - (l.douceur ?? .5))); }
     return o;
   };
   const L = {
     toutes, version: 0, relais,
+    /** éclairement moyen (luminance) que donnent les lampes en un point : sert à l'oeil du niveau léger, qui ne relit pas l'image */
+    eclairement(x, y, z) { let e = 0; for (const l of toutes) { if (!l.actif || l.intensite <= 0) continue; const k = l.jour + (1 - l.jour) * nuitVue; if (k <= .003) continue; const dx = l.x - x, dz = l.z - z, p2 = l.portee * l.portee; if (dx > l.portee || dx < -l.portee || dz > l.portee || dz < -l.portee) continue; const d2 = dx * dx + dz * dz + (l.y - y) ** 2, q = d2 / p2; if (q >= 1) continue; const f = 1 - q * q; e += (.2126 * l.r + .7152 * l.g + .0722 * l.b) * l.intensite * k * f * f / (d2 + Math.min(14, .03 * p2)); } return e * LUM * 1.6; },
     /** [{x,y,z,couleur,portee,intensite, dir?,angle?,douceur?, halo?,cone?, jour?}] -> poignée { lampes, retire(), change() }. Les objets de `lampes` peuvent être modifiés puis change() appelé. */
     ajoute(liste) { const l = liste.map(norme); for (const x of l) { toutes.add(x); if (x.jour > 0) deJour++; } sale = true; L.version++; return { lampes: l, change() { sale = true; L.version++; }, retire() { for (const x of l) if (toutes.delete(x) && x.jour > 0) deJour--; sale = true; L.version++; } }; },
     maj(camera, nuit) { // une lampe `jour: 1` (vitrine profonde, parking, intérieur) éclaire en permanence ; les autres suivent la nuit
@@ -39,7 +41,7 @@ export function creerLampes(R, U, niveau) {
       for (const l of toutes) { if (!l.actif || l.intensite <= 0) continue; l._k = l.jour + (1 - l.jour) * nuitVue; if (l._k <= .003) continue; const q = l.portee; if (l.x + q < x0 || l.z + q < z0 || l.x - q > x0 + cote || l.z - q > z0 + cote) continue; cand.push(l); l._d = (l.x - cx) ** 2 + (l.z - cz) ** 2; }
       if (cand.length > MAX) { cand.sort((a, b) => a._d - b._d); cand.length = MAX; }
       cand.forEach((l, i) => {
-        const k = (DEB + i * 3) * 4, f = l.intensite * LUM * 1.4 * l._k, s = l.cosI > l.cosE ? 1 / Math.max(l.cosI - l.cosE, 1e-3) : 1;
+        const k = (DEB + i * 3) * 4, f = l.intensite * LUM * 1.6 * l._k, s = l.cosI > l.cosE ? 1 / Math.max(l.cosI - l.cosE, 1e-3) : 1;
         d[k] = l.x; d[k + 1] = l.y; d[k + 2] = l.z; d[k + 3] = 1 / (l.portee * l.portee); d[k + 4] = l.r * f; d[k + 5] = l.g * f; d[k + 6] = l.b * f; d[k + 7] = s; d[k + 8] = l.dx; d[k + 9] = l.dy; d[k + 10] = l.dz; d[k + 11] = l.cosE;
         const q = l.portee, i0 = Math.max(0, Math.floor((l.x - q - x0) / CASE)), i1 = Math.min(G - 1, Math.floor((l.x + q - x0) / CASE)), j0 = Math.max(0, Math.floor((l.z - q - z0) / CASE)), j1 = Math.min(G - 1, Math.floor((l.z + q - z0) / CASE));
         for (let j = j0; j <= j1; j++) for (let c = i0; c <= i1; c++) {
@@ -49,6 +51,8 @@ export function creerLampes(R, U, niveau) {
           poids[kc * PAR + pl] = w; d[kc * 8 + pl] = DEB + i * 3;
         }
       });
+      // la plus forte d'abord : les niveaux moyen et léger n'en lisent que six ou quatre par case (sinon, des carrés de lumière se dessinent au sol)
+      for (let c = 0; c < G * G; c++) for (let n = nb[c], i = 1; i < n; i++) { const w = poids[c * PAR + i], v = d[c * 8 + i]; let j = i - 1; for (; j >= 0 && poids[c * PAR + j] < w; j--) { poids[c * PAR + j + 1] = poids[c * PAR + j]; d[c * 8 + j + 1] = d[c * 8 + j]; } poids[c * PAR + j + 1] = w; d[c * 8 + j + 1] = v; }
       L.vues = cand.length; U.lyGrille.value.set(x0, z0, 1 / CASE, cand.length ? G : 0); t.needsUpdate = true;
     },
   };

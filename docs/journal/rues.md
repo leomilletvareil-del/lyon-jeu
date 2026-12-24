@@ -55,3 +55,19 @@
 **Bloque la bascule** : les couches `t` et `k` du relief publié (dossier de LASER). Outil prêt et essayé sur une copie, `tools/sol/tk_relief.py` ; accord demandé au chef.
 
 **Au retour de la ferme** : `python3 tools/ferme/sol_range.py <dossier>` si `sol.sh` a été coupé (résultats sur la branche `resultats/sol-ville-164721`), puis essai `rues=2`, puis `bascule_0_0.json`.
+
+## 23 décembre, 21 h 45
+**État** : le nouveau sol est **en service depuis 21 h 12** (199 secteurs sur 234, `t` et `k` du relief posés, originaux dans `raw/eq_rues/relief_avant/`). Retour en arrière : `tools/sol/bascule.sh retour`.
+
+| Fait depuis 17 h | Où |
+|---|---|
+| ville `sol/ville-164721` rangée (192 secteurs sur 210) ; pannes corrigées : topologie, secteur sans immeuble, garde-fou de 15 min | `solide.py`, `plan.py`, `ville_entiere.py` |
+| récolte par lots, au fil de l'eau, sans git | `tools/ferme/sol_recolte.sh` |
+| tunnels et trémies : intérieur maillé, terrain percé aux bouches, lignes, lampes, `sol.hauteur` jusque dans le tunnel | `souterrains.py`, `src/sol/tunnels.js` |
+| la rue d'un pont continue jusqu'au tablier ; murets, parapets et garde-corps ne barrent plus une rue ni l'entrée d'un pont | `plan.abords`, `tuiles.Passages` |
+| sol assombri (0,84), feuillage plus clair, bornes et piliers des Terreaux | `matiere.js`, `src/vegetation/ville.js`, `mobilier_secteur.py` |
+
+**Envois en cours** : `sol/centre-211508` (30 secteurs du centre) ; puis un envoi « centre et manquants » (les 30, plus les 35 secteurs sans sol) ; puis **toute la ville** dès que LASER a publié son relief définitif : `tools/ferme/sol_attend.sh` le guette en fond, envoie et range tout seul (`/tmp/sol_attend.log`, `/tmp/sol_ville2.log`).
+
+**Après une coupure** : `ps aux | grep sol_` ; si `sol_attend.sh` ne tourne plus, le relancer (`nohup setsid tools/ferme/sol_attend.sh > /tmp/sol_attend.log 2>&1 &`) ; pour un envoi déjà parti, `tools/ferme/sol_recolte.sh sol/<nom-heure>` reprend la récolte où elle en était. Rien ne se perd : les lots restent chez GitHub.
+**Ensuite** : images des six lieux et des tunnels, « publiable » au chef, `arbres_secteur.py --loin`, `index_ville.py`, `exactitude.py --ecrit`, ménage (anciens `s_*.pk`, `arbres.pk`, `mobilier.pk`, `raw/eq_rues/ortho/`).

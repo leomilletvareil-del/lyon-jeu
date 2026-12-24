@@ -9,7 +9,7 @@ float zlin( vec2 uv ) { return prof.x / ( textureLod( tProf, uv, 0. ).x * prof.z
 const IGN = 'float ign( vec2 p ) { return fract( 52.9829189 * fract( dot( p, vec2( .06711056, .00583715 ) ) ) ); }';
 export function creerImage(R, U, niveau, inverse) {
   const { renderer, camera } = R, H = niveau === 'haute', legere = niveau === 'legere'; let W = 1, Ht = 1, w = 1, h = 1;
-  const I = { R, legere, dof: null, flou: 1, forceAo: 1, debug: 0 }; if (legere) { I.taille = (a, b) => { W = a; Ht = b; }; I.rend = () => { renderer.toneMappingExposure = R.image.expo * (1.10 + .45 * R.ambiance.nuit); /* pas d'exposition automatique ici */ renderer.setRenderTarget(null); renderer.render(R.scene, camera); }; I.cibleScene = null; I.redim = () => {}; return I; }
+  const I = { R, legere, dof: null, flou: 1, forceAo: 1, debug: 0 }; if (legere) { I.taille = (a, b) => { W = a; Ht = b; }; I.rend = () => { renderer.toneMappingExposure = R.image.expo * (R.oeil ?? 1); renderer.setRenderTarget(null); renderer.render(R.scene, camera); }; I.cibleScene = null; I.redim = () => {}; return I; }
   const cible = (o = {}) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, ...o });
   const scene = cible({ depthBuffer: true, samples: 4 }); scene.depthTexture = new THREE.DepthTexture(4, 4, inverse ? THREE.FloatType : THREE.UnsignedIntType); scene.depthTexture.minFilter = scene.depthTexture.magFilter = THREE.NearestFilter;
   const ao = [cible({ format: THREE.RGFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }), cible({ format: THREE.RGFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter })], avant = cible({ generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), NB = 5, bas = Array.from({ length: NB }, () => cible()), haut = Array.from({ length: NB - 1 }, () => cible()), ldr = cible({ type: THREE.UnsignedByteType });
@@ -117,7 +117,7 @@ export function creerImage(R, U, niveau, inverse) {
     if (R.filtres.actif) def.FILTRES = ''; const cle = Object.keys(def).join(); if (dev.cle !== cle) { dev.cle = cle; dev.m.defines = def; dev.m.needsUpdate = true; }
     M('développement'); passe(dev, ldr); fin.u.px.value.set(1 / w, 1 / h); fin.u.net.value = R.echelle < .95 ? .12 : .06; passe(fin, null);
     // pour l'image suivante
-    U.lyAoT.value = ao[0].texture; U.lyAvantT.value = avant.texture; U.lyVPav.value.copy(vp); U.lyAoP.value.set(ao[0].width, ao[0].height, I.forceAo, 0); connu = true; U.lyOmbreR.value.w = (nImg % 48) * 5.588238;
+    U.lyAoT.value = ao[0].texture; U.lyAvantT.value = avant.texture; U.lyVPav.value.copy(vp); U.lyAoP.value.set(ao[0].width, ao[0].height, I.forceAo, 2 / (P[5] * ao[0].height)); connu = true; U.lyOmbreR.value.w = (nImg % 48) * 5.588238;
   };
   return I;
 }

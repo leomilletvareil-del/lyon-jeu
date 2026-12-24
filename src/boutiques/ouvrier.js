@@ -8,6 +8,7 @@ import { terrasse, etal } from './etalages.js';
 import { chargeRelief } from '../core/relief.js';
 import { chargePaquet } from '../core/paquet.js';
 import { lisHoraires, heuresDe } from './horaires.js';
+import { troncons, etal3m, kiosque, toit } from './marches.js';
 import { enduit } from '../facades/teinte.js'; // teinte de mur -> albédo réel : le même calcul que les étages (équipe FAÇADES-3D)
 const dec = new TextDecoder(); async function dezippe(b) { return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
 let R = null, relief = null; const tuiles = new Map(), secteurs = new Map(), O = new Tas(60000), V = new Tas(6000), X = new Tas(20000);
@@ -72,20 +73,24 @@ export function immeuble(b, det) {
     tout.forEach((l, i) => { l.seul = l.trou > .1 && (tout[i + 1]?.t === 'vide' || i === tout.length - 1); }); // l'ouverture elle-même, mur autour (export définitif) ; sinon les lots se touchent
     const RO = (f.rd.photo || []).map((ph) => ({ ph, j: -1, k: [] })); // photos redressées de cette façade : une case d'atlas chacune
     for (const l of tout) {
-      const ro = l.ent ? null : RO.find((q) => l.u0 > q.ph.u0 - .3 && l.u1 < q.ph.u1 + .3); if (ro && ro.j < 0 && sortie.robes.length < 32) { ro.j = sortie.robes.length; sortie.robes.push([ro.j, [ro.ph.p, ro.ph.x, ro.ph.y, ro.ph.l, ro.ph.h], ro.k]); } B.robe = ro && ro.j >= 0 ? ro : null;
+      let ro = l.ent ? [] : RO.filter((q) => q.ph.u1 > l.u0 + .05 && q.ph.u0 < l.u1 - .05).sort((p, q) => p.ph.u0 - q.ph.u0); if (!ro.length || ro[0].ph.u0 > l.u0 + .3 || ro[ro.length - 1].ph.u1 < l.u1 - .3 || ro.some((q, i) => i && q.ph.u0 > ro[i - 1].ph.u1 + .1)) ro = []; // le lot est couvert d'un bout à l'autre, au besoin par deux morceaux
+      for (const q of ro) if (q.j < 0 && sortie.robes.length < 32) { q.j = sortie.robes.length; sortie.robes.push([q.j, [q.ph.p, q.ph.x, q.ph.y, q.ph.l, q.ph.h], q.k]); } B.robes = ro.length && ro.every((q) => q.j >= 0) ? ro : null; B.robe = B.robes?.[0] || null;
       const L = l.u1 - l.u0, v0 = B.vitres.length; B.r = tirage(graine(b.id + '/' + fi + '/' + l.u0.toFixed(1))); if (l.t === 'porte' && !l.ent && (b.st === 'renaissance' || b.st === 'canut') && B.r.oui(.1)) l.traboule = true; l.ouverte = B.r.oui(.18) && !!R.passages; if (l.traboule && !l.ent && !R.passages) l.traboule = false; // passages ouverts : quand le fond de FAÇADES-3D (1,20 m derrière la façade) leur laissera la place
       if (l.t === 'boutique' && L > 1.3) {
-        if (l.etat === 'vide' || l.etat === 'travaux') { l.nom = ''; l.cat = 'vacant'; l.terrasse = false; } B.k = nk < 31 ? nk++ : 31; B.robe?.k.push(B.k); const Z = boutique(B, l), a = Z.a; { const [x, z] = W((l.u0 + l.u1) / 2, 0), S = a.f.vacant ? null : l.etat === 'ferme' ? [] : l.fixe?.soir ? [[[0, 96]]] : lisHoraires(l.ho || horairesDe(l.nom, x, z)) || heuresDe(a.k); if (S) sortie.shops.push({ k: B.k, S: S.length === 1 ? Array(7).fill(S[0]) : S, rideau: a.rideau, w: a.rideau ? 0 : a.veille }); } if (det > 0) { let fin = 0; for (const p of P) p.av = 1; if (l.terrasse && a.f.resto) fin = terrasse(B, Z, l, a, libre); if (!fin || a.f.etal) etal(B, Z, l, a, libre); for (const p of P) p.av = 0; const c = (Z.lib[0] + Z.lib[1]) / 2; if (fin) B.siege(Z.pg + Z.lp / 2 + .1, Z.w + .35, Math.PI, 2); else if (det > 1 && !a.f.vacant && !a.f.discret && B.r.oui(.24) && libre(c, 1.6)) { const q = c + B.r.entre(-.5, .5); if (!B.occupe(q, Z.w + .85)) B.siege(q, Z.w + .85, 0, 1); } }
+        if (l.etat === 'vide' || l.etat === 'travaux') { l.nom = ''; l.cat = 'vacant'; l.terrasse = false; } B.k = nk < 31 ? nk++ : 31; for (const q of B.robes || []) q.k.push(B.k); const Z = boutique(B, l), a = Z.a; { const [x, z] = W((l.u0 + l.u1) / 2, 0), S = a.f.vacant ? null : l.etat === 'ferme' ? [] : l.fixe?.soir ? [[[0, 96]]] : lisHoraires(l.ho || horairesDe(l.nom, x, z)) || heuresDe(a.k); if (S) sortie.shops.push({ k: B.k, S: S.length === 1 ? Array(7).fill(S[0]) : S, rideau: a.rideau, w: a.rideau ? 0 : a.veille }); } if (det > 0) { let fin = 0; for (const p of P) p.av = 1; if (l.terrasse && a.f.resto) fin = terrasse(B, Z, l, a, libre); if (!fin || a.f.etal) etal(B, Z, l, a, libre); for (const p of P) p.av = 0; const c = (Z.lib[0] + Z.lib[1]) / 2; if (fin) B.siege(Z.pg + Z.lp / 2 + .1, Z.w + .35, Math.PI, 2); else if (det > 1 && !a.f.vacant && !a.f.discret && B.r.oui(.24) && libre(c, 1.6)) { const q = c + B.r.entre(-.5, .5); if (!B.occupe(q, Z.w + .85)) B.siege(q, Z.w + .85, 0, 1); } }
         for (let k = v0; k < B.vitres.length; k++) B.vitres[k][7] = a.f.vacant ? 0 : 1; { const [x, z] = W(Z.pg + Z.lp / 2, Z.w); sortie.portes.push({ x, y: Z.seuil, z, cap: Math.atan2(nx, nz), l: Z.lp, h: Z.yb - Z.seuil, nom: propre(l.nom), genre: a.k, ent: l.ent || null, soir: a.ouvertSoir, k: B.k, vide: !!a.f.vacant }); }
-      } else if (B.robe) photographiee(B, l); else if (l.t === 'porte' && L > .75) porte(B, l); else if (l.t === 'cochere' && L > 1.6) cochere(B, l); else if (l.t === 'garage' && L > 2) garage(B, l); else if (l.t === 'fenetre' && L > .6) fenetre(B, l); else if (l.t === 'vide') mur(B, l.u0, l.u1, []); else murNu(B, l);
+      } else if (B.robes) photographiee(B, l); else if (l.t === 'porte' && L > .75) porte(B, l); else if (l.t === 'cochere' && L > 1.6) cochere(B, l); else if (l.t === 'garage' && L > 2) garage(B, l); else if (l.t === 'fenetre' && L > .6) fenetre(B, l); else if (l.t === 'vide') mur(B, l.u0, l.u1, []); else murNu(B, l);
     }
     // cordon de pierre au-dessus du rez-de-chaussée : cache le raccord avec le mur photographié
     const o = B.O, y = yT; o.mat(B.fa.taille.m, B.fa.taille.col); if (/moderne|contemporain/.test(b.st)) o.boite(0, f.L, y - .05, y + .02, 0, .02, 'fgdhb'); else if (det > 1) o.profil(0, f.L, [[0, y + .05], [.10, y + .03], [.10, y - .02], [.075, y - .045], [.05, y - .075], [.03, y - .10], [.03, y - .16], [0, y - .16]]); else o.boite(0, f.L, y - .12, y + .04, 0, .09, 'fgdhb');
     for (const q of B.lampes) { const [x, z] = W(q[0], q[2]); sortie.lampes.push([x, q[1], z, q[3], q[4], q[5], q[6], nx, nz, q[7] ?? -1]); } for (const q of B.obst) { const [x, z] = W(q[0], q[1]); sortie.obst.push([x, z, q[2], q[3], Math.atan2(dx, dz), q[4], marche(x, z)]); }
     for (const [i0, n0, u, yy, w, l, h, vit] of B.vitres) { const [x, z] = W(u, w); sortie.vitres.push([i0, n0, x, yy, z, l, h, nx, nz, vit ?? 0]); } seuls++;
   });
-  for (let i = 0; i < X.n; i++) { const y = X.F[i * 4 + 1]; X.F[i * 4 + 1] = X.phot?.has(i) ? y : 0; } return seuls ? { o: O.sort(), v: V.sort(), x: X.sort(), ...sortie } : null;
+  if (b.toit) toit(P[0], R.mt, b.toit); for (let i = 0; i < X.n; i++) { const y = X.F[i * 4 + 1]; X.F[i * 4 + 1] = X.phot?.has(i) ? y : 0; } return seuls ? { o: O.sort(), v: V.sort(), x: X.sort(), ...sortie } : null;
 }
+/** kiosques et tronçons de marché, par secteur */
+const vives = new Map();
+function marche3(v, det) { O.vide(); V.vide(); X.vide(); X.phot = null; O.av = V.av = X.av = 0; const c = v.centre, P = [O, V, X].map((t) => new Plume(t, ...c)), sortie = { lampes: [], assises: [], obst: [], vitres: [], portes: [], shops: [], ens: [], robes: [] }, B = { O: P[0], V: P[1], X: P[2], det, mt: R.mt, deco: { ...R.deco }, L: R.L, obst: [], grille: det > 1 ? [5, 4] : [2, 2] }; for (const e of v.L) etal3m(B, e, marche(e.x, e.z), sortie, marche); return { o: O.sort(), v: V.sort(), x: X.sort(), ...sortie }; }
 const tampons = (r) => (r ? ['o', 'v', 'x'].flatMap((k) => (r[k] ? Object.values(r[k]).map((a) => a.buffer) : [])) : []);
 const F = {
   regle,
@@ -97,11 +102,16 @@ const F = {
   },
   /** relevé des devantures d'un secteur (équipe DEVANTURES) : ses lots remplacent ceux de la façade */
   async releve(d) { const J = JSON.parse(dec.decode(await dezippe(d.gz))); for (const id in J.im) R.releves.set(id, J.im[id]); return [Object.keys(J.im).length]; },
+  /** { secteur, x0, z0, x1, z1 } -> kiosques et tronçons de marché de ce secteur, traités ensuite comme des immeubles */
+  async vives(d) {
+    if (!R.vives) { const T = []; (R.kiosques || []).forEach((k, i) => T.push({ id: 'k' + i, x: k.x, z: k.z, k })); (R.marches || []).forEach((m, i) => T.push(...troncons(m, i))); R.vives = T; }
+    const L = []; let S = secteurs.get(d.secteur); if (!S) secteurs.set(d.secteur, (S = [])); for (const v of R.vives) { if (v.x < d.x0 || v.x >= d.x1 || v.z < d.z0 || v.z >= d.z1) continue; if (relief?.parSecteur) await relief.prepare(v.x, v.z, 30); const y = marche(v.x, v.z), b = v.k ? kiosque(v.k, +v.id.slice(1), marche) : { ...v, centre: [v.x, y, v.z] }; if (v.k) tuiles.set(v.id, b); else vives.set(v.id, b); S.push(v.id); const Q = v.k ? b.toit.C : v.L.map((e) => [e.x, e.z]), m = v.k ? .6 : 2.2, X0 = Q.map((q) => q[0]), Z0 = Q.map((q) => q[1]); L.push({ id: v.id, bb: [Math.min(...X0) - m, y - .5, Math.min(...Z0) - m, Math.max(...X0) + m, y + 3.2, Math.max(...Z0) + m], c: b.centre, jours: v.jours || null, heures: v.heures || null }); }
+    return [L]; },
   /** lieux dont l'intérieur réel est monté -> immeubles à refaire */
   reels(d) { const av = R.reels || new Set(), n = (R.reels = new Set(d.liste)), L = []; for (const [id, b] of tuiles) if (b.lieux.some((q) => av.has(q.cle) !== n.has(q.cle))) L.push(id); return [L]; },
   /** secteur trop loin : tout oublier */
-  oublie(d) { for (const id of secteurs.get(d.secteur) || []) tuiles.delete(id); secteurs.delete(d.secteur); relief?.libere(d.x, d.z, 1000); return [true]; },
-  async immeuble(d) { const b = tuiles.get(d.id); if (!b) return [null]; if (relief?.parSecteur) await relief.prepare(b.centre[0], b.centre[2], 90); const r = immeuble(b, d.det); return [r, tampons(r)]; },
+  oublie(d) { for (const id of secteurs.get(d.secteur) || []) { tuiles.delete(id); vives.delete(id); } secteurs.delete(d.secteur); relief?.libere(d.x, d.z, 1000); return [true]; },
+  async immeuble(d) { const v = vives.get(d.id), b = v || tuiles.get(d.id); if (!b) return [null]; if (relief?.parSecteur) await relief.prepare(b.centre[0], b.centre[2], 90); const r = v ? marche3(v, d.det) : immeuble(b, d.det); return [r, tampons(r)]; },
   /** images d'un paquet -> un seul bloc RVBA par couche ; alpha : image grise séparée */
   async images(d) { const { nb: n, l, h } = d, out = new Uint8Array(n * l * h * 4), c = new OffscreenCanvas(l, h), x = c.getContext('2d', { willReadFrequently: true }); for (let k = 0; k < n; k++) { const b = d.blobs[k]; if (!b) continue; const im = await createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); x.globalCompositeOperation = 'copy'; x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, l, h); im.close(); out.set(x.getImageData(0, 0, l, h).data, k * l * h * 4); if (d.gris?.[k]) { const g = await createImageBitmap(d.gris[k], { colorSpaceConversion: 'none' }); x.imageSmoothingEnabled = !d.net; x.drawImage(g, 0, 0, l, h); x.imageSmoothingEnabled = true; g.close(); /* net : étiquettes, jamais mélangées */ const p = x.getImageData(0, 0, l, h).data, o = k * l * h * 4; for (let i = 0; i < l * h; i++) out[o + i * 4 + 3] = p[i * 4]; } } return [out, [out.buffer]]; },
 };

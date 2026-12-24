@@ -3,12 +3,12 @@
 // nom : { amb | heure + temps, sol: [x, z] (où l'on charge la ville), cam: [x, hauteur au-dessus du sol, z], vers: [x, y absolu, z], fov, autour: [[x, z]…] autres lieux à charger }
 (() => {
   const VUES = {
-    fourviere_or: { amb: 'heuredoree', sol: [-690, -556], cam: [-668, 3, -556], vers: [1400, 60, -420], fov: 50, autour: [[-330, -480], [60, -400], [200, 60]] },
-    fourviere_alpes: { amb: 'heuredoree', sol: [-690, -556], cam: [-668, 3, -556], vers: [3000, 190, -760], fov: 17, autour: [[-330, -480], [60, -400]] },
-    fourviere_matin: { amb: 'matin', sol: [-690, -556], cam: [-668, 3, -556], vers: [1400, 60, -420], fov: 55, autour: [[-330, -480], [60, -400]] },
-    fourviere_jour: { amb: 'apresmidi', sol: [-690, -556], cam: [-668, 3, -556], vers: [1400, 60, -420], fov: 55, autour: [[-330, -480], [60, -400]] },
-    fourviere_nuit: { amb: 'nuit', sol: [-690, -556], cam: [-668, 3, -556], vers: [1400, 60, -420], fov: 55, autour: [[-330, -480], [60, -400]] },
-    fourviere_aube: { amb: 'aube', sol: [-690, -556], cam: [-668, 3, -556], vers: [1400, 60, -420], fov: 55, autour: [[-330, -480], [60, -400]] },
+    fourviere_or: { amb: 'heuredoree', sol: [-700, -520], cam: [-690, 26, -520], vers: [2133, 40, -345], fov: 46, autour: [[-330, -480], [60, -400], [200, 60]] },
+    fourviere_alpes: { amb: 'heuredoree', sol: [-700, -520], cam: [-690, 26, -520], vers: [3000, 160, -330], fov: 19, autour: [[-330, -480], [60, -400]] },
+    fourviere_matin: { amb: 'matin', sol: [-700, -520], cam: [-690, 26, -520], vers: [2133, 40, -345], fov: 46, autour: [[-330, -480], [60, -400]] },
+    fourviere_jour: { amb: 'apresmidi', sol: [-700, -520], cam: [-690, 26, -520], vers: [2133, 40, -345], fov: 46, autour: [[-330, -480], [60, -400]] },
+    fourviere_nuit: { amb: 'nuit', sol: [-700, -520], cam: [-690, 26, -520], vers: [2133, 40, -345], fov: 46, autour: [[-330, -480], [60, -400]] },
+    fourviere_aube: { amb: 'aube', sol: [-700, -520], cam: [-690, 26, -520], vers: [2133, 40, -345], fov: 46, autour: [[-330, -480], [60, -400]] },
     quais_or: { amb: 'heuredoree', sol: [-60, -470], cam: [-66, 4, -380], vers: [-330, 40, -560], fov: 52, autour: [[-330, -480]] },
     toits_or: { amb: 'heuredoree', sol: [60, -200], cam: [40, 60, 40], vers: [-560, 90, -480], fov: 48, autour: [[-330, -480]] },
     toits_jour: { amb: 'apresmidi', sol: [60, -200], cam: [40, 60, 40], vers: [300, 20, -700], fov: 55, autour: [[200, -500]] },

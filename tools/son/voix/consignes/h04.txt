@@ -1,0 +1,74 @@
+01 formal, impeccable, opening a door
+02 dry, composed
+03 formal, a hint of affection
+04 deep courteous menace, stepping aside
+05 silky, sweet and cruel, extending a hand
+06 composed, slightly tired politeness
+07 soft, dry grief turned into gossip
+08 gentle question
+09 tiny, immediate, merciless
+10 whispered order, gracious
+11 desperate man begging in a low voice, humiliated
+12 very amiable, silky, icy
+13 confused, protesting politely
+14 exquisitely polite, smiling cruelty
+15 lost, his voice trailing off
+16 bourgeois lady gossiping over tea, delighted
+17 bourgeois gentleman, casual curiosity
+18 bourgeois lady, connoisseur
+19 bourgeois gentleman, outraged and refined
+20 bourgeois lady, scandalised whisper
+21 bourgeois gentleman, satisfied
+22 bourgeois lady, condescending pity
+23 bourgeois gentleman, correcting gently
+24 bourgeois lady, perfidious sweetness
+25 bourgeois gentleman, low, insinuating
+26 bourgeois lady, puzzled whisper
+27 from afar, silky, mocking
+28 bourgeois gentleman, half asleep, confused
+29 bourgeois lady, uneasy
+30 to herself, satisfied, concentrated
+31 to herself, dry compassion
+32 to herself, soft, moved
+33 whispering to a piano string, concentrated
+34 composed lie, polite
+35 composed lie, professional
+36 elegant lie, dry
+37 whispering tenderly to a lock
+38 reading in a low voice, precise, then intrigued
+39 low, bitter
+40 behind a wall, soft order
+41 behind a wall, deep, formal
+42 behind a wall, thoughtful, silky
+43 behind a wall, careful doubt
+44 behind a wall, soft lesson, sharp mind
+45 behind a wall, formal
+46 after a pause, low, truly worried
+47 drunk rich kid, flirty, drawling
+48 cutting, precise
+49 self-important startup talk, drawling
+50 instant, dry
+51 condescending, laughing through the nose
+52 round, amused, appearing with a plate
+53 sheepish, drawling
+54 confidential gourmand pride
+55 soft, observant, a smile that knows
+56 guarded, dry
+57 low, nostalgic, gently humming mood
+58 discreet compliment, veiled threat
+59 frozen, low
+60 precise, quietly merciless
+61 formal message, grave
+62 direct, tense
+63 deep, slow, menacing courtesy
+64 handing two envelopes, meaningful
+65 silky, very soft, ominous
+66 deep, courteous, chilling
+67 deep, courteous, chilling question
+68 reading minutes, breathless, impressed
+69 on the phone, cheerful, curious
+70 on the phone, dry quote
+71 on the phone, hungry, boyish
+72 on the phone, low, serious
+73 on the phone, gentle correction
+74 on the phone, after a silence, yielding softly

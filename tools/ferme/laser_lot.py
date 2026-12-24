@@ -8,18 +8,18 @@ def deballe():
     for n in ('commun', 'bati', 'tk'):
         for f, b in pickle.loads(lzma.open(f'{RAC}/kit/{n}.xz').read()).items(): os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'wb').write(b)
     from commun import LAS
-    q = np.frombuffer(lzma.open(f'{RAC}/kit/points.xz').read(), np.uint8); q = np.frombuffer(q.reshape(4, -1).T.tobytes(), np.int32).reshape(3, -1); p = np.cumsum(q, 1).T; np.save(LAS + 'pcrs/points_p.npy', (p / 100).astype(np.float32))
+    q = np.frombuffer(lzma.open(f'{RAC}/kit/points.xz').read(), np.uint8); q = np.frombuffer(q.reshape(4, -1).T.tobytes(), np.int32).reshape(3, -1); p = np.cumsum(q, 1).T; assert abs(len(p) - int(np.load(LAS + 'pcrs/points_debut.npy')[-1])) < 2, len(p); np.save(LAS + 'pcrs/points_p.npy', (p / 100).astype(np.float32))
 def une_dalle(n):
     import dalles as DA
     if os.path.exists(DA.D + n + '.npz'): return 1
     os.makedirs(DA.TMP, exist_ok=True); f = DA.TMP + n + '.laz'; t = time.time()
-    for e in range(4):
-        if subprocess.run(['curl', '-s', '-f', '--retry', '3', '--retry-delay', '5', '-m', '500', '-o', f, DA.URL.format(n)]).returncode == 0:
+    for e in range(7):
+        if subprocess.run(['curl', '-s', '-f', '--speed-limit', '400000', '--speed-time', '15', '-m', '150', '-o', f, DA.URL.format(n)]).returncode == 0:
             t1 = time.time()
             try: m, _ = DA.reduit(f, n); dit('dalle', n, round(m / 1e6, 1), 'Mpoints', round(t1 - t), '+', round(time.time() - t1), 's'); return 1
             except Exception as x: dit('dalle', n, 'ERREUR', repr(x))
             finally: os.path.exists(f) and os.remove(f)
-        time.sleep(8 * (e + 1))
+        time.sleep(3 * (e + 1))
     dit('dalle', n, 'ABANDONNÉE'); return 0
 S_ = None
 def un_relief(q):

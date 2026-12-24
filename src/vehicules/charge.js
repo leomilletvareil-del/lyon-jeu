@@ -6,6 +6,7 @@ import { mesurePieces } from './debris.js';
 import { prepareCoque } from './parties.js';
 import { PIECES } from './trame.js';
 import FICHES from './fiches.js';
+import { conducteur, passagers } from './mannequins.js';
 const v = new THREE.Vector3(), nm = new THREE.Matrix3();
 /** maillage compressé -> tableaux prêts à ranger dans une Reserve ; positions en mètres */
 export function tableaux(mesh) {
@@ -36,7 +37,7 @@ export class Chargeur {
   /** demande un modèle ; le même appel deux fois rend la même promesse */
   demande(nom, priorite = 0) {
     let m = this.M.get(nom); if (m) return m.p; const fiche = FICHES[nom]; if (!fiche) return Promise.reject(new Error('véhicule inconnu : ' + nom)); m = { nom, fiche, pret: false }; this.M.set(nom, m);
-    m.p = this.telecharge(nom, priorite).then(async (b) => { m.buf = b; const o = await lit(b, (k) => !k.startsWith('H')); m.lampes = lampes(o.L0); m.L0 = this.corps.ajoute(o.L0); m.L1 = this.corps.ajoute(o.L1); m.L2 = this.corps.ajoute(o.L2); if (fiche.helico) m.O = this.corps.ajoute(sansPiece(o.L1, 'mobile4')); if (o.L0_v) m.V0 = this.vitres.ajoute(o.L0_v); m.coque = prepareCoque({ P: o.L2.position, F: o.L2.index, C: o.L2.aCanal }); m.pieces = mesurePieces(o.L0); m.rayon = Math.hypot(fiche.longueur, fiche.hauteur) / 2 + .3; m.pret = true; return m; }).catch((e) => { this.M.delete(nom); console.warn('[vehicules]', e.message); throw e; });
+    m.p = this.telecharge(nom, priorite).then(async (b) => { m.buf = b; const o = await lit(b, (k) => !k.startsWith('H')); m.lampes = lampes(o.L0); m.L0 = this.corps.ajoute(o.L0); m.L1 = this.corps.ajoute(o.L1); m.L2 = this.corps.ajoute(o.L2); if (fiche.helico) m.O = this.corps.ajoute(sansPiece(o.L1, 'mobile4')); if (o.L0_v) m.V0 = this.vitres.ajoute(o.L0_v); { const f = { nom, ...fiche }, a = conducteur(f), b = passagers(f); if (a) m.homme = this.corps.ajoute(a); if (b) m.gens = this.corps.ajoute(b); } m.coque = prepareCoque({ P: o.L2.position, F: o.L2.index, C: o.L2.aCanal }); m.pieces = mesurePieces(o.L0); m.rayon = Math.hypot(fiche.longueur, fiche.hauteur) / 2 + .3; m.pret = true; return m; }).catch((e) => { this.M.delete(nom); console.warn('[vehicules]', e.message); throw e; });
     return m.p;
   }
   /** modèle détaillé, pour le joueur : { H, H_v } (ou null s'il n'existe pas) ; on garde les quatre derniers */

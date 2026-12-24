@@ -3,7 +3,7 @@ import { Maille, C, DR, triangule, plan, affine, graine, tirage, aire2, dedans, 
 import { Dessin } from './dessin.js';
 import { repere, bornes, photoMur, oclMur, pieds, allonge, retours, COUCHE_TOIT } from './lointain.js';
 import { style, coucheMur, coucheBas, reglagesOuverture, codeFenetre } from './styles.js';
-import { contour, tableau, croisee, vitre, volets, encadrement, gardeCorps, grille, pierreDe, peint, FER } from './pieces.js';
+import { contour, tableau, croisee, vitre, volets, encadrement, gardeCorps, grille, pierreDe, peint, FER, coulures, trainee, libre } from './pieces.js';
 import { souches, habilleToits } from './toits.js';
 import { releves } from './releves.js';
 import { habite } from './decor.js';
@@ -70,6 +70,7 @@ export function immeuble(b, idx, niv, opt) {
       if (tel && type !== 'balcon' && type !== 'corniche') continue;
       const u0 = ug < .12 ? -f._x[0] : ug, u1 = ud > f.L - .12 ? f.L + f._x[1] : ud;
       const a = u0 < .12 && on[0].g ? on[0].m : 0, z = u1 > f.L - .12 && on[1].g ? on[1].m : 0, c0 = !a, c1 = !z; m.ao = oc(y); taille();
+      if (opt.sale && niv < 3 && !f.mr && (type === 'corniche' || type === 'bandeau') && u1 - u0 > 1.2) { m.te = b.te; const a2 = m.ao; m.ao = 1; for (let u = u0, k = 0; u < u1 - .2; k++) { const l = Math.min(u1 - u, 2.1 + 1.3 * ((g >>> (k % 11)) & 3) / 3); const h = libre(O, u - .3, u + l + .3, y, (type === 'corniche' ? .8 : .45) + .5 * ((g >>> (k % 13 + 3)) & 3) / 3); if (h > .16) trainee(D, u - .3, l + .6, y + .01, h); u += l; } m.ao = a2; taille(); }
       if (type === 'corniche' && hh > .05) {
         const k = n1 ? (st.cor === 'genoise' ? 'corniche' : st.cor) : st.cor === 'plate' ? 'plate' : 'simple', P = (CORNICHE[k] || CORNICHE.corniche).map(([e, d]) => [e * sa, d * hh]); if (st.cor === 'genoise' && !filant) continue; D.profil(P, u0, u1, y, a, z, c0, c1, .55);
         if (st.cor === 'modillons' && !tel) { const nb = Math.max(2, Math.round((u1 - u0) / .52)), pas = (u1 - u0) / nb; for (let i = 0; i < nb; i++) { const c = u0 + (i + .5) * pas; if (n1) D.profil([[.18 * sa, .16 * hh], [.30 * sa, .16 * hh], [.40 * sa, .24 * hh], [.74 * sa, .34 * hh], [.78 * sa, .52 * hh], [.18 * sa, .52 * hh]], c - .065, c + .065, y); else D.boite(c - .065, c + .065, y + .2 * hh, y + .52 * hh, .18 * sa, .7 * sa, 'agdb'); } }
@@ -93,7 +94,7 @@ export function immeuble(b, idx, niv, opt) {
       m.ao = oc(R.y); mur(); m.pw *= .8; m.drap = flou; tableau(D, R, nc); const code = codeFenetre(R), h16 = Math.max(0, (R.y - (f.s ? f.s[0] : 0)));
       const dr = det === 1 && recul(f, R.u, R.u + R.w, R.y, R.y + R.h) > PRES ? 2 : det;
       if (dr === 1) { croisee(D, R); m.ao = oc(R.y); if (R.volet) volets(D, R, 1); m.ao = oc(R.y); gardeCorps(D, R, 1); } else if ((niv < 3 || (opt.leger && rue)) && R.volet) volets(D, R, 2);
-      VI.push(kf, R.n, V.n); vitre(V, D, R, code, h16, dr !== 1); m.ao = oc(R.y); if (rue && niv < 3) encadrement(D, R, dr, taille);
+      VI.push(kf, R.n, V.n); vitre(V, D, R, code, h16, dr !== 1); m.ao = oc(R.y); if (rue && niv < 3) { encadrement(D, R, dr, taille); if (opt.sale && !R.balconFil && !f.mr) { m.te = b.te; m.ao = 1; coulures(D, R, O); } }
     }
     if (niv < 3 && f.c < 2) habite(D, b, f, O, bal, g, det, opt.noel && rue, oc);
     // chaînes d'angle

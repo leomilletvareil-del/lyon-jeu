@@ -163,10 +163,10 @@ export class Voiture {
     return j;
   }
   murs() {
-    const W = this.W, R = this.f.l / 2, o = this.f.L / 2 - R, s = Math.sin(this.cap), c = Math.cos(this.cap), M = W.murs.s, P = W.obstacles.s;
+    const W = this.W, R = this.f.l / 2, o = this.f.L / 2 - R, s = Math.sin(this.cap), c = Math.cos(this.cap), M = W.murs.s, Y = W.murY, P = W.obstacles.s;
     for (let k = -1; k <= 1; k++) {
       const rx = s * o * k, rz = c * o * k;
-      W.murs.autour(this.x + rx, this.z + rz, R, (id) => this.contre(M, id, rx, rz, R));
+      W.murs.autour(this.x + rx, this.z + rz, R, (id) => { if (Y && (Y[id * 2 + 1] < this.y + 0.3 || Y[id * 2] > this.y + 1.6)) return; this.contre(M, id, rx, rz, R); });
       W.obstacles.autour(this.x + rx, this.z + rz, R + 0.4, (id) => {
         const q = W.poteaux[W.obstacles.meta[id]]; if (!q || q.tombe) return; const cx = this.x + rx, cz = this.z + rz; let nx = cx - P[id * 4], nz = cz - P[id * 4 + 1]; const d = Math.hypot(nx, nz), rr = R + q.r; if (d >= rr || d < 1e-4) return; nx /= d; nz /= d;
         const vn = -(this.vx * nx + this.vz * nz);

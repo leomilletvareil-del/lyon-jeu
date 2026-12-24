@@ -1,5 +1,17 @@
 # Journal de l'équipe JEU
 
+## 23 décembre, 21 h 40 (reprise de 20 h 28)
+**En attente pour publier** : `src/gens/marcheur.js` ligne 75 (à MOUVEMENT), un commentaire avale la fin de la ligne et la caméra à pied plante depuis 21 h 31. Dès que c'est corrigé, relancer `node tools/smoke.mjs --mobile --iphone --q legere --etapes /tmp/jeu/trem.json --libre 7,120` ; si « OK », publier.
+
+**Fait depuis 20 h 28**
+- **Première heure** : on nage au lieu de marcher sur l'eau (`mondeAPied`) ; plus de trou au bout du pont de la Guillotière (`joint`) ; les ressauts du relief en travers des rues deviennent des pentes (`lisseTroncon`, 17 -> 10 marches de plus de 30 cm) ; près d'un but de mission à pied, le décor ne propose plus « Entrer » ; nom de rue au-dessus de la mini-carte ; titre de mission après le carton de date ; boutons de combat cachés dans l'eau ; voitures qui ne volent plus là où le viaduc n'est pas dessiné.
+- **Nouveau sol de RUES** : `W.h` lit la hauteur exacte ; parapets, murets et garde-corps arrêtent voitures, passants et balles (`parapets.js`) ; tunnels et trémies ouverts (`souterrains.js`).
+- **Toute la ville** (`?ville`) : essayée dans le navigateur, ordinateur et iPhone, 0 erreur : Part-Dieu, Vaise, Gerland, Croix-Rousse, Montchat, Confluence, Monplaisir, Cité internationale, itinéraire de 5,3 km ; 517 Mo de mémoire vidéo sur la ferme (environ 370 sur l'iPhone). Traversée de 43 km à 200 km/h sous Node : 2,3 ms par pas, 158 Mo, 25 secteurs au plus. Pour l'ouvrir à tous : `TOUTE_LA_VILLE = true` dans `src/jeu/index.js`, **quand le sol de RUES couvre les 234 secteurs** (199 à 21 h 40) sur le relief définitif de LASER.
+- **Vitesse au niveau haut**, mesurée par passe (`__passes()`) : 2,9 à 3,8 millions de triangles et 259 à 435 appels par image en marche normale (les 6 à 9 millions d'avant comptaient la première image d'un saut, dessinée deux fois), avant même les façades allégées de 21 h 30. `regulateur.js` allège la ville si l'image reste sous 50 par seconde.
+- **Essais** : jeu libre au hasard (`--libre`), 12 minutes sur iPhone simulé, 12 sur le moteur de Safari, 12 en qualité moyenne : 0 erreur, défauts trouvés corrigés. h04 réussie au vrai rythme sur le nouveau sol ; h02 : le pilote d'essai traversait les murs, corrigé, à rejouer.
+
+**À récolter** : envoi de la ferme `jeu-211322` (h02, h03, h05, jeu libre 1, 2, 3, 5 ; code de 21 h 13) : `gh run list --branch images/jeu-211322`, puis `gh run download`. **Reste** : rejouer h02, h03, h05 avec `--vrai` ; le réseau de la ville est refait avec les tunnels du centre (`reseau_ville.py`, en file à 21 h 40) ; files des trémies ; perrons des monuments ; étape 5.
+
 ## État pour la publication (23 décembre, 17 h)
 **Publiable maintenant (17 h 06).** Dernier contrôle dans le navigateur à 17 h 05 (téléphone, six rues) : 0 erreur ; h00, h01 et h02 rejouées sans image à 17 h 06 ; assemblage compressé complet, aucune équipe écartée.
 

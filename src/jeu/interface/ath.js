@@ -37,7 +37,8 @@ export class Ath {
   message(de, t, c) { this.messages.unshift({ de, t, c, h: (this.v.heure || '').split(' ').pop() }); if (this.messages.length > 30) this.messages.pop(); this.bulle(`<i style="background:${c}">${echappe(de[0])}</i><b>${echappe(de)}</b><p>${echappe(t)}</p>`, '', 5 + t.length * 0.045); this.j.son?.('sms'); }
   offre(d, qui) { this.bOffre?.remove(); this.bOffre = null; if (!d) return; const [nom, c] = qui; this.bOffre = this.bulle(`<i style="background:${c}">${echappe(nom[0])}</i><b>${echappe(nom)}</b><p>Tu es libre ? ${echappe(d.titre)} : ${echappe(d.desc)}</p><div class="rep"><button data-o="1"><kbd>${this.touche('valide')}</kbd> J’y vais</button><button data-o="0">Plus tard</button></div>`, '', 0); this.bOffre.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => this.surOffre(b.dataset.o === '1'))); }
   mission(m) { if (!m) { this.v.obj = null; this.e.obj.innerHTML = ''; } }
-  titreMission(t, qui) { this.e.titre.innerHTML = `<b>${echappe(t)}</b><span>${echappe(qui)}</span>`; this.bref('titre', this.e.titre, 'on', 3.4); }
+  /** nom de la mission ; attend la fin d'un carton noir (date, « Plus tard ») : jamais deux titres à la fois */
+  titreMission(t, qui) { this.e.titre.innerHTML = `<b>${echappe(t)}</b><span>${echappe(qui)}</span>`; if (this.e.noir.classList.contains('on')) this.titreDu = true; else this.bref('titre', this.e.titre, 'on', 3.4); }
   banniere(t, sous, gain) { const f = this.e.fin; f.className = gain !== null && gain !== undefined ? 'ok' : 'ko'; f.innerHTML = `<b>${echappe(t)}</b><span>${echappe(sous || '')}</span>${gain ? `<strong>+${argent(gain)}</strong>` : ''}`; this.bref('fin', f, 'on', 4); }
   /** grand mot au milieu de l'écran : mort, arrestation */
   grand(t, genre = '') { const f = this.e.grand; f.textContent = t; f.className = genre; this.bref('grand', f, 'on', 3); }
@@ -46,7 +47,7 @@ export class Ath {
   lieu(nom, n, tot, g, tout) { this.titreMission(nom, tout ? `Tous les lieux découverts : +${g} €` : `Lieu découvert, ${n} sur ${tot}`); }
   station(n, t) { this.e.radio.innerHTML = `<b>${echappe(n)}</b><span>${echappe(t || '')}</span>`; this.bref('radio', this.e.radio, 'on', 3); }
   ambiance(n) { this.nomAmb = NOMS_AMBIANCES[n]; }
-  fondu(texte, milieu, duree = 0.75) { const n = this.e.noir; n.textContent = texte || ''; n.classList.add('on'); return new Promise((ok) => setTimeout(async () => { await milieu?.(); setTimeout(() => { n.classList.remove('on'); ok(); }, duree * 1000); }, 400)); }
+  fondu(texte, milieu, duree = 0.75) { const n = this.e.noir, T = this.e.titre; n.textContent = texte || ''; n.classList.add('on'); if (T.classList.contains('on')) { T.classList.remove('on'); this.titreDu = true; } return new Promise((ok) => setTimeout(async () => { await milieu?.(); setTimeout(() => { n.classList.remove('on'); if (this.titreDu) { this.titreDu = false; setTimeout(() => this.bref('titre', T, 'on', 3.4), 700); } ok(); }, duree * 1000); }, 400)); }
   repere() {} garage() {}
 
   // ---------- à chaque image

@@ -116,7 +116,7 @@ vec3 lyNg = normalize( nonPerturbedNormal * mat3( viewMatrix ) ), lyRw = normali
   { vec4 a = texture( lyBruit, vLyM.xz * .083 ), b = texture( lyBruit, vLyM.xz * .41 + .3 ); float g = ( a.r - .5 ) * .55 + ( b.g - .5 ) * .7 * smoothstep( 260., 30., vViewPosition.z ); diffuseColor.rgb *= 1. + g * .42; } // photo aérienne à 2 m par point : un grain vrai cache le flou
 #endif
 #ifdef LY_SOL
-  { float l = dot( diffuseColor.rgb, vec3( .2126, .7152, .0722 ) ); diffuseColor.rgb *= mix( 1., .58, smoothstep( .13, .52, l ) ); } // un vrai sol de ville, même clair, renvoie moins du tiers de la lumière
+  { float l = dot( diffuseColor.rgb, vec3( .2126, .7152, .0722 ) ); if ( l > .13 ) diffuseColor.rgb *= ( .13 + .19 * ( 1. - exp( ( .13 - l ) / .27 ) ) ) / l; } // un vrai sol de ville, même clair, renvoie moins du tiers de la lumière
 #endif
 float lyFl = 0., lyDe = lyInt( vLyM ); lyV = mix( lyV, vec3( 0., 0., 1. ), lyDe );
 #if defined( LY_MOUILLE ) && ! defined( LY_SEC )
@@ -170,7 +170,7 @@ if ( lyGrille.w > .5 ) {
   if ( cs.x >= 0 && cs.y >= 0 && cs.x < G && cs.y < G ) { int k0 = ( cs.y * G + cs.x ) * 2;
     for ( int k = 0; k < LY_LAMPES; k ++ ) { vec4 bloc = lyLit( k0 + k / 4 ); int id = int( bloc[ k & 3 ] ); if ( id < 0 ) break;
       vec4 a = lyLit( id ), b = lyLit( id + 1 ), c = lyLit( id + 2 ); vec3 d = a.xyz - vLyM; float d2 = dot( d, d ), q = d2 * a.w; if ( q >= 1. ) continue;
-      vec3 l = d * inversesqrt( max( d2, 1e-4 ) ); float f = 1. - q * q, sp = clamp( ( dot( - l, c.xyz ) - c.w ) * b.w, 0., 1. ); f *= f * sp * sp / ( d2 + min( 7., .016 / a.w ) ); if ( f <= 0. ) continue; // une grosse lanterne étale sa lumière ; une petite lampe reste vive de près
+      vec3 l = d * inversesqrt( max( d2, 1e-4 ) ); float f = 1. - q * q, sp = clamp( ( dot( - l, c.xyz ) - c.w ) * b.w, 0., 1. ); f *= f * sp * sp / ( d2 + min( 14., .03 / a.w ) ); if ( f <= 0. ) continue; // une grosse lanterne étale sa lumière ; une petite lampe reste vive de près
       directLight.color = b.rgb * f; directLight.direction = ( viewMatrix * vec4( l, 0. ) ).xyz; directLight.visible = true;
       RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
     } }

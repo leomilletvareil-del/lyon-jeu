@@ -1,0 +1,6 @@
+// Planches d'effets calculées sur une machine de la ferme : { "outil": "tools/rendu/ferme.mjs", "args": ["feu", "divers"], "garde": "shots/lumiere/planches" }
+// Rend les planches brutes (.npy) et leurs aperçus ; ici, `python3 tools/rendu/effets.py --range` les assemble dans public/assets/mat/effets.pk.
+import { spawnSync } from 'node:child_process'; import { mkdirSync, cpSync, readdirSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const RAC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), S = path.join(RAC, 'shots/lumiere/planches'), T = '/tmp/planches', va = (c, a, o = {}) => { const r = spawnSync(c, a, { stdio: 'inherit', cwd: RAC, env: { ...process.env, LYON_EFFETS: T }, ...o }); if (r.status) process.exit(r.status || 1); };
+mkdirSync(S, { recursive: true }); mkdirSync(T, { recursive: true }); va('python3', ['-m', 'pip', 'install', '-q', '--break-system-packages', 'numpy', 'numba', 'opencv-python-headless', 'pillow']);
+va('python3', ['tools/rendu/effets.py', ...process.argv.slice(2), '--apercu', S]); for (const f of readdirSync(T)) if (/^(feu|fumee|poussiere|divers)\.(npy|json)$/.test(f)) cpSync(path.join(T, f), path.join(S, f));

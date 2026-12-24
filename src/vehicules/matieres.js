@@ -36,7 +36,7 @@ export function matiereCorps(ctx, reg, { simple = false, loin = false, rue = fal
           clearcoatNormal = normalize( mix( clearcoatNormal, normal, min( 1., vChoc * 3. + step( 1e-4, dot( reliefV, reliefV ) ) ) ) );
           if ( uPluie > .02 ) { vec3 pG = vPosV * 62., fG = fwidth( pG ); float nG = 1. - clamp( max( fG.x, max( fG.y, fG.z ) ) * .6, 0., 1. ); if ( nG > 0. ) { vec3 cG = floor( pG ), dG = fract( pG ) - .5, oG = ( vec3( hV( cG ), hV( cG + 3. ), hV( cG + 9. ) ) - .5 ) * .5; float gG = smoothstep( .34, .10, length( dG - oG ) ) * step( .45, hV( cG + 21. ) ) * nG * uPluie; clearcoatNormal = normalize( clearcoatNormal + ( dG - oG ) * gG * 2.6 ); } }
         #endif`)
-      .replace('#include <emissivemap_fragment>', 'if ( ! dosV ) totalEmissiveRadiance += vFeu * feuK + ecranV;\n#include <emissivemap_fragment>')
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += lumV; if ( ! dosV ) totalEmissiveRadiance += vFeu * feuK + ecranV;\n#include <emissivemap_fragment>')
       .replace('#include <lights_physical_fragment>', /* glsl */`#include <lights_physical_fragment>
         #ifdef USE_CLEARCOAT
           material.clearcoat *= verV; material.clearcoatF0 = vec3( .045 ); material.clearcoatRoughness = min( 1., material.clearcoatRoughness + salV * .3 ); material.specularColor *= mix( 1., .25, verV * peint ); material.specularF90 = mix( 1., .25, verV * peint ); material.specularColorBlended = mix( material.specularColor, diffuseColor.rgb, metalnessFactor );

@@ -2,6 +2,7 @@
 La photo est plaquée sur le plan de la corniche : les parties en retrait y paraissent plus hautes d'autant (0,7 à 1,6 m), c'est corrigé ici."""
 from outils import *
 from ville3 import panneau
+from details import garde_corps
 
 
 def pilastre(m, f, u, v0, v1, l, e, w=0., ordre='corinthien', n=7, tex='pierre', lc=1.36):
@@ -106,4 +107,40 @@ def saint_just(m):
     m.corniche(f, 4.75, 10.0, 90.15, .95, 1.0, w=w, tex='pierre', L=2)
     for u in (5.4, 9.35): m.ajoute(m.mappe(m.en_place(joint([boite(-.2, 0, 0, .2, 1.35, .3), boite(-.2, .75, .3, .2, 1.35, .72), boite(-.26, 1.28, 0, .26, 1.42, .8)]), f, u, 88.75, w + .2), 'pierre'), 'pierre', L=0)
     m.ajoute(m.mappe(m.en_place(tour([(0, 0), (.42, .05), (.5, .22), (.3, .45), (0, .5)], 16).bouge(np.array([[1, 0, 0], [0, 0, 1], [0, 1, 0.]])).bouge(e=(1.1, .9, .7)), f, X, 89.45, w + .2), 'pierre'), 'pierre', L=0)
+    autres(m, [f, *maisons(m, f)], 25, seuil=.45, amin=.5, simp=.12)
+
+
+def imposte(m, nom='imposte', bois=(196, 202, 200)):
+    """demi-rond vitré à rayons"""
+    if nom in m.ech: return m.ech[nom]
+    W, H = 320, 160; a = np.ones((H, W, 3)) * np.array((60, 54, 48.)); b = tuple(float(x) for x in bois[::-1])
+    for i in range(1, 8): t = np.pi * i / 8; cv2.line(a, (W // 2, H), (int(W / 2 + 170 * np.cos(t)), int(H - 170 * np.sin(t))), b, 5, cv2.LINE_AA)
+    cv2.ellipse(a, (W // 2, H), (156, 156), 0, 180, 360, b, 9, cv2.LINE_AA); cv2.ellipse(a, (W // 2, H), (52, 52), 0, 180, 360, b, -1, cv2.LINE_AA); cv2.ellipse(a, (W // 2, H), (40, 40), 0, 180, 360, (60, 54, 48), -1, cv2.LINE_AA); a[-9:] = b
+    m.ech[nom] = enregistre(f'{m.cle}:{nom}', a.clip(0, 255).astype(np.uint8)); return m.ech[nom]
+
+
+# ===================================================================== loge du Change (Soufflot, 1747-1750), Vieux Lyon
+def temple_change(m):
+    m.taille = 2048; m.dens_mur = 40; m.dens_toit = 10; m.cible = 210; m.nuit = dict(bas=(1.0, .74, .44), haut=(1.0, .72, .42), force=1.05)
+    f = [q for q in m.F if abs(q.az - 84) < 4 and q.L > 15][0]; w = -.25; Z = lambda d: w + d; m.uni('pierre', (226, 214, 192), 7); m.uni('rose', (218, 196, 172), 7); m.uni('plomb', (146, 152, 156), 5); b = f.y0; s0 = 1.55; pi, ro = dict(tex='pierre', mat='taille'), dict(tex='rose', mat='taille')
+    cs = (1.6, 5.47, 9.38, 13.24, 17.14); porte, imp, fen = image_porte(m, 'porte', (170, 184, 186), 2, 4, 1), imposte(m), image_fenetre(m, 'fen', (150, 164, 172), 2, 5); K = []; L_ = f.L
+    for u in cs:
+        K.append(R(rect(u - 1.75, b - 1, u + 1.75, 7.5), Z(.02), [R(arc(u - 1.62, b - 1, u + 1.62, 5.55), Z(.10), [R(rect(u - 1.36, s0, u + 1.36, 5.5), Z(-.5), img=porte, mat='bois', tex='rose'), R(arc(u - 1.36, 5.5, u + 1.36, 5.55).difference(rect(u - 2, 0, u + 2, 5.5)), Z(-.5), img=imp, mat='verre', tex='rose', cadre=(u - 1.36, 5.5, u + 1.36, 6.91))], **ro)], **ro))
+        K.append(R(rect(u - 1.42, 8.8, u + 1.42, 14.4), Z(0.), [R(rect(u - 1.14, 9.55, u + 1.14, 13.72), Z(.10), [R(rect(u - .78, 9.7, u + .78, 13.3), Z(-.32), img=fen, mat='verre', tex='pierre')], **pi)], **pi))
+    pr = unary_union([x.poly for x in K]); z = f.union.buffer(.05); K += [R(g, w, **(ro if g.centroid.y < 7.5 else pi)) for g in polys(z.difference(pr)) if g.area > .02]; facade_nette(m, f, K)
+    for u in (.46, *[(a + c) / 2 for a, c in zip(cs, cs[1:])], L_ - .46):
+        g = colonne(5.55, .37, 16, 'ionique'); g = g.prend(g.centres()[:, 2] > -.12); m.ajoute(m.mappe(m.en_place(g, f, u, 8.9, w + .1), 'pierre'), 'pierre', L=1); piedestal(m, f, u - .5, u + .5, 7.95, 8.9, .5, w, base=.12, corn=.16)
+    for u in (.35, *[(a + c) / 2 for a, c in zip(cs, cs[1:])], L_ - .35): m.ajoute(m.mappe(m.en_place(boite(-.3, 0, 0, .3, 6.2, .16), f, u, s0, w), 'rose'), 'pierre', L=2); m.corniche(f, u - .38, u + .38, 5.35, .2, .24, bandeau, w, tex='rose')
+    for u in cs:
+        m.corniche(f, u - 1.3, u + 1.3, 13.72, .3, .42, w=w, tex='pierre', L=1); garde_balustres(m, f, u - 1.36, u + 1.36, 8.75, .85, w=w + .3, tex='pierre', pas=.24); m.ajoute(m.mappe(m.en_place(joint([boite(-.2, 0, 0, .2, .62, .3), boite(-.26, .56, 0, .26, .7, .36)]), f, u, 6.85, w), 'rose'), 'pierre', L=0)
+    m.corniche(f, -.05, L_ + .05, 7.5, .75, .8, w=w, tex='pierre', L=2); m.corniche(f, -.05, L_ + .05, 8.2, .1, .82, bandeau, w, tex='plomb', L=2)
+    m.ajoute(m.mappe(m.en_place(boite(-L_ / 2, 0, 0, L_ / 2, .85, .4), f, L_ / 2, 14.45, w), 'pierre'), 'pierre', L=2); m.corniche(f, -.05, L_ + .05, 15.25, .75, 1.0, w=w, tex='pierre', L=2); m.corniche(f, -.05, L_ + .05, 15.98, .1, 1.02, bandeau, w, tex='plomb', L=2); modillons(m, f, .2, L_ - .2, 15.0, .28, .6, .2, .5, tex='pierre', w=w)
+    # attique : balustrades et cadran central
+    for a, c in ((.5, 7.6), (L_ - 7.6, L_ - .5)): garde_balustres(m, f, a, c, 16.1, 1.05, w=w - .15, tex='pierre', pas=.3)
+    m.ajoute(m.mappe(m.en_place(boite(-1.7, 0, -.7, 1.7, 1.75, .05), f, L_ / 2, 16.05, w), 'pierre'), 'pierre', L=2); m.corniche(f, L_ / 2 - 1.85, L_ / 2 + 1.85, 17.7, .3, .4, w=w, tex='pierre', L=1); g = tour([(0, .06), (.62, .06), (.66, 0)], 28).bouge(np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.]]).T); g = m.en_place(g, f, L_ / 2, 16.95, w + .05); q = f.plan(g.P); g.U = np.stack([(q[..., 0] - L_ / 2 + .66) / 1.32 * 255, (1 - (g.P[..., 1] - 16.29) / 1.32) * 255], -1); g.T[:] = cadran(m); m.ajoute(g, 'enduit', L=1)
+    # perron relevé au laser 2023 : palier à 1,55 m, deux avancées, degré de sept marches entre elles
+    bas, n_, ua, ub, e0, e1 = .3, 7, L_ * .25, L_ * .74, 2.0, 4.3; m.uni('fer', (44, 48, 50), 3); pt = lambda u, e: f.p3([u, 0], w + e)[[0, 2]]
+    for u0, u1, d0, d1 in ((0, L_, -.1, e0), (0, ua, e0, e1), (ub, L_, e0, e1)): m.ajoute(m.mappe(m.en_place(boite(u0, bas - .6, d0, u1, s0, d1), f, 0, 0, w), 'pierre'), 'taille', L=2)
+    m.ajoute(m.mappe(marches(pt(ua, e0), pt(ub, e0), f.n[[0, 2]], n_, (s0 - bas) / n_, .33, bas), 'pierre'), 'taille', L=1)
+    for q in ([(.1, .3), (.1, e1 - .1), (ua - .12, e1 - .1), (ua - .12, e0)], [(L_ - .1, .3), (L_ - .1, e1 - .1), (ub + .12, e1 - .1), (ub + .12, e0)]): garde_corps(m, [pt(*x) for x in q], lambda p: np.full(len(p), s0), 'barreaux', 1.0, 0, pas=.14)
     autres(m, [f, *maisons(m, f)], 25, seuil=.45, amin=.5, simp=.12)

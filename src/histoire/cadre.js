@@ -24,7 +24,7 @@ export class Cadreur {
   tole(o, p, sauf) {
     if (this.salle) return false; const l = this.jeu.vehicules?.pres?.((o.x + p.x) / 2, (o.z + p.z) / 2, hypot(p.x - o.x, p.z - o.z) / 2 + 5) || [];
     for (const v of l) {
-      if (v === sauf || v.vide) continue; const s = sin(v.cap), c = cos(v.cap), hu = (v.L || 4.5) / 2 + 0.2, hw = (v.l || 1.8) / 2 + 0.2, f = (q) => { const dx = q.x - v.x, dz = q.z - v.z; return [dx * s + dz * c, dx * c - dz * s]; }, [u0, w0] = f(o), [u1, w1] = f(p); if (abs(u0) < hu && abs(w0) < hw) { if (abs(u1) < hu + 0.3 && abs(w1) < hw + 0.3 && p.y < (v.y || 0) + (v.h || 1.5) + 0.3) return true; continue; } let a = 0, b = 1, hors = false;
+      if (v === sauf || v.vide) continue; const s = sin(v.cap), c = cos(v.cap), hu = (v.L || 4.5) / 2 + 0.2, hw = (v.l || 1.8) / 2 + ((v.h || 1.5) > 1.7 ? 0.42 : 0.26) /* les rétroviseurs */, f = (q) => { const dx = q.x - v.x, dz = q.z - v.z; return [dx * s + dz * c, dx * c - dz * s]; }, [u0, w0] = f(o), [u1, w1] = f(p); if (abs(u0) < hu && abs(w0) < hw) { if (abs(u1) < hu + 0.3 && abs(w1) < hw + 0.3 && p.y < (v.y || 0) + (v.h || 1.5) + 0.3) return true; continue; } let a = 0, b = 1, hors = false;
       for (const [x, y, h] of [[u0, u1, hu], [w0, w1, hw]]) { const d = y - x; if (abs(d) < 1e-6) { if (abs(x) > h) hors = true; continue; } let i = (-h - x) / d, j = (h - x) / d; if (i > j) [i, j] = [j, i]; a = max(a, i); b = min(b, j); } if (hors || a > b) continue; const bas = min(o.y + (p.y - o.y) * a, o.y + (p.y - o.y) * b); if (bas < (v.y || 0) + (v.h || 1.5) + 0.1) return true;
     } return false;
   }

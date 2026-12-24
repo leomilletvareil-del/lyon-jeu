@@ -4,7 +4,7 @@
 import earcut from 'three/src/extras/lib/earcut.js';
 export const COUCHES = ['enduit', 'enduit_vieux', 'pierre', 'pierre_doree_assise', 'pierre_grise_assise', 'moellon', 'beton', 'brique', 'tuile_canal', 'tuile_plate', 'ardoise', 'zinc', 'toit_bitume', 'bois_peint', 'metal_peint', 'fonte', 'bois', 'lames', 'peinture'];
 export const C = Object.fromEntries(COUCHES.map((n, i) => [n, i]));
-export const DR = { FENETRE: 1, SALE: 2, PROCEDURAL: 4, GRILLE: 8, RDC: 16, TOIT: 32, FLOU: 64, RIDEAU: 128, CASSE: 128, LUMIERE: 16, PERCE: 64 };   // drapeaux (128 : mur-rideau pour les murs, vitre cassée pour les vitres ; 16 : ampoule pour les murs, vitrine pour les vitres ; 64 : vitre retirée)
+export const DR = { FENETRE: 1, SALE: 2, PROCEDURAL: 4, COULURE: 4, GRILLE: 8, RDC: 16, TOIT: 32, FLOU: 64, RIDEAU: 128, CASSE: 128, LUMIERE: 16, PERCE: 64 };   // drapeaux (128 : mur-rideau pour les murs, vitre cassée pour les vitres ; 16 : ampoule pour les murs, vitrine pour les vitres ; 64 : vitre retirée)
 export class Maille {
   constructor(n = 8192) {
     this.n = 0; this.k = 0; this.j = 0; this.fin = false; this.cap = n; this.ci = n * 2; this.cj = n;
@@ -12,7 +12,7 @@ export class Maille {
     this.I = new Uint32Array(this.ci); this.J = new Uint32Array(this.cj);   // J : pièces fines, sans ombre portée
     this.couche = 0; this.photo = 255; this.drap = 0; this.ao = 1; this.te = [200, 190, 170]; this.pw = 0; this.bat = 0; this.pal = 0; this.alea = 0;
     this.dim = null;                         // fenêtres : [largeur, hauteur] à la place des coordonnées photo
-    this.mat2 = null;
+    this.mat2 = null; this.tout = false;     // tout : même les grosses pièces vont dans J
   }
   grandit() {
     const c = this.cap * 2, f = (a, T, k) => { const b = new T(c * k); b.set(a); return b; };
@@ -30,7 +30,7 @@ export class Maille {
     return i;
   }
   t(a, b, c) {
-    if (this.fin) { if (this.j + 3 > this.cj) { this.cj *= 2; const n = new Uint32Array(this.cj); n.set(this.J); this.J = n; } const J = this.J; J[this.j++] = a; J[this.j++] = b; J[this.j++] = c; return; }
+    if (this.fin || this.tout) { if (this.j + 3 > this.cj) { this.cj *= 2; const n = new Uint32Array(this.cj); n.set(this.J); this.J = n; } const J = this.J; J[this.j++] = a; J[this.j++] = b; J[this.j++] = c; return; }
     if (this.k + 3 > this.ci) { this.ci *= 2; const n = new Uint32Array(this.ci); n.set(this.I); this.I = n; } const I = this.I; I[this.k++] = a; I[this.k++] = b; I[this.k++] = c; }
   /** géométrie prête à transférer : positions entières autour du centre, échelle uniforme */
   emballe() {

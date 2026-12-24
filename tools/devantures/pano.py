@@ -57,6 +57,6 @@ def redresse_hd(i, dens, f, pose, u0, u1, y0, y1, ppm, w=0., tolere=0):
     for c, l in utile:
         if not l0 <= l <= l1 or not a <= c <= b: continue
         p = tuile(i, c % nc, l); z = cv2.imread(p) if p else None
-        if z is None: return None, n
+        if z is None or z.shape[:2] != (T, T): return None, n                                       # autre découpage : l'image réduite suffira
         toile[(l - l0) * T:(l - l0) * T + z.shape[0], (c - a) * T:(c - a) * T + z.shape[1]] = z; n += 1
     return cv2.remap(toile, (mx0 - a * T).astype(np.float32), (my - l0 * T).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), n

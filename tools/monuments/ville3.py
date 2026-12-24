@@ -223,6 +223,33 @@ def teintes(f, px=.2):
     l = q @ (.11, .59, .3); v = (l < 88) | ((q[:, 0] - q[:, 2] > 14) & (l < 165)); mur = np.median(q[~v], 0)[::-1] if (~v).sum() > 20 else np.array((150, 150, 150.)); ver = np.median(q[v], 0)[::-1] if v.sum() > 20 else np.array((60, 70, 80.)); return float(v.mean()), mur, ver
 
 
+def periode(x, d, lo, hi):
+    """pas dominant d'un profil (mètres) par autocorrélation, et sa netteté 0..1"""
+    x = x - cv2.GaussianBlur(x.astype(np.float32).reshape(-1, 1), (0, 0), hi / d * .6).reshape(-1); n = len(x)
+    if n < 2.2 * lo / d or x.std() < 1.2: return 0., 0.
+    f = np.correlate(x, x, 'full')[n - 1:]; f = f / (f[0] + 1e-9) * n / np.maximum(n - np.arange(n), 1); a, b = int(lo / d), min(int(hi / d), n * 2 // 3)
+    if b - a < 4: return 0., 0.
+    k = a + int(f[a:b].argmax()); return k * d, float(f[k])
+
+
+def mesuree(m, f):
+    """façade moderne trop floue sur la photo : étages, travées, bandes vitrées et teintes mesurés sur elle, puis redessinés au net ; chaque étage garde sa vraie teinte moyenne. Sans motif régulier mesurable, la photo reste."""
+    px = .1; a, M = f.photo(px); k = M > 0
+    if k.mean() < .35 or min(a.shape[:2]) < 25: return
+    g = a.astype(np.float32).mean(2); g[~k] = np.median(g[k]); lig, col = np.median(g, 1), np.median(g, 0); e, qe = periode(lig, px, 2.5, 5.); t, qt = periode(col, px, .9, 6.)
+    if qe < .3: return
+    H = len(lig); n = int(np.ceil((f.y1 - f.y0) / e)) + 1; ph = np.arange(H) * px % e; pas = int(round(e / px)); prof = np.array([np.median(lig[(ph / px).astype(int) == i]) if ((ph / px).astype(int) == i).any() else np.median(lig) for i in range(pas)]); prof = cv2.GaussianBlur(np.r_[prof, prof, prof].astype(np.float32).reshape(-1, 1), (0, 0), .8).reshape(-1)[pas:2 * pas]
+    seuil = (np.percentile(prof, 85) + np.percentile(prof, 15)) / 2; som = prof < seuil; r0 = int(np.argmin(prof)); a0 = r0
+    while som[(a0 - 1) % pas] and r0 - a0 < pas - 2: a0 -= 1
+    b0 = r0
+    while som[(b0 + 1) % pas] and b0 - a0 < pas - 2: b0 += 1
+    h = float(np.clip((b0 - a0 + 1) * px, .9, e - .35)); haut = (a0 % pas) * px                                                            # bande sombre : hauteur, et distance du haut de la façade au premier haut de bande
+    ls = np.concatenate([a[i][k[i]] for i in range(H) if som[int(ph[i] / px) % pas]] or [a[k]]); lc = np.concatenate([a[i][k[i]] for i in range(H) if not som[int(ph[i] / px) % pas]] or [a[k]]); verre = np.clip(np.median(ls, 0)[::-1] * .72, 24, 130); mur = np.median(lc, 0)[::-1]; mur = np.array(releve(mur, 184)); q = lambda c: tuple(int(round(v / 10) * 10) for v in c); verre, mur = q(verre), q(mur)
+    tr = t if qt > .3 else 1.35; lx = tr * max(2, int(round(6.5 / tr))); v1 = f.y1 - haut; bas = e - h; c = f'{e:.1f}_{h:.1f}_{tr:.1f}_{mur[0]}{mur[1]}{mur[2]}_{verre[0]}{verre[2]}'; plein = qt > .3 and tr > 1.7
+    T = [tuile(m, f'g{i}_{c}', lx, e, verre, bandes=((0., bas, mur),), meneaux=(tr / (2 if tr > 2.2 else 1), .07), couleur=(70, 72, 74), graine=i, stores=.04 * i, ailes=(tr, min(.42 * tr, 1.1), mur) if plein else None) for i in range(3)]
+    z = f.union; y0 = v1 - e * n; carrele(m, f, z, lx, e, 0., y0, T, 'rideau', 0., 0, 2, f.idx[0], .35); m.s.K[f.idx] = 9
+
+
 def releve(c, but=186, mini=120):
     """teinte de mur ramenée à une lumière neutre (la photo était à l'ombre ou au soleil)"""
     c = np.asarray(c, float); g = c @ (.3, .59, .11); k = np.clip(but / max(g, 40), .8, 1.5) if g > 70 else 1.25; return tuple(np.clip(g + (c - g) * .85, 0, 255) * k * (1 if g > mini else .95))
@@ -335,3 +362,46 @@ def musee_confluences(m):
         h, w = pixels(t[0]).shape[:2]; u = s.U.mean(1) / (w, h); k = s.T == t[0]; verre = k & (u[:, 0] < .49) & (u[:, 1] < .385); inox = k & ~verre & ((u[:, 1] < .40) | ((u[:, 0] < .115) & (u[:, 1] < .56)))
         s.M[verre] = IDM['rideau']; s.M[inox] = IDM['metal_toit']; s.M[k & ~verre & ~inox] = IDM['enduit']; s.A[inox] = 12.; s.O[verre] = 0
     autres(m, [f for f in m.F if (s.M[f.idx] != IDM['enduit']).any()], 20, seuil=.42, amin=.6, simp=.15)
+
+
+# ===================================================================== parc de la Tête d'Or : grandes serres, jardin botanique, pavillons du zoo
+class Pan:
+    """plan quelconque (versant, pignon) vu comme une façade : u à l'horizontale, v dans la pente"""
+    def __init__(p, n, o): p.n = n / np.linalg.norm(n); t = np.cross(UP, p.n); p.t = t / np.linalg.norm(t); p.b = np.cross(p.n, p.t); p.o = o; p.az = np.degrees(np.arctan2(p.n[0], -p.n[2]))
+    def p3(p, q, w=0.): q = np.asarray(q, float); return p.o + q[..., :1] * p.t + q[..., 1:2] * p.b + np.asarray(w, float)[..., None] * p.n
+    def plan(p, P): d = P - p.o; return np.stack([d @ p.t, d @ p.b], -1)
+
+
+def verriere(m, idx, toit, mur, l, soubassement, arete='arete', ep=.07, L=2):
+    """verrière redessinée : chaque pan de la maquette carrelé de vitrages nets, arêtes en fer, soubassement maçonné sous la cote donnée ; idx = triangles à remplacer"""
+    s = m.s; N = s.normales()[idx]; a = s.aires()[idx]; P = s.P[idx]; reste = np.ones(len(idx), bool); reste[a < .05] = False; vus = set()
+    while reste.any():
+        i = np.nonzero(reste)[0][np.argmax(a[reste])]; w = reste & (N @ N[i] > .996) & (np.abs((P.mean(1) - P[i].mean(0)) @ N[i]) < .25); reste &= ~w
+        n = (N[w] * a[w, None]).sum(0); q = P[w].reshape(-1, 3); f = Pan(n, q[np.argmin(q[:, 1])]); z = unary_union([Polygon(x).buffer(.004) for x in f.plan(P[w])]).buffer(-.004).simplify(.05); droit = abs(f.n[1]) < .3
+        for g in polys(z):
+            if g.area < .3: continue
+            if droit: v0 = soubassement - f.o[1]; bas, g_ = g.intersection(rect(-999, -99, 999, v0)), g.intersection(rect(-999, v0, 999, 99))
+            else: bas, g_ = None, g
+            u0 = g.bounds[0] + ((g.bounds[2] - g.bounds[0]) % l) / 2 - l
+            for h in polys(g_): carrele(m, f, h, l, l, u0, (soubassement - f.o[1]) if droit else g.bounds[1], [mur if droit else toit], 'verre', 0., 0, L, 0, 0.)
+            for h in (polys(bas) if bas is not None else []):
+                if h.area > .05: t = _tri(h); q = Soupe(f.p3(t, np.full(t.shape[:2], .02)), t * 0., None, A=20.); q.P = q.P[:, ::-1] if (q.normales() @ f.n).sum() < 0 else q.P; m.ajoute(m.mappe(q, 'pierre'), 'enduit', None, 0, L)
+            c = f.p3(np.array(g_.exterior.coords if g_.geom_type == 'Polygon' else g.exterior.coords), np.zeros(1)); B = []
+            for p0, p1 in zip(c[:-1], c[1:]):
+                k = tuple(sorted((tuple(np.round(p0 * 2).astype(int)), tuple(np.round(p1 * 2).astype(int)))))
+                if np.linalg.norm(p1 - p0) < 1.2 or k in vus: continue
+                vus.add(k); e = (p1 - p0) / np.linalg.norm(p1 - p0); v = np.cross(e, f.n) * ep; o = f.n * ep; G = np.array([[p0 + v + o, p1 + v + o], [p0 - v + o, p1 - v + o], [p0 - v - o, p1 - v - o], [p0 + v - o, p1 + v - o]]); q = grille(G, True)
+                if (q.normales() * (q.centres() - (p0 + p1) / 2)).sum() < 0: q.P = q.P[:, ::-1]
+                q.A[:] = 20; B.append(q)
+            if B: m.ajoute(m.mappe(joint(B), arete), 'fer', L=1)
+    k = np.zeros(len(m.s), bool); k[idx] = True; m.retire(k)
+
+
+def parc_tete_or(m):
+    """grandes serres du jardin botanique (1865-1881) : seules pièces gardées de la maquette du parc (les pavillons restent aux immeubles ordinaires) ; cinq nefs vitrées redessinées, petites serres en photo"""
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    m.taille = 2048; m.net = False; m.dens_mur = 24; m.dens_toit = 20; m.k_eq = .3; m.tri = (12000, 2600); m.nuit = dict(bas=(1.0, .8, .55), haut=(1.0, .8, .55), force=.2); s = m.s
+    m.uni('pierre', (196, 188, 172), 7); m.uni('arete', (206, 212, 210), 4); k = dict(verre=(74, 92, 90), couleur=(214, 220, 218), stores=0, nuance=.2, d=60)
+    tuile(m, 'toit', 2.4, 2.4, lignes_=[(0, .09), (.8, .04), (1.6, .04), (2.4, .09)], meneaux=(.4, .045), **k); tuile(m, 'mur', 2.4, 2.4, lignes_=[(0, .1), (1.2, .06), (2.4, .1)], meneaux=(.6, .06), graine=4, **k)
+    _, j = np.unique(np.round(s.P.reshape(-1, 3) * 20).astype(int), axis=0, return_inverse=True); j = j.reshape(-1, 3); n = j.max() + 1; g = connected_components(coo_matrix((np.ones(2 * len(j)), (np.r_[j[:, 0], j[:, 1]], np.r_[j[:, 1], j[:, 2]])), (n, n)), directed=False)[1][j[:, 0]]
+    c = s.centres(); i = np.nonzero(g == g[np.argmax(c[:, 1])])[0]; sol = float(relief()(np.array([1731.]), np.array([-1738.]))[0]); verriere(m, i, 'toit', 'mur', 2.4, sol + .75)

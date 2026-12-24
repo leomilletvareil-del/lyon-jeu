@@ -26,3 +26,7 @@ export class Cordes {
   maj(hertz) { if (!this.A) return; for (const { o, i, k } of this.o) if (k) o.frequency.setTargetAtTime((this.f + hertz) * i, this.A.currentTime, 0.03); }
   fin() { if (!this.A || this.mort) return; this.mort = true; const t = this.A.currentTime; this.g.gain.setTargetAtTime(0, t, 0.12); for (const { o } of this.o) o.stop(t + 0.8); }
 }
+/** un talon sur le trottoir, à gauche ou à droite (-1..1), plus ou moins loin (0..1) : on suit quelqu'un qu'on ne voit pas */
+export function talon(pan = 0, v = 0.3, f = 1500) {
+  const A = pret(); if (!A || v < 0.004) return; const t = A.currentTime, n = Math.floor(A.sampleRate * 0.05), b = A.createBuffer(1, n, A.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp((-i / n) * 11); const s = A.createBufferSource(), q = A.createBiquadFilter(), g = A.createGain(), P = A.createStereoPanner ? A.createStereoPanner() : null; s.buffer = b; q.type = 'bandpass'; q.frequency.value = f * (0.92 + Math.random() * 0.16); q.Q.value = 2.2; g.gain.value = v; if (P) P.pan.value = Math.max(-1, Math.min(1, pan)); s.connect(q).connect(g); (P ? g.connect(P) : g).connect(sortie); s.start(t); s.stop(t + 0.07);
+}

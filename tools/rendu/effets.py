@@ -1,10 +1,10 @@
 """Planches d'images des effets : fumée, poussière et feu calculés en volume (lumière de six côtés), vignettes et traces dessinées par formules. Aucune image extérieure.
-   tools/verrou.sh python3 tools/rendu/effets.py [fumee] [poussiere] [feu] [divers] [decalques] [--apercu dossier]     (sans nom : tout, environ 2 minutes)
+   tools/verrou.sh python3 tools/rendu/effets.py [fumee] [poussiere] [feu] [divers] [decalques] [--apercu dossier]     (sans nom : tout, environ 8 minutes ; --range : assemble seulement les planches déjà calculées ; sur la ferme : tools/rendu/ferme.mjs)
 Sortie : public/assets/mat/effets.pk (lu par src/rendu/effets/planches.js). Intermédiaires : /home/claude/raw/eq_lumiere/effets/*.npy
  a = lumière venant de droite, du haut, de derrière, opacité ; b = de gauche, du bas, de face, émission (0..1)"""
 import sys, os, io, numpy as np, cv2, numba as nb
 from PIL import Image
-D = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.join(D, '..', '..'); sys.path.insert(0, os.path.join(D, '..', 'ville')); TMP = '/home/claude/raw/eq_lumiere/effets'; os.makedirs(TMP, exist_ok=True)
+D = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.join(D, '..', '..'); sys.path.insert(0, os.path.join(D, '..', 'ville')); TMP = os.environ.get('LYON_EFFETS', '/home/claude/raw/eq_lumiere/effets'); os.makedirs(TMP, exist_ok=True)
 rng = np.random.default_rng(7); PERM = np.concatenate([rng.permutation(256)] * 2).astype(np.int32); GR = rng.normal(size=(256, 3)).astype(np.float32); GR /= np.linalg.norm(GR, axis=1, keepdims=True)
 
 @nb.njit(fastmath=True, cache=True, inline='always')
@@ -214,7 +214,7 @@ def decalques():
 
 def webp(im, q, qa=90): b = io.BytesIO(); Image.fromarray(np.clip(np.round(im * 255), 0, 255).astype(np.uint8), 'RGBA').save(b, 'WEBP', quality=q, alpha_quality=qa, method=5, exact=True); return b.getvalue()
 if __name__ == '__main__':
-    noms = [a for a in sys.argv[1:] if a in ('fumee', 'poussiere', 'feu', 'divers', 'decalques')] or ['fumee', 'poussiere', 'feu', 'divers', 'decalques']; apercu = sys.argv[sys.argv.index('--apercu') + 1] if '--apercu' in sys.argv else None
+    noms = [a for a in sys.argv[1:] if a in ('fumee', 'poussiere', 'feu', 'divers', 'decalques')] or ([] if '--range' in sys.argv else ['fumee', 'poussiere', 'feu', 'divers', 'decalques']); apercu = sys.argv[sys.argv.index('--apercu') + 1] if '--apercu' in sys.argv else None
     if 'fumee' in noms: flipbook('fumee', 0, 9.)
     if 'poussiere' in noms: flipbook('poussiere', 1, 6.)
     if 'feu' in noms: flipbook('feu', 2, 13.)

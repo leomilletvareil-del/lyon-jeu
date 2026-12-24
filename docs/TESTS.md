@@ -16,6 +16,10 @@ node tools/sims/pas.mjs [cle,cle…]            # les lieux de l'histoire, joint
 node tools/sims/tout.mjs [police,recit…]      # plusieurs essais à la suite, avec un résumé (huit secondes sur la ferme)
 node tools/sims/sauvegarde.mjs                # joue, sauve, relance, compare (argent, armes, heure, place…)
 node tools/histoire/joue.mjs [h00 h01] [--vrai]   # missions de l'histoire (équipe HISTOIRE)
+node tools/sims/libre.mjs [graine] [secondes]  # vingt minutes d'un joueur curieux ; signale « ENNUI … » (coincé, sous le sol, commandes bloquées…)
+node tools/sims/ressauts.mjs [0.3] [5]        # marches d'escalier cachées en travers des rues
+node tools/sims/murets.mjs                    # murets et garde-corps du vrai sol qui coupent l'axe d'une rue
+node tools/sims/ville.mjs                     # tout Lyon à 200 km/h : durée des pas, mémoire, secteurs
 ```
 
 Au-delà de dix secondes de calcul : `tools/verrou.sh <commande>` (deux places pour tout le monde).
@@ -28,6 +32,9 @@ node tools/smoke.mjs --joue h00,h01 [--vrai]  # l'histoire dans le navigateur, a
 node tools/smoke.mjs --mobile --iphone --memoire --q legere    # grand iPhone simulé, mémoire vidéo par fichier (/tmp/lyon-memoire.txt)
 node tools/smoke.mjs --mobile --iphone --webkit --q legere     # dans le moteur de Safari (iPhone, iPad, Mac) ; sur la ferme, il s'installe tout seul
 node tools/smoke.mjs --compresse              # avec le code compressé, comme la version publiée
+node tools/smoke.mjs --libre 3,700[,nage+pont]    # jeu libre au hasard : graine, secondes, épisodes ; une image par épisode et par ennui, puis qui dessine quoi
+node tools/smoke.mjs --ville                  # toute la ville (?ville)
+node tools/smoke.mjs --chute                  # comme si l'iPhone avait fermé la page : redémarrage allégé
 node tools/smoke.mjs --etapes '[{"js":"__game.tp(90,-1060,3)","avance":2,"photo":"terreaux"}]'
 node tools/photo.mjs lab/jeu.js bellecour,saint_jean --t 1600x900    # le jeu assemblé, sans interface
 ```

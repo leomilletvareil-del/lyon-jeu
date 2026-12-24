@@ -34,7 +34,7 @@ labo({}, async (L) => {
   for (const [n, x, h, z, cx, ch, cz, fov, amb] of V) {
     const y = relief.hAt(x, z) + h; L.vue(n, [x, y, z], [cx, relief.hAt(cx, cz) + ch, cz], fov, amb, async () => {
       t0 = performance.now(); terrain(Math.round((x + cx) / 2), Math.round((z + cz) / 2), Math.max(260, Math.hypot(cx - x, cz - z) * 2.4), Math.hypot(cx - x, cz - z) > 300 ? 6 : 2);
-      F.ambiance(R.ambiance); await F.force(new THREE.Vector3(x, y, z)); for (const [n, m] of autres) { m.ambiance?.(R.ambiance); await m.force?.(new THREE.Vector3(x, y, z)); } const n1 = F.groupe.children.filter((g) => g.isGroup); console.log(`${n} : monté en ${((performance.now() - t0) / 1000).toFixed(1)} s, ${n1.length} immeubles proches, ${n1.reduce((s, g) => s + g.tri, 0) | 0} triangles proches, lointain ${JSON.stringify(F.stats)}`);
+      F.ambiance(R.ambiance); await F.force(new THREE.Vector3(x, y, z)); for (const [n, m] of autres) { m.ambiance?.(R.ambiance); await m.force?.(new THREE.Vector3(x, y, z)); } if (P.has('tout')) { let n = 0; for (const g of R.scene.children) if (g !== F.groupe && g.name !== 'ciel') n += F.voileTout(g); console.log('objets des autres équipes sous le voile :', n); } const n1 = [...F.X.proches.R.mur.L].flatMap((r) => [...r.E]).map((e) => e.v); console.log(`${n} : monté en ${((performance.now() - t0) / 1000).toFixed(1)} s, ${n1.length} immeubles proches, ${n1.reduce((s, g) => s + g.tri, 0) | 0} triangles proches, lointain ${JSON.stringify(F.stats)}`);
     });
   }
   // essai du chargement en marche : on avance dans la rue sans jamais attendre, puis on photographie en plein fondu ; durée des mises à jour dans la console

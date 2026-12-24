@@ -59,7 +59,7 @@ export async function creerMatiereSol(ctx) {
             float l = smoothstep( 6., 40., D ); if ( l > 0. ) { vec3 g = textureGrad( uSolA, vec3( uv * .17 + .31, I ), dx * .17, dy * .17 ).rgb; a.rgb = mix( a.rgb, sqrt( max( a.rgb * g, 0. ) ), l * .6 ); }
           } else { a = textureGrad( uSolA, vec3( uv, I ), dx, dy ); b = ${LEGER ? 'vec4( .5, .5, .74, mix( .55, 1., a.a ) )' : 'textureGrad( uSolB, vec3( uv, I ), dx, dy )'}; }
           vec4 ec = texture( uCarte, vLyM.xz / ${COTE}. ); vec3 kr = exp2( ( ec.rgb * 255. - 128. ) / 127. ); vec4 g1 = texture( lyBruit, vLyM.xz * .037 ), g2 = texture( lyBruit, vLyM.xz * .0071 + .37 ); float mv = ( ( g1.r - .5 ) * .5 + ( g2.r - .5 ) * .5 ) * P.w;
-          vec3 c = a.rgb / SOL_M[ vMat ]; float te = min( vTei.a * 1.0, 1. ); vec3 teinte = pow( vTei.rgb, vec3( 2.2 ) ); c *= teinte * kr * ( 1. + .30 * mv ) * te;
+          vec3 c = a.rgb / SOL_M[ vMat ] * .84; /* la photo aérienne est prise au plein soleil de midi : un peu moins clair, comme sur les photos de rue */ float te = min( vTei.a * 1.0, 1. ); vec3 teinte = pow( vTei.rgb, vec3( 2.2 ) ); c *= teinte * kr * ( 1. + .30 * mv ) * te;
           if ( P.z < .5 ) { float j = smoothstep( .34, .12, a.a ), v = smoothstep( .50, .78, g1.g * .6 + g2.b * .4 ); c = mix( c, mix( vec3( .045, .040, .032 ), vec3( .040, .058, .018 ), v ), j * ( vMat == ${Math.max(0, noms.indexOf('dalles'))} || vMat == ${Math.max(0, noms.indexOf('pave'))} ? .10 : .25 + .45 * v ) ); } // terre et mousse dans les joints des vieux pavés ; joints clairs des dalles et des pavés sciés
           float feu = 0.; vec3 cf = vec3( 0. );
           ${litiere ? `{ // feuilles mortes : une par case, trois trames tournées, plus ou moins serrées selon la carte ; au loin, leur teinte moyenne
@@ -77,6 +77,6 @@ export async function creerMatiereSol(ctx) {
           normal = normalize( ( viewMatrix * vec4( Tw * nt.x + Bw * nt.y + Nw * nt.z, 0. ) ).xyz ); vec3 dn = fwidth( normal ); roughnessFactor = min( 1., sqrt( roughnessFactor * roughnessFactor + min( dot( dn, dn ) * .18, .12 ) ) );
         }`);
   };
-  m.customProgramCacheKey = () => 'sol-v4-' + niveau; ctx.mat.prepare(m, { sol: true });
+  m.customProgramCacheKey = () => 'sol-v5-' + niveau; ctx.mat.prepare(m, { sol: true });
   return { materiau: m, noms, poseCarte, saison(k) { uSaison.value = k; }, dispose() { A.dispose(); B?.dispose(); carte.dispose(); feuil.dispose(); litiere?.dispose(); m.dispose(); } };
 }

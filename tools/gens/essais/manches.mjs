@@ -1,0 +1,4 @@
+// Vêtements en mouvement : le manteau de chaque avatar en pleine course et bras pliés. tools/gens/essai.sh manches [clip] [de] [à]
+import { studio } from '../studio.mjs'; const S = await studio({ L: 210, Ht: 300 }), clip = process.argv[2] || 'course', L = S.F.info.avatars.map((a, i) => [a, i]).filter(([a]) => a.options[0] || a.couvert).slice(+(process.argv[3] || 0), +(process.argv[4] || 40));
+for (const [a] of L) { const f = S.F.cree({ avatar: a.id, habits: { manteau: true, couleurs: { manteau: 0x26382f } } }); f.x = 0; f.z = 0; for (const [t, an] of [[0.12, 1.1], [0.42, -1.0]]) { f.etat.joue(clip, { t, fondu: 0 }); S.poses(); await S.case({ cam: { de: [Math.sin(an) * 2.6, 1.35, Math.cos(an) * 2.6], vers: [0, 1.12, 0], fov: 32 }, texte: a.id }); } S.F.retire(f); }
+await S.planche('manches', 12);

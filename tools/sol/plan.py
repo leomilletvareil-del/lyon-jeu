@@ -201,9 +201,16 @@ def houppiers(S):
     for x, z in arbres_connus(S):
         if vus.query([x, z])[0] > 2.5: o.append((x, z, 5.2))
     return o
+def abords(S, V):
+    """abords des ponts sur la terre ferme : la rue d'un pont, là où le relief n'a ni tablier ni eau, continue au sol jusqu'à la suivante"""
+    p = [v for v in V if v.pont]
+    if not p: return Polygon()
+    D = tablier_relief(S); e = U([emprise(v) for v in p]).difference(D.buffer(.12, join_style=2)); w = eau_relief(S)
+    if w is not None and not w.is_empty: e = e.difference(w.buffer(1.))
+    return U([q for q in polys(e) if q.area > 6])
 def chaussees(S, B, V, ilots, parkings=None):
     """étage 1 : ce qui est roulé. Renvoie (E mesurée, polygone de chaussée exact, refuges, cadres d'arbres, faces, lignes dures)"""
-    sol = [v for v in V if not v.pont]; E = U([emprise(v) for v in sol] + ([parkings] if parkings is not None and not parkings.is_empty else [])).intersection(S.W); E = E.difference(B)
+    sol = [v for v in V if not v.pont]; E = U([emprise(v) for v in sol] + [abords(S, V)] + ([parkings] if parkings is not None and not parkings.is_empty else [])).intersection(S.W); E = E.difference(B)
     F, dur = faces(S, B, V, ilots, []); a = part(F, E); aire = shapely.area(F); Co = Contours(F); lm, _ = Co.sur(np.array(S.lig('limite'), object)); mm, _ = Co.sur(np.array(S.lig('mur', None, .4), object)); arb = arbres_connus(S); Ta = cKDTree(arb) if len(arb) else None
     res = collections.Counter(); oui, ref, fos = [], [], []; petites = STRtree(ilots) if ilots else None; larg = 2 * aire / np.maximum(Co.per, 1e-9)
     for i, f in enumerate(F):
@@ -236,7 +243,7 @@ def charge_bati(S):
         E = pickle.load(open(EQ + 'emprises.pkl', 'rb')) if os.path.exists(EQ + 'emprises.pkl') else {'l': []}; B = [g for g, h, y in E['l'] if h > 2.2 and g.area > 6 and g.intersects(S.W)]
     for p, k, g, A in S.osm:                                                 # hors des maquettes : contours OpenStreetMap
         pass
-    B = U(B).buffer(.25, join_style=2).buffer(-.25, join_style=2); return U([q for q in polys(B) if q.area > 4]).intersection(S.W.buffer(6))
+    B = U(B).buffer(.25, join_style=2).buffer(-.25, join_style=2); B = U([q for q in polys(B) if q.area > 4]).intersection(S.W.buffer(6)); return MultiPolygon(polys(B)) if polys(B) else Polygon()      # sans immeuble : surface vide, qui a tout de même un contour
 def dessine(S, couches, f, ppm=4, fond=True):
     import ortho5
     b = S.S.bounds; w = int(C * ppm); im = cv2.resize(ortho5.vue(*b, 1 / ppm, False), (w, w)) if fond else np.zeros((w, w, 3), np.uint8); im = (im * .7).astype(np.uint8); o = im.copy()

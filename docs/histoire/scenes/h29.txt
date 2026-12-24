@@ -1,0 +1,126 @@
+@ h29 « La Nappe » — Vendredi 4 décembre, 6 h, brume sur le Rhône. Le bas-port, rive gauche, là où l'on veillait Gaston. Zef, Fine, Jo, et les quatre maisons qui veulent bien.
+
+== annonce [sms:mado] | Jeudi, minuit passé. Mado ne dort pas.
+1 mado : J'ai sorti la grande table. Où tu veux que je la mette. Quatre maisons, ça tient pas chez moi, y se rappellent la dernière fois.
+
+== ou | Chez Mado, la nuit. Le téléphone au milieu de la table. Ils sont trois autour.
+2 zef : Il faut un endroit neutre.
+3 jo : Il n'y en a plus.
+4 fine : Il en reste un où tout le monde a honte.
+5 zef (longtemps après) : …Le quai.
+
+== tel_edmond | Le téléphone. Une horloge derrière la voix.
+6 edmond : Madame viendrait si on lui rendait ce qu'on lui a pris dans son sac.
+== edmond_rend
+7 fine : Elle l'aura. Avec mes excuses.
+8 edmond : Madame n'en demandait pas tant. Moi, si. Merci, mademoiselle.
+== edmond_nargue
+9 fine : Dites-lui qu'elle devrait fermer son sac.
+10 edmond (un silence) : Madame regrettera. J'en suis navré.
+
+== tel_solene | Un brouhaha, une cuillère contre un verre.
+11 solene : On vient si on a le droit d'ajouter un article.
+== solene_oui
+12 jo : Lequel ?
+13 solene : « On écoute jusqu'au bout. » Ça a l'air de rien. Ça nous a pris six ans.
+== solene_non
+14 jo : On ne touche pas au texte.
+15 solene : Alors on le lira dans le journal. Bonne nuit.
+
+== tel_come | Une musique d'eau et de bambou. Quelqu'un claque des dents.
+16 come : Je suis dans l'accueil. Mais il me faudrait un retour d'expérience sur la dernière séance.
+== come_cinq
+17 zef : Cinq étoiles.
+18 come (ému) : Tu vois. Tu vois, quand tu veux.
+== come_une
+19 zef : Une. À cause de la température.
+20 come (d'une voix de glace) : Je te souhaite un beau chemin.
+
+== tel_durance | Le vent, un moteur de bateau.
+21 durance~Durance, au téléphone : C'est notre quai.
+22 zef : Je sais.
+23 durance~Durance, au téléphone : Alors c'est vous qui portez les chaises.
+
+== chaises | Le bas-port, six heures. La même bâche. Zef pose la dernière chaise. Ses mains tremblent un peu : il fait froid.
+24 mado (elle étale un rouleau de papier blanc d'un bout à l'autre) : Les coudes, vous les mettez où vous voulez. Les armes, dans la soupière.
+
+== assis | Ils sont assis. Personne n'a dit bonjour. Jo reste debout.
+25 bebert (à voix basse) : C'est la police indésirable, ça ?
+26 jo : À vie. Je ne reste pas.
+27 jo (elle sort de sa poche un coin de papier jauni) : Il me l'avait donné à garder. J'avais dix ans. Il m'avait dit : c'est un marque-page.
+28 mado (elle pose le cadre à côté ; les deux bords se rejoignent) : …Ben voyons.
+
+== huit | Fine lit. Elle n'a plus besoin de lampe : il commence à faire jour.
+29 fine (lit) : « Huit. En cas de mort de la Navette, la Caution revient aux trois petits, à parts égales… »
+30 fine (elle s'arrête, elle reprend) : « …et qu'on leur foute la paix. »
+31 mado : C'est Gaston, ça. C'est Gaston qui avait dicté la fin.
+32 loire (tout bas) : C'est bien lui.
+33 zef : « Signé : vous quatre. »
+
+== photos | Il pose les quatre photographies sur la nappe. Bord à bord.
+34 zef : Il vous a envoyé quatre assassins. C'est quatre fois la même marche.
+35 hortense (elle porte la main à son oreille, pour l'éteindre) : Mon petit, je suis fatiguée.
+36 fine (elle lui a pris le poignet, très doucement) : Non. Celle-là, madame, vous allez l'écouter.
+
+== morts | Durance pousse une feuille vers Zef. C'est une page de cahier. Il n'y a que des noms.
+37 durance : Debout.
+
+== noms | Il lit. Il prend son temps. Personne ne l'aide.
+38 zef : Rémi Chassagne.
+39 zef : Lucette Tournier.
+40 zef : Pascal Reynaud.
+41 zef : Nadège Colin.
+42 zef : Thibaut Perrin.
+43 zef : Angèle Morel.
+44 zef : Maurice Dugas.
+45 zef : Yves Montagnon.
+46 zef : Sandrine Vuillet.
+47 zef : Bastien Guichard.
+48 zef : Joannès Vial.
+49 zef : Loris Fayard.
+50 zef : Chantal Gerin.
+51 zef : Émile Ravat.
+
+== apres_noms | Il ne se rassoit pas.
+52 zef : C'est moi. C'est pas la photo. C'est moi.
+53 isere : On ne te pardonne pas.
+54 zef : Non.
+55 isere : On vote quand même.
+
+== feuille_blanche | Durance pousse une feuille vers lui. Elle est blanche.
+56 durance : Lis.
+57 zef : …Y a rien.
+58 durance : Voilà. Relis-la de temps en temps.
+
+== vote | Mado a sorti le pot. Elle tient la bouteille par le cou.
+59 mado : Qui est pour qu'on arrête ?
+60 bebert (les deux bras en l'air) : Moi ! …Pardon. Continuez.
+61 solene : Et contre qui on se met, à la place ?
+62 jo : Un homme qui a signé pour vos murs. Mercredi matin, neuf heures.
+63 durance (la dernière ; elle lève la main sans regarder Zef) : Ouvre ta bouteille.
+
+== barques | Sur l'eau, trois barques blanches sortent de la brume. Elles n'ont pas de moteur. On n'entend que les rames, en mesure.
+64 fine (elle a levé un doigt) : Douze. Ils rament ensemble.
+65 mado (elle regarde la nappe toute neuve) : Ah non. Pas sur la nappe.
+66 hortense (elle rallume son appareil) : Edmond. La soupière.
+
+== ensemble [fond] | Quatre maisons tirent dans le même sens. Elles n'ont pas l'habitude.
+67 bebert : C'est qui qui couvre ?
+68 edmond : Je couvre, monsieur Bébert. Baissez-vous, je vous prie.
+69 solene : À gauche ! Votre gauche ! L'autre gauche !
+70 loic : Je peux tenir quelque chose ?
+71 loire : Poussez-vous, les coiffés, vous êtes dans mon quai !
+72 mutualiste : On avait dit qu'on votait avant de tirer !
+73 come : J'accueille cette violence ! …Je l'accueille !
+
+== propre | Le silence. La barque de tête dérive, vide. Mado regarde le papier : une tache de vin, un trou, quatre coudes.
+74 mado : Voilà. Maintenant, c'est une nappe.
+75 hortense (elle prend le stylo la première) : Où signe-t-on ?
+76 zef : Et nous ?
+77 mado : Vous, vous débarrassez.
+
+== quorum | Trois appels, trois refus.
+78 fine : Une maison sur quatre. Ce n'est pas une nappe, c'est un set de table. Rappelle.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+80 basile : Nouvelle nappe. Neuf articles, une tache. Le secrétaire a signé comme témoin et a mis de l'eau partout.

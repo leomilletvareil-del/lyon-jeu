@@ -3,6 +3,7 @@
 Réussie : bons étages et bonnes travées à une fenêtre près, bonne couleur. Moyenne : un étage, une travée ou le rez-de-chaussée faux. Ratée : autre façade, mur vide à tort, couleur fausse."""
 import sys, random
 from rue import *
+from rue import _pano, _aretes
 from relief import Sol
 
 def dessine(f, lo, k=16):
@@ -28,10 +29,13 @@ if __name__ == '__main__':
         b = B[id_]; f = b['f'][j]; ims = []; F = src[id_]['facades'][j] if id_ in src else None
         if F is not None and F['src'] and os.path.exists(F['src'][0]['tex']): ims.append(redresse(F, 16)[0])
         if F is not None:
-            V = plan_vues([dict(F, cle='x')]).get('x', [])[:1]; w, h = max(1, round(F['L'] * 16)), max(1, round((F['v1'] - F['v0']) * 16))
+            P = panos(); V = plan_vues([dict(F, cle='x')], np.nonzero(P['dens'] != 16)[0]).get('x', [])[:1]; w, h = max(1, round(F['L'] * 16)), max(1, round((F['v1'] - F['v0']) * 16))
             for k in V:
-                P = panos(); im = _pano(k); x, z = float(P['x'][k]), float(P['z'][k]); U, Y = np.meshgrid((np.arange(w) + .5) / 16, F['v1'] - (np.arange(h) + .5) / 16); Q = np.stack([F['o'][0] + F['d'][0] * U.ravel(), Y.ravel(), F['o'][1] + F['d'][1] * U.ravel()], 1)
-                if im is not None: a = [_aretes(F)] if F['src'] else [None]; tg, rl_ = aplomb(im); o = pose_vraie(k, im, tg, rl_, a, float(S.h(x, z)[0]))[:4] if a[0] is not None and secteur(*s) else (x, float(S.h(x, z)[0]) + HAUT, z, math.radians(float(P['cap'][k]))); u, v = projette(Q, np.array(o[:3]), o[3], tg, rl_); ims.append(cv2.remap(im, u.reshape(h, w).astype(np.float32), v.reshape(h, w).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP))
+                im = _pano(k); x, z = float(P['x'][k]), float(P['z'][k]); U, Y = np.meshgrid((np.arange(w) + .5) / 16, F['v1'] - (np.arange(h) + .5) / 16); Q = np.stack([F['o'][0] + F['d'][0] * U.ravel(), Y.ravel(), F['o'][1] + F['d'][1] * U.ravel()], 1)
+                if im is None: continue
+                if P['dens'][k] == 99: o = P['pose'][k]; tg, rl_ = o[4:6]
+                else: tg, rl_ = aplomb(im); ar = _aretes(F) if F['src'] and os.path.exists(f'{VILLE}blocs/H_{s[0] // 4}_{s[1] // 4}.npy') and secteur(*s) else None; y = float(S.h(x, z)[0]); o = pose_vraie(k, im, tg, rl_, [ar], y)[:4] if ar is not None else (x, y + HAUT, z, math.radians(float(P['cap'][k])))
+                u, v = projette(Q, np.array(o[:3]), o[3], tg, rl_); ims.append(cv2.remap(im, u.reshape(h, w).astype(np.float32), v.reshape(h, w).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP))
         lo = f.get('lo'); page = cv2.imdecode(np.frombuffer(D[f'lo_{lo[0]}'], np.uint8), 1)[lo[2]:lo[2] + lo[4], lo[1]:lo[1] + lo[3]] if lo else np.full((8, 8, 3), 60, np.uint8); ims += [dessine(f, page), cv2.resize(page, (max(2, round(f['L'] * 16)), ims[0].shape[0] if ims else 200), interpolation=cv2.INTER_LINEAR)]
         e = 'composée' if f.get('syn') else 'partielle' if (f.get('q') or 0) < .72 else 'lue'; et[e] = et.get(e, 0) + 1; cases.append((f"{i} {f.get('r')} {id_}/{j} {b['an']} {e.replace('é', 'e')} {f.get('q')}", ims))
     print(et)

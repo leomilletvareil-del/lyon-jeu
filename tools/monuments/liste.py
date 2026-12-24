@@ -91,6 +91,8 @@ PONTS_VILLE = {
 ORDINAIRES = {      # monuments tirés d'un immeuble ordinaire (depuis_ordinaire.py), façade principale dessinée d'après la photo aérienne
     'saint_polycarpe': ('Église Saint-Polycarpe', 'ORD_SAINT_POLYCARPE', [(1, '69381AP67')]),
     'saint_just': ('Église Saint-Just', 'ORD_SAINT_JUST', [(5, '69385AR73')]),
+    'temple_change': ('Loge du Change', 'ORD_TEMPLE_CHANGE', [(5, '69385AE63')]),
+    'parc_tete_or': ('Parc de la Tête d’Or, serres et pavillons', 'ORD_PARC_TETE_OR', [(6, '69386AC1')]),
 }
 BATIMENTS.update(ORDINAIRES)
 def _remplaces():

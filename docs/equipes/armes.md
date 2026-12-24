@@ -26,10 +26,12 @@ A.boutique.ouvre({ titre }); A.boutique.etabli(cle?); A.boutique.coffre(vehicule
 ```
 - Feu : recettes de particules `flammes` et `flammes_pied` (langues dressées, cœur jaune) : `R.particules.source('flammes', { x, y, z, debit: 26, taille: 1, emission })`, `emission` 0,8 la nuit, 1,6 le jour ; trois sources pour une voiture.
 - Son : si `jeu.sonO` (objet Son du jeu) existe, les tirs passent par son mixage (`fx`), sinon par un contexte à part.
+- Sensations, où les régler : recul des mains et secousse d'image par arme = `RECUL` et `CAMERA` (`prises.js`), buste du tireur = `EPAULE`, réponse du touché = `reaction()` et `arrete()` (`systeme.js`), rythme des ennemis = fin d'`agit()` et `rafale()` (`combat.js`), aide au doigt = `aide()` (`visee.js`) et `doigt()` (`systeme.js`).
+- Rien ne se compile en jouant : une matière nouvelle s'ajoute à `prechauffe()` (`systeme.js`), un son nouveau à `synthese.js`.
 - Une explosion : `jeu.bus.emet('explosion', { x, y, z, rayon, force, de })`. Souffle, dégâts, vitres, voitures poussées, feu, image, son : tout en découle. Rayon 7 = grenade, 9 = voiture ou roquette.
 - Événements émis : `tir {de, arme, x,y,z, dx,dy,dz, bruit, sourd}` · `recharge {de, arme, duree, vide}` · `arme {cle}` · `lance {de, arme}` · `vitre {x,y,z, L,H, nx,nz}` · `fele {x,y,z}` · `feu {x,y,z, rayon, de}` · `cri {de, texte, quoi, x, z}` · `reddition {qui, a}`.
 - Reçus : `impact` (d'une autre équipe : dessiné), `mort`, `degats`, `arrete` (armes confisquées), `monte`, `touche`.
-- Difficulté : `jeu.reglages.difficulte` = `'doux' | 'normal' | 'dur'` ; aide à la visée : `jeu.reglages.aideVisee` 0..1 (forte au doigt et à la manette, presque nulle à la souris).
+- Difficulté : `jeu.reglages.difficulte` = `'doux' | 'normal' | 'dur'` ; aide à la visée : `jeu.reglages.aideVisee` 0..1 (forte au doigt et à la manette, presque nulle à la souris). Quel que soit le nombre de tireurs, un joueur touché coup sur coup a un répit : au-delà de 24 points encaissés (15 en doux, 40 en dur), les balles suivantes s'écartent et lui sifflent autour, le temps que le compteur redescende de 7 points par seconde (3,5 et 12) : `NIVEAUX[…].souffle` dans `combat.js`.
 - Pour une arme en main, MOUVEMENT lit `src/armes/prises.js` ; je pose l'arme avec `corps.attache('mainD')` juste après `gens.maj`.
 
 ## Fichiers
@@ -61,6 +63,11 @@ Explosion et flammes : simulation de fluide maison, `tools/armes/simule.py` (lon
 ```bash
 tools/armes/essais/ferme.sh tout                 # le plus simple : dix-sept scènes, écrans au clavier et au doigt, tous les essais, dans le vrai jeu, sur la ferme GitHub -> shots/ferme_armes/ (5 à 15 min)
 tools/armes/essais/ferme.sh ecrans+riposte       # une partie : scenes, ecrans, doigt, riposte, calculs, ou des noms de vues (tools/armes/essais/vues.json)
+tools/armes/essais/ferme.sh film:pompe,chute+voiture+fin   # un film précis, la voiture (pneu, vitre, réservoir, feu, explosion, épave), la série courte des essais de règles
+node tools/photo.mjs lab/armes_film.js duel,chute --t 480x270 --n 1 --q legere --out shots/armes_film   # films image par image dans le vrai jeu (duel, chute, pompe, voiture, vitrine, riposte, sous_le_feu) : pour juger un geste, jamais sur une seule image
+node tools/smoke.mjs --q legere --etapes tools/armes/essais/etapes_acoup.json     # à-coups : programmes compilés et temps par image, de la première arme à l'explosion (attendu : +0 partout)
+node tools/smoke.mjs --mobile --q legere --etapes tools/armes/essais/etapes_boutons.json   # au doigt : chevauchements des boutons, cinq tailles d'écran
+node tools/armes/essais/cout.mjs                 # pire image de mon système sur le fil principal
 node tools/armes/essais/serie.mjs                # tous les essais sans image, trois à la fois (ici : derrière tools/verrou.sh)
 node tools/armes/essais/silhouette.mjs carte     # ce qu'une balle voit du corps du joueur, de huit côtés
 node tools/armes/essais/mur.mjs                  # tireur collé à un mur : la balle ne ressort pas derrière

@@ -89,6 +89,6 @@ export function creerRayon(W) {
     r.t = tm; r.x = o.x + d.x * tm; r.y = o.y + d.y * tm; r.z = o.z + d.z * tm;
     if (vrai) { r.nx = vrai.nx; r.ny = vrai.ny; r.nz = vrai.nz; r.quoi = vrai.quoi === 'monument' ? 'mur' : vrai.quoi; r.matiere = vrai.matiere; r.objet = vrai.objet || { monument: vrai.cle }; if (vrai.quoi === 'mur') { const b = W.modules.boutiques?.matiereA?.(r.x, r.y, r.z, r.nx, r.nz); if (b) r.matiere = b; } return r; }
     if (toit) { r.nx = r.nz = 0; r.ny = 1; r.quoi = 'toit'; r.matiere = 'tuile'; r.objet = toit; return r; }
-    const S = M.s; let nx = -(S[id * 4 + 3] - S[id * 4 + 1]), nz = S[id * 4 + 2] - S[id * 4]; const l = Math.hypot(nx, nz) || 1; if (nx * d.x + nz * d.z > 0) { nx = -nx; nz = -nz; } r.nx = nx / l; r.ny = 0; r.nz = nz / l; const B = W.immeubles[W.murB[id]] || null; r.quoi = 'mur'; r.objet = B; r.matiere = W.matiereMur(r, B); return r;
+    const S = M.s; let nx = -(S[id * 4 + 3] - S[id * 4 + 1]), nz = S[id * 4 + 2] - S[id * 4]; const l = Math.hypot(nx, nz) || 1; if (nx * d.x + nz * d.z > 0) { nx = -nx; nz = -nz; } r.nx = nx / l; r.ny = 0; r.nz = nz / l; if (W.murB[id] < 0) { r.quoi = 'mur'; r.matiere = 'pierre'; return r; } /* muret, garde-corps */ const B = W.immeubles[W.murB[id]] || null; r.quoi = 'mur'; r.objet = B; r.matiere = W.matiereMur(r, B); return r;
   };
 }

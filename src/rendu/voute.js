@@ -24,7 +24,7 @@ export function creerVoute(R, U, niveau) {
         float si = best / sqrt( 1. + best * best ); vis += 1. - si; hs += hb * si; w += si; }
       gl_FragColor = vec4( h, vis / 16., g, w > .2 ? max( hs / w, g ) : g );
     }`, { t: { value: null }, inv: { value: 1 / COTE }, r0: { value: 2.6 } });
-  let age = 1e9, ageL = 1e9, geo = -1; const centre = new THREE.Vector3(1e9, 0, 0), centreL = new THREE.Vector3(1e9, 0, 0), cc = new THREE.Color();
+  let age = 1e9, ageL = 1e9, geo = -1, geoP = -1; const centre = new THREE.Vector3(1e9, 0, 0), centreL = new THREE.Vector3(1e9, 0, 0), cc = new THREE.Color();
   U.lyVouteQ.value.set(n1 / lw, n1 / lh, 1, n2 / lh); // part de la texture : près (largeur, hauteur), loin (largeur, hauteur)
   /** vue du dessus puis calcul, dans la partie (x, y, w, h) de la texture */
   const fais = (cam, a, cote, r0, y, h, w) => {
@@ -38,7 +38,7 @@ export function creerVoute(R, U, niveau) {
     maj(dt, camera, force) {
       if (!V.active) { U.lyVouteP.value.w = 0; U.lyVouteL.value.w = 0; return; }
       age += dt; ageL += dt; const p = camera.position, bouge = Math.hypot(p.x - centre.x, p.z - centre.z);
-      if (force || bouge > 34 || (V.compte < 3 && age > .4) || age > 5) { age = 0; V.compte++; cale(camP, centre, p, COTE / n1); fais(camP, pres, COTE, 2.6, 0, n1, n1); /* v de la texture : haut de l'image = nord (-z) */ U.lyVouteP.value.set(centre.x - COTE / 2, centre.z + COTE / 2, 1 / COTE, 1); return; }
+      if (force || bouge > 34 || (V.compte < 3 && age > .4) || (age > 5 && geoP !== renderer.info.memory.geometries) || age > 40) { age = 0; geoP = renderer.info.memory.geometries; V.compte++; cale(camP, centre, p, COTE / n1); fais(camP, pres, COTE, 2.6, 0, n1, n1); /* v de la texture : haut de l'image = nord (-z) */ U.lyVouteP.value.set(centre.x - COTE / 2, centre.z + COTE / 2, 1 / COTE, 1); return; }
       // au loin : à une autre image que le près, quand on s'est vraiment déplacé ou que la ville a fini d'arriver
       const bl = Math.hypot(p.x - centreL.x, p.z - centreL.z); if (loin && (bl > 420 || ageL > (V.compteL < 4 ? 3 : 90) || (ageL > 12 && geo !== renderer.info.memory.geometries))) { ageL = 0; geo = renderer.info.memory.geometries; V.compteL++; cale(camL, centreL, p, LOIN / n2); fais(camL, loin, LOIN, LOIN / n2, n1, n2, n2); U.lyVouteL.value.set(centreL.x - LOIN / 2, centreL.z + LOIN / 2, 1 / LOIN, 1); V.clarte(); }
     },

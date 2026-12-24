@@ -177,6 +177,8 @@ O_ = {}
 def _robe(cle):
     from enseignes import lire
     f, D, P, F, emps, hd = O_['f'][cle], O_['D'], O_['P'], O_['F'], O_['emps'], O_['hd']
+    dc = O_.get('decal', {}).get(cle)
+    if dc: D = {i: dict(d, pose=d['pose'] - np.array([dc[0], 0, dc[1], 0, 0, 0])) for i, d in D.items()}
     try: r = robe(f, D, P, F, emps, hd)
     except Exception as e: return cle, dict(rate=f'{type(e).__name__} : {e}')
     if r is None: return cle, None
@@ -186,6 +188,32 @@ def emballe(r):
     q = {k: r[k] for k in ('date', 'y0', 'y1', 'ppm', 'textes', 'vues', 'tuiles', 'ecart', 'mur', 'gris', 'quand')}; q['net'] = cv2.imencode('.webp', r['net'], [cv2.IMWRITE_WEBP_QUALITY, 76])[1].tobytes(); q['med'] = cv2.imencode('.webp', cv2.resize(r['med'], None, fx=.6, fy=.6, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 62])[1].tobytes(); q['n'] = cv2.imencode('.png', np.minimum(cv2.resize(r['n'].astype(np.uint8), None, fx=.15, fy=.15, interpolation=cv2.INTER_NEAREST), 9))[1].tobytes(); v = cv2.resize((r['vu'].astype(np.uint8) + r['bouche']) * 100, None, fx=.25, fy=.25, interpolation=cv2.INTER_NEAREST); q['vu'] = cv2.imencode('.png', v)[1].tobytes(); q['ouv'] = {k: np.float16(x) for k, x in r['ouv'].items()}; q['seg'] = cv2.imencode('.png', r['seg'].argmax(0).astype(np.uint8))[1].tobytes(); return q
 def deballe(q):
     r = dict(q); r['net'] = cv2.imdecode(np.frombuffer(q['net'], np.uint8), 1); v = cv2.resize(cv2.imdecode(np.frombuffer(q['vu'], np.uint8), 0), r['net'].shape[1::-1], interpolation=cv2.INTER_NEAREST); r['vu'], r['bouche'] = v > 50, v > 150; r['ouv'] = {k: np.float32(x) for k, x in q['ouv'].items()}; r['seg'] = cv2.imdecode(np.frombuffer(q['seg'], np.uint8), 0); return r
+def par_les_noms(I, J, R0, vises, D):
+    """les enseignes lues d'une même séquence tombent-elles toutes à côté de leur place sur la carte, du même côté ? -> { façade : (dx, dz) à retirer aux appareils }"""
+    from enseignes import accord, nu
+    p = f'{EQ}noms.json'
+    if not os.path.exists(p): return {}
+    N, A = json.load(open(p)), json.load(open(f'{EQ}aff/s_{I}_{J}.json'))['facades']; L = []; suite = lambda q: collections.Counter(D[v['id']]['seq'] for v in q['vues'] if v['id'] in D).most_common(1)[0][0]
+    for c, q in R0.items():
+        f = vises.get(c); T = [t for t in q['textes'] if t[5] > .5 and t[3] - t[2] > .07]
+        if f is None or not T: continue
+        for o in A.get(c, []):
+            n = N.get(o['id'])
+            if not n or o['rang'] > 2 or len(nu(n)) < 4: continue
+            v, k = accord(n, T)
+            if v < .74: continue
+            m = float(np.median([(T[i][0] + T[i][1]) / 2 for i in k])); e = m - o['u']; L.append((f['o'][0] + f['d'][0] * m, f['o'][1] + f['d'][1] * m, e * f['d'][0], e * f['d'][1], suite(q), c, n))
+    out = {}
+    if len(L) < 2: return out
+    P_, V_ = np.array([l[:2] for l in L]), np.array([l[2:4] for l in L]); S_ = np.array([l[4] for l in L])
+    for c, q in R0.items():
+        f = vises.get(c)
+        if f is None: continue
+        m = np.array([f['o'][0] + f['d'][0] * f['L'] / 2, f['o'][1] + f['d'][1] * f['L'] / 2]); d = np.hypot(*(P_ - m).T); k = np.nonzero((S_ == suite(q)) & (d < 45))[0]; noms = {L[i][6] for i in k}
+        if len(noms) < 2: continue
+        k = k[np.argsort(d[k])[:7]]; md = np.median(V_[k], 0); ec = np.hypot(*(V_[k] - md).T); a = float(np.hypot(*md)); long = abs(float(md @ np.array(f['d'])))      # seulement le long du mur
+        if 1.4 < long < 9 and np.median(ec) < (1.0 if len(noms) < 4 else 1.5) and (ec < 1.6).mean() > .59: g = float(md @ np.array(f['d'])); out[c] = (g * f['d'][0], g * f['d'][1])
+    return out
 def robes(I, J, rue=None, hd=True, cles=None):
     from ensemble import carte, COEURS
     t0 = time.time(); os.makedirs(EQ + 'robes', exist_ok=True); p = f'{EQ}robes/r_{I}_{J}.pkl'; R0 = pickle.load(open(p, 'rb')) if os.path.exists(p) else {}; D = pickle.load(open(f'{EQ}poses/a_{I}_{J}.pkl', 'rb')); vises, _, M = choisit(I, J, rue); F, REFS, A, emps = M; L = [c for c in vises if not cles or c in cles]; O_.update(f=vises, D=D, P=index(), F=F, emps=emps, hd=hd); lot = max(4, COEURS * 10); n = 0
@@ -195,4 +223,14 @@ def robes(I, J, rue=None, hd=True, cles=None):
             if r is not None and 'rate' in r: print('  ', c, r['rate'], flush=True)
             elif r is not None: R0[c] = r; n += 1
         pickle.dump(R0, open(p + '.tmp', 'wb'), protocol=4); os.replace(p + '.tmp', p); print(min(k + lot, len(L)), '/', len(L), 'façades,', n, 'photographiées', round(time.time() - t0), 's', flush=True)
+    if FERME and not cles:                                        # seconde passe : les rues calées sur la fenêtre d'à côté se trahissent par leurs enseignes
+        for tour in range(2):
+            de = par_les_noms(I, J, R0, vises, D)
+            if tour: print('  après correction, encore décalées :', len(de), flush=True); break
+            print('  enseignes : ', len(de), 'façades décalées de', round(float(np.median([math.hypot(*v) for v in de.values()])), 1) if de else 0, 'm, refaites', flush=True)
+            if not de: break
+            O_['decal'] = de
+            for c, r in carte(_robe, list(de), 1):
+                if r is not None and 'rate' not in r: r['decal'] = de[c]; R0[c] = r
+        O_.pop('decal', None); pickle.dump(R0, open(p + '.tmp', 'wb'), protocol=4); os.replace(p + '.tmp', p)
     return R0

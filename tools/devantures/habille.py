@@ -4,7 +4,7 @@
 Une vitrine douteuse n'est pas livrée : le dessin de BOUTIQUES prend sa place."""
 import pickle, time, collections, json, itertools, io
 from peau import *
-PXM = int(os.environ.get('LYON_PXM', '56')); PAGE = 2048; MARGE = 8; QP = int(os.environ.get('LYON_QP', '58')); RECENT = 1735689600      # 1er janvier 2025
+PXM = int(os.environ.get('LYON_PXM', '64')); PAGE = 2048; MARGE = 8; QP = int(os.environ.get('LYON_QP', '60')); RECENT = 1735689600      # 1er janvier 2025
 @functools.lru_cache(maxsize=3)
 def photos(I, J): p = f'{EQ}robes/r_{I}_{J}.pkl'; return pickle.load(open(p, 'rb')) if os.path.exists(p) else {}
 def deballe(q):
@@ -19,7 +19,10 @@ def place(lots, r, f, L):
         for K, seuil in ((pres, .58), ([t for t in T if abs((t[0] + t[1]) / 2 - m) < 14], .74)):      # là où on l'attend, un mot à moitié lu suffit ; plus loin, il faut le nom
             v, k = accord(l['nom'], K)
             if v >= seuil and v > best[0] + .1: best = (v, k, K)
-        if not best[1]: continue
+        if not best[1]:                                           # seul le métier est écrit, là où on l'attend, et aucun voisin ne fait le même
+            k = metier_lu(l.get('cat'), pres)
+            if k and sum(o_.get('cat') == l.get('cat') for o_ in lots if o_['t'] == 'boutique') == 1: best = (.6, k, pres)
+            else: continue
         X = [best[2][i] for i in best[1]]; c = np.median([(x[0] + x[1]) / 2 for x in X]); X = [t for t in X if abs((t[0] + t[1]) / 2 - c) < 5] or X[:1]; l['_txt'] = (min(t[0] for t in X), max(t[1] for t in X)); l['_lu'] = round(float(best[0]), 2); lus += 1
     o = lambda l: sum(l['_txt']) / 2 if l.get('_txt') else (l['u0'] + l['u1']) / 2
     b = [l for l in q if l['t'] == 'boutique']; b2 = sorted(b, key=o)             # deux voisins inversés dans la carte : la photo tranche
@@ -76,7 +79,7 @@ G_ = {}
 def _expo(c):
     q, f, te = G_['X'][c], G_['F'][c], G_['TE'].get(c.split('/')[0]); r = deballe(q); _, g = neutre(r, f, te); return c, None if g is None else g.tolist()
 def _facade(t):
-    c, fa, k = t; q, f, te = G_['X'][c], G_['F'][c], G_['TE'].get(c.split('/')[0]); r = deballe(q); st = collections.Counter(); de, sc, acc = cale(r, f, G_['OU'].get(c)); sur = acc is None or acc > .28; r = deplace(r, f, de, sc) if acc is not None and acc > .34 else r; r, ni = intrus_restants(r, f); st['intrus effacés'] += ni; st['façades mal calées'] += int(not sur); st['façades recalées'] += int(acc is not None and acc > .34 and abs(de) > .25); lots, lus = place(fa['lots'], r, f, fa['L']); x, g = neutre(r, f, te, None if k is None else np.array(k)); x = bouche_trous(x, r); net0 = r['net']; r['net'] = srgb(x); V_ = Vitres(dict(r, net=net0), f); pp = r['ppm']; L = fa['L']; s = max(f['s']); quand = q.get('quand'); mu = mur_vrai(dict(r, net=net0), f); portes = [(l['u0'], l['u1']) for l in lots if l['t'] in ('porte', 'cochere')]; seg = segs(r); gr = cv2.cvtColor(r['net'], cv2.COLOR_BGR2GRAY).astype(np.float32); px = lambda u: int(np.clip((u + .4) * pp, 0, net0.shape[1])); py = lambda y: int(np.clip((r['y1'] - y) * pp, 0, net0.shape[0])); T = []
+    c, fa, k = t; q, f, te = G_['X'][c], G_['F'][c], G_['TE'].get(c.split('/')[0]); r = deballe(q); st = collections.Counter(); de, sc, acc = cale(r, f, G_['OU'].get(c)); sur = acc is None or acc > .28; r = deplace(r, f, de, sc) if acc is not None and acc > .34 else r; r, ni = intrus_restants(r, f); r = resegmente(r, f); st['intrus effacés'] += ni; st['façades mal calées'] += int(not sur); st['façades recalées'] += int(acc is not None and acc > .34 and abs(de) > .25); lots, lus = place(fa['lots'], r, f, fa['L']); x, g = neutre(r, f, te, None if k is None else np.array(k)); x = bouche_trous(x, r); net0 = r['net']; r['net'] = srgb(x); V_ = Vitres(dict(r, net=net0), f); pp = r['ppm']; L = fa['L']; s = max(f['s']); quand = q.get('quand'); mu = mur_vrai(dict(r, net=net0), f); portes = [(l['u0'], l['u1']) for l in lots if l['t'] in ('porte', 'cochere')]; seg = segs(r); gr = cv2.cvtColor(r['net'], cv2.COLOR_BGR2GRAY).astype(np.float32); px = lambda u: int(np.clip((u + .4) * pp, 0, net0.shape[1])); py = lambda y: int(np.clip((r['y1'] - y) * pp, 0, net0.shape[0])); T = []
     dt = lambda u0, u1: int(np.median(z[z > 0])) if quand is not None and (z := quand[int((u0 + .4) * 4):int((u1 + .4) * 4) + 1]).size and (z > 0).any() else int(min(v['t'] for v in q['vues']))
     for l in lots:
         lu = l.pop('_lu', None); l.pop('_txt', None); mes = l.pop('_mes', None); d = dt(l['u0'], l['u1'])
@@ -91,10 +94,13 @@ def _facade(t):
             txt = l.pop('_b', None); autre = txt and not lu and len(nu(txt).replace(' ', '')) >= 5
             if autre: l['autre'] = txt[:60]
             # la vitrine photographiée est-elle bien celle du commerce ? nom lu ; ou photo récente sans autre enseigne lisible
-            if l.get('etat') == 'vide' or l.get('inc') or not l.get('nom'): bon = d > RECENT and not autre
-            else: bon = bool(lu) or d > RECENT and not (autre and (m or {}).get('bandeau') is not None and (m['bandeau'][3] - m['bandeau'][2]) > .22)
+            if l.get('nom') and not l.get('ang') and l.get('etat') != 'vide': bon = bool(lu)            # nom du registre lu sur l'enseigne : sinon, dans le doute, le dessin de BOUTIQUES (un tirage de 24 l'a montré : les erreurs étaient toutes là)
+            else: bon = d > RECENT and any(o.get('_lu') or o.get('lu') for o in lots)                      # local vide, seconde vitrine ou commerce inconnu : photo récente, sur une façade dont une autre enseigne prouve le calage
+            if not bon and d < RECENT:
+                for k_ in ('fond', 'let', 'coffre', 'menuiserie', 'soub'): dv.pop(k_, None)              # vieille photo sans preuve : ses couleurs sont peut-être celles du commerce d'avant
             ok = ok and bon and bool(m); st['boutiques'] += 1; st['refusées : autre enseigne'] += int(not bon and bool(autre)); st['refusées : photo ancienne sans enseigne lue'] += int(not bon and not autre)
             if ok and bon and not dv.get('glaces') and not dv.get('portes') and l['u1'] - l['u0'] > 2.2: ok = False; st['refusées : vitrage introuvable'] += 1
+        if l['t'] in ('porte', 'cochere') and mes and cov > .5: l['dv'] = dict(pleines=[vantaux(r, f, l)])
         z = gr[py(s + 3.6):py(s + .3), px(l['u0']):px(l['u1'])]
         if ok and z.size: n = nettete(cv2.resize(z, None, fx=PXM / pp, fy=PXM / pp, interpolation=cv2.INTER_AREA)); ok = n > 5.5; st['refusées : floue'] += int(not ok and l['t'] == 'boutique')
         if l['t'] == 'boutique' and ok: st['livrées'] += 1
@@ -107,6 +113,7 @@ def _facade(t):
         if t[2] and u1 - u0 > .3:
             if M and abs(M[-1][1] - u0) < .02 and u1 - M[-1][0] < (PAGE - 2 * MARGE - 8) / PXM: M[-1][1] = u1
             else: M.append([u0, u1])
+    if not st['livrées']: M = []                                  # aucune enseigne ne prouve le calage : on ne livre rien de cette façade
     haut = max([fa.get('y') or s + 3.6, s + 3.0] + [l['dv']['bandeau'][3] + .12 for l in lots if (l.get('dv') or {}).get('bandeau')]); y1 = min(haut + .1, s + 5.9, r['y1'] - .05); y0 = min(f['s']) - .15; P = []; trous = [g_ for l in lots for g_ in (l.get('dv') or {}).get('glaces', []) + (l.get('dv') or {}).get('portes', [])]
     for u0, u1 in M:
         w, h = max(8, int(round((u1 - u0) * PXM / 8)) * 8), max(8, int(round((y1 - y0) * PXM / 8)) * 8); vv = r['vu'][py(y1):py(y0), px(u0):px(u1)]
@@ -117,6 +124,13 @@ def _facade(t):
             if b > a and c1 > c0: al[c0:c1, a:b] = 0; e = z[c0:c1, a:b]; z[c0:c1, a:b] = (cv2.resize(cv2.resize(e, (max(1, (b - a) // 16), max(1, (c1 - c0) // 16)), interpolation=cv2.INTER_AREA), (b - a, c1 - c0), interpolation=cv2.INTER_LINEAR) * .55).astype(np.uint8)      # sous le trou : la couleur moyenne, assombrie, pour les vues lointaines ; plus aucun visage ni affiche
         P.append((np.dstack([z, al]), r2(u0), r2(u1), r2(y0), r2(y1)))
     return c, lots, lus, P, None if g is None else g.tolist(), mu, dict(st), q['date']
+def _facade_sure(t):
+    """une façade qui échoue ne fait pas échouer le secteur : elle garde le dessin de BOUTIQUES"""
+    try: return _facade(t)
+    except Exception as e: import traceback; return t[0], None, f"{type(e).__name__} : {e} | {traceback.format_exc().strip().splitlines()[-3].strip()[:160]}"
+def _expo_sure(c):
+    try: return _expo(c)
+    except Exception: return c, None
 def range_pages(P):
     """P : [(clé, image RGBA, bornes)] dans l'ordre des rues -> pages et places ; les façades voisines sont dans la même page"""
     pages, ou = [], {}; x = y = h = 0
@@ -132,13 +146,13 @@ def webp(z, q):
     b = io.BytesIO(); Image.fromarray(cv2.cvtColor(z, cv2.COLOR_BGRA2RGBA) if z.shape[2] == 4 else cv2.cvtColor(z, cv2.COLOR_BGR2RGB)).save(b, 'WEBP', quality=q, method=5, exact=True, alpha_quality=60); return b.getvalue()
 def habille(I, J, im, TE, OU=None, rues=None, dit=print):
     from ensemble import carte
-    t0 = time.time(); X = photos(I, J); F = {f"{b['id']}/{f['k']}": f for b in fiche(I, J) for f in b['fa']}; L = {f"{b}/{fa['k']}": fa for b, l in im.items() for fa in l}; K = [c for c in X if c in F and c in L and abs(F[c]['L'] - L[c]['L']) < .3 and (not rues or F[c]['rue'] in rues)]; G_.update(X=X, F=F, TE=TE, OU=OU or {}); E = dict(carte(_expo, K, 4)); bon = [c for c in K if E[c] is not None]; mil = lambda c: (F[c]['o'][0] + F[c]['d'][0] * F[c]['L'] / 2, F[c]['o'][1] + F[c]['d'][1] * F[c]['L'] / 2); t = cKDTree([mil(c) for c in bon]) if bon else None; T = []
+    t0 = time.time(); X = photos(I, J); F = {f"{b['id']}/{f['k']}": f for b in fiche(I, J) for f in b['fa']}; L = {f"{b}/{fa['k']}": fa for b, l in im.items() for fa in l}; K = [c for c in X if c in F and c in L and abs(F[c]['L'] - L[c]['L']) < .3 and (not rues or F[c]['rue'] in rues)]; G_.update(X=X, F=F, TE=TE, OU=OU or {}); E = dict(carte(_expo_sure, K, 4)); bon = [c for c in K if E[c] is not None]; mil = lambda c: (F[c]['o'][0] + F[c]['d'][0] * F[c]['L'] / 2, F[c]['o'][1] + F[c]['d'][1] * F[c]['L'] / 2); t = cKDTree([mil(c) for c in bon]) if bon else None; T = []
     for c in K:                                                   # façade sans mur nu (tout en coffre) : l'exposition de celles qui ont été prises en même temps à côté
         k = None
         if E[c] is None and t is not None:
             v = [bon[i] for i in t.query(mil(c), k=min(8, len(bon)))[1].ravel()] if len(bon) > 1 else bon; ids = {q['id'] for q in X[c]['vues']}; w = [o for o in v if ids & {q['id'] for q in X[o]['vues']}] or v[:4]; k = np.median([E[o] for o in w], 0).tolist()
         T.append((c, L[c], k))
-    R_ = carte(_facade, T, 2); n = collections.Counter(); murs = {}; A = []
+    R_ = carte(_facade_sure, T, 2); [dit('   échec', q[0], q[2], flush=True) for q in [q for q in R_ if q[1] is None][:12]]; rates = sum(q[1] is None for q in R_); R_ = [q for q in R_ if q[1] is not None]; n = collections.Counter(); murs = {}; A = []; n['échecs'] = rates
     for c, lots, lus, P, g, mu, st, date in R_:
         fa = L[c]; fa['lots'] = lots; fa['ph'] = time.strftime('%Y-%m', time.gmtime(date)); n.update(st); n['façades'] += 1; n['noms lus'] += lus; murs[c] = mu; f = F[c]; ax = np.array([math.cos(a := math.atan2(f['d'][1], f['d'][0]) * 2), math.sin(a)]); u = np.array([f['d'][0], f['d'][1]]) * (1 if (f['d'][0], f['d'][1]) > (0, 0) else -1); m = mil(c); A += [((f['rue'] or '~', round((m[0] * u[0] + m[1] * u[1]) / 18)), c, z, b) for z, *b in P]
     A.sort(key=lambda t: (t[0], t[1])); pages, ou = range_pages([(c, z, b) for _, c, z, b in A]); out = {}

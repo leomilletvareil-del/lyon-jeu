@@ -1,6 +1,6 @@
 """Maille le sol d'un secteur d'après plan.py et peinture.py : 16 tuiles de 128 m, deux niveaux de détail, posées sur le relief publié.
 usage : tuiles.py I_J …   -> public/ville/sol/t_I_J.pk      (format : docs/equipes/rues.md)"""
-import relief1m as R1, ortho5
+import relief1m as R1, ortho5, souterrains
 import sys, os, pickle, math, time, collections, json, zlib, functools
 import numpy as np, cv2, shapely, pythoncdt as cdt
 from scipy import ndimage as ndi
@@ -42,6 +42,51 @@ class Terrain:
     def k(s, x, z): return bil(s.K, (np.asarray(x, float) - s.x0) / 2, (np.asarray(z, float) - s.z0) / 2)
     def tablier(s, x, z): return bil(s.pp, np.asarray(x, float) - s.x0, np.asarray(z, float) - s.z0)
 # ---------- murs ----------
+class Passages:
+    """là où une rue passe, ni mur ni garde-corps ne la barre : couloirs roulés des voies ouvertes, avec la direction de l'axe. Un mur qui reste sous un pont, ou un garde-corps posé sur un pont au-dessus de la rue, est gardé"""
+    def __init__(s, P, T):
+        s.T, L, G = T, [], []
+        for v in P['voies']:
+            if v['t'] > 6 or (v['p'].get('tunnel') or 'no') != 'no' or v['p'].get('access') == 'no': continue
+            w = min((float(np.nanmedian(np.asarray(q, float))) for q in v['w'].values() if np.size(q)), default=2.4); w = float(np.clip(w if w == w else 2.4, 1.6, 7.)) - .35
+            for a, b in zip(v['P'][:-1], v['P'][1:]):
+                q = LineString([a, b])
+                if q.length > .05: L.append((q, w, bool(v['pont']))); G.append(q.buffer(w, cap_style='flat'))
+        s.L, s.G, s.t = L, G, STRtree(G) if G else None; s.D = U([g for *_, g in P['ponts']]); shapely.prepare(s.D)
+    def libre(s, m, y=None, t=None):
+        """hauteur libre entre le tablier d'un pont et ce qui se dresse en m (y : son pied ; à défaut le plus haut du sol à 2,5 m)"""
+        if y is None: q = m + np.outer([-2.5, 0, 2.5], t); y = float(s.T.h1(q[:, 0], q[:, 1]).max())
+        return float(s.T.tablier(m[:1], m[1:2])[0]) - y
+    def tablier(s, a, b, y):
+        """parapet de quai qui passerait sur la chaussée ou le trottoir d'un pont, à son niveau"""
+        m = (np.asarray(a, float) + np.asarray(b, float)) / 2; return bool(shapely.contains_xy(s.D, *m)) and abs(s.libre(m, y)) < 1.2
+    def barre(s, a, b, y=None):
+        """couloirs que le segment a-b coupe de travers"""
+        if s.t is None: return []
+        a, b = np.asarray(a, float), np.asarray(b, float); q = LineString([a, b]); l = np.hypot(*(b - a)); o = []
+        if l < .05: return o
+        for i in s.t.query(q, 'intersects'):
+            x, w, pont = s.L[int(i)]; c = np.asarray(x.coords); t = (c[1] - c[0]) / x.length
+            if abs(t @ (b - a)) / l > .88 or q.intersection(s.G[int(i)]).length < .25: continue      # moins de 28 degrés : le mur longe la rue
+            m = np.asarray(q.intersection(s.G[int(i)]).interpolate(.5, normalized=True).coords[0])
+            if shapely.contains_xy(s.D, *m) and (not pont or s.libre(m, y, t) > 1.2): continue       # garde-corps du pont au-dessus de la rue ; mur qui reste sous le pont
+            o.append(int(i))
+        return o
+    def coupe(s, g):
+        """portions à retirer d'un ensemble de murs"""
+        o = []
+        if s.t is None: return MultiPolygon()
+        for q in polys(g):
+            for i in s.t.query(q, 'intersects'):
+                x, w, pont = s.L[int(i)]; e = x.intersection(q)
+                if e.is_empty or not 0 < e.length < 1.7: continue
+                m = np.asarray(e.interpolate(.5, normalized=True).coords[0]) if e.geom_type == 'LineString' else np.asarray(e.representative_point().coords[0]); c = np.asarray(x.coords); t = (c[1] - c[0]) / x.length; r = q.intersection(Point(m).buffer(2.5))
+                if r.is_empty: continue
+                k = np.asarray(r.minimum_rotated_rectangle.exterior.coords)[:3]; u = k[1] - k[0] if np.hypot(*(k[1] - k[0])) > np.hypot(*(k[2] - k[1])) else k[2] - k[1]
+                if abs(t @ u) / max(np.hypot(*u), 1e-6) > .88: continue
+                if pont or shapely.contains_xy(s.D, *m): continue                  # au bout d'un pont, le mur de quai reste : seul son parapet s'ouvre
+                o.append(LineString([m - t * 3, m + t * 3]).buffer(w, cap_style='flat'))
+        return U(o)
 def murs(P, T):
     """partage les murs du plan : ceux qui retiennent la terre (bandes dont les deux bords n'ont pas la même altitude) et ceux qui se dressent seuls [(a, b, épaisseur, hauteur, genre)]"""
     bandes, seuls = [], []; Bb = P['B'].boundary; faces = [q for c, m, t, g in P['classes'] if c == 'mur' for q in polys(g)]; tf = STRtree(faces) if faces else None; haut = None; fh = f"/home/claude/raw/laser/haut/{P['I']}_{P['J']}.npz"
@@ -174,6 +219,7 @@ def assemble(T, t, niv, V, ctx):
                     if len(ctx['marches'].query(sg, 'dwithin', 1.0)): continue
                     if abs(y[k + 1] - y[k]) > .3 * sg.length + .04: continue      # bout de rampe : pas de garde-corps de travers
                     if len(ctx['clot'].query(sg, 'dwithin', .9)): continue          # une clôture est déjà relevée là
+                    if ctx['passages'].tablier(p[k], p[k + 1], (y[k] + y[k + 1]) / 2) or ctx['passages'].barre(p[k], p[k + 1], (y[k] + y[k + 1]) / 2): continue      # une rue ou un pont passe là
                     if niv == 0: ctx['obst'].append((*ax[k], *ax[k + 1], (y[k] + y[k + 1]) / 2 + (.95 if pr else 1.07), .44 if pr else .3, 0 if pr else 1))
                     if pr: V.boite('quai', ax[k], ax[k + 1], .34, (y[k] - .5, y[k + 1] - .5), (y[k] + .82, y[k + 1] + .82), .95, False); V.boite('bordure', ax[k], ax[k + 1], .44, (y[k] + .82, y[k + 1] + .82), (y[k] + .95, y[k + 1] + .95), 1, False)
                     else: V.boite('quai', ax[k], ax[k + 1], .3, (y[k] - .4, y[k + 1] - .4), (y[k] + .12, y[k + 1] + .12), .95, False); grille(V, ax[k], ax[k + 1], y[k] + .12, y[k + 1] + .12, .95, niv)
@@ -297,7 +343,7 @@ def a_plat(T2, TY, L, tol=.009):
 def fabrique(P, T, cl, clp, seuls, M, x0, z0, niv, ctx):
     t = tuile(T, cl, x0, z0, niv); V = Tampon(); V.bo = []
     if t is None or not len(t['tri']): return None
-    Z, ch, ht = assemble(T, t, niv, V, ctx); NA = [nappe(t, Z, ch, ht, niv, ctx)]; dressees(P, T, seuls, x0, z0, niv, V, ctx); tp = tuile(T, clp, x0, z0, niv, True) if clp else None; NA.append(nappe(tp, *assemble(T, tp, niv, V, ctx), niv, ctx) if tp is not None and len(tp['tri']) else None); ok = [q for q in NA if q is not None]
+    Z, ch, ht = assemble(T, t, niv, V, ctx); NA = [nappe(t, Z, ch, ht, niv, ctx)]; dressees(P, T, seuls, x0, z0, niv, V, ctx); tr_ = souterrains.pose(ctx['tunnels'], x0, z0, V) if ctx.get('tunnels') else []; tp = tuile(T, clp, x0, z0, niv, True) if clp else None; NA.append(nappe(tp, *assemble(T, tp, niv, V, ctx), niv, ctx) if tp is not None and len(tp['tri']) else None); ok = [q for q in NA if q is not None]
     if not ok: return None
     dec = np.cumsum([0] + [len(q['pos']) for q in ok]); pos, N, om, an, mat, tei = [np.concatenate([q[k] for q in ok]) for k in ('pos', 'N', 'om', 'an', 'mat', 'tei')]; tri = np.concatenate([q['tri'] + d for q, d in zip(ok, dec)]); tri = tri[np.argsort(morton(pos[tri][:, :, [0, 2]].mean(1), x0, z0), kind='stable')]
     vp, vu, vn, vo, gv = [], [], [], [], []; nn = 0
@@ -329,6 +375,7 @@ def fabrique(P, T, cl, clp, seuls, M, x0, z0, niv, ctx):
         if not rs: continue
         r = np.concatenate(rs); q = np.empty((len(r), 6), np.uint16); q[:, :3] = Q(r[:, :3]); q[:, 3:5] = 0 if nom == 'peinture' else np.round(np.clip(r[:, 3:5], 0, 1) * 4096); q[:, 5] = r[:, 5]; uu, i2 = np.unique(q.copy().view(np.dtype((np.void, 12))).ravel(), return_inverse=True); i2, oo = ordre(i2.reshape(-1), len(uu)); uu = uu.view(np.uint16).reshape(-1, 6)[oo]; dm.append([nom, len(uu), len(i2)]); blob += plans(uu) + plansi(i2)
     if dm: d['m'] = dm
+    if tr_: d['tr'] = tr_
     return d, blob
 # ---------- marquages et décalques ----------
 AT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'atlas.json')))
@@ -559,21 +606,28 @@ def soigne(P, T):
         if t == 0: pal.append(DEF.get(m, DEF['asphalte'])); P['ponts'][i] = (c, m, len(pal) - 1, g)
     if faux: print('  girons rendus au sol', len(faux), 'sur', len(faux) + len(bons), flush=True)
 def secteur(I, J):
-    t0 = time.time(); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); T = Terrain(I, J, P); accorde(P); pierre(P); soigne(P, T); bandes, seuls = murs(P, T); trous = U(P['marches']); bandes = bandes.difference(trous); cl = [('mur', 'mur', 0, bandes)] if not bandes.is_empty else []
+    t0 = time.time(); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); T = Terrain(I, J, P); accorde(P); pierre(P); soigne(P, T); bandes, seuls = murs(P, T); trous = U(P['marches']); bandes = bandes.difference(trous); PA = Passages(P, T); ouvre = PA.coupe(bandes); n0 = len(seuls); bandes = bandes if ouvre.is_empty else MultiPolygon([q for q in polys(bandes.difference(ouvre)) if q.area > .15])
+    def libre(q):
+        if q[1] is not None: return not PA.barre(q[0], q[1])
+        r = np.asarray(q[0].minimum_rotated_rectangle.exterior.coords)[:4]; e = np.hypot(*(np.roll(r, -1, 0) - r).T); i = int(np.argmax(e[:2])); return not PA.barre((r[i] + r[(i + 3) % 4]) / 2, (r[(i + 1) % 4] + r[(i + 2) % 4]) / 2)
+    seuls = [q for q in seuls if libre(q)]; retires = [len(polys(ouvre)), n0 - len(seuls)]; cl = [('mur', 'mur', 0, bandes)] if not bandes.is_empty else []
     if not trous.is_empty: cl.append(('trou', 'trou', 0, trous))
     for c, m, t, g in P['classes']:                                          # les murets isolés restent sur le sol : ils y reprennent la matière voisine
+        if c == 'mur' and not ouvre.is_empty and g.intersects(ouvre):          # mur ouvert au passage d'une rue : la chaussée continue
+            z = MultiPolygon(polys(g.intersection(ouvre))); r = next((q for q in P['classes'] if q[0] == 'chaussee' and q[3].distance(z) < .5), None)
+            if r is not None and not z.is_empty: cl.append((*r[:3], z)); g = MultiPolygon(polys(g.difference(ouvre)))
         if c == 'mur': c, m, t = 'cour', 'beton', next((k for k, p in enumerate(P['palette']) if k and abs(p[0] - DEF['beton'][0]) < .06), 1)
         q = g.difference(bandes) if not bandes.is_empty and g.intersects(bandes) else g; q = MultiPolygon(polys(q)); cl += [(c, m, t, q)] if not q.is_empty else []
     clL = [q if q[0] != 'trou' else ('marches', 'bordure', 0, q[3]) for q in cl]; E = [q for c, m, t, g in cl if c == 'eau' for q in polys(seg(g, 60))]; joints = collections.Counter()
     for c, ar in P['escaliers']:
         for a, b in zip(c, np.roll(c, -1, 0)): joints[(round(a[0] + b[0], 1), round(a[1] + b[1], 1))] += 1
-    Bl = lignes(seg(P['B'].boundary, 60)); clo = clotures(P); ctx = dict(eau=STRtree(E) if E else None, marches=STRtree(P['marches']), clot=STRtree([LineString([a, b]) for a, b, h in clo]), cl_seg=clo, bati=STRtree(np.array([LineString(c) for l in Bl for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 12)) if len(c) > 1], object)) if Bl else None, joints=joints, axes=orientation(P), poses=poses(P), obst=[], soutien=STRtree(polys(bandes)) if not bandes.is_empty else None); M, n = marques(P, T); it, meta, tot = {}, {}, np.zeros(2); print('  prêt', round(time.time() - t0, 1), 's', dict(n), 'murs isolés', len(seuls), 'clôtures', len(clo), flush=True)
+    Bl = lignes(seg(P['B'].boundary, 60)); clo = clotures(P); n0 = len(clo); clo = [q for q in clo if not PA.barre(q[0], q[1])]; print('  en travers des rues : murs ouverts', retires[0], 'murets', retires[1], 'garde-corps', n0 - len(clo), flush=True); ctx = dict(eau=STRtree(E) if E else None, marches=STRtree(P['marches']), clot=STRtree([LineString([a, b]) for a, b, h in clo]), cl_seg=clo, bati=STRtree(np.array([LineString(c) for l in Bl for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 12)) if len(c) > 1], object)) if Bl else None, joints=joints, axes=orientation(P), poses=poses(P), tunnels=souterrains.prepare(T, I, J), obst=[], soutien=STRtree(polys(bandes)) if not bandes.is_empty else None, passages=PA); M, n = marques(P, T); it, meta, tot = {}, {}, np.zeros(2); print('  prêt', round(time.time() - t0, 1), 's', dict(n), 'murs isolés', len(seuls), 'clôtures', len(clo), flush=True)
     for i in range(I * 4, I * 4 + 4):
         for j in range(J * 4, J * 4 + 4):
             for niv in (0, 1):
                 r = fabrique(P, T, cl if niv == 0 else clL, P['ponts'], seuls, M, X0 + i * 128, Z0 + j * 128, niv, ctx)
                 if r: meta.setdefault(f'{i}_{j}', [None, None])[niv] = r[0]; it[f'{i}_{j}_{niv}'] = (r[1], 'bin.gz'); tot[niv] += (r[0]['ni'] + r[0].get('vi', 0) + sum(q[2] for q in r[0].get('m', []))) / 3
     ob, oy = murets(P, ctx['obst']); a, b, fe = carte(P, T); s = lambda c: int(round(255 * min(1, max(0, 1.055 * max(c, .0031308) ** (1 / 2.4) - .055)))); pal = [[255, 255, 255]] + [[s(v) for v in p] for p in P['palette'][1:]]
-    f = RAC + f'/public/ville/sol/t_{I}_{J}.pk'; paquet.ecrit(f + '.tmp', {'meta': (dict(v=2, mats=MATS, pal=pal, eau=eaux(P), t=meta, murets=[len(ob), oy], compte=dict(marches=len(P['escaliers']), bordures=len(P['bordures']), peinture=int(n['peinture'] + n['symbole']), regards=int(n['regard']), avaloirs=int(n['avaloir']))), 'json.gz'), 'teinte': (a, 'webp'), 'creux': (b, 'webp'), 'feuilles': (fe, 'webp'), 'matiere': (matieres(P), 'bin.gz'), 'murets': (ob, 'bin.gz'), **it}); os.replace(f + '.tmp', f); print(I, J, round(time.time() - t0), 's', os.path.getsize(f) // 1024, 'Ko, triangles', tot.round().astype(int).tolist(), 'teinte', len(a) // 1024, 'creux', len(b) // 1024, 'feuilles', len(fe) // 1024, 'Ko, murets', len(ob), flush=True)
+    f = os.environ.get('SOL_SORTIE', RAC + '/public/ville/sol') + f'/t_{I}_{J}.pk'; paquet.ecrit(f + '.tmp', {'meta': (dict(v=2, mats=MATS, pal=pal, eau=eaux(P), t=meta, murets=[len(ob), oy], compte=dict(marches=len(P['escaliers']), bordures=len(P['bordures']), peinture=int(n['peinture'] + n['symbole']), regards=int(n['regard']), avaloirs=int(n['avaloir']))), 'json.gz'), 'teinte': (a, 'webp'), 'creux': (b, 'webp'), 'feuilles': (fe, 'webp'), 'matiere': (matieres(P), 'bin.gz'), 'murets': (ob, 'bin.gz'), **it}); os.replace(f + '.tmp', f); print(I, J, round(time.time() - t0), 's', os.path.getsize(f) // 1024, 'Ko, triangles', tot.round().astype(int).tolist(), 'teinte', len(a) // 1024, 'creux', len(b) // 1024, 'feuilles', len(fe) // 1024, 'Ko, murets', len(ob), flush=True)
 if __name__ == '__main__':
     for a in sys.argv[1:]: secteur(*map(int, a.split('_')))

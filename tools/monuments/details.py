@@ -91,8 +91,11 @@ def autres(m, exclus=(), aire=30, **k):
     for f in m.F:
         if id(f) in ex or f.aire < aire or f.L < 2.5: continue
         if m.s.K[f.idx].any() or (m.genre == 'batiment' and not m.cours and m.cour(f)): continue
-        ann = (m.s.fid[f.idx] >= 100000).all(); prop = ann and m.annexe_mode != 'photo' and not (m.cle == 'saint_jean' and f.L > 20)
-        if (finesse(m, f) < 13 or prop) and f.L > 4 and f.y1 - f.y0 > (4.5 if ann else 7):
+        ann = (m.s.fid[f.idx] >= 100000).all(); fin = finesse(m, f); prop = ann and m.annexe_mode != 'photo' and not (m.cle == 'saint_jean' and f.L > 20)
+        if m.annexe_mode == 'photo' and fin < 14 and (m.s.T[f.idx] >= 0).any():                # hors du centre, rien d'inventé : dessin net mesuré sur la photo quand elle est trop floue, sinon la photo elle-même
+            if m.cle not in ANCIENS and f.L > 5 and f.y1 - f.y0 > 5: from ville3 import mesuree; mesuree(m, f)
+            f.__dict__.pop('_ph', None); continue
+        if (fin < 13 or prop) and f.L > 4 and f.y1 - f.y0 > (4.5 if ann else 7):
             ph = f.photo(.15); m_ = m.mur_auto if m.mur_auto is not None else None if (ph[0][ph[1] > 0].sum(1) > 40).any() and (m.s.T[f.idx] >= 0).any() else (198, 186, 162)
             c = np.median(ph[0][ph[1] > 0], 0)[::-1] if m_ is None else np.array(m_); g = c.mean(); c = (g + (c - g) * .8) * (190 / max(g, 90)) + np.array([5, 1, -8]) if m_ is None else c
             if m.cour(f): continue
@@ -428,18 +431,20 @@ def opera(m):
     m.uni('pierre_bas', (208, 193, 154), 8); ver, fen = verriere_img(m, 'arcade', (142, 132, 116), 4, 6), verriere_img(m, 'baie', (206, 200, 186), 4, 8); m.uni('dedans', (150, 132, 108), 7)
     def travees(q, cs, fait=True):
         """travée de pierre redessinée au net (photo trop grossière de près) : arcade vitrée en retrait, baie cintrée, pilastres ; la frise sculptée reste en photo"""
-        C, B, b, ta = [], [], q.y0, dict(tex='pierre', mat='taille'); tb = dict(tex='pierre_bas', mat='taille')
-        for u in cs:
-            C.append(R(arc(u - 1.38, 12.0, u + 1.38, 16.75), .09, [R(arc(u - 1.02, 12.35, u + 1.02, 16.75), -.5, img=fen, mat='verre', tex='pierre', cadre=(u - 1.02, 12.35, u + 1.02, 17.8))], **ta))
-            B.append(R(arc(u - 1.68, b, u + 1.68, 7.62), .10, [R(arc(u - 1.42, b, u + 1.42, 7.62), -1.15, img=ver, mat='verre', tex='pierre_bas', cadre=(u - 1.42, b, u + 1.42, 9.05))], **tb)); B.append(R(poly((u - .24, 8.95), (u + .24, 8.95), (u + .34, 9.72), (u - .34, 9.72)), .2, **tb))
-        X = [(a + c) / 2 for a, c in zip(cs, cs[1:])]; bords = [cs[0] - 1.92, cs[-1] + 1.92]
-        for u in [*X, *bords]:
-            if .4 < u < q.L - .4: C.append(R(rect(u - .45, 12, u + .45, 19.75), .22, [R(rect(u - .52, 12, u + .52, 12.5), .3, **ta), R(rect(u - .53, 18.85, u + .53, 19.75), .33, **ta)], **ta))
-        z = q.union.buffer(.05); m.sculpte(q, [R(z.intersection(rect(-1, 10.7, q.L + 1, 21.0)), .004, C, **ta), R(z.intersection(rect(-1, b - 1, q.L + 1, 10.05)), .05, B, **tb)])
-    travees(f, (2.15, 5.95, 9.8, 13.65, 17.5, 21.35, 25.2))
+        b, ta, tb = q.y0, dict(tex='pierre', mat='taille'), dict(tex='pierre_bas', mat='taille'); H, B = [], []
+        for u in cs:                                                             # une bande par travée : une seule baie par pièce, la découpe reste sûre
+            H.append(R(rect(u - 1.45, 10.7, u + 1.45, 21.), .004, [R(arc(u - 1.28, 12.0, u + 1.28, 16.75), .09, [R(arc(u - 1.02, 12.35, u + 1.02, 16.75), -.5, img=fen, mat='verre', tex='pierre', cadre=(u - 1.02, 12.35, u + 1.02, 17.8))], **ta)], **ta))
+            B.append(R(rect(u - 1.62, b - 1, u + 1.62, 10.05), .05, [R(arc(u - 1.5, b - 1, u + 1.5, 7.45), .12, [R(arc(u - 1.25, b - 1, u + 1.25, 7.45), -1.42, img=ver, mat='verre', tex='pierre_bas', cadre=(u - 1.25, b, u + 1.25, 8.7))], **tb)], **tb))
+        for u in [*[(a + c) / 2 for a, c in zip(cs, cs[1:]) if c - a < 4.4], cs[0] - 1.85, cs[-1] + 1.85]:
+            if .2 < u < q.L - .2: H.append(R(rect(u - .4, 10.7, u + .4, 21.), .22, [R(rect(u - .4, 12, u + .4, 12.5), .32, **ta), R(rect(u - .4, 18.85, u + .4, 19.75), .36, **ta)], **ta))
+        pr = unary_union([x.poly for x in H]); pb = unary_union([x.poly for x in B]); z = q.union.buffer(.05)
+        H += [R(g, .004, **ta) for g in polys(z.intersection(rect(-1, 10.7, q.L + 1, 21.)).difference(pr)) if g.area > .02]; B += [R(g, .05, **tb) for g in polys(z.intersection(rect(-1, b - 1, q.L + 1, 10.05)).difference(pb)) if g.area > .02]; m.sculpte(q, H + B)
+    creux = [q for q in m.F if q.y0 < 4 and 7.5 < q.y1 < 10 and q.L < 4]                                                               # fonds d'arcade noirs de la maquette : verrières
+    for q in creux: m.sculpte(q, [R(q.union.buffer(.02), .02, img=ver, mat='verre', cadre=(0, q.y0, q.L, q.y1))]); m.ajouts[-1].L[:] = 2; m.s.K[q.idx] = 9
+    travees(f, [2.45 + 3.7 * k for k in range(7)])
     fait = [f, pg, pd]
     for q in m.F:
-        if q.y1 > 23 and q.y0 < 4 and q.L > 5 and q is not f:
+        if q.y1 > 23 and q.y0 < 4 and q.L > 5 and np.linalg.norm(q.centre - f.centre) > .5:
             z_ = sombre(q, rect(.2, 12, q.L - .2, 18.2), .55, amin=1.5, simp=.1, ferme=.6); cs = sorted([b.centroid.x for b in z_ if b.area > 5]); cs = [a for i, a in enumerate(cs) if i == 0 or a - cs[i - 1] > 2]
             if cs: travees(q, cs); fait.append(q)
         if q.y0 < 4 and q.y1 > 23 and q.L > 1:
@@ -620,7 +625,10 @@ def conforme(m, tapis=None, pas=5., dmax=3.):
     if vu.any() and not vu.all():                                              # bords et piles hors du tablier connu : même correction que le point connu le plus proche
         from scipy.spatial import cKDTree
         v = np.nonzero(vu & (np.abs(np.nan_to_num(d, nan=9)) < dmax))[0]; e, i = cKDTree(q[v][:, [0, 2]]).query(q[~vu][:, [0, 2]]) if len(v) else (np.zeros((~vu).sum()), None); d[~vu] = np.where(e < 12, d[v][i], 0) if len(v) else 0
-    d = np.nan_to_num(d); d = np.where(np.abs(d) > dmax, 0, d)
+    d = np.nan_to_num(d); bon = np.abs(d) <= dmax; d = np.where(bon, d, 0)
+    if min(np.linalg.norm(mr[1] - mr[0]), np.linalg.norm(mr[2] - mr[1])) < 9:   # passerelle étroite : le relevé y attrape les garde-corps ; correction lissée le long de l'axe, égale sur toute la largeur
+        from scipy.ndimage import gaussian_filter1d
+        a = q[:, [0, 2]] @ ax; g = np.arange(a.min(), a.max() + 1, 1.); z = bon & (np.abs(q[:, 1] - H) < .6); z = z if z.sum() > 50 else bon; t = np.array([np.median(d[z & (np.abs(a - x) < 5)]) if (z & (np.abs(a - x) < 5)).any() else 0 for x in g]); d = np.interp(a, g, gaussian_filter1d(t, 5, mode='nearest'))
     w = np.clip((q[:, 1] - y0) / np.maximum(H - 1.4 - y0, .5), 0, 1); s.P = (q + np.c_[0 * d, d * w, 0 * d]).reshape(-1, 3, 3); print('  tablier ajusté', np.percentile(d, [5, 50, 95]).round(2), len(s), 'triangles')
 
 

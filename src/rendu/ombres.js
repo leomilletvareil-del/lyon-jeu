@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 export const GRILLES = { haute: [3, 2], moyenne: [2, 2], legere: [1, 1] };
 const REGLAGES = {
-  haute:   { fins: [11, 36, 120, 460, 4200], cote: 2048, cadence: [1, 1, 2, 4, 0] },
+  haute:   { fins: [11, 36, 120, 460, 4200], cote: 2048, cadence: [1, 2, 3, 6, 0] },
   moyenne: { fins: [18, 75, 320, 3200], cote: 1536, cadence: [1, 2, 4, 0] },
   legere:  { fins: [55], cote: 1024, cadence: [2] },
 };

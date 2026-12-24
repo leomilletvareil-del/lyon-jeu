@@ -3,7 +3,7 @@
 Une ligne par vue ; colonnes : la vraie rue (--vrai), puis l'image d'aujourd'hui, puis un essai par --p. Affiche les niveaux L* (2, 10, 25, 50, 75, 90, 98 %) et la couleur moyenne (a*, b*, C*)."""
 import sys, os, json, numpy as np, cv2
 D = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.join(D, '..', '..'); sys.path.insert(0, D); import developpe as V
-B = RAC + '/shots/lumiere/brut/'; L = V.L
+B = RAC + '/shots/lumiere/' + os.environ.get('BRUT', 'brut') + '/'; L = V.L
 def lit(n):
     m = json.load(open(B + n + '.json')); return np.maximum(np.fromfile(B + n + '.f16', np.float16).reshape(m['h'], m['w'], 4)[::-1, :, :3].astype(np.float32), 0), m
 def parts(v):

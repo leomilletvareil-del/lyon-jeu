@@ -81,9 +81,11 @@ export const PERSONNAGES = {
 
   // ---------- voix sans visage
   passant: P('Un passant', '', 40, '', '#737a84', 'homme', V('h', 40, 0, 1, 'variable')),
+  inconnu: P('Numéro masqué', '', 40, '', '#737a84', 'homme', V('h', 40, 0, 1, 'variable')),
   passante: P('Une passante', '', 40, '', '#737a84', 'femme', V('f', 40, 0, 1, 'variable')),
   ravaleur: P('Un ravaleur', '', 38, 'façadier', '#cfcfca', 'male-adult-18 male-adult-12 delivery-male-01', V('h', 38, -1, 0.95, 'brève'), { camp: 'ravaleurs', ideal: 'construction-male-02', habits: { couleurs: { haut: 0xe8e6e0, bas: 0xe8e6e0 } } }),
   marinier: P('Un marinier', '', 40, 'marinier', '#4f8f9a', 'delivery-male-01 male-adult-05 male-adult-12', V('h', 40, -2, 1, 'forte'), { camp: 'mariniers', habits: { manteau: 1, couleurs: { manteau: 0xc9a227 } } }),
+  mariniere: P('Une batelière', '', 42, 'batelière', '#4f8f9a', 'female-adult-09 female-adult-11 female-adult-14 female-adult-04', V('f', 42, -1, 1, 'forte'), { camp: 'mariniers', habits: { manteau: 1, couleurs: { manteau: 0xc9a227 } } }),
   mutualiste: P('Un sociétaire', '', 35, 'sociétaire', '#5f86b8', 'male-adult-06 female-adult-14 delivery-male-01 male-adult-10', V('h', 35, 0, 1.05, 'argumentée'), { camp: 'mutuelle', habits: { couleurs: { manteau: 0x33507a } } }),
   collaborateur: P('Un collaborateur', '', 30, 'référent Sérénité', '#79c2a0', 'male-adult-07 male-adult-02 male-adult-10 female-adult-08', V('h', 30, 1, 1, 'positive'), { camp: 'bienveillance' }),
   portegant: P('Un homme en gants', '', 45, 'gens de maison', '#8c8f9c', 'business-male-05 business-male-02 male-adult-07', V('h', 45, -1, 0.92, 'feutrée'), { camp: 'soyeux', habits: { manteau: 1, longueur: 0.55, couleurs: { manteau: 0xb08d57 } } }),
@@ -116,6 +118,7 @@ export function gensDuJeu(corps = () => false) {
 const VESTIAIRE = {
   mutualiste: { manteau: [0x33507a, 0x2b4468, 0x4a6183, 0x55646e, 0x3f4a3a, 0x6b4a34, 0x787d84], haut: [0x2f3b4e, 0x7a2d2a, 0x8a8478, 0x3c4a3f, 0xb9b2a2], bas: [0x3a3d42, 0x2b3442, 0x4a4238], k: { bonnet: 0.4, echarpe: 0.25, sacados: 0.2, manteau: 0.55 } },
   marinier: { manteau: [0xc9a227, 0xd0ac3a, 0x24384f, 0x2d4a55, 0xb8901f], haut: [0x24384f, 0x39434c, 0x7c7463], bas: [0x20242c, 0x2f3a44], k: { bonnet: 0.55, echarpe: 0.1, manteau: 0.8 } },
+  mariniere: { manteau: [0xc9a227, 0xd0ac3a, 0xb8901f, 0x24384f], haut: [0x24384f, 0x39434c, 0x7c7463], bas: [0x20242c, 0x2f3a44], k: { bonnet: 0.3, echarpe: 0.2, manteau: 0.9 } },
   portegant: { manteau: [0xb08d57, 0xa07c48, 0x2a2a2e, 0x4a4034, 0x7a6448], haut: [0x24242a, 0x3a3238], echarpe: [0x5b3a62, 0x6a2430, 0x2c3a4c], bas: [0x24242a, 0x1c1c20], k: { echarpe: 0.6, manteau: 1 } },
   collaborateur: { haut: [0xd8d6cf, 0xc3cfc6, 0xaebfb4, 0x9fb0a8, 0xe6e4dc], bas: [0x2a2c31, 0x4a5458, 0x8b8f90], divers: [0x79c2a0], k: { sacados: 0.35 } },
 };

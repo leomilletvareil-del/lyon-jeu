@@ -26,7 +26,7 @@ def blocs_a_reassembler():
     D = RAW + 'laser/neufs/'; out = set()
     if not os.path.isdir(D): return []
     for f in os.listdir(D):
-        if not f.endswith('.json'): continue
+        if not re.fullmatch(r'-?\d+_-?\d+\.json', f): continue
         I, J = map(int, f[:-5].split('_')); m = os.path.getmtime(D + f)
         for A, B in {bloc_de(I + a, J + b) for a in (-1, 0, 1) for b in (-1, 0, 1)}:
             p = f'{VILLE}blocs/fait_{A}_{B}.json'

@@ -188,7 +188,17 @@ Un récit est une fonction génératrice : elle avance d'un pas par image. **`yi
 - `W.salle` (posé par BOUTIQUES, `null` dehors) : `{ cle, dans(x, z, y), h(x, z, y), murs, rayon(o, d, portee), plafond }`. `W.h`, `W.rayon`, `W.voit`, la marche et la caméra le consultent d'abord. `dans(x, z)` sans hauteur doit répondre pour l'étage courant.
 - **Affluence** (`apied.js`, `affluence(heure, commerces)`) : effectif de passants selon l'heure et le nombre de commerces à moins de 70 m ; `jeu.densiteFoule` (0 à 1, posé par `m.decor({ foule })`) le multiplie. `jeu.densiteCirculation` : même rôle pour les voitures.
 - **Itinéraire à pied** (`partie.raccourcis`) : trottoirs et escaliers, sans les coudes inutiles sur les 120 premiers mètres (ligne droite dès qu'elle est libre).
+- **`W.h(x, z, y)`** lit dans l'ordre : la pièce où l'on est, le sol dessiné (`M.sol.hauteur`, au millimètre), la chaussée d'un tunnel (`W.souterrains`, axes de LASER), puis le relief et les rampes (`raccordeTroncon` et `lisseTroncon` : un ressaut du relief en travers d'une rue devient une pente). Toujours donner `y` quand on le connaît : sous un pont ou dans une trémie, c'est lui qui choisit le bon étage.
+- **Eau** : le module `gens` reçoit `mondeAPied(W)`, où le fond de l'eau est 4 m sous la surface : les personnages nagent. Les voitures lisent le vrai `W`.
+- **Murets, parapets, garde-corps** (`parapets.js`) : ceux de `M.sol.murets`, à moins de 70 m du joueur, rangés dans `W.murs` avec leur hauteur (`W.murY`, `W.murB = -1`). `W.murs.rayon` (regard à plat) les ignore ; qui parcourt `W.murs.autour` doit lire `W.murY`. Relevés en travers d'une chaussée, ils ne bloquent personne.
+- **Toute la ville** : `?ville` (constante `TOUTE_LA_VILLE` dans `index.js` pour l'ouvrir à tous, `?ville=0` pour revenir au centre). Réseau complet en mémoire (`assets/jeu/reseau.pk`, tunnels compris) ; murs, emprises, escaliers et commerces par secteur de 512 m (`secteurs.js`, chargés à 850 m, oubliés à 1 300 m). `W.dedans(x, z)` = secteur connu.
+- **Tunnels** : tronçons `e.tunnel`, ouverts si `M.sol.version === 2`. `W.reseau.proche` ne les propose que si le joueur est dessous (`W.reseau.sousTerre`).
+- **`ctx.cache(x0, z0, x1, z1, haut)`** : vrai quand cette boîte est entièrement derrière les murs de la rue (FAÇADES-3D) : ne pas la dessiner, garder son ombre.
 - `ctx.monde.hAt(x, z, y?)` : hauteur où l'on roule et marche, **trottoirs compris** ; `solAt` = chaussée ; `pontAt` = tablier ou null.
+
+### Fluidité : deux étages
+1. `R.cadence` (LUMIÈRE) baisse la définition de l'image quand la carte graphique peine. 2. `jeu.regulateur` (`regulateur.js`) : si l'image reste sous 50 par seconde pendant 4 s alors que la définition est déjà au plus bas, ou si c'est le processeur qui est en retard, un cran de moins (trois au plus) : passants (`regulateur.f.foule`), voitures garées (`garees.part`), circulation (`circulation.part`), façades lointaines (`M.facades.portee(k)`). Un cran de plus après 25 s de marge. Rien ne disparaît sous les yeux.
+Mesure par passe et par objet : `tools/sims/passes.js` (`__passes()` dans la page). La première image après un saut est dessinée deux fois : ne pas la compter.
 
 ## 10. Modules d'affichage (rappel)
 Le jeu appelle chaque module par `src/jeu/modules.js` (table tolérante, versions de secours dans `src/jeu/secours/`).

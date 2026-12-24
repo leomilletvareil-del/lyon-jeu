@@ -1,0 +1,43 @@
+@ h32b « Lumignons » — Mardi 8 décembre, 17 h. Les pentes. Zef, Mado, un chariot, huit cents bougies.
+# Un moment calme. Toute la ville qu'on a croisée est à sa fenêtre.
+
+== chariot | Rue René-Leynaud. La nuit tombe. Mado tire un chariot à commissions plein de petits verres.
+1 mado : Les rouges, c'est pour tourner. Les blanches, c'est tout droit.
+2 zef : Et si on se trompe ?
+3 mado : On a l'air de tout le monde. C'est ça qu'est bien, le 8.
+
+== ferlay | Une fenêtre au premier. Le chat est dedans.
+4 ferlay : C'est vous, le petit ? Posez-la là. Il compte les marches, lui aussi. Le chat.
+
+== noe | Un rez-de-chaussée, deux manteaux dans l'entrée.
+5 passant~Noé : On l'a pas pris, l'appartement. On est allés voir mon père.
+6 passante~Aline : Son père l'a pris.
+
+== paulo | Une porte de garage, un verre posé sur un pneu.
+7 paulo : Moi, j'ai pas de… Mais j'ai une… Tiens, mets-la sur le… Voilà.
+
+== basile | Un cinquième étage. Une main, une bougie, une respiration.
+8 basile (il a monté cinq étages) : C'est… pour la… visibilité.
+
+== ines | Un trépied, sur un trottoir.
+9 ines : Ne bougez pas. …Merci. Vous avez bougé, tous les deux. C'est mieux.
+
+== zelie | Son fauteuil est tourné vers la fenêtre. Le métier est couvert d'un drap.
+10 zelie (elle crie) : LUCIEN EN METTAIT TROIS !
+11 zef : Trois quoi ?
+12 zelie (elle montre le rebord ; il y a déjà trois verres, un rouge, un gris, un jaune) : TROIS !
+
+== leon | Une fenêtre éteinte. Il n'y a plus personne pour l'allumer.
+13 mado : Celle-là, c'est moi.
+14 zef (il tient l'échelle, il ne dit rien) : …
+
+== haut | En haut des pentes. En bas, toutes les fenêtres, l'une après l'autre.
+15 mado : Il disait que c'était la seule nuit où on voyait par où y passait.
+16 zef : Maman. Si ça tourne mal…
+17 mado : J'ai mis un gratin. Il est pour demain. Alors demain, vous êtes là.
+18 zef : Demain soir ?
+19 mado : Demain soir.
+20 zef (il s'éloigne ; il se retourne) : Je rentre.
+
+== bilan | Procès-verbal, B. Mermet.
+21 basile : Huit cents bougies. Le secrétaire en a allumé une. Il a fallu trois allumettes et un inhalateur.

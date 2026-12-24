@@ -37,3 +37,28 @@ Vrais intérieurs cuits (planque, Chez Mado, supérette, atelier de Fine, quinca
 ### Pièges
 - Jamais de `//` au milieu d'une longue ligne de nuanceur. Toujours une photo dans Chrome après une retouche de `nuanceurs.js` (`grep -c "ERROR\|not valid"` sur le journal).
 - `vides.json` donne un point 1,2 m devant la façade.
+
+## 23 décembre, reprise à 20 h 30 (points à 21 h 15)
+**Fait et vérifié en images**
+- **Vitrines en plans découpés** : le tracé pas à pas (hachures, têtes en double, aplats sur téléphone) est remplacé. `pieces.py` rattache chaque objet proche à un plan (de face, horizontal, de côté ; quinze au plus) et note, sous chaque pixel, le plan caché derrière ; le nuanceur coupe le rayon avec ces plans. Au loin ou de profil : un seul plan moyen. `vitrines.pk` : 0,8 Mo. Images : `shots/boutiques/plans/`, `plans_h/`.
+- **Vitrines de jour** : fond presque noir, marchandise de devant nette ; reflet de la façade d'en face calculé avec le vrai soleil (`uSol`).
+- **Nuit** : `a.nuitE` était avalé par un commentaire depuis 16 h 17 (enseignes éteintes), réparé ; vitrines sans rideau allumées jusqu'à 1 h ; lueur au sol selon les lampes de chaque boutique, y compris sur téléphone (`shots/boutiques/nuit7/zola.jpg`, `shots/boutiques_n3/`).
+- **Teinte** : `enduit` commun, clé `co` et `tv` (immeubles étalonnés).
+- **Trous** : `trous.mjs` ; jours bouchés autour des portes, des allèges et au-dessus des bandeaux mesurés.
+- **Devantures en vraie photo** : `photographiee`, atlas unique à trois zones (`photos.js`), lots cousus entre deux morceaux.
+- **Marchés et kiosques** : `marches.js` ; 65 marchés (étals de fruits, fromages, pains, olives, fleurs, livres, vêtements) montés leur jour de 6 h 30 à 13 h 30, 32 kiosques.
+- **Pièces simples meublées** : `src/interieurs/meubles.js` dessine un vrai meuble à la place de chaque bloc (chaises, tables servies à carreaux, lits, canapés, armoires, comptoirs, cuisines, métier Jacquard, billard, pianos, machines…), cadres, tapis, suspensions ; couleurs divisées par la moyenne de la matière (bois et tomette ne sont plus rouges) ; lumière rangée calculée sur les vrais triangles (`bvh.mjs`).
+**En cours sur la ferme** : `lumieres-210100` (les 68 lumières ; ranger `shots/lum_ferme/*.pk` dans `public/assets/interieurs/lum/`), `interieurs-210552` (planque, Chez Mado, supérette, atelier de Fine, quincaillerie, et seize pièces de vitrine ; ranger avec `python3 tools/interieurs/recolte.py`, puis `python3 tools/boutiques/pieces.py`).
+**Pièges**
+- Deux fois aujourd'hui, un commentaire `//` ou `#` posé au milieu d'une longue ligne a avalé du code. Toujours en fin de ligne.
+- `ecrit` (paquets) : le type est `json.gz`, pas `json`, pour ce que l'ouvrier décompresse.
+
+### 23 décembre, 21 h 15 à 21 h 50
+- **Photos à l'endroit** : l'image des devantures était lue à l'envers (`caseUv(c, vec2(aUv.x, 1. - aUv.y))` dans le sommet de la robe). Trois vraies façades de la rue Victor-Hugo vues de face, de biais et de près : vitrages percés justes, pièces derrière la glace, bandeau en relief. Blancs adoucis et couleurs ramenées de 10 % (consigne de LUMIÈRE : 0,5 au plus).
+- **La planque, la vraie** : revenue de la ferme (1,5 Mo, 72 000 triangles : pierre dorée, mezzanine, métier à tisser, canapé, établi, vélo). Essai par `?reels=essai` (`reels_essai.json`) avant de la mettre dans `reels.json`.
+- **Ferme** : les autres scènes échouaient faute de table des matières ambientCG et d'un dossier : `tools/interieurs/kit/index_acg.json`, `ferme.mjs` accepte plusieurs scènes (`superette+bouchon`), `matieres.py` fabrique ici les matières que les paquets réclament. Envoi en cours : `interieurs-213347` (quatre lieux, seize pièces de vitrine).
+- **La Lanterne** (`cinema`) : le lieu demandé par HISTOIRE pour la mission 26 ; fauteuils, rideau, projecteur 35 mm, boîtes de films ; écran nommé.
+- **Garages** : pont élévateur à deux colonnes, pneus, servante, fûts, compresseur.
+- **Teintes des pièces** : parquet, brique, tomette et bois moins orangés.
+- **Vitres** : cassables aussi en qualité légère.
+**Si l'on s'arrête ici** : (1) `python3 -I /tmp/bq_prend.py` ou `gh run download` pour l'envoi `interieurs-213347`, puis `python3 tools/interieurs/recolte.py <dossier du lot>`, puis `python3 tools/boutiques/pieces.py` ; (2) `tools/verrou.sh node tools/interieurs/lumieres.mjs --manque` (lumière des pièces simples).

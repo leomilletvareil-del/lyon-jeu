@@ -1,0 +1,88 @@
+@ h28 « Façadisme » — Jeudi 3 décembre, 23 h. La carrière, sous l'Homme de la Roche. Zef et Fine ; Jo à l'oreille.
+
+== annonce [sms:jo] | Jeudi, dix-sept heures. Un numéro que Zef a enregistré sous le nom de « La police ».
+1 jo : Homme de la Roche, 23 h. La porte de tôle n'est pas fermée. Officiellement, je dors.
+
+== porte | La porte de tôle verte. Zef a mis la casquette de Léon, sans y penser.
+2 zef : La dernière fois, il nous avait fait des quenelles.
+3 fine : La dernière fois, nous étions invités.
+4 jo~Jo, à l'oreille : Je vous entends. Officiellement, je dors.
+5 zef : Vous ronflez ?
+6 jo~Jo, à l'oreille : Pas en service.
+
+== rue | La rue qui n'existe pas. Les réverbères s'allument un par un. Puis les fenêtres.
+7 zef (très bas) : Y a quelqu'un, aux fenêtres.
+8 fine : Il n'y a pas de pièces, derrière ces fenêtres.
+9 zef : Alors y sont debout sur quoi ?
+10 crepi~Une voix, là-haut (sourde) : C'est fermé.
+
+== cables | Les balles font sauter l'enduit. Dessous, c'est du contreplaqué.
+11 fine : Les câbles, Zef ! C'est les câbles qui tiennent les maisons !
+12 zef : Et si on en coupe un ?
+13 fine : Tout dépend d'où tu te trouves.
+
+== ravaleurs [fond] | Ils se battent comme ils travaillent : proprement.
+14 ravaleur : La corniche ! Attention à la corniche !
+15 ravaleur : Pas dans les volets ! Pas dans les volets !
+16 ravaleur : C'est du dix-huitième, ça, monsieur !
+17 ravaleur : Il y en a pour trois semaines d'enduit !
+
+== chute [variantes] | Une façade de onze mètres se couche en travers de la rue.
+18 zef : Pardon ! Pardon, madame !
+19 zef : Un hôtel particulier. Un.
+20 fine : Elle vient vers nous. Zef, elle vient VERS nous.
+21 zef : C'est plus une rue, c'est un jeu de cartes.
+
+== aime | Au bout, la plus petite façade. Une porte rouge, une sonnette, une enseigne peinte : « Théâtre de la Ficelle ». Devant, sur une chaise, Aimé, en noir de régie, un triangle sur les genoux.
+22 aime (il chuchote, un doigt levé) : Moins fort. On joue.
+23 fine : Aimé.
+24 aime : Ils devaient démolir. Il m'avait promis de la garder. Il a tenu parole. Il a gardé la sonnette.
+25 zef : Derrière, y a rien.
+26 aime : Derrière un décor, il n'y a jamais rien. C'est pour ça qu'il faut quelqu'un.
+27 zef (il ôte la casquette, il la lui montre) : Vous la reconnaissez ?
+28 aime (longtemps après) : …Il me montait mon courrier jusque dans les cintres.
+29 fine : Vous avez donné la liste.
+30 aime : J'ai donné le signal. Un coup de triangle. Un régisseur ne demande pas pourquoi.
+
+== aime_laisse | On le laisse devant sa façade.
+31 zef : Restez, si vous y tenez.
+32 aime : Il faut toujours que quelqu'un reste. Pour éteindre.
+
+== aime_emmene | Fine lui prend le triangle des genoux.
+33 fine : Levez-vous. Hippolyte vous attend.
+34 aime : Je ne suis plus d'aucun théâtre.
+35 fine : Vous êtes du nôtre. Vous êtes en retard, c'est tout.
+
+== aime_rend | Zef lui pose la casquette sur les genoux.
+36 zef : Tenez. Vous lui expliquerez.
+37 aime (il ne la touche pas) : …
+
+== crepi | Sur le faîte de la dernière maison, douze mètres plus haut, un homme en blanc. Il n'a jamais eu besoin de crier.
+38 crepi : Celle-là, c'est la mienne. Quatre couches.
+39 zef : Y a une fissure !
+40 crepi (malgré lui ; il se penche) : Où ça ?
+
+== rideau | Aimé s'est levé. Il a sorti son couteau de machiniste.
+41 aime (au cordage, tout bas) : Attention au rideau.
+
+== rideau_seul | Il n'y a plus personne pour couper le dernier câble.
+42 fine : À toi, Zef. Attention au rideau.
+
+== apres | La poussière retombe. Vingt-trois maisons par terre, et derrière, rien que du rocher.
+43 zef : Il est où ?
+44 fine (elle écoute) : Parti. Il marche. Il boite un peu.
+
+== registre | La table de Valfleury est encore dressée. Sous la cloche à fromage, un registre toilé.
+45 fine (elle lit) : « Chazeaux, 3 novembre. Tirages un à quatre. Original : E. D. »
+46 zef : C'est qui, E. D. ?
+47 jo~Jo, à l'oreille : « Entre-Deux ». C'est son spectacle. Le 8, sur les Terreaux. Quarante mille personnes.
+48 fine : Il va le projeter.
+49 zef : Sur un mur ? L'escalier ? Papa ?
+50 jo~Jo, à l'oreille : Le 8 au soir, quatre maisons s'entretuent devant toute la ville. Le 9 au matin, il achète les murs.
+
+== echec_ecrase [variantes] | La rue est tombée sur lui.
+51 basile : Cause du décès : un hôtel particulier.
+52 fine : Zef ? …Zef, tu es sous quel étage ?
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+53 basile : Façades présentes : vingt-trois. Debout : zéro. Le secrétaire rappelle qu'on frappe avant d'entrer.

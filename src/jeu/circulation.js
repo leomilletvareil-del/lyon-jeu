@@ -57,8 +57,8 @@ export class Circulation {
   peuple(J, cam) {
     const rMax = 225, poids = (d) => (d < 90 ? 1 : Math.max(0.16, 1 - (d - 90) / 130));   // la ville est plus dense près du joueur : c'est là qu'on la regarde
     if (!this.cand.length || Math.hypot(J.x - this.cx, J.z - this.cz) > 35) {
-      this.cx = J.x; this.cz = J.z; const vu = new Set(), out = []; let tot = 0; const M = this.R.hash.meta;
-      this.R.hash.autour(J.x, J.z, rMax, (id) => { const e = this.R.edges[Math.floor(M[id] / 4096)]; if (vu.has(e) || e.t > 7 || e.len < 14) return; vu.add(e); pointSur(e.pts, e.cum, e.len / 2, t4); const p = e.len * [1.2, 1.2, 1, 0.8, 0.6, 0.4, 0.2, 0.06][e.t] * poids(Math.hypot(t4[0] - J.x, t4[1] - J.z)); tot += p; out.push([tot, e]); });
+      this.cx = J.x; this.cz = J.z; const vu = new Set(), out = [], neuf = this.neuf(); let tot = 0; const M = this.R.hash.meta;
+      this.R.hash.autour(J.x, J.z, rMax, (id) => { const e = this.R.edges[Math.floor(M[id] / 4096)]; if (vu.has(e) || e.t > 7 || e.len < 14 || (!neuf && (e.t === 0 || e.tunnel)) || (e.tunnel && e.len > 500 && !this.R.sousTerre)) return; vu.add(e); pointSur(e.pts, e.cum, e.len / 2, t4); const p = e.len * [1.2, 1.2, 1, 0.8, 0.6, 0.4, 0.2, 0.06][e.t] * poids(Math.hypot(t4[0] - J.x, t4[1] - J.z)); tot += p; out.push([tot, e]); });
       this.cand = out; this.tot = tot;
     }
     if (!this.cand.length) return;
@@ -85,12 +85,14 @@ export class Circulation {
   sort(c) { const n = c.noeud; if (!n) return; let i = n.dedans.indexOf(c); if (i >= 0) n.dedans.splice(i, 1); i = n.approche.indexOf(c); if (i >= 0) n.approche.splice(i, 1); c.noeud = null; }
 
   /** choisit le tronçon suivant et la file */
+  /** l'ancien sol ne dessine ni les viaducs de l'autoroute ni les trémies : personne n'y roule tant que le nouveau n'est pas là */
+  neuf() { return this.W?.modules?.sol?.version === 2; }
   suite(c) {
     const f = c.F, n = this.R.nodes[f.dir > 0 ? f.e.b2 : f.e.a]; pointSur(f.pts, f.cum, f.len, t4); const h = Math.atan2(t4[2], t4[3]); let b = -9, pick = null; const hv = [0, 0, 0, 0];
     for (const o of n.out) {
       if (o.e === f.e && n.out.length > 1) continue; const g = this.R.file(o.e, o.dir, 0); pointSur(g.pts, g.cum, 0, hv); const vir = ecartAngle(Math.atan2(hv[2], hv[3]), h);
       if (c.modele === 'bus' && (o.e.width < 5 || Math.abs(vir) > 1.9)) continue; if (Math.abs(vir) > 2.7 && n.out.length > 1) continue;
-      let q = Math.cos(vir) + this.r() * 1.15 - (o.e.t === 7 ? 1 : o.e.t === 6 ? 0.9 : 0) + (o.e.t < f.e.t ? 0.35 : 0); if (c.modele === 'bus' && o.e.t > 4) q -= 2; if (o.e.len < 10 && this.R.nodes[o.o].out.length < 2) q -= 3;
+      let q = Math.cos(vir) + this.r() * 1.15 - (o.e.t === 7 ? 1 : o.e.t === 6 ? 0.9 : 0) + (o.e.t < f.e.t ? 0.35 : 0); if (c.modele === 'bus' && o.e.t > 4) q -= 2; if (o.e.t === 0 && !this.neuf()) q -= 4; if (o.e.len < 10 && this.R.nodes[o.o].out.length < 2) q -= 3;
       if (q > b) { b = q; pick = [o, vir]; }
     }
     if (!pick) { c.suiv = null; return; }
@@ -253,8 +255,8 @@ export class Circulation {
     pointSur(P.pts, P.cum, c.s, t4); const [s] = projette(Q.pts, Q.cum, t4[0], t4[1]); pointSur(Q.pts, Q.cum, s, u4); c.dec = (t4[0] - u4[0]) * -u4[3] + (t4[1] - u4[1]) * u4[2] + 1e-4; c.F = Q; c.s = s; this.suite(c);
   }
   montre(c, dt, d) {
-    const W = this.W, f0 = Math.sin(c.cap), f1 = Math.cos(c.cap), e = c.F?.lien ? c.F.vers.e : c.F?.e, pont = e && (e.b || (c.F?.lien && c.F.de.e.b));
-    const a = c.emp / 2, y = c.poseY ? c.y : undefined;
+    const W = this.W, f0 = Math.sin(c.cap), f1 = Math.cos(c.cap), e = c.F?.lien ? c.F.vers.e : c.F?.e, pont = e && !e.tunnel && (e.b || (c.F?.lien && c.F.de.e.b));
+    const a = c.emp / 2, y = c.poseY ? c.y : e?.tunnel ? W.souterrains?.sol(c.x, c.z) ?? undefined : undefined;
     if (d < 180 || !c.poseY || (this.tic + c.id) % 3 === 0) { const ax = c.x + f0 * a, az = c.z + f1 * a, bx = c.x - f0 * a, bz = c.z - f1 * a, ha = pont ? W.hAt(ax, az) : W.h(ax, az, y), hb = pont ? W.hAt(bx, bz) : W.h(bx, bz, y), yy = (ha + hb) / 2; c.y = c.poseY ? c.y + (yy - c.y) * Math.min(1, dt * 18) : yy; const p = Math.atan2(ha - hb, c.emp); c.tangS = c.poseY ? c.tangS + (p - c.tangS) * Math.min(1, dt * 10) : p; c.poseY = true; }
     c.tang = c.tangS + Math.max(-0.03, Math.min(0.02, c.a * 0.006)); c.tour += (c.v / 0.33) * dt;
     this.parc.pose(c.id, c);

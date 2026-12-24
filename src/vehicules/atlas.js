@@ -1,9 +1,10 @@
 // Petite image dessinée au lancement (aucun fichier) : 1024 × 2048.
-// Moitié haute, de haut en bas : compteur | écran — caractères de plaques (13 × 3) — girouettes (8 lignes) — mots POLICE et TAXI.
+// Moitié haute, de haut en bas : compteur | écran — caractères de plaques (13 × 3) — girouettes (8 lignes de 3) — mots POLICE et TAXI.
 // Moitié basse : 12 enseignes d'artisans inventés (1024 × 48), mots des services (MOTS), autocollants (5 vignettes).
 import * as THREE from 'three';
 export const LETTRES = 'ABCDEFGHJKLMNPQRSTVWXYZ0123456789-F'; // 23 lettres (sans I, O, U), 10 chiffres, tiret, F du bandeau
-export const LIGNES = ['C3  GARE SAINT-PAUL', 'C3  VAULX-EN-VELIN', 'C13  GRANGE BLANCHE', 'C13  MONTESSUY', 'C18  CROIX-ROUSSE', 'C14  LES SOURCES', 'S1  CORDELIERS', 'SANS VOYAGEURS'];
+/** girouettes : huit de bus, tirées au sort, puis les rames : tram (8 + 2 × ligne + sens), métro */
+export const LIGNES = ['C3  GARE SAINT-PAUL', 'C3  VAULX-EN-VELIN', 'C13  GRANGE BLANCHE', 'C13  MONTESSUY', 'C18  CROIX-ROUSSE', 'C14  LES SOURCES', 'S1  CORDELIERS', 'SANS VOYAGEURS', 'T1  IUT FEYSSINE', 'T1  DEBOURG', 'T2  HÔTEL DE RÉGION', 'T2  ST-PRIEST BEL AIR', 'T3  PART-DIEU VILLETTE', 'T3  MEYZIEU', 'T4  IUT FEYSSINE', 'T4  HÔP. FEYZIN', 'T5  PARC DU CHÊNE', 'T5  GRANGE BLANCHE', 'T6  LA DOUA', 'T6  DEBOURG', 'D  GARE DE VAISE', 'D  GARE DE VÉNISSIEUX', 'C  CUIRE', 'C  HÔTEL DE VILLE'];
 export const largeurGlyphes = new Float32Array(LETTRES.length);
 let tex = null;
 export function atlas() {
@@ -22,9 +23,9 @@ export function atlas() {
   g.fillStyle = 'rgba(6,12,18,.86)'; g.fillRect(512, 214, 512, 42); g.fillStyle = '#dfe9f2'; g.font = '600 20px Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Presqu\'île   ·   350 m', 536, 236); g.textAlign = 'right'; g.fillText('15:42', 1004, 236); g.restore();
   // --- caractères des plaques : 13 colonnes × 3 rangées, y de 256 à 512
   const cw = N / 13, ch = 256 / 3; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; [...LETTRES].forEach((l, i) => { const x = (i % 13 + .5) * cw, y = 256 + (Math.floor(i / 13) + 1) * ch - 9; g.save(); g.translate(x, y); g.font = '700 92px "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif'; const w = g.measureText(l).width; g.scale(Math.min(1, 60 / w), 1); g.fillText(l, 0, 0); g.restore(); });
-  // --- girouettes : 8 lignes de 1024 × 32, y de 512 à 768, en points
+  // --- girouettes : 8 lignes de trois, 341 × 32 chacune, y de 512 à 768, en points
   const p = document.createElement('canvas'); p.width = 256; p.height = 64; const q = p.getContext('2d', { willReadFrequently: true });
-  LIGNES.forEach((t, k) => { q.fillStyle = '#000'; q.fillRect(0, 0, 256, 64); q.fillStyle = '#fff'; q.textBaseline = 'middle'; q.textAlign = 'center'; q.font = '700 13px Arial, sans-serif'; const w = q.measureText(t).width; q.save(); q.translate(85, 6.6); q.scale(Math.min(1.25, 164 / w), 1); q.fillText(t, 0, 0); q.restore(); const d = q.getImageData(0, 0, 171, 13).data; for (let y = 0; y < 12; y++) for (let x = 0; x < 170; x++) { const v = d[(y * 171 + x) * 4]; g.fillStyle = v > 105 ? '#ffb02a' : '#140c02'; g.fillRect(x * 6 + 2.4, 512 + k * 32 + y * 2.6 + .5, 4.2, 2); } });
+  LIGNES.forEach((t, k) => { q.fillStyle = '#000'; q.fillRect(0, 0, 256, 64); q.fillStyle = '#fff'; q.textBaseline = 'middle'; q.textAlign = 'center'; q.font = '700 13px Arial, sans-serif'; const w = q.measureText(t).width; q.save(); q.translate(85, 6.6); q.scale(Math.min(1.25, 164 / w), 1); q.fillText(t, 0, 0); q.restore(); const d = q.getImageData(0, 0, 171, 13).data; for (let y = 0; y < 12; y++) for (let x = 0; x < 170; x++) { const v = d[(y * 171 + x) * 4]; g.fillStyle = v > 105 ? '#ffb02a' : '#140c02'; g.fillRect((k % 3) * 341.33 + x * 2 + .9, 512 + Math.floor(k / 3) * 32 + y * 2.6 + .5, 1.6, 2); } });
   // --- mots, y de 768 à 1024 : POLICE (0..512 × 128), TAXI (512..768 × 128), blanc
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 112px Arial, "Liberation Sans", sans-serif'; g.save(); g.translate(256, 836); g.scale(Math.min(1.2, 490 / g.measureText('POLICE').width), 1.02); g.fillText('POLICE', 0, 0); g.restore(); g.save(); g.translate(640, 836); g.scale(.86, 1); g.fillText('TAXI', 0, 0); g.restore(); g.fillRect(960, 960, 64, 64);
   bas(g);

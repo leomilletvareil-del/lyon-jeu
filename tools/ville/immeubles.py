@@ -70,6 +70,8 @@ class Bloc:
             for J in range(s.B * 4 - 1, s.B * 4 + 5):
                 for f in sorted(glob.glob(f'{SRC}bati/b_{I}_{J}_*.pkl')): s.bats += [b for b in pickle.load(open(f, 'rb')) if s.dans(b['c'][0], b['c'][2], MARGE + 60)]
         s.H = s.hauteurs(s.bats); neufs, partis = s.depuis_2018(); s.P = s.H               # H : toits de 2018, ceux que voyaient les photos ; P : toits d'aujourd'hui
+        C = np.array([(b['c'][0], b['c'][2]) for b in s.bats]).reshape(-1, 2)
+        for b in neufs: b['autour'] = int((np.hypot(C[:, 0] - b['c'][0], C[:, 1] - b['c'][2]) < 75).sum()) if len(C) else 0      # maquettes de Lyon autour : aucune = commune voisine, l'immeuble n'est pas neuf, il était seulement hors des maquettes
         if neufs or partis: s.bats = [b for b in s.bats if b['id'] not in partis] + neufs; s.P = s.hauteurs(s.bats)
         dit('bloc', (s.A, s.B), len(s.bats), 'immeubles dont', len(neufs), 'neufs,', len(partis), 'disparus')
     def hauteurs(s, B):
@@ -185,9 +187,11 @@ def assemble(A, B):
                 q = bd['geo'][i].intersection(emp).area
                 if q > ba: ba, best = q, bd['fid'][i]
         F = bd['ffo'].get(best) or {}; D = bd['dpe'].get(best) or {}; an = ent(F.get('annee_construction')) or ent(at.get('APPDATMIN')) or ent(at.get('COMIDATMIN')); niv = niveaux(at, F); y0 = min([f['v0'] for f in fac] or [b['c'][1]]); tz = [t['r'][:, 1].max() for t in toits]; neuf = at.get('NEUF') == '1'
-        if neuf: an = an if an and an > 2015 else 2021; niv = (ent(at.get('NIVEAUX')) or -1) + 1 or None
+        voisin = neuf and b.get('autour', 9) < 4
+        if voisin: an = an or 1932 + int(47 * ((b['c'][0] * 7.3 + b['c'][2] * 3.1) % 1.)); niv = (ent(at.get('NIVEAUX')) or -1) + 1 or None      # Villeurbanne, Bron, Caluire… : date inconnue, bâti du XXe siècle
+        elif neuf: an = an if an and an > 2015 else 2021; niv = (ent(at.get('NIVEAUX')) or -1) + 1 or None
         sortie.append(dict(id=b['id'], adr=at.get('ADRESSE') or ((bd['adr'].get(best) or {}).get('libelle_adr_principale_ban') or '').split(',')[0] or None, an=an, niv=niv, log=ent(F.get('nb_log')) or ent(at.get('NBAPP')), mur=F.get('mat_mur_txt'), toit=F.get('mat_toit_txt'), usage=F.get('usage_niveau_1_txt') if not neuf else USAGES.get(at.get('USAGE'), F.get('usage_niveau_1_txt') or 'Résidentiel'), volets=D.get('type_fermeture'),
-                           balcon=D.get('presence_balcon'), menuiserie=D.get('type_materiaux_menuiserie'), nom=at.get('ADMINISTRA') or at.get('CULTE') or at.get('ENSEIGNEME') or at.get('NOMOFFICIE') or None, c=(float(b['c'][0]), float(b['c'][2])), y0=float(y0), h=float(max(tz) - y0) if tz else 0., emprise=emp, style=style(an, b['c'][0], b['c'][2], y0, niv), facades=fac, toits=toits, bdnb=best, **(dict(neuf=1) if neuf else {})))
+                           balcon=D.get('presence_balcon'), menuiserie=D.get('type_materiaux_menuiserie'), nom=at.get('ADMINISTRA') or at.get('CULTE') or at.get('ENSEIGNEME') or at.get('NOMOFFICIE') or None, c=(float(b['c'][0]), float(b['c'][2])), y0=float(y0), h=float(max(tz) - y0) if tz else 0., emprise=emp, style=style(an, b['c'][0], b['c'][2], y0, niv), facades=fac, toits=toits, bdnb=best, **(dict(neuf=1) if neuf and not voisin else {})))
     dit('façades', dict(nf)); del Q.bats
     # ---------- commerces, entrées, numéros et seuils -> façade sur rue la plus proche
     rues = [(i, j) for i, b in enumerate(sortie) for j, f in enumerate(b['facades']) if f['cl'] == 'rue']; lig = [LineString([f['o'], (f['o'][0] + f['d'][0] * f['L'], f['o'][1] + f['d'][1] * f['L'])]) for f in (sortie[i]['facades'][j] for i, j in rues)]

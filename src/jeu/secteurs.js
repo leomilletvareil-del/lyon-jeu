@@ -48,7 +48,7 @@ export class Secteurs {
       W.monteMurs(b.p, o.y0 - 6, o.y0 + o.h, rang, q.ids); if (++n % 10 === 0) yield; if (q.fini) return;
     }
     yield; if (infos) { for (const m of infos.marches) for (let i = 1; i + 3 < m.length; i += 2) q.marches.push(W.marches.ajoute(m[i] / 10, m[i + 1] / 10, m[i + 2] / 10, m[i + 3] / 10, m[0] / 10)); yield; W.ajouteCommerces(infos.commerces, q); } yield;
-    q.la = true; W.oublieSol?.(); n = 0; for (const e of this.E.get(q.k) || RIEN) { if (e.rampes || !e.sect.every((k) => this.la(k))) continue; e.rampes = W.raccordeTroncon(e); if (++n % 6 === 0) yield; if (q.fini) return; } for (const f of this.quandMonte) f(q);
+    q.la = true; W.oublieSol?.(); n = 0; const neufs = []; for (const e of this.E.get(q.k) || RIEN) { if (e.rampes || !e.sect.every((k) => this.la(k))) continue; e.rampes = W.raccordeTroncon(e); neufs.push(e); if (++n % 6 === 0) yield; if (q.fini) return; } for (const e of neufs) { if (e.rampes) e.rampes.push(...W.lisseTroncon(e)); yield; if (q.fini) return; } for (const f of this.quandMonte) f(q);
   }
   oublie(k, q) {
     const W = this.W; q.fini = true; this.S.delete(k); this.flux.annule('jeu:' + k); if (q.la) for (const f of this.quandDemonte) f(q); for (const e of this.E.get(k) || RIEN) if (e.rampes) { W.oteRampes(e.rampes); e.rampes = null; W.noeudY.delete(e.a); W.noeudY.delete(e.b2); }

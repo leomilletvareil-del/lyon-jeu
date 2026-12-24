@@ -70,10 +70,15 @@ export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmi
     const a = R.ambiance; U.lyTemps.value.set(R.temps, a.nuit, a.mouille, a.pluie); { const k = int.k * int.k * (3 - 2 * int.k), l = int.lum * .9; U.lyDedans.value.set(int.coul.r * l, int.coul.g * l, int.coul.b * l, k * (1 - int.jour)); R.image.expo *= 1 + (int.expo - 1) * k; }
     R.pluie.maj(dt); cumul += dt; P.avance(dt); 
   };
+  // niveau léger : pas de relecture de l'image, donc l'oeil estime la clarté de la scène (ciel, soleil, lampes autour du regard, brouillard) et règle l'exposition comme aux autres niveaux
+  let tOeil = 0; const reg = new THREE.Vector3(), clair = (c) => .2126 * c.x + .7152 * c.y + .0722 * c.z; R.oeil = 1; const oeil = (dt) => {
+    if ((tOeil -= dt) > 0) return; tOeil = .15; const g = R.image, a = R.ambiance, p = camera.position; camera.getWorldDirection(reg); const e = .5 * (R.lampes.eclairement(p.x + reg.x * 4, p.y, p.z + reg.z * 4) + R.lampes.eclairement(p.x + reg.x * 14, p.y + 1, p.z + reg.z * 14));
+    const surface = .34 * (clair(U.lyCielC.value) * .45 + clair(U.lySoleilC.value) * Math.max(a.soleil.y, 0) * .5 * (a.nuit < .5 ? 1 : .3) + e * .75) / Math.PI + clair(U.lyRebond.value) * .25, Q = U.lyBrumeQ.value, br = 1 - Math.exp(-Q.x * 80 * Math.exp(-Q.y * Math.max(p.y + 6, 0))), vue = (surface + (clair(U.lyBrumeF.value) - surface) * br * .75) * (1 - int.k) + (.3 * int.lum + .02) * int.k;
+    const v = Math.min(g.monte ?? 1.6, Math.max(.62, ((g.cle ?? .24) / Math.max(vue * .82, 1e-4)) ** (R.expoAuto ?? .62))); R.oeil += (v - R.oeil) * (dt > .3 || !oeil.vu ? 1 : .22); oeil.vu = true; };
   R.rend = () => {
     const dt = Math.min(cumul, 6), t = performance.now(); cumul = 0; if (derniere && t - derniere > 2) R.cadence.regle((t - derniere) / 1000); derniere = t; renderer.info.reset(); camera.updateMatrixWorld(); const saut = pos.distanceToSquared(camera.position) > 400; pos.copy(camera.position); if (saut) { R.post.oublie?.(); R.ombres.toutRefaire(); }
-    { const n = Math.min(1, R.ambiance.nuit / .8), k = Math.max(n * n * (3 - 2 * n), int.k * .8); eclairs.maj(dt, camera.position, .045 + .955 * k); /* en plein jour, un tir ou une explosion n'ajoutent au mur d'en face qu'une à deux fois la lumière de l'ombre */ U.lyJourC.value = .14 + .86 * k; } P.remplit(); Dq.maj(dt, camera); R.filtres.maj(dt, camera);
-    R.voute.maj(dt, camera, saut); R.lampes.maj(camera, R.ambiance.nuit); R.lueurs.maj(); R.ombres.prepare(camera, R.ambiance.soleil, false, dt); R.ombres.actif = true;
+    { const n = Math.min(1, R.ambiance.nuit / .8), k = Math.max(n * n * (3 - 2 * n), int.k * .8); eclairs.maj(dt, camera.position, .045 + .30 * k); /* en plein jour, un tir ou une explosion n'ajoutent au mur d'en face qu'une à deux fois la lumière de l'ombre */ U.lyJourC.value = .14 + .86 * k; } P.remplit(); Dq.maj(dt, camera); R.filtres.maj(dt, camera);
+    if (legere) oeil(dt); R.voute.maj(dt, camera, saut); R.lampes.maj(camera, R.ambiance.nuit); R.lueurs.maj(); R.ombres.prepare(camera, R.ambiance.soleil, false, dt); R.ombres.actif = true;
     // rien n'a été dessiné depuis un moment (chargement, saut, essai sans image) : l'occlusion et les reflets lisent l'image d'avant, on en dessine donc une première pour rien
     if (!legere && (saut || dt > .3)) { R.post.oublie(); R.post.rend(0); R.ombres.liste = []; }
     R.post.rend(dt); R.ombres.actif = false; R.cadence.fin();

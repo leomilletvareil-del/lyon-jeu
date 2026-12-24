@@ -6,6 +6,7 @@ import interieurs as I
 from devants import D as DEVANTS
 SORTIE, PROF, W, H = I.SORTIE, 6.5, 1024, 656
 if __name__ == '__main__':
+    os.makedirs(SORTIE, exist_ok=True)
     I.ECR = '/home/claude/raw/eq_boutiques/polices/ardoise.ttf'; I.ECR = I.ECR if os.path.exists(I.ECR) else None
     for n in sys.argv[1].split(','):
         if '--force' not in sys.argv and os.path.exists(f'{SORTIE}{n}.png'): print('déjà là', n); continue

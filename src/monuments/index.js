@@ -42,7 +42,7 @@ export async function creer(ctx) {
   const ligne = (k, r, im) => { for (let i = 0; i < 3; i++) r[i].toArray(T, (k * 4 + i) * 4); v4.set(im[1] / 512, im[2] / 512, im[3] / 512, im[0]).toArray(T, (k * 4 + 3) * 4); table.needsUpdate = true; };
   const fondu = (k, f) => { T[(k * 4 + 1) * 4 + 3] = f; table.needsUpdate = true; };
   const matLoin = matiereLot(ctx, reserve, table), matMoyen = matiereLot(ctx, reserve, table);
-  const [loin] = await Promise.all([dec.fais({ t: 'modele', buf: pk.brut('g') }), ...Array.from({ length: nIm }, async (_, k) => { const r = await dec.fais({ t: 'image', buf: pk.brut('im_' + k), options: { bc, niveaux: 6 } }); reserve.libres.splice(reserve.libres.indexOf(k), 1); reserve.envoie(k, r.image.L); })]);
+  const [loin] = await Promise.all([pk.bin('g').then((buf) => dec.fais({ t: 'modele', buf })), ...Array.from({ length: nIm }, async (_, k) => { const r = await dec.fais({ t: 'image', buf: pk.brut('im_' + k), options: { bc, niveaux: 6 } }); reserve.libres.splice(reserve.libres.indexOf(k), 1); reserve.envoie(k, r.image.L); })]);
   let nv = 0, ni = 0; for (const q of loin.mailles) { nv += q.attributs.position.nombre; ni += q.indices.length; }
   const lot = new THREE.BatchedMesh(N, nv, ni, matLoin); lot.name = 'monuments_loin'; lot.castShadow = lot.receiveShadow = true; lot.sortObjects = false; lot.frustumCulled = false; lot.matrixAutoUpdate = false; groupe.add(lot);
   let images = 0; lot.onAfterRender = (r, sc, c, g, mat) => { if (mat === matLoin) images++; }; // vraies images du jeu : avant la première, ombres et ciel n'existent pas, rien ne peut être vérifié
@@ -50,6 +50,11 @@ export async function creer(ctx) {
     const o = { ...m, i, octets: m.pres, pres: null, maille: null, fines: null, uni: null, boite: new THREE.Box3(new THREE.Vector3(...m.min), new THREE.Vector3(...m.max)), loupe: Math.min(2.2, Math.max(1, (m.max[1] - m.min[1]) / 30)), etat: 'absent', moyen: 'absent', vu: 'l', avant: null, t: 1, d: 1e9 }; o.reglages = reglages(m, VITRAUX.has(m.cle) || m.vitraux); ligne(i, o.reglages, m.im);
     const q = parNom.get(m.cle); if (q) { const g = geometrie(q), k = lot.addInstance(lot.addGeometry(g)); lot.setMatrixAt(k, matrice(q)); g.dispose(); if (k !== i) console.warn('monuments : rang inattendu', m.cle, k, i); } return o;
   });
+  // derrière les murs de la rue à cette image (preuve faite par les façades) : rien à dessiner pour le joueur ; l'ombre reste, elle ne passe pas par ici
+  let joueur = null; const voile = (m, o) => {
+    const g = o.geometry, b = m.boite; o.onBeforeRender = (r, sc, cam) => { if (cam === joueur && ctx.cache?.(b.min.x, b.min.z, b.max.x, b.max.z, b.max.y)) g.setDrawRange(0, 0); };
+    o.onAfterRender = () => { if (g.drawRange.count === 0) g.setDrawRange(0, Infinity); };
+  };
   const parCle = Object.fromEntries(mons.map((m) => [m.cle, m])), secteurs = new Map(), volumes = new Volumes(), fontaines = creerFontaines(ctx, groupe);
 
   // ---------- niveau moyen et volumes : un paquet par secteur
@@ -59,10 +64,10 @@ export async function creer(ctx) {
     try {
       const p = await s.p; if (m.moyen !== 'charge') return; if (p.a(m.cle + '.c')) volumes.ajoute(m.cle, await p.bin(m.cle + '.c'));
       const k = reserve.prend(); if (k < 0) { m.moyen = 'volume'; return; } m.couche = k;
-      const [g, im] = await Promise.all([dec.fais({ t: 'modele', buf: p.brut(m.cle + '.g') }), dec.fais({ t: 'image', buf: p.brut(m.cle + '.im'), options: { bc, niveaux: 6 } })]); if (m.moyen !== 'charge') { reserve.rend(k); return; } if (abime(g.mailles[0].indices)) { reserve.rend(k); m.couche = undefined; throw new Error('modèle moyen abîmé, le lointain reste à l’écran'); }
+      const [g, im] = await Promise.all([p.bin(m.cle + '.g').then((buf) => dec.fais({ t: 'modele', buf })), dec.fais({ t: 'image', buf: p.brut(m.cle + '.im'), options: { bc, niveaux: 6 } })]); if (m.moyen !== 'charge') { reserve.rend(k); return; } if (abime(g.mailles[0].indices)) { reserve.rend(k); m.couche = undefined; throw new Error('modèle moyen abîmé, le lointain reste à l’écran'); }
       await flux.tache(function* () {
         reserve.envoie(k, im.image.L); yield; const q = g.mailles[0], a = q.attributs._info, l = N + m.i; for (let i = 0; i < a.nombre; i++) { a.t[i * a.pas] = l & 255; a.t[i * a.pas + 3] = l >> 8; }
-        const o = new THREE.Mesh(geometrie(q), matMoyen); o.name = m.cle + '_moyen'; matrice(q, o.matrix); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.visible = false; groupe.add(o); o.updateMatrixWorld(true); m.maille = o; ligne(l, m.reglages, [k, 0, 0, 512]); m.moyen = 'pret';
+        const o = new THREE.Mesh(geometrie(q), matMoyen); o.name = m.cle + '_moyen'; matrice(q, o.matrix); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.visible = false; groupe.add(o); o.updateMatrixWorld(true); voile(m, o); m.maille = o; ligne(l, m.reglages, [k, 0, 0, 512]); m.moyen = 'pret';
       }, { x: (m.min[0] + m.max[0]) / 2, z: (m.min[2] + m.max[2]) / 2, nom: 'monuments' });
     } catch (e) { if (m.moyen === 'charge') { m.moyen = 'erreur'; console.warn('[monuments]', m.cle, e.message); } } finally { if (--s.n <= 0) secteurs.delete(c); }
   }
@@ -92,7 +97,7 @@ export async function creer(ctx) {
       if (!r.image || !r.mailles.length || r.mailles.some((q) => abime(q.indices))) throw new Error('modèle abîmé'); const u = m.reglages.map((q) => q.clone());
       await flux.tache(function* () {
         atlas = textureSeule(r.image, bc, reg.aniso); renderer.initTexture?.(atlas); yield; mat = matierePres(ctx, atlas, u, m.cle); gr = new THREE.Group(); gr.name = m.cle; gr.matrixAutoUpdate = false; gr.visible = false; m.fines = null;
-        for (const q of r.mailles) { const o = new THREE.Mesh(geometrie(q), mat); o.name = m.cle + '_' + q.nom; matrice(q, o.matrix); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; if (q.nom === 'fin') m.fines = o; gr.add(o); yield; }
+        for (const q of r.mailles) { const o = new THREE.Mesh(geometrie(q), mat); o.name = m.cle + '_' + q.nom; matrice(q, o.matrix); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; if (q.nom === 'fin') m.fines = o; voile(m, o); gr.add(o); yield; }
         groupe.add(gr); gr.updateMatrixWorld(true);
       }, { x, z, nom: 'monuments', priorite: 1 });
       if (m.etat !== 'charge') return jette();
@@ -129,7 +134,7 @@ export async function creer(ctx) {
     monuments: parCle, groupe, volumes, pret: Promise.resolve(),
     /** charge tout de suite ce qui est proche d'un point (téléportation, photos) et saute les fondus */
     async force(p) { const a = choisit(p, true); if (!ctx.flux) { let fini = false; a.finally(() => { fini = true; }); while (!fini) { flux.maj(0); await new Promise((ok) => setTimeout(ok, 4)); } } await a; for (const m of mons) if (m.pres && !m.prouve) { m.direct = true; verifie(m); } choisit(p); avance(9); fontaines.maj(0, p); },
-    maj(dt, camera) { commun.uTemps.value = (commun.uTemps.value + dt) % 1000; horloge += dt; camera.getWorldPosition(v3); tour++; for (const m of mons) if (m.pres && !m.prouve && (m.essais < 4 || tour % 20 === 0) && verifie(m)) { choisit(v3); if (m.direct) { m.direct = false; avance(9); } } if (horloge > 0.25) { horloge = 0; if (!ctx.flux) flux.place(v3.x, v3.z); choisit(v3); } if (enFondu.size) avance(dt); if (!ctx.flux) flux.maj(3); fontaines.maj(dt, v3); },
+    maj(dt, camera) { commun.uTemps.value = (commun.uTemps.value + dt) % 1000; horloge += dt; joueur = camera; camera.getWorldPosition(v3); tour++; for (const m of mons) if (m.pres && !m.prouve && (m.essais < 4 || tour % 20 === 0) && verifie(m)) { choisit(v3); if (m.direct) { m.direct = false; avance(9); } } if (horloge > 0.25) { horloge = 0; if (!ctx.flux) flux.place(v3.x, v3.z); choisit(v3); } if (enFondu.size) avance(dt); if (!ctx.flux) flux.maj(3); fontaines.maj(dt, v3); },
     ambiance(e) { commun.uNuit.value = e.nuit ?? 0; fontaines.ambiance(e); },
     /** premier point touché : { t, x, y, z, nx, ny, nz, matiere, quoi: 'monument', cle } ou null */
     rayon: (o, d, portee) => volumes.rayon(o, d, portee),

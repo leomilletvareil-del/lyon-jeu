@@ -20,7 +20,7 @@ export async function creerVille(ctx) {
   const matiere = new THREE.MeshStandardMaterial({ name: 'mobilier', vertexColors: true, roughness: 1, metalness: 1, side: THREE.DoubleSide });
   matiere.onBeforeCompile = (s) => {
     s.uniforms.uNuit = uNuit; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aFin; varying vec3 vFin;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFin = aFin;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFin; uniform float uNuit;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vFin.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vFin.y;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vFin.z * mix(0.25, 7.0, uNuit);');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFin; uniform float uNuit;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vFin.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vFin.y;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vFin.z * mix(0.2, 3.6, uNuit);');
   };
   matiere.customProgramCacheKey = () => 'mobilier'; mat.prepare(matiere);
   // ---------- modèles ----------
@@ -103,7 +103,7 @@ export async function creerVille(ctx) {
     /** premier objet touché par une demi-droite : { t, x, y, z, nx, ny, nz, matiere, quoi } ou null */
     rayon(o, d, portee) { let best = null, tm = portee; const lh = Math.hypot(d.x, d.z) || 1e-6, vus = new Set(); for (let s = 0; s <= portee * lh; s += CASE / 2) { const X = o.x + (d.x / lh) * s, Z = o.z + (d.z / lh) * s, i0 = Math.floor(X / CASE), j0 = Math.floor(Z / CASE); for (let i = i0 - 1; i <= i0 + 1; i++) for (let j = j0 - 1; j <= j0 + 1; j++) { const a = cases.get(i * 65536 + j); if (!a) continue; for (const q of a) { if (vus.has(q)) continue; vus.add(q); const p = SOLIDE[q.nom]; if (!p || q.tombe) continue; const ax = o.x - q.x, az = o.z - q.z, r = p[0] + (p[3] ? p[3] * 0.6 : 0), A = d.x * d.x + d.z * d.z, B = ax * d.x + az * d.z, D = B * B - A * (ax * ax + az * az - r * r); if (D < 0 || A < 1e-9) continue; const t = (-B - Math.sqrt(D)) / A; if (t < 0 || t >= tm) continue; const y = o.y + d.y * t; if (y < q.y || y > q.y + p[2]) continue; tm = t; best = { t, x: o.x + d.x * t, y, z: o.z + d.z * t, nx: (ax + d.x * t) / r, ny: 0, nz: (az + d.z * t) / r, matiere: /pierre|fontaine/.test(q.nom) ? 'pierre' : /banc$|banc_droit/.test(q.nom) ? 'bois' : /abribus|sucette/.test(q.nom) ? 'verre' : 'metal', quoi: q }; } } if (best && s > tm * lh + CASE) break; } return best; },
     renverse(o, dx, dz, v = 5) { if (!o || o.i === undefined || o.tombe) return; o.tombe = 0.02; o.va = 1 + v * 0.35; o.dx = dx * v * 0.4; o.dz = dz * v * 0.4; o.gx = o.gz = 0; o.axe = new THREE.Vector3(dz, 0, -dx).normalize(); chute.push(o); if (o.feu !== undefined) lentilles(cx, cz); if (o.nom === 'borne_incendie') ctx.jeu?.bus?.emet?.('jet_eau', { x: o.x, y: o.y, z: o.z, duree: 60 }); },
-    ambiance(e) { uNuit.value = e.nuit; mAf.emissiveIntensity = 0.9 * e.nuit; },
+    ambiance(e) { uNuit.value = e.nuit; mAf.emissiveIntensity = 0.5 * e.nuit; },
     dispose() { for (const k of [...S.keys()]) oublie(k); scene.remove(G); lot.dispose(); lotP.dispose(); for (const l of lots.values()) l.dispose(); lent.dispose(); },
   };
   return api;

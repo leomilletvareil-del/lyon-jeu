@@ -4,15 +4,16 @@
 import os, sys, json, gzip, pickle, tarfile, io, re, time, subprocess, shutil, traceback
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 def prepare(nom, source, S):
-    from habille import lots_du_jeu, fiche, EQ
+    from facades import fiche, EQ; from ferme_kit import ses_lots
     t0 = time.time(); L = json.load(open(f'{EQ}ferme/envois/{source}.json'))['lots']; os.makedirs(EQ + 'ferme/kit', exist_ok=True); p = EQ + 'ferme/kit/pages.tar.gz'; z = tarfile.open(p + '.tmp', 'w:gz', compresslevel=5); met = lambda n, b: (lambda t: (setattr(t, 'size', len(b)), z.addfile(t, io.BytesIO(b))))(tarfile.TarInfo('eq_devantures/' + n)); out = []
     for l in L:
         s = [q for q in l['secteurs'] if not S or q in S]
-        for q in s: I, J = map(int, q.split(',')); im, TE, OU = lots_du_jeu(I, J); met(f'lots/s_{I}_{J}.json', json.dumps(dict(im=im, TE=TE, OU=OU), ensure_ascii=False).encode()); met(f'fac/s_{I}_{J}.pkl', pickle.dumps(fiche(I, J), protocol=4))
+        for q in s: I, J = map(int, q.split(',')); met(f'lots/s_{I}_{J}.json', ses_lots(I, J)); met(f'fac/s_{I}_{J}.pkl', pickle.dumps(fiche(I, J), protocol=4))
         if s: out.append(dict(n=l['n'], secteurs=s))
+    met('outils/cmp3.onnx', open('/home/claude/raw/eq_photo/modeles/cmp3.onnx', 'rb').read())
     met('outils/yolox_s.onnx', open(EQ + 'outils/yolox_s.onnx', 'rb').read()); z.close(); os.replace(p + '.tmp', p); json.dump(dict(nom=nom, source=source, lots=out), open(R + '/tools/ferme/commande_pages.json', 'w')); print(sum(len(l['secteurs']) for l in out), 'secteurs,', len(out), 'machines, kit', round(os.path.getsize(p) / 1e6, 1), 'Mo', round(time.time() - t0), 's')
 def lot(n):
-    RAW = os.environ.setdefault('LYON_RAW', '/tmp/raw/'); EQ = RAW + 'eq_devantures/'; os.environ.update(LYON_FERME='1', LYON_RESEAUX=EQ + 'outils/', OMP_NUM_THREADS='1'); os.environ.setdefault('LYON_COEURS', str(os.cpu_count() or 4)); os.makedirs(EQ + 'robes', exist_ok=True); os.makedirs(R + '/sortie', exist_ok=True); subprocess.run('cat "$K"/pages.tar.gz.* | tar xz -C "$C"', shell=True, check=True, env=dict(os.environ, K=R + '/kit', C=RAW)); import cv2; cv2.setNumThreads(1); from habille import habille; C = json.load(open(R + '/tools/ferme/commande_pages.json')); L = next(l for l in C['lots'] if l['n'] == n)
+    RAW = os.environ.setdefault('LYON_RAW', '/tmp/raw/'); EQ = RAW + 'eq_devantures/'; os.environ.update(LYON_FERME='1', LYON_RESEAUX=EQ + 'outils/', LYON_CMP=EQ + 'outils/cmp3.onnx', OMP_NUM_THREADS='1'); os.environ.setdefault('LYON_COEURS', str(os.cpu_count() or 4)); os.makedirs(EQ + 'robes', exist_ok=True); os.makedirs(R + '/sortie', exist_ok=True); subprocess.run('cat "$K"/pages.tar.gz.* | tar xz -C "$C"', shell=True, check=True, env=dict(os.environ, K=R + '/kit', C=RAW)); import cv2; cv2.setNumThreads(1); from habille import habille; C = json.load(open(R + '/tools/ferme/commande_pages.json')); L = next(l for l in C['lots'] if l['n'] == n)
     for f in os.listdir(R + '/bandes'):
         if re.fullmatch(r'r_-?\d+_-?\d+\.pkl', f): shutil.move(R + '/bandes/' + f, EQ + 'robes/' + f)
     for q in L['secteurs']:

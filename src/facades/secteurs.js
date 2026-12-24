@@ -1,6 +1,8 @@
 // Vie des secteurs de 512 m : téléchargés, fabriqués, montrés en fondu quand on approche, rendus en entier quand on s'éloigne.
 import { origineSecteur, COTE_SECTEUR as COTE } from '../core/const.js';
 import { Plages, NBAT, estAnnule } from './atelier.js';
+import { grappe, champ, dansChamp, trace } from './voile.js';
+const VU = new Uint8Array(4096);
 const FONDU = 1.1, MARGE = 260;                                    // secondes ; hystérésis en mètres
 export class Secteurs {
   constructor(X) {
@@ -10,8 +12,8 @@ export class Secteurs {
   loin(s, x = this.X.cam.x, z = this.X.cam.z) { return Math.hypot(Math.max(s.x - x, 0, x - s.x - COTE), Math.max(s.z - z, 0, z - s.z - COTE)); }
   /** secteurs voulus autour du point : [I, J, distance, couche], du plus proche au plus éloigné. Sans photo (v), l'horizon montre la même chose : on les charge de moins loin. */
   voulus(R) {
-    const { cam, index, ctx, Q } = this.X, loinV = Q.loin * .62, L = [], n = Math.ceil(R / COTE) + 1, I0 = Math.floor((cam.x + 1280) / COTE), J0 = Math.floor((cam.z + 2176) / COTE);
-    for (let I = I0 - n; I <= I0 + n; I++) for (let J = J0 - n; J <= J0 + n; J++) { const [x, z] = origineSecteur(I, J), d = this.loin({ x, z }); if (d > R || (ctx.secteurs && !ctx.secteurs.includes(I + '_' + J))) continue; const c = index.a('facades/s', I, J) ? 's' : index.a('facades/v', I, J) && d < loinV ? 'v' : null; if (c) L.push([I, J, d, c]); } return L.sort((a, b) => a[2] - b[2]);
+    const { cam, index, ctx, Q } = this.X, loinV = Q.loin * .62, L = [], n = Math.ceil(R / COTE) + 1, I0 = Math.floor((cam.x + 1280) / COTE), J0 = Math.floor((cam.z + 2176) / COTE), v = Math.hypot(this.X.allure.x, this.X.allure.z), ax = cam.x + (v > 8 ? this.X.allure.x * 5 : 0), az = cam.z + (v > 8 ? this.X.allure.z * 5 : 0);
+    for (let I = I0 - n; I <= I0 + n; I++) for (let J = J0 - n; J <= J0 + n; J++) { const [x, z] = origineSecteur(I, J), d = this.loin({ x, z }); if (d > R || (ctx.secteurs && !ctx.secteurs.includes(I + '_' + J))) continue; const c = index.a('facades/s', I, J) ? 's' : index.a('facades/v', I, J) && d < loinV ? 'v' : null; if (c) L.push([I, J, d, c, v > 8 ? Math.min(d + 60, this.loin({ x, z }, ax, az)) : d]); } return L.sort((a, b) => a[4] - b[4]);     // en roulant, d'abord ce que l'on aura sous les yeux dans cinq secondes
   }
   maj(dt) {
     const { X } = this; this.t += dt;
@@ -36,17 +38,22 @@ export class Secteurs {
       s.ouvert = true; mort();
       s.n = q.n; s.idx0 = this.plages.prend(q.n); if (s.idx0 < 0 || this.libres.length < q.nlo) { if (s.idx0 < 0) s.n = 0; throw new Error('réserve pleine'); } this.nImm += q.n; for (let k = 0; k < q.nlo; k++) s.lo.push(this.libres.pop());
       for (let i = s.idx0; i < s.idx0 + s.n; i++) X.ecrit(i, 0, 0, 0);
-      const images = s.lo.map(async (c, k) => { const r = await X.atelier.fais(s.k, 'pageLoin', { cle, k, page: X.Q.page }, o); await X.pose(() => { if (s.etat === 'arrive') X.atlas.envoie(c, r.L); }, ici.x, ici.z, 'image'); });
-      const formes = q.morceaux.map(async (m) => { const r = await X.atelier.fais(s.k, 'morceau', { cle, m, idx0: s.idx0, lo: s.lo, sans: X.sans }, o); await X.pose(() => { if (s.etat === 'arrive') this.montre(s, r); }, ici.x, ici.z, 'lointain'); });
+      const images = s.lo.map(async (c, k) => { const r = await X.atelier.fais(s.k, 'pageLoin', { cle, k, page: X.Q.page }, o); await X.porte(); await X.pose(() => { if (s.etat === 'arrive') X.atlas.envoie(c, r.L); }, ici.x, ici.z, 'image'); });
+      const formes = q.morceaux.map(async (m) => { const r = await X.atelier.fais(s.k, 'morceau', { cle, m, idx0: s.idx0, lo: s.lo, sans: X.sans }, o); await X.porte(); await X.pose(() => { if (s.etat === 'arrive') this.montre(s, r); }, ici.x, ici.z, 'lointain'); });
       const F = await Promise.allSettled([...images, ...formes]); const e = F.find((f) => f.status === 'rejected'); if (e) throw e.reason; mort(); s.etat = 'la'; X.st.secteurs++;
     } catch (e) { if (!estAnnule(e)) { console.error('façades', cle, e.message); this.rate.set(cle, X.horloge + 20); } s.etat = 'part'; } finally { s.travaux--; }
   }
   montre(s, r) {
     const { X } = this; for (const b of r.bats) { b.s = s; b.f = [0, 0]; b.v = [null, null, null]; b.att = 0; b.but = 0; s.bats.push(b); X.ecritFiche(b.idx, b.te, b.prof, b.tv); }
     s.solides.push(X.col.ajoute(r.solides, r.bats)); X.st.fenetres += r.stats.fen; X.st.immeubles += r.bats.length; if (!r.geo) return;
-    const m = X.maille(r.geo, X.M.mur, 'loin_' + s.cle), g = m.geometry, gros = r.geo.gros, tout = r.geo.I.length; m.castShadow = m.receiveShadow = true; m.customDepthMaterial = X.M.ombre; X.st.triLoin += r.stats.tri;
-    // les fenêtres dessinées ne servent ni aux ombres ni au-delà de `fen` mètres le jour (la photo les montre déjà)
-    const c = m.position, ray = g.boundingSphere.radius * m.scale.x; m.onBeforeRender = () => g.setDrawRange(0, X.nuit > .15 || s.couche === 'v' || Math.hypot(c.x - X.cam.x, c.z - X.cam.z) < X.Q.fen + ray ? tout : gros); m.onBeforeShadow = () => g.setDrawRange(0, gros); m.onAfterShadow = m.onAfterRender = () => g.setDrawRange(0, Infinity);
+    const A = r.amas, na = A.length / 11, m = grappe(X.maille(r.geo, X.M.mur, 'loin_' + s.cle), na * 3 + 2, r.geo.I.BYTES_PER_ELEMENT), gros = r.geo.gros; m.frustumCulled = m.castShadow = m.receiveShadow = true; m.customDepthMaterial = X.M.ombre; X.st.triLoin += r.stats.tri;
+    // un appel par morceau, mais chaque paquet de 64 m est trié à part : hors champ, ou caché derrière les murs de la rue, il n'est pas dessiné. Les fenêtres dessinées ne servent ni aux ombres ni au-delà de `fen` mètres le jour (la photo les montre déjà).
+    m.onBeforeRender = (rd, sc, cam) => {
+      m._multiDrawCount = 0; champ(cam); const V = X.voile, oeil = V.pour(cam), pres = X.nuit > .15 || s.couche === 'v' ? 1e9 : X.Q.fen, det = X.Q.det * (X.perche ? 3 : 1);
+      for (let i = 0, a = 0; i < na; i++, a += 11) { const v = VU[i] = dansChamp(A[a], A[a + 1], A[a + 2], A[a + 3], A[a + 4], A[a + 5]) && !(oeil && V.cache(A[a], A[a + 2], A[a + 3], A[a + 5], A[a + 4])) ? 1 : 0; if (v) trace(m, A[a + 6], A[a + 7] - A[a + 6]); }
+      for (let i = 0, a = 0; i < na; i++, a += 11) if (VU[i]) { const d = Math.hypot((A[a] + A[a + 3]) / 2 - X.cam.x, (A[a + 2] + A[a + 5]) / 2 - X.cam.z) - 40; if (d < pres && A[a + 9] > A[a + 8]) trace(m, gros + A[a + 8], A[a + 9] - A[a + 8]); if (d < det && A[a + 10] > A[a + 9]) trace(m, gros + A[a + 9], A[a + 10] - A[a + 9]); }
+    };
+    m.onBeforeShadow = (rd, o, cam, sc) => { m._multiDrawCount = 0; champ(sc); for (let a = 0; a < A.length; a += 11) if (dansChamp(A[a], A[a + 1], A[a + 2], A[a + 3], A[a + 4], A[a + 5])) trace(m, A[a + 6], A[a + 7] - A[a + 6]); };   // l'ombre se contente du volume
     X.gr.add(m); s.mailles.push(m);
   }
   renvoie(s) { const { X } = this; const a = s.etat; s.etat = 'part'; if (a === 'la') X.st.secteurs--; else { X.flux.annule(s.url); X.atelier.annule(s.cle); } }

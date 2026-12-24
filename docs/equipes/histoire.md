@@ -49,3 +49,17 @@ Règle des trois notes (mi, sol dièse, si) : on n'en entend que deux avant la m
 - `tools/histoire/joue.mjs` : vrai moteur sous Node, pilote automatique. `--choix=b,ben,basile`, `--echec=<point>`, `--bavard`.
 - `node tools/photo.mjs lab/histoire.js h00-21,h12-126` : une réplique précise à l'image, décor simple. `jeu.systemes.get('histoire').essai('h00', 21)` fait la même chose dans n'importe quelle page.
 - `tools/histoire/place.mjs "nom:x,z"`, `tools/histoire/repertoire.py cherche "mot"` : carte.
+
+
+## Depuis le 23 décembre, 21 h : ce qui s'ajoute à la couche d'écriture (`recit.js`)
+- `h.tient(ref, f(dt, tenu), { ligne, texte, lache, r, geste, doux })` : touche tenue (au doigt : un appui pour tenir, un pour lâcher) ; fini quand `f` rend vrai.
+- `h.echappe(voitures, { ligne, but, bloque, loin, cache, mou })` : semer une voiture qui colle ; elle se lasse, on n'y reste jamais coincé. `h.trace()` retient la route du joueur, `h.suiveur(d, { trace, modele, qui })` y fait naître une voiture avec ses deux hommes.
+- `h.repere(ref, X0, Y0, c0)` : `P(X, Y, cap°, Z)` dans le plan d'une pièce ; `h.vue(de, vers, fov, a)` : caméra en points du monde ; `h.vers(a, p)` : tourner quelqu'un ; `h.masque` / `h.demasque` : ce qui bouche l'objectif.
+- Scènes : `fixe: true` (personne ne bouge), `a.fixe`, `a.libre`, `si: (réplique, rang) => …`.
+- `accessoires.js` : `objet(h, nom, p, { n, rayon, dy, echelle })`, `coque(h, modele, p)` (véhicule posé comme un objet), `eparpille` (des oignons), `crue` (l'eau qui monte), `toile(h, nom, p, { L, H, lumineuse })` (panneaux et projections peints).
+- `epreuves.js` : `accorde`, `tisse`, `placeATable`, `compare` (quatre photographies), `digicode` (touches chantantes), `nasse` (la ville est un plateau ; gagnable à tous les coups, prouvé).
+- `orchestre.js` (musique qui se tait), `joute.js`, `notes.js` (`talon` : des pas dans le brouillard).
+- `jeu.personnages.ferme(cle, raison)` / `rouvre(cle)` : quelqu'un qu'on ne peut plus jouer un temps (Zef en cellule entre h24 et h25). **Jo** (h26) : compétence `regard`.
+- Événements émis : `fete { nom: 'lumieres', actif }` (8 décembre : VIE et LUMIÈRE peuvent allumer les fenêtres), `eclairage { actif, raison }`, `decision { cle, valeur }`, `histoire_finie { fin, marcel }`.
+- Choix gardés dans `save.recit` : morts_quai (noms), aime, clans, h32_app, film, fin (`acte` | `argent` | `image`), marcel (`tenue` | `lachee`), fini.
+- Images plan par plan : `node tools/histoire/plans.mjs --joue h26 --q moyenne` (ferme : `{"outil":"tools/histoire/plans.mjs","args":["--joue","h26"],"garde":"shots/smoke"}`).

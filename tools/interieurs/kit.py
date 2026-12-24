@@ -1,8 +1,11 @@
-"""Ce qu'une scène d'intérieur doit emporter sur une machine de la ferme, d'après la liste relevée par espion.py : petits fichiers copiés (modèles réduits, polices), gros fichiers notés avec leur adresse.
+"""Ce qu'une scène d'intérieur doit emporter sur une machine de la ferme, d'après ce que les scènes ont déjà pris ici : petits fichiers copiés (modèles réduits, polices), gros fichiers notés avec leur adresse.
    python3 tools/interieurs/kit.py      -> tools/interieurs/kit/sources.json et kit/f/ (moins de 3 Mo)"""
 import json, os, re, shutil, sys
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(os.path.dirname(ICI)); RAW = '/home/claude/raw/'; sys.path.insert(0, RAC + '/tools/boutiques'); import modeles
-S = {f[:-5]: json.load(open(f'{ICI}/kit/{f}')) for f in os.listdir(ICI + '/kit') if f.endswith('.json') and f != 'sources.json'}; tous = sorted({f for l in S.values() for f in l}); idx = json.load(open(RAW + 'eq_lumiere/index_tar.json')); C = {modeles.chemin(k): v for k, v in modeles.catalogue().items()}
+S = {}; E = RAW + 'eq_boutiques/'; tous = sorted([E + d + '/' + f for d, x in (('tex', '.jpg'), ('glb', '.glb'), ('objets', '.npz'), ('polices', '.ttf')) for f in os.listdir(E + d) if f.endswith(x)] + [E + 'armes.json']); idx = json.load(open(RAW + 'eq_lumiere/index_tar.json')); C = {modeles.chemin(k): v for k, v in modeles.catalogue().items()}; n = {}
+for q in modeles.lignes('usdcraft-glb.jsonl'): n[q['kind']] = n.get(q['kind'], 0) + 1; C.setdefault(modeles.chemin(f"{q['kind']}/{n[q['kind']]}"), ('u', q))
+for r, f in (('s', 'simready-glb.jsonl'), ('o', 'objaverse-clean-glb.jsonl')):
+    for q in modeles.lignes(f): C.setdefault(modeles.chemin(f"{r}:{q.get('asset') if r == 's' else q['id']}"), (r, q))
 d = dict(tex={}, glb={}, perdus=[]); shutil.rmtree(ICI + '/kit/f', ignore_errors=True)
 for f in tous:
     r = f[len(RAW):]; m = re.match(r'eq_boutiques/tex/([A-Za-z]+\d+[A-Z]*)_(\w+)\.jpg$', r); e = m and idx.get(f'{m[1]}_1K-JPG_{m[1]}_1K-JPG_{m[2]}.jpg')

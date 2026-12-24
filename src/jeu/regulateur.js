@@ -6,7 +6,7 @@ export class Regulateur {
   /** duree : temps réel depuis l'image précédente (s) */
   maj(duree) {
     if (!this.actif || !(duree > 0) || duree > 0.5) return; this.attente -= duree; if ((this.t += duree) < 1) return; const n = this.t; this.t = 0; if (this.attente > 0) return;
-    const C = this.jeu.R.cadence, d = C?.duree || 0; if (!d) return; const seuil = C.cible < 0.012 ? 1 / 80 : 1 / 50, saturee = C.limite !== 'carte graphique' || this.jeu.R.echelle <= (this.jeu.R.echelleMin ?? 0.5) + 0.03 || C.palier > 0;
+    const C = this.jeu.R.cadence, d = C?.duree || 0; if (!d) return; const seuil = C.cible * (C.cible < 0.012 ? 1.5 : 1.2), /* 50 images par seconde quand on en vise 60, 25 quand on en vise 30 */ saturee = C.limite !== 'carte graphique' || this.jeu.R.echelle <= (this.jeu.R.echelleMin ?? 0.5) + 0.03 || C.palier > 0;
     if (d > seuil && saturee) { this.libre = 0; if ((this.lent += n) >= 4) this.regle(this.cran + 1); } else if (d < C.cible * 1.06 && !C.limite) { this.lent = 0; if ((this.libre += n) > 25 * (1 + this.retours)) { this.regle(this.cran - 1); } } else { this.lent = Math.max(0, this.lent - n / 2); this.libre = 0; }
   }
   regle(k) {

@@ -3,6 +3,7 @@ on ne télécharge donc que l'image voulue (requête partielle), gardée dans /h
    python3 tools/boutiques/acg_loin.py Wood066 Tiles133A        python3 tools/boutiques/acg_loin.py --cherche WoodFloor"""
 import json, os, re, subprocess, sys, time, numpy as np, cv2
 IDX, TEX = '/home/claude/raw/eq_lumiere/index_tar.json', '/home/claude/raw/eq_boutiques/tex/'; URL = 'https://huggingface.co/datasets/nyuuzyou/ambientcg/resolve/main/dataset_0%d.tar'
+if not os.path.exists(IDX): IDX = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'interieurs', 'kit', 'index_acg.json')
 _i = None
 def index():
     global _i

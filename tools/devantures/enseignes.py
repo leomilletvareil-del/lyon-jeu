@@ -13,8 +13,15 @@ def segmente(net, ppm, s=28):
     os.environ.setdefault('LYON_CMP', '/home/claude/raw/eq_photo/modeles/cmp3.onnx'); n = lecteur.reseau(os.environ['LYON_CMP']); h, w = net.shape[:2]; H, W = max(64, int(round(h / ppm * s / 32)) * 32), max(64, int(round(w / ppm * s / 32)) * 32); x = cv2.resize(net, (W, H), interpolation=cv2.INTER_AREA); x = ((cv2.cvtColor(x, cv2.COLOR_BGR2RGB).astype(np.float32) / 255 - [.485, .456, .406]) / [.229, .224, .225]).transpose(2, 0, 1)[None].astype(np.float32); A = np.zeros((13, H // 4, W // 4), np.float32); B = np.zeros((1, H // 4, W // 4), np.float32); T = 640
     for x0 in ([0] if W <= T else list(range(0, W - T, 448)) + [W - T]): r = n.run(None, {'x': x[..., x0:x0 + T]})[0][0]; r = np.exp(r - r.max(0)); r /= r.sum(0); p = np.minimum(np.minimum(np.arange(r.shape[2]) + 1, np.arange(r.shape[2])[::-1] + 1), 24)[None, None].astype(np.float32); A[:, :, x0 // 4:x0 // 4 + r.shape[2]] += r * p; B[:, :, x0 // 4:x0 // 4 + r.shape[2]] += p
     return A / B                                                 # (13, H/4, W/4) : 2 mur, 3 fenêtre, 4 porte, 7 balcon, 10 corniche, 11 pilastre, 12 vitrine
+def profil_ouv(P, f, y1, ppm, h, l):
+    """part de vitrine, de porte, de mur par colonne de 5 cm, entre 50 cm et 2,60 m du sol"""
+    kx, ky = P.shape[2] / l, P.shape[1] / h; s = max(f['s']); n = int(f['L'] / .05); us = (np.arange(n) + .5) * .05; cx = np.clip(((us + .4) * ppm * kx).astype(int), 0, P.shape[2] - 1); lig = lambda y: int(np.clip((y1 - y) * ppm * ky, 0, P.shape[1])); a, b = lig(s + 2.6), lig(s + .5); return {k: P[c, a:b].sum(0).mean(0)[cx] if isinstance(c, list) else P[c, a:b].mean(0)[cx] for k, c in dict(vitrine=[12, 3], porte=4, mur=[2, 11], reste=[0, 1, 7, 8, 9, 10]).items()}
+def resegmente(r, f):
+    """seconde lecture, à deux échelles : les portes d'allée en bois se reconnaissent mieux de près, les vitrines de loin"""
+    net, ppm = r['net'], r['ppm']; h, l = net.shape[:2]; A, B = segmente(net, ppm, 21), segmente(net, ppm, 34); A = np.stack([cv2.resize(q, B.shape[:0:-1], interpolation=cv2.INTER_LINEAR) for q in A]); P = .5 * (A + B); lab = cv2.cvtColor(cv2.resize(net, B.shape[:0:-1], interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2LAB).astype(np.float32); a, b = lab[..., 1] - 128, lab[..., 2] - 128
+    bois = np.clip((a - 3) / 6, 0, 1) * np.clip((b - 7) / 8, 0, 1) * (b > .75 * a) * np.clip((lab[..., 0] - 28) / 20, 0, 1) * np.clip((165 - lab[..., 0]) / 25, 0, 1); bois = cv2.boxFilter(bois.astype(np.float32), -1, (5, 9)); x = np.clip(bois * 1.2 - .25, 0, 1) * np.clip(P[12] + P[4] + P[3] + P[9], 0, 1); P[4] = np.maximum(P[4], x); P[12] = np.minimum(P[12], 1 - P[4]); P[3] = np.minimum(P[3], 1 - P[4]); r['seg'] = P.argmax(0).astype(np.uint8); r['ouv'] = profil_ouv(P, f, r['y1'], ppm, h, l); return r
 def lire(r, f):
-    net, ppm, y0, y1 = r['net'], r['ppm'], r['y0'], r['y1']; h, l = net.shape[:2]; P = segmente(net, ppm); r['seg'] = P; kx, ky = P.shape[2] / l, P.shape[1] / h; s = max(f['s']); n = int(f['L'] / .05); us = (np.arange(n) + .5) * .05; cx = np.clip(((us + .4) * ppm * kx).astype(int), 0, P.shape[2] - 1); lig = lambda y: int(np.clip((y1 - y) * ppm * ky, 0, P.shape[1])); a, b = lig(s + 2.6), lig(s + .5); r['ouv'] = {k: P[c, a:b].sum(0).mean(0)[cx] if isinstance(c, list) else P[c, a:b].mean(0)[cx] for k, c in dict(vitrine=[12, 3], porte=4, mur=[2, 11], reste=[0, 1, 7, 8, 9, 10]).items()}
+    net, ppm, y0, y1 = r['net'], r['ppm'], r['y0'], r['y1']; h, l = net.shape[:2]; P = segmente(net, ppm); r['seg'] = P; s = max(f['s']); r['ouv'] = profil_ouv(P, f, y1, ppm, h, l)
     ya, yb = s + 1.7, min(y1, s + 5.6); z = net[int((y1 - yb) * ppm):int((y1 - ya) * ppm)]; T = []; pas, larg = int(9 * ppm), int(11 * ppm)
     for x in range(0, max(1, l - int(2 * ppm)), pas):
         q = z[:, x:x + larg]
@@ -34,6 +41,16 @@ def ressemble(a, b):
         p = D.copy(); D[0] = i
         for j in range(1, m + 1): D[j] = min(p[j] + 1, D[j - 1] + 1, p[j - 1] + (a[i - 1] != b[j - 1]))
     return 1 - D[m] / max(n, m)
+def dedans(t, n):
+    """t (lettres collées) retrouvé dans un morceau de n, à quelques lettres près -> 0 à 1"""
+    if len(t) < 4 or not n: return 0.
+    p = np.zeros(len(n) + 1)
+    for i in range(1, len(t) + 1):
+        q = np.empty(len(n) + 1); q[0] = i
+        for j in range(1, len(n) + 1): q[j] = min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (t[i - 1] != n[j - 1]))
+        p = q
+    return float(1 - p.min() / len(t))
+METIERS = dict(pharmacy='pharmacie parapharmacie herboristerie', bakery='boulangerie patisserie boulanger', pastry='patisserie boulangerie', post_office='laposte', newsagent='tabac presse loto', tobacco='tabac presse', hairdresser='coiffure coiffeur barbier barber', optician='optique opticien lunettes', laundry='laverie lavomatique pressing', dry_cleaning='pressing nettoyage', butcher='boucherie charcuterie boucher', florist='fleurs fleuriste', hotel='hotel', convenience='alimentation epicerie', supermarket='supermarche', jewelry='bijouterie joaillerie horlogerie bijoux', shoe_repair='cordonnerie', locksmith='serrurerie', tattoo='tattoo tatouage', beauty='esthetique ongles institut beaute', travel_agency='voyages', driving_school='autoecole', books='librairie', wine='caviste vins cave', alcohol='caviste vins cave', cheese='fromagerie cremerie', gold_buyer='achator orargent', chocolate='chocolats chocolatier', theatre='theatre', cinema='cinema', casino='casino', veterinary='veterinaire', funeral_directors='pompesfunebres', seafood='poissonnerie', greengrocer='primeur primeurs fruits')
 def mots(t): return [w for w in re.split(r'[^a-z0-9]+', nu(t)) if w]
 def accord(nom, T):
     """combien du nom est écrit dans ces textes (0 à 1), et lesquels"""
@@ -47,7 +64,16 @@ def accord(nom, T):
     for k, t in enumerate(T):
         c = ''.join(mots(t[4])); q = ressemble(tout, c) if len(c) >= 3 else 0
         if q > max(v, .56): v, qui = q, [k]
+    if v < .74 and len(tout) >= 5:                                # bout de nom lu (lettres cachées, pliées dans un store, mal lues)
+        for k, t in enumerate(T):
+            c = ''.join(mots(t[4]))
+            if len(c) < 5 or c in VIDES: continue
+            q = dedans(c, tout) * min(1., len(c) / max(5., .42 * len(tout))) if len(c) <= len(tout) else dedans(tout, c)
+            if q >= .8 and .94 * q > v: v, qui = .94 * q, [k]
     return v, sorted(set(qui))
+def metier_lu(cat, T):
+    """le métier seul est écrit en grand (« PHARMACIE », « TABAC ») -> rangs des textes"""
+    M = METIERS.get((cat or '').split(';')[0], '').split(); return [k for k, t in enumerate(T) if M and t[3] - t[2] > .13 and any(len(c) >= .7 * len(m) and dedans(m, c) >= .8 for c in [''.join(mots(t[4]))] for m in M)]
 # ---------- placer les lots
 def profils(r, f):
     """par colonne de 5 cm : vitrine, porte, mur (0 à 1 ; .5 = pas vu), force d'une arête verticale continue, couleur moyenne du bas"""
@@ -115,6 +141,7 @@ def mesure(r, f, lot, portes=(), voisins=()):
     linteau = float(H[k][E[k].argmax()]) if k.any() else s0 + 2.6; k = (H > s0 + .06) & (H < s0 + 1.05); bas = float(H[k][E[k].argmax()]) if k.any() and E[k].max() > 1.6 * np.median(E) else s0 + .12
     P = []                                                      # portes : seuils relevés par la Ville, confirmés par une ouverture qui descend au sol
     for u, w, y in f['seuils']:
+        y = s0 if y is None else y
         if a + .2 < u < b - .2 and .6 < w < 3.4 and not any(abs(u - (p[0] + p[1]) / 2) < .5 for p in portes): P.append([max(a + .05, u - w / 2), min(b - .05, u + w / 2), y, max(linteau, y + 2.0)])
     M = _montants(r, a, b, s0 + .5, linteau - .1); bords = [a + .08] + [m for m in M if a + .35 < m < b - .35] + [b - .08]; G = []
     for u0, u1 in zip(bords[:-1], bords[1:]):

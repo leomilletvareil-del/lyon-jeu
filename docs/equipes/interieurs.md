@@ -23,12 +23,14 @@ I.ferme(cle, 'Fermé pour inventaire');  I.ouvre(cle)      // porte verrouillée
 I.lumiere(cle, false);  I.alarme(cle, true)         // courant coupé (éclairage de secours) ; sirène et gyrophare
 I.objet(cle, 'porte_coffre')                        // Object3D animé (porte de coffre, grille, rideau, tableau, collier…) ou null
 await I.anime(cle, 'porte_coffre', 'ouvre' | 'ferme' | 'arrache' | 'casse')
+I.ecran('lanterne')                                 // toile de projection (maillage « ecran », 16/9, 5 m de large), une fois le lieu préparé : material.map = votre image, material.color à blanc
 await I.anime('carriere', 'facade_1', 'tombe')      // facade_1 à facade_6 : la façade bascule d'un bloc (2,5 s), casse en deux contre celle d'en face ; rendu au moment du choc ; évènement `chute { interieur, nom, x, y, z }`
 I.verrouille('galerie', 'porte_fer', 'Il manque une clé')   // porte intérieure tenue fermée ; I.verrouille(cle, nom, null) la libère. Sans cela, le joueur ouvre lui-même (E) toute porte `porte_…`
 ```
 - Événements : `entre { interieur: cle, genre, par }`, `quitte { interieur: cle, genre, par }`, `alarme { interieur, active }`.
 - Verbe de mission `yield* m.interieur(cle)` : guide jusqu'à la porte, puis attend que le joueur soit dedans.
 - Portes intérieures qui bougent dans les pièces simples : `galerie` : `porte_fer` ; `chambre` : `porte_a`, `porte_b`, `porte_c`, `porte_d` ; `banque` : `porte_coffre`. Une baie qui donne sur le vide a toujours une porte dessinée.
+- `lanterne` a une vraie porte de service en ville, mais aucune invite (`cache`, pour ne rien dévoiler) : la mission y fait entrer par `I.entre('lanterne')`.
 - `chambre` n'a pas de porte en ville (`cache`) : on n'y entre que par `I.entre('chambre', { par: 'entree_a' | 'entree_b' | 'escalier' })`.
 - Un lieu pas encore fabriqué a une pièce simple aux bonnes dimensions, avec **tous ses points** : on peut écrire et essayer une mission tout de suite (`pret: false`).
 - Autres clés acceptées (demandées par HISTOIRE) : `canut_zef` = `planque`, `bouchon` = `bouchon_mado`, `surete` = `commissariat`, `armurerie` = `quincaillerie`, `superette` = `superette_pentes`. Il manque un point ou un lieu : une ligne dans `demandes.md`, on l'ajoute le jour même.
@@ -246,6 +248,12 @@ Ordre de fabrication : planque, supérette, armurerie, vêtements, garage, bouch
 |---|---|---|---|---|
 | `opera` | L’Opéra, entrée des artistes | rue Joseph-Serlin, 1er | 312, -1096 | Les coulisses, le plateau et sa cage de vingt-six mètres, la passerelle des cintres, la salle, la loge 5 et son vestiaire. Points de ce lieu : `entree_artistes`, `coulisses_1`, `coulisses_2`, `coulisses_3`, `coulisses_4`, `monte_charge`, `foyer`, `cour`, `passerelle_1`, `passerelle_2`, `passerelle_3`, `loge_5`, `vestiaire`, `cloison`, `saluts`. |
 
+**Cinéma** (genre `cinema`). Points : `porte_service`, `entree`, `caisse`, `couloir`, `cabine`, `projecteur`, `escalier_cabine`, `ecran`, `plateau`, `allee`, `fauteuil_elle`, `rang_1`, `rang_8`, `sortie_secours`.
+
+| Clé | Nom | Adresse | Porte (x, z) | Pour l’écrire |
+|---|---|---|---|---|
+| `lanterne` | La Lanterne | 5 impasse des Platanes, 8e | 3176, 1404 | Petit cinéma de quartier fermé depuis 2007. Porte de service, couloir de quinze mètres, cinq marches, hall (caisse, banquettes), double porte au fond de la salle : huit rangs de huit fauteuils rouges en pente douce, allée centrale, scène, écran perlé de cinq mètres, rideau ; cabine de projection vitrée au-dessus du hall (projecteur 35 mm, boîtes de films). `fauteuil_elle` : quatrième rang, au bord de l'allée, assise baissée. |
+
 **Station de métro** (genre `metro`). Points : `entree_1`, `entree_2`, `portillons`, `guichet`, `distributeur`, `escalier`, `quai_a`, `quai_b`, `banc_a`, `banc_b`, `tunnel_a`, `tunnel_b`, `local_technique`, `couvert_1`, `couvert_2`, `couvert_3`, `couvert_4`.
 
 | Clé | Nom | Adresse | Porte (x, z) | Pour l’écrire |
@@ -268,7 +276,13 @@ Ordre de fabrication : planque, supérette, armurerie, vêtements, garage, bouch
 <!-- fin lieux -->
 
 ## Pièces simples : ce qu'il faut savoir pour les retoucher
-- Plans : `src/interieurs/plans.js` (une fonction par genre, ou par lieu : `carriere`, `chambre`, `opera`). Grands décors libres : `src/interieurs/decors.js` (`plan.decor`). Dessin et lumière de secours : `src/interieurs/secours.js`.
-- Contrôle : `node tools/interieurs/verifie.mjs [clés]` (points posés, atteignables), `node tools/interieurs/essai.mjs [clés]` (entrer et sortir partout, jeu sans image), `node tools/interieurs/voir.mjs carriere 0,1,2` (aperçu en 10 s sans navigateur ; compte les trous).
-- **Après toute retouche d'un plan** : `tools/verrou.sh node tools/interieurs/lumieres.mjs --manque` refait la lumière rangée (`public/assets/interieurs/lum/<cle>.pk`, 5 à 60 ko : ombres douces, trois rebonds). Si on l'oublie, rien ne casse : la pièce calcule une lumière plus pauvre en ouvrant la porte, et l'attente revient.
+- **Plans** : `src/interieurs/plans.js` (une fonction par genre, ou par lieu : `carriere`, `chambre`, `opera`, `cinema`) : pièces, baies, blocs, lampes, points, cadrages. Grands décors libres : `src/interieurs/decors.js` (`plan.decor`).
+- **Meubles** : `src/interieurs/meubles.js`. Un bloc du plan (boîte + matière + nom) est remplacé par un vrai meuble du même encombrement (`dessine`) : chaises, tables servies, lits, canapés, armoires, comptoirs, cuisines, métier Jacquard, billard, pianos, machines, fauteuils de cinéma… `pare` ajoute cadres, tapis, plantes et suspensions, jamais rien qui gêne la marche. Nouveau meuble : une fonction qui reçoit l'outil `A` (`b` boîte, `c` coussin, `p` barre, `d` disque, `t` forme tournée, `nappe` surface) et une ligne dans `dessine`.
+- **Formes** : `src/interieurs/formes.js` (calcul pur, sans three), exécuté dans `src/interieurs/ouvrier.js` ; `M` = matière et teinte de chaque nom ; la teinte écrite est la teinte moyenne vue (elle est divisée par la moyenne de la photo de matière). Dessin et lumière de secours : `src/interieurs/secours.js`.
+- **Contrôle** : `node tools/interieurs/verifie.mjs [clés]` (points posés, atteignables), `node tools/interieurs/essai.mjs [clés]` (entrer et sortir partout, jeu sans image), `node tools/interieurs/voir.mjs carriere 0,1,2` (aperçu en 10 s sans navigateur ; les murs communs à deux pièces y paraissent mouchetés, pas dans le jeu), vrai moteur : `node tools/photo.mjs lab/interieurs.js bouchon_mado.0,lanterne.0`.
+- **Après toute retouche d'un plan ou d'un meuble** : `tools/verrou.sh node tools/interieurs/lumieres.mjs --manque` refait la lumière rangée (`public/assets/interieurs/lum/<cle>.pk`, 5 à 90 ko : ombres douces et trois rebonds sur les vrais triangles). Sur la ferme : `--part 1/5 --vers <dossier>`. Une empreinte des formes l'accompagne : si on l'oublie, rien ne casse, la pièce calcule une lumière plus pauvre en ouvrant la porte.
 
+## Vrais intérieurs (fabriqués avec Blender)
+- Scènes : `tools/interieurs/planque.py`, `bouchon.py`, `superette.py`, `atelier_fine.py`, `quincaillerie.py`, avec `cuisson.py` (lumière du jour, des lampes et du soleil calculée à part, trois cartes) et `paquet_lieu.py`. Lecture dans le jeu : `src/interieurs/reel.js`. 75 s par lieu sur la ferme, 1,5 Mo par lieu, plus 0,1 Mo par matière partagée (`mat/`).
+- Ferme : `tools/ferme/images.sh interieurs shots/interieurs_ferme '[{"outil":"tools/interieurs/ferme.mjs","args":["superette+bouchon"],"garde":"shots/interieurs_ferme"}]'`, puis `python3 tools/interieurs/recolte.py shots/interieurs_ferme` (paquets, matières, sommaire `reels.json`).
+- **Un lieu ne remplace sa pièce simple que s'il est dans `reels.json`.** Pour essayer sans rien changer au jeu : `reels_essai.json` et `?reels=essai` (`node tools/photo.mjs lab/interieurs.js planque.0 --p reels=essai`). En cas d'erreur de lecture, le jeu revient tout seul à la pièce simple.

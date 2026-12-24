@@ -22,7 +22,7 @@ class Monument:
         m.nuit = dict(bas=(1.0, .72, .42), haut=(1.0, .66, .36), force=1.0)     # couleurs de l'éclairage nocturne
         m.fenetres = cle in ANCIENS                                            # bâtiments anciens : fenêtres et portes redessinées au net (details.menuiserie)
         m.redresse = []                                                        # corrections mesurées au laser 2023 : fonctions P (n,3) -> P appliquées à tout, une fois le dessin fini
-        m._F = None; m.ech = {}; m.mur_auto = None; m.cours = False; m.annexe_mode = 'ordonnance'
+        m._F = None; m.ech = {}; m.mur_auto = None; m.cours = False; m.annexe_mode = 'photo' if cle in VILLE else 'ordonnance'
 
     # --- bâtiments ordinaires liés mais absents de la maquette soignée ---
     def annexes(m, ids):

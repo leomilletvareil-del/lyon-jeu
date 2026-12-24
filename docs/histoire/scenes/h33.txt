@@ -1,0 +1,104 @@
+@ h33 « Claque » — Mardi 8 décembre, 23 h 50. Sous les pentes, sous la Saône, sous la Presqu'île. Le chemin du père, à l'envers, avec l'eau qui monte. Zef, Fine, Jo.
+# Trois peurs, une touche chacune, une seule fois. Après quoi il n'y a plus que trois objets et deux mains.
+
+== cave | La cave de la rue Burdeau. L'eau est aux chevilles. Elle est froide et elle a l'air pressée.
+1 zef : Elle vient d'où ?
+2 fine (l'oreille au mur) : De la première porte. Quelqu'un l'a ouverte en grand.
+3 jo : Il est descendu.
+4 zef : Il a pas l'acte. Il a pas l'argent. Il a plus rien.
+5 fine : Il lui reste l'adresse.
+
+== route [route] | La galerie. L'eau aux genoux. Les ampoules tremblent.
+6 jo : La Saône est à combien ?
+7 fine : Trois mètres cinquante. Elle veut être partout pareil. C'est une maniaque.
+8 zef : Moi, ça va. Ça va. Je dis juste que ça va.
+
+== noir_zef | Les ampoules s'éteignent. Zef ne respire plus.
+9 zef : …
+10 fine (tout près, dans le noir) : Zef.
+11 zef : Je peux pas.
+12 fine : Compte.
+
+== compte | Il avance d'un pas. Puis d'un autre.
+13 zef : Trente-six. Trente-sept. Trente-huit.
+14 zef (il a buté sur quelque chose ; il rit, un rire de rien) : …Y en ont rajouté une.
+
+== vide | Le vieux puits. La passerelle est partie avec l'eau. Deux mètres de noir, et on ne voit pas le fond.
+15 jo : Deux mètres. C'est rien, deux mètres.
+16 fine (blanche) : Ça dépend de la hauteur.
+17 zef (de l'autre côté, la main tendue) : Regarde pas. Écoute. Je suis en quoi, là ?
+18 fine (elle ferme les yeux) : …En ré.
+19 zef : Ben viens en ré.
+
+== vide_fait | Elle a sauté.
+20 fine (contre lui, les yeux encore fermés) : Tu étais en ré bémol.
+
+== crepi | Le long couloir. L'eau à la taille. Jo est passée devant. Un homme en blanc bouche tout le passage, d'une épaule à l'autre.
+21 crepi : Ça tient.
+22 jo (seule, à voix très basse) : Pousse-toi.
+23 crepi : J'ai muré plus gros que vous.
+
+== jo_seule | Elle est à genoux dans l'eau. Elle n'a plus d'arme. Elle a toujours fait sans personne.
+24 jo : …
+25 jo : …Zef.
+26 jo : Fine. …S'il vous plaît.
+
+== crepi_fin | Ils sont arrivés en même temps, un de chaque côté.
+27 zef : Y a une fissure.
+28 crepi (il ne se retourne pas, cette fois ; il sourit presque) : Je sais. C'est moi qui l'ai faite.
+29 fine : La voûte.
+30 crepi (il recule dans le noir, tranquille, comme on quitte un chantier) : Ça tient plus.
+
+== marcel | La chambre du milieu. L'eau à la ceinture. Le lit de camp flotte. Valfleury est debout devant l'étagère. Il tient les trois écharpes contre lui, au-dessus de l'eau. Sur la table, il a posé un plat, avec un torchon.
+31 valfleury : J'ai cherché cette porte quarante ans. Il me disait : c'est rien, Marcel, c'est une cave.
+32 zef : Il mentait à tout le monde.
+33 valfleury : Pas à moi. Tout le monde le savait, qu'il mentait. Moi, il me le disait. C'est tout ce que j'avais.
+34 valfleury (il regarde les pantoufles qui flottent) : Trois paires. Il ne m'a jamais dit qu'il y en avait trois.
+35 jo : Vous avez filmé l'escalier.
+36 valfleury : Je voulais savoir où il allait, le mardi. J'avais mis une caméra. On fait des choses bêtes, quand on n'est pas invité.
+37 fine : Et le 3 novembre ?
+38 valfleury (longtemps après) : J'étais devant l'écran. J'ai vu la lumière s'éteindre. J'ai attendu qu'il se relève.
+39 jo (très bas) : Combien de temps ?
+40 valfleury : Jusqu'à ce que vous arriviez.
+41 zef : Vous auriez pu appeler.
+42 valfleury : Oui.
+43 valfleury : J'ai fait un gratin. Je me suis dit : ils auront faim. C'est idiot. Il est froid.
+
+== trois | Le mur du fond craque. Trois choses passent, au fil de l'eau : une feuille pliée en trois, un sac, une bobine à l'étiquette jaune.
+44 jo : On ne pourra pas tout prendre.
+45 fine : L'acte, on garde les portes. L'argent, on s'en va. L'image, on les ouvre.
+46 zef : Et lui, y dirait quoi ?
+47 fine : Il dirait : je file, je suis en retard.
+
+== pris_acte | Le papier est mou. L'encre a tenu.
+48 zef : On rentre.
+== pris_argent | Le sac pèse trois vies.
+49 zef : On s'en va.
+== pris_image | La bobine est froide comme un galet.
+50 zef : On ouvre.
+
+== tenir | La dernière porte. Elle n'a jamais fermé. Il faut quelqu'un. Les deux sœurs sont passées. Dans la chambre, un vieil homme lève les écharpes au bout de ses bras.
+51 valfleury : Allez-y. Elle ne va pas se tenir toute seule.
+52 zef (il a la main sur le bois) : C'est un modèle de 1911.
+
+== tenue | Il l'a tenue. L'homme passe sous son bras.
+53 valfleury (il lui met les trois écharpes dans les mains) : Tenez. …Moi, je n'ai jamais froid.
+54 zef : Marcel.
+55 valfleury (il s'arrête, le dos tourné) : …Oui ?
+56 zef : Rien. C'est pour que quelqu'un le dise.
+
+== lachee | Le bois se referme, tout doucement, comme on borde quelqu'un.
+57 valfleury (de l'autre côté) : …Ce n'est rien, Zef. Ce n'est qu'une façade.
+
+== dehors | Minuit. Le quai. Trois personnes trempées, assises sur trois bornes. En face, une ville entière, une flamme à chaque fenêtre.
+58 zef (après un silence) : J'ai les chaussures qui font flic.
+59 jo : Moi, floc.
+60 fine : Une tierce.
+61 zef (il regarde les fenêtres) : …Y a du monde, chez nous.
+
+== echec_eau [variantes] | L'eau a été plus vite.
+62 jo : Zef ? …Zef, réponds. S'il te plaît.
+63 fine : La pièce ne répond plus.
+
+== bilan | Procès-verbal, B. Mermet.
+64 basile : Le secrétaire n'a pas osé descendre. Il a tenu les manteaux.

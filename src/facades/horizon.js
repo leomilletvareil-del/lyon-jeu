@@ -1,10 +1,10 @@
-// L'horizon, côté ouvrier : tous les immeubles de la ville en volumes très simples, par carrés de 2 x 2 secteurs, les plus gros d'abord dans chaque carré. Format du fichier : docs/equipes/facades-3d.md.
+// L'horizon, côté ouvrier : tous les immeubles de la ville en volumes très simples, par secteurs de 512 m, les plus gros d'abord dans chaque carré. Format du fichier : docs/equipes/facades-3d.md.
 //   Un sommet = 24 octets : position (i16 x 4, décimètres autour du centre du carré), aTe (mur sRGB, hauteur d'étage en dm), aTt (toit sRGB, matière | 8 sans fenêtres | 16 murs-rideaux | style << 5), aPied (pied dm, hasard, case du secteur, 1 = couleur étalonnée)
 const COTE = 5120, X0 = -12800, Z0 = -21760;                                   // décimètres
 /** crans de taille (m) : `crans[k]` = nombre d'indices des immeubles plus gros que CRANS[k] ; la page ne dessine que ce qui dépasse quelques pixels */
 export const CRANS = Array.from({ length: 24 }, (_, k) => 4 * 1.2 ** k);
 export async function horizon(pk, { monuments = true, leger = false } = {}) {
-  const K = 2, loinC = (x, z) => Math.hypot(x, z + 4000);                          // distance au centre de la ville, en décimètres
+  const K = 1, loinC = (x, z) => Math.hypot(x, z + 4000);                          // distance au centre de la ville, en décimètres
   const meta = await pk.json('meta'), im = new DataView(await pk.bin('im')), so = new Int16Array(await pk.bin('so')), tr = new Uint8Array(await pk.bin('tr')), mu = new Uint8Array(await pk.bin('mu')), C = new Map(); let kv = 0, kt = 0, km = 0;
   // premier passage : tailles ; second : remplissage
   const lit = (n) => { const a = n * 16; return { v: im.getUint8(a), t: im.getUint8(a + 1), m: im.getUint8(a + 2), st: im.getUint8(a + 3), te: a + 4, niv: im.getUint8(a + 7), tt: a + 8, mat: im.getUint8(a + 11), y0: im.getInt16(a + 12, true), dr: im.getUint16(a + 14, true) }; };

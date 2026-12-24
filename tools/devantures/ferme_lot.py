@@ -14,6 +14,10 @@ def lot(n, duree=float(os.environ.get('LYON_DUREE', 17000))):
         try:
             poses(I, J, duree=duree - (t - t0)); D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); print('  poses', round(time.time() - t), 's', flush=True); Q = accorde(I, J, D); pickle.dump(Q, open(f'{EQ}poses/a_{I}_{J}.pkl', 'wb')); print('  accord', round(time.time() - t), 's', flush=True); r = robes(I, J, hd='LYON_SD' not in os.environ)
             for a, b in ((f'poses/a_{I}_{J}.pkl', f'a_{I}_{J}.pkl'), (f'robes/r_{I}_{J}.pkl', f'r_{I}_{J}.pkl')): shutil.copy(EQ + a, R + '/sortie/' + b)
+            if r and os.path.exists(f'{EQ}lots/s_{I}_{J}.json'):         # mise en forme tout de suite : lumière, trous des vitres, pages
+                try:
+                    import gzip; from habille import habille, photos; photos.cache_clear(); H = json.load(open(f'{EQ}lots/s_{I}_{J}.json')); E, murs, n_ = habille(I, J, H['im'], H['TE'], H['OU']); im = {b: [f for f in l if f.get('ph')] for b, l in H['im'].items()}; json.dump(dict(im={b: l for b, l in im.items() if l}, murs=murs, bilan=n_), gzip.open(f'{R}/sortie/h_{I}_{J}.json.gz', 'wt'), ensure_ascii=False); [open(f'{R}/sortie/{k}', 'wb').write(v) for k, v in E.items()]
+                except Exception: traceback.print_exc(); print('PAGES EN ÉCHEC', s, flush=True)
             print((I, J), len(r), 'façades photographiées,', round(os.path.getsize(f'{EQ}robes/r_{I}_{J}.pkl') / 1e6, 1), 'Mo,', round(time.time() - t), 's ; photos gardées', subprocess.run(['du', '-sh', EQ + 'pano'], capture_output=True, text=True).stdout.split()[0], flush=True)
         except Exception: traceback.print_exc(); print('ÉCHEC', s, flush=True)
 if __name__ == '__main__': lot(int(sys.argv[1]))

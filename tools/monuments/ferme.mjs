@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process'; import { mkdirSync, cpSync, exis
 const S = 'shots/ferme_monuments', sh = (c) => { const r = spawnSync('bash', ['-c', c], { encoding: 'utf8', maxBuffer: 1 << 28 }); const t = (r.stdout || '') + (r.stderr || ''); console.log(t.split('\n').filter((l) => l && !/quantize/.test(l)).slice(-60).join('\n').slice(-6000)); return r.status; };
 for (const d of ['glb', 'npz', 'ap']) mkdirSync(`${S}/${d}`, { recursive: true });
 if (process.env.CI) {
-  sh('sudo mkdir -p /home/claude/raw /tmp/v && sudo chown -R "$USER" /home/claude /tmp/v && pip install -q --break-system-packages numpy scipy shapely numba opencv-python-headless mapbox_earcut embreex matplotlib 2>&1 | tail -2');
+  sh('sudo mkdir -p /home/claude/raw /tmp/v && sudo chown -R "$USER" /home/claude /tmp/v && pip install -q --break-system-packages numpy scipy shapely numba opencv-python-headless mapbox_earcut embreex matplotlib imagecodecs 2>&1 | tail -2');
   for (const b of ['kit/monuments', 'kit/monuments-centre']) sh(`git fetch -q --depth 1 origin ${b} && git --work-tree=/home/claude/raw checkout -q -f FETCH_HEAD -- . ; git reset -q; du -sh /home/claude/raw | cut -f1`);
 }
 for (const c of (process.argv[2] || '').split(',').filter(Boolean)) {

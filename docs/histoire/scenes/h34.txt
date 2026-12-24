@@ -1,0 +1,83 @@
+@ h34 « Pan » — Dimanche 13 décembre, midi. Chez Mado. Tout le monde. Personne n'a prévenu personne.
+# Le message de Lucien n'existe nulle part ailleurs que dans ce fichier. C'est la dixième prise. La bonne.
+
+== porte_mado | La porte du bouchon. Un petit mot, écrit au feutre : « FERMÉ. Entrez. »
+1 mado (sans se retourner) : Ferme doucement, y a du monde.
+
+== fin_acte | Sur la table, un trousseau. Quarante et une clés.
+2 zef : La tournée, c'est moi le lundi.
+3 fine : Moi, le jeudi.
+4 jo (elle prend une clé, une seule) : Le mardi, je suis prise.
+5 solene : Et on ne recompte pas.
+6 fine : Article cinq.
+
+== fin_argent | Près de la porte, trois valises. Sur la vitre, un carton : « À vendre ».
+7 philomene (émue) : Triple exposition, traversant, du CACHET. Je vais pleurer.
+8 zef : Vingt et un degrés. La mer. J'ai regardé.
+9 fine : Je n'ai jamais entendu la mer.
+10 jo : C'est toujours la même note.
+11 mado (elle regarde les murs) : Le bouchon, y se vend avec le gratin dedans.
+
+== fin_image | Au mur, à la place du cadre, une plaque émaillée toute neuve.
+12 basile (il lit, il a relu, il est fier) : « Passage public. Ouvert de sept heures à dix-neuf heures. Merci de respecter la tranquillité des riverains. »
+13 sidoine : Moi, je dis aux touristes que c'est inventé.
+14 fine : Et ils disent quoi ?
+15 sidoine : Que c'est dommage.
+16 jo (elle n'a plus de costume ; un pull trop grand) : J'ai rendu mon arme. Ils m'ont demandé si je voulais un reçu.
+
+== marcel_vivant | Un colis, arrivé le matin. Dedans, une recette, une écriture soignée.
+17 mado (elle lit) : « Pour les bugnes, madame, laissez reposer la nuit. On est toujours trop pressé. M. Fleury. »
+18 mado (vexée) : Il a raison, en plus.
+== marcel_mort | Rue Burdeau, sur un mur, quelqu'un a peint une toute petite façade. Avec une porte.
+19 mado : Quelqu'un met une bugne devant, tous les matins. On sait pas qui.
+20 zef (il regarde ailleurs) : Non. On sait pas.
+
+== chaises | On tire des chaises. Il en manque toujours une.
+21 bebert : Motion ! Que la fuite du toit soit…
+22 solene : Bébert. Mange.
+23 helene : Madame, votre gratin est remarquable.
+24 mado : Y est meilleur qu'à Roanne ?
+25 helene (un temps) : C'est le même.
+26 karim (il est assis près de la fenêtre ; il l'a ouverte) : Allô la Colline. Rien à signaler.
+27 durance (à Zef, sans le regarder) : Tu me dois une coque.
+28 zef : Je sais.
+29 durance : Y a pas de délai.
+30 zelie (elle crie) : IL EST OÙ, LUCIEN ?
+31 mado (elle prend la bouteille ; un silence) : En tournée, Zélie.
+32 mado (le bouchon saute) : Voilà.
+
+== pose | Zef pose son téléphone au milieu de la nappe. Un point rouge. Tout le monde le connaît, ce point rouge.
+33 zef : Il est pour qui, d'après vous ?
+34 jo : Il a dit : Jo.
+35 fine : On est trois.
+36 zef : Une minute douze.
+37 fine : Appuie.
+
+== message | Un quai de silence, puis une voix. Derrière, des cloches.
+38 lucien : Allô, Jo ? C'est moi.
+39 lucien : …Ça sonne dans le vide. Tu dors, ou tu boudes, t'y as le droit.
+40 lucien : Bon. Je suis en haut des Chazeaux, j'ai une tarte aux pralines qui me coule dans la manche, et je viens de me faire engueuler comme jamais.
+41 lucien : Elle a raison, remarque.
+42 lucien : …Je sais même plus sur lequel j'ai appuyé, tiens. Vous êtes trois Jo à la file, là-dedans, et moi, mes gros doigts…
+43 lucien : C'est pas grave. Ça vaut pour les trois.
+44 lucien : J'ai cherché trente ans le chemin le plus court entre chez les uns et chez les autres. Le plus court, c'était une table.
+45 lucien : Dimanche. Midi. Chez Mado. Je préviens personne, comme ça personne pourra dire non.
+46 lucien : Ça va gueuler. Vous verrez, vous avez les mêmes oreilles.
+47 lucien : …Allez. Elle m'attend en bas, et y vont encore nous éteindre la lumière.
+48 lucien : Je rentre.
+
+== apres_message | Personne ne bouge. Quelqu'un renifle. C'est Bébert.
+49 zef (il regarde l'heure, au-dessus du comptoir) : Dimanche. Midi.
+50 fine : Il est à l'heure.
+51 mado (elle sert) : C'est bien la première fois.
+
+== roanne | Noir. Un train freine. Un quai, du vent, une pendule.
+52 mado : …C'est ça, Roanne ?
+53 helene : C'est charmant.
+54 mado : Y a rien.
+55 helene : Il nous avait prévenues.
+56 mado : Il disait qu'y mangeait quoi, déjà, à Roanne ?
+57 helene (un silence ; on entend qu'elle sourit) : Moins.
+
+== bilan | Procès-verbal, B. Mermet.
+58 basile : Présents : tous. Excusé : un. Le secrétaire pose son stylo, et il se ressert.

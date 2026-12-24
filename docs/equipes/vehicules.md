@@ -35,6 +35,8 @@ Peinture : `'#rrggbb'` ou `{ couleur, finition: 'laque'|'metal'|'nacre'|'mat', c
 ### Conducteurs et passagers
 `places.conducteur` : position du bassin, regard +z. `userData` : `mains` [gauche, droite], `pieds`, `volant`, relatifs au bassin ; `inclinaisonDossier` ; `posture` : `assis`, `scooter`, `moto`, `velo`, `debout`, `rame`. Pour la flotte : mêmes valeurs dans `V.modeles[nom].conducteur` (repère du véhicule).
 
+**Quelqu'un au volant de tout ce qui roule** (`mannequins.js`) : au-delà de la portée des vrais personnages (`jeu.occupants`), une silhouette faite par le calcul d'après la fiche (bassin, mains, pieds, yeux), 300 à 700 triangles, vêtements tirés de la graine. `flotte.occupes` = Map(id -> 1 conducteur, 2 passagers), remplie dix fois par seconde par `systeme.js`. Dans la rame la plus proche et à l'avant droit des voitures voisines, `passagers.js` assoit de vrais personnages.
+
 ### Tirs et casse
 ```js
 V.parties(id | j, o, d, tmax, { conducteur: [x, y, z] })   // -> { t, partie, x, y, z, nx, ny, nz, derriere: [{ t, partie }], vitre?: { L, H, … } } | null
@@ -46,13 +48,26 @@ V.quand = (e, v) => …        // e.type : pneu, vitre, phare, bat, arrache, rou
 Fumée, feu, étincelles et explosion partent d'elles-mêmes (`foyers.js`, `R.particules`, `R.explosion`). Vélos, trottinette et barques n'ont ni moteur ni feu. Un deux-roues renversé reste couché.
 
 ### Système de jeu
-`jeu.systemes.get('vehicules')` : `amarre(modele, x, z)` range un bateau contre la rive la plus proche et le crée ; `amarres` ; `houle(x, z)` ; `essai(nom)` prépare une scène de contrôle (`rue`, `secours`, `casse`, `moto`, `zodiac`, `quai`, `helico`).
-Conduites (`src/vehicules/physique/`, pas fixe de 1/120 s, même forme que `Voiture`) : `moto.js` (inclinaison, roue arrière, dérapage, chute), `bateau.js` (houle, sillage), `helico.js`, `conduites.js` (réglages de chaque modèle). Le jeu les prend par `V.modeles[nom].physique`.
+`jeu.systemes.get('vehicules')` : `amarre(modele, x, z)` range un bateau contre la rive la plus proche et le crée ; `amarres` ; `houle(x, z)` ; `essai(nom)` prépare une scène de contrôle (`rue`, `secours`, `casse`, `moto`, `zodiac`, `quai`, `helico`, `film`, `poursuite`, `volant`, `incendie`, `heure`, `tram`, `funi`, `metro` : `essais.js`).
+Conduites (`src/vehicules/physique/`, pas fixe de 1/120 s, même forme que `Voiture`) : `voiture.js` (quatre roues : charge de chaque pneu, plongée, roulis, blocage, dérive au frein à main, sol sec, mouillé, pavé), `moto.js` (inclinaison, roue arrière, dérapage, chute), `bateau.js` (houle, sillage), `helico.js`, `conduites.js` (masse, puissance, adhérence, son de chaque modèle). Le jeu les prend par `V.modeles[nom].physique`.
+Caractère d'une voiture : `CARACTERES` dans `voiture.js` (hauteur du centre de gravité, vivacité, roulis, facilité à dériver) ; matières du sol : `SOLS` (adhérence, perte sous la pluie, tremblement). Après toute retouche : `node tools/vehicules/essai_conduite.mjs [modèles]`.
+
+| 23 décembre | 0 à 100 | 100 à 0 sec / mouillé / pavé mouillé | virage | frein à main |
+|---|---|---|---|---|
+| citadine | 10,7 s | 35 / 48 / 60 m | 1,06 g, roulis 5° | quart de tour en 1 s, dérive 61° |
+| berline | 6,9 s | 34 / 47 / 57 m | 1,14 g | 1 s, 59° |
+| SUV | 7,7 s | 37 / 50 / 63 m | 1,05 g | 1,2 s, 58° |
+| sportive | 3,8 s | 31 / 41 / 49 m | 1,44 g | 0,9 s, 59°, tient la dérive au gaz |
+| moto | 3,6 s | 41 / 52 / 62 m | 1,32 g, 49° d'angle | 0,7 s |
+
+### Rails (`rails.js`, `jeu.systemes.get('vehicules').rails`)
+Trams T1 à T6, funiculaires F1 et F2, métro en station. Tracés, arrêts, tunnels et arrêts de bus : `public/assets/vehicules/rails.json` (`tools/vehicules/voies.py`, OpenStreetMap et arrêts officiels). La position d'une rame est une fonction du temps (`Trajet.abscisse`) : rien n'est simulé au loin. Un départ toutes les 2 min 30 aux heures de pointe, 5 min en journée, 7 min 30 le soir, rien de 0 h 42 à 4 h 48. Une rame freine devant ce qui est sur la voie, et la circulation la voit. E pour attendre, monter, descendre à l'arrêt ; funiculaire : E à la porte de la station, voûte de pierre éclairée pendant la traversée du tunnel. `rails.dans` : rame où voyage le joueur.
+`debit(h)` : circulation selon l'heure, appliquée à `circulation.actif`. Girouettes : `LIGNES` dans `atlas.js` (`flotte.ajoute(m, couleur, { girouette })`). Salle éclairée la nuit : bus, trams, métro (`ECLAIRES` dans `flotte.js`).
 
 ## Modèles
 Titres, livrées, options, couleurs, fréquences : `src/vehicules/catalogue.js`. Un même fichier sert plusieurs véhicules (`fourgon_secours` : ambulance, pompiers, police). Aucune marque ; emblèmes et livrées inventés.
 - **Atelier de formes** (portes, vitres une à une, casse complète) : voir la liste dans `docs/journal/vehicules.md`, avec ce qui reste de l'ancienne génération.
-- Ajouter un véhicule : une fonction dans une recette (`autos.py`, `deuxroues.py`, `fourgons.py`, `lourds.py`, `transport.py`, `nautique.py`, `volants.py`), une ligne dans `catalogue.js`.
+- Ajouter un véhicule : une fonction dans une recette (`autos.py`, `deuxroues.py`, `fourgons.py`, `lourds.py`, `transport.py`, `rails.py`, `nautique.py`, `volants.py`), une ligne dans `catalogue.js`.
 
 ## Régénérer et vérifier
 ```bash
@@ -64,6 +79,8 @@ tools/vehicules/tout.sh moto                 # ou ici, un modèle à la fois
 node tools/vehicules/essai_dessin.mjs        # tout ce qui a une ombre a une carrosserie ; copie de la carte graphique fidèle
 node tools/vehicules/banc.mjs                # coût, triangles, tirs et casse de chaque modèle
 node tools/vehicules/essais_physique.mjs && node tools/vehicules/essai_systeme.mjs
+node tools/vehicules/essai_conduite.mjs      # chiffres de conduite, modèle par modèle
+node tools/vehicules/essai_rails.mjs         # horaires, arrêts, obstacle, voyage en tram et en funiculaire
 node tools/vehicules/verifie_glsl.mjs        # compile tous les nuanceurs
 tools/ferme/images.sh voitures shots/voitures_ferme '[{"page":"lab/voitures.js","vues":"rue,rue_nuit"},{"vues":"bellecour"}]'
 ```

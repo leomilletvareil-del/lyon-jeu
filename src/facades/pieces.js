@@ -96,6 +96,17 @@ export function encadrement(D, R, niv, mur) {
     m.fin = !n1; const o = R.enc ? l * .5 : .04; if (n1) D.profil([[0, 0], [.02, .0], [.05, .03], [.075, .03], [.08, .075], [0, .095]], u - o - .03, u + w + o + .03, y - .09, 0, 0, true, true, .5); else D.boite(u - o, u + w + o, y - .08, y, 0, .075, 'ab'); m.fin = false;
   }
 }
+/** traînée de pluie : voile sombre, effiloché, posé contre le mur entre y - h et y ; coordonnées propres dans aPh (0..1) */
+export function trainee(D, u, l, y, h) {
+  const m = D.m, ph = D.ph, c = m.couche, d = m.drap, o = m.photo, w = m.pw, f = m.fin; m.couche = C.enduit; m.drap = DR.COULURE; m.photo = 255; m.pw = 0; m.fin = true; D.ph = (a, b) => [(a - u) / l, (b - y + h) / h];
+  D.quad([u, y - h, .006], [u + l, y - h, .006], [u + l, y, .006], [u, y, .006]); D.ph = ph; m.couche = c; m.drap = d; m.photo = o; m.pw = w; m.fin = f;
+}
+/** hauteur libre sous y : une traînée s'arrête avant l'encadrement de la fenêtre du dessous */
+export const libre = (O, u0, u1, y, h) => { for (const q of O) if (q.u - .16 < u1 && q.u + q.w + .16 > u0 && q.y + q.h < y + .05) h = Math.min(h, y - q.y - q.h - .24); return h; };
+/** sous un appui de fenêtre l'eau coule surtout aux deux bouts */
+export function coulures(D, R, O) {
+  const r = tirage(R.log ^ Math.imul(R.n + 7, 40503)), y = R.y - .085, a = R.u - .08, b = R.u + R.w + .08; if (r() < .12) return; const pose = (u, l, h) => { h = libre(O, u, u + l, y, h); if (h > .18) trainee(D, u, l, y, h); }; pose(a - .04, b - a + .08, .30 + .35 * r()); for (const u of [a - .06, b - .26]) if (r() < .75) pose(u, .30 + .10 * r(), .7 + 1.1 * r());
+}
 /** garde-corps dans l'embrasure */
 export function gardeCorps(D, R, niv) {
   if (!R.garde) return; const pf = R.type === 'pf', H = pf ? 1.0 : R.balconnet ? .62 : Math.min(.60, R.h * .30); const e = -.035;

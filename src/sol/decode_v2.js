@@ -21,6 +21,7 @@ function bordures(d, q, k, id, te, autres) {
   let a = 1e9, b = 1e9, c = 1e9, e = -1e9, g = -1e9, h = -1e9; for (let i = 0; i < P.length; i += 3) { if (P[i] < a) a = P[i]; if (P[i] > e) e = P[i]; if (P[i + 1] < b) b = P[i + 1]; if (P[i + 1] > g) g = P[i + 1]; if (P[i + 2] < c) c = P[i + 2]; if (P[i + 2] > h) h = P[i + 2]; }
   return { position: P, normal: N, uv: U, color: C, aMat: M, index: I, bornes: [a, b, c, e, g, h] };
 }
+const TUN = ['tun_sol', 'tun_trottoir', 'tun_mur', 'tun_voute', 'tun_lampe'];
 /** surfaces où l'on marche (sol dessiné, marches, dessus de murets), rangées par cases de 2 m : { c (début de chaque case), l (numéros), t (x0, z0, x1, z1, x2, z2, pente x, pente z, hauteur en 0) } en repère de la tuile */
 function marchable(L) {
   const T = []; for (const [P, I, seuil] of L) for (let i = 0; i < I.length; i += 3) { const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3, x0 = P[a], y0 = P[a + 1], z0 = P[a + 2], ux = P[b] - x0, uy = P[b + 1] - y0, uz = P[b + 2] - z0, vx = P[c] - x0, vy = P[c + 1] - y0, vz = P[c + 2] - z0, ny = uz * vx - ux * vz; if (Math.abs(ny) < 1e-7) continue; const nx = uy * vz - uz * vy, nz = ux * vy - uy * vx; if (seuil && (ny <= 0 || ny < seuil * Math.hypot(nx, ny, nz))) continue; const p = -nx / ny, q = -nz / ny; T.push(x0, z0, P[b], P[b + 2], P[c], P[c + 2], p, q, y0 - p * x0 - q * z0); }
@@ -50,11 +51,16 @@ export function decode(d, buf, i, j, pal, indices, teintes, pres = false) {
     }
     out.nappe = { position: P, normal: N, aSol: S, aTeinte: T, index: I, bornes: bornes(P) }; }
   if (d.vv) {
-    const m = d.vv, q = plans(m, 5), P = place(q, m, 5), A = pris(m * 4), I = plansi(d.vi, m), N = new Int8Array(m * 4), C = new Uint8Array(m * 3), U = new Float32Array(m * 2), M = new Float32Array(m), gr = [], pl = []; let ng = 0, np = 0;
+    const m = d.vv, q = plans(m, 5), P = place(q, m, 5), A = pris(m * 4), I = plansi(d.vi, m), N = new Int8Array(m * 4), C = new Uint8Array(m * 3), U = new Float32Array(m * 2), M = new Float32Array(m), gr = [], pl = [], tu = []; let ng = 0, np = 0;
     for (let a = 0; a < m; a++) { N[a * 4] = A[a]; N[a * 4 + 1] = A[m + a]; N[a * 4 + 2] = A[2 * m + a]; const s = Math.min(255, A[3 * m + a] * 1.02); C[a * 3] = C[a * 3 + 1] = C[a * 3 + 2] = s; U[a * 2] = q[a * 5 + 3] / d.u; U[a * 2 + 1] = q[a * 5 + 4] / d.u; }
-    for (const [nom, s0, c] of d.vg) { if (nom === 'grille') { gr.push([s0, c]); ng += c; continue; } const id = indices[nom] ?? 0, t = teintes[nom]; pl.push([s0, c]); np += c; for (let e = s0; e < s0 + c; e++) { const v = I[e]; if (M[v] !== id + 1) { M[v] = id + 1; if (t) { C[v * 3] *= t[0]; C[v * 3 + 1] *= t[1]; C[v * 3 + 2] *= t[2]; } } } }
+    for (const [nom, s0, c] of d.vg) { if (nom === 'grille') { gr.push([s0, c]); ng += c; continue; } const ty = TUN.indexOf(nom); if (ty >= 0) { tu.push([s0, c, ty]); continue; } const id = indices[nom] ?? 0, t = teintes[nom]; pl.push([s0, c]); np += c; for (let e = s0; e < s0 + c; e++) { const v = I[e]; if (M[v] !== id + 1) { M[v] = id + 1; if (t) { C[v * 3] *= t[0]; C[v * 3 + 1] *= t[1]; C[v * 3 + 2] *= t[2]; } } } }
     for (let a = 0; a < m; a++) if (M[a]) M[a]--;
     const suite = (L, c) => { const J = new I.constructor(c); let e = 0; for (const [s0, c1] of L) { J.set(I.subarray(s0, s0 + c1), e); e += c1; } return J; }, b = bornes(P);
+    if (tu.length) { // intérieur des tunnels : à part, avec sa propre matière (sorte de surface dans aMat, éclairage cuit dans la couleur)
+      const n2 = tu.reduce((a, q) => a + q[1], 0), vu = new Map(), p = [], nn = [], u = [], cc = [], ty = [], K = new Uint32Array(n2); let w = 0, sol = 0; tu.sort((a, b) => a[2] - b[2]);
+      for (const [s0, c, t] of tu) { for (let e = s0; e < s0 + c; e++) { const v = I[e], k = v * 8 + t; let z = vu.get(k); if (z === undefined) { z = vu.size; vu.set(k, z); p.push(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); nn.push(N[v * 4], N[v * 4 + 1], N[v * 4 + 2], 0); u.push(U[v * 2], U[v * 2 + 1]); cc.push(C[v * 3], C[v * 3], C[v * 3]); ty.push(t); } K[w++] = z; } if (t < 2) sol = w; }
+      const q2 = new Float32Array(p); out.tunnel = { position: q2, normal: new Int8Array(nn), uv: new Float32Array(u), color: new Uint8Array(cc), aMat: new Float32Array(ty), index: K, bornes: bornes(q2) }; if (pres) { out.piedT = marchable([[q2, K.subarray(0, sol), 0.8]]); const mu = []; for (const [s0, c, t] of tu) if (t === 2) for (let e = s0; e < s0 + c; e += 6) { const a = I[e] * 3, b = I[e + 1] * 3, h = I[e + 2] * 3; mu.push(P[a], P[a + 2], P[b], P[b + 2], Math.min(P[a + 1], P[b + 1]), P[h + 1]); } out.murT = { l: new Float32Array(mu) }; }
+    }
     if (np) out.murs = { position: P, normal: N, uv: U, color: C, aMat: M, index: suite(pl, np), bornes: b };
     if (ng) { const J = suite(gr, ng), vu = new Map(), p = [], nn = [], u = [], K = new Uint16Array(ng); for (let a = 0; a < ng; a++) { let w = vu.get(J[a]); if (w === undefined) { w = vu.size; vu.set(J[a], w); const v = J[a]; p.push(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); nn.push(N[v * 4], N[v * 4 + 1], N[v * 4 + 2], 0); u.push(U[v * 2], U[v * 2 + 1]); } K[a] = w; } const q2 = new Float32Array(p); out.grille = { position: q2, normal: new Int8Array(nn), uv: new Float32Array(u), index: K, bornes: bornes(q2) }; }
   }
@@ -68,7 +74,7 @@ export function decode(d, buf, i, j, pal, indices, teintes, pres = false) {
   return out;
 }
 export async function deplie(brut) { return new Response(new Blob([brut]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
-export const tampons = (o) => { if (!o.nappe) return [...new Set(Object.values(o).filter((v) => v?.buffer).map((v) => v.buffer))]; const T = []; for (const g of [o.nappe, o.murs, o.grille, o.pied, ...(o.marques || []).map((m) => m[1])]) if (g) for (const k in g) if (g[k]?.buffer) T.push(g[k].buffer); return [...new Set(T)]; };
+export const tampons = (o) => { if (!o.nappe) return [...new Set(Object.values(o).filter((v) => v?.buffer).map((v) => v.buffer))]; const T = []; for (const g of [o.nappe, o.murs, o.grille, o.pied, o.piedT, o.murT, o.tunnel, ...(o.marques || []).map((m) => m[1])]) if (g) for (const k in g) if (g[k]?.buffer) T.push(g[k].buffer); return [...new Set(T)]; };
 /** images de teinte, de creux et de feuilles mortes d'un secteur -> { rgba (écarts de couleur, creux), f } */
 export async function teintes({ t, c, f }) {
   const lis = async (b) => { const im = await createImageBitmap(new Blob([b], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), k = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(512, 512) : Object.assign(document.createElement('canvas'), { width: 512, height: 512 }), g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); im.close?.(); return g.getImageData(0, 0, 512, 512).data; };

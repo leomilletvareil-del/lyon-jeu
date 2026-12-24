@@ -55,3 +55,19 @@ Heure dorée à Fourvière, puis échelle de la ville (ombres lointaines, profon
 Ne plus photographier `lab/jeu.js` soi-même : vues à mettre dans `shots/tour/vues.json` (les miennes : `lum_*`). Deux files (images, calculs) : ma file `file.sh p` et `file.sh c`, travaux `NN_p_*.sh`, `NN_c_*.sh`.
 ### Ensuite
 Voir les explosions (`lab/lumiere.js boum_*`), l'affiche de Fourvière et la nuit (tour), puis nuages/heure continue en accéléré, puis performance.
+
+## 23 décembre, 21 h 05 (reprise à 20 h 30, demandes du chef de 20 h 32)
+### Méthode : l'image se règle hors ligne contre de vraies photos
+1. `tools/rendu/decompose.js` (à passer en `--js` à `tools/photo.mjs … --brut`) rend trois images HDR par vue : tout, sans soleil, sans soleil ni rebond. La lumière s'additionne : on règle ensuite soleil, ciel, rebond et courbe sans redessiner.
+2. Lancement sur la ferme : lots « outil » (`tools/photo.mjs`, `garde`), exemples dans `/home/claude/raw/eq_lumiere/tmp/lots1.json` et `lots2.json`.
+3. `tools/rendu/etalonne.py sortie.jpg vues --vrai --p expo=…,contraste=…,pied=…` compare aux vraies rues (`shots/compare/vrai_*.jpg`) et donne les niveaux.
+4. `tools/rendu/planche.py` : planches vrai, avant, après (`shots/lumiere/planche_lieux.jpg`, `planche_heures.jpg`).
+Constat : nos images avaient une médiane de clarté de 60 contre 40 en vrai, et des noirs à 20 à 35 contre 14.
+### Fait dans le code
+- `JOUR` entièrement recalé (exposition 1,20 -> 0,87, exposition locale 0,34 -> 0,10, automatique presque bloquée, contraste séparé en `contraste` (clairs) et `pied` (ombres)) ; `COUVERT` aussi ; niveau léger : même courbe.
+- `chaud`, `froid` : balance des blancs du soleil et de la lumière diffuse (pierre au soleil moins orange, ombre moins bleue) ; rebond des façades plus fort et plus chaud ; sols clairs ramenés à un tiers de lumière renvoyée au plus.
+- Ombres de contact d'écran au niveau haut (`LY_CONTACT`), feuillages moins noirs, grain sur le sol lointain (photo aérienne).
+- Nuit : lampes plus fortes et mieux étalées, ambiance plus claire et moins bleue, sol un peu humide. Pluie : gouttes noires corrigées (valeurs négatives au bord des traits trop fins).
+- Brandons d'explosion : sillage deux fois plus serré ; flamme de bouche bien placée de face ; matières en 256 sur téléphone (`creerRendu({ mobile })`).
+### En cours
+Lot d'images `shots/lumiere/lot2/` (après) ; planches de feu, fumée, poussière dans ma file de calculs.

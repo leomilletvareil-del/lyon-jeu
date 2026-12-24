@@ -29,6 +29,7 @@ GENRES = {
     'commissariat': ('Commissariat', P('accueil attente bureau_1 bureau_2 bureau_commissaire interrogatoire cellule lit_cellule vestiaire salle_des_preuves ratelier securite sortie_secours couvert_1 couvert_2 couvert_3 couvert_4')),
     'entrepot': ('Entrepôt', P('rideau quai bureau mezzanine caisse_1 caisse_2 caisse_3 caisse_4 tableau_electrique vehicule_1 vehicule_2 garde_1 garde_2 garde_3 garde_4 couvert_1 couvert_2 couvert_3 couvert_4 couvert_5 couvert_6 couvert_7 couvert_8 sortie_secours')),
     'traboule': ('Traboule', P('porte_a porte_b couloir_a couloir_b cour escalier galerie_1 galerie_2 boites_aux_lettres cachette couvert_1 couvert_2 couvert_3')),
+    'cinema': ('Cinéma', P('porte_service entree caisse couloir cabine projecteur escalier_cabine ecran plateau allee fauteuil_elle rang_1 rang_8 sortie_secours')),
     'cave': ('Cave', P('escalier tonneau_1 tonneau_2 etabli table coffre passage couvert_1 couvert_2 couvert_3')),
     'decor': ('Décor', P('entree fond')),
     'spectacle': ('Coulisses', P('coulisses_1 coulisses_2 coulisses_3 coulisses_4')),
@@ -101,6 +102,7 @@ L = [
  ('galerie', 'souterrain', 'La galerie des Pentes', 28, 'Rue Burdeau', -4.0, -1389.0, -1, 0, "Sous les Pentes, de la cave de la rue Burdeau à la place des Terreaux : soixante mètres de voûte de pierre, deux grilles au plafond, une salle à champignons, une porte de fer, une échelle."),
  ('carriere', 'decor', 'La carrière', None, 'Quai Pierre Scize', -880.8, -975.8, -1, 0, "Dans le rocher de l'Homme de la Roche, derrière une porte de tôle verte : une salle taillée dans la pierre, et au milieu une rue entière qui n'existe pas, vingt-trois façades debout tenues par des étais."),
  ('chambre', 'souterrain', 'La chambre du milieu', None, 'Presqu’île', 62.0, -588.0, -2, 0, "Une cave ronde sous la Presqu'île, balayée, habitée ; deux portes opposées, deux couloirs de vingt-cinq mètres."),
+ ('lanterne', 'cinema', 'La Lanterne', 5, 'Impasse des Platanes', 3176.1, 1403.5, 0, 0, "Petit cinéma de quartier fermé depuis 2007, poussiéreux et propre à la fois : soixante-quatre fauteuils rouges, un écran perlé, une cabine de projection au-dessus du hall. On y entre par la porte de service."),
  ('opera', 'spectacle', 'L’Opéra, entrée des artistes', None, 'Rue Joseph Serlin', 300.0, -1089.0, 0, 0, "Les coulisses, le plateau et sa cage de vingt-six mètres, la passerelle des cintres, la salle, la loge 5 et son vestiaire."),
  ('metro_bellecour', 'metro', 'Bellecour', None, 'Bellecour', None, None, -1, 0, "Correspondance sous la place : salle des billets, deux quais, tunnel."),
  ('metro_vieux_lyon', 'metro', 'Vieux Lyon', None, 'Vieux Lyon', None, None, -1, 0, "Station profonde sous la colline, au pied de la cathédrale."),
@@ -114,7 +116,8 @@ PROPRES = {'carriere': P('entree table chaise_1 chaise_2 chaise_3 fourneau porte
     'chambre': P('entree_a entree_b lit rechaud radio projecteur etagere pateres pantoufles table porte_a porte_b couloir_a couloir_b porte_c porte_d escalier'),
     'opera': P('entree_artistes coulisses_1 coulisses_2 coulisses_3 coulisses_4 monte_charge foyer cour passerelle_1 passerelle_2 passerelle_3 loge_5 vestiaire cloison saluts')}
 # portes sans façade d'immeuble relevée : x, z, cap, adresse, arrondissement ; cache = on n'y entre que par l'histoire ; porte = ce qu'on voit dehors
-FIXES = {'carriere': dict(x=-879.0, z=-971.6, cap=-2.74, adresse='place de l’Homme de la Roche, quai Pierre-Scize', arr='5e', porte='tole'),
+FIXES = {'lanterne': dict(x=3176.13, z=1403.57, cap=-.217, adresse='5 impasse des Platanes', arr='8e', porte='service', cache=1),
+    'carriere': dict(x=-879.0, z=-971.6, cap=-2.74, adresse='place de l’Homme de la Roche, quai Pierre-Scize', arr='5e', porte='tole'),
     'opera': dict(x=312.0, z=-1096.1, cap=.195, adresse='rue Joseph-Serlin', arr='1er', porte='service'),
     'chambre': dict(x=62.0, z=-588.0, cap=0., adresse='sous la Presqu’île', arr='2e', cache=1)}
 # porte exacte d'un local relevé vide par DEVANTURES (public/ville/devantures/vides.json) : x, z, cap

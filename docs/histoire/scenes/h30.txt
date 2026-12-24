@@ -1,0 +1,86 @@
+@ h30 « Signer ici » — Samedi 5 décembre, 10 h. L'étude Grandclément, rue des Remparts-d'Ainay ; un appartement du quai Saint-Antoine. Fine signe, Jo court.
+# Valfleury ne menace jamais. Il décrit la vue.
+
+== annonce [sms:valfleury] | Samedi, huit heures. Un numéro avec un très beau nom.
+1 valfleury : Vos mères ont accepté de visiter un bien, ce matin. Triple exposition. Soyez à l'étude à dix heures, nous parlerons d'elles.
+
+== etude | Trois chaises devant le bureau. Fine est assise, Zef est debout. Valfleury a posé une boîte de bugnes sur le dossier. Maître Grandclément nettoie ses lunettes pour la troisième fois.
+2 valfleury (doux) : Elles sont très bien. Il y a un balcon. On voit Fourvière, la Saône, et le vide.
+3 zef : Si vous leur touchez un cheveu…
+4 valfleury : Zef. Je leur ai fait porter des bugnes.
+5 grandclement (la voix blanche) : Compromis de cession. L'immeuble de la rue René-Leynaud, la cave de la rue Burdeau, et toutes servitudes de passage, souterraines comprises.
+6 fine : Toutes les portes.
+7 valfleury : Votre père les ouvrait. Moi, je vais les garder fermées. Elles s'useront moins.
+8 grandclement : Quarante et une pages. À parapher chacune.
+9 valfleury (il débouche un stylo, il le lui tend) : Prenez votre temps, mademoiselle. Pas trop.
+
+== balcon | L'oreille de Fine. Le téléphone est posé sur le bureau, haut-parleur ouvert.
+10 helene~Hélène, au téléphone : Je vais fort bien. On nous a servi du thé. Il est mauvais.
+11 mado~Mado, au téléphone : Y a deux messieurs très polis qui savent pas jouer à la belote.
+12 helene~Hélène, au téléphone (elle fredonne quatre notes, comme on range une phrase) : Mmm, mmm, mmm… mmm.
+13 fine (sans lever les yeux) : Mi. Ré. Do. Sol.
+14 fine (elle tousse, contre son poignet) : Trois, deux, un, cinq.
+15 jo~Jo, à l'oreille : Reçu. Gagne du temps.
+
+== page [variantes] | Il pose une question par page. Il la pose gentiment.
+16 valfleury : Vous n'aimiez pas votre père, mademoiselle ? Vous le numérotiez.
+17 valfleury : Votre frère a tué des gens, lundi. Il dort, lui ?
+18 valfleury : Vous êtes accordeuse. Vous trouvez que c'est un métier, vous, de tendre des cordes ?
+19 valfleury : Il ne vous a jamais emmenée dans la chambre du milieu. Ça ne vous a pas étonnée ?
+20 valfleury : Vous tremblez un peu. C'est l'encre, ou c'est moi ?
+21 valfleury : Il m'appelait Marcel. C'était le seul. Vous savez ce que ça fait, le dernier qui sait votre nom ?
+
+== relire [variantes] | Elle relit une clause à voix haute.
+22 fine : « Le vendeur déclare n'avoir connaissance d'aucun vice. » Lesquels ?
+23 fine : Il y a une faute, page douze. « Traboule » prend un seul L.
+24 grandclement (elle a compris ; elle ralentit) : Je me vois contrainte de vous relire l'annexe quatre. In extenso.
+25 fine : « Servitude de passage. » Pour qui ?
+26 zef : Moi, je voudrais bien qu'on me réexplique « usufruit ».
+27 grandclement : L'usufruit, monsieur Passot, est un droit réel. Je reprends depuis le code civil.
+
+== tremble [variantes] | La plume a dérapé.
+28 valfleury : Recommencez cette page. Proprement.
+29 valfleury : Ne vous pressez pas pour moi. Pressez-vous pour elles.
+
+== quai | Quai Saint-Antoine. Jo lève la tête. Au troisième, un balcon, deux chapeaux.
+30 jo (tout bas) : Triple exposition.
+
+== digicode | Un clavier de laiton. Quatre chiffres.
+31 jo : Mi, ré, do, sol.
+
+== appartement | Troisième étage. La porte est ouverte. Autour d'une table, Mado et Hélène ont des cartes en main. En face d'elles, deux gardiens en caleçon.
+32 mado (sans se retourner) : Belote.
+33 helene : Rebelote. Et dix de der. Le gilet, je vous prie, monsieur Kévin.
+34 ravaleur~Un gardien (au bord des larmes) : On a plus rien, madame.
+35 mado (elle pousse vers Jo un trousseau, deux portefeuilles, deux pistolets) : Tiens. C'est à eux.
+36 jo (longtemps) : …Vous étiez prisonnières depuis quand ?
+37 helene : Depuis neuf heures. Nous eussions pu partir vers dix heures. Mais nous menions.
+38 mado : Dis-leur qu'on va bien. Et qu'y signe rien, mon grand.
+
+== signe | L'étude. L'horloge. Il reste une page. Le téléphone de Zef vibre deux fois contre la table.
+39 zef (il lit ; il ne sourit pas) : Maman dit qu'elle a gagné un gilet.
+40 valfleury (il n'a pas bougé) : …
+41 fine (elle a encore le stylo ; elle regarde la dernière page, et elle signe) : Voilà.
+42 zef : Fine ?
+43 fine (à la notaire) : Relisez-nous la fin, maître. À voix haute.
+44 grandclement (elle se lève ; soixante-huit ans d'honnêteté dans la voix) : « Le présent acte ne prendra effet qu'à sa publication, le mercredi 9 décembre, à neuf heures. Il est établi en UN exemplaire. »
+45 grandclement : « Le prix est payable le 8 décembre au soir. En espèces. »
+46 valfleury : C'est une coquetterie de la SCI.
+47 valfleury (il range l'acte dans sa veste, il reboutonne) : Vous viendrez mardi soir. Il y aura du monde. Je cuisine.
+
+== dehors | Le trottoir. Jo les attend, un gilet d'homme sur le bras.
+48 zef : T'as SIGNÉ ?
+49 fine : Un seul exemplaire. Dans sa poche. Tant qu'il croyait qu'on refusait, il en aurait fait faire dix.
+50 jo : Un acte. Onze millions en billets. Et un film.
+51 fine : Tous les trois au même endroit. Le même soir.
+52 zef (il compte sur ses doigts, puis sur eux) : Trois trucs. On est trois.
+
+== echec_patience [variantes] | Il a refermé le dossier.
+53 valfleury : Vous jouez la montre. Moi, j'ai un balcon.
+54 valfleury (il décroche) : Ouvrez la fenêtre. Ces dames ont chaud.
+
+== echec_trop | Quarante et une pages. Quarante et une signatures. Jo est encore dans l'escalier.
+55 grandclement : …Tout est en ordre. J'en suis désolée.
+
+== bilan | Procès-verbal, B. Mermet.
+56 basile : Une signature, deux otages, trois paires de chaussettes. Le secrétaire ne joue plus jamais à la belote.

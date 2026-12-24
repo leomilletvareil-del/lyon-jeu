@@ -61,3 +61,13 @@ Lu : REPRISE, CONTRAT, CONTRAT2, VISION, équipes gens / jeu / véhicules, tout 
 - `conducteur.js` accepte tout nom de deux-roues.
 ### En cours
 - Emballage (`/tmp/emballe.log`), puis envoi à la ferme de `/tmp/etapes2.json` (21 étapes, 18 photos) ; mesure `vraijeu foule` dans la file.
+
+## 21 h 12 (reprise de 20 h 32)
+### Fait
+- **Foule déserte après un saut de caméra** : trouvée et corrigée. Quand la caméra sautait (téléportation, début de mission), l'ancien quartier gardait tout l'effectif et les nouveaux ne naissaient qu'à plus de 90 m : toutes les images de la ferme étaient vides. Mesuré maintenant : 74 à 112 personnes en vue rue de la République, 0 apparition sous les yeux à moins de 60 m.
+- Corps tombé « invisible » (`p17`) : c'était ma caméra d'essai, posée après le tri de ce qui est à l'écran ; l'essai refait le tri. Le débordement des 19 bits (réparé par le chef) touchait en plus les derniers avatars de loin ; garde-fou dans `emballe.py` et à la lecture.
+- Caméra du jeu : garde 34 cm des façades, trois rayons au lieu d'un ; `p12` venait aussi de ma caméra d'essai. Personne ne passe à travers la caméra.
+- `src/gens/pas.js` : pied posé = pied immobile pour les passants proches. Escaliers : foulée et vitesse réduites (1,5 -> 0,9 m/s en montant). Le coude ne se retourne plus d'un coup en sortant une arme longue (160° -> 47° par image).
+- `tools/gens/ferme.mjs` : mes essais sans navigateur sur la ferme.
+### En cours
+- Ferme `mvt3-205725` (8 lots) -> `shots/gens/ferme3`.

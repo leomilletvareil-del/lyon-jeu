@@ -1,0 +1,130 @@
+@ h27 « Quatre manteaux » — Mercredi 2 décembre, 8 h. Chez Mado, La Revanche, place d'Ainay, la cour des Voraces, rue Ferrandière, l'atelier. Zef, Fine, et pour la première fois Jo.
+
+== annonce [sms:fine] | Mardi soir, tard. Fine écrit à Zef, pour la première fois depuis le pont.
+1 fine : Demain, huit heures, chez ta mère. Nous serons trois. Ne pose pas de questions. Mets une chemise.
+
+== table | Chez Mado, la table du fond. Elle sort un bol, puis un autre, puis elle regarde la capitaine, et elle en sort un troisième.
+2 mado (le troisième bol à la main) : Et celle-là, elle prend quoi ?
+3 jo : Du café. Noir.
+4 mado (elle la regarde longtemps) : …C'est les oreilles.
+5 jo : Madame.
+6 mado (elle pose le pain au milieu, et elle s'en va) : Mangez. Y a du rab.
+7 zef (après un silence) : Vous m'avez menotté.
+8 jo : Avant-hier.
+9 zef : Vous m'avez demandé si ça allait.
+10 jo : Ça n'allait pas.
+11 fine : Elle sait depuis seize ans.
+12 zef : Et ça vous est jamais venu, de… je sais pas. Dire bonjour ?
+13 jo : J'ai sonné, une fois. Rue Bodin. Vous avez crié que vous vouliez rien acheter.
+14 zef (tout petit) : …C'était quand ?
+15 jo : Un dimanche. J'avais mis une robe.
+
+== monplaisir | Zef tourne sa cuillère. Il n'a pas mis de sucre.
+16 zef : J'avais quatorze ans. Monplaisir, un trottoir. Il tenait une fille par les épaules. En noir. Elle pleurait.
+17 jo (elle pose sa tasse) : 2007.
+18 zef : J'ai cru que… Dix-neuf ans, que j'ai cru ça.
+19 jo : C'était l'enterrement de ma mère.
+20 zef (longtemps après) : Je lui ai plus parlé. À cause de ça.
+21 jo : Il disait : Zef, il boude. Ça lui passera.
+22 zef : …
+23 jo (à tous les deux, d'un coup) : Pour les amendes, je m'excuse.
+24 fine : Sept ans d'amendes.
+25 jo : Un seul dossier. Un seul suspect, toujours à deux endroits à la fois. Aucun juge n'y a jamais touché.
+26 zef : C'était vous, ça ?
+27 jo : C'est tout ce que j'ai trouvé, comme cadeau.
+
+== plan | Elle pose sur la nappe quatre cartons blancs, de la taille d'une photographie.
+28 jo : Quatre maisons, quatre photographies. Il me les faut côte à côte.
+29 zef : Et on leur demande ?
+30 fine : Chacun sa manière.
+
+== durance_morts | La Revanche. Zef est monté à bord les mains vides. Personne ne lui dit bonjour.
+31 zef : J'ai besoin de la photo.
+32 durance : On enterre demain. T'es venu pour ça ?
+33 zef : Non. …Si. J'ai pas su où me mettre.
+34 durance (elle jette la photographie à ses pieds) : Ramasse.
+35 durance : Le jour où on fera le compte, tu seras là. Debout.
+36 zef : J'y serai.
+
+== durance_vivants | La Revanche. Zef est monté à bord les mains vides.
+37 durance : T'as pas ton fusil ?
+38 zef : Je l'ai rendu.
+39 durance (elle lui lance la photographie) : Tiens. Elle nous a fait assez de mal.
+40 durance : La prochaine fois que tu viens à une veillée, tu sonnes.
+
+== hortense | Place d'Ainay, le petit salon. Hortense a éteint son appareil. Son sac est ouvert, sur le canapé, entre elles deux. Edmond se tient derrière, droit comme une pendule.
+41 hortense : Vous venez pour le piano, mon petit ? Il est encore juste. C'est agaçant.
+42 fine (plus fort) : Je venais prendre de ses nouvelles.
+43 hortense : De qui ?
+44 fine : Du PIANO.
+45 hortense (elle boit une gorgée de thé) : Ne criez pas. J'ai éteint.
+
+== surprise [variantes] | Edmond a tourné la tête.
+46 edmond : Mademoiselle chercherait-elle le sucre ?
+47 edmond : Mademoiselle a laissé tomber sa main.
+48 edmond : Le sac de Madame n'est pas accordable.
+
+== hortense_fin | Edmond la raccompagne jusqu'à la porte.
+49 edmond (sans bouger les lèvres) : Madame s'apercevra vers cinq heures qu'il lui manque une photographie.
+50 fine : …
+51 edmond : Je n'aurai rien vu avant le quart.
+
+== solene | La cour des Voraces. Assemblée extraordinaire. La capitaine est debout au milieu, en noir, toute seule.
+52 bebert (un papier à bout de bras) : Motion une : la police a-t-elle le droit de parler dans la cour ?
+53 solene : Pour ? …Contre ? …Adoptée. Vous avez deux minutes.
+54 jo : Il me faut la photographie que vous avez reçue.
+55 solene : C'est une pièce de la Mutuelle. Il faut un vote.
+
+== solene_ordre | Elle a donné un ordre. Vingt-trois paires de bras se croisent.
+56 bebert : On obéit pas ! C'est dans les statuts ! Page un !
+
+== solene_priere | Elle a dit s'il vous plaît.
+57 solene : Vingt-trois contre. Mais ils ont été touchés. Vous avez encore une minute.
+
+== solene_perdre | Elle a trouvé.
+58 jo : Je dépose une motion. « La police est déclarée indésirable dans cette cour. À vie. »
+59 bebert (saisi) : …Contre elle-même ?
+60 jo : En échange, la police emporte la photographie. Et elle ne revient pas.
+61 solene (elle a compris ; elle range un sourire) : Qui est pour ?
+62 bebert : TOUT LE MONDE ! C'est historique !
+63 solene (elle lui tend la photographie, sous le bruit) : Vous feriez une bonne secrétaire.
+64 jo : Je sais perdre un vote.
+
+== come | La Fonte, rue Ferrandière. Bienveillance y donne une séance de « froid conscient ». Côme est dans un bac de glace jusqu'au menton, les yeux fermés. Il sourit. Loïc tient un chronomètre et une serviette.
+65 loic (tout bas) : Monsieur Passot ! Il ne faut pas lui parler. Il est à quatre degrés.
+66 come (les yeux fermés) : Laisse, Loïc. Zef. Je t'accueille.
+67 zef : Je voudrais la photo que t'as reçue.
+68 come : Je sens une demande. Je la regarde passer. Comme un nuage.
+69 zef (à Loïc) : Elle est où, la glace ?
+
+== glace | Un seau, puis un autre.
+70 come : C'est… intéressant.
+71 come : Deux degrés. Je remercie… mes orteils.
+72 come (les dents) : Je ne négocie p-pas… avec le f-froid…
+73 come (d'une autre voix, très vite) : Dans mon sac, la poche de devant, Loïc, donne-lui la photo, LOÏC.
+
+== come_fin | La photographie est déjà dans la main de Loïc.
+74 loic : Je l'avais préparée.
+75 zef : T'es un bon, Loïc.
+76 loic (ému) : C'est pour mon rapport de stage.
+
+== compare | L'atelier de Fine, le soir. Une table lumineuse. Quatre photographies : l'escalier des Chazeaux, la nuit, quelqu'un de dos.
+77 fine : Un ciré. Un bleu de travail. Un manteau de laine. Une doudoune sans manches.
+78 zef : Quatre types.
+79 jo : Un seul. Regardez autour de lui.
+
+== trouve | Ce qui ne change pas, d'une photographie à l'autre.
+80 fine : La même goutte, sur l'objectif. Au même endroit.
+81 zef : La même affiche. Déchirée pareil.
+82 jo : La même marche. Elle brille pareil.
+
+== compare_fin | Les quatre images, l'une sur l'autre. Il n'en reste qu'une.
+83 jo : Sur la vraie, il n'y a personne derrière lui.
+84 zef (il les aligne, bord à bord) : On lui a changé quatre fois de manteau.
+85 fine (elle lève une photographie devant la lampe) : Le papier. En transparence.
+86 jo (elle lit) : « Groupe Valfleury. Direction du Patrimoine. »
+87 zef : Il nous a donné des bugnes.
+88 fine : Il nous a parlé d'un escalier. Le premier jour. Devant le cercueil.
+
+== bilan | Procès-verbal, B. Mermet.
+89 basile : Quatre pièces versées au dossier. La police est indésirable à vie. Le secrétaire a levé les deux mains.
