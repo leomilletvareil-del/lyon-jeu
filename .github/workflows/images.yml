@@ -6,14 +6,24 @@ on:
 permissions:
   contents: write
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      lots: ${{ steps.p.outputs.lots }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
+      - id: p
+        run: echo "lots=$(jq -c . tools/ferme/commande.json)" >> "$GITHUB_OUTPUT"
   photo:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux", "q": "legere"}]
+        lot: ${{ fromJSON(needs.plan.outputs.lots) }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }

@@ -59,7 +59,7 @@ def main():
         at, idl = {a[2:]: z[a] for a in z.files if a.startswith('l_') and a != 'l_idx'}, z['l_idx']; cap = 2600 if cle in GRANDS else 1000 if cle in BATIMENTS and cle not in VILLE or cle in PONTS else 600
         if len(idl) > cap * 3.9:                                            # au-delà : « loin.pk » dépasserait ses 3 Mo ; résultat gardé d'une fois sur l'autre
             r = os.path.join(memo, cle + '.loin.npz')
-            if not os.path.exists(r) or os.path.getmtime(r) < os.path.getmtime(f): from fabrique import allege; at, idl = allege(at, idl.reshape(-1).astype('u4'), cap, cle + '_l', None, .6); np.savez(r, idx=idl, **at)
+            if not os.path.exists(r) or os.path.getmtime(r) < os.path.getmtime(f): from fabrique import allege; os.environ['SLOPPY'] = '1' if genre == 'pont' else ''; at, idl = allege(at, idl.reshape(-1).astype('u4'), cap, cle + '_l', None, .6); np.savez(r, idx=idl, **at)
             else: q = np.load(r); at, idl = {a: q[a] for a in q.files if a != 'idx'}, q['idx']
         noeuds.append(dict(nom=cle, prims=[dict(attrs=at, idx=idl, mat=0)]))
         info.append(dict(cle=cle, nom=nom, genre=genre, s=[I, J], min=lo.round(1).tolist(), max=hi.round(1).tolist(), bas=nu[:3].round(3).tolist(), haut=nu[3:6].round(3).tolist(), force=round(float(nu[6]), 2), im=[k, x, y, c], tri=len(idl) // 3, pres=os.path.getsize(DEST + cle + '.glb'), **({'teinte': TEINTE[cle]} if cle in TEINTE else {}), **({'tel': t} if (t := telephone(cle, genre)) else {})))

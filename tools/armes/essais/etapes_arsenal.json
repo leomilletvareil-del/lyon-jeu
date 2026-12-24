@@ -1,0 +1,32 @@
+[
+ {
+  "nom": "prepare",
+  "js": "const j = __game.jeu, S = j.armes, dors = (ms) => new Promise((r) => setTimeout(r, ms)); j.loi.muet = true; j.cycle = false; await j.tp(276, -470, 3.12, { pied: true }); __game.avance(1); await __game.force(); for (const k of ['pistolet', 'gros_pistolet', 'revolver', 'pm', 'pompe', 'assaut', 'carabine', 'precision', 'mitrailleuse', 'lance_grenades', 'lance_roquettes', 'batte', 'couteau']) S.donne(k, { munitions: 30 }); S.donne('grenade', { munitions: 4 }); for (let i = 0; i < 34; i++) { __game.avance(1.4); await dors(60); } const A = S.arsenal; window.__carte = () => { const P = j.R.renderer.properties; return A.prets.filter((d) => d.masque && P.get(d.masque).__webglTexture).map((d) => d.cle); }; return ['armes ' + (S.sac.liste().length - 1), 'fichiers gardés ' + A.fichiers.size, 'montées : ' + A.prets.map((d) => d.cle).join(' '), 'sur la carte : ' + __carte().join(' ')]"
+ },
+ {
+  "nom": "toutes, l'une après l'autre",
+  "js": "const j = __game.jeu, S = j.armes, A = S.arsenal, dors = (ms) => new Promise((r) => setTimeout(r, ms)), L = []; for (const c of S.sac.liste()) { if (c === 'poing') continue; const t = performance.now(); S.prend(c, true); let ok = 0; for (let i = 0; i < 200 && !ok; i++) { ok = S.vue && S.vue.cle === c; if (!ok) await dors(5); } L.push(c + ' ' + (ok ? Math.round(performance.now() - t) + ' ms' : 'ABSENTE')); __game.avance(0.2); __game.dessine(); } const avant = __carte().length; for (let i = 0; i < 9; i++) { __game.avance(1.4); await dors(20); } return [L.join(', '), 'sur la carte juste après : ' + avant, 'dix secondes plus tard : ' + __carte().join(' ')]"
+ },
+ {
+  "nom": "le pistolet, rendu puis repris",
+  "js": "const j = __game.jeu, S = j.armes, dors = (ms) => new Promise((r) => setTimeout(r, ms)); const la = S.arsenal.cache.has('pistolet'); S.prend('pistolet', true); for (let i = 0; i < 200 && S.vue?.cle !== 'pistolet'; i++) await dors(5); S.corps.changeVue?.('yeux'); __game.En.appuie('viser', true); __game.avance(1); return ['encore monté avant : ' + la, 'en main : ' + S.vue?.cle]",
+  "avance": 0.05,
+  "photo": "arsenal_pistolet"
+ },
+ {
+  "nom": "le fusil",
+  "js": "const j = __game.jeu, S = j.armes, dors = (ms) => new Promise((r) => setTimeout(r, ms)); S.sac.monte('assaut', 'lunette'); S.prend('assaut', true); for (let i = 0; i < 200 && S.vue?.cle !== 'assaut'; i++) await dors(5); __game.En.appuie('viser', false); __game.avance(1); return S.vue?.cle",
+  "avance": 0.05,
+  "photo": "arsenal_fusil"
+ },
+ {
+  "nom": "lunette",
+  "js": "const S = __game.jeu.armes, dors = (ms) => new Promise((r) => setTimeout(r, ms)); S.corps.changeVue?.('epaule'); const avant = !!document.querySelector('#lunette'); S.prend('precision', true); for (let i = 0; i < 200 && S.vue?.cle !== 'precision'; i++) await dors(5); __game.avance(0.6); __game.En.appuie('viser', true); __game.avance(1.5); return ['cadre présent avant : ' + avant, 'pendant : ' + !!document.querySelector('#lunette.on'), 'distance ' + document.querySelector('#lunette em')?.textContent]",
+  "avance": 0.05,
+  "photo": "arsenal_lunette"
+ },
+ {
+  "nom": "lunette quittée",
+  "js": "__game.En.appuie('viser', false); __game.avance(0.8); const un = !!document.querySelector('#lunette'); __game.En.appuie('viser', true); __game.avance(1.5); const deux = document.querySelector('#lunette em')?.textContent; __game.En.appuie('viser', false); __game.avance(0.8); return ['cadre restant : ' + un, 'revient avec sa distance : ' + deux, 'puis repart : ' + !document.querySelector('#lunette')]"
+ }
+]
