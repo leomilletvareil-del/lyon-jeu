@@ -1,0 +1,98 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 04:48:28 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o079", "etape": "vox", "faire": "voix.prod:ouvrier"}
+942 répliques restent, ce lot en prend 60
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 04:50:00.952555603 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 71
+ambiance_passants_39_passante BON 2.977 {'prises': 2, 'duree': np.float64(1.19), 'per': 0.0, 'mos': 2.62, 'sim': 0.546, 'f0': 190.7, 's': 32.5} 
+ambiance_passants_40_passant BON 4.365 {'prises': 2, 'duree': np.float64(2.45), 'per': 0.0, 'mos': 4.5, 'sim': 0.632, 'f0': 154.2, 's': 19.5} 
+ambiance_passants_41_passant BON 3.458 {'prises': 2, 'duree': np.float64(1.52), 'per': 0.0, 'mos': 3.59, 'sim': 0.447, 'f0': 272.8, 's': 17.3} 
+ambiance_passants_42_passante FAIBLE 3.583 {'prises': 4, 'duree': np.float64(1.93), 'per': 0.0, 'mos': 4.19, 'sim': 0.397, 'f0': 340.3, 's': 28.3} 
+ambiance_passants_43_passant BON 3.789 {'prises': 2, 'duree': np.float64(1.34), 'per': 0.059, 'mos': 4.04, 'sim': 0.646, 'f0': 123.3, 's': 9.5} Y'a de la place pour deux, non ?
+ambiance_passants_44_passante BON 3.147 {'prises': 2, 'duree': np.float64(1.1), 'per': 0.0, 'mos': 3.16, 'sim': 0.588, 'f0': 216.8, 's': 9.3} 
+ambiance_passants_45_passant BON 4.266 {'prises': 4, 'duree': np.float64(2.41), 'per': 0.0, 'mos': 4.24, 'sim': 0.652, 'f0': 165.9, 's': 33.4} 
+ambiance_passants_46_passante BON 4.207 {'prises': 2, 'duree': np.float64(1.88), 'per': 0.0, 'mos': 4.22, 'sim': 0.63, 'f0': 232.8, 's': 25.4} 
+ambiance_passants_47_passant BON 3.821 {'prises': 2, 'duree': np.float64(1.37), 'per': 0.0, 'mos': 3.23, 'sim': 0.702, 'f0': 201.5, 's': 15.3} 
+ambiance_passants_48_passante BON 4.091 {'prises': 2, 'duree': np.float64(1.59), 'per': 0.0, 'mos': 4.03, 'sim': 0.625, 'f0': 196.4, 's': 15.1} 
+ambiance_passants_49_passant BON 4.32 {'prises': 2, 'duree': np.float64(2.02), 'per': 0.0, 'mos': 4.25, 'sim': 0.674, 'f0': 115.9, 's': 20.4} 
+ambiance_passants_50_passante BON 3.98 {'prises': 2, 'duree': np.float64(2.54), 'per': 0.0, 'mos': 3.86, 'sim': 0.644, 'f0': 311.3, 's': 23.0} 
+ambiance_passants_51_passant BON 3.703 {'prises': 2, 'duree': np.float64(1.11), 'per': 0.059, 'mos': 3.7, 'sim': 0.692, 'f0': 154.6, 's': 17.5} Klaxon Page, j'habite ici !
+ambiance_passants_52_passante BON 3.544 {'prises': 2, 'duree': np.float64(1.07), 'per': 0.111, 'mos': 4.42, 'sim': 0.633, 'f0': 315.9, 's': 15.0} Mais il dit pas bien celui-là ?
+ambiance_passants_53_passant BON 3.634 {'prises': 2, 'duree': np.float64(1.06), 'per': 0.0, 'mos': 2.81, 'sim': 0.722, 'f0': 96.2, 's': 13.7} 
+ambiance_passants_54_passante BON 4.11 {'prises': 2, 'duree': np.float64(1.49), 'per': 0.0, 'mos': 4.34, 'sim': 0.556, 'f0': 388.8, 's': 15.5} 
+ambiance_passants_55_passant BON 3.862 {'prises': 2, 'duree': np.float64(2.12), 'per': 0.0, 'mos': 3.92, 'sim': 0.548, 'f0': 101.3, 's': 13.8} 
+ambiance_passants_56_passante BON 3.789 {'prises': 2, 'duree': np.float64(2.42), 'per': 0.0, 'mos': 4.44, 'sim': 0.41, 'f0': 334.1, 's': 13.6} 
+ambiance_passants_57_passant BON 3.938 {'prises': 2, 'duree': np.float64(1.29), 'per': 0.0, 'mos': 3.81, 'sim': 0.61, 'f0': 238.4, 's': 10.2} 
+ambiance_passants_58_passante BON 3.636 {'prises': 2, 'duree': np.float64(2.03), 'per': 0.0, 'mos': 3.1, 'sim': 0.704, 'f0': 236.8, 's': 13.1} 
+ambiance_passants_59_passant BON 3.408 {'prises': 2, 'duree': np.float64(3.21), 'per': 0.091, 'mos': 4.2, 'sim': 0.611, 'f0': 229.3, 's': 18.9} Qu'on continue comme ça, tu vas trouver plus nerveux que toi !
+ambiance_passants_60_passante BON 4.154 {'prises': 2, 'duree': np.float64(3.6), 'per': 0.0, 'mos': 4.24, 'sim': 0.651, 'f0': 166.4, 's': 28.1} 
+ambiance_passants_61_passant BON 3.794 {'prises': 2, 'duree': np.float64(1.6), 'per': 0.0, 'mos': 3.95, 'sim': 0.599, 'f0': 117.9, 's': 11.8} 
+ambiance_passants_62_passante BON 3.748 {'prises': 2, 'duree': np.float64(2.64), 'per': 0.067, 'mos': 4.28, 'sim': 0.623, 'f0': 436.3, 's': 23.5} Y'en a qui se croient tout seuls au monde ! Eh ben non !
+ambiance_passants_63_passant BON 3.462 {'prises': 2, 'duree': np.float64(2.08), 'per': 0.0, 'mos': 3.12, 'sim': 0.637, 'f0': 121.8, 's': 19.2} 
+ambiance_passants_64_passante BON 4.002 {'prises': 2, 'duree': np.float64(1.54), 'per': 0.0, 'mos': 4.36, 'sim': 0.513, 'f0': 246.5, 's': 10.6} 
+ambiance_passants_65_passant BON 4.26 {'prises': 2, 'duree': np.float64(2.04), 'per': 0.0, 'mos': 4.12, 'sim': 0.679, 'f0': 261.8, 's': 13.8} 
+ambiance_passants_66_passante BON 4.095 {'prises': 2, 'duree': np.float64(3.98), 'per': 0.0, 'mos': 4.1, 'sim': 0.609, 'f0': 360.2, 's': 21.7} 
+ambiance_passants_67_passant BON 3.539 {'prises': 2, 'duree': np.float64(0.93), 'per': 0.0, 'mos': 3.41, 'sim': 0.595, 'f0': 160.0, 's': 8.9} 
+ambiance_passants_68_passante BON 4.117 {'prises': 2, 'duree': np.float64(3.25), 'per': 0.0, 'mos': 4.56, 'sim': 0.504, 'f0': 286.8, 's': 19.6} 
+ambiance_passants_69_passant BON 4.154 {'prises': 2, 'duree': np.float64(1.76), 'per': 0.0, 'mos': 4.16, 'sim': 0.621, 'f0': 97.3, 's': 14.1} 
+ambiance_passants_70_passante BON 3.536 {'prises': 2, 'duree': np.float64(1.98), 'per': 0.0, 'mos': 3.56, 'sim': 0.615, 'f0': 248.7, 's': 12.5} 
+ambiance_passants_71_passant BON 3.906 {'prises': 2, 'duree': np.float64(2.34), 'per': 0.0, 'mos': 3.6, 'sim': 0.648, 'f0': 204.3, 's': 14.9} 
+ambiance_passants_72_passante BON 3.135 {'prises': 2, 'duree': np.float64(2.12), 'per': 0.0, 'mos': 3.13, 'sim': 0.415, 'f0': 303.6, 's': 15.7} 
+ambiance_passants_73_passant BON 4.146 {'prises': 2, 'duree': np.float64(3.17), 'per': 0.0, 'mos': 4.01, 'sim': 0.689, 'f0': 154.7, 's': 18.7} 
+ambiance_passants_74_passante BON 4.107 {'prises': 2, 'duree': np.float64(2.8), 'per': 0.037, 'mos': 4.13, 'sim': 0.708, 'f0': 297.5, 's': 15.4} 
+ambiance_passants_75_passant BON 3.558 {'prises': 4, 'duree': np.float64(2.75), 'per': 0.0, 'mos': 3.83, 'sim': 0.546, 'f0': 117.2, 's': 33.5} 
+ambiance_passants_76_passant BON 3.647 {'prises': 2, 'duree': np.float64(1.45), 'per': 0.0, 'mos': 3.49, 'sim': 0.558, 'f0': 148.4, 's': 9.3} 
+ambiance_passants_77_passante BON 3.316 {'prises': 2, 'duree': np.float64(0.95), 'per': 0.0, 'mos': 3.02, 'sim': 0.525, 'f0': 260.2, 's': 8.3} 
+ambiance_passants_78_passant BON 3.777 {'prises': 2, 'duree': np.float64(1.48), 'per': 0.0, 'mos': 4.17, 'sim': 0.515, 'f0': 124.9, 's': 11.7} 
+ambiance_passants_79_passante BON 3.815 {'prises': 2, 'duree': np.float64(0.85), 'per': 0.0, 'mos': 4.3, 'sim': 0.556, 'f0': 196.9, 's': 7.6} 
+ambiance_passants_80_passant FAIBLE -3.942 {'prises': 4, 'duree': np.float64(1.38), 'per': 0.833, 'mos': 2.82, 'sim': 0.056, 'f0': 106.7, 's': 47.9} Hmm.
+ambiance_passants_81_passante BON 3.962 {'prises': 2, 'duree': np.float64(0.82), 'per': 0.0, 'mos': 4.19, 'sim': 0.567, 'f0': 258.6, 's': 7.7} 
+ambiance_passants_82_passant BON 3.296 {'prises': 2, 'duree': np.float64(1.2), 'per': 0.0, 'mos': 2.78, 'sim': 0.576, 'f0': 136.1, 's': 8.2} 
+ambiance_passants_83_passante BON 3.781 {'prises': 2, 'duree': np.float64(0.85), 'per': 0.0, 'mos': 4.27, 'sim': 0.549, 'f0': 232.2, 's': 7.5} 
+ambiance_passants_84_passant BON 4.005 {'prises': 2, 'duree': np.float64(0.81), 'per': 0.0, 'mos': 3.96, 'sim': 0.603, 'f0': 100.6, 's': 7.4} 
+ambiance_passants_85_passante BON 3.825 {'prises': 2, 'duree': np.float64(1.65), 'per': 0.0, 'mos': 4.14, 'sim': 0.499, 'f0': 209.9, 's': 13.1} 
+ambiance_passants_86_passant BON 2.938 {'prises': 2, 'duree': np.float64(0.59), 'per': 0.0, 'mos': 3.3, 'sim': 0.367, 'f0': 139.2, 's': 6.7} 
+ambiance_passants_87_passante BON 3.52 {'prises': 2, 'duree': np.float64(0.88), 'per': 0.0, 'mos': 3.21, 'sim': 0.661, 'f0': 181.6, 's': 7.3} 
+ambiance_passants_88_passant BON 3.985 {'prises': 2, 'duree': np.float64(2.25), 'per': 0.0, 'mos': 3.9, 'sim': 0.609, 'f0': 120.3, 's': 13.3} 
+ambiance_passants_89_passante BON 3.667 {'prises': 2, 'duree': np.float64(2.09), 'per': 0.0, 'mos': 3.15, 'sim': 0.652, 'f0': 257.5, 's': 13.8} 
+ambiance_passants_90_passant BON 2.856 {'prises': 2, 'duree': np.float64(0.89), 'per': 0.0, 'mos': 3.26, 'sim': 0.365, 'f0': 148.3, 's': 9.4} 
+ambiance_passants_91_passante BON 2.954 {'prises': 2, 'duree': np.float64(0.74), 'per': 0.0, 'mos': 3.64, 'sim': 0.392, 'f0': 281.0, 's': 7.4} 
+ambiance_passants_92_passant BON 3.793 {'prises': 2, 'duree': np.float64(1.26), 'per': 0.0, 'mos': 3.8, 'sim': 0.601, 'f0': 109.7, 's': 10.0} 
+ambiance_passants_93_passante BON 3.557 {'prises': 2, 'duree': np.float64(1.05), 'per': 0.0, 'mos': 4.15, 'sim': 0.461, 'f0': 271.1, 's': 7.7} 
+ambiance_passants_94_passant BON 4.134 {'prises': 2, 'duree': np.float64(1.22), 'per': 0.0, 'mos': 3.94, 'sim': 0.669, 'f0': 254.8, 's': 10.9} 
+ambiance_passants_95_passante BON 3.994 {'prises': 2, 'duree': np.float64(0.87), 'per': 0.0, 'mos': 3.89, 'sim': 0.659, 'f0': 164.0, 's': 6.3} 
+ambiance_passants_96_passant BON 3.244 {'prises': 2, 'duree': np.float64(0.93), 'per': 0.0, 'mos': 2.63, 'sim': 0.592, 'f0': 94.5, 's': 10.9} 
+ambiance_passants_97_passante BON 3.893 {'prises': 2, 'duree': np.float64(1.53), 'per': 0.0, 'mos': 3.98, 'sim': 0.561, 'f0': 413.3, 's': 9.5} 
+ambiance_passants_98_passant BON 3.891 {'prises': 2, 'duree': np.float64(1.38), 'per': 0.0, 'mos': 3.62, 'sim': 0.716, 'f0': 97.0, 's': 12.0} 
+temps moteur {'langue': 251, 'dit': 396, 'vae': 66} audio 112 s
+fini en 991 s
+Thu Dec 24 05:05:29 UTC 2026
