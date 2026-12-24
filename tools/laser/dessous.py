@@ -131,11 +131,11 @@ def croisements(P, T_, S, L, F):
             R_ += [(x, y, w, l / 2 + (2.2 if h in O.LARG and O.LARG[h] > 4 else 1.4), float(s), float(bosse)) for (x, y), w, s in zip(q[r], e, dans)]
     return np.array(R_, float).reshape(-1, 6), noms, np.array(BO, float).reshape(-1, 3)
 def melange(p):
-    """cases à mi-hauteur entre un tablier et ce qui passe dessous : plus de 60 cm sous un voisin proche, et presque personne à leur niveau"""
+    """cases à mi-hauteur entre un tablier et ce qui passe dessous (plus de 60 cm sous un voisin proche), ou perchées au-dessus (arcs, câbles, poteaux), et presque personne à leur niveau"""
     v = np.where(np.isfinite(p), p, -1e3).astype(np.float32); M = cv2.dilate(v, np.ones((5, 5), np.uint8)); s = np.zeros(p.shape, np.float32); q = np.pad(v, 2, constant_values=-1e3); n, m = p.shape
     for dj in range(5):
         for di in range(5): s += np.abs(q[dj:dj + n, di:di + m] - v) < .2
-    return np.isfinite(p) & (M - v > .6) & (s < 10)
+    b = cv2.erode(np.where(np.isfinite(p), p, 1e3).astype(np.float32), np.ones((5, 5), np.uint8)); return np.isfinite(p) & ((M - v > .6) | (v - b > 1.2)) & (s < 10)
 def cases(P, r, ox, oz):
     """cases d'un secteur à moins de r de leur point le plus proche : (j, i, indice du point)"""
     k = np.nonzero((P[:, 0] > ox - r.max()) & (P[:, 0] < ox + 512 + r.max()) & (P[:, 1] > oz - r.max()) & (P[:, 1] < oz + 512 + r.max()))[0]; m = np.zeros((513, 513), np.uint8)
@@ -151,7 +151,8 @@ def refait(I, J, T_, C, D, BO):
     for c in sorted(D):                                                       # du pont le plus bas au plus haut
         X, Y, W, B, V = D[c]; j, i, a = cases(X, W, ox, oz)
         if not len(j): continue
-        y = Y[a]; q = p[j, i]; vide = y - h[j, i] > .45; loin = ~(np.abs(q - y) <= .45); dessus = q > y + 1.5; k = vide & loin & ~(dessus & ~vu[j, i]) & np.where(B[a], V[a], True) & ~cote[j, i]; p[j[k], i[k]] = y[k]; vu[j, i] = True; st['tablier'] = st.get('tablier', 0) + int(k.sum())
+        y = Y[a]; q = p[j, i]; vide = y - h[j, i] > .45; pr = np.nonzero((X[:, 0] > ox - 40) & (X[:, 0] < ox + 552) & (X[:, 1] > oz - 40) & (X[:, 1] < oz + 552))[0]; e, v = cKDTree(X[pr]).query(np.c_[i + ox, j + oz], k=min(12, len(pr))); e, v = e.reshape(len(j), -1), pr[v.reshape(len(j), -1)]
+        juste = ((e <= W[v] + .5) & (np.abs(Y[v] - q[:, None]) <= .45)).any(1); k = vide & ~juste & np.where(B[a], V[a], True) & ~cote[j, i]; p[j[k], i[k]] = y[k]; vu[j, i] = True; st['tablier'] = st.get('tablier', 0) + int(k.sum())      # une mesure n'est gardée que si un des ponts d'ici passe à cette hauteur
     for _ in range(2):
         b = melange(p)
         if b.any(): p[b] = np.nan

@@ -52,17 +52,23 @@ float lyCascade( int i, vec3 p, vec3 n, float nl, float phi ) {
   float ec = P.x > 1. ? .4 * P.x : P.x; // la cascade de la ville a des texels de 2 m : on décale moins, sinon les ombres rétrécissent
   vec3 c = ( lyOmbreM[ i ] * vec4( p + n * ec * ( 1.2 + 2.2 * ( 1. - nl ) ) + lySoleilDir * ec * .6, 1. ) ).xyz;
   float uvm = P.z / P.x; // uv d'atlas par mètre
-  float r = lyOmbreR.x;
+  float r = lyOmbreR.x; vec2 g = vec2( cos( phi ), sin( phi ) ); // une seule direction tirée au sort, puis tournée : ni cosinus ni sinus dans les boucles
   #if LY_TAPS > 9
   if ( lyOmbreR.y > 0. && i < 2 ) { // distance de l'obstacle, encadrée par quelques comparaisons décalées vers le soleil
-    float a = 0., b = 0.;
-    for ( int k = 0; k < 4; k ++ ) { float t = phi + float( k ) * 1.5708; vec2 o = vec2( cos( t ), sin( t ) ) * .16 * uvm * LY_RAP; a += lyTap( vec3( c.xy + o, c.z LY_VERS 2.5 * P.w ) ); b += lyTap( vec3( c.xy - o * 1.9, c.z LY_VERS 11. * P.w ) ); }
+    float a = 0., b = 0.; vec2 h = g;
+    for ( int k = 0; k < 4; k ++ ) { vec2 o = h * .16 * uvm * LY_RAP; h = vec2( - h.y, h.x ); a += lyTap( vec3( c.xy + o, c.z LY_VERS 2.5 * P.w ) ); b += lyTap( vec3( c.xy - o * 1.9, c.z LY_VERS 11. * P.w ) ); }
     r += lyOmbreR.y * ( ( 1. - a * .25 ) * 2.5 + ( 1. - b * .25 ) * 12. );
   }
   #endif
   r = max( r * uvm, P.z * 1.35 );
   float s = 0.;
-  for ( int k = 0; k < LY_TAPS; k ++ ) { float t = float( k ) * 2.39996323 + phi; s += lyTap( vec3( c.xy + LY_RAP * vec2( cos( t ), sin( t ) ) * sqrt( ( float( k ) + .5 ) / float( LY_TAPS ) ) * r, c.z ) ); }
+  #if LY_TAPS > 9
+  { // le centre et quatre points du bord : presque partout ils sont d'accord (plein soleil ou pleine ombre) et on s'arrête là ; seule la pénombre paie toutes les lectures
+    vec2 h = vec2( g.x * .7071 - g.y * .7071, g.x * .7071 + g.y * .7071 ) * r * .94; float q = lyTap( c ); for ( int k = 0; k < 4; k ++ ) { q += lyTap( vec3( c.xy + LY_RAP * h, c.z ) ); h = vec2( - h.y, h.x ); }
+    if ( q < .01 ) return 0.; if ( q > 4.99 ) return 1.;
+  }
+  #endif
+  for ( int k = 0; k < LY_TAPS; k ++ ) { s += lyTap( vec3( c.xy + LY_RAP * g * sqrt( ( float( k ) + .5 ) / float( LY_TAPS ) ) * r, c.z ) ); g = vec2( - g.x * .737369 - g.y * .675490, g.x * .675490 - g.y * .737369 ); }
   return s / float( LY_TAPS );
 }
 /** une seule lecture : le point est-il au soleil ? */

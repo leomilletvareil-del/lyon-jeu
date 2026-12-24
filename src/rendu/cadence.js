@@ -7,12 +7,13 @@ export function creerCadence(R, regleEchelle) {
   const libres = [], vol = [], noms = [], duree = new Float32Array(45); let ouvert = null, image = 0, tour = 0, vise = null, i = 0, attente = 2, lourd = 0, leger = 0, plafond = R.echelle, depuis = 0, sature = 0, joue = 0;
   const demarre = (nom) => { if (vol.length > 10) return; const q = libres.pop() || gl.createQuery(); gl.beginQuery(ext.TIME_ELAPSED_EXT, q); ouvert = { q, nom }; };
   const arrete = () => { if (ouvert) { gl.endQuery(ext.TIME_ELAPSED_EXT); vol.push(ouvert); ouvert = null; } };
-  const releve = () => { // les réponses arrivent deux ou trois images plus tard ; on ne les attend jamais
-    if (vol.length && gl.getParameter(ext.GPU_DISJOINT_EXT)) { for (const v of vol) libres.push(v.q); vol.length = 0; return; }
-    while (vol.length && gl.getQueryParameter(vol[0].q, gl.QUERY_RESULT_AVAILABLE)) { const v = vol.shift(), ms = gl.getQueryParameter(v.q, gl.QUERY_RESULT) / 1e6; libres.push(v.q); if (!(ms >= 0 && ms < 500)) continue; if (v.nom === 'image') C.gpu = C.gpu ? C.gpu + (ms - C.gpu) * .12 : ms; else C.passes[v.nom] = C.passes[v.nom] ? C.passes[v.nom] + (ms - C.passes[v.nom]) * .25 : ms; } };
+  // les réponses arrivent deux ou trois images plus tard ; on ne les attend jamais. Une mesure sur huit images seulement, et jamais getParameter (GPU_DISJOINT) : cette question arrête le jeu jusqu'à ce que la carte ait tout fini (580 ms vus sur un Mac) ; une mesure faussée est écartée par la médiane
+  const der = [], med = () => { const l = der.slice().sort((a, b) => a - b); return l[l.length >> 1]; };
+  const releve = () => {
+    while (vol.length && gl.getQueryParameter(vol[0].q, gl.QUERY_RESULT_AVAILABLE)) { const v = vol.shift(), ms = gl.getQueryParameter(v.q, gl.QUERY_RESULT) / 1e6; libres.push(v.q); if (!(ms >= 0 && ms < 500)) continue; if (v.nom === 'image') { der.push(ms); if (der.length > 5) der.shift(); C.gpu = C.gpu ? C.gpu + (med() - C.gpu) * .3 : ms; } else C.passes[v.nom] = C.passes[v.nom] ? C.passes[v.nom] + (ms - C.passes[v.nom]) * .25 : ms; } };
   const C = {
     mesurable, detail: false, gpu: 0, duree: 0, passes: {}, /** durée visée d'une image (s) */ cible: 1 / 60, limite: '', /** 0 tout ; 1 et 2 : ce qui se voit le moins est allégé */ palier: 0, palierMax: 2,
-    debut() { if (!mesurable) return; arrete(); image++; vise = C.detail && noms.length && image & 1 ? noms[tour++ % noms.length] : null; if (!vise) demarre('image'); },
+    debut() { if (!mesurable) return; arrete(); image++; if (!C.detail && image & 7) return; vise = C.detail && noms.length && image & 1 ? noms[tour++ % noms.length] : null; if (!vise) demarre('image'); },
     /** une étape de l'image commence */ marque(nom) { if (!mesurable || !C.detail) return; if (!noms.includes(nom)) noms.push(nom); if (vise) { arrete(); if (nom === vise) demarre(nom); } },
     fin() { if (!mesurable) return; arrete(); releve(); },
     etat: () => ({ gpu: +C.gpu.toFixed(2), duree: +(C.duree * 1000).toFixed(2), limite: C.limite, echelle: R.echelle, palier: C.palier, passes: Object.fromEntries(Object.entries(C.passes).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, +v.toFixed(2)])) }),

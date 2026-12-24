@@ -111,6 +111,14 @@ Explosion : coup de poitrine à 30 Hz, déchirure large, débris qui retombent 2
 - Éclair : `intensite: k * (0.32 - 0.19 * nuit)` ; le rendu le réduit encore au tiers la nuit (`src/rendu/index.js`). Par les yeux, il part de sous le canon, sinon il dore le dessus de la crosse.
 - Vitre : les étoiles posées sur un carreau sont gardées (`e.etoiles`, `vitres.js`) et retirées quand il tombe.
 
+## Mémoire de la carte graphique
+- Au départ : 10,7 Mo (le grain commun, `details.webp`), plus 5,3 Mo par arme à feu montée et 1,3 Mo par arme blanche ou accessoire.
+- On ne garde sur la carte que les armes qu'on voit et les deux dernières servies (`Arsenal.menage`, toutes les cinq secondes) : au plus 30 Mo environ, même avec tout l'arsenal. Les fichiers des armes possédées restent tels quels en mémoire vive (4 Mo en tout) : une arme reprise est refaite sans attendre le réseau.
+- Une texture rendue ne peut pas y retourner seule : `src/jeu/regime.js` ferme les images déjà envoyées. Il faut refaire l'arme depuis son fichier (`Arsenal.charge`).
+- Le cadre de la lunette (`#lunette`) n'existe que pendant qu'on regarde dedans.
+- L'outil de mesure compte l'image principale du jeu (`R.post.cibleScene`, 42 Mo en 1280 x 720) à `src/armes/systeme.js`, parce que `prechauffe` est la première à l'activer : elle n'est pas à nous.
+- Essai : `node tools/smoke.mjs --memoire --q legere --etapes tools/armes/essais/etapes_arsenal.json` (tout l'arsenal, une arme après l'autre, armes reprises, lunette).
+
 ## Limites
 - Rien n'a été vu sur une vraie carte graphique ni sur un vrai iPhone : l'à-coup de la première arme est prouvé par le compte des programmes (aucun de neuf), pas chronométré.
 - Les sons sont une synthèse, jamais écoutée par quelqu'un ; l'équipe SON a de vraies prises (`paquet armes`) prêtes à la remplacer.

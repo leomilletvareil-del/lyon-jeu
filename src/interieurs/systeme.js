@@ -51,7 +51,7 @@ export async function creer(jeu) {
   };
   /** lieu fabriqué : part du jour, des lampes et du soleil selon l'heure, le temps et le courant */
   const poids = (e) => {
-    const U = ctx.mat?.uniformes || {}, A = R.ambiance || {}, nuit = Math.min(1, Math.max(0, A.nuit || 0)), ci = U.lyCielC?.value, so = U.lySoleilC?.value, d = U.lySoleilDir?.value, a = e.plan.ambiance, k = Math.max(.004, (1 - nuit) ** 1.6), j = ci ? Math.min(1.6, (.3 * ci.r ?? .3 * ci.x) || 0) : 0; void j;
+    const U = ctx.mat?.uniformes || {}, A = R.ambiance || {}, nuit = Math.min(1, Math.max(0, A.nuit || 0)), ci = U.lyCielC?.value, so = U.lySoleilC?.value, d = U.lySoleilDir?.value, a = e.plan.ambiance, k = Math.max(.004, (1 - nuit) ** 1.6);
     const cx = ci ? [ci.x ?? ci.r, ci.y ?? ci.g, ci.z ?? ci.b] : [1, 1, 1], cl = .3 * cx[0] + .6 * cx[1] + .1 * cx[2] || 1, t = cx.map((v) => .55 + .45 * (v / cl)), f = k * Math.min(1.25, cl / CIEL_REF); let ps = 0; if (so && d && a.soleil) { const s = a.soleil, w = [s[0] * e.F.rx - s[1] * e.F.nx, s[2], s[0] * e.F.rz - s[1] * e.F.nz], c = w[0] * d.x + w[1] * d.y + w[2] * d.z, q = Math.min(1, Math.max(0, (c - .90) / .07)); ps = q * q * (3 - 2 * q) * Math.min(1.2, (.3 * (so.x ?? so.r) + .6 * (so.y ?? so.g) + .1 * (so.z ?? so.b)) / SOLEIL_REF) * (1 - (A.pluie || 0)); }
     const maison = a.lampes === 'soir', l = e.courant ? (maison ? Math.min(1, .30 + 1.1 * nuit + (f < .35 ? .4 : 0)) : 1) : 0; e.dessin.regle([t[0] * f, t[1] * f, t[2] * f], l, [ps, ps, ps], e.courant ? 1 : 0); e.poids = { f, l, ps };
   };

@@ -1,0 +1,65 @@
+@ s20 « La banderole » — Zef, un samedi, après l'acte 1. Dédé Montagnon, dit le Douzième, tourne le dos au terrain depuis quarante ans : il regarde la tribune. Il a une banderole de deux cents mètres et quatre minutes.
+
+== annonce [sms:dede]
+1 dede : C'est Dédé. J'ai une banderole. Elle est longue. Viens avec tes bras. Pont de la Guillotière.
+
+== rendezvous | Pont de la Guillotière, côté Presqu'île. Un rouleau de tissu grand comme un canapé. Dédé regarde le trottoir.
+2 zef : Dédé ?
+3 dede (sans se retourner) : Y arrivent dans cinq minutes.
+4 zef : Qui ?
+5 dede : Les autres. En car. Y passent sur le quai, y lèvent la tête, et là, y comprennent.
+6 zef : Elle fait combien ?
+7 dede : Deux cents mètres. J'ai vu large.
+8 zef : Ça fait beaucoup de mètres pour dire qu'on est contents.
+9 dede : On est pas contents. On est là. C'est pas pareil. Toi tu noues, moi je déroule.
+
+== noue [variantes] | Un nœud de plus au garde-corps.
+10 dede : Plus serré ! C'est pas un lacet !
+11 dede : Voilà. Ça, c'est un nœud qui a de la mémoire.
+12 dede : Avance ! Y a encore cent mètres de sentiment !
+13 dede : Tire pas ! On tire pas sur un drapeau, on l'accompagne !
+14 zef : J'ai les doigts bleus. C'est leur couleur, en plus.
+15 zef : Et si y pleut ?
+16 zef : Y a personne qui fait des banderoles courtes ?
+
+== faute | Au milieu du pont. Zef a reculé pour lire.
+17 zef : Dédé. « Derrière », ça prend combien de « r » ?
+18 dede : Ça dépend jusqu'où.
+19 zef : Là, au milieu, y en a pas assez. Y manque un « r ».
+20 dede (longtemps) : C'est ma femme qui l'a cousue.
+21 zef : Ah. Elle est là ?
+22 dede : Non.
+23 dede (un temps) : Depuis octobre.
+
+== corrige | Un coup de bombe blanche. Un « r » tout neuf, un peu plus haut que les autres.
+24 dede : C'est propre.
+25 zef : Ça va ?
+26 dede : C'est propre. C'est plus elle, mais c'est propre.
+
+== laisse | Zef a remis le bouchon sur la bombe.
+27 dede : Y vont rire.
+28 zef : Y riront de travers.
+29 dede : Elle en mettait jamais deux. À « carotte » non plus. Je disais rien.
+
+== car | La banderole est tendue d'un bout à l'autre. Un klaxon, sur le quai. Dédé regarde ses chaussures.
+30 dede : Y regardent ?
+31 zef : Y regardent. Tu veux pas te retourner ?
+32 dede : Non. Raconte.
+33 zef : Y en a un qui lit tout haut. Y en a deux debout. Le chauffeur ralentit.
+34 dede : Y rient ?
+35 zef : …Non.
+36 dede (la voix cassée) : Le terrain, tout le monde le regarde. La tribune, fallait bien que quelqu'un s'en occupe.
+
+== car_laisse | Le car s'éloigne.
+37 zef : Y en a un qui a demandé si c'était écrit exprès.
+38 dede : Et l'autre, y a répondu quoi ?
+39 zef : Que oui.
+
+== apres [sms:dede] | Le lendemain.
+40 dede : On a perdu trois à zéro. Je me suis pas retourné. Ça s'est très bien passé.
+
+== echec_temps [variantes] | Le car est passé.
+41 dede : Y sont passés. Y ont vu un pont. Un pont, y en ont chez eux.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+42 basile : Deux cents mètres de tissu, huit nœuds, un « r » discuté. Le pont est rentré chez lui avec.

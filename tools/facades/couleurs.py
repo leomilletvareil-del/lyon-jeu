@@ -24,6 +24,9 @@ def etalon(I, J, k0=30.):
 def recale(b, F, D):
     """couleurs de l'immeuble refaites avec l'étalonnage du quartier -> liste (None si rien n'est mesuré)"""
     return [teinte_vraie(r['Tb'], r['lum'], D['soleil' if r['lum'] == 'soleil' else 'ombre', orient(f['n'])], b['style']) if r.get('Tb') is not None and r.get('lum') else r['T'] for f, r in zip(b['facades'], F)]
+def teinte_voisine(b):
+    """immeuble jamais photographié d'une commune voisine : enduit moyen de son époque, avec sa nuance à lui"""
+    m = MOYS.get(b['style'], MOY); g, h, k = [al(b['id'] + c) for c in 'Lrb']; return depuis(m[2] + (g - .5) * 14, m[0] + (h - .42) * .16, m[1] + (k - .55) * .16)
 def rl(T): l = np.power(np.maximum(np.float32(T), 2) / 255, 2.2); return math.log(float(l[2] / l[1])), math.log(float(l[0] / l[1]))      # (log R/V, log B/V) d'une couleur BVR
 def de_la_rue(b, F, C, D):
     """couleurs mesurées depuis la rue (rue.py) : elles l'emportent sur la photo d'avion ; un mur non mesuré suit la moyenne de son immeuble -> (liste de couleurs, {rang: couleur mesurée})"""
