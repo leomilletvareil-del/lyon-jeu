@@ -20,7 +20,7 @@ if [ "$AVEC" = avec ]; then      # ce qui a changé depuis : kit/plus/X est reco
 import sys, json; sys.path.insert(0, 'tools/sol'); from plan import _tabliers, EQ; _tabliers(); import ville_entiere as V; json.dump({f'{a}_{b}': V.relief(a, b) for a, b, *_ in json.load(open(EQ + 'src/secteurs.json'))}, open(EQ + 'empreintes.json', 'w'))
 P
   (cd /home/claude/raw && ls laser/arbres/*.npz laser/haut/*.npz laser/relief/r_*.npz laser/arbres/especes.json eq_rues/tabliers.pkl eq_rues/empreintes.json) > $W/liste
-  sed 's|^|/home/claude/raw/|' $W/liste | git -c core.compression=1 hash-object -w --stdin-paths > $W/sha; paste -d' ' $W/sha $W/liste | sed -E 's|^([0-9a-f]+) (.*)$|100644 \1 0\tkit/plus/\2|' | git update-index --index-info; echo "$(date +%H:%M:%S) relevés de LASER ajoutés : $(wc -l < $W/liste)"
+  sed 's|^|/home/claude/raw/|' $W/liste | git -c core.compression=0 hash-object -w --stdin-paths > $W/sha; paste -d' ' $W/sha $W/liste | sed -E 's|^([0-9a-f]+) (.*)$|100644 \1 0\tkit/plus/\2|' | git update-index --index-info; echo "$(date +%H:%M:%S) relevés de LASER ajoutés : $(wc -l < $W/liste)"
 fi
 T=$(git write-tree); C=$(git -c user.name=Claude -c user.email=noreply@anthropic.com commit-tree $T -m "sol : $NOM"); rm -f $I; unset GIT_INDEX_FILE
-essaie git push -q origin "$C:refs/heads/sol/$NOM"; echo "$(date +%H:%M:%S) envoyé : sol/$NOM"
+essaie git -c core.compression=0 -c pack.compression=0 -c pack.window=0 push -q origin "$C:refs/heads/sol/$NOM"; echo "$(date +%H:%M:%S) envoyé : sol/$NOM"
