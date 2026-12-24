@@ -1,0 +1,53 @@
+outils à jour : outils du son 24/12 06:47
+Thu Dec 24 05:51:15 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o106", "etape": "vox", "faire": "voix.prod:ouvrier"}
+16 répliques restent, ce lot en prend 16
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 05:52:34.687167550 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 59
+ambiance_passants_375_passant BON 3.848 {'prises': 2, 'duree': np.float64(3.93), 'per': 0.0, 'mos': 4.01, 'sim': 0.614, 'f0': 205.9, 's': 75.1} 
+radio_saone_02_jeando BON 3.886 {'prises': 3, 'duree': np.float64(1.83), 'per': 0.053, 'mos': 4.23, 'sim': 0.626, 'f0': 223.6, 's': 57.1} Son FM ? Même en novembre ?
+radio_saone_03_priscilla BON 3.828 {'prises': 3, 'duree': np.float64(2.22), 'per': 0.0, 'mos': 3.63, 'sim': 0.605, 'f0': 386.4, 's': 70.9} 
+radio_saone_04_jeando BON 3.837 {'prises': 3, 'duree': np.float64(1.69), 'per': 0.0, 'mos': 4.33, 'sim': 0.482, 'f0': 230.0, 's': 47.7} 
+radio_saone_05_priscilla BON 4.15 {'prises': 3, 'duree': np.float64(2.09), 'per': 0.04, 'mos': 4.46, 'sim': 0.653, 'f0': 342.6, 's': 67.5} 
+radio_saone_06_jeando BON 3.455 {'prises': 3, 'duree': np.float64(0.96), 'per': 0.0, 'mos': 3.77, 'sim': 0.465, 'f0': 184.1, 's': 66.4} 
+radio_saone_07_priscilla BON 3.425 {'prises': 3, 'duree': np.float64(2.16), 'per': 0.0, 'mos': 2.83, 'sim': 0.638, 'f0': 315.5, 's': 47.5} 
+radio_saone_08_jeando BON 3.968 {'prises': 3, 'duree': np.float64(3.36), 'per': 0.0, 'mos': 3.71, 'sim': 0.649, 'f0': 164.0, 's': 85.7} 
+radio_saone_09_priscilla BON 4.148 {'prises': 3, 'duree': np.float64(3.42), 'per': 0.049, 'mos': 4.29, 'sim': 0.726, 'f0': 274.4, 's': 99.3} 
+radio_saone_10_jeando BON 3.726 {'prises': 3, 'duree': np.float64(1.12), 'per': 0.0, 'mos': 3.91, 'sim': 0.489, 'f0': 203.1, 's': 31.5} 
+radio_saone_11_priscilla BON 3.33 {'prises': 3, 'duree': np.float64(1.06), 'per': 0.0, 'mos': 4.11, 'sim': 0.277, 'f0': 480.3, 's': 32.1} 
+radio_saone_12_priscilla BON 4.415 {'prises': 3, 'duree': np.float64(2.68), 'per': 0.0, 'mos': 4.44, 'sim': 0.733, 'f0': 279.8, 's': 73.1} 
+radio_saone_13_jeando BON 3.213 {'prises': 3, 'duree': np.float64(1.21), 'per': 0.0, 'mos': 2.52, 'sim': 0.603, 'f0': 208.3, 's': 38.8} 
+radio_saone_14_priscilla BON 3.986 {'prises': 3, 'duree': np.float64(2.74), 'per': 0.05, 'mos': 4.5, 'sim': 0.596, 'f0': 280.3, 's': 65.9} 
+radio_saone_15_jeando BON 3.813 {'prises': 3, 'duree': np.float64(2.4), 'per': 0.033, 'mos': 4.28, 'sim': 0.526, 'f0': 166.2, 's': 79.7} 
+radio_saone_16_priscilla BON 3.967 {'prises': 3, 'duree': np.float64(3.65), 'per': 0.0, 'mos': 3.86, 'sim': 0.611, 'f0': 324.6, 's': 88.8} 
+temps moteur {'langue': 302, 'dit': 609, 'vae': 43} audio 39 s
+fini en 1090 s
+Thu Dec 24 06:09:53 UTC 2026
