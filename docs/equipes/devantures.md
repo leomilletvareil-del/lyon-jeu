@@ -38,7 +38,9 @@ Contrôles à l'œil : `habille.py planche I,J sortie.jpg "Rue …"` (photo, lot
 - Le point « numéro de rue » est au milieu de la façade trois fois sur quatre : ce n'est pas la porte.
 - Le point OpenStreetMap d'un commerce est posé 2,5 m derrière la vitrine.
 - Un panorama recalé seul annonce 4 cm d'erreur et se trompe d'une fenêtre : ne jamais croire l'écart aux arêtes sans l'accord entre prises.
-- Des appareils sont montés penchés de 17°, et 174 séquences ont un azimut tourné d'un quart ou d'un demi-tour.
+- Des appareils sont montés penchés de 17°. L'azimut d'une GoPro est celui de la marche (`poses.sens_de_marche`) : le chercher dans l'image se trompe une fois sur quatre, une rue se ressemble dans les deux sens.
+- Une même vitrine vue à deux époques ne se mélange pas : l'enseigne a souvent changé.
+- Un local « vide » de la carte peut porter une enseigne toute neuve : voir `enseigne` dans `vides.json`.
 
 ## La photo comme devanture (convenu avec BOUTIQUES, 23 décembre)
 Dans `d_I_J.pk`, une façade photographiée porte **`photo: [ { p, x, y, l, h, u0, u1, y0, y1 } ]`** : morceaux de façade (en pixels, multiples de 8, dans la page `p`), couvrant `u0..u1` mètres le long du mur et `y0..y1` en altitude. Pages à part, chargées à la demande : `r_I_J_<p>.webp` (2048 px, transparence 0 = vitrage, couleur gardée dessous, 8 px de marge) et `b_I_J_<p>.webp` (512 px, sans trou). Les façades d'une même rue, deux côtés compris, sont rangées ensemble. Trous = `dv.glaces` et `dv.portes` (portes vitrées). **Un local absent de `photo` est un local dont la photo est douteuse** : le dessin de BOUTIQUES prend sa place.

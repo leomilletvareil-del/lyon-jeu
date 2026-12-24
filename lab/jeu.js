@@ -27,7 +27,10 @@ export const VUES = {
   // écran titre : la passerelle rouge du palais de justice devant Fourvière au couchant ; le mât au tiers droit, le titre se pose en bas à gauche
   accueil: [-58, -371, -300, -400, true, 'heuredoree', null, { de: [-66, -380, 4], vers: [-378, -452, 38], fov: 46 }],
   accueil2: [-58, -371, -300, -400, true, 'heuredoree', null, { de: [-70, -372, 2.4], vers: [-380, -440, 44], fov: 50 }],
-  accueil3: [-58, -371, -300, -400, true, 'heuredoree', null, { de: [-84, -352, 3.2], vers: [-372, -470, 40], fov: 48 }],
+  accueil5: [-74, -378, -300, -400, true, 'heuredoree', null, { de: [-77, -377, 2.2], vers: [-380, -448, 46], fov: 50 }],
+  accueil7: [-74, -378, -300, -400, true, 'heuredoree', null, { de: [-76, -375.5, 2], vers: [-380, -440, 52], fov: 47 }],
+  accueil8: [-76, -380, -300, -400, true, 'heuredoree', null, { de: [-79, -379.5, 1.9], vers: [-380, -447, 56], fov: 52 }],
+  accueil9: [-74, -378, -300, -400, true, 'nuit', null, { de: [-77, -377, 2.2], vers: [-380, -448, 50], fov: 50 }],
   pentes_voiture: [-105, -1420, -120, -1600, false, 'matin', 'poursuite'],
 };
 window.__VUES = VUES;   // le tour permanent (tools/tour.sh) y ajoute les vues demandées par les équipes

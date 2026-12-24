@@ -7,7 +7,7 @@ export function creer(jeu, A) {
   const RUMEURS = [
     { cle: 'muet', si: () => !A.records.muet, dit: 'Un muet joue aux boules la nuit, place Colbert. Il ne perd pas. Il ne s’en vante pas non plus.' },
     { cle: 'louche', si: () => !A.get('biens')?.S.c.louche, dit: 'Le local des Terreaux est à vendre. Le petit. Celui qui sent déjà la soupe.' },
-    { cle: 'tramassac', si: () => !A.get('biens')?.S.c.pas_perdu, dit: 'Rue Tramassac, un cordonnier pour neuf cents euros. À ce prix-là, il y a la colle avec.' },
+    { cle: 'angile', si: () => !A.get('biens')?.S.c.pas_perdu, dit: 'Rue de l’Angile, un cordonnier pour neuf cents euros. À ce prix-là, il y a la colle avec.' },
     { cle: 'odile', dit: 'Odile Baryté, la rédactrice de « De Traviole ». Elle renvoie les photos floues à leur auteur. Encadrées.' },
     { cle: 'nadege', dit: 'La Nadège Toupie, qui court la nuit sur les quais. Elle n’a pas de rétroviseurs. Elle dit que ça l’attristait.' },
     { cle: 'lumignon', si: () => !!A.get('collections')?.indice, dit: () => A.get('collections').indice() },
