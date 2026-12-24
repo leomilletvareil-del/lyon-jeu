@@ -16,8 +16,9 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci --no-audit --no-fund && npx playwright install chromium webkit
       - run: sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; system_profiler SPDisplaysDataType | head -30
-      - run: mkdir -p sortie; node tools/ferme/mac.mjs $(cat tools/ferme/mac.txt) > sortie/journal.txt 2>&1 || true; cat sortie/journal.txt
+      - run: (node scripts/dev.mjs > /tmp/dev.txt 2>&1 &) ; for i in $(seq 60); do curl -sf -o /dev/null http://localhost:8000/js/jeu.js && break; sleep 2; done; tail -3 /tmp/dev.txt; mkdir -p sortie && (node tools/rendu/mac_passes.mjs http://localhost:8000/ haute&serre=1 1512x945 chromium,webkit > sortie/journal.txt 2>&1 || true); cat sortie/journal.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: lot-0, path: sortie, retention-days: 1 }
       - run: git push -q origin --delete "$GITHUB_REF_NAME" || true
+

@@ -36,10 +36,10 @@ export class Circulation {
     }
     for (const n of this.R.nodes) { n.dedans = []; n.approche = []; }
   }
-  // ---------- feux : 34 s par cycle, comme avant, avec un orange de 3 s
+  // ---------- feux : cycle de 27 s (10 s de vert, 2,5 s d'orange, 1 s tout au rouge, pour chaque axe) : attente moyenne de 5 s, au lieu de 7 avec 36 s
   feux(dt) {
-    this.tFeux = (this.tFeux + dt) % 36; const t = this.tFeux;
-    this.vert = t < 13 ? 0 : t < 18 ? -1 : t < 31 ? 1 : -1; this.orange = (t >= 13 && t < 16) || t >= 31 && t < 34; this.axeOrange = t < 18 ? 0 : 1;
+    this.tFeux = (this.tFeux + dt) % 27; const t = this.tFeux;
+    this.vert = t < 10 ? 0 : t < 13.5 ? -1 : t < 23.5 ? 1 : -1; this.orange = (t >= 10 && t < 12.5) || (t >= 23.5 && t < 26); this.axeOrange = t < 13.5 ? 0 : 1;
   }
   etatFeu(phase) { return this.vert === phase ? 'vert' : this.orange && this.axeOrange === phase ? 'orange' : 'rouge'; }
 
@@ -141,7 +141,8 @@ export class Circulation {
     // obstacles sur le chemin
     const hor = Math.max(9, Math.min(46, (v * v) / 4.2 + v * 1.1 + 7)), x0 = c.x, z0 = c.z, f0 = Math.sin(c.cap), f1 = Math.cos(c.cap), N = Math.min(24, Math.ceil(hor / PAS));
     V.c = c; V.x = x0; V.z = z0; V.f0 = f0; V.f1 = f1; V.av = av; V.N = N; V.h2 = (hor + 9) * (hor + 9); V.gap = gap; V.vd = vd; V.hit = null; trace(c);
-    for (let i = 0, l = this.cars; i < l.length; i++) { const o = l[i]; if (o === c) continue; if (o.gene === c && c.v < 0.4 && c.bloc > 1.2 && (o.v > 0.4 ? c.bloc > 1.5 : c.F.len - c.s < o.F.len - o.s - 0.01 || (Math.abs(c.F.len - c.s - o.F.len + o.s) <= 0.01 && c.plaque < o.plaque))) continue; /* face à face immobile : le plus avancé passe */ voit(o, 0); }
+    for (let i = 0, l = this.cars; i < l.length; i++) { const o = l[i]; if (o === c || (c.ign === o && c.tIgn > 0)) continue; if (o.gene === c && c.v < 0.4 && c.bloc > 1.2 && (o.v > 0.4 ? c.bloc > 1.5 : c.F.len - c.s < o.F.len - o.s - 0.01 || (Math.abs(c.F.len - c.s - o.F.len + o.s) <= 0.01 && c.plaque < o.plaque))) { c.ign = o; c.tIgn = 3; continue; } /* face à face immobile : le plus avancé passe, et on l'oublie le temps qu'il passe */ voit(o, 0); }
+    if (c.tIgn > 0) c.tIgn -= c.dts;
     for (let i = 0, l = this.obstacles; i < l.length; i++) voit(l[i], 1);
     for (let i = 0, l = this.gens; i < l.length; i++) voit(l[i], 2);
     gap = V.gap; vd = V.vd; const hit = V.hit; V.hit = V.c = null; c.gap = gap; c.vd = vd; c.hit = hit; c.lim = vl;
@@ -156,7 +157,7 @@ export class Circulation {
     if (c.passe < 0.4 && Math.abs(c.dec - c.base) > 0.7) for (let i = 0, l = this.cars, o; i < l.length; i++) if ((o = l[i]) !== c && o.F === c.F && Math.abs(o.s - c.s) < (o.L + c.L) / 2 + 1.2 && Math.abs(o.dec - c.base) < 1.2) { c.passe = 0.6; break; }      /* pas de rabattement sur quelqu'un */
     if (cale && c.bloc > 10 && c.passe <= 0 && !P.lien && !c.deux && c.modele !== 'bus' && hit !== c.jamais && this.demiTour(c)) { c.bloc = 0; return; }
     if (cale && c.bloc > 5 && c.passe <= 0 && !P.lien) { const g = -((hit.l || 1.8) / 2 + c.l / 2 + 0.7); if (P.len - c.s > 14 && this.passageLibre(c, g)) { c.decC = g; c.passe = 4.5; c.bloc = 0; } }
-    if (cale && c.bloc > 13) { c.fantome = 2.2; c.bloc = 5; }
+    if (cale && c.bloc > (Math.cos((hit.cap ?? c.cap + 1.6) - c.cap) > 0.6 ? 40 : 13)) { c.fantome = 2.2; c.bloc = 5; } /* jamais au travers de celui qui attend devant, dans le même sens : c'est lui qu'il faut débloquer */
   }
   /** déboîte vers la gauche si la voie d'en face est libre assez loin */
   depasse(c, o) {
@@ -178,10 +179,10 @@ export class Circulation {
   }
   /** priorité au carrefour : feu, rang de la rue, priorité à droite, tourne-à-gauche */
   libre(c, n, D) {
-    const L = c.suiv; if (D < 1.5 && c.v > 3) return true;
+    const L = c.suiv; if (D < 1.5 && c.v > 3) return true; const feu = n.feux && c.F.e.sigs.length > 0, m = (c.tAtt = (c.tAtt || 0) + (c.v < 0.6 && !c.rouge ? c.dts : 0));
     for (const o of n.dedans) if (o !== c && !o.choc && this.croise(L, o.F)) return false;
-    if (n.feux && c.F.e.sigs.length) { if (c.virage > 0.6) { for (const o of n.approche) if (o !== c && o.suiv && !o.rouge && o.v > 1 && Math.cos(o.cap - c.cap) < -0.5 && (o.F.len - o.s) / Math.max(1, o.v) < 3.2 && this.croise(L, o.suiv) && c.tAtt < 9) return false; } return true; }
-    const tc = c.F.e.t, m = (c.tAtt = (c.tAtt || 0) + (c.v < 0.6 ? c.dts : 0)); if (m > 7) { for (const o of n.approche) if (o !== c && !o.F.lien && o.suiv && (o.tAtt > m || (o.tAtt === m && o.plaque < c.plaque)) && o.F.len - o.s < 5 && this.croise(L, o.suiv)) return false; return true; } /* chacun son tour : celui qui attend depuis le plus longtemps */
+    if (feu) { for (const o of n.approche) if (o !== c && o.F !== c.F && !o.F.lien && o.F.e === c.F.e && o.suiv && !o.choc) { const a = o.F.len - o.s; if ((a < D - 0.4 || (a <= D + 0.4 && o.plaque < c.plaque)) && a < 9 && this.croise(L, o.suiv)) return false; } /* deux files qui se rejoignent : une voiture après l'autre */ for (const o of n.approche) if (o !== c && !o.F.lien && o.suiv && !o.choc && !o.F.e.sigs.length && (o.tAtt || 0) > 4 && o.F.len - o.s < 6 && this.croise(L, o.suiv)) return false; /* quelqu'un attend au milieu du carrefour, sans feu à lui : on le laisse sortir */ if (c.virage > 0.6) { for (const o of n.approche) if (o !== c && o.suiv && !o.rouge && o.v > 1 && Math.cos(o.cap - c.cap) < -0.5 && (o.F.len - o.s) / Math.max(1, o.v) < 3.2 && this.croise(L, o.suiv) && c.tAtt < 9) return false; } return true; }
+    const tc = c.F.e.t; if (m > (n.feux ? 4 : 7)) { for (const o of n.approche) if (o !== c && !o.F.lien && o.suiv && !(n.feux && o.F.e.sigs.length) && (o.tAtt > m || (o.tAtt === m && o.plaque < c.plaque)) && o.F.len - o.s < 5 && this.croise(L, o.suiv)) return false; return true; } /* chacun son tour : celui qui attend depuis le plus longtemps */
     for (const o of n.approche) {
       if (o === c || o.F.lien || !o.suiv || o.choc || o.F.e === c.F.e) continue; const to = o.F.e.t, dO = o.F.len - o.s, tta = dO / Math.max(1.5, o.v); if (tta > 3.4 || (o.v < 0.5 && dO > 4)) continue; if (!this.croise(L, o.suiv)) continue;
       const cote = ecartAngle(o.cap, c.cap); let prio = false;                                    // l'autre passe-t-il avant ?

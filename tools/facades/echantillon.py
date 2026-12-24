@@ -27,10 +27,12 @@ def tirage(n, graine, seuls=None):
     return sorted(random.Random(graine).sample(L, min(n, len(L)))), len(L)
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 60; out = sys.argv[3] if len(sys.argv) > 3 else EQ + 'pl/ech'; os.makedirs(os.path.dirname(out), exist_ok=True)
-    L, N = tirage(n, int(sys.argv[2]) if len(sys.argv) > 2 else 1, {tuple(map(int, s.split(','))) for s in sys.argv[4].split(';')} if len(sys.argv) > 4 else None); cases = []; S = Sol(); et = {}; cur = None
+    if len(sys.argv) > 2 and sys.argv[2].startswith('@'): L = [(tuple(s), i, j) for s, i, j in json.load(open(sys.argv[2][1:]))][:n]; N = len(L)      # mêmes façades qu'un comptage précédent (raw/eq_photo/pl/tirage60.json)
+    else: L, N = tirage(n, int(sys.argv[2]) if len(sys.argv) > 2 else 1, {tuple(map(int, s.split(','))) for s in sys.argv[4].split(';')} if len(sys.argv) > 4 else None); cases = []; S = Sol(); et = {}; cur = None
     print(N, 'façades sur rue de plus de 5 m', flush=True)
     for i, (s, id_, j) in enumerate(L):
         if s != cur: cur = s; D = lit(f'{R}/public/ville/facades/s_{s[0]}_{s[1]}.pk'); B = {b['id']: b for k, v in D.items() if k.startswith('t_') for b in v['im']}; q = f'{VILLE}s_{s[0]}_{s[1]}.pkl'; src = {b['id']: b for T in pickle.load(open(q, 'rb')).values() for b in T} if os.path.exists(q) else {}
+        if id_ not in B or j >= len(B[id_]['f']): print('absente :', s, id_, j, flush=True); continue
         b = B[id_]; f = b['f'][j]; ims = []; F = src[id_]['facades'][j] if id_ in src else None
         if F is not None and F['src'] and os.path.exists(F['src'][0]['tex']): ims.append(redresse(F, 16)[0])
         if F is not None:

@@ -11,7 +11,7 @@ const SEUILS = { haute: [20, 58, 420, 75], moyenne: [12, 38, 300, 45], legere: [
 const _e = new THREE.Euler(0, 0, 0, 'YXZ'), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _m = new THREE.Matrix4(), _f = new THREE.Frustum(), _sp = new THREE.Sphere(), _t = new THREE.Matrix4();
 const hz = (g, k) => { const x = Math.sin(g * 1271.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 /** transports dont la salle est éclairée la nuit, quand ils roulent */
-const ECLAIRES = /^(bus|trolleybus|tram_|metro|funiculaire)/;
+const ECLAIRES = /^(bus|trolleybus|tram_|train_|metro|funiculaire)/;
 /** écrit la ligne fixe d'un véhicule : peinture, identité, gabarit, roues, articulations */
 export function ecritIdentite(reg, l, v, d = MODELES[v.modele] || {}) {
   const f = v.fiche, T = FIXE; metsPeinture(reg, l, v); let bits = 0; for (const o of v.options) if (OPTIONS[o]) bits += 2 ** OPTIONS[o]; reg.met(l, T.IDENT, v.graine, d.livree || 0, bits, v.usure || 0);
@@ -74,7 +74,7 @@ export class Flotte {
       const b = v && (v.doublure || v); if (!v || !v.vu || !b.mod || v.l < 0) continue; const dx = v.x - cx, dy = v.y - cy, dz = v.z - cz, d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d > s2) continue; const m = b.mod, f = b.fiche, D = v.D, mort = v.casse?.mort; if (D[7] > 1.5 && !mort && d < 110) this.urg.push([d, v, v.x, v.y, v.z, v.cap]); D[4] = mort ? 0 : v.pf === undefined ? (v.conduit ? auto : 0) : 1 + Math.min(2, +v.pf); if (v.casse) v.casse.maj(dt, v); if (f.helico) this.rotors(v, dt);
       R.M.set(v.M, v.l * 16); R.D.set(D, v.l * 16); if (this.O && d < so) { this.O.met(m.O || (d < 20 + f.longueur ? m.L1 : m.L2), v.l); if (f.deuxRoues && !mort && this.occupes?.get(v.id) & 1) this.O.met(m.homme, v.l); }
       _sp.center.set(v.x, v.y + f.hauteur / 2, v.z); _sp.radius = m.rayon; if (!_f.intersectsSphere(_sp)) continue; if (voile && d > 14) { const r = f.longueur * .55; if (this.cache(v.x - r, v.z - r, v.x + r, v.z + r, v.y + f.hauteur + .3)) { caches++; continue; } } const q = d / zoom - f.longueur * .35, h = v.niv === 0 ? 1.12 : 1, h1 = v.niv <= 1 ? 1.1 : 1, n = q < s0 * h ? 0 : q < s1 * h1 ? 1 : 2; v.niv = n;
-      const occ = mort ? 0 : this.occupes?.get(v.id) || 0; if (occ) { if (occ & 1 && (n < 2 || f.deuxRoues)) P[n].met(m.homme, v.l); if (occ & 2 && n < 2) P[n].met(m.gens, v.l); }
+      const occ = mort ? 0 : this.occupes?.get(v.id) || 0; if (occ) { const w = Math.floor(v.graine * 997), k = n ? 1 : 0; if (occ & 1 && m.hommes && (n < 2 || f.deuxRoues)) { const l = m.hommes[k]; P[n].met(l[w % l.length], v.l); } if (occ & 2 && m.gens && n < 2) { const l = m.gens[k]; P[n].met(l[(w >> 2) % l.length], v.l); } }
       if (n === 0) { n0++; P[0].met(m.L0, v.l); if (f.style) this.roues(P[0], b, bib); this.toit(P[0], v); this.V.met(m.V0, v.l); } else if (n === 1) { n1++; P[1].met(m.L1, v.l); this.toit(P[1], v); } else { n2++; P[2].met(m.L2, v.l); }
       if (d < 130) { const g = emprise(f, v.modele, v.y, f.helico && this.sol ? this.sol(v.x, v.z, v.y) : undefined); if (g) ef.poseOmbre(v.x, v.y, v.z, v.cap, g[0], g[1], v.tan, v.rou); }
       if (!mort && (D[4] > 1.5 && nuit > .2 || D[5])) this.eclaire(v, d, nuit, m.lampes);
