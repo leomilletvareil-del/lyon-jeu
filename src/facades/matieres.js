@@ -29,7 +29,7 @@ uniform float uNuit; uniform float uPart; uniform float uT; uniform sampler2DArr
 // vrai blanc cassé d'un enduit : une photo aérienne au soleil l'éclaircit trop. Plus il est clair, plus on le ramène. Mesuré sur de vraies photos de rue : pierre au soleil, saturation 0,13 à 0,14
 ${TEINTE_F}
 /** couleur d'un mur : corrigée du jaune des photos ou, si la vraie est connue (relevé de rue : tv de l'immeuble, co de sa tuile), ramenée exactement à elle */
-vec3 murale(vec3 c) { if (vVrai.a < 1.5) return enduit(c); const vec3 W = vec3(.25, .65, .10); float l = dot(c, W); vec3 q = c * vVrai.rgb; return q * (l / max(dot(q, W), 1e-4)) * (.90 - .20 * smoothstep(.25, .80, l)); }
+vec3 murale(vec3 c) { if (vVrai.a < 1.5) return enduit(c); const vec3 W = vec3(.25, .65, .10); float l = dot(c, W); vec3 q = c * vVrai.rgb; return eclat(q * (l / max(dot(q, W), 1e-4))) * (.90 - .20 * smoothstep(.25, .80, l)); }
 float hach(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float hach1(float p) { p = fract(p * .1031); p *= p + 33.33; p *= p + p; return fract(p); }
 float tram(vec2 p) { return fract(52.9829189 * fract(dot(floor(p), vec2(.06711056, .00583715)))); }
@@ -165,11 +165,11 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
   #else
     if (vBat.y > .5 && (dr & ${DR.SALE}) != 0) {                              // nuances de l'enduit ; coulures et poussière seulement sous les corniches, sous les appuis et au pied des murs
       vec4 g1 = texture(uDet, vec3(vUvm.yx * .061 + .37, 1.)), g2 = texture(uDet, vec3(vUvm * vec2(.21, .017), 0.), 2.); float t1 = g1.r * 2. - 1., t2 = g2.r * 2. - 1., t3 = texture(uDet, vec3(vUvm * .19 + .61, 1.)).r * 2. - 1.;
-      float abri = smoothstep(.98, .62, vOcc); k *= 1. + t1 * mix(.10, .30, abri) + t3 * .07 + t2 * mix(.05, .50, abri); base = mix(base, base * vec3(.80, .77, .72), clamp((.92 - vOcc) * 1.1, 0., .4));
+      float abri = smoothstep(.98, .62, vOcc); float t4 = texture(uDet, vec3(vUvm.yx * .53 + .83, 1.)).r * 2. - 1.; k *= 1. + t1 * mix(.11, .30, abri) + t3 * .10 + t4 * .09 + t2 * mix(.06, .50, abri); base = mix(base, base * vec3(.80, .77, .72), clamp((.92 - vOcc) * 1.1, 0., .4));
     }
     if ((dr & ${DR.TOIT}) != 0) { float t1 = texture(uDet, vec3(vUvm.yx * .043 + .21, 1.)).r * 2. - 1.; k *= 1. + t1 * .9; }
   #endif
-    diffuseColor.rgb = base * k; gRug = clamp(d.a + (cc.y - .8) * 0., .05, 1.); gMet = cc.z; vec2 nxy = (d.gb * 2. - 1.) * fo + fin; gNor = vec3(nxy, sqrt(max(0., 1. - dot(nxy, nxy))));
+    diffuseColor.rgb = base * k; gRug = clamp(cc.y + (.5 - d.r) * .16, .05, 1.); gMet = cc.z; vec2 nxy = (d.gb * 2. - 1.) * fo + fin; gNor = vec3(nxy, sqrt(max(0., 1. - dot(nxy, nxy))));
     gRug = mix(gRug, gRug * .55, uMouille * step(.25, normalize(cross(dFdx(vMonde), dFdy(vMonde))).y)); if ((dr & ${DR.TOIT}) != 0) diffuseColor.rgb *= mix(1., .72, uMouille);
   }
   diffuseColor.rgb = clamp(diffuseColor.rgb * mix(1., gOcc, .45), 0., .93);
@@ -291,7 +291,7 @@ float integ(float x, float a, float b) { return floor(x) * (b - a) + clamp(fract
 float rep(float x, float a, float b, float f) { f = max(f, 1e-4); return (integ(x + f * .5, a, b) - integ(x - f * .5, a, b)) / f; }`)
       .replace('#include <map_fragment>', `#include <map_fragment>
   if (vPi.z > .004 && fract(tramH(gl_FragCoord.xy) + uTrame) < vPi.z) discard;
-  { vec3 Ng = normalize(cross(dFdx(vMonde), dFdy(vMonde))); Ng *= sign(dot(Ng, cameraPosition - vMonde)); int dr = int(vTt.a + .5), mt = dr & 7, sty = dr >> 5; bool vide = (dr & 8) != 0, rideau = (dr & 16) != 0; float al = ha1(vPi.y * .37 + 3.), h = vMonde.y - vPi.x, ea = mod(vTe.a, 100.); vec3 cm = vTe.a > 50. ? vTe.rgb * (.90 - .20 * smoothstep(.25, .80, dot(vTe.rgb, vec3(.25, .65, .10)))) : enduit(vTe.rgb);
+  { vec3 Ng = normalize(cross(dFdx(vMonde), dFdy(vMonde))); Ng *= sign(dot(Ng, cameraPosition - vMonde)); int dr = int(vTt.a + .5), mt = dr & 7, sty = dr >> 5; bool vide = (dr & 8) != 0, rideau = (dr & 16) != 0; float al = ha1(vPi.y * .37 + 3.), h = vMonde.y - vPi.x, ea = mod(vTe.a, 100.); vec3 cm = vTe.a > 50. ? eclat(vTe.rgb) * (.90 - .20 * smoothstep(.25, .80, dot(vTe.rgb, vec3(.25, .65, .10)))) : enduit(vTe.rgb);
     if (Ng.y > .30) {                                                            // toit : teinte de l'immeuble, nuancée par pans et par rangs
       vec2 q = vMonde.xz; float n = ha2(floor(q / 2.3)) * .5 + ha2(floor(q / 7.1) + 9.) * .5, f = clamp(length(fwidth(q)) / 7., 0., 1.); diffuseColor.rgb = vTt.rgb * (1. + (n - .5) * .34 * (1. - f)) * (.92 + .16 * ha1(floor(Ng.x * 9.) + floor(Ng.z * 9.) * 7. + al * 31.)); gRug = mt == 3 ? .45 : mt == 2 ? .55 : .88;
     } else {

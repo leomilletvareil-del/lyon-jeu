@@ -15,7 +15,7 @@ export class Temps {
   /** ambiance choisie par le joueur, une mission ou la météo */
   regle(nom, duree = 6, seule = false) {
     const jeu = this.jeu, av = this.impose; if (!seule) { this.impose = (nom === 'nuit' || nom === 'heuredoree') && !jeu.cycle ? nom : null; this.hImpose = jeu.heure; jeu.heureFigee = !!this.impose; /* l'histoire se passe en novembre : à 18 h 30 le soleil se couche, à 20 h 40 il fait nuit noire, alors que le ciel du jeu est celui de la fin août */ }
-    const i = JOURNEE.findIndex((j) => j[0] === nom); if (i >= 0 && i !== this.tranche && !((jeu.temps || 0) - (this.tH ?? -9) < 1)) { /* l'heure vient d'être imposée : l'image change, pas l'horloge */ this.tranche = i; this.t = JOURNEE[i][2] * 0.4; } if (jeu.ambiance === nom && this.fait && this.impose === av) { this.lis(); return; } this.fait = true;
+    const i = JOURNEE.findIndex((j) => j[0] === nom); if (i >= 0 && i !== this.tranche && !((jeu.temps || 0) - (this.tH ?? -9) < 1)) { /* l'heure vient d'être imposée : l'image change, pas l'horloge */ this.tranche = i; this.t = JOURNEE[i][2] * (i === 3 ? 0.09 : 0.4); /* la nuit choisie commence à 22 h : bars et terrasses ouverts, encore du monde */ } if (jeu.ambiance === nom && this.fait && this.impose === av) { this.lis(); return; } this.fait = true;
     jeu.ambiance = nom; jeu.R.regle(nom, duree); this.tAmb = duree + 0.5; jeu.circulation.pluie = nom === 'pluie' ? 1 : 0; jeu.ui.ambiance?.(nom); this.lis(); jeu.bus.emet('ambiance', { nom });
   }
   lis() { const [, d, s] = JOURNEE[this.tranche], h = d + (FIN(this.tranche) - d) * Math.min(1, this.t / s); this.jeu.heure = h % 24; }
