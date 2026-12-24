@@ -1,0 +1,62 @@
+outils à jour : outils du son 23/12 21:47
+Thu Dec 24 00:18:35 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o038", "etape": "vox", "faire": "voix.prod:ouvrier"}
+3354 répliques restent, ce lot en prend 38
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 00:20:40.241795991 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 83
+ambiance_zef_24_zef BON 3.953 {'prises': 3, 'duree': np.float64(2.75), 'per': 0.0, 'mos': 4.1, 'sim': 0.672, 'f0': 150.1, 's': 96.9} 
+ambiance_zef_25_zef BON 3.808 {'prises': 3, 'duree': np.float64(4.88), 'per': 0.053, 'mos': 4.48, 'sim': 0.683, 'f0': 91.2, 's': 106.1} 230 marches. Je les connais toutes. Il y en a deux qui m'aiment pas.
+ambiance_zef_26_zef BON 4.456 {'prises': 3, 'duree': np.float64(3.07), 'per': 0.0, 'mos': 4.27, 'sim': 0.792, 'f0': 107.7, 's': 88.6} 
+ambiance_zef_27_zef BON 4.148 {'prises': 3, 'duree': np.float64(2.3), 'per': 0.0, 'mos': 4.34, 'sim': 0.662, 'f0': 101.7, 's': 54.5} 
+ambiance_zef_28_zef BON 4.31 {'prises': 3, 'duree': np.float64(4.27), 'per': 0.0, 'mos': 4.64, 'sim': 0.572, 'f0': 155.6, 's': 105.1} 
+ambiance_zef_29_zef BON 4.316 {'prises': 3, 'duree': np.float64(4.09), 'per': 0.0, 'mos': 4.13, 'sim': 0.702, 'f0': 143.9, 's': 98.0} 
+ambiance_zef_30_zef BON 4.403 {'prises': 3, 'duree': np.float64(3.24), 'per': 0.0, 'mos': 4.56, 'sim': 0.634, 'f0': 148.3, 's': 85.3} 
+ambiance_zef_31_zef BON 4.346 {'prises': 3, 'duree': np.float64(4.68), 'per': 0.0, 'mos': 4.59, 'sim': 0.677, 'f0': 126.1, 's': 100.0} 
+ambiance_zef_32_zef BON 4.027 {'prises': 3, 'duree': np.float64(2.38), 'per': 0.034, 'mos': 4.03, 'sim': 0.728, 'f0': 118.0, 's': 78.9} 
+ambiance_zef_33_zef BON 4.112 {'prises': 3, 'duree': np.float64(3.3), 'per': 0.0, 'mos': 4.22, 'sim': 0.596, 'f0': 126.7, 's': 71.7} 
+ambiance_zef_34_zef BON 4.139 {'prises': 3, 'duree': np.float64(1.21), 'per': 0.0, 'mos': 4.44, 'sim': 0.544, 'f0': 171.5, 's': 37.9} 
+ambiance_zef_35_zef BON 4.468 {'prises': 3, 'duree': np.float64(3.52), 'per': 0.0, 'mos': 4.65, 'sim': 0.641, 'f0': 204.9, 's': 84.5} 
+ambiance_zef_36_zef BON 3.79 {'prises': 3, 'duree': np.float64(3.16), 'per': 0.0, 'mos': 3.83, 'sim': 0.538, 'f0': 203.6, 's': 84.1} 
+ambiance_zef_37_zef BON 3.984 {'prises': 6, 'duree': np.float64(2.34), 'per': 0.0, 'mos': 4.15, 'sim': 0.546, 'f0': 120.1, 's': 130.5} 
+ambiance_zef_38_zef BON 4.451 {'prises': 3, 'duree': np.float64(1.93), 'per': 0.0, 'mos': 4.56, 'sim': 0.656, 'f0': 201.7, 's': 53.8} 
+ambiance_zef_39_zef BON 3.989 {'prises': 3, 'duree': np.float64(1.67), 'per': 0.0, 'mos': 4.12, 'sim': 0.556, 'f0': 186.0, 's': 51.2} 
+ambiance_zef_40_zef BON 3.048 {'prises': 3, 'duree': np.float64(2.37), 'per': 0.0, 'mos': 3.39, 'sim': 0.338, 'f0': 244.5, 's': 47.3} 
+ambiance_zef_41_zef BON 3.74 {'prises': 6, 'duree': np.float64(1.73), 'per': 0.0, 'mos': 3.97, 'sim': 0.544, 'f0': 107.7, 's': 98.1} 
+ambiance_zef_42_zef BON 4.328 {'prises': 3, 'duree': np.float64(2.1), 'per': 0.0, 'mos': 4.56, 'sim': 0.6, 'f0': 110.3, 's': 50.7} 
+ambiance_zef_43_zef BON 3.478 {'prises': 3, 'duree': np.float64(0.75), 'per': 0.0, 'mos': 3.55, 'sim': 0.466, 'f0': 203.1, 's': 33.6} 
+ambiance_zef_44_zef BON 4.309 {'prises': 3, 'duree': np.float64(1.63), 'per': 0.0, 'mos': 4.3, 'sim': 0.663, 'f0': 135.7, 's': 39.9} 
+ambiance_zef_45_zef BON 4.385 {'prises': 3, 'duree': np.float64(2.93), 'per': 0.0, 'mos': 4.45, 'sim': 0.681, 'f0': 143.7, 's': 69.2} 
+ambiance_zef_46_zef BON 3.269 {'prises': 3, 'duree': np.float64(1.76), 'per': 0.0, 'mos': 2.69, 'sim': 0.618, 'f0': 134.9, 's': 50.3} 
+ambiance_zef_47_zef BON 3.868 {'prises': 3, 'duree': np.float64(1.32), 'per': 0.0, 'mos': 3.58, 'sim': 0.636, 'f0': 166.5, 's': 45.5} 
+ambiance_zef_48_zef BON 4.061 {'prises': 3, 'duree': np.float64(2.47), 'per': 0.0, 'mos': 4.07, 'sim': 0.601, 'f0': 122.3, 's': 65.7} 
+ambiance_zef_49_zef BON 3.665 {'prises': 6, 'duree': np.float64(4.1), 'per': 0.074, 'mos': 4.15, 'sim': 0.614, 'f0': 114.2, 's': 209.1} Pardon, hein ? Y'a du chauffage ? Oh ! y'a du chauffage !
+temps écoulé
+temps moteur {'langue': 689, 'dit': 1179, 'vae': 77} audio 74 s
+fini en 2123 s
+Thu Dec 24 00:54:52 UTC 2026
