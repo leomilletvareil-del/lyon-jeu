@@ -1,0 +1,85 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 05:17:00 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o088", "etape": "vox", "faire": "voix.prod:ouvrier"}
+251 répliques restent, ce lot en prend 47
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 05:18:21.565496869 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 65
+activites_59_fine BON 3.946 {'prises': 3, 'duree': np.float64(0.62), 'per': 0.0, 'mos': 4.25, 'sim': 0.611, 'f0': 207.8, 's': 25.1} 
+activites_60_ferlay BON 4.498 {'prises': 3, 'duree': np.float64(4.12), 'per': 0.0, 'mos': 4.46, 'sim': 0.766, 'f0': 262.2, 's': 23.6} 
+activites_63_sidoine BON 4.329 {'prises': 3, 'duree': np.float64(5.87), 'per': 0.0, 'mos': 4.41, 'sim': 0.735, 'f0': 90.1, 's': 35.4} 
+activites_64_fine BON 3.671 {'prises': 3, 'duree': np.float64(0.55), 'per': 0.0, 'mos': 3.93, 'sim': 0.534, 'f0': 209.7, 's': 9.3} 
+activites_65_sidoine BON 3.394 {'prises': 3, 'duree': np.float64(3.79), 'per': 0.0, 'mos': 3.88, 'sim': 0.598, 'f0': 89.9, 's': 18.3} 
+activites_70_leon BON 3.974 {'prises': 3, 'duree': np.float64(6.88), 'per': 0.039, 'mos': 4.63, 'sim': 0.626, 'f0': 91.9, 's': 61.6} 
+activites_71_zef BON 3.831 {'prises': 3, 'duree': np.float64(0.9), 'per': 0.0, 'mos': 3.94, 'sim': 0.567, 'f0': 139.3, 's': 13.1} 
+activites_72_leon BON 4.042 {'prises': 3, 'duree': np.float64(2.5), 'per': 0.0, 'mos': 4.3, 'sim': 0.535, 'f0': 139.8, 's': 13.7} 
+portes_01_lucien BON 3.947 {'prises': 3, 'duree': np.float64(2.41), 'per': 0.0, 'mos': 3.8, 'sim': 0.667, 'f0': 96.6, 's': 20.2} 
+portes_02_lucien BON 4.447 {'prises': 3, 'duree': np.float64(3.85), 'per': 0.0, 'mos': 4.43, 'sim': 0.705, 'f0': 125.9, 's': 23.6} 
+rue_59_collaborateur BON 4.673 {'prises': 3, 'duree': np.float64(3.63), 'per': 0.0, 'mos': 4.42, 'sim': 0.792, 'f0': 108.8, 's': 21.3} 
+rue_60_passant BON 4.205 {'prises': 3, 'duree': np.float64(1.25), 'per': 0.0, 'mos': 4.14, 'sim': 0.649, 'f0': 157.0, 's': 13.2} 
+rue_61_collaborateur BON 3.861 {'prises': 3, 'duree': np.float64(0.98), 'per': 0.0, 'mos': 3.51, 'sim': 0.757, 'f0': 210.0, 's': 10.9} 
+rue_62_collaborateur BON 4.115 {'prises': 3, 'duree': np.float64(2.86), 'per': 0.0, 'mos': 3.54, 'sim': 0.758, 'f0': 276.3, 's': 14.1} 
+rue_63_passant BON 3.637 {'prises': 3, 'duree': np.float64(0.96), 'per': 0.0, 'mos': 3.26, 'sim': 0.621, 'f0': 116.6, 's': 7.0} 
+rue_64_passant BON 4.228 {'prises': 3, 'duree': np.float64(4.73), 'per': 0.0, 'mos': 3.95, 'sim': 0.707, 'f0': 125.1, 's': 25.4} 
+rue_65_passant BON 3.908 {'prises': 3, 'duree': np.float64(1.57), 'per': 0.0, 'mos': 4.28, 'sim': 0.479, 'f0': 168.0, 's': 17.6} 
+rue_66_passante BON 4.476 {'prises': 3, 'duree': np.float64(1.8), 'per': 0.0, 'mos': 4.35, 'sim': 0.72, 'f0': 301.6, 's': 11.9} 
+rue_67_passant BON 3.523 {'prises': 3, 'duree': np.float64(2.11), 'per': 0.0, 'mos': 3.23, 'sim': 0.58, 'f0': 145.8, 's': 14.7} 
+rue_68_passante BON 3.841 {'prises': 3, 'duree': np.float64(2.82), 'per': 0.042, 'mos': 3.92, 'sim': 0.653, 'f0': 221.5, 's': 15.5} 
+rue_69_zef BON 4.342 {'prises': 3, 'duree': np.float64(1.99), 'per': 0.0, 'mos': 4.45, 'sim': 0.634, 'f0': 130.1, 's': 10.7} 
+rue_70_passant BON 4.161 {'prises': 3, 'duree': np.float64(1.26), 'per': 0.0, 'mos': 4.26, 'sim': 0.599, 'f0': 159.4, 's': 7.3} 
+rue_71_passante BON 2.852 {'prises': 3, 'duree': np.float64(1.18), 'per': 0.0, 'mos': 2.44, 'sim': 0.475, 'f0': 281.9, 's': 11.1} 
+rue_72_fine BON 3.613 {'prises': 3, 'duree': np.float64(1.84), 'per': 0.0, 'mos': 3.91, 'sim': 0.617, 'f0': 189.3, 's': 9.8} 
+ambiance_mariniers_84_marinier BON 4.231 {'prises': 2, 'duree': np.float64(3.03), 'per': 0.0, 'mos': 4.36, 'sim': 0.606, 'f0': 195.1, 's': 16.7} 
+ambiance_mariniers_85_marinier BON 4.437 {'prises': 2, 'duree': np.float64(4.24), 'per': 0.0, 'mos': 4.52, 'sim': 0.673, 'f0': 96.3, 's': 17.9} 
+ambiance_mariniers_86_marinier BON 4.226 {'prises': 2, 'duree': np.float64(1.88), 'per': 0.0, 'mos': 4.27, 'sim': 0.626, 'f0': 182.1, 's': 8.5} 
+ambiance_mariniers_87_marinier BON 3.504 {'prises': 2, 'duree': np.float64(3.66), 'per': 0.053, 'mos': 3.41, 'sim': 0.661, 'f0': 77.2, 's': 12.5} Euh, tu sais, nager. Garde ça en tête.
+ambiance_mariniers_88_marinier BON 3.991 {'prises': 2, 'duree': np.float64(2.5), 'per': 0.0, 'mos': 3.94, 'sim': 0.602, 'f0': 109.9, 's': 12.5} 
+ambiance_mariniers_89_marinier BON 3.931 {'prises': 2, 'duree': np.float64(2.19), 'per': 0.0, 'mos': 3.89, 'sim': 0.587, 'f0': 135.7, 's': 8.3} 
+ambiance_mariniers_90_marinier BON 4.518 {'prises': 2, 'duree': np.float64(3.67), 'per': 0.0, 'mos': 4.46, 'sim': 0.733, 'f0': 380.5, 's': 12.3} 
+ambiance_mariniers_91_marinier BON 3.881 {'prises': 2, 'duree': np.float64(3.0), 'per': 0.077, 'mos': 4.04, 'sim': 0.737, 'f0': 108.8, 's': 10.6} Il sert à une page à ton nom. Elle écrit petit.
+ambiance_mariniers_92_marinier BON 3.73 {'prises': 2, 'duree': np.float64(3.05), 'per': 0.0, 'mos': 3.85, 'sim': 0.567, 'f0': 88.4, 's': 10.7} 
+ambiance_mariniers_93_marinier BON 3.59 {'prises': 2, 'duree': np.float64(3.31), 'per': 0.0, 'mos': 3.92, 'sim': 0.61, 'f0': 138.1, 's': 10.4} 
+ambiance_mariniers_94_marinier BON 3.688 {'prises': 2, 'duree': np.float64(3.72), 'per': 0.0, 'mos': 4.23, 'sim': 0.549, 'f0': 103.9, 's': 12.1} 
+ambiance_mariniers_95_marinier BON 3.835 {'prises': 2, 'duree': np.float64(4.71), 'per': 0.0, 'mos': 3.28, 'sim': 0.696, 'f0': 79.4, 's': 19.4} 
+ambiance_mariniers_96_marinier BON 3.515 {'prises': 2, 'duree': np.float64(3.55), 'per': 0.059, 'mos': 4.03, 'sim': 0.666, 'f0': 106.9, 's': 12.2} Il y a un feu vert là-bas, sur la Saône, c'est personne de chez nous.
+ambiance_mariniers_97_marinier BON 4.095 {'prises': 2, 'duree': np.float64(3.6), 'per': 0.036, 'mos': 4.51, 'sim': 0.681, 'f0': 114.6, 's': 12.3} 
+ambiance_mariniers_98_marinier BON 4.256 {'prises': 2, 'duree': np.float64(4.69), 'per': 0.028, 'mos': 4.18, 'sim': 0.787, 'f0': 114.0, 's': 18.8} 
+ambiance_mariniers_99_marinier BON 4.313 {'prises': 2, 'duree': np.float64(4.92), 'per': 0.0, 'mos': 4.61, 'sim': 0.689, 'f0': 111.3, 's': 24.6} 
+ambiance_mariniers_100_marinier BON 4.261 {'prises': 2, 'duree': np.float64(3.17), 'per': 0.0, 'mos': 4.4, 'sim': 0.637, 'f0': 80.7, 's': 11.7} 
+ambiance_bienveillance_01_collaborateur BON 3.868 {'prises': 2, 'duree': np.float64(2.02), 'per': 0.0, 'mos': 3.7, 'sim': 0.606, 'f0': 98.6, 's': 7.7} 
+ambiance_bienveillance_02_collaborateur BON 4.521 {'prises': 2, 'duree': np.float64(2.67), 'per': 0.0, 'mos': 4.23, 'sim': 0.77, 'f0': 117.6, 's': 9.7} 
+ambiance_bienveillance_03_collaborateur BON 4.024 {'prises': 2, 'duree': np.float64(2.09), 'per': 0.0, 'mos': 4.12, 'sim': 0.572, 'f0': 239.6, 's': 8.5} 
+ambiance_bienveillance_04_collaborateur BON 3.51 {'prises': 2, 'duree': np.float64(2.04), 'per': 0.056, 'mos': 3.6, 'sim': 0.621, 'f0': 160.7, 's': 8.7} Hello ? Tu bougeais plus, s'il te plaît ?
+ambiance_bienveillance_05_collaborateur BON 4.014 {'prises': 2, 'duree': np.float64(2.01), 'per': 0.0, 'mos': 3.93, 'sim': 0.615, 'f0': 144.3, 's': 9.1} 
+ambiance_bienveillance_06_collaborateur BON 4.003 {'prises': 2, 'duree': np.float64(1.92), 'per': 0.0, 'mos': 3.72, 'sim': 0.719, 'f0': 271.6, 's': 8.1} 
+temps moteur {'langue': 189, 'dit': 324, 'vae': 82} audio 139 s
+fini en 786 s
+Thu Dec 24 05:30:30 UTC 2026
