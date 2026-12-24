@@ -1,0 +1,53 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 08:04:55 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o011", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+16 répliques restent, ce lot en prend 16
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 08:06:16.922557186 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 62
+s10_14_clappier BON 4.405 {'prises': 3, 'duree': np.float64(1.12), 'per': 0.0, 'mos': 4.38, 'sim': 0.68, 'f0': 157.9, 's': 55.5} 
+s10_15_zef BON 3.002 {'prises': 3, 'duree': np.float64(0.47), 'per': 0.0, 'mos': 2.95, 'sim': 0.425, 'f0': 191.7, 's': 31.8} 
+s10_16_clappier BON 4.383 {'prises': 3, 'duree': np.float64(2.94), 'per': 0.0, 'mos': 3.86, 'sim': 0.812, 'f0': 103.0, 's': 66.3} 
+s10_17_zef BON 3.518 {'prises': 3, 'duree': np.float64(0.84), 'per': 0.0, 'mos': 3.48, 'sim': 0.502, 'f0': 111.0, 's': 40.8} 
+s10_18_clappier BON 4.116 {'prises': 3, 'duree': np.float64(2.77), 'per': 0.0, 'mos': 3.52, 'sim': 0.821, 'f0': 118.8, 's': 71.1} 
+s10_19_clappier BON 4.381 {'prises': 3, 'duree': np.float64(2.27), 'per': 0.0, 'mos': 4.2, 'sim': 0.714, 'f0': 180.9, 's': 55.2} 
+s10_20_clappier BON 4.471 {'prises': 3, 'duree': np.float64(2.45), 'per': 0.0, 'mos': 4.38, 'sim': 0.71, 'f0': 231.0, 's': 58.1} 
+s10_21_clappier BON 4.444 {'prises': 3, 'duree': np.float64(4.03), 'per': 0.0, 'mos': 4.34, 'sim': 0.767, 'f0': 110.4, 's': 96.1} 
+s10_22_clappier BON 3.531 {'prises': 3, 'duree': np.float64(4.27), 'per': 0.077, 'mos': 4.23, 'sim': 0.53, 'f0': 259.3, 's': 94.8} En midi ! Et le dossier ? Le dossier est à l'étude !
+s10_23_clappier BON 3.807 {'prises': 3, 'duree': np.float64(1.99), 'per': 0.0, 'mos': 3.5, 'sim': 0.628, 'f0': 152.7, 's': 63.5} 
+s10_24_clappier BON 4.427 {'prises': 3, 'duree': np.float64(2.05), 'per': 0.0, 'mos': 4.09, 'sim': 0.767, 'f0': 107.5, 's': 58.3} 
+s10_25_zef BON 3.821 {'prises': 3, 'duree': np.float64(1.58), 'per': 0.0, 'mos': 3.97, 'sim': 0.599, 'f0': 106.7, 's': 41.5} 
+s10_26_clappier BON 4.402 {'prises': 3, 'duree': np.float64(2.27), 'per': 0.0, 'mos': 4.25, 'sim': 0.711, 'f0': 127.5, 's': 50.6} 
+c5_09_ravaleur FAIBLE 3.774 {'prises': 9, 'duree': np.float64(3.71), 'per': 0.147, 'mos': 4.58, 'sim': 0.744, 'f0': 102.5, 's': 244.0} Il y en a pour cinq minutes. Après, il n'y aura plus personne.
+s25_38_zef FAIBLE 1.986 {'prises': 9, 'duree': np.float64(0.85), 'per': 0.0, 'mos': 2.36, 'sim': 0.233, 'f0': 106.6, 's': 139.5} 
+ambiance_passants_330_passant BON 3.824 {'prises': 6, 'duree': np.float64(4.91), 'per': 0.025, 'mos': 4.34, 'sim': 0.494, 'f0': 292.6, 's': 235.9} 
+temps moteur {'langue': 417, 'dit': 817, 'vae': 63} audio 41 s
+fini en 1469 s
+Thu Dec 24 08:29:51 UTC 2026
