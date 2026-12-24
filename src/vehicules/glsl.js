@@ -69,6 +69,7 @@ void sommetV() {
     if ( g.w > .5 ) { mat3 J; vec3 D = treillis( p, g.xyz, J ); float l = length( D ); if ( l > .002 ) { mat3 M = mat3( 1. ) + J; n = normalize( mat3( cross( M[ 1 ], M[ 2 ] ), cross( M[ 2 ], M[ 0 ] ), cross( M[ 0 ], M[ 1 ] ) ) * n ); froisse = clamp( ( length( J[ 0 ] ) + length( J[ 1 ] ) + length( J[ 2 ] ) ) * 1.5 + l * 2.2, 0., 1. ); p += D * ( .82 + .36 * bV( vPosV * 6.5 ) ) + n * ( pliV( vPosV * vec3( 6., 8., 4.4 ) ) - ( aTeinte.a > .5 ? .55 : 1.1 ) ) * .052 * froisse; } }
     #ifndef VITRE
     if ( op > 0 && op < 32 && ! bitV( ident.z, op ) ) cache = true;
+    if ( op > 63 && op < 104 && fx( F_NEON ).a > .5 ) { vec4 ab = fx( F_ROUES ); int k = op - 64; if ( ab.y < 0. && bitV( k < 20 ? ab.z : ab.w, k < 20 ? k : k - 20 ) ) cache = true; } // place prise par un vrai personnage
     #endif
     int pk = pi < 16 ? F_PIECE + pi * 2 : F_PIECE2 + ( pi - 16 ) * 2; vec4 a = fx( pk ), b = fx( pk + 1 ); if ( b.w < .5 ) cache = true; vec4 d3 = dyV( 3 ); float an = pi == 11 ? a.w * d0.y : pi == 13 && casse.w > .5 ? a.w * d3.w : a.w; if ( an != 0. ) { if ( b.w > 2.5 ) p += vec3( sign( a.x ) * .055 * smoothstep( 0., .10, abs( an ) ), 0., an ); else if ( b.w > 1.5 ) p += vec3( sign( a.x ) * .085 * smoothstep( 0., .12, abs( an ) ), 0., - abs( an ) ); else { p = autour( p - a.xyz, b.xyz, an ) + a.xyz; n = autour( n, b.xyz, an ); } }
     p.y += d3.z + p.z * d3.x + p.x * d3.y;
@@ -132,7 +133,7 @@ lgV = vIds.x; int cV = vIds.y, opV = vIds.w; vec4 c1 = fx( F_COUL1 ), idV = fx( 
 vec3 baseV = vTeinte.rgb * vTeinte.rgb, coulV = c1.rgb; if ( opV == 33 ) { vec4 j = fx( F_ROUES ); if ( j.y >= 0. ) baseV = j.yzw; } if ( peint > .5 ) { vec4 c2 = fx( F_COUL2 ); if ( opV == 32 && c2.a > .5 ) coulV = c2.rgb; vec4 l = livreeV( int( idV.y + .5 ), int( c2.a + .5 ), c2.rgb, vPosV, normalize( vNoV ), fx( F_GABARIT ).xyz, idV.x ); coulV = mix( coulV, l.rgb, l.a ); if ( l.a > .5 ) finV = 0.; }
 coulV = pigment( coulV ); float metP = finV > .5 && finV < 2.5 ? 1. : 0.; vec3 colV = mix( baseV, baseV * coulV, peint );
 float rugV = vPbr.r, metV = mix( vPbr.g, metP * .60, peint ), verV = vPbr.b, aoV = max( vPbr.a, .04 ); rugV = mix( rugV, metP > .5 ? .33 : .42, peint ); if ( finV > 2.5 ) { verV *= 1. - peint; rugV = mix( rugV, .50, peint ); }
-if ( cV > 21 && cV < 27 ) { colV = tenueV( cV, idV.x + ( fx( F_GABARIT ).x < 1.2 ? 0. : floor( vPosV.z / .8 + 40. ) * step( 3.3, fx( F_GABARIT ).z - 3.2 ) * .137 + step( 0., vPosV.x ) * .271 + step( .69, abs( vPosV.x ) ) * .413 ), step( .5, idV.y ) ); rugV = cV == 24 ? .22 : .9; verV = cV == 24 ? .8 : 0.; metV = 0.; }
+if ( cV > 21 && cV < 27 ) { colV = tenueV( cV, idV.x + float( max( opV - 64, 0 ) ) * .137, step( .5, idV.y ) ) * ( baseV.g * 4. ); /* l'image du vêtement ne donne que ses plis */ rugV = cV == 24 ? .22 : .9; verV = cV == 24 ? .8 : 0.; metV = 0.; }
 if ( cV == 15 ) colV = plaque( vUvV.xy, idV.x );
 if ( cV == 17 || cV == 8 ) { vec3 a = texture2D( uAtlas, AT( vUvV.xy ) ).rgb; colV *= .2; ecranV = a * ( vUvV.z > .5 ? mix( 1.1, 1.4, uNuit ) : 0. ); }
 if ( cV == 12 ) { float t = texture2D( uAtlas, AT( vec2( .5 + vUvV.x * .25, .125 + vUvV.y * .125 ) ) ).r * step( .001, vUvV.x + vUvV.y ); colV = mix( colV, vec3( .01 ), t ); feuK = 1. - t; }
@@ -179,6 +180,6 @@ vec3 lumV = vec3( 0. ); { vec4 inV = fx( F_NEON ); if ( inV.a > .5 && vUvV.z > .
     + verre * .30
   #endif
   ); } }
-if ( dosV ) { int pV = vIds.z; bool tole = pV == 1 || pV == 2 || pV == 7 || pV == 8; colV = mix( colV, mix( tole ? colV * .42 + .012 : vec3( .020 ), vec3( .13, .13, .125 ), tole ? 0. : smoothstep( .60, .68, vPosV.y / haV ) ) * ( 1. - .8 * etV.x ), peint ); /* dessous du capot, dos d'un pare-chocs : la teinte de la caisse, sans vernis */ verV = 0.; rugV = max( rugV, .85 ); metV *= .3; }
+if ( dosV ) { float salleV = step( .5, fx( F_NEON ).a ); /* bus et rames : parois claires */ int pV = vIds.z; bool tole = pV == 1 || pV == 2 || pV == 7 || pV == 8; colV = mix( colV, mix( tole ? colV * .42 + .012 : mix( vec3( .020 ), vec3( .24, .242, .238 ), salleV ), mix( vec3( .13, .13, .125 ), vec3( .38, .38, .37 ), salleV ), tole ? 0. : smoothstep( .60, .68, vPosV.y / haV ) ) * ( 1. - .8 * etV.x ), peint ); /* dessous du capot, dos d'un pare-chocs : la teinte de la caisse, sans vernis */ verV = 0.; rugV = max( rugV, .85 ); metV *= .3; }
 diffuseColor.rgb = colV; diffuseColor.a = 1.;
 `;

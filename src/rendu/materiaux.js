@@ -1,7 +1,7 @@
 // Bibliothèque de matériaux : toutes les photos sont rangées dans deux tableaux de textures (2 unités de texture en tout, un seul programme).
 //   A = couleur sRGB + hauteur ; B = normale x, y + rugosité + occlusion.   Image droite : v monte vers le haut du mur, ou vers le faîtage d'un toit.
 import * as THREE from 'three';
-import { chargePaquet, oublie } from '../core/paquet.js';
+import { chargePaquet, oublie, Paquet } from '../core/paquet.js';
 import { creerBranche } from './branche.js';
 import { Quad } from './quad.js';
 /** clarté des sols secs au soleil : l'enrobé vieilli d'une rue renvoie 10 à 15 % de la lumière, plus que la photo d'origine */
@@ -21,7 +21,7 @@ export async function creerMateriaux({ renderer, niveau, base = '', U, inverse, 
   const vert = 'varying vec2 vUv; void main(){ vUv = vec2( uv.x, 1. - uv.y ); gl_Position = vec4( position.xy, 0., 1. ); }';
   // chaque plan est une vignette d'une image grise : on reste à un demi-pixel du bord
   const pl = (t, k, n) => `texture2D( ${t}, vec2( ( clamp( vUv.x, .5 / ${(n === 3 ? Ns / 2 : Ns).toFixed(1)}, 1. - .5 / ${(n === 3 ? Ns / 2 : Ns).toFixed(1)} ) + ${k}. ) / ${n}., vUv.y ) ).r`;
-  const qa = new Quad(`uniform sampler2D c, r; varying vec2 vUv; void main(){ gl_FragColor = vec4( texture2D( c, vUv ).rgb, ${pl('r', 2, 3)} ); }`, u, vert), qb = new Quad(`uniform sampler2D n, r; varying vec2 vUv; void main(){ gl_FragColor = vec4( ${pl('n', 0, 2)}, ${pl('n', 1, 2)}, ${pl('r', 0, 3)}, ${pl('r', 1, 3)} ); }`, u, vert);
+  const FA = `uniform sampler2D c, r; varying vec2 vUv; void main(){ gl_FragColor = vec4( texture2D( c, vUv ).rgb, ${pl('r', 2, 3)} ); }`, qa = new Quad(FA, u, vert), qb = new Quad(`uniform sampler2D n, r; varying vec2 vUv; void main(){ gl_FragColor = vec4( ${pl('n', 0, 2)}, ${pl('n', 1, 2)}, ${pl('r', 0, 3)}, ${pl('r', 1, 3)} ); }`, u, vert);
   const avant = renderer.getRenderTarget(), prop = (t) => renderer.properties.get(t);
   const texture = (b, srgb) => { const t = new THREE.Texture(b); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.needsUpdate = true; return t; };
   let faits = 0; const pose = async (pk, i) => {
@@ -29,7 +29,7 @@ export async function creerMateriaux({ renderer, niveau, base = '', U, inverse, 
     const rt = renderer.getRenderTarget(); renderer.setRenderTarget(A, i); qa.rend(renderer); renderer.setRenderTarget(B, i); faits++; qb.rend(renderer); renderer.setRenderTarget(rt); for (const x of t) { x.dispose(); x.image.close?.(); }
   };
   await Promise.all(Array.from({ length: meta.lots }, async (_, k) => { const pk = await chargePaquet(url(k)); for (const nom in pk.index) if (nom.endsWith('.c')) await pose(pk, noms.indexOf(nom.slice(0, -2))); oublie(url(k)); if (BC) gardes[k] = pk.buf; }));
-  const gl = renderer.getContext(); for (const c of [A, B]) { renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, prop(c.texture).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); renderer.state.unbindTexture(); }
+  const reduis = (L) => { const gl = renderer.getContext(); for (const c of L) { renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, prop(c.texture).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); renderer.state.unbindTexture(); } }; reduis([A, B]);
   renderer.setRenderTarget(avant); qa.dispose(); qb.dispose();
 
   const prepare = creerBranche({ U, niveau, table, lib, inverse, reflets, ultra }), cache = new Map(), SOLS = /^(asphalte|asphalte_use|trottoir|dalle_granit|pave|pave_vieux|bordure|gore_rouge|terre|gravier|quai)$/;
@@ -52,13 +52,15 @@ export async function creerMateriaux({ renderer, niveau, base = '', U, inverse, 
     depart() {
       if (serre.etat !== 'attend') return; serre.etat = 'part'; const f = BC.COMPRESSED_SRGB_ALPHA_S3TC_DXT5_EXT, mips = []; for (let n = N; n >= 4; n >>= 1) mips.push({ width: n, height: n, data: null });
       const t = new THREE.CompressedArrayTexture(mips, N, N, D, THREE.RGBA_S3TC_DXT5_Format, THREE.UnsignedByteType), m = A.texture; t.name = 'matieres'; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = m.anisotropy; t.generateMipmaps = false; t.source.dataReady = false; t.needsUpdate = true; renderer.initTexture(t);
-      const abandonne = (e) => { console.warn('[rendu] matières comprimées', e); serre.etat = 'sans'; gardes.length = 0; w?.terminate(); t.dispose(); }, lance = (u) => { try { return new Worker(u, { type: 'module' }); } catch { return null; } }; let w = null, essais = 0;
+      // secours : l'ouvrier a échoué, on revient aux photos entières non comprimées, une couche à la fois
+      const pleine = async () => { const P = cible(true, N), q = new Quad(FA, u, vert); for (const b of gardes) { const pk = new Paquet(b); for (const nom in pk.index) if (nom.endsWith('.c')) { const n = nom.slice(0, -2), T = [texture(await pk.image(n + '.c'), true), texture(await pk.image(n + '.r'))]; await new Promise((f) => requestAnimationFrame(f)); u.c.value = T[0]; u.r.value = T[1]; const rt = renderer.getRenderTarget(); renderer.setRenderTarget(P, noms.indexOf(n)); q.rend(renderer); renderer.setRenderTarget(rt); for (const x of T) { x.dispose(); x.image.close?.(); } } } reduis([P]); q.dispose(); lib.A.value = P.texture; A.dispose(); gardes.length = 0; serre.etat = 'secours'; };
+      const abandonne = (e) => { if (serre.etat !== 'part') return; serre.etat = 'panne'; console.warn('[rendu] matières comprimées', e); w?.terminate(); t.dispose(); pleine().catch((x) => { serre.etat = 'sans'; console.warn('[rendu] matières', x.message); }); }, lance = (u) => { try { return new Worker(u, { type: 'module' }); } catch { return null; } }; let w = null, essais = 0;
       const branche = (u) => { w = lance(u); if (!w) return abandonne('pas d’ouvrier'); w.onerror = (e) => { if (!essais++ && !serre.couches) { w.terminate(); branche('/__w/src/rendu/ouvrier.js'); /* pages d'essai */ } else abandonne(e.message || 'ouvrier absent'); };
         w.onmessage = (e) => { const { i, niveaux, fini, erreur } = e.data; if (erreur) return abandonne(erreur);
           if (fini) { w.terminate(); if (serre.couches < D) return abandonne(`${serre.couches} couches sur ${D}`); lib.A.value = t; A.dispose(); gardes.length = 0; serre.etat = 'fait'; return; }
           requestAnimationFrame(() => { const h = renderer.properties.get(t).__webglTexture, st = renderer.state; if (!h) return abandonne('texture absente'); st.activeTexture(gl0.TEXTURE0); st.bindTexture(gl0.TEXTURE_2D_ARRAY, h); gl0.bindBuffer(gl0.PIXEL_UNPACK_BUFFER, null); niveaux.forEach((d, l) => gl0.compressedTexSubImage3D(gl0.TEXTURE_2D_ARRAY, l, 0, 0, i, N >> l, N >> l, 1, f, d)); st.unbindTexture(); serre.couches++; w.postMessage('suite'); }); };
         const l = gardes.map((b) => b.slice(0)); w.postMessage({ paquets: l, noms, cote: Ns, taille: N }, l); };
-      branche(new URL('w/rendu.js', document.baseURI)); } };
+      if (/[?&]serre=panne/.test(globalThis.location?.search || '')) abandonne('panne demandée pour un essai'); else branche(new URL('w/rendu.js', document.baseURI)); } };
   const mat = {
     noms, table: meta.table, prepare, textures: lib, uniformes: U, serre,
     /** matériau partagé : ne pas le modifier. Inconnu -> magenta et avertissement */

@@ -88,3 +88,20 @@
 
 **Après une coupure** : `tools/ferme/sol_recolte.sh sol/ponts-020655`, `tools/ferme/sol_recolte.sh sol/ville-023056`, puis `tools/ferme/sol_suite.sh sol/ponts-020655 sol/ville-023056` (rien ne se perd chez GitHub pendant un jour). Lire ensuite `/tmp/rues_barrees.json`.
 **Reste** : échangeur de Perrache et montée de Choulans à revoir après la récolte ; JEU doit refaire `reseau.pk` ; fente d'un demi-mètre aux bouches de tunnel (corrigée dans `souterrains.py` après l'envoi) ; ménage des anciens fichiers.
+
+## 24 décembre, 7 h 25
+**État** : les 17 lots finis de `sol/ville-023056` sont installés ; toute la ville est repartie avec le code corrigé : `sol/reprise-073213` (54 secteurs : le centre, les trois lots échoués, huit secteurs refusés) et `sol/reste-073224` (180 secteurs). Récoltes et suite en fond (`/tmp/recolte_reprise.log`, `/tmp/recolte_reste.log`, `/tmp/sol_suite.log`). **Après une coupure** (les travaux de fond ne survivent pas à un redémarrage du serveur) : `tools/ferme/sol_recolte.sh sol/reprise-073213`, `tools/ferme/sol_recolte.sh sol/reste-073224`, puis `tools/ferme/sol_suite.sh sol/reprise-073213 sol/reste-073224`.
+
+| Corrigé ce matin | Où |
+|---|---|
+| paquets illisibles (NaN) : deux secteurs du centre, huit ailleurs ; cause corrigée, contrôle à la récolte | `tuiles.rubans`, `sol_range.py` |
+| fausses dalles au-dessus des quais et des rues du dessous, de part et d'autre des ponts : le raccord ne suit plus que la rue du pont et celles qui s'y accrochent ; la rampe s'éteint en talus | `tuiles.jonctions` |
+| une rue passe-t-elle sur le pont ou dessous : décidé rue par rue | `tuiles.rubans` |
+| crête des quais lissée (triangles gris devant le mur, face au palais de justice) ; altitude lue sur le plat derrière le bord | `tuiles.assemble`, `zsol` |
+| garde-corps des ponts : ceux des modèles sont laissés à MONUMENTS, les autres montent sur le tablier (ils étaient au ras de l'eau) | `tuiles.clotures`, `niveaux` |
+| perrons de MONUMENTS respectés | `tuiles.perrons` |
+| « BUS » relus un par un sur la photo, neuf fausses lectures ôtées | `peinture.py`, `shots/rues/bus_photo_aerienne.jpg` |
+| feuilles trop proches : elles disparaissent entières | `src/vegetation/ville.js` |
+| **rails du tramway et du train**, chacun levé au plan à 10 cm, et traverses sur le ballast | `tuiles.marques` |
+
+**Mesures** : `rues_libres.mjs --ville` : 1 306 km de files, 1 287 endroits barrés avant cette passe (dont 540 rues qui sortent simplement de la carte). Les pires : échangeur de Perrache (`2_6`, plusieurs tabliers l'un sur l'autre, qu'une seule couche de tablier ne sait pas dire), périphérique nord, boulevard des Hespérides (le relief y prend un tablier pour le sol).
