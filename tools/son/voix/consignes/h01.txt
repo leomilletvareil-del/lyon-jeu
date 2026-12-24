@@ -1,0 +1,158 @@
+01 voice from inside an engine, searching for words
+02 worried, trying to stay light
+03 confident then sheepish
+04 quiet desperate insistence
+05 -
+06 refusing, horrified, short
+07 embarrassed, looking away
+08 finishing his sentence, resigned
+09 sheepish, adding to the disaster
+10 after a long silence, tender, a little lost, half smile
+11 awkward joke to his dead father, soft
+12 quickly, nervous little laugh
+13 chatting, light, warning
+14 deadpan, affectionate
+15 tender reproach, smiling
+16 dry, hurt under the joke
+17 quiet reproach, listing memories
+18 ironic, voice tightening
+19 conversational, asking then sharing
+20 looks at the rain, embarrassed, low
+21 on the phone, tense, impatient
+22 on the phone, falsely confident, lying
+23 on the phone, small voice, tender
+24 on the phone, glancing behind, embarrassed deadpan
+25 on the phone, gruff, holding back tears
+26 radio dispatcher, velvet, solemn and tender
+27 radio dispatcher, hushed respect
+28 on the phone, low, strange, uneasy
+29 on the phone, gentle, obvious
+30 on the phone, insisting, troubled, lowering her voice
+31 on the phone, hesitant, puzzled
+32 on the phone, very low, shaken
+33 startled, apologising quickly to his dead father
+34 swearing like a child, panicked
+35 guilty, louder the second time
+36 excusing himself, wry
+37 stung, remembering, then resigned
+38 routine police question
+39 simple, flat, honest
+40 after a silence, respectful, softened
+41 cold, dry, under the rain
+42 clumsy, dignified
+43 sharp, puzzled
+44 awkward, gentle, obvious
+45 very slight pause, controlled, cold
+46 naive, sincere
+47 calm, absolute certainty
+48 honestly confused
+49 precise, two words apart
+50 polite objection
+51 calling from afar, worried
+52 calling from afar, distinguished, worried
+53 stunned, half question
+54 wary, dry
+55 small, embarrassed
+56 eyes closed, bitter dry irony
+57 reading aloud, neutral, breath held
+58 reading aloud, slower, realising
+59 awkward joke, low
+60 cutting, tired
+61 sincere, embarrassed
+62 curious, intrigued, reading a tiny card
+63 evasive, too quick, not looking
+64 funeral speech, sincere, slow, warm
+65 moved, smiling at a memory
+66 admiring, soft, a shadow behind
+67 hesitates, then genuine tenderness and irony
+68 warm, moved, correcting himself
+69 simple warm invitation
+70 polite, touched
+71 suddenly attentive, listening to his voice
+72 charmed, surprised
+73 distant, thoughtful
+74 straight, distant, wounded pride
+75 bitter, dignified, very quiet
+76 brisk legal announcement, then a dry sigh
+77 deadpan observation
+78 protective of his van, light
+79 after a long silence, sudden, controlled
+80 surprised, simple
+81 flat
+82 slowly understanding
+83 flat, inexorable
+84 counting, then stunned
+85 dry, imagining, almost amused
+86 tender, sharing a story
+87 low, sad, looking at the rain
+88 gentle curiosity
+89 quoting him, neutral, hurt
+90 wry, sharing
+91 formal, curious
+92 naive, then doubtful
+93 soft, careful
+94 low, one syllable, exposed
+95 absorbed, low whistle in the voice
+96 touched, exclaiming from another car, cheerful old lady
+97 flat, quick correction
+98 delighted misunderstanding
+99 looking at his watch, honest
+100 dry orders
+101 puzzled, naive
+102 exact, meaningful
+103 sharp, wary
+104 dry, faint melancholy
+105 reading files, exact, slightly exasperated
+106 tired joke
+107 neutral, legal, final
+108 white voice, barely breathing
+109 exact, reluctant
+110 fragile objection, child-like memory
+111 gentle for once, precise
+112 lower, truly human
+113 legal reading, then a dry warning
+114 naive, practical
+115 dry, two words
+116 wary
+117 ominous understatement
+118 formal, embarrassed by the secret
+119 lost
+120 closed, formal
+121 trying again, naive
+122 exact, insisting between the lines
+123 immediate, cold, firm
+124 quick, following
+125 suspicious, narrowing eyes
+126 flustered, then suddenly calculating
+127 immediate, dry
+128 hurried, competitive
+129 weary, stamping papers, not surprised
+130 formal, slow condolences
+131 soft, sing-song, falsely tender
+132 blunt, wary
+133 icy, exact figure
+134 clear, implacable explanation
+135 confused
+136 grave, simple
+137 direct, cool
+138 formal, exquisite menace
+139 cold deadline
+140 cheerful corporate sing-song
+141 courteous, almost kind
+142 stunned, whispering the sum
+143 deadpan correction
+144 awkward, kind
+145 closed, quick
+146 obvious, gentle
+147 dry, walking away
+148 stops, hesitates
+149 hopeful
+150 cold, final
+151 shouting after her
+152 without turning, dry, almost amused
+153 apologetic, wincing
+154 childish fear, grim joke
+155 horrified, repeating, disbelief
+156 on the phone, terribly calm, flat
+157 bitter, breaking a little
+158 reading minutes, breathless, administrative
