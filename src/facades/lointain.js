@@ -92,8 +92,10 @@ export function lointain(tuiles, idx0, lo, cote, sans = { ids: new Set(), cles: 
         for (let io = 0; io < f.ou.length; io++) {
           const o = f.ou[io]; if (o[0] === 'l' && o[3] < .4) continue; const R = re(o, io); m.alea = aleaFenetre(R, io); const [, u, y, w, h] = o, [A, B] = codeFenetre(R);
           m.couche = A; m.photo = B; m.te = R.cadre; m.pw = R.vf; m.ao = oc(y) * .9;
+          // encadrement de pierre et appui, dessinés autour de l'ouverture par le même rectangle, si les voisines laissent la place
+          let l = 9; for (const v of [f.ou[io - 1], f.ou[io + 1]]) if (v && Math.abs(v[2] - y) < 1) l = Math.min(l, v[1] > u ? v[1] - u - w : u - v[1] - v[3]); const E = f.c === 0 && R.enc && R.enc !== 'meneau' && l > .42 && u > .2 && u + w < f.L - .2 && y + h + .2 < bo.v1 ? .16 : 0, EB = E ? .10 : 0; m.drap = DR.FENETRE | DR.PROCEDURAL | (E ? DR.SALE : 0);
           const F = (a, c) => { const U = u + a * w, Y = y + c * h; return m.s(q.ox + q.dx * U, Y, q.oz + q.dz * U, q.nx, 0, q.nz, a * w, c * h, w / 16, h / 16); };
-          const a = F(0, 0), c = F(1, 0), d = F(1, 1), e = F(0, 1); m.t(a, c, d); m.t(a, d, e); dehors.fen++;
+          const a = F(-E / w, -EB / h), c = F(1 + E / w, -EB / h), d = F(1 + E / w, 1 + E / h), e = F(-E / w, 1 + E / h); m.t(a, c, d); m.t(a, d, e); dehors.fen++;
         }
         m.alea = g & 16383; m.drap = 0; m.fin = false;
       }

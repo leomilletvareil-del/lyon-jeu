@@ -90,7 +90,7 @@ def compose(b, f, r, don, teinte=None):
     if rue and yrd is not None:
         d = dict(rd=yrd, bas=bas, ou=[dict(x0=a * 10, x1=z * 10, c=q) for q, (a, z, _) in enumerate(RX)], li=[]); vis = np.zeros((taille(f, 10)[1], taille(f, 10)[0]), bool); e['rd'] = rez(f, b, d, None, vis, None, 10); lo = peint_rez(lo, f, e['rd'], bas, teinte, np.zeros(lo.shape[:2], bool), k)
     r['lo'] = enc(lo); r['px'] = None
-    if rue and rd_['px'] and v1 - v0 > 2.5 and L > 1.2: r['px'] = enc(reteinte(image_(rd_['px'], ppm_proche(f), None, None)[0], T, teinte))
+    if rue and rd_['px'] and v1 - v0 > 2.5 and L > 1.2: w_, h_ = taille(f, ppm_proche(f)); r['px'] = enc(reteinte(image_(rd_['px'], ppm_proche(f), None, None)[0], T, teinte)) if rd_.get('v', 0) >= 12 else enc(np.broadcast_to(np.float32(teinte), (h_, w_, 3)))      # modèle d'avant la version 12 : son mur portait encore des taches, on met un mur uni
     r.update(e=e, T=teinte, etat='synthèse'); return r
 
 def choisit(b, f, D):
