@@ -1,0 +1,60 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 05:06:12 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o030", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+576 répliques restent, ce lot en prend 37
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 05:07:33.689913967 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 61
+radio_traboule_12_mika BON 4.139 {'prises': 3, 'duree': np.float64(3.52), 'per': 0.0, 'mos': 4.22, 'sim': 0.64, 'f0': 124.4, 's': 136.4} 
+radio_traboule_13_mika BON 3.589 {'prises': 3, 'duree': np.float64(3.52), 'per': 0.0, 'mos': 3.16, 'sim': 0.614, 'f0': 103.8, 's': 94.7} 
+radio_traboule_14_auditrice BON 3.639 {'prises': 3, 'duree': np.float64(1.09), 'per': 0.0, 'mos': 3.53, 'sim': 0.61, 'f0': 294.5, 's': 62.7} 
+radio_traboule_15_mika BON 2.406 {'prises': 3, 'duree': np.float64(2.08), 'per': 0.0, 'mos': 2.54, 'sim': 0.392, 'f0': 89.2, 's': 47.5} 
+radio_traboule_16_auditrice BON 3.778 {'prises': 3, 'duree': np.float64(1.4), 'per': 0.0, 'mos': 3.84, 'sim': 0.687, 'f0': 213.6, 's': 35.5} 
+radio_traboule_17_mika BON 2.892 {'prises': 6, 'duree': np.float64(0.5), 'per': 0.0, 'mos': 2.57, 'sim': 0.554, 'f0': 110.5, 's': 92.5} 
+radio_traboule_18_auditrice BON 2.922 {'prises': 3, 'duree': np.float64(1.05), 'per': 0.0, 'mos': 2.91, 'sim': 0.503, 'f0': 272.3, 's': 35.4} 
+radio_traboule_19_mika BON 3.958 {'prises': 3, 'duree': np.float64(10.62), 'per': 0.032, 'mos': 4.42, 'sim': 0.7, 'f0': 92.7, 's': 280.0} 
+radio_bouchon_01_raymond BON 3.807 {'prises': 3, 'duree': np.float64(2.71), 'per': 0.0, 'mos': 4.32, 'sim': 0.423, 'f0': 79.4, 's': 74.2} 
+radio_bouchon_02_raymond BON 3.53 {'prises': 3, 'duree': np.float64(2.73), 'per': 0.062, 'mos': 4.47, 'sim': 0.429, 'f0': 109.5, 's': 71.8} Bouchon swing Samijoté.
+radio_bouchon_03_raymond BON 3.786 {'prises': 3, 'duree': np.float64(8.23), 'per': 0.0, 'mos': 4.27, 'sim': 0.558, 'f0': 81.6, 's': 177.7} 
+radio_bouchon_04_raymond BON 4.115 {'prises': 3, 'duree': np.float64(6.32), 'per': 0.0, 'mos': 4.23, 'sim': 0.629, 'f0': 109.2, 's': 131.1} 
+radio_bouchon_05_raymond BON 4.337 {'prises': 3, 'duree': np.float64(5.75), 'per': 0.0, 'mos': 4.36, 'sim': 0.687, 'f0': 110.0, 's': 131.6} 
+radio_bouchon_06_raymond BON 3.919 {'prises': 3, 'duree': np.float64(5.23), 'per': 0.0, 'mos': 4.28, 'sim': 0.484, 'f0': 108.9, 's': 138.6} 
+radio_bouchon_07_raymond BON 3.869 {'prises': 3, 'duree': np.float64(7.62), 'per': 0.0, 'mos': 4.47, 'sim': 0.494, 'f0': 112.7, 's': 181.0} 
+radio_bouchon_08_raymond BON 4.286 {'prises': 3, 'duree': np.float64(5.36), 'per': 0.0, 'mos': 4.28, 'sim': 0.651, 'f0': 112.9, 's': 144.9} 
+radio_bouchon_09_raymond BON 3.736 {'prises': 3, 'duree': np.float64(5.36), 'per': 0.017, 'mos': 4.33, 'sim': 0.578, 'f0': 98.2, 's': 126.5} 
+radio_bouchon_10_raymond BON 3.255 {'prises': 3, 'duree': np.float64(2.85), 'per': 0.036, 'mos': 3.45, 'sim': 0.506, 'f0': 115.9, 's': 78.8} 
+radio_bouchon_11_raymond BON 3.746 {'prises': 3, 'duree': np.float64(5.79), 'per': 0.0, 'mos': 4.19, 'sim': 0.555, 'f0': 90.5, 's': 133.4} 
+radio_bouchon_12_raymond BON 3.99 {'prises': 3, 'duree': np.float64(4.53), 'per': 0.018, 'mos': 4.17, 'sim': 0.602, 'f0': 120.8, 's': 136.8} 
+radio_bouchon_13_raymond BON 4.112 {'prises': 3, 'duree': np.float64(8.81), 'per': 0.0, 'mos': 4.29, 'sim': 0.592, 'f0': 102.7, 's': 203.2} 
+radio_saone_01_priscilla BON 3.115 {'prises': 3, 'duree': np.float64(2.26), 'per': 0.118, 'mos': 3.79, 'sim': 0.563, 'f0': 293.8, 's': 65.6} Son FM, vitresse ouverte.
+temps écoulé
+temps moteur {'langue': 709, 'dit': 1575, 'vae': 159} audio 100 s
+fini en 2645 s
+Thu Dec 24 05:50:44 UTC 2026
