@@ -1,0 +1,53 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 08:22:15 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o020", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+826 répliques restent, ce lot en prend 30
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 08:23:35.859633174 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 63
+h24_61_marinier BON 3.965 {'prises': 9, 'duree': np.float64(2.76), 'per': 0.0, 'mos': 3.78, 'sim': 0.63, 'f0': 102.5, 's': 206.5} 
+h34_34_jo BON 3.66 {'prises': 9, 'duree': np.float64(1.57), 'per': 0.0, 'mos': 4.09, 'sim': 0.598, 'f0': 158.6, 's': 191.2} 
+h26_11_fine BON 4.031 {'prises': 9, 'duree': np.float64(2.55), 'per': 0.0, 'mos': 4.21, 'sim': 0.691, 'f0': 197.6, 's': 343.5} 
+h24_98_durance BON 3.624 {'prises': 9, 'duree': np.float64(2.06), 'per': 0.095, 'mos': 3.97, 'sim': 0.748, 'f0': 180.6, 's': 203.3} Johannes Vial, 63.
+h34_31_mado BON 3.901 {'prises': 9, 'duree': np.float64(0.85), 'per': 0.0, 'mos': 3.81, 'sim': 0.632, 'f0': 265.9, 's': 136.8} 
+h23_40_fine BON 4.045 {'prises': 3, 'duree': np.float64(1.76), 'per': 0.0, 'mos': 4.22, 'sim': 0.732, 'f0': 178.3, 's': 79.1} 
+h24_17_zef BON 3.627 {'prises': 9, 'duree': np.float64(1.36), 'per': 0.0, 'mos': 3.58, 'sim': 0.531, 'f0': 153.8, 's': 131.9} 
+h24_71_durance BON 3.754 {'prises': 9, 'duree': np.float64(4.11), 'per': 0.0, 'mos': 3.79, 'sim': 0.534, 'f0': 385.5, 's': 277.6} 
+h23_37_leon BON 3.941 {'prises': 9, 'duree': np.float64(0.93), 'per': 0.0, 'mos': 4.11, 'sim': 0.598, 'f0': 109.4, 's': 152.5} 
+h24_40_fine BON 4.0 {'prises': 9, 'duree': np.float64(1.35), 'per': 0.0, 'mos': 4.15, 'sim': 0.717, 'f0': 178.7, 's': 175.0} 
+h34_27_durance BON 4.083 {'prises': 6, 'duree': np.float64(1.43), 'per': 0.0, 'mos': 4.21, 'sim': 0.733, 'f0': 209.2, 's': 108.8} 
+h26_19_fine BON 3.895 {'prises': 9, 'duree': np.float64(0.46), 'per': 0.0, 'mos': 3.9, 'sim': 0.693, 'f0': 178.9, 's': 120.0} 
+h00_58_gaston BON 3.965 {'prises': 9, 'duree': np.float64(3.13), 'per': 0.05, 'mos': 4.14, 'sim': 0.69, 'f0': 153.9, 's': 298.8} 
+h26_30_jo BON 4.239 {'prises': 6, 'duree': np.float64(2.13), 'per': 0.0, 'mos': 4.49, 'sim': 0.634, 'f0': 180.4, 's': 138.1} 
+h26_54_jo BON 4.053 {'prises': 9, 'duree': np.float64(4.48), 'per': 0.0, 'mos': 4.37, 'sim': 0.683, 'f0': 207.3, 's': 308.9} 
+temps écoulé
+temps moteur {'langue': 815, 'dit': 1647, 'vae': 127} audio 33 s
+fini en 2944 s
+Thu Dec 24 09:11:44 UTC 2026
