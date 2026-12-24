@@ -1,0 +1,77 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 07:34:27 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o002", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+214 répliques restent, ce lot en prend 55
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 07:35:53.838034604 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 78
+s18_08_philomene BON 3.6 {'prises': 3, 'duree': np.float64(2.38), 'per': 0.0, 'mos': 3.09, 'sim': 0.843, 'f0': 274.6, 's': 201.8} 
+s18_09_philomene BON 3.31 {'prises': 3, 'duree': np.float64(2.8), 'per': 0.0, 'mos': 2.89, 'sim': 0.716, 'f0': 230.9, 's': 67.2} 
+s18_10_philomene BON 3.185 {'prises': 3, 'duree': np.float64(3.02), 'per': 0.0, 'mos': 2.63, 'sim': 0.733, 'f0': 256.8, 's': 80.2} 
+s18_11_philomene BON 3.664 {'prises': 3, 'duree': np.float64(2.08), 'per': 0.0, 'mos': 3.47, 'sim': 0.756, 'f0': 242.2, 's': 53.2} 
+s18_12_philomene BON 3.764 {'prises': 3, 'duree': np.float64(2.53), 'per': 0.0, 'mos': 3.31, 'sim': 0.727, 'f0': 300.5, 's': 58.0} 
+s18_13_philomene BON 3.615 {'prises': 6, 'duree': np.float64(2.86), 'per': 0.0, 'mos': 3.16, 'sim': 0.653, 'f0': 319.5, 's': 167.3} 
+s18_14_philomene BON 3.576 {'prises': 3, 'duree': np.float64(3.02), 'per': 0.0, 'mos': 2.92, 'sim': 0.668, 'f0': 335.6, 's': 68.7} 
+s18_15_passante BON 3.729 {'prises': 3, 'duree': np.float64(1.8), 'per': 0.0, 'mos': 4.45, 'sim': 0.437, 'f0': 425.8, 's': 58.2} 
+s18_16_passant BON 3.743 {'prises': 3, 'duree': np.float64(0.93), 'per': 0.0, 'mos': 3.32, 'sim': 0.644, 'f0': 108.1, 's': 36.6} 
+s18_17_philomene BON 3.769 {'prises': 6, 'duree': np.float64(1.76), 'per': 0.0, 'mos': 3.84, 'sim': 0.526, 'f0': 432.5, 's': 73.7} 
+s18_18_passante BON 4.023 {'prises': 3, 'duree': np.float64(0.77), 'per': 0.0, 'mos': 3.89, 'sim': 0.629, 'f0': 281.4, 's': 35.0} 
+s18_19_philomene BON 3.458 {'prises': 3, 'duree': np.float64(1.26), 'per': 0.0, 'mos': 3.95, 'sim': 0.357, 'f0': 469.9, 's': 47.1} 
+s18_20_passant BON 4.323 {'prises': 3, 'duree': np.float64(1.9), 'per': 0.0, 'mos': 4.16, 'sim': 0.709, 'f0': 117.6, 's': 53.8} 
+s18_21_fine BON 4.156 {'prises': 3, 'duree': np.float64(1.07), 'per': 0.0, 'mos': 4.4, 'sim': 0.698, 'f0': 181.8, 's': 59.5} 
+s18_22_passante BON 3.835 {'prises': 3, 'duree': np.float64(1.29), 'per': 0.0, 'mos': 4.12, 'sim': 0.502, 'f0': 280.7, 's': 35.2} 
+s18_23_fine BON 2.199 {'prises': 3, 'duree': np.float64(0.29), 'per': 0.0, 'mos': 2.5, 'sim': 0.323, 'f0': 177.0, 's': 53.4} 
+s18_24_passante BON 4.063 {'prises': 3, 'duree': np.float64(2.67), 'per': 0.0, 'mos': 3.91, 'sim': 0.708, 'f0': 197.5, 's': 61.7} 
+s18_25_philomene BON 3.895 {'prises': 3, 'duree': np.float64(3.02), 'per': 0.0, 'mos': 3.5, 'sim': 0.668, 'f0': 338.2, 's': 77.5} 
+s18_26_fine BON 3.986 {'prises': 3, 'duree': np.float64(0.72), 'per': 0.0, 'mos': 4.59, 'sim': 0.605, 'f0': 183.6, 's': 36.7} 
+s18_27_philomene BON 3.171 {'prises': 3, 'duree': np.float64(1.08), 'per': 0.0, 'mos': 3.46, 'sim': 0.422, 'f0': 283.0, 's': 29.8} 
+s18_28_philomene BON 4.232 {'prises': 3, 'duree': np.float64(1.99), 'per': 0.0, 'mos': 3.63, 'sim': 0.789, 'f0': 260.6, 's': 51.4} 
+s18_29_fine BON 4.172 {'prises': 3, 'duree': np.float64(1.29), 'per': 0.0, 'mos': 4.25, 'sim': 0.718, 'f0': 190.9, 's': 40.2} 
+s18_30_passant BON 3.931 {'prises': 3, 'duree': np.float64(1.72), 'per': 0.0, 'mos': 3.87, 'sim': 0.592, 'f0': 132.0, 's': 51.3} 
+s18_31_philomene BON 4.092 {'prises': 3, 'duree': np.float64(3.48), 'per': 0.0, 'mos': 3.89, 'sim': 0.683, 'f0': 366.4, 's': 85.5} 
+s18_32_fine BON 4.178 {'prises': 3, 'duree': np.float64(1.82), 'per': 0.0, 'mos': 4.05, 'sim': 0.824, 'f0': 187.2, 's': 40.0} 
+s18_33_philomene BON 3.647 {'prises': 3, 'duree': np.float64(1.32), 'per': 0.0, 'mos': 3.13, 'sim': 0.714, 'f0': 262.5, 's': 39.5} 
+s18_35_basile BON 4.497 {'prises': 3, 'duree': np.float64(5.75), 'per': 0.0, 'mos': 4.45, 'sim': 0.752, 'f0': 139.6, 's': 138.8} 
+s20_02_zef BON 2.42 {'prises': 6, 'duree': np.float64(0.38), 'per': 0.0, 'mos': 2.44, 'sim': 0.299, 'f0': 125.9, 's': 65.1} 
+s20_03_dede BON 3.778 {'prises': 3, 'duree': np.float64(1.16), 'per': 0.059, 'mos': 4.17, 'sim': 0.629, 'f0': 127.5, 's': 47.1} Il arrive dans cinq minutes.
+s20_04_zef BON 2.211 {'prises': 3, 'duree': np.float64(0.64), 'per': 0.0, 'mos': 2.77, 'sim': 0.085, 'f0': 194.4, 's': 24.0} 
+s20_05_dede BON 3.681 {'prises': 3, 'duree': np.float64(4.17), 'per': 0.098, 'mos': 4.02, 'sim': 0.708, 'f0': 122.8, 's': 143.7} Les autres encarrent. Ils passent sur le quai, ils lèvent la tête et là, ils com
+s20_06_zef BON 3.671 {'prises': 3, 'duree': np.float64(0.9), 'per': 0.0, 'mos': 3.15, 'sim': 0.654, 'f0': 117.2, 's': 44.4} 
+s20_07_dede BON 4.051 {'prises': 3, 'duree': np.float64(1.51), 'per': 0.0, 'mos': 3.89, 'sim': 0.646, 'f0': 111.5, 's': 44.8} 
+s20_08_zef BON 3.809 {'prises': 3, 'duree': np.float64(1.8), 'per': 0.0, 'mos': 3.65, 'sim': 0.656, 'f0': 109.6, 's': 48.8} 
+s20_09_dede BON 4.327 {'prises': 3, 'duree': np.float64(4.87), 'per': 0.023, 'mos': 4.29, 'sim': 0.775, 'f0': 125.1, 's': 110.5} 
+s20_10_dede BON 3.472 {'prises': 3, 'duree': np.float64(2.4), 'per': 0.056, 'mos': 4.01, 'sim': 0.501, 'f0': 141.5, 's': 50.7} Plus serré, c'est pas un lacette.
+s20_11_dede BON 3.797 {'prises': 3, 'duree': np.float64(3.0), 'per': 0.0, 'mos': 3.32, 'sim': 0.696, 'f0': 152.1, 's': 64.4} 
+s20_12_dede BON 3.613 {'prises': 3, 'duree': np.float64(2.48), 'per': 0.071, 'mos': 4.25, 'sim': 0.555, 'f0': 178.6, 's': 68.4} Avance, il y a encore cent mètres de sentiment.
+s20_13_dede BON 3.84 {'prises': 6, 'duree': np.float64(3.52), 'per': 0.031, 'mos': 3.77, 'sim': 0.66, 'f0': 135.0, 's': 148.3} 
+temps écoulé
+temps moteur {'langue': 775, 'dit': 1522, 'vae': 113} audio 86 s
+fini en 2744 s
+Thu Dec 24 08:20:45 UTC 2026
