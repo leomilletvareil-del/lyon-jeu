@@ -1,0 +1,60 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 10:21:59 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o057", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+164 répliques restent, ce lot en prend 44
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 10:23:13.077729135 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 78
+h08_02_zef BON 3.115 {'prises': 9, 'duree': np.float64(0.72), 'per': 0.0, 'mos': 2.85, 'sim': 0.517, 'f0': 104.3, 's': 196.0} 
+h32c_64_passant BON 3.118 {'prises': 9, 'duree': np.float64(0.33), 'per': 0.0, 'mos': 3.53, 'sim': 0.371, 'f0': 97.1, 's': 112.1} 
+s23_42_vialle BON 3.057 {'prises': 9, 'duree': np.float64(0.43), 'per': 0.0, 'mos': 3.5, 'sim': 0.442, 'f0': 189.2, 's': 126.9} 
+h01_33_zef BON 2.907 {'prises': 9, 'duree': np.float64(1.24), 'per': 0.0, 'mos': 3.28, 'sim': 0.274, 'f0': 151.7, 's': 181.2} 
+h32c_57_jo BON 3.204 {'prises': 9, 'duree': np.float64(0.71), 'per': 0.0, 'mos': 3.38, 'sim': 0.416, 'f0': 288.6, 's': 142.9} 
+h32c_38_loic BON 3.594 {'prises': 9, 'duree': np.float64(2.95), 'per': 0.0, 'mos': 3.52, 'sim': 0.639, 'f0': 153.5, 's': 174.7} 
+h15b_29_fine BON 3.098 {'prises': 9, 'duree': np.float64(0.46), 'per': 0.0, 'mos': 3.77, 'sim': 0.386, 'f0': 198.3, 's': 127.7} 
+h29_12_jo BON 3.17 {'prises': 9, 'duree': np.float64(0.61), 'per': 0.0, 'mos': 3.39, 'sim': 0.439, 'f0': 194.6, 's': 126.8} 
+h06_01_mado BON 3.095 {'prises': 9, 'duree': np.float64(1.08), 'per': 0.125, 'mos': 3.99, 'sim': 0.523, 'f0': 359.1, 's': 111.0} On est conca!
+h01_94_fine BON 3.241 {'prises': 9, 'duree': np.float64(0.36), 'per': 0.0, 'mos': 3.4, 'sim': 0.589, 'f0': 178.4, 's': 115.3} 
+h30_42_zef BON 2.932 {'prises': 9, 'duree': np.float64(0.36), 'per': 0.0, 'mos': 3.42, 'sim': 0.261, 'f0': 211.0, 's': 106.7} 
+h28_22_aime BON 3.248 {'prises': 9, 'duree': np.float64(1.66), 'per': 0.0, 'mos': 3.15, 'sim': 0.467, 'f0': 127.1, 's': 155.9} 
+h05_61_zef BON 3.785 {'prises': 6, 'duree': np.float64(1.65), 'per': 0.0, 'mos': 3.84, 'sim': 0.533, 'f0': 179.9, 's': 93.9} 
+h05_76_claudius BON 3.646 {'prises': 6, 'duree': np.float64(0.98), 'per': 0.0, 'mos': 2.71, 'sim': 0.813, 'f0': 100.6, 's': 116.1} 
+h10_48_clappier BON 4.452 {'prises': 3, 'duree': np.float64(0.87), 'per': 0.0, 'mos': 4.44, 'sim': 0.7, 'f0': 89.6, 's': 64.9} 
+h32b_13_mado BON 3.853 {'prises': 3, 'duree': np.float64(1.05), 'per': 0.0, 'mos': 3.98, 'sim': 0.529, 'f0': 179.8, 's': 42.9} 
+h18_45_zef BON 3.215 {'prises': 9, 'duree': np.float64(1.08), 'per': 0.0, 'mos': 2.88, 'sim': 0.589, 'f0': 101.3, 's': 134.6} 
+h10_44_mutualiste BON 3.706 {'prises': 6, 'duree': np.float64(1.73), 'per': 0.059, 'mos': 3.72, 'sim': 0.688, 'f0': 153.4, 's': 93.0} Y'a quelqu'un ! Ouvrez la vanne !
+h12_05_mado BON 3.684 {'prises': 3, 'duree': np.float64(3.56), 'per': 0.0, 'mos': 4.15, 'sim': 0.537, 'f0': 131.3, 's': 91.3} 
+h32c_39_jo BON 3.184 {'prises': 9, 'duree': np.float64(0.45), 'per': 0.0, 'mos': 3.19, 'sim': 0.586, 'f0': 152.7, 's': 105.9} 
+s10_15_zef BON 3.494 {'prises': 9, 'duree': np.float64(0.63), 'per': 0.0, 'mos': 3.68, 'sim': 0.441, 'f0': 200.5, 's': 98.7} 
+h03_68_durance BON 3.65 {'prises': 3, 'duree': np.float64(1.03), 'per': 0.0, 'mos': 3.75, 'sim': 0.651, 'f0': 182.4, 's': 62.9} 
+temps écoulé
+temps moteur {'langue': 803, 'dit': 1216, 'vae': 97} audio 28 s
+fini en 2662 s
+Thu Dec 24 11:06:46 UTC 2026
