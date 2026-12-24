@@ -1,0 +1,746 @@
+{
+"theme": {
+"lot": "musique-012839-m00",
+"note": 0.04,
+"tempo": 92.3,
+"muet": 0.027,
+"sature": 0.13,
+"s": 116.8,
+"o": 1636980,
+"gain": -5.5
+},
+"theme_nuit": {
+"lot": "musique-012839-m00",
+"note": 0.04,
+"tempo": 99.4,
+"muet": 0.077,
+"sature": 0.14,
+"s": 95.3,
+"o": 1335997,
+"gain": 1.0
+},
+"prologue": {
+"lot": "musique-012839-m00",
+"note": 0.06,
+"tempo": 42.4,
+"muet": 0.141,
+"sature": 0.2,
+"s": 123.0,
+"o": 1722923,
+"gain": -4.8
+},
+"_vus": {
+"lots": [
+"musique-012839-m00",
+"musique-012839-m01",
+"musique-012839-m02",
+"musique-012839-m03",
+"musique-012839-m04",
+"musique-012839-m05",
+"musique-012839-m06",
+"musique-012839-m07",
+"musique-012839-m08",
+"musique-012839-m09",
+"musique-012839-m10",
+"musique-012839-m11",
+"musique-012839-m12",
+"musique-012839-m13",
+"musique-012839-m14",
+"musique-012839-m15",
+"musique-012839-m16",
+"musique-012839-m17",
+"musique-012839-m18",
+"musique-012839-m19",
+"musique-012839-m20",
+"musique-012839-m21",
+"musique-012839-m22",
+"musique-012839-m23",
+"musique-012839-m24",
+"musique-012839-m25",
+"musique-012839-m26",
+"musique-012839-m27"
+],
+"o": 0,
+"note": 0
+},
+"enterrement": {
+"lot": "musique-012839-m01",
+"note": 0.04,
+"tempo": 76.0,
+"muet": 0.051,
+"sature": 0.12,
+"s": 87.4,
+"o": 1224454,
+"gain": -4.8
+},
+"famille": {
+"lot": "musique-012839-m01",
+"note": 0.07,
+"tempo": 143.6,
+"muet": 0.032,
+"sature": 0.22,
+"s": 87.2,
+"o": 1221894,
+"gain": -5.0
+},
+"soeurs": {
+"lot": "musique-012839-m01",
+"note": 0.03,
+"tempo": 117.5,
+"muet": 0.068,
+"sature": 0.11,
+"s": 93.5,
+"o": 1310763,
+"gain": -1.6
+},
+"infiltration": {
+"lot": "musique-012839-m02",
+"note": 0.05,
+"tempo": 99.4,
+"muet": 0.031,
+"sature": 0.16,
+"s": 105.9,
+"o": 1483380,
+"gain": -7.2
+},
+"enquete": {
+"lot": "musique-012839-m02",
+"note": 0.06,
+"tempo": 89.1,
+"muet": 0.016,
+"sature": 0.19,
+"s": 108.2,
+"o": 1515197,
+"gain": -5.0
+},
+"casse_matinee": {
+"lot": "musique-012839-m03",
+"note": 0.04,
+"tempo": 83.4,
+"muet": 0.047,
+"sature": 0.14,
+"s": 114.5,
+"o": 1603334,
+"gain": -6.9
+},
+"casse_artistes": {
+"lot": "musique-012839-m03",
+"note": 0.04,
+"tempo": 112.3,
+"muet": 0.068,
+"sature": 0.14,
+"s": 111.8,
+"o": 1566032,
+"gain": -7.6
+},
+"poursuite_1": {
+"lot": "musique-012839-m04",
+"note": 0.03,
+"tempo": 136.0,
+"muet": 0.03,
+"sature": 0.11,
+"s": 92.3,
+"o": 1293940,
+"gain": -5.6
+},
+"poursuite_2": {
+"lot": "musique-012839-m04",
+"note": 0.03,
+"tempo": 129.2,
+"muet": 0.075,
+"sature": 0.11,
+"s": 90.6,
+"o": 1269437,
+"gain": -7.0
+},
+"poursuite_3": {
+"lot": "musique-012839-m04",
+"note": 0.04,
+"tempo": 136.0,
+"muet": 0.072,
+"sature": 0.12,
+"s": 89.0,
+"o": 1246397,
+"gain": -7.1
+},
+"combat": {
+"lot": "musique-012839-m05",
+"note": 0.04,
+"tempo": 129.2,
+"muet": 0.013,
+"sature": 0.12,
+"s": 95.2,
+"o": 1333803,
+"gain": -8.0
+},
+"toits": {
+"lot": "musique-012839-m05",
+"note": 0.04,
+"tempo": 99.4,
+"muet": 0.042,
+"sature": 0.13,
+"s": 86.6,
+"o": 1213483,
+"gain": -4.5
+},
+"deuil": {
+"lot": "musique-012839-m05",
+"note": 0.08,
+"tempo": 107.7,
+"muet": 0.005,
+"sature": 0.26,
+"s": 99.3,
+"o": 1391952,
+"gain": -5.9
+},
+"partage": {
+"lot": "musique-012839-m06",
+"note": 0.04,
+"tempo": 80.7,
+"muet": 0.061,
+"sature": 0.15,
+"s": 85.3,
+"o": 1195929,
+"gain": -5.3
+},
+"fleuve": {
+"lot": "musique-012839-m06",
+"note": 0.04,
+"tempo": 143.6,
+"muet": 0.031,
+"sature": 0.15,
+"s": 99.0,
+"o": 1387563,
+"gain": -6.5
+},
+"soyeux": {
+"lot": "musique-012839-m06",
+"note": 0.05,
+"tempo": 95.7,
+"muet": 0.068,
+"sature": 0.17,
+"s": 93.2,
+"o": 1305643,
+"gain": -5.8
+},
+"bienveillance": {
+"lot": "musique-012839-m07",
+"note": 0.04,
+"tempo": 99.4,
+"muet": 0.034,
+"sature": 0.14,
+"s": 77.0,
+"o": 1079632,
+"gain": -6.4
+},
+"valfleury": {
+"lot": "musique-012839-m07",
+"note": 0.05,
+"tempo": 112.3,
+"muet": 0.093,
+"sature": 0.18,
+"s": 91.0,
+"o": 1274923,
+"gain": -7.5
+},
+"final": {
+"lot": "musique-012839-m07",
+"note": 0.05,
+"tempo": 92.3,
+"muet": 0.045,
+"sature": 0.16,
+"s": 133.6,
+"o": 1870672,
+"gain": -5.7
+},
+"traboule_01": {
+"lot": "musique-012839-m08",
+"note": 0.04,
+"tempo": 161.5,
+"muet": 0.023,
+"sature": 0.14,
+"s": 111.0,
+"o": 1555060,
+"gain": -1.6
+},
+"saone_01": {
+"lot": "musique-012839-m08",
+"note": 0.04,
+"tempo": 123.0,
+"muet": 0.009,
+"sature": 0.13,
+"s": 110.2,
+"o": 1544454,
+"gain": -5.7
+},
+"quatre_01": {
+"lot": "musique-012839-m09",
+"note": 0.04,
+"tempo": 123.0,
+"muet": 0.033,
+"sature": 0.13,
+"s": 108.1,
+"o": 1514466,
+"gain": -5.1
+},
+"onde_01": {
+"lot": "musique-012839-m09",
+"note": 0.03,
+"tempo": 30.0,
+"muet": 0.079,
+"sature": 0.11,
+"s": 103.2,
+"o": 1445712,
+"gain": 1.4
+},
+"saone_02": {
+"lot": "musique-012839-m10",
+"note": 0.03,
+"tempo": 123.0,
+"muet": 0.001,
+"sature": 0.11,
+"s": 117.8,
+"o": 1650146,
+"gain": -5.3
+},
+"bouchon_02": {
+"lot": "musique-012839-m10",
+"note": 0.07,
+"tempo": 83.4,
+"muet": 0.036,
+"sature": 0.22,
+"s": 111.8,
+"o": 1565300,
+"gain": -3.5
+},
+"onde_02": {
+"lot": "musique-012839-m11",
+"note": 0.06,
+"tempo": 99.4,
+"muet": 0.0,
+"sature": 0.2,
+"s": 111.4,
+"o": 1561277,
+"gain": -5.6
+},
+"traboule_03": {
+"lot": "musique-012839-m11",
+"note": 0.04,
+"tempo": 80.7,
+"muet": 0.025,
+"sature": 0.12,
+"s": 109.5,
+"o": 1533117,
+"gain": -3.0
+},
+"saone_03": {
+"lot": "musique-012839-m11",
+"note": 0.2,
+"tempo": 136.0,
+"muet": 0.038,
+"sature": 0.11,
+"s": 108.2,
+"o": 1515929,
+"gain": -2.2
+},
+"bouchon_03": {
+"lot": "musique-012839-m12",
+"note": 0.06,
+"tempo": 172.3,
+"muet": 0.03,
+"sature": 0.2,
+"s": 108.8,
+"o": 1524706,
+"gain": -4.7
+},
+"quatre_03": {
+"lot": "musique-012839-m12",
+"note": 0.05,
+"tempo": 129.2,
+"muet": 0.069,
+"sature": 0.18,
+"s": 105.6,
+"o": 1479357,
+"gain": -3.7
+},
+"traboule_04": {
+"lot": "musique-012839-m13",
+"note": 0.04,
+"tempo": 172.3,
+"muet": 0.016,
+"sature": 0.12,
+"s": 117.8,
+"o": 1650146,
+"gain": -3.4
+},
+"saone_04": {
+"lot": "musique-012839-m13",
+"note": 0.04,
+"tempo": 117.5,
+"muet": 0.004,
+"sature": 0.14,
+"s": 111.2,
+"o": 1558352,
+"gain": -3.3
+},
+"bouchon_04": {
+"lot": "musique-012839-m13",
+"note": 0.05,
+"tempo": 95.7,
+"muet": 0.031,
+"sature": 0.16,
+"s": 108.5,
+"o": 1519952,
+"gain": -2.4
+},
+"quatre_04": {
+"lot": "musique-012839-m14",
+"note": 0.13,
+"tempo": 129.2,
+"muet": 0.081,
+"sature": 0.4,
+"s": 105.1,
+"o": 1472409,
+"gain": -5.0
+},
+"onde_04": {
+"lot": "musique-012839-m14",
+"note": 0.09,
+"tempo": 99.4,
+"muet": 0.102,
+"sature": 0.29,
+"s": 100.6,
+"o": 1409506,
+"gain": -1.0
+},
+"traboule_05": {
+"lot": "musique-012839-m14",
+"note": 0.04,
+"tempo": 78.3,
+"muet": 0.06,
+"sature": 0.12,
+"s": 106.0,
+"o": 1485574,
+"gain": -0.7
+},
+"saone_05": {
+"lot": "musique-012839-m15",
+"note": 0.04,
+"tempo": 123.0,
+"muet": 0.022,
+"sature": 0.12,
+"s": 110.5,
+"o": 1547380,
+"gain": -4.2
+},
+"bouchon_05": {
+"lot": "musique-012839-m15",
+"note": 0.04,
+"tempo": 136.0,
+"muet": 0.011,
+"sature": 0.15,
+"s": 117.5,
+"o": 1645392,
+"gain": -2.6
+},
+"quatre_05": {
+"lot": "musique-012839-m15",
+"note": 0.05,
+"tempo": 123.0,
+"muet": 0.035,
+"sature": 0.17,
+"s": 107.5,
+"o": 1506786,
+"gain": -4.4
+},
+"onde_05": {
+"lot": "musique-012839-m16",
+"note": 0.04,
+"tempo": 99.4,
+"muet": 0.134,
+"sature": 0.12,
+"s": 99.5,
+"o": 1394512,
+"gain": 1.2
+},
+"traboule_06": {
+"lot": "musique-012839-m16",
+"note": 0.06,
+"tempo": 86.1,
+"muet": 0.013,
+"sature": 0.19,
+"s": 111.7,
+"o": 1564203,
+"gain": -2.5
+},
+"saone_06": {
+"lot": "musique-012839-m16",
+"note": 0.37,
+"tempo": 123.0,
+"muet": 0.135,
+"sature": 0.12,
+"s": 106.2,
+"o": 1487037,
+"gain": -5.2
+},
+"bouchon_06": {
+"lot": "musique-012839-m17",
+"note": 0.11,
+"tempo": 117.5,
+"muet": 0.057,
+"sature": 0.13,
+"s": 106.3,
+"o": 1489232,
+"gain": -3.8
+},
+"quatre_06": {
+"lot": "musique-012839-m17",
+"note": 0.15,
+"tempo": 136.0,
+"muet": 0.099,
+"sature": 0.12,
+"s": 101.0,
+"o": 1414260,
+"gain": -5.3
+},
+"traboule_07": {
+"lot": "musique-012839-m18",
+"note": 0.09,
+"tempo": 83.4,
+"muet": 0.089,
+"sature": 0.13,
+"s": 102.5,
+"o": 1435106,
+"gain": -4.6
+},
+"saone_07": {
+"lot": "musique-012839-m18",
+"note": 0.04,
+"tempo": 117.5,
+"muet": 0.019,
+"sature": 0.12,
+"s": 117.4,
+"o": 1644660,
+"gain": -5.3
+},
+"quatre_07": {
+"lot": "musique-012839-m19",
+"note": 0.03,
+"tempo": 129.2,
+"muet": 0.042,
+"sature": 0.11,
+"s": 107.0,
+"o": 1498374,
+"gain": -4.2
+},
+"onde_07": {
+"lot": "musique-012839-m19",
+"note": 1.5,
+"tempo": 64.6,
+"muet": 0.442,
+"sature": 0.16,
+"s": 99.3,
+"o": 1391952,
+"gain": -1.5
+},
+"saone_08": {
+"lot": "musique-012839-m20",
+"note": 0.04,
+"tempo": 123.0,
+"muet": 0.047,
+"sature": 0.12,
+"s": 108.4,
+"o": 1518489,
+"gain": -3.6
+},
+"bouchon_08": {
+"lot": "musique-012839-m20",
+"note": 0.04,
+"tempo": 129.2,
+"muet": 0.036,
+"sature": 0.13,
+"s": 108.0,
+"o": 1513734,
+"gain": -2.9
+},
+"quatre_08": {
+"lot": "musique-012839-m20",
+"note": 0.11,
+"tempo": 123.0,
+"muet": 0.058,
+"sature": 0.36,
+"s": 106.2,
+"o": 1488500,
+"gain": -4.2
+},
+"onde_08": {
+"lot": "musique-012839-m21",
+"note": 0.08,
+"tempo": 60.1,
+"muet": 0.163,
+"sature": 0.26,
+"s": 94.3,
+"o": 1321734,
+"gain": -4.6
+},
+"traboule_09": {
+"lot": "musique-012839-m21",
+"note": 0.32,
+"tempo": 161.5,
+"muet": 0.102,
+"sature": 0.43,
+"s": 100.4,
+"o": 1406580,
+"gain": -2.9
+},
+"bouchon_09": {
+"lot": "musique-012839-m22",
+"note": 0.07,
+"tempo": 103.4,
+"muet": 0.044,
+"sature": 0.22,
+"s": 106.7,
+"o": 1494717,
+"gain": -1.6
+},
+"quatre_09": {
+"lot": "musique-012839-m22",
+"note": 0.04,
+"tempo": 129.2,
+"muet": 0.07,
+"sature": 0.12,
+"s": 104.1,
+"o": 1458512,
+"gain": -3.9
+},
+"onde_09": {
+"lot": "musique-012839-m22",
+"note": 0.04,
+"tempo": 117.5,
+"muet": 0.0,
+"sature": 0.12,
+"s": 111.4,
+"o": 1561277,
+"gain": -5.7
+},
+"traboule_10": {
+"lot": "musique-012839-m23",
+"note": 0.1,
+"tempo": 184.6,
+"muet": 0.089,
+"sature": 0.17,
+"s": 107.0,
+"o": 1498374,
+"gain": -1.2
+},
+"saone_10": {
+"lot": "musique-012839-m23",
+"note": 0.04,
+"tempo": 123.0,
+"muet": 0.022,
+"sature": 0.12,
+"s": 111.5,
+"o": 1562740,
+"gain": -4.7
+},
+"bouchon_10": {
+"lot": "musique-012839-m23",
+"note": 0.27,
+"tempo": 198.8,
+"muet": 0.098,
+"sature": 0.2,
+"s": 103.6,
+"o": 1451197,
+"gain": -1.2
+},
+"quatre_10": {
+"lot": "musique-012839-m24",
+"note": 0.59,
+"tempo": 123.0,
+"muet": 0.171,
+"sature": 0.14,
+"s": 92.5,
+"o": 1295403,
+"gain": -2.1
+},
+"onde_10": {
+"lot": "musique-012839-m24",
+"note": 0.04,
+"tempo": 161.5,
+"muet": 0.075,
+"sature": 0.13,
+"s": 103.3,
+"o": 1447174,
+"gain": 1.3
+},
+"traboule_11": {
+"lot": "musique-012839-m24",
+"note": 0.32,
+"tempo": 107.7,
+"muet": 0.095,
+"sature": 0.11,
+"s": 107.1,
+"o": 1500203,
+"gain": -3.6
+},
+"saone_11": {
+"lot": "musique-012839-m25",
+"note": 0.03,
+"tempo": 117.5,
+"muet": 0.057,
+"sature": 0.11,
+"s": 107.8,
+"o": 1509346,
+"gain": -4.1
+},
+"bouchon_11": {
+"lot": "musique-012839-m25",
+"note": 0.16,
+"tempo": 103.4,
+"muet": 0.031,
+"sature": 0.21,
+"s": 108.4,
+"o": 1518489,
+"gain": -2.2
+},
+"traboule_12": {
+"lot": "musique-012839-m26",
+"note": 0.04,
+"tempo": 152.0,
+"muet": 0.067,
+"sature": 0.12,
+"s": 103.8,
+"o": 1454854,
+"gain": -3.0
+},
+"saone_12": {
+"lot": "musique-012839-m26",
+"note": 0.04,
+"tempo": 123.0,
+"muet": 0.016,
+"sature": 0.13,
+"s": 111.5,
+"o": 1562009,
+"gain": -5.6
+},
+"bouchon_12": {
+"lot": "musique-012839-m26",
+"note": 0.04,
+"tempo": 92.3,
+"muet": 0.073,
+"sature": 0.12,
+"s": 103.3,
+"o": 1447174,
+"gain": -3.9
+},
+"quatre_12": {
+"lot": "musique-012839-m27",
+"note": 0.04,
+"tempo": 136.0,
+"muet": 0.072,
+"sature": 0.12,
+"s": 103.7,
+"o": 1451929,
+"gain": -3.5
+}
+}
