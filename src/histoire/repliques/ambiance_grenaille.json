@@ -1,0 +1,9 @@
+[
+{"cle":"ambiance_grenaille_01_grenaille","qui":"grenaille","texte":"Y en a un près des casseroles !","jeu":"","contexte":"Elle les voit.","bloc":"vu","genre":"variantes"},
+{"cle":"ambiance_grenaille_02_grenaille","qui":"grenaille","texte":"Hé ! On s’essuie les pieds !","jeu":"","contexte":"Elle les voit.","bloc":"vu","genre":"variantes"},
+{"cle":"ambiance_grenaille_03_grenaille","qui":"grenaille","texte":"Je remets une tournée !","jeu":"","contexte":"Elle recharge.","bloc":"recharge","genre":"variantes"},
+{"cle":"ambiance_grenaille_04_grenaille","qui":"grenaille","texte":"Patience ! Ça vient !","jeu":"","contexte":"Elle recharge.","bloc":"recharge","genre":"variantes"},
+{"cle":"ambiance_grenaille_05_grenaille","qui":"grenaille","texte":"Je passe par l’arrière-cuisine !","jeu":"","contexte":"Elle contourne.","bloc":"flanc","genre":"variantes"},
+{"cle":"ambiance_grenaille_06_grenaille","qui":"grenaille","texte":"Il est où, le petit monsieur ?","jeu":"","contexte":"Elle ne les voit plus.","bloc":"perdu","genre":"variantes"},
+{"cle":"ambiance_grenaille_07_grenaille","qui":"grenaille","texte":"Je recule pas, je prends de l’élan !","jeu":"","contexte":"Elle recule.","bloc":"repli","genre":"variantes"}
+]
