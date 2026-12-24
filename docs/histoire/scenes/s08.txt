@@ -1,0 +1,65 @@
+@ s08 « Le levain » — Zef, un matin froid, après h12. On a pris son levain au chef Ambroise Cardon : quatre-vingt-dix ans, prénommé Maurice. Il faut le ramener vivant : ni choc, ni froid, ni klaxon.
+
+== annonce [sms:ambroise]
+1 ambroise : On m'a enlevé Maurice. N'appelez pas la police. Il n'aime pas le bruit.
+
+== rendezvous | Quai Saint-Antoine, le marché se monte. Le chef Cardon, en veste blanche sous un manteau, n'a pas dormi.
+2 ambroise : Il s'appelle Maurice.
+3 zef : Votre fils ?
+4 ambroise : Mon levain.
+5 zef : …D'accord.
+6 ambroise : Quatre-vingt-dix ans. Mon grand-père l'a nourri pendant la guerre avec ses propres tickets. Ma mère lui parle. Moi, il m'écoute.
+7 zef : Et qui vole un levain ?
+8 ambroise : Un pâtissier.
+9 zef : Vous avez une adresse ?
+10 ambroise : Rue de Crimée, une camionnette bleue. Il ne supporte ni les chocs, ni le froid, ni les avertisseurs. Il est comme moi.
+
+== trouve | Une camionnette bleue. À l'arrière, un pot de grès dans une couverture. Il fait une bulle.
+11 zef : C'est toi, Maurice ?
+12 zef (il attend) : Bon. Ceinture.
+
+== douceur [variantes] | On roule. Le pot est calé contre le siège.
+13 zef : Voilà. Doucement. T'en as vu d'autres, toi.
+14 zef : Quatre-vingt-dix ans et pas de permis. T'as raison.
+15 zef : Je mets le chauffage. C'est pour toi, hein. Moi j'étais bien.
+16 zef : Tu fais une bulle quand t'es d'accord ?
+
+== choc [variantes] | Une secousse. Le couvercle a bougé.
+17 zef : Pardon ! Pardon, Maurice !
+18 zef : Oh là, il est redescendu. Remonte. Remonte, mon grand !
+19 zef : C'était un pavé ! Un vrai ! Ça a ton âge !
+
+== froid [variantes] | On est arrêté depuis trop longtemps.
+20 zef : Il se rétracte. Faut rouler, le moteur le chauffe.
+21 zef : Bouge pas, je redémarre. Enfin, bouge. Fermente.
+
+== bruit [variantes] | Quelqu'un a klaxonné.
+22 zef : Chut ! Y a quelqu'un qui lève, ici !
+23 zef : Bouche-toi les… T'as pas d'oreilles. Comment tu fais ?
+
+== voleur | Un homme en tablier, au bord du trottoir, les mains farineuses. Il a couru.
+24 passant~Le pâtissier : Rendez-le-moi. Il lève pas, avec lui. Il est triste !
+25 zef : Vous l'avez volé.
+26 passant~Le pâtissier : Je l'ai emmené voir autre chose que du pain !
+
+== retour | Quai Saint-Antoine. Cardon a ouvert le pot. Il a posé l'oreille dessus.
+27 ambroise (longtemps) : Il est contrarié.
+28 zef : Il a fait un voyage.
+29 ambroise : Il a fait des bulles ?
+30 zef : Rue de Crimée, une. Sur les quais, trois.
+31 ambroise (la voix cassée) : Il n'en fait jamais, avec moi. Je le regarde trop.
+32 zef : Vous pourriez l'emmener rouler. Le dimanche.
+
+== retour_abime | Quai Saint-Antoine. Le pot est ouvert. C'est plat.
+33 ambroise : Il ne dit plus rien.
+34 zef : Il dort.
+35 ambroise : Non. Il boude. Je connais. Il me faudra huit jours, et ma mère.
+
+== apres [sms:ambroise] | Un dimanche.
+36 ambroise : Nous sommes allés jusqu'à l'île Barbe. Il a levé de trois centimètres. J'ai pleuré dans le pot, c'est du sel, tant mieux.
+
+== echec_mort [variantes] | Le pot est froid.
+37 ambroise : Il avait survécu à une guerre, à mon père et à trois critiques. Pas à vous.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+38 basile : Une personne disparue, retrouvée vivante, de nature pâteuse. Aucune charge.

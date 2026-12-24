@@ -62,11 +62,18 @@ const T4 = [.90, .44, -.90, -.44], SALLES = {
   train_tete: () => rangs(7.15, -10.2, .94, 1.85, [4.6, -5.1], 1.05, [1.12, .66, -1.12, -.66]), train_inter: () => rangs(9.7, -9.8, .94, 1.85, [5.6, -5.6], 1.05, [1.12, .66, -1.12, -.66]),
   metro: () => rangs(6.35, -8.15, .92, 1.75, [5.05, -.05, -5.15], 1.05, [1.12, .66, -1.12, -.66]), metro_inter: () => rangs(8.0, -8.15, .92, 1.75, [5.1, 0, -5.1], 1.05, [1.12, .66, -1.12, -.66]), funiculaire: () => rangs(3.95, -4.05, .90, 1.39, [2.25, -2.25], 1.05, [.94, .48, -.94, -.48]),
 };
+/** un bus, une rame : une seule disposition de voyageurs par modèle */
+export const aSalle = (nom) => !!SALLES[nom];
+/** places prises dans une salle, dans l'ordre où passagers() les dessine (la k-ième se cache par flotte.masque) : [{ pose, qui, b: bassin, miroir }] */
+export function occupees(f, n = 0) {
+  const salle = SALLES[f.nom]?.(f), L = [], r = rang(f.nom) + n; if (!salle || !BIB.assis || !BIB.debout) return L; salle.forEach((b, i) => { if (((i + r) * 7919 + 13) % 10 < 5) L.push({ pose: 'assis', qui: i * 7 + r + (i >> 3), b, miroir: ((i * 5 + r) & 3) === 1 }); });
+  let k = 0; for (const [nom, b] of Object.entries(f.places || {})) if (/^debout/.test(nom)) L.push({ pose: 'debout', qui: r + k++, b, miroir: !!(k & 1) }); return L;
+}
 /** ceux qui l'accompagnent : à l'avant droit d'une voiture ; un siège sur deux, et quelques-uns debout, dans un bus ou un tram */
 export function passagers(f, q = 'p', n = 0) {
   const salle = SALLES[f.nom]?.(f), P = f.places || {}; if (f.deuxRoues || (!salle && !P.avd)) return null; const r = rang(f.nom) + n;
   if (BIB.assis && BIB.passager && BIB.debout) {
-    const L = [], met = (l, k, b, m) => { const c = l[k % l.length]?.[q]; if (c) L.push([c, b, m]); }; if (!salle) met(BIB.passager, r, P.avd); else { salle.forEach((b, i) => { if (((i + r) * 7919 + 13) % 10 < 5) met(BIB.assis, i * 7 + r + (i >> 3), [b[0], b[1], b[2]], ((i * 5 + r) & 3) === 1); }); let k = 0; for (const [nom, b] of Object.entries(P)) if (/^debout/.test(nom)) met(BIB.debout, r + k++, b, k & 1); } return L.length ? reunis(L, .8) : null;
+    if (salle) return reunis(occupees(f, n).map((p) => { const l = BIB[p.pose]; return [l[p.qui % l.length][q], p.b, p.miroir]; }), .8); const c = BIB.passager[r % BIB.passager.length]; return reunis([[c[q], P.avd]], .8);
   }
   if (n || q === 'l') return null; const M = new Modele(.62);
   const un = (b, debout, i) => { M.no++; personne(M, { simple: !!salle, bassin: b, yeux: [b[0], b[1] + (debout ? .60 : .68), b[2] + .01], mains: debout ? [[b[0] + .22, b[1] + .80, b[2] + .10], [b[0] - .20, b[1] - .02, b[2] + .08]] : [[b[0] + .10, b[1] + .10, b[2] + .30], [b[0] - .10, b[1] + .10, b[2] + .28 + (i % 3) * .03]], pieds: debout ? [[b[0] + .09, b[1] - .90, b[2] + .04], [b[0] - .09, b[1] - .90, b[2] - .02]] : null, debout }); };

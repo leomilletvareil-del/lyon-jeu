@@ -5,7 +5,7 @@ import numpy as np, numba as nb, cv2
 from PIL import Image
 RAC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, RAC + '/tools/ville'); import paquet, relief1m as R1
 from plan import EQ, SRC, X0, Z0, C
-D = RAC + '/public/ville/sol/'; A = RAC + '/public/assets/rues/'; lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4).astype(np.float32)
+D = (os.environ.get('SOL_SORTIE') or RAC + '/public/ville/sol').rstrip('/') + '/'; A = RAC + '/public/assets/rues/'; lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4).astype(np.float32)
 MURC = {'bordure': (.33, .32, .30), 'quai': (.36, .33, .28), 'moellon': (.33, .29, .23), 'beton': (.34, .33, .31), 'fonte': (.03, .034, .036), 'pierre': (.42, .36, .27), 'bois': (.2, .15, .1), 'metal': (.3, .31, .32), 'tun_sol': (.12, .12, .125), 'tun_trottoir': (.3, .3, .29), 'tun_mur': (.62, .60, .55), 'tun_voute': (.33, .32, .3), 'tun_lampe': (1, .95, .8)}
 class Lit:
     def __init__(s, b): s.b = np.frombuffer(b, np.uint8); s.o = 0

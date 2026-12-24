@@ -135,7 +135,7 @@ export class Circulation {
         if (n.out.length + n.deg > 3 && !affole && !this.libre(c, n, D)) { const d = D - av - 0.4; c.cede = true; if (d > -1.5 && d < gap) { gap = Math.max(0.05, d); vd = 0; c.gene = 'priorite'; } }
       }
       // arrêt de bus
-      if (c.modele === 'bus' && P.e.arrets) for (const q of P.e.arrets) if (q.dir === P.dir && c.vuArret !== q) { const d = (P.dir > 0 ? q.s - P.ra : P.e.len - q.s - P.rb) - c.s; if (d > -1 && d < 40) { if (d < 1.2 && v < 0.6) { c.vuArret = q; c.arret = 7 + this.r() * 6; } else vl = Math.min(vl, approche(d - 0.6, 0, 1.3)); } }
+      if (c.modele === 'bus' && P.e.arrets) for (const q of P.e.arrets) if (q.dir === P.dir && !c.vusArrets?.includes(q)) { const d = (P.dir > 0 ? q.s - P.ra : P.e.len - q.s - P.rb) - c.s; if (d > -1 && d < 40) { if (d < 1.2 && v < 0.6) { (c.vusArrets ||= []).push(q); if (c.vusArrets.length > 6) c.vusArrets.shift(); /* deux poteaux côte à côte : le bus ne repartait jamais, il s'arrêtait à l'un puis à l'autre */ c.arret = 7 + this.r() * 6; } else vl = Math.min(vl, approche(d - 0.6, 0, 1.3)); } }
     }
     if (c.arret > 0) { c.lim = 0; c.gap = 1e9; return; }
     // obstacles sur le chemin

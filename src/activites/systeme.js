@@ -14,11 +14,12 @@ const MODULES = {
   collections: () => import('./collections.js'),
   rue: () => import('./rue.js'),
   applis: () => import('./applis.js'),
+  bourse: () => import('./bourse.js'),
+  parachute: () => import('./parachute.js'),
   accroches: () => import('./accroches.js'),
 };
 /** écrites, pas encore vérifiées dans la vraie page : jamais chargées pendant une partie, seulement par `jeu.activites.branche('parachute')` */
 const EN_ESSAI = {
-  parachute: () => import('./parachute.js'),
   bar: () => import('./bar.js'),
 };
 export async function creer(jeu) {

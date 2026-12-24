@@ -48,6 +48,8 @@ export class Flotte {
   }
   /** vantaux coulissants d'une rame : c = 'g' ou 'd', k = 0 fermés … 1 ouverts */
   coulisse(id, c, k) { const v = this.v[id], P = v?.fiche.pieces; if (!P || v.l < 0) return; for (const n of ['porte_av', 'porte_ar']) { const p = P[n + c]; if (p) this.reg.met(v.l, texelPiece(PIECES.indexOf(n + c)), p.pivot[0], p.pivot[1], p.pivot[2], p.angle * k); } }
+  /** cache des voyageurs figés (vrais personnages assis à leur place) : bas = places 0 à 19, haut = 20 à 39, un bit par place (mannequins.js, occupees) */
+  masque(id, bas, haut = 0) { const v = this.v[id]; if (!v || v.l < 0 || (v.mb || 0) === bas && (v.mh || 0) === haut) return; v.mb = bas; v.mh = haut; this.reg.met(v.l, FIXE.ROUES, v.fiche.rouesW || .22, -1, bas, haut); }
   /** change les réglages de garage (atelier.js) d'un véhicule déjà posé */
   rhabille(id, T) { const v = this.v[id]; if (!v) return; habille(v, T, false); if (v.l < 0) return; ecritIdentite(this.reg, v.l, v); if (v.casse) v.casse.lie(v, this.reg); }
   /** ce véhicule a-t-il une carrosserie à l'écran ? Tant que c'est non, personne ne doit s'asseoir dedans. */

@@ -408,6 +408,8 @@ Générique. Puis Roanne.
 
 # LES ORIGINAUX (25 missions secondaires)
 
+**Jouables au 24 décembre, 8 h** : s08, s10, s13, s15, s17, s18, s20, s22, s23, s24, s25 (quand toute la ville sera ouverte) ; contrats c1, c2, c3, c5, c6 ; collection *Lettres mortes* (32 lettres, puis la mission s33). Lieux et règles définitifs : `src/histoire/missions/`. Le reste de cette page est encore à écrire.
+
 ## Hippolyte et Gnafron [ficelle] — la marionnette commande
 - **S01 « Rançon »** (F, après 11). Un collectionneur retient Gnafron prisonnier dans une vitrine de la rue Auguste-Comte. Hippolyte est sans voix, au sens propre. Fine entre, négocie, la marionnette insulte tout le monde dès qu'elle est à sa main. 900 €.
 - **S02 « Le petit bâton »** (Z). Une représentation, six perturbateurs payés pour siffler. Zef est sous la scène, aux trappes : les éjecter en rythme sans que le public le sache. Il croit que c'est la pièce. 1 200 €.

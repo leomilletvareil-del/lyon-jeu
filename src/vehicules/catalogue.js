@@ -49,7 +49,7 @@ export const MODELES = {
   zodiac: { fichier: 'zodiac', jouable: true, titre: 'Semi-rigide', usage: 'eau', teintes: ['#5b5f64', '#a3171c', '#0f1012', '#d9560f'], physique: 'bateau', jantes: 'aucune' },
   vedette: { fichier: 'vedette', jouable: true, titre: 'Vedette', usage: 'eau', teintes: ['#6b2a1c', '#1f3557', '#e7e7e4', '#0f1012'], physique: 'bateau', jantes: 'aucune' },
   police_vedette: { fichier: 'zodiac', fixe: true, jouable: true, titre: 'Semi-rigide de la police', couleur: '#1a2230', usage: 'eau', physique: 'bateau', jantes: 'aucune' },
-  barque: { fichier: 'barque', jouable: true, titre: 'Barque', usage: 'eau', teintes: ['#2f5d3a', '#8c2f28', '#38618f', '#c9c4b4'], physique: 'bateau', jantes: 'aucune' },
+  barque: { fichier: 'barque', jouable: true, titre: 'Barque', usage: 'eau', teintes: ['#2f5d3a', '#8c2f28', '#38618f', '#c9c4b4'], physique: 'bateau', jantes: 'aucune', hasard: { rames: 1 } },
   aviron: { fichier: 'aviron', jouable: true, titre: 'Skiff d’aviron', usage: 'eau', teintes: ['#a3171c', '#1f3557', '#c7a019'], physique: 'bateau', jantes: 'aucune' },
   peniche: { fichier: 'peniche', jouable: true, titre: 'Péniche', usage: 'eau', teintes: ['#1d3b2c', '#1f2f4a', '#3a1418', '#1c1e22'], physique: 'bateau', jantes: 'aucune' },
   peniche_fete: { fichier: 'peniche_fete', fixe: true, jouable: true, titre: 'Péniche dansante', usage: 'eau', couleur: '#101114', physique: 'bateau', jantes: 'aucune' },
