@@ -1,0 +1,47 @@
+     2 s kit déballé 5 secteurs
+   253 s photo aérienne 156 sur 156
+   253 s réseau des véhicules True
+   522 s fini 5 secteurs sur 5
+2_10 plan 59 s, processeur 56 s
+2_10 peinture 65 s, processeur 66 s
+2_10 tk 0 s, processeur 0 s
+2_10 tuiles 27 s, processeur 27 s
+2_10 mobilier 5 s, processeur 5 s
+2_10 arbres 5 s, processeur 5 s
+2_10 pietons 0 s, processeur 0 s
+11_6 plan 38 s, processeur 38 s
+11_6 peinture 32 s, processeur 42 s
+11_6 tk 0 s, processeur 0 s
+11_6 tuiles 20 s, processeur 20 s
+11_6 mobilier 1 s, processeur 1 s
+11_6 arbres 14 s, processeur 14 s
+11_6 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 2 reste 63 269 s
+
+3_10 plan 50 s, processeur 49 s
+3_10 peinture 66 s, processeur 61 s
+3_10 tk 0 s, processeur 0 s
+3_10 tuiles 29 s, processeur 29 s
+3_10 mobilier 3 s, processeur 3 s
+3_10 arbres 0 s, processeur 0 s
+3_10 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 1 reste 64 151 s
+
+9_7 plan 69 s, processeur 62 s
+9_7 peinture 77 s, processeur 83 s
+9_7 tk 0 s, processeur 0 s
+9_7 tuiles 26 s, processeur 26 s
+9_7 mobilier 2 s, processeur 2 s
+9_7 arbres 2 s, processeur 2 s
+9_7 pietons 0 s, processeur 1 s
+secteurs finis dans cette tranche 1 reste 64 179 s
+
+9_8 plan 51 s, processeur 50 s
+9_8 peinture 76 s, processeur 77 s
+9_8 tk 0 s, processeur 0 s
+9_8 tuiles 24 s, processeur 24 s
+9_8 mobilier 1 s, processeur 1 s
+9_8 arbres 6 s, processeur 6 s
+9_8 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 1 reste 64 161 s
+
