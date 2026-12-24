@@ -1,0 +1,38 @@
+@ s33 « La trente-troisième » — Après les trente-deux lettres de la sacoche. Zef et Fine. L'expéditeur est Léon.
+
+== sacoche | Rue d'Austerlitz. La sacoche est plate. Fine tient la dernière enveloppe par les bords.
+1 zef : C'est son écriture.
+2 fine : Expéditeur : Fayolle.
+3 zef : Il s'écrivait ?
+4 fine : Non. Il lui écrivait.
+
+== agnes | Une porte au rez-de-chaussée. Une femme de soixante-douze ans, de la peinture sur les mains.
+5 passante~Agnès Morel : Oui ?
+6 zef (il tend l'enveloppe) : On a du courrier pour vous. Il a pris son temps.
+7 passante~Agnès Morel (elle regarde l'écriture, pas l'adresse) : Ça, c'est le facteur.
+8 fine : Vous l'avez connu ?
+9 passante~Agnès Morel : Tous les matins. « Rien pour vous, mademoiselle. » Il le disait très bien.
+
+== lettre | Elle lit debout, sur le pas de la porte. On entend Léon.
+10 leon (la voix de la lettre, lente, écrite) : Mademoiselle Agnès. En juin 1978, une lettre est arrivée pour vous. Je l'ai ouverte.
+11 leon : Un monsieur vous demandait en mariage. C'était mieux tourné que ce que j'avais préparé.
+12 leon : Je ne vous l'ai pas portée. En septembre, il a cessé d'écrire. Je vous la joins.
+13 leon : J'ai pensé que c'était à vous de choisir. Je l'ai pensé pendant quarante-huit ans.
+
+== entre | Il y a une deuxième enveloppe dans la première. Elle ne l'ouvre pas.
+14 zef : Vous lisez pas l'autre ?
+15 passante~Agnès Morel : Je sais ce qu'il y a dedans. Il me l'avait demandé de vive voix. J'avais dit non.
+16 fine (un temps) : Alors, tout ce temps…
+17 passante~Agnès Morel : J'attendais pas une lettre, mademoiselle. J'attendais qu'il entre.
+
+== part | Elle décroche un manteau, derrière la porte.
+18 passante~Agnès Morel : Il est où, maintenant ?
+19 zef : En haut. Y a une belle vue.
+20 passante~Agnès Morel : Bon. Alors c'est moi qui passe.
+
+== vide | Elle est partie à pied, sans se presser. Restent Zef, Fine, et la sacoche.
+21 fine : Elle est vide.
+22 zef (il la remet sur son épaule) : Je la garde ouverte. On sait jamais.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+23 basile : Trente-trois lettres portées. Trente-trois réponses, si l'on compte les silences.

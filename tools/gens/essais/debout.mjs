@@ -1,0 +1,9 @@
+// Une personne debout, longtemps : chaque geste de repos, sur sol plat ou en pente, avec ou sans parapluie. tools/gens/essai.sh debout [avatar] [pente] [parapluie]
+import { studio } from '../studio.mjs'; import { creer } from '../../../src/gens/systeme.js';
+const [av = 'female-adult-07', pente = '0.1', para = '1'] = process.argv.slice(2), S = await studio({ L: 230, Ht: 330 }), W = S.ctx.monde, P = +pente; const h = (x, z) => x * P; W.hAt = h; W.h = h; if (S.jeu.collision) S.jeu.collision.sol = (x, z) => h(x, z);
+const sys = await creer(S.jeu), A = S.jeu.acteurs, D = 180 / Math.PI; S.camera([3, 1.5, 3], [0, 1, 0]);
+for (const [cap, nom] of [[Math.PI / 2, 'monte'], [-Math.PI / 2, 'descend'], [0, 'travers']]) {
+  const a = A.cree({ avatar: av, x: 0, z: 0, y: 0, cap, habits: {} }); a.fig.actif = true; if (+para) a.joue('parapluie', { boucle: true }); let t = 0, T = [];
+  for (const but of [1, 4, 9, 14, 19, 22, 26, 30]) { while (t < but) { a.regarde({ x: 3 * Math.sin(cap + 0.5), y: 1.6, z: 3 * Math.cos(cap + 0.5) }); sys.maj(1 / 30); S.pas(1 / 30); t += 1 / 30; } S.poses(); const b = a.os(0), n = a.os(4), g = [0, 1].map((j) => { const [u, v, w] = j ? [18, 19, 20] : [10, 11, 12], H = a.os(u), K = a.os(v), C = a.os(w), p = H.map((q, i) => q - K[i]), r = C.map((q, i) => q - K[i]); return 180 - Math.acos((p[0] * r[0] + p[1] * r[1] + p[2] * r[2]) / Math.hypot(...p) / Math.hypot(...r)) * D; }), s = Math.sin(cap), c = Math.cos(cap), dx = n[0] - b[0], dz = n[2] - b[2], dy = n[1] - b[1], av2 = Math.atan2(dx * s + dz * c, dy) * D, la = Math.atan2(dx * c - dz * s, dy) * D; T.push(`${but}s ${a.fig.etat.nom} avant ${av2.toFixed(0)} côté ${la.toFixed(0)} genoux ${g.map((q) => q.toFixed(0))}`); await S.case({ cam: { de: [Math.sin(cap + 1.3) * 3.2, 1.3, Math.cos(cap + 1.3) * 3.2], vers: [0, 0.95, 0], fov: 38 }, texte: `${nom} ${but} s ${a.fig.etat.nom}` }); }
+  console.log(nom + '\n  ' + T.join('\n  ')); a.retire(); }
+await S.planche('debout', 8);

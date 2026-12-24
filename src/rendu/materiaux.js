@@ -5,8 +5,8 @@ import { chargePaquet, oublie, Paquet } from '../core/paquet.js';
 import { creerBranche } from './branche.js';
 import { Quad } from './quad.js';
 /** clarté des sols secs au soleil : l'enrobé vieilli d'une rue renvoie 10 à 15 % de la lumière, plus que la photo d'origine */
-/** photos comprimées pendant la partie (voir plus bas, « serre ») : vrai une fois l'échange vu sur une vraie carte ; ?serre dans l'adresse l'essaie */
-const SERRE = false;
+/** photos comprimées pendant la partie (voir plus bas, « serre ») : échange vu dans Chrome et Safari sur un Mac le 24 décembre ; dans nos essais sans carte, ?serre l'allume et ?serre=panne essaie le secours */
+const SERRE = true;
 /* clarté des sols */ const CLARTE = { asphalte: 1.42, asphalte_use: 1.32, trottoir: 1.12 };
 export async function creerMateriaux({ renderer, niveau, base = '', U, inverse, reflets, ultra, mobile, simulee, force = /[?&]serre/.test(globalThis.location?.search || '') }) {
   const nomPk = niveau === 'legere' ? 'legere' : 'haute', url = (k) => `${base}assets/mat/${nomPk}_${k}.pk`;

@@ -3,6 +3,8 @@
 import { MODELES, JANTES, finition } from './catalogue.js';
 const NOMS_JANTES = { sport: 'Cinq branches', multi: 'Multibranches', turbine: 'Turbine', etoile: 'Étoile', classique: 'Classique', enjoliveur: 'Enjoliveur', lames: 'Lames', aero: 'Aéro', gt: 'Course', batons: 'Bâtons', retro: 'Rétro', tole: 'Tôle', utilitaire: 'Utilitaire' };
 const auto = (d) => !d.deuxRoues && !d.livree && (d.physique || 'voiture') === 'voiture', roulant = (d) => ['voiture', 'camion', 'moto'].includes(d.physique || 'voiture');
+/** avertisseurs de l'atelier : [fréquence, début, durée] de chaque note ; joués par le son du jeu (S.klaxon) */
+export const KLAXONS = { grave: [[220, 0, .5], [277, 0, .5]], route: [[311, 0, .55], [370, 0, .55], [466, 0, .55]], ancien: [[174, 0, .12], [233, .10, .34]], deux_tons: [[440, 0, .24], [349, .24, .30]], fanfare: [[523, 0, .13], [523, .15, .13], [659, .30, .13], [784, .45, .42]] };
 /** rayons de l'atelier : pour(d) = proposé pour ce modèle ; choix = [valeur, nom, prix] ; la première valeur est celle d'origine */
 export const RAYONS = [
   { cle: 'finition', nom: 'Peinture', pour: (d) => !d.livree, choix: [[null, 'D’origine', 0], ['laque', 'Laquée', 40], ['metal', 'Métallisée', 80], ['nacre', 'Nacrée', 180], ['mat', 'Mate', 150]] },
@@ -16,6 +18,7 @@ export const RAYONS = [
   { cle: 'moteur', nom: 'Moteur', pour: roulant, choix: [[0, 'De série', 0], [1, 'Réglé', 120], [2, 'Préparé', 260], [3, 'De course', 480]] },
   { cle: 'freins', nom: 'Freins', pour: roulant, choix: [[0, 'De série', 0], [1, 'Sport', 80], [2, 'De course', 170]] },
   { cle: 'pneus', nom: 'Pneus', pour: roulant, choix: [[0, 'De série', 0], [1, 'Sport', 90], [2, 'Tendres', 200]] },
+  { cle: 'klaxon', nom: 'Avertisseur', pour: (d, jeu) => auto(d) && !!jeu?.son?.klaxons, choix: [[null, 'D’origine', 0], ['grave', 'Grave', 30], ['route', 'Grande route', 50], ['ancien', 'À poire', 40], ['deux_tons', 'Deux tons', 60], ['fanfare', 'Fanfare', 90]] },
   { cle: 'coque', nom: 'Renforts', pour: roulant, choix: [[0, 'Sans', 0], [1, 'Renforcée', 150], [2, 'Blindée', 380]] },
 ];
 const JT = { noir: [.013, .013, .015], blanc: [.62, .62, .60], or: [.50, .30, .06], rouge: [.38, .02, .02], bronze: [.20, .10, .045] };
@@ -49,7 +52,7 @@ export class Atelier {
     if (c[2] && !P.paie(-c[2], `Atelier : ${R.nom.toLowerCase()}`)) return; T[cle] = c[0]; if (cle === 'motif' && c[0] && !T.couleur2) T.couleur2 = '#0f1012'; if (!c[0] && c[0] !== false) delete T[cle]; if (cle === 'motif' && !c[0]) delete T.couleur2; this.pose(v, T); j.son?.('portiere'); this.dessine();
   }
   dessine() {
-    const j = this.jeu, v = j.vehicules?.joueur, hote = this.hote; if (!v || !hote) return; const d = MODELES[v.modele] || {}, T = this.de(v) || {}, argent = this.save?.money ?? 0, L = RAYONS.filter((r) => r.pour(d) && (!r.si || r.si(T))); if (!L.length) { this.el?.remove(); this.el = null; return; }
+    const j = this.jeu, v = j.vehicules?.joueur, hote = this.hote; if (!v || !hote) return; const d = MODELES[v.modele] || {}, T = this.de(v) || {}, argent = this.save?.money ?? 0, L = RAYONS.filter((r) => r.pour(d, j) && (!r.si || r.si(T))); if (!L.length) { this.el?.remove(); this.el = null; return; }
     if (!this.el || !hote.contains(this.el)) { this.el = document.createElement('div'); this.el.className = 'atelier'; this.el.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b) return; e.stopPropagation(); const [c, k] = b.dataset.a.split('|'); this.choisit(c, +k); }); const fin = hote.querySelector('[data-g="fin"]'); if (fin) hote.insertBefore(this.el, fin); else hote.append(this.el); }
     const y = hote.scrollTop; this.el.innerHTML = `<style>${STYLE}</style><h3>Atelier</h3>${L.map((r) => { const C = typeof r.choix === 'function' ? r.choix(d) : r.choix, a = this.actuel(r.cle, C, T); return `<p><span>${r.nom}</span>${C.map((c, i) => `<button class="${c[0] === a ? 'sel ' : ''}${r.teintes ? 't' : ''}" data-a="${r.cle}|${i}" ${c[2] > argent && c[0] !== a ? 'disabled' : ''} ${r.teintes ? `style="background:${c[0]}" aria-label="${c[1]}"` : ''}>${r.teintes ? (c[0] === a ? '•' : '') : c[1]}${c[0] === a || r.teintes ? '' : `<u>${euros(c[2])}</u>`}</button>`).join('')}</p>`; }).join('')}`; hote.scrollTop = y;
   }

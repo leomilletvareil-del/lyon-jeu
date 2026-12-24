@@ -93,7 +93,42 @@ def intervention(h=None):
     for s_, g in ((1, 'g'), (-1, 'd')): E.V.articule('porte_av'+g, (s_*1.12, 1.6, 1.60), (0, 1, 0), -s_*1.15)
     E.V.articule('coffre', (.62, 1.6, zb+.03), (0, 1, 0), 1.9)
     return finit_lourd(E, zf, zb, dict(posture='assis', bassin=[.52, 1.32, .94], dossier=10, mains=mains, volant=[.52, 1.72, 1.36], incl_volant=50, pieds=[[.62, .98, 1.52], [.42, .98, 1.52]], yeux=[.52, 2.02, 1.04]), {'avd': [-.52, 1.32, .94], 'arg': [.70, 1.36, -.8], 'ard': [-.70, 1.36, -.8]}, cible_h=(48000, 1600))
-RECETTES = {'camion': camion, 'benne': benne, 'echelle': echelle, 'intervention': intervention}
+def marche(h=None):
+    """Camion-magasin de marché : cabine courte, caisse claire, grand volet relevé côté trottoir (« mobile1 »), tablette (« mobile2 »), vitrine garnie, étagères, balance, saucissons pendus."""
+    E = Engin('marche'); zf, zb = 3.05, -3.02; c = cabine(E, zf, 1.60, 2.20, .60, 2.56); za = c['av']; zr = -1.70; E.roues([za, zr], .90, .50, .27, 'camion', .58, (zr,)); E.cuves([za], .90, .50, .27, x1=1.07); chassis(E, za+.5, zb+.05); arriere(E, zb, 1.04); y0, y1, w, z1 = 1.10, 3.04, 1.10, c['zr']-.10; zo, zp = z1-.36, zb+.36; zm, lo = (zo+zp)/2, zo-zp; ym = (y0+y1)/2; oy0, oy1 = 1.98-.60, 2.70
+    b = E.boite; pe = 'peinture'; b((w-.02, ym, (z1+zb)/2), (.045, y1-y0, z1-zb), pe, .012); b((0, ym, z1-.02), (2*w-.04, y1-y0, .045), pe, .012); b((0, ym, zb+.02), (2*w-.04, y1-y0, .045), pe, .012); b((0, y1-.02, (z1+zb)/2), (2*w-.02, .05, z1-zb), pe, .016); b((0, y0-.02, (z1+zb)/2), (2*w-.06, .06, z1-zb-.02), 'plastique', .01)
+    b((-w+.02, (y0+oy0)/2, (z1+zb)/2), (.045, oy0-y0, z1-zb), pe, .012); b((-w+.02, (oy1+y1)/2, (z1+zb)/2), (.045, y1-oy1, z1-zb), pe, .012); [b((-w+.02, (oy0+oy1)/2, z), (.045, oy1-oy0, .36), pe, .008) for z in (z1-.18, zb+.18)]
+    for x in (w-.005, -w+.005): [b((x, ym, z), (.05, y1-y0+.01, .05), 'alu', .012) for z in (z1-.02, zb+.02)]; [b((x, y, (z1+zb)/2), (.04, .05, z1-zb), 'alu', .010) for y in (y0+.01, y1-.02)]
+    b((w+.004, 1.62, (z1+zb)/2), (.008, .20, z1-zb-.12), 'toile2', .002, n=1, option='toit'); [E.tube([(s_*.30, y0+.05, zb-.012), (s_*.30, y1-.12, zb-.012)], .012, 'satin', 6) for s_ in (1, -1)]; b((.52, 2.0, zb-.010), (.05, .16, .03), 'satin', .01)
+    # volet : charnière en haut, bandes de couleur dessous, vérins
+    with E.dans('mobile1'):
+        b((-w+.005, (oy0+oy1)/2, zm), (.035, oy1-oy0+.05, lo+.06), pe, .010); n = 9
+        for i in range(n): b((-w+.028, (oy0+oy1)/2, zp+lo*(i+.5)/n), (.006, oy1-oy0-.02, lo/n), 'toile2' if i % 2 else 'toile', .001, n=1, option='toit' if i % 2 else 0)
+        [E.tube([(-w+.05, oy1-.10, z), (-w+.05, oy0+.45, z)], .012, 'satin', 6) for z in (zo-.05, zp+.05)]
+    E.V.articule('mobile1', (-w+.01, oy1+.02, zm), (0, 0, 1), -1.72)
+    with E.dans('mobile2'): b((-w-.022, oy0-.17, zm), (.022, .32, lo), 'alu', .008); [b((-w-.036, oy0-.20, z), (.012, .22, .03), 'satin', .003) for z in np.linspace(zp+.3, zo-.3, 4)]
+    E.V.articule('mobile2', (-w-.012, oy0-.01, zm), (0, 0, 1), -1.55)
+    # comptoir et vitrine
+    b((-.74, (y0+1.62)/2, zm), (.52, 1.62-y0, lo-.04), 'blanc', .012); b((-.74, 1.635, zm), (.56, .03, lo), 'satin', .008); E.pose(*boite(-.985, 1.80, zm, .012, .32, lo-.06, .003, 1, 1), 'verre_clair', verre=True); b((-.80, 1.965, zm), (.38, .014, lo-.06), 'satin', .003); [b((-.80, 1.80, z), (.36, .31, .012), 'satin', .003) for z in (zo-.04, zm, zp+.04)]
+    g = np.random.default_rng(7); K = [(.80, .62, .24), (.86, .74, .45), (.72, .42, .10), (.90, .86, .74), (.62, .30, .12), (.55, .50, .42)]
+    for i, z in enumerate(np.arange(zp+.16, zo-.12, .235)): # meules, tommes et pavés
+        for x in (-.88, -.64):
+            r, e, k = g.uniform(.062, .100), g.uniform(.045, .085), K[g.integers(len(K))]
+            if g.random() < .72: E.tour([(0, 0), (0, r-.008), (.008, r), (e-.008, r), (e, r-.008), (e, 0)], (x, 1.652, z), (x, 9, z), 'toile', 18, couleur=k)
+            else: b((x, 1.652+e/2, z), (.14, e, .17), 'toile', .012, couleur=k)
+            b((x-.02, 1.652+e+.035, z+.02), (.004, .05, .07), 'blanc', .001, n=1)
+    b((-.72, 2.04, zp+.42), (.26, .10, .30), 'alu', .02); b((-.72, 2.17, zp+.34), (.05, .16, .22), 'laque', .01); b((-.70, 2.02, zo-.35), (.24, .05, .34), 'bois', .01)
+    # fond : étagères, bocaux, caisses de fruits, saucissons
+    for y in (1.62, 2.02, 2.42): b((w-.20, y, zm), (.32, .022, lo+.1), 'bois', .005, couleur=(.34, .21, .11))
+    for y in (1.62, 2.02, 2.42):
+        z = zp+.05
+        while z < zo-.05:
+            if g.random() < .45: k = [(.30, .06, .03), (.55, .33, .05), (.10, .16, .05), (.42, .10, .02), (.65, .55, .30)][g.integers(5)]; [E.cyl((w-.24+.10*q, y+.012, z), (w-.24+.10*q, y+.012+g.uniform(.12, .17), z), .040, 'toile', 10, couleur=k) for q in (0, 1)]; z += .098
+            else: k = [(.45, .02, .015), (.16, .30, .03), (.70, .30, .02), (.62, .48, .04), (.22, .05, .16)][g.integers(5)]; b((w-.20, y+.055, z+.14), (.28, .085, .27), 'bois', .006, couleur=(.46, .30, .16)); [E.tour([(.040*(1-np.cos(t)), .040*np.sin(t)) for t in np.linspace(0, np.pi, 6)], (w-.29+.085*(q//3), y+.072, z+.055+.085*(q % 3)), (w-.29+.085*(q//3), 9, z+.055+.085*(q % 3)), 'toile', 8, couleur=k) for q in range(9) if g.random() < .9]; z += .31
+    E.tube([(.10, 2.80, zp+.1), (.10, 2.80, zo-.1)], .010, 'satin', 6); [E.tube([(.10, 2.79, z), (.10, 2.70, z), (.10+g.uniform(-.01, .01), 2.70-g.uniform(.22, .30), z)], [.003, .020, .022], 'toile', 8, couleur=(.16, .035, .02) if g.random() < .6 else (.30, .12, .06)) for z in np.arange(zp+.2, zo-.15, .115)]
+    b((0, 2.97, zm), (.10, .03, lo-.3), 'blanc', .006, feu='plafond'); b((0, 1.12, zm), (2*w-.12, .02, z1-zb-.12), 'plastique_clair', .004)
+    return finit_lourd(E, zf, zb, c['cond'], {'avd': [-.55, 1.46, zf-1.1], 'debout_1': [.08, y0+.94, zm+.55], 'debout_2': [.06, y0+.94, zm-.75]}, cibles=(19000, 700, 4200, 850), cible_h=(48000, 2000))
+RECETTES = {'marche': marche, 'camion': camion, 'benne': benne, 'echelle': echelle, 'intervention': intervention}
 if __name__ == '__main__':
     import sys, time
     n = sys.argv[1]; t = time.time(); V = RECETTES[n](); print('fait', round(time.time()-t, 1)); apercu(n, V, sys.argv[2] if len(sys.argv) > 2 else 'avant|arriere|profil|pres', teinte=eval(sys.argv[3]) if len(sys.argv) > 3 else (.80, .80, .78)); print(round(time.time()-t, 1), 's')
