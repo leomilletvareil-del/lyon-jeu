@@ -1,0 +1,58 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 04:47:53 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+CPU(s) scaling MHz:                      158%
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o025", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+1009 répliques restent, ce lot en prend 19
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 04:49:20.903276740 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 71
+radio_gongon_41_clarisse BON 4.547 {'prises': 3, 'duree': np.float64(9.5), 'per': 0.0, 'mos': 4.24, 'sim': 0.816, 'f0': 202.2, 's': 91.4} 
+radio_gongon_42_pub BON 4.548 {'prises': 3, 'duree': np.float64(7.3), 'per': 0.0, 'mos': 4.39, 'sim': 0.788, 'f0': 121.6, 's': 69.1} 
+radio_gongon_43_pub BON 4.109 {'prises': 3, 'duree': np.float64(9.38), 'per': 0.037, 'mos': 4.25, 'sim': 0.719, 'f0': 167.4, 's': 58.4} 
+radio_gongon_44_clappier BON 4.343 {'prises': 3, 'duree': np.float64(9.35), 'per': 0.07, 'mos': 4.55, 'sim': 0.81, 'f0': 107.4, 's': 73.5} Florimande Clapier, adjointe au perspective. Ensemble, inaugurons un bon aujourd
+radio_gongon_45_pub BON 4.505 {'prises': 3, 'duree': np.float64(7.3), 'per': 0.0, 'mos': 4.59, 'sim': 0.75, 'f0': 125.4, 's': 52.1} 
+radio_gongon_46_greffe BON 4.378 {'prises': 3, 'duree': np.float64(9.37), 'per': 0.0, 'mos': 4.7, 'sim': 0.69, 'f0': 193.2, 's': 72.9} 
+radio_gongon_47_greffe BON 4.598 {'prises': 3, 'duree': np.float64(9.35), 'per': 0.0, 'mos': 4.65, 'sim': 0.719, 'f0': 203.2, 's': 63.5} 
+radio_gongon_48_greffe BON 4.443 {'prises': 3, 'duree': np.float64(8.23), 'per': 0.0, 'mos': 4.66, 'sim': 0.684, 'f0': 188.6, 's': 56.4} 
+radio_gongon_49_greffe BON 4.481 {'prises': 3, 'duree': np.float64(5.48), 'per': 0.0, 'mos': 4.55, 'sim': 0.672, 'f0': 207.1, 's': 41.9} 
+radio_gongon_50_greffe BON 4.022 {'prises': 3, 'duree': np.float64(5.35), 'per': 0.0, 'mos': 4.4, 'sim': 0.619, 'f0': 206.4, 's': 35.5} 
+radio_gongon_51_greffe BON 4.634 {'prises': 3, 'duree': np.float64(8.3), 'per': 0.0, 'mos': 4.64, 'sim': 0.719, 'f0': 206.7, 's': 53.0} 
+radio_gongon_52_greffe BON 4.49 {'prises': 3, 'duree': np.float64(8.14), 'per': 0.0, 'mos': 4.73, 'sim': 0.729, 'f0': 184.2, 's': 50.1} 
+radio_gongon_53_greffe BON 4.354 {'prises': 3, 'duree': np.float64(9.34), 'per': 0.009, 'mos': 4.68, 'sim': 0.688, 'f0': 195.9, 's': 81.2} 
+radio_gongon_54_greffe BON 4.264 {'prises': 3, 'duree': np.float64(7.29), 'per': 0.015, 'mos': 4.61, 'sim': 0.629, 'f0': 223.9, 's': 53.4} 
+radio_gongon_55_greffe BON 4.285 {'prises': 3, 'duree': np.float64(6.48), 'per': 0.013, 'mos': 4.43, 'sim': 0.655, 'f0': 215.5, 's': 51.1} 
+radio_gongon_56_greffe BON 3.937 {'prises': 3, 'duree': np.float64(6.51), 'per': 0.016, 'mos': 4.6, 'sim': 0.652, 'f0': 208.1, 's': 46.7} 
+radio_gongon_57_greffe BON 4.273 {'prises': 3, 'duree': np.float64(6.5), 'per': 0.018, 'mos': 4.39, 'sim': 0.753, 'f0': 176.7, 's': 37.3} 
+radio_gongon_58_greffe BON 4.141 {'prises': 3, 'duree': np.float64(3.19), 'per': 0.0, 'mos': 4.53, 'sim': 0.618, 'f0': 219.0, 's': 22.9} 
+radio_gongon_59_greffe BON 4.243 {'prises': 3, 'duree': np.float64(5.59), 'per': 0.0, 'mos': 4.63, 'sim': 0.641, 'f0': 187.7, 's': 33.8} 
+temps moteur {'langue': 267, 'dit': 463, 'vae': 210} audio 144 s
+fini en 1118 s
+Thu Dec 24 05:06:56 UTC 2026
