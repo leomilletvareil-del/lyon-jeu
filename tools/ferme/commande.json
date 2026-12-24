@@ -1,0 +1,1 @@
+[{"outil": "tools/monuments/ferme.mjs", "args": ["fourviere"], "garde": "shots/ferme_monuments"}, {"outil": "tools/monuments/ferme.mjs", "args": ["beaux_arts"], "garde": "shots/ferme_monuments"}, {"outil": "tools/monuments/ferme.mjs", "args": ["bourse,gare_saint_paul,hotel_des_postes"], "garde": "shots/ferme_monuments"}]

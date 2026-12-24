@@ -171,7 +171,7 @@ export function lueur(B, u0, u1, a, n) {
 }
 /** boutique au loin, la nuit : ses glaces éclairées 5 cm devant le mur de l'image lointaine ; rend l'allure, ou null si le local est vide */
 export function lointaine(B, l) {
-  const { fa } = B, a = B.allure(l); if (a.f.vacant) return null; if (l.inc) a.f = { ...a.f, discret: 1, film: 5 }; const d = l.dv || {}, [sb, sh] = BASE(B, l.u0, l.u1), ys = sh + .02, yb = d.bandeau ? d.bandeau[2] : Math.min(fa.yT - .35, ys + 2.75), T = d.glaces?.length ? troues(l, d, sb) : [{ a: l.u0 + .3, b: l.u1 - .3, y0: ys + .38, y1: yb - .06 }], P = piece(B, a, l.u1 - .9, true, ys, yb), film = a.f.film ?? (a.f.discret ? 4 : a.f.occulte ? 5 : 0);
+  const { fa } = B, a = B.allure(l); if (a.f.vacant) return null; a.baisse = !!a.rideau && !a.f.croix && a.k !== 'hotel' && l.dv?.rideau !== null; if (l.inc) a.f = { ...a.f, discret: 1, film: 5 }; const d = l.dv || {}, [sb, sh] = BASE(B, l.u0, l.u1), ys = sh + .02, yb = d.bandeau ? d.bandeau[2] : Math.min(fa.yT - .35, ys + 2.75), T = d.glaces?.length ? troues(l, d, sb) : [{ a: l.u0 + .3, b: l.u1 - .3, y0: ys + .38, y1: yb - .06 }], P = piece(B, a, l.u1 - .9, true, ys, yb), film = a.f.film ?? (a.f.discret ? 4 : a.f.occulte ? 5 : 0);
   for (const q of T) if (q.b - q.a > .4 && q.y1 - (q.y0 ?? ys) > .5) glace(B, P, q.a, q.b, q.y0 ?? ys + .04, q.y1, .05, { fixe: 1, film }); lueur(B, l.u0 + .2, l.u1 - .2, a, a.k === 'bar' || a.f.resto ? 1 : .85); return a;
 }
 export function boutique(B, l) {
@@ -181,7 +181,7 @@ export function boutique(B, l) {
   if (l.dv && (l.dv.glaces?.length || l.dv.portes?.length)) g = 'dv'; if (B.robes) g = 'photo'; const Z = g === 'photo' ? photographiee(B, l, a, nom) : g === 'dv' ? mesuree(B, l, a, nom) : g === 'app' ? applique(B, l, a, nom) : g === 'mod' ? moderne(B, l, a, nom) : feuillure(B, l, a, nom, g === 'arc'); Z.g = g; Z.a = a; if (g === 'app') mur(B, l.u0, l.u1, [{ a: Math.max(l.u0, Z.u0 + .02), b: Math.min(l.u1, Z.u1 - .02), y1: Z.yb + .1, p: .02 }]); if (g === 'mod') mur(B, l.u0, l.u1, [{ a: Z.a0 - .02, b: Z.a1 + .02, y1: Z.yb + .05, p: .02 }]);
   if (!Z.photo) entresol(B, l, Z.haut + .1);
   // rideau baissé la nuit, ou local vide
-  if (a.f.vacant) { if (r.oui(.45)) rideau(B, Z.a0, Z.a1, Z.ys - .3, Z.yb, Z.w > 0 ? .058 : -.10, false, [146, 146, 142], r.oui(.8) ? 1 : .72); } else if (l.inc && r.oui(.35)) rideau(B, Z.a0, Z.a1, Z.ys - .3, Z.yb, Z.w > 0 ? .058 : -.10, false, r.parmi([[158, 160, 160], [120, 124, 126], [190, 188, 180]])); else if (a.rideau && !a.f.croix && a.k !== 'hotel' && l.dv?.rideau !== null) rideau(B, Z.a0, Z.a1, Z.ys - .3, Z.yb, Z.w > 0 ? .062 : -.10, true, r.parmi([[158, 160, 160], [120, 124, 126], [190, 188, 180], a.col]));
+  if (a.f.vacant) { if (r.oui(.45)) rideau(B, Z.a0, Z.a1, Z.ys - .3, Z.yb, Z.w > 0 ? .058 : -.10, false, [146, 146, 142], r.oui(.8) ? 1 : .72); } else if (l.inc && r.oui(.35)) rideau(B, Z.a0, Z.a1, Z.ys - .3, Z.yb, Z.w > 0 ? .058 : -.10, false, r.parmi([[158, 160, 160], [120, 124, 126], [190, 188, 180]])); else if ((a.baisse = !!a.rideau && !a.f.croix && a.k !== 'hotel' && l.dv?.rideau !== null)) rideau(B, Z.a0, Z.a1, Z.ys - .3, Z.yb, Z.w > 0 ? .062 : -.10, true, r.parmi([[158, 160, 160], [120, 124, 126], [190, 188, 180], a.col]));
   const enAvant = (v) => { for (const p of [O, X, B.V]) p.av = v; }; enAvant(1);
   if (a.f.croix) croix(B, r.oui(.5) ? l.u0 + .12 : l.u1 - .12, Math.min(fa.yT - .55, Z.haut + .25)); if (a.f.carotte || l.tab) carotte(B, l.u0 + .14, Math.min(fa.yT - .7, Z.haut));
   else if (nom && !a.f.croix && larg > 2.4 && (l.dv ? !!l.dv.drapeau : r.oui(g === 'arc' ? .8 : .42)) && a.k !== 'banque') drapeau(B, r.oui(.5) ? l.u0 + .10 : l.u1 - .10, Math.min(fa.yT - .42, Math.max(Z.yc - .1, Z.ys + 2.75)), nom, a, r.parmi([0, 1, 2, 0]));
@@ -194,7 +194,7 @@ export function boutique(B, l) {
     enAvant(0); if (det > 1 && !Z.photo) vitrophanie(B, Z, a, nom, l); }
   enAvant(0);
   if (det > 1 && a.f.vacant) { const c = (Z.lib[0] + Z.lib[1]) / 2; B.decal('louer', c - .4, c + .4, Z.ys + 1.3, Z.ys + 1.8, Z.wg ?? (Z.g === 'app' ? -.01 : Z.g === 'mod' ? -.09 : -.23)); }
-  const n = a.f.vacant ? 0 : a.k === 'bar' || a.f.resto ? 1 : .8; if (n) { const c = (Z.a0 + Z.a1) / 2, q = Math.max(1, Math.round((Z.a1 - Z.a0) / 4.5)); for (let k = 0; k < q; k++) B.lampes.push([Z.a0 + (Z.a1 - Z.a0) * (k + .5) / q, Z.ys + 2.3, .35, a.k === 'bar' || a.k === 'nuit' ? [255, 150, 80] : [255, 206, 150], .30 * n, 8.5, 0, B.k || 0]); if (B.lueurs || det < 2) lueur(B, Z.a0, Z.a1, a, n); } // lumière sur le trottoir : vraies lampes de près, lueur au sol de loin et sur téléphone ; elle suit les horaires
+  const n = a.f.vacant ? 0 : a.k === 'bar' || a.f.resto ? 1 : .8; if (n) { const c = (Z.a0 + Z.a1) / 2, q = Math.max(1, Math.round((Z.a1 - Z.a0) / 4.5)); for (let k = 0; k < q; k++) B.lampes.push([Z.a0 + (Z.a1 - Z.a0) * (k + .5) / q, Z.ys + 2.3, .35, a.k === 'bar' || a.k === 'nuit' ? [255, 150, 80] : [255, 206, 150], .30 * n, 8.5, 0, B.k || 0]); lueur(B, Z.a0, Z.a1, a, B.lueurs || det < 2 ? n : n * .6); } // lumière sur le trottoir : vraies lampes de près, lueur au sol de loin et sur téléphone ; elle suit les horaires
   return Z;
 }
 /** petites écritures collées sur la glace, horaires, neon */

@@ -31,6 +31,13 @@ def maisons(m, f, d=28, **k):
     return F
 
 
+def pignons(m, F, teinte=(194, 184, 176), nom='platre'):
+    """murs de côté que la photo aérienne ne montre pas (elle y plaque les toits voisins, des fenêtres baveuses et des ombres noires) : enduit uni, sans rien y inventer"""
+    m.uni(nom, teinte, 6)
+    for q in F: facade_nette(m, q, [R(q.union.buffer(.05), .0, tex=nom, mat='enduit')])
+    return F
+
+
 def piedestal(m, f, u0, u1, v0, v1, e, w=0., tex='pierre', base=.5, corn=.42):
     """dé à panneau creusé, socle et corniche"""
     c, l = (u0 + u1) / 2, u1 - u0; q = lambda x0, y0, x1, y1, z, L=1: m.ajoute(m.mappe(m.en_place(boite(x0, y0, 0, x1, y1, z), f, c, v0, w), tex), 'pierre', L=L)
@@ -85,7 +92,9 @@ def saint_polycarpe(m):
     # perron à trois pans, sept marches : seuil à 17,40 m, rue à 16,20 m (laser 2023), forme des vues de rue
     m.uni('marche', (176, 168, 152), 6)
     for i in range(7): m.ajoute(m.mappe(m.en_place(boite(X - 1.95 - .39 * i, s0 - .4, w - .3, X + 1.95 + .39 * i, 17.4 - .171 * i, w + .62 + .42 * i), f, 0, 0, 0), 'marche'), 'taille', L=1 if i else 2)
-    autres(m, [f, *maisons(m, f)], 30, seuil=.45, amin=.5, simp=.12)
+    cote = lambda q: abs((q.az - f.az + 180) % 360 - 180) >= 28 or q.L < 3.2
+    P_ = pignons(m, [q for q in m.F if q is not f and q.y0 < 17 and q.y1 - q.y0 > 5 and q.L > .8 and cote(q)]); vus = {tuple(q.centre.round(1)) for q in P_}
+    autres(m, [f, *P_, *[q for q in maisons(m, f) if tuple(q.centre.round(1)) not in vus]], 30, seuil=.45, amin=.5, simp=.12)
 
 
 # ===================================================================== Saint-Just (façade du début du XVIIIe siècle), rue des Farges
@@ -125,6 +134,7 @@ def saint_just(m):
         for g in neufs:                                                                  # jumelle : miroir par rapport à l'axe de la façade
             h = g.prend(np.ones(len(g), bool)); h.P = (h.P - 2 * ((h.P - o) @ f.a)[..., None] * f.a)[:, ::-1]; h.U = h.U[:, ::-1]; m.ajouts.append(h)
         fait.append(q)
+    P_ = pignons(m, [x for x in m.F if x not in fait and x.y0 < 84 and x.y1 - x.y0 > 5 and x.L > .6 and np.hypot(x.centre[0] - f.centre[0], x.centre[2] - f.centre[2]) < 19 and abs((x.az - f.az + 180) % 360 - 180) >= 28], (198, 184, 164)); fait += P_
     autres(m, [*fait, *[x for x in maisons(m, f) if x not in fait]], 25, seuil=.45, amin=.5, simp=.12)
 
 

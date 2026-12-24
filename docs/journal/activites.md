@@ -2,29 +2,34 @@
 
 La référence (comment ça marche, comment ajouter une activité) est dans `docs/equipes/activites.md`. Ici : où j'en suis.
 
-## 23 décembre, 21 h 50 : première vague écrite, jouée sans image, pas encore jugée en images
-| Activité | Écrite | Jouée de bout en bout (Node) | Vue en images |
+## 24 décembre, 2 h 30 : première vague au complet, jouée dans la vraie page sur la ferme
+| Activité | Sans image (Node) | Dans la page, au clavier | Au doigt |
 |---|---|---|---|
-| Carte vivante : épingles sur la mini-carte et la grande carte, heure, gain, progression gardée | oui | oui | non |
-| Pétanque (4 vrais terrains, 5 adversaires, tirer, pointer, mesurer) | oui | oui, les 5 adversaires | demandé |
-| Courses de nuit (3 en voiture, 1 en montée, 2 à vélo) | oui | circuits vérifiés seul ; course complète à revoir | non |
-| Reportage photo « De Traviole » (16 commandes) | oui | oui, 9 sujets, bonne et mauvaise photo | non |
-| Zou, voiture avec chauffeur (12 clients qui parlent) | oui | oui, 4 clients | non |
-| Debout les colis (4 livraisons, objets fragiles) | oui | oui | non |
+| Pétanque | 5 adversaires | vue et jouée en local (`shots/smoke/pet_*.jpg`) ; partie entière en cours | en cours |
+| Courses | 6 circuits jusqu'à l'arrivée | en cours | en cours |
+| Reportage photo | 9 sujets, bonne et mauvaise photo | commande, viseur, cadrage vus ; verdict en cours | en cours |
+| Zou | 4 clients | en cours (portée élargie au volant) | en cours |
+| Colis | oui | oui (`shots/activites/c/c_colis_*`) | en cours |
+| La Fonte (tapis, barre, sac) | oui | oui (`c_sport_*`), puis vrai tapis et vrai sac ajoutés | en cours |
+| Tenues, barbier | oui | oui (`c_style_*`) | en cours |
+| Commerces, logements | oui, ravitaillement et défense compris | oui (`c_biens_*`) | en cours |
+| Stands de tir | faits par ARMES, épingles posées | | |
+| Lumignons, Carnet de Lyon | oui | en cours | |
+| 19 événements de rue | joués un par un avec les vrais personnages (`tools/activites/film.sh rue`) | | |
+| Téléphone : Sorties, Zou, De Traviole, Affaires ; ragots de Bajafle | | en cours | |
 
-## Ce qui attend un résultat
-- `shots/smoke/pet_*.jpg` (essai dans le navigateur, file d'attente des images) ; lot de la ferme `activites-211841` : `tools/ferme/reprend.sh activites-211841 shots/activites/f1`.
-- `/tmp/act_course.log` : courses entières sur les nouveaux circuits.
+Série en cours sur la ferme : `activites-022634` (8 lots) : `tools/ferme/reprend.sh activites-022634 shots/activites/e`.
 
 ## La suite, dans l'ordre
-1. Regarder les images, corriger, `npm test`, puis annoncer au CHEF.
-2. Bars : fléchettes, bras de fer. Salle de sport. Stand de tir (déjà fait par ARMES : il ne manque que l'épingle). Parachute depuis Fourvière et la Part-Dieu (feu vert de MOUVEMENT, mode d'emploi dans `demandes.md`, 21 h 25).
-3. Dépenser et posséder : vêtements, coiffeur, tatoueur, garage, appartements, commerces inventés, banque, bourse « La Corbeille ».
-4. Collections : 50 lumignons, murs peints, panoramas, traboules, plaques. Histoires vraies à vérifier une par une sur le web avant de les écrire.
-5. Événements de rue : à pousser dans `jeu.histoire.rue.evenements` (12 existent chez HISTOIRE).
-6. Téléphone : applis Zou, banque, bourse, De Traviole ; billets de Bajafle sur ce que le joueur vient de faire.
+1. Lire la série ci-dessus, corriger, annoncer au CHEF.
+2. Bars : fléchettes et bras de fer (points `flechettes`, `bras_de_fer` des trois bars). Parachute depuis Fourvière (feu vert de MOUVEMENT, mode d'emploi dans `demandes.md`, 21 h 25).
+3. Garage : peinture et améliorations ; tatoueur ; banque ; bourse satirique « La Corbeille ».
+4. Murs peints et panoramas de plus dans le Carnet (positions relevées dans OpenStreetMap : Bibliothèque de la Cité -99, -899 ; Tony Tollet -354, -1177 ; Route de la Soie -867, -1586 ; Cour des Loges -281, -794 ; histoires à vérifier).
+5. Courses de Choulans et du tunnel de la Croix-Rousse quand toute la ville s'ouvrira.
 
 ## Appris en route
-- La zone jouable d'office s'arrête à x −1100..1000, z −2000..720 : la montée de Choulans et le tunnel de la Croix-Rousse n'y sont pas en entier. Les deux courses demandées attendent que toute la ville s'ouvre.
-- Le pont Bonaparte (épingle au bout) et le quai Jean-Moulin (mur à gauche) bloquent les adversaires : les circuits les évitent.
+- La zone jouable d'office s'arrête à x -1100..1000, z -2000..720.
+- Le pont Bonaparte (épingle au bout) et le quai Jean-Moulin (mur à gauche) bloquent les adversaires : les circuits les évitent. Un point de passage au milieu d'une rue créait un demi-tour : `tracer.js` les enlève.
+- `tools/smoke.mjs` et `tools/photo.mjs` prennent la file d'attente eux-mêmes : ne jamais les lancer derrière `tools/verrou.sh`, ils s'attendraient sans fin et bloqueraient tout le monde.
+- Une faute ne se voyait qu'avec l'image (`this.main`, propriété et méthode du même nom) : passer chaque nouvelle activité par `tools/activites/film.sh` avant la ferme.
 - Sous Node, `acteur.parle` de secours se répète sans fin : passer par `A.parle`.
