@@ -1,0 +1,23 @@
+[
+{"cle":"h11b_01_passant","qui":"passant","texte":"C’est pour quoi ?","jeu":"sans lever les yeux","contexte":"La fourrière. Une barrière, une guérite, un gardien, des mots croisés. Zef, cravate noire, une couronne à la main.","bloc":"guerite","nom":"Le gardien"},
+{"cle":"h11b_02_zef","qui":"zef","texte":"Un enterrement.","jeu":"","contexte":"La fourrière. Une barrière, une guérite, un gardien, des mots croisés. Zef, cravate noire, une couronne à la main.","bloc":"guerite"},
+{"cle":"h11b_03_passant","qui":"passant","texte":"De qui ?","jeu":"","contexte":"La fourrière. Une barrière, une guérite, un gardien, des mots croisés. Zef, cravate noire, une couronne à la main.","bloc":"guerite","nom":"Le gardien"},
+{"cle":"h11b_04_zef","qui":"zef","texte":"D’elle.","jeu":"montre, au fond, le corbillard","contexte":"La fourrière. Une barrière, une guérite, un gardien, des mots croisés. Zef, cravate noire, une couronne à la main.","bloc":"guerite"},
+{"cle":"h11b_05_passant","qui":"passant","texte":"…Je savais pas qu’on faisait ça.","jeu":"retire ses lunettes","contexte":"La fourrière. Une barrière, une guérite, un gardien, des mots croisés. Zef, cravate noire, une couronne à la main.","bloc":"guerite","nom":"Le gardien"},
+{"cle":"h11b_06_zef","qui":"zef","texte":"Vingt-deux ans de service. Jamais un mot plus haut que l’autre.","jeu":"","contexte":"La fourrière. Une barrière, une guérite, un gardien, des mots croisés. Zef, cravate noire, une couronne à la main.","bloc":"guerite"},
+{"cle":"h11b_07_passant","qui":"passant","texte":"Je vous laisse. Prenez votre temps.","jeu":"lève la barrière","contexte":"La fourrière. Une barrière, une guérite, un gardien, des mots croisés. Zef, cravate noire, une couronne à la main.","bloc":"guerite","nom":"Le gardien"},
+{"cle":"h11b_08_zef","qui":"zef","texte":"Bon. C’est encore moi.","jeu":"","contexte":"Au volant du corbillard. Il sent la cire et la menthe.","bloc":"corbillard"},
+{"cle":"h11b_09_zef","qui":"zef","texte":"La dernière fois, on a dû te laisser. Cette fois, c’est toi qui nous emmènes.","jeu":"","contexte":"Au volant du corbillard. Il sent la cire et la menthe.","bloc":"corbillard"},
+{"cle":"h11b_10_zef","qui":"zef","texte":"Y a des gens qui se découvrent. C’est gentil.","jeu":"","contexte":"Zef ramène le corbillard au garage de Paulo.","bloc":"route","genre":"route"},
+{"cle":"h11b_11_zef","qui":"zef","texte":"Personne me klaxonne. Personne. Faudrait tout livrer en corbillard.","jeu":"","contexte":"Zef ramène le corbillard au garage de Paulo.","bloc":"route","genre":"route"},
+{"cle":"h11b_12_zef","qui":"zef","texte":"Une pizza, un canapé, y te feraient la haie d’honneur.","jeu":"","contexte":"Zef ramène le corbillard au garage de Paulo.","bloc":"route","genre":"route"},
+{"cle":"h11b_13_passant","qui":"passant","texte":"Attendez ! Y a pas de cérémonie de prévue, le samedi !","jeu":"","contexte":"Le gardien a relu son registre.","bloc":"alarme","nom":"Le gardien","genre":"variantes"},
+{"cle":"h11b_14_passant","qui":"passant","texte":"Monsieur ! Elle a pas de famille !","jeu":"","contexte":"Le gardien a relu son registre.","bloc":"alarme","nom":"Le gardien","genre":"variantes"},
+{"cle":"h11b_15_paulo","qui":"paulo","texte":"Elle a la… t’as vu la… Oh là là.","jeu":"","contexte":"Au garage. Paulo tourne autour du corbillard, l’œil humide.","bloc":"paulo"},
+{"cle":"h11b_16_zef","qui":"zef","texte":"Tu peux lui faire quoi ?","jeu":"","contexte":"Au garage. Paulo tourne autour du corbillard, l’œil humide.","bloc":"paulo"},
+{"cle":"h11b_17_paulo","qui":"paulo","texte":"Le moteur, je peux… et derrière, y a la place pour… et le toit, si jamais on nous…","jeu":"","contexte":"Au garage. Paulo tourne autour du corbillard, l’œil humide.","bloc":"paulo"},
+{"cle":"h11b_18_paulo","qui":"paulo","texte":"Voilà.","jeu":"tapote l’aile","contexte":"Au garage. Paulo tourne autour du corbillard, l’œil humide.","bloc":"paulo"},
+{"cle":"h11b_19_zef","qui":"zef","texte":"Elle fera du combien ?","jeu":"","contexte":"Au garage. Paulo tourne autour du corbillard, l’œil humide.","bloc":"paulo"},
+{"cle":"h11b_20_paulo","qui":"paulo","texte":"Du trop.","jeu":"un sourire d’ange","contexte":"Au garage. Paulo tourne autour du corbillard, l’œil humide.","bloc":"paulo"},
+{"cle":"h11b_21_basile","qui":"basile","texte":"Une couronne déposée. Une disparue retrouvée. Le gardien a demandé où envoyer des fleurs.","jeu":"","contexte":"Procès-verbal, B. Mermet.","bloc":"bilan","genre":"variantes"}
+]

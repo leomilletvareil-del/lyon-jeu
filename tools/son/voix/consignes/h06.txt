@@ -1,0 +1,73 @@
+01 busy, shouting over a noisy room, stops dead
+02 low, shaken, quick order hiding emotion
+03 stiff, formal, uneasy
+04 gentle order, no discussion
+05 stiff, retreating
+06 gruff kindness, cutting her off
+07 overwhelmed, a breath, tasting
+08 proud, simple
+09 formal, embarrassed
+10 gruff, tender
+11 after a long silence, small honest question
+12 surprised, kind, a dry laugh
+13 confession, tired, wry, vulnerable
+14 invasive cheerful smile
+15 flat, hostile
+16 sugary corporate offer
+17 suspicious, blunt
+18 sweet, chilling
+19 eager, reading a survey
+20 flat, final
+21 apologetic, technical
+22 grim, enjoying it
+23 falsely delighted, prying
+24 flat, warning
+25 delighted, ignoring everything
+26 entering cheerfully, stops mid-sentence
+27 understanding, resigned
+28 yelling in the middle of a fight, furious about plates
+29 yelling wellness advice in a brawl
+30 yelling a warning
+31 calm in the middle of a brawl, dry
+32 yelling an order to her son
+33 whining, outraged, in a fight
+34 shouting, wellness jargon under stress
+35 calm, clinical, fighting
+36 shouting politely to customers, out of breath
+37 yelling, scandalised
+38 screaming, heartbroken
+39 naive, surprised
+40 shouting, tragic
+41 shouting, running away
+42 shouting after him, bossy
+43 shouting over traffic, scared, justifying
+44 shouting, chasing
+45 shouting, desperate
+46 shouting, indignant bookseller
+47 shouting apology, riding away
+48 shouting, prim, scared
+49 surrendering, breathless
+50 timid, hopeful, absurd
+51 out of breath, confused
+52 ashamed, quick, close to tears
+53 incredulous
+54 quoting, embarrassed, dutiful
+55 signing, resigned, kind
+56 shy hope
+57 after a pause, accepting, then paternal
+58 voice trembling slightly
+59 kind but firm
+60 pitiful logic
+61 mischievous, writing carefully
+62 dazzled, tiny voice
+63 low, moved, looking at her
+64 stiff, caught
+65 soft, melancholic
+66 -
+67 gruff invitation, avoiding her eyes
+68 hesitant, touched
+69 simple, tender, final
+70 calm, after a gunshot, icy
+71 ashamed, small
+72 on the phone, terrible calm
+73 reading minutes, breathless, administrative

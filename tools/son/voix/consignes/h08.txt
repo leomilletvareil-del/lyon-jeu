@@ -1,0 +1,68 @@
+01 formal, moved, standing to attention
+02 surprised
+03 shy, proud, tender
+04 wary, staring at him
+05 small, honest
+06 distant memory, sharp
+07 ashamed, delicate
+08 ashamed, sincere apology, slow
+09 cold, controlled hurt
+10 very low, guilty
+11 modest guide, a wisp of humour
+12 yelling, deaf old lady
+13 articulating slowly and loudly for a deaf person
+14 yelling with joy, rude and tender
+15 loud, proud, laughing at a memory
+16 polite, curious
+17 yelling, deaf
+18 shouting, exasperated, clear
+19 loud, offended, explaining proudly
+20 loud, worried, searching
+21 innocent
+22 loud, teaching, playful
+23 low, surprised by her own object
+24 to himself, very soft, moved
+25 low, understanding at last
+26 embarrassed, kind
+27 after a pause, wry
+28 loud, rhythmic instructions, like a drum
+29 loud, scolding
+30 loud, delighted
+31 loud, blunt
+32 loud threat, funny
+33 loud, teasing praise
+34 puzzled, low
+35 certain, low
+36 curious
+37 yelling, outraged
+38 following a line, concentrated, voice slowing down
+39 quiet, observing
+40 loud, mischievous teacher
+41 expecting
+42 yelling, triumphant
+43 direct, soft pressure
+44 gentle refusal, looking away
+45 quiet, sunset, dreamy
+46 quiet, dry
+47 quiet, joking
+48 after a pause, careful
+49 quiet, careful, counting
+50 quiet, slow
+51 low laugh, understanding, tender
+52 quiet, almost a smile
+53 casual, sharing
+54 short, certain
+55 confused
+56 calm, obvious
+57 calm, slowing down, realising
+58 after a long silence, fragile
+59 stunned, very low
+60 low, discreet
+61 closed, short
+62 low, precise
+63 low, exact, closed
+64 very soft, afraid to ask
+65 low, simple
+66 soft
+67 very low, moved, holding back tears
+68 reading minutes, breathless, simple
