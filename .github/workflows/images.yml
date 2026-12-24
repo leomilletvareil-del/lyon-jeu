@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux", "q": "legere"}]
+        lot: [{"page": "lab/voitures.js", "vues": "jantes,compacte_choc,suv_choc,berline_choc", "t": "1280x720"}, {"vues": "i_poursuite,h_choc_suv,h_choc_berline", "js": "Object.assign(window.__VUES, {\"i_poursuite\": [215, 397, 301, 216, false, \"nuit\", \"poursuite\", {\"essai\": [\"vehicules\", \"poursuite\"]}], \"h_choc_suv\": [215, 397, 301, 216, false, \"apresmidi\", \"poursuite\", {\"essai\": [\"vehicules\", \"film\", {\"modele\": \"suv\", \"phase\": \"choc\", \"couleur\": \"#d9d9d4\"}]}], \"h_choc_berline\": [215, 397, 301, 216, false, \"apresmidi\", \"poursuite\", {\"essai\": [\"vehicules\", \"film\", {\"modele\": \"berline\", \"phase\": \"choc\", \"couleur\": \"#c9c9c4\"}]}]}); 1", "t": "1280x720"}, {"vues": "j_tram_nuit,j_tram_dedans,j_funi_tunnel,j_funi_jour", "js": "Object.assign(window.__VUES, {\"j_tram_nuit\": [62, 86, -200, 60, true, \"nuit\", null, {\"essai\": [\"vehicules\", \"tram\"]}], \"j_tram_dedans\": [62, 86, -200, 60, true, \"apresmidi\", null, {\"essai\": [\"vehicules\", \"tram\", {\"dedans\": true}]}], \"j_funi_tunnel\": [62, 86, -200, 60, true, \"apresmidi\", null, {\"essai\": [\"vehicules\", \"funi\", {\"ou\": \"tunnel\"}]}], \"j_funi_jour\": [62, 86, -200, 60, true, \"apresmidi\", null, {\"essai\": [\"vehicules\", \"funi\", {\"ou\": \"jour\"}]}]}); 1", "t": "1280x720"}, {"fumee": ["--q", "haute"], "etapes": [{"nom": "quai", "js": "const j=__game.jeu; j.cycle=false; j.regleAmbiance('apresmidi',0); const S=j.systemes.get('vehicules'); return JSON.stringify(await S.essai('voyage',{\"etape\": \"quai\"}))", "photo": "voyage_0"}, {"nom": "bord", "js": "const j=__game.jeu; j.cycle=false; const S=j.systemes.get('vehicules'); return JSON.stringify(await S.essai('voyage',{\"etape\": \"bord\"}))", "photo": "voyage_1"}, {"nom": "route", "js": "const j=__game.jeu; j.cycle=false; const S=j.systemes.get('vehicules'); return JSON.stringify(await S.essai('voyage',{\"etape\": \"route\"}))", "photo": "voyage_2"}, {"nom": "arrivee", "js": "const j=__game.jeu; j.cycle=false; const S=j.systemes.get('vehicules'); return JSON.stringify(await S.essai('voyage',{\"etape\": \"arrivee\"}))", "photo": "voyage_3"}]}, {"fumee": ["--mobile", "--iphone", "--q", "legere"], "etapes": [{"nom": "quai", "js": "const j=__game.jeu; j.cycle=false; j.regleAmbiance('heuredoree',0); const S=j.systemes.get('vehicules'); return JSON.stringify(await S.essai('voyage',{\"etape\": \"quai\"}))", "photo": "voyage_0"}, {"nom": "bord", "js": "const j=__game.jeu; j.cycle=false; const S=j.systemes.get('vehicules'); return JSON.stringify(await S.essai('voyage',{\"etape\": \"bord\"}))", "photo": "voyage_1"}, {"nom": "route", "js": "const j=__game.jeu; j.cycle=false; const S=j.systemes.get('vehicules'); return JSON.stringify(await S.essai('voyage',{\"etape\": \"route\"}))", "photo": "voyage_2"}, {"nom": "arrivee", "js": "const j=__game.jeu; j.cycle=false; const S=j.systemes.get('vehicules'); return JSON.stringify(await S.essai('voyage',{\"etape\": \"arrivee\"}))", "photo": "voyage_3"}]}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
@@ -31,26 +31,3 @@ jobs:
           tail -40 sortie/journal_${{ strategy.job-index }}.txt
       - uses: actions/upload-artifact@v4
         with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1 }
-  range:
-    needs: photo
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
-      - uses: actions/download-artifact@v4
-        with: { path: /tmp/r, merge-multiple: true }
-      - name: renvoi des images sur une branche de résultats
-        run: |
-          N="${GITHUB_REF_NAME#images/}"
-          mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
-          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "images $N"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/$N"
-      - name: ménage des branches temporaires (celles de plus de deux heures, et celle de cet envoi)
-        run: |
-          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; M=$(TZ=Europe/Paris date +%H:%M | awk -F: '{print $1*60+$2}')
-          git push -q "$U" --delete "$GITHUB_REF_NAME" || true
-          for b in $(git ls-remote --heads "$U" 'refs/heads/images/*' 'refs/heads/resultats/*' | sed 's#.*refs/heads/##'); do
-            case "$b" in resultats/facades-*|resultats/sol-*|resultats/devantures-*|resultats/voix-*|resultats/calcul-*) continue;; esac   # longs calculs : gardés jusqu'à leur récolte
-            h=${b##*-}; case "$h" in [0-9][0-9][0-9][0-9][0-9][0-9]) a=$(( (M - (10#${h:0:2}*60 + 10#${h:2:2}) + 1440) % 1440 )); [ $a -gt 120 ] && [ $a -lt 1430 ] && git push -q "$U" --delete "$b" || true;; esac
-          done
