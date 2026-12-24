@@ -1,0 +1,26 @@
+(-5, -3) 4 façades à commerces, 7 panoramas utiles, 7 à recaler
+7 / 7 6 s
+7 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {'pas assez de murs connus autour': 7} 6 s
+  poses 6 s
+  accord 6 s
+4 / 4 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-5, -3) 0 façades photographiées, 0.0 Mo, 6 s ; photos gardées 6.7M
+(-3, -3) 2 façades à commerces, 4 panoramas utiles, 4 à recaler
+4 / 4 6 s
+4 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 4 douteux ; {} 6 s
+  poses 6 s
+  liaisons : 1 paires, 30 points ; 0 panoramas repris d’après leurs voisins 0 s
+  liaisons : 1 paires, 30 points ; 1 panoramas repris d’après leurs voisins 0 s
+  glissement le long de la rue, séquence 0 : [1.25, 1.25, 1.25] gain 0.285 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 1 : [-5.0] gain 0.396 ; 0 votes du relevé, écart 0.0 m
+   1 s
+  liaisons : 2 paires, 60 points ; 1 panoramas repris d’après leurs voisins 1 s
+  accord entre prises 0.035 m ; vraies fenêtres 0.031 m, tenues à part 0.048 m ( 4 ) ; relevé de la Métropole déplacé de [0.0, 0.0] m 2 s
+  hauteurs d’appareil {626: 1.93, 1599: 2.15}
+  accord 7 s
+[0;93m2026-12-24 00:24:53.780329869 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+2 / 2 façades, 1 photographiées 7 s
+  enseignes :  0 façades décalées de 0 m, refaites
+  photos (-3, -3) {'échecs': 0, 'intrus effacés': 2, 'façades mal calées': 1, 'façades recalées': 0, 'mesurées': 2, 'boutiques': 2, 'refusées : autre enseigne': 0, 'refusées : photo ancienne sans enseigne lue': 0, 'façades': 1, 'noms lus': 2} 0 pages, 0.0 Mo 2 s
+(-3, -3) 1 façades photographiées, 0.1 Mo, 16 s ; photos gardées 8.7M
