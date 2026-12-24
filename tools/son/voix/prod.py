@@ -9,6 +9,7 @@ from voix.distribution import toutes, voix_de, FR
 from voix.texte import a_dire, consigne, fichiers, ORDRE
 S = 'sortie'; REFS = '/tmp/refs'
 
+def simple(o): return o.item() if hasattr(o, 'item') else str(o)                    # nombres et booléens de numpy : sans cela json refuse, et tout un lot est perdu (o002, o027)
 def depot(): return f"https://x-access-token:{os.environ['JETON']}@github.com/{os.environ['DEPOT']}.git" if os.environ.get('JETON') else subprocess.run(['git', '-C', 'tools', 'remote', 'get-url', 'origin'], capture_output=True, text=True).stdout.strip()
 def sh(c, d=None): return subprocess.run(c, shell=True, cwd=d, capture_output=True, text=True)
 class Partage:
@@ -52,7 +53,7 @@ def casting(L, C):
         t = time.time() - t
         for k, i, x in W:
             r = o.juge(x, m.sr, a_dire(V[k]['ref'])); r.pop('emp', None); r['score'] = score_ref(r, V[k]); n = f"{k}~{mot}{L.get('graine', 5)}{i}"; sf.write(f'{S}/refs/{n}.flac', np.clip(coupe(mono(x), m.sr, r), -1, 1), m.sr, subtype='PCM_16'); R.append(dict(voix=k, moteur=mot, fichier=n, s=round(t / len(W), 1), **r)); print(n, r['score'], {a: r.get(a) for a in ('duree', 'per', 'mos', 'f0', 'f0_etendue', 'voise', 'trou')}, r.get('entendu', '')[:90], flush=True)
-        json.dump(R, open(f"{S}/casting_{L['n']}.json", 'w'), ensure_ascii=False, indent=0)
+        json.dump(R, open(f"{S}/casting_{L['n']}.json", 'w'), ensure_ascii=False, indent=0, default=simple)
     def range_(d):
         os.makedirs(f'{d}/refs', exist_ok=True)
         for k in {r['voix'] for r in R}:
@@ -60,7 +61,7 @@ def casting(L, C):
             if os.path.exists(p):
                 a = json.load(open(p))
                 if a.get('fige') or a['score'] >= b['score']: continue
-            sh(f"cp '{S}/refs/{b['fichier']}.flac' '{d}/refs/{k}.flac'"); json.dump(b, open(p, 'w'), ensure_ascii=False)
+            sh(f"cp '{S}/refs/{b['fichier']}.flac' '{d}/refs/{k}.flac'"); json.dump(b, open(p, 'w'), ensure_ascii=False, default=simple)
         return True
     Partage('refs').ecrit(range_, f"casting {L['n']}")
 def coupe(x, sr, r, avant=0.06, apres=0.14): 
@@ -85,7 +86,7 @@ def score(r, texte, i):
     return round(float(s), 3)
 def bon(r, texte, i):
     d = r.get('duree', 0); n = len(texte); sim = 0.08 if d < 0.9 else 0.2 if d < 1.3 else 0.27 if i < 0 or n <= 24 else 0.4                       # sur moins d'une seconde, l'empreinte de voix ne veut presque rien dire
-    return r.get('per', 1) <= (0.12 if n > 24 else 0.2) and r.get('sim', 0) > sim and 0.4 < d / (0.35 + n / 15.5) < 2.4 and r.get('mos', 0) > 2.4
+    return bool(r.get('per', 1) <= (0.12 if n > 24 else 0.2) and r.get('sim', 0) > sim and 0.4 < d / (0.35 + n / 15.5) < 2.4 and r.get('mos', 0) > 2.4)
 def finit(x, sr, r, i):
     """coupe, filtre le grave, règle le niveau (chuchoté plus bas, crié plus fort), fondus ; rend du 24 kHz"""
     import librosa, pyloudnorm as pn; from scipy.signal import butter, sosfiltfilt
@@ -97,7 +98,7 @@ def finit(x, sr, r, i):
     y = y * min(g, 12.0); p = np.abs(y).max()
     if p > 0.89: y = np.tanh(y / p * 1.25) / np.tanh(1.25) * 0.89 if p > 1.5 else y * 0.89 / p
     a, b = 120, 480; y[:a] *= np.linspace(0, 1, a); y[-b:] *= np.linspace(1, 0, b); return y
-def fait(o, m, f, x, tours=3, B=3, pas=10, graine0=0):
+def fait(o, m, f, x, tours=3, B=3, pas=10, graine0=0, mieux=None):
     """une réplique : B prises à la fois, jusqu'à en avoir une bonne ; rend (meilleure, seconde, journal)"""
     t = a_dire(x['texte']); k = voix_de(x); ref = reference(k)[0]
     if not t or ref is None: return None
@@ -105,10 +106,11 @@ def fait(o, m, f, x, tours=3, B=3, pas=10, graine0=0):
     c, i = consigne(f, x); jeu = toutes()[k].get('jeu', ''); T = []; g = int(hashlib.md5((x['cle'] + t).encode()).hexdigest()[:7], 16) + graine0
     for tour in range(tours):
         cs = (f'({c}, {jeu})' if jeu and i == 0 else f'({c})') if tour < 2 else ('(whispering)' if i < 0 else '(shouting)' if i > 0 else ''); cfg = (2.0, 2.4, 2.0)[tour % 3]
-        for j, w in enumerate(m.genere(cs + t, B=B, ref=ref, graine=g + 17 * tour, pas=pas, cfg=cfg, max_s=min(30, 3 + len(t) / 7))):
+        court = len(t) <= 22 and i >= 0 and (tour == 1 or (graine0 > 0 and tour == 0)); d = dict(suite=(ref, a_dire(toutes()[k]['ref']))) if court else {}      # « Bon. », « Qui ? » : trop court pour que le modèle retrouve la voix ; on le fait enchaîner sur la phrase de référence
+        for j, w in enumerate(m.genere(t if court else cs + t, B=B, ref=ref, graine=g + 17 * tour, pas=pas, cfg=cfg, max_s=min(30, 3 + len(t) / 7), **d)):
             r = o.juge(w, m.sr, t, _emp[k]); r.pop('emp', None); r['score'] = score(r, t, i); r['tour'] = tour; T.append((r['score'], j, w, r))
         T.sort(key=lambda q: -q[0])
-        if bon(T[0][3], t, i): break
+        if bon(T[0][3], t, i) and (mieux is None or T[0][0] > mieux + 0.15): break                    # seconde passe : on ne s'arrête que si c'est nettement mieux que la prise déjà gardée
     return T[0], (T[1] if len(T) > 1 else None), dict(cle=x['cle'], voix=k, texte=t, consigne=c, i=i, ok=bon(T[0][3], t, i), prises=len(T), **T[0][3])
 _emp = {}
 def sign(x, f): return hashlib.md5((a_dire(x['texte']) + '|' + voix_de(x) + '|' + consigne(f, x)[0] + '|' + reference(voix_de(x))[1]).encode()).hexdigest()[:10]
@@ -116,10 +118,10 @@ def ouvrier(L, C):
     """prend les premières répliques à faire (ordre ORDRE), les réserve, les fabrique jusqu'à l'heure de fin, rend ; les répliques ratées repassent à la toute fin, avec d'autres graines"""
     F = fichiers(); G = json.load(open('tools/son/voix/reglages.json')); P = Partage('etat'); n = f"{os.environ.get('NOM', 'x')}-{L['n']}"; t0 = time.time(); fin = t0 + 60 * G.get('minutes', 34); lot = []
     def reserve(d):
-        fait, essais, pris = set(), {}, set()
+        fait, essais, pris, note = set(), {}, set(), {}
         for p in glob.glob(f'{d}/fait/*.json'):
             for r in json.load(open(p)): 
-                k = (r['cle'], r['sign']); essais[k] = essais.get(k, 0) + 1
+                k = (r['cle'], r['sign']); essais[k] = essais.get(k, 0) + 1; note[k] = max(note.get(k, -99), r['score'])
                 if r['ok'] or bon(r, r['texte'], r['i']): fait.add(k)
         for p in glob.glob(f'{d}/pris/*.json'):
             q = json.load(open(p)); 
@@ -131,24 +133,33 @@ def ouvrier(L, C):
                 k = (x['cle'], sign(x, f))
                 if k not in fait and essais.get(k, 0) < G.get('essais', 3): A.append((essais.get(k, 0), len(A), f, x))
         A.sort(key=lambda a: a[:2]); lot.clear(); c = 0
+        if not A and G.get('soigne'):                                                  # tout est dit : on reprend les répliques les moins bonnes de l'histoire, de la plus faible à la moins faible
+            for f in G.get('ordre') or ORDRE:
+                for x in F.get(f, []):
+                    if x['cle'] in pris or not a_dire(x['texte']) or reference(voix_de(x))[0] is None: continue
+                    k = (x['cle'], sign(x, f)); n0 = note.get(k, -99); L = 1.0 if re.match(r'[hcs]\d', f) else 0.0                 # l'histoire passe avant les figurants
+                    if essais.get(k, 0) < G.get('essais', 3) + 1 and n0 < G['soigne'] + 0.2 * L: A.append((essais.get(k, 0), n0 - L, f, x))
+            A.sort(key=lambda a: a[1])
         for a in A:
             if c > G.get('lettres', 2000): break
-            lot.append(a); c += len(a[3]['texte']) + 12
+            lot.append(a); c += (len(a[3]['texte']) + 12) * (2 if a[0] else 1); k = (a[3]['cle'], sign(a[3], a[2]))
+            if k in note: notes[a[3]['cle']] = note[k]
         print(len(A), 'répliques restent, ce lot en prend', len(lot), flush=True)
         if not lot: return None
         os.makedirs(f'{d}/pris', exist_ok=True); json.dump({'t': time.time(), 'cles': [a[3]['cle'] for a in lot]}, open(f'{d}/pris/{n}.json', 'w')); return True
+    notes = {}
     if not P.ecrit(reserve, f'prend {n}'): return
     from voix.moteurs import Vox
     m = Vox(); o = Oreille(); R = []; os.makedirs(f'{S}/v', exist_ok=True); os.makedirs(f'{S}/seconde', exist_ok=True); print('prêt en', round(time.time() - t0))
     for e, _, f, x in lot:
         if time.time() > fin: print('temps écoulé'); break
         t = time.time()
-        try: q = fait(o, m, f, x, tours=G.get('tours', 2) + (e > 0), B=G.get('B_ambiance', 2) if f.startswith('ambiance') else G.get('B', 3), pas=G.get('pas_ambiance', 8) if f.startswith('ambiance') else G.get('pas', 10), graine0=1000 * e)
+        try: q = fait(o, m, f, x, tours=G.get('tours', 2) + (e > 0), mieux=notes.get(x['cle']), B=G.get('B_ambiance', 2) if f.startswith('ambiance') else G.get('B', 3), pas=G.get('pas_ambiance', 8) if f.startswith('ambiance') else G.get('pas', 10), graine0=1000 * e)
         except Exception as ex: print('ERREUR', x['cle'], repr(ex)[:300]); continue
         if not q: continue
         a, b, r = q; y = finit(a[2], m.sr, a[3], r['i']); sf.write(f"{S}/v/{x['cle']}.flac", y, 24000, subtype='PCM_16'); r['s'] = round(time.time() - t, 1); r['fichier'] = f; r['sign'] = sign(x, f); r['final'] = round(len(y) / 24000, 2); r['lot'] = n; r['calcul'] = str(m.dt)[6:]
         if b: sf.write(f"{S}/seconde/{x['cle']}.ogg", finit(b[2], m.sr, b[3], r['i']), 24000, format='OGG', subtype='VORBIS')
         R.append(r); print(x['cle'], 'BON' if r['ok'] else 'FAIBLE', r['score'], {k: r.get(k) for k in ('prises', 'duree', 'per', 'mos', 'sim', 'f0', 's')}, r.get('entendu', '')[:80] if r['per'] > 0.05 else '', flush=True)
-    json.dump(R, open(f"{S}/prises.json", 'w'), ensure_ascii=False, indent=0); print('temps moteur', {k: round(v) for k, v in m.t.items()}, 'audio', round(sum(r['final'] for r in R)), 's')
-    def rend(d): sh(f'rm -f {d}/pris/{n}.json'); os.makedirs(f'{d}/fait', exist_ok=True); json.dump(R, open(f'{d}/fait/{n}.json', 'w'), ensure_ascii=False); return True
+    json.dump(R, open(f"{S}/prises.json", 'w'), ensure_ascii=False, indent=0, default=simple); print('temps moteur', {k: round(v) for k, v in m.t.items()}, 'audio', round(sum(r['final'] for r in R)), 's')
+    def rend(d): sh(f'rm -f {d}/pris/{n}.json'); os.makedirs(f'{d}/fait', exist_ok=True); json.dump(R, open(f'{d}/fait/{n}.json', 'w'), ensure_ascii=False, default=simple); return True
     P.ecrit(rend, f'rend {n}')
