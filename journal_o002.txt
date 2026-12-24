@@ -1,0 +1,76 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 02:55:34 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o002", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+2916 répliques restent, ce lot en prend 57
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 02:57:09.660200344 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 66
+h17_64_valfleury BON 4.337 {'prises': 3, 'duree': np.float64(4.82), 'per': 0.0, 'mos': 4.48, 'sim': 0.624, 'f0': 118.4, 's': 166.7} 
+h17_65_clappier BON 3.691 {'prises': 3, 'duree': np.float64(1.31), 'per': 0.0, 'mos': 3.49, 'sim': 0.578, 'f0': 169.1, 's': 59.1} 
+h17_66_valfleury BON 3.612 {'prises': 3, 'duree': np.float64(2.53), 'per': 0.0, 'mos': 3.67, 'sim': 0.497, 'f0': 122.9, 's': 66.9} 
+h17_67_clappier BON 4.281 {'prises': 3, 'duree': np.float64(1.84), 'per': 0.0, 'mos': 4.17, 'sim': 0.676, 'f0': 120.8, 's': 48.9} 
+h17_68_valfleury BON 4.045 {'prises': 3, 'duree': np.float64(1.49), 'per': 0.0, 'mos': 4.16, 'sim': 0.619, 'f0': 92.8, 's': 43.4} 
+h17_69_clappier BON 4.372 {'prises': 3, 'duree': np.float64(3.03), 'per': 0.0, 'mos': 4.4, 'sim': 0.66, 'f0': 123.4, 's': 80.0} 
+h17_70_valfleury BON 3.282 {'prises': 3, 'duree': np.float64(1.66), 'per': 0.0, 'mos': 2.89, 'sim': 0.551, 'f0': 84.9, 's': 49.0} 
+h17_71_clappier BON 3.821 {'prises': 3, 'duree': np.float64(0.9), 'per': 0.0, 'mos': 3.47, 'sim': 0.642, 'f0': 150.3, 's': 37.7} 
+h17_72_valfleury BON 4.069 {'prises': 3, 'duree': np.float64(3.71), 'per': 0.0, 'mos': 4.48, 'sim': 0.557, 'f0': 90.6, 's': 102.7} 
+h17_73_fine BON 3.496 {'prises': 3, 'duree': np.float64(1.71), 'per': 0.0, 'mos': 3.52, 'sim': 0.563, 'f0': 275.1, 's': 67.9} 
+h17_74_aime BON 3.323 {'prises': 3, 'duree': np.float64(2.53), 'per': 0.0, 'mos': 3.76, 'sim': 0.463, 'f0': 185.6, 's': 72.2} 
+h17_75_fine BON 3.635 {'prises': 3, 'duree': np.float64(1.15), 'per': 0.0, 'mos': 4.29, 'sim': 0.705, 'f0': 177.6, 's': 37.5} 
+h17_76_aime FAIBLE 2.737 {'prises': 6, 'duree': np.float64(2.54), 'per': 0.0, 'mos': 3.49, 'sim': 0.269, 'f0': 96.2, 's': 122.7} 
+h17_77_fine BON 2.321 {'prises': 3, 'duree': np.float64(0.74), 'per': 0.0, 'mos': 3.08, 'sim': 0.242, 'f0': 231.3, 's': 29.4} 
+h17_78_fine BON 3.378 {'prises': 3, 'duree': np.float64(2.03), 'per': 0.0, 'mos': 4.02, 'sim': 0.536, 'f0': 181.5, 's': 58.3} 
+h17_79_aime BON 1.985 {'prises': 3, 'duree': np.float64(0.7), 'per': 0.0, 'mos': 2.46, 'sim': 0.131, 'f0': 167.4, 's': 43.1} 
+h17_80_aime BON 4.039 {'prises': 3, 'duree': np.float64(2.73), 'per': 0.0, 'mos': 4.14, 'sim': 0.6, 'f0': 103.6, 's': 113.5} 
+h17_81_fine BON 3.894 {'prises': 3, 'duree': np.float64(0.79), 'per': 0.0, 'mos': 4.45, 'sim': 0.691, 'f0': 227.8, 's': 49.6} 
+h17_82_aime BON 4.026 {'prises': 3, 'duree': np.float64(5.35), 'per': 0.026, 'mos': 4.53, 'sim': 0.63, 'f0': 118.3, 's': 140.0} 
+h17_83_passante BON 4.196 {'prises': 3, 'duree': np.float64(3.1), 'per': 0.0, 'mos': 4.25, 'sim': 0.629, 'f0': 261.4, 's': 98.3} 
+h17_84_fine BON 3.596 {'prises': 3, 'duree': np.float64(0.81), 'per': 0.0, 'mos': 4.26, 'sim': 0.492, 'f0': 222.3, 's': 28.8} 
+h17_85_passante BON 4.166 {'prises': 3, 'duree': np.float64(3.23), 'per': 0.0, 'mos': 4.23, 'sim': 0.734, 'f0': 191.9, 's': 74.1} 
+h17_86_clappier BON 4.206 {'prises': 3, 'duree': np.float64(2.4), 'per': 0.0, 'mos': 4.37, 'sim': 0.592, 'f0': 238.5, 's': 76.1} 
+h17_87_valfleury BON 2.67 {'prises': 3, 'duree': np.float64(0.83), 'per': 0.0, 'mos': 2.57, 'sim': 0.371, 'f0': 162.0, 's': 31.5} 
+h17_88_fine BON 3.531 {'prises': 3, 'duree': np.float64(1.13), 'per': 0.077, 'mos': 4.21, 'sim': 0.676, 'f0': 189.5, 's': 39.3} Un coir de ton trop haut.
+h17_89_zef BON 3.665 {'prises': 3, 'duree': np.float64(0.94), 'per': 0.0, 'mos': 3.83, 'sim': 0.513, 'f0': 111.8, 's': 48.3} 
+h17_90_fine BON 3.911 {'prises': 3, 'duree': np.float64(0.61), 'per': 0.0, 'mos': 4.38, 'sim': 0.476, 'f0': 223.0, 's': 27.8} 
+h17_91_zef BON 2.374 {'prises': 3, 'duree': np.float64(0.26), 'per': 0.0, 'mos': 2.99, 'sim': 0.17, 'f0': 213.7, 's': 59.4} 
+h17_92_fine BON 4.374 {'prises': 3, 'duree': np.float64(6.32), 'per': 0.0, 'mos': 4.47, 'sim': 0.821, 'f0': 194.2, 's': 151.6} 
+h17_93_zef BON 3.295 {'prises': 3, 'duree': np.float64(3.25), 'per': 0.04, 'mos': 3.87, 'sim': 0.412, 'f0': 205.7, 's': 72.0} 
+h17_94_fine BON 3.619 {'prises': 3, 'duree': np.float64(0.7), 'per': 0.0, 'mos': 3.3, 'sim': 0.767, 'f0': 195.2, 's': 30.6} 
+h17_95_zef BON 3.521 {'prises': 3, 'duree': np.float64(0.66), 'per': 0.0, 'mos': 3.84, 'sim': 0.471, 'f0': 226.1, 's': 29.2} 
+h17_96_fine BON 4.223 {'prises': 3, 'duree': np.float64(3.18), 'per': 0.0, 'mos': 4.47, 'sim': 0.77, 'f0': 198.7, 's': 75.7} 
+h17_97_zef BON 3.454 {'prises': 3, 'duree': np.float64(2.11), 'per': 0.0, 'mos': 3.07, 'sim': 0.657, 'f0': 105.6, 's': 56.9} 
+h17_98_fine BON 3.949 {'prises': 3, 'duree': np.float64(2.31), 'per': 0.0, 'mos': 4.12, 'sim': 0.743, 'f0': 182.6, 's': 70.2} 
+h17_99_zef BON 3.451 {'prises': 3, 'duree': np.float64(1.3), 'per': 0.056, 'mos': 4.0, 'sim': 0.542, 'f0': 108.8, 's': 48.0} Y a peut-être deux valfleuries.
+h17_100_fine BON 4.242 {'prises': 3, 'duree': np.float64(2.09), 'per': 0.0, 'mos': 4.34, 'sim': 0.75, 'f0': 178.3, 's': 70.0} 
+h17_101_fine BON 3.615 {'prises': 3, 'duree': np.float64(3.75), 'per': 0.062, 'mos': 3.96, 'sim': 0.773, 'f0': 189.4, 's': 115.8} Il y a une liste. 41 lignes. Toutes les portes.
+temps écoulé
+temps moteur {'langue': 767, 'dit': 1525, 'vae': 125} audio 87 s
+fini en 2662 s
+Thu Dec 24 03:40:36 UTC 2026
