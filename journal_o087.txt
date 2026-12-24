@@ -1,0 +1,78 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 05:11:15 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o087", "etape": "vox", "faire": "voix.prod:ouvrier"}
+359 répliques restent, ce lot en prend 40
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 05:12:41.478724395 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 70
+ambiance_mutuelle_50_mutualiste BON 4.293 {'prises': 2, 'duree': np.float64(4.06), 'per': 0.0, 'mos': 3.99, 'sim': 0.781, 'f0': 240.4, 's': 30.7} 
+ambiance_mutuelle_51_mutualiste BON 4.341 {'prises': 2, 'duree': np.float64(3.88), 'per': 0.0, 'mos': 4.06, 'sim': 0.731, 'f0': 286.8, 's': 13.3} 
+ambiance_mutuelle_52_mutualiste BON 4.446 {'prises': 2, 'duree': np.float64(4.44), 'per': 0.0, 'mos': 4.19, 'sim': 0.746, 'f0': 127.3, 's': 17.2} 
+ambiance_mutuelle_53_mutualiste BON 4.037 {'prises': 2, 'duree': np.float64(3.5), 'per': 0.0, 'mos': 3.91, 'sim': 0.735, 'f0': 108.2, 's': 12.2} 
+ambiance_mutuelle_54_mutualiste BON 4.438 {'prises': 2, 'duree': np.float64(3.32), 'per': 0.0, 'mos': 4.26, 'sim': 0.803, 'f0': 154.6, 's': 11.0} 
+ambiance_mutuelle_55_mutualiste BON 4.116 {'prises': 2, 'duree': np.float64(2.2), 'per': 0.036, 'mos': 3.9, 'sim': 0.767, 'f0': 124.4, 's': 9.3} 
+ambiance_mutuelle_56_mutualiste BON 4.029 {'prises': 2, 'duree': np.float64(3.98), 'per': 0.022, 'mos': 3.83, 'sim': 0.786, 'f0': 106.1, 's': 12.9} 
+ambiance_mutuelle_57_mutualiste BON 4.101 {'prises': 2, 'duree': np.float64(4.26), 'per': 0.071, 'mos': 4.24, 'sim': 0.843, 'f0': 132.9, 's': 19.6} Quand j'étais petit, il y avait encore des métiers. Maintenant, il y a des ateli
+ambiance_mutuelle_58_mutualiste BON 4.376 {'prises': 2, 'duree': np.float64(3.91), 'per': 0.0, 'mos': 4.12, 'sim': 0.853, 'f0': 129.1, 's': 13.2} 
+ambiance_mutuelle_59_mutualiste BON 4.267 {'prises': 2, 'duree': np.float64(3.55), 'per': 0.0, 'mos': 3.94, 'sim': 0.815, 'f0': 108.8, 's': 12.6} 
+ambiance_mutuelle_60_mutualiste BON 3.708 {'prises': 2, 'duree': np.float64(2.08), 'per': 0.0, 'mos': 3.44, 'sim': 0.7, 'f0': 113.5, 's': 9.1} 
+ambiance_mutuelle_61_mutualiste BON 3.96 {'prises': 2, 'duree': np.float64(2.8), 'per': 0.032, 'mos': 3.76, 'sim': 0.72, 'f0': 174.9, 's': 10.6} 
+ambiance_mutuelle_62_mutualiste BON 4.21 {'prises': 2, 'duree': np.float64(2.16), 'per': 0.0, 'mos': 4.05, 'sim': 0.733, 'f0': 181.2, 's': 8.0} 
+ambiance_mutuelle_63_mutualiste BON 4.275 {'prises': 2, 'duree': np.float64(2.68), 'per': 0.0, 'mos': 4.1, 'sim': 0.8, 'f0': 125.9, 's': 9.7} 
+ambiance_mutuelle_64_mutualiste BON 3.514 {'prises': 2, 'duree': np.float64(4.86), 'per': 0.081, 'mos': 3.64, 'sim': 0.749, 'f0': 103.3, 's': 16.3} Ludiven a compté les vices, il en manque une. Elle a dit Je sais qui.
+ambiance_mutuelle_65_mutualiste BON 4.213 {'prises': 2, 'duree': np.float64(3.35), 'per': 0.0, 'mos': 3.87, 'sim': 0.795, 'f0': 113.6, 's': 11.5} 
+ambiance_mutuelle_66_mutualiste BON 3.993 {'prises': 2, 'duree': np.float64(1.79), 'per': 0.0, 'mos': 3.44, 'sim': 0.787, 'f0': 140.6, 's': 8.7} 
+ambiance_mutuelle_67_mutualiste BON 3.987 {'prises': 2, 'duree': np.float64(1.54), 'per': 0.0, 'mos': 3.91, 'sim': 0.696, 'f0': 162.3, 's': 6.2} 
+ambiance_mutuelle_68_mutualiste BON 3.972 {'prises': 2, 'duree': np.float64(0.96), 'per': 0.0, 'mos': 3.73, 'sim': 0.714, 'f0': 129.2, 's': 4.6} 
+ambiance_mutuelle_69_mutualiste BON 4.008 {'prises': 2, 'duree': np.float64(3.74), 'per': 0.0, 'mos': 3.57, 'sim': 0.768, 'f0': 192.2, 's': 13.2} 
+ambiance_mutuelle_70_mutualiste BON 3.786 {'prises': 2, 'duree': np.float64(4.34), 'per': 0.0, 'mos': 3.98, 'sim': 0.551, 'f0': 268.5, 's': 14.3} 
+ambiance_mutuelle_71_mutualiste BON 2.913 {'prises': 2, 'duree': np.float64(1.44), 'per': 0.0, 'mos': 2.76, 'sim': 0.468, 'f0': 170.0, 's': 6.7} 
+ambiance_mutuelle_72_mutualiste BON 3.136 {'prises': 2, 'duree': np.float64(2.07), 'per': 0.0, 'mos': 3.23, 'sim': 0.561, 'f0': 279.3, 's': 8.2} 
+ambiance_mutuelle_73_mutualiste BON 3.854 {'prises': 2, 'duree': np.float64(2.24), 'per': 0.0, 'mos': 3.62, 'sim': 0.631, 'f0': 111.5, 's': 8.3} 
+ambiance_mutuelle_74_mutualiste BON 3.97 {'prises': 2, 'duree': np.float64(1.0), 'per': 0.071, 'mos': 4.22, 'sim': 0.736, 'f0': 167.1, 's': 6.4} Personne ne touche au vélo.
+ambiance_mutuelle_75_mutualiste BON 4.207 {'prises': 2, 'duree': np.float64(2.69), 'per': 0.0, 'mos': 3.83, 'sim': 0.798, 'f0': 143.5, 's': 10.1} 
+ambiance_mutuelle_76_mutualiste BON 3.924 {'prises': 2, 'duree': np.float64(3.02), 'per': 0.03, 'mos': 3.5, 'sim': 0.763, 'f0': 215.0, 's': 11.6} 
+ambiance_mutuelle_77_mutualiste BON 4.349 {'prises': 2, 'duree': np.float64(3.29), 'per': 0.0, 'mos': 3.98, 'sim': 0.768, 'f0': 128.2, 's': 15.5} 
+ambiance_mutuelle_78_mutualiste BON 3.646 {'prises': 2, 'duree': np.float64(2.48), 'per': 0.0, 'mos': 3.18, 'sim': 0.635, 'f0': 199.4, 's': 9.5} 
+ambiance_mutuelle_79_mutualiste BON 3.873 {'prises': 2, 'duree': np.float64(3.44), 'per': 0.0, 'mos': 4.09, 'sim': 0.657, 'f0': 273.1, 's': 11.3} 
+ambiance_mutuelle_80_mutualiste BON 3.943 {'prises': 2, 'duree': np.float64(2.53), 'per': 0.0, 'mos': 3.88, 'sim': 0.595, 'f0': 183.3, 's': 9.5} 
+ambiance_mutuelle_81_mutualiste FAIBLE 3.558 {'prises': 4, 'duree': np.float64(2.69), 'per': 0.138, 'mos': 4.01, 'sim': 0.806, 'f0': 132.4, 's': 25.3} Entre, il y a de la soupe, il y a toujours de la soupe. Aide-nous.
+ambiance_mutuelle_82_mutualiste BON 4.052 {'prises': 2, 'duree': np.float64(2.13), 'per': 0.0, 'mos': 3.98, 'sim': 0.756, 'f0': 137.2, 's': 8.9} 
+ambiance_mutuelle_83_mutualiste BON 4.177 {'prises': 2, 'duree': np.float64(2.26), 'per': 0.0, 'mos': 4.19, 'sim': 0.626, 'f0': 171.1, 's': 10.6} 
+ambiance_mutuelle_84_mutualiste BON 4.242 {'prises': 2, 'duree': np.float64(2.5), 'per': 0.062, 'mos': 4.28, 'sim': 0.83, 'f0': 131.2, 's': 11.9} Si on te cherche, t'es à la bionderie, même si t'y es pas.
+ambiance_mutuelle_85_mutualiste BON 4.23 {'prises': 2, 'duree': np.float64(3.79), 'per': 0.0, 'mos': 3.84, 'sim': 0.797, 'f0': 121.0, 's': 13.8} 
+ambiance_mutuelle_86_mutualiste BON 4.362 {'prises': 2, 'duree': np.float64(2.78), 'per': 0.0, 'mos': 3.94, 'sim': 0.793, 'f0': 234.7, 's': 12.5} 
+ambiance_mutuelle_87_mutualiste BON 3.509 {'prises': 2, 'duree': np.float64(1.35), 'per': 0.105, 'mos': 4.09, 'sim': 0.709, 'f0': 220.1, 's': 5.6} Tiens, voilà l'abstention.
+ambiance_mutuelle_88_mutualiste BON 4.529 {'prises': 2, 'duree': np.float64(2.42), 'per': 0.0, 'mos': 4.21, 'sim': 0.779, 'f0': 254.8, 's': 10.4} 
+ambiance_mutuelle_89_mutualiste BON 4.279 {'prises': 2, 'duree': np.float64(3.06), 'per': 0.0, 'mos': 3.71, 'sim': 0.79, 'f0': 246.3, 's': 12.2} 
+temps moteur {'langue': 153, 'dit': 215, 'vae': 51} audio 118 s
+fini en 546 s
+Thu Dec 24 05:20:46 UTC 2026
