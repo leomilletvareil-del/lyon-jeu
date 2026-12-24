@@ -46,12 +46,15 @@ def paquet(nom, cles, manieres, sortie, kb=48):
     j = json.dumps({'f': nom, 'r': r}, ensure_ascii=False, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); os.makedirs(sortie, exist_ok=True); t = f'{sortie}/.{nom}.t'
     with open(t, 'wb') as f: f.write(b'VXL1' + struct.pack('<I', len(j)) + j + b''.join(B))
     os.replace(t, f'{sortie}/{nom}.vx'); return dict(o=os.path.getsize(f'{sortie}/{nom}.vx'), n=len(r), s=round(sum(v[2] for v in r.values()) / 1000), cles=list(r))
-def tout(base, etat, sortie, prends, kb=48):
+def tout(base, etat, sortie, prends, kb=48, seul=None):
     """prends(liste de lots) -> dossier où chaque lot est rangé (<lot>/v/<clé>.flac)"""
     from voix.texte import fichiers, ORDRE
-    F = fichiers(); SG = signatures(F); S = choisit(meilleures(etat), SG.get); D = prends(sorted({r['lot'] for r in S.values()})); V = {}; som = {}; J = '/home/claude/raw/eq_son/paquets_vus.json' if os.path.isdir('/home/claude/raw/eq_son') else f'{sortie}/../paquets_vus.json'; vu = json.load(open(J)) if os.path.exists(J) else {}; anc = json.load(open(f'{sortie}/voix.json'))['f'] if os.path.exists(f'{sortie}/voix.json') else {}
+    F = fichiers(); SG = signatures(F); S = choisit(meilleures(etat), SG.get); K = {x['cle'] for f, l in F.items() for x in l if not seul or f in seul}; D = prends(sorted({r['lot'] for c, r in S.items() if c in K})); V = {}; som = {}; J = '/home/claude/raw/eq_son/paquets_vus.json' if os.path.isdir('/home/claude/raw/eq_son') else f'{sortie}/../paquets_vus.json'; vu = json.load(open(J)) if os.path.exists(J) else {}; anc = json.load(open(f'{sortie}/voix.json'))['f'] if os.path.exists(f'{sortie}/voix.json') else {}
     os.makedirs(sortie, exist_ok=True)
     for f in ORDRE:
+        if seul and f not in seul:
+            if f in anc: som[f] = anc[f]
+            continue
         c = {}
         for x in F.get(f, []):
             r = S.get(x['cle']); p = r and f"{D}/{r['lot']}/v/{x['cle']}.flac"
@@ -60,8 +63,8 @@ def tout(base, etat, sortie, prends, kb=48):
         if c and vu.get(f) == g and os.path.exists(f'{sortie}/{f}.vx') and f in anc: som[f] = anc[f]; continue          # rien de neuf dans ce paquet
         vu[f] = g
         if c: v = paquet(f, c, {x['cle']: maniere(f, x) for x in F[f]}, sortie, kb); del v['cles']; som[f] = v; print(f, v, f"sur {len(F[f])}", flush=True)
-        json.dump(vu, open(J, 'w')); json.dump({'v': 1, 'f': som}, open(f'{sortie}/voix.json', 'w'), separators=(',', ':'))
-    return som
+        json.dump(vu, open(J, 'w')); json.dump({'v': 1, 'f': {**anc, **som}}, open(f'{sortie}/voix.json', 'w'), separators=(',', ':'))
+    json.dump({'v': 1, 'f': som}, open(f'{sortie}/voix.json', 'w'), separators=(',', ':')); return som
 def lot(L, C):
     from voix.prod import Partage, depot, sh
     def prends(lots):

@@ -14,6 +14,9 @@ Tout ce qu'on fait entre deux missions. Code : `src/activites/`, un système de 
 | `biens` | cinq commerces inventés dans de vrais locaux vides (caisse, stock à ravitailler, visiteurs à raccompagner, agrandissements) ; logements à acheter (lit, coffre, garde-robe) | Terreaux, République, Saint-Jean, Tramassac, Croix-Rousse ; quai Saint-Antoine |
 | `collections` | cinquante lumignons ; Carnet de Lyon : dix histoires vraies, vérifiées et sourcées (`donnees/histoires.js`) | partout, à pied |
 | `rue` | dix-neuf événements de rue, ajoutés à ceux de HISTOIRE | au hasard, devant le joueur |
+| `parachute` | « Le grand pas » : chute libre, voile que l'on dirige et que l'on freine, vent du midi, trois places où se poser, distance à la marque | du haut de la tour métallique ; parvis Saint-Jean, place Saint-Paul, jardin sous la basilique |
+| `applis` | téléphone : Sorties (tout ce qu'on peut faire, du plus proche au plus loin), Zou, De Traviole, Affaires ; `A.ragot(texte)` ajoute un billet à Bajafle | téléphone |
+| `accroches` | les gens du récit appellent pour une activité ou réagissent après (textes de HISTOIRE, `docs/histoire/accroches.md`) : un appel par quart d'heure, jamais deux nouveautés le même jour, silence pendant les deuils ; réputation des clans | |
 | `reperes` | stands de tir d'ARMES sur la carte ; rumeurs du barbier (`A.rumeur()`) | armuriers |
 
 ## 2. Ajouter une activité
@@ -26,7 +29,7 @@ A.ecran.ouvre({ score, crans, plan, boutons: { a, b } }), .jauge(v, [z0, z1], te
 A.parle(acteur | { nom, voix }, texte), A.moi(texte), A.paie(n, raison), A.record(cle, v, 'haut' | 'bas'), A.fait(cle, n), A.banniere(titre, texte, gain)
 cadre(jeu, { angle, dist, vise, cote, fov })    // cadre.js : la caméra cherche le côté dégagé autour du personnage ; .regle(), .ferme()
 ```
-Événement émis à chaque fin : `activite { genre, gagne, … }` (`petanque`, `course`, `photo`, `zou`, `colis`, `sport`, `tenue`, `coiffeur`, `achat`, `caisse`, `ravitaillement`, `defense`, `lumignon`, `histoire_vraie`). Sauvegarde : `save.activites` (records, faits, un objet par module).
+Événement émis à chaque fin : `activite { genre, gagne, … }` (`petanque`, `course`, `photo`, `zou`, `colis`, `sport`, `tenue`, `coiffeur`, `achat`, `caisse`, `ravitaillement`, `defense`, `lumignon`, `histoire_vraie`, `parachute`, `caisse_perdue`). Sauvegarde : `save.activites` (records, faits, un objet par module).
 
 ## 3. Règles tenues
 - Un lieu inventé ne prend que des locaux relevés vides (`public/ville/devantures/vides.json`, date de relevé en commentaire) ou des lieux de BOUTIQUES. Les vrais commerces servent de repère ou d'arrêt, jamais de cible.

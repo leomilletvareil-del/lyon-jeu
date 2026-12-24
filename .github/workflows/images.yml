@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux", "q": "legere"}]
+        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere"], "etapes": [{"nom": "radio", "js": "const j=__game.jeu, s=j.systemes.get('son'), V=j.vehicules, J=j.J; j.instantane=true; for (let i=0;i<60;i++) { j.pas(1/60); await new Promise((o)=>setTimeout(o,15)); } j.joueur.tp(J.x,J.z,J.cap,{pied:false}); for (let i=0;i<120;i++) { j.pas(1/60); await new Promise((o)=>setTimeout(o,15)); } j.sonO.radio.regle(5); const dits=[], fin=j.bus.on('parle',(e)=>dits.push([e.cle,!!e.fin,+(e.duree||0).toFixed(2)]),50); for (let i=0;i<2600;i++) { j.pas(1/30); if (i%4===0) await new Promise((o)=>setTimeout(o,4)); if (dits.length>3) break; } const a={pied:J.pied,station:s.musique.station?.nom||j.sonO.radio.s?.nom,dits,mode:s.voix.l.map((q)=>q.mode)}; j.sonO.radio.regle(1); for (let i=0;i<120;i++) { j.pas(1/60); await new Promise((o)=>setTimeout(o,15)); } fin(); return {gongon:a, saone:{station:s.musique.station?.nom, joue:!s.musique.lr.a.paused, disque:s.musique.disque, etat:s.etat()}}"}]}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
@@ -31,26 +31,3 @@ jobs:
           tail -40 sortie/journal_${{ strategy.job-index }}.txt
       - uses: actions/upload-artifact@v4
         with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1 }
-  range:
-    needs: photo
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
-      - uses: actions/download-artifact@v4
-        with: { path: /tmp/r, merge-multiple: true }
-      - name: renvoi des images sur une branche de résultats
-        run: |
-          N="${GITHUB_REF_NAME#images/}"
-          mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
-          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "images $N"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/$N"
-      - name: ménage des branches temporaires (celles de plus de deux heures, et celle de cet envoi)
-        run: |
-          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; M=$(TZ=Europe/Paris date +%H:%M | awk -F: '{print $1*60+$2}')
-          git push -q "$U" --delete "$GITHUB_REF_NAME" || true
-          for b in $(git ls-remote --heads "$U" 'refs/heads/images/*' 'refs/heads/resultats/*' | sed 's#.*refs/heads/##'); do
-            case "$b" in resultats/facades-*|resultats/sol-*|resultats/devantures-*|resultats/voix-*|resultats/calcul-*) continue;; esac   # longs calculs : gardés jusqu'à leur récolte
-            h=${b##*-}; case "$h" in [0-9][0-9][0-9][0-9][0-9][0-9]) a=$(( (M - (10#${h:0:2}*60 + 10#${h:2:2}) + 1440) % 1440 )); [ $a -gt 120 ] && [ $a -lt 1430 ] && git push -q "$U" --delete "$b" || true;; esac
-          done
