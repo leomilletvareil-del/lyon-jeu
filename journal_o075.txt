@@ -1,0 +1,84 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 04:32:40 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o075", "etape": "vox", "faire": "voix.prod:ouvrier"}
+1292 répliques restent, ce lot en prend 60
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 04:33:54.158656176 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 53
+rue_13_passant BON 3.382 {'prises': 3, 'duree': np.float64(1.34), 'per': 0.083, 'mos': 4.27, 'sim': 0.469, 'f0': 81.2, 's': 54.7} Je serrai à droite.
+rue_14_passante BON 3.291 {'prises': 3, 'duree': np.float64(1.4), 'per': 0.056, 'mos': 3.85, 'sim': 0.47, 'f0': 301.1, 's': 47.2} Vous seriez à droite à gauche !
+rue_15_passant BON 3.519 {'prises': 3, 'duree': np.float64(0.75), 'per': 0.0, 'mos': 3.06, 'sim': 0.646, 'f0': 106.0, 's': 29.8} 
+rue_16_passante BON 3.77 {'prises': 3, 'duree': np.float64(0.74), 'per': 0.0, 'mos': 3.73, 'sim': 0.554, 'f0': 265.4, 's': 26.3} 
+rue_17_passant BON 3.96 {'prises': 3, 'duree': np.float64(3.93), 'per': 0.0, 'mos': 4.15, 'sim': 0.535, 'f0': 84.2, 's': 92.3} 
+rue_18_passante BON 4.309 {'prises': 3, 'duree': np.float64(4.25), 'per': 0.0, 'mos': 4.03, 'sim': 0.724, 'f0': 294.7, 's': 98.7} 
+rue_19_passant BON 4.048 {'prises': 3, 'duree': np.float64(3.1), 'per': 0.0, 'mos': 4.09, 'sim': 0.59, 'f0': 156.4, 's': 86.0} 
+rue_20_passant BON 4.101 {'prises': 3, 'duree': np.float64(2.97), 'per': 0.0, 'mos': 3.84, 'sim': 0.677, 'f0': 117.5, 's': 82.5} 
+rue_21_passante BON 3.943 {'prises': 3, 'duree': np.float64(2.21), 'per': 0.0, 'mos': 4.14, 'sim': 0.53, 'f0': 338.8, 's': 51.0} 
+rue_22_passant BON 3.818 {'prises': 3, 'duree': np.float64(1.12), 'per': 0.0, 'mos': 4.2, 'sim': 0.458, 'f0': 109.0, 's': 33.2} 
+rue_23_passante BON 4.334 {'prises': 3, 'duree': np.float64(1.71), 'per': 0.0, 'mos': 4.41, 'sim': 0.64, 'f0': 323.2, 's': 52.0} 
+rue_24_passant BON 3.078 {'prises': 3, 'duree': np.float64(0.92), 'per': 0.0, 'mos': 2.72, 'sim': 0.492, 'f0': 100.8, 's': 34.6} 
+rue_25_passante BON 3.581 {'prises': 3, 'duree': np.float64(1.32), 'per': 0.0, 'mos': 3.91, 'sim': 0.532, 'f0': 401.8, 's': 54.7} 
+rue_26_passante BON 3.868 {'prises': 3, 'duree': np.float64(1.93), 'per': 0.042, 'mos': 4.1, 'sim': 0.668, 'f0': 255.5, 's': 70.0} 
+rue_27_passante BON 3.963 {'prises': 3, 'duree': np.float64(2.39), 'per': 0.0, 'mos': 4.18, 'sim': 0.529, 'f0': 265.4, 's': 63.5} 
+rue_28_passante BON 2.995 {'prises': 3, 'duree': np.float64(1.4), 'per': 0.0, 'mos': 2.86, 'sim': 0.553, 'f0': 146.2, 's': 38.1} 
+rue_29_zef BON 3.879 {'prises': 3, 'duree': np.float64(1.13), 'per': 0.059, 'mos': 4.34, 'sim': 0.612, 'f0': 170.4, 's': 51.6} Il roule bien pour son âge !
+rue_30_passante BON 3.594 {'prises': 3, 'duree': np.float64(6.38), 'per': 0.088, 'mos': 4.6, 'sim': 0.666, 'f0': 183.6, 's': 162.1} Tenez, c'est mon cachet de ce soir. Sans lui, il n'y a pas de ce soir.
+rue_31_fine BON 4.163 {'prises': 3, 'duree': np.float64(1.05), 'per': 0.0, 'mos': 4.31, 'sim': 0.749, 'f0': 187.0, 's': 57.0} 
+rue_32_passante BON 3.359 {'prises': 3, 'duree': np.float64(0.93), 'per': 0.0, 'mos': 4.08, 'sim': 0.359, 'f0': 239.7, 's': 29.7} 
+rue_33_fine BON 2.899 {'prises': 3, 'duree': np.float64(0.47), 'per': 0.0, 'mos': 3.48, 'sim': 0.309, 'f0': 187.6, 's': 21.7} 
+rue_34_passante BON 2.595 {'prises': 3, 'duree': np.float64(0.62), 'per': 0.0, 'mos': 3.56, 'sim': 0.161, 'f0': 194.6, 's': 46.6} 
+rue_35_passante BON 3.313 {'prises': 3, 'duree': np.float64(1.13), 'per': 0.0, 'mos': 3.73, 'sim': 0.478, 'f0': 187.8, 's': 33.5} 
+rue_36_passante BON 3.549 {'prises': 3, 'duree': np.float64(1.36), 'per': 0.0, 'mos': 4.08, 'sim': 0.366, 'f0': 325.8, 's': 36.4} 
+rue_37_passant BON 3.708 {'prises': 3, 'duree': np.float64(3.08), 'per': 0.0, 'mos': 3.66, 'sim': 0.682, 'f0': 87.4, 's': 83.9} 
+rue_38_passante BON 3.719 {'prises': 3, 'duree': np.float64(1.18), 'per': 0.0, 'mos': 4.22, 'sim': 0.422, 'f0': 336.2, 's': 46.2} 
+rue_39_passant BON 3.381 {'prises': 3, 'duree': np.float64(1.28), 'per': 0.0, 'mos': 3.72, 'sim': 0.409, 'f0': 261.5, 's': 38.4} 
+rue_40_passant BON 3.328 {'prises': 3, 'duree': np.float64(1.71), 'per': 0.053, 'mos': 3.7, 'sim': 0.505, 'f0': 153.9, 's': 63.5} Ça va, ça va, y'a que des centimes.
+rue_41_passant BON 3.912 {'prises': 3, 'duree': np.float64(3.39), 'per': 0.0, 'mos': 3.76, 'sim': 0.611, 'f0': 165.9, 's': 72.7} 
+rue_42_passante BON 3.422 {'prises': 3, 'duree': np.float64(1.54), 'per': 0.0, 'mos': 3.63, 'sim': 0.491, 'f0': 223.6, 's': 47.4} 
+rue_43_passant BON 3.887 {'prises': 3, 'duree': np.float64(1.52), 'per': 0.0, 'mos': 3.37, 'sim': 0.697, 'f0': 141.2, 's': 51.5} 
+rue_44_passante BON 4.316 {'prises': 3, 'duree': np.float64(1.07), 'per': 0.0, 'mos': 4.37, 'sim': 0.642, 'f0': 281.2, 's': 35.9} 
+rue_45_passant BON 3.821 {'prises': 3, 'duree': np.float64(2.5), 'per': 0.0, 'mos': 3.79, 'sim': 0.562, 'f0': 208.5, 's': 86.7} 
+rue_46_passant BON 4.164 {'prises': 3, 'duree': np.float64(0.95), 'per': 0.0, 'mos': 4.29, 'sim': 0.593, 'f0': 160.1, 's': 34.6} 
+rue_47_passant BON 4.462 {'prises': 3, 'duree': np.float64(2.39), 'per': 0.0, 'mos': 4.4, 'sim': 0.701, 'f0': 143.1, 's': 59.2} 
+rue_48_passant BON 4.181 {'prises': 3, 'duree': np.float64(5.01), 'per': 0.0, 'mos': 4.4, 'sim': 0.648, 'f0': 166.2, 's': 149.1} 
+rue_49_zef BON 3.595 {'prises': 3, 'duree': np.float64(1.1), 'per': 0.0, 'mos': 4.2, 'sim': 0.357, 'f0': 152.4, 's': 34.5} 
+rue_50_passant BON 3.792 {'prises': 3, 'duree': np.float64(2.48), 'per': 0.071, 'mos': 4.45, 'sim': 0.591, 'f0': 148.5, 's': 52.3} Ils sont en contrôle.
+rue_51_zef BON 3.797 {'prises': 3, 'duree': np.float64(2.82), 'per': 0.0, 'mos': 3.57, 'sim': 0.617, 'f0': 106.7, 's': 64.2} 
+rue_52_passant BON 2.857 {'prises': 3, 'duree': np.float64(0.36), 'per': 0.0, 'mos': 2.51, 'sim': 0.48, 'f0': 162.6, 's': 23.2} 
+rue_53_fine BON 3.54 {'prises': 3, 'duree': np.float64(2.41), 'per': 0.074, 'mos': 4.17, 'sim': 0.698, 'f0': 198.1, 's': 61.7} Votre signe vient d'une boîte de céréales.
+rue_54_passant BON 4.167 {'prises': 3, 'duree': np.float64(1.06), 'per': 0.0, 'mos': 4.28, 'sim': 0.597, 'f0': 288.9, 's': 36.4} 
+rue_55_fine BON 4.344 {'prises': 3, 'duree': np.float64(1.03), 'per': 0.0, 'mos': 4.51, 'sim': 0.747, 'f0': 181.7, 's': 44.6} 
+rue_56_passant BON 2.145 {'prises': 6, 'duree': np.float64(0.25), 'per': 0.0, 'mos': 3.01, 'sim': 0.169, 'f0': 115.2, 's': 63.4} 
+rue_57_passant BON 3.327 {'prises': 3, 'duree': np.float64(0.82), 'per': 0.0, 'mos': 3.33, 'sim': 0.47, 'f0': 218.4, 's': 41.3} 
+rue_58_passant BON 4.054 {'prises': 3, 'duree': np.float64(2.12), 'per': 0.0, 'mos': 3.87, 'sim': 0.648, 'f0': 154.9, 's': 52.0} 
+temps écoulé
+temps moteur {'langue': 732, 'dit': 1525, 'vae': 117} audio 92 s
+fini en 2652 s
+Thu Dec 24 05:17:20 UTC 2026
