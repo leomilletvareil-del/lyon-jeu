@@ -1,0 +1,87 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 10:07:21 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o052", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+314 répliques restent, ce lot en prend 49
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 10:08:51.681967047 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 70
+h11b_04_zef BON 3.062 {'prises': 9, 'duree': np.float64(0.57), 'per': 0.0, 'mos': 3.44, 'sim': 0.4, 'f0': 75.4, 's': 48.9} 
+h03_02_zef FAIBLE 1.932 {'prises': 9, 'duree': np.float64(0.89), 'per': 0.0, 'mos': 2.24, 'sim': 0.091, 'f0': 239.9, 's': 41.7} 
+h08_41_zef BON 2.343 {'prises': 9, 'duree': np.float64(0.36), 'per': 0.0, 'mos': 2.53, 'sim': 0.205, 'f0': 97.7, 's': 29.6} 
+h07_19_grenaille BON 2.534 {'prises': 9, 'duree': np.float64(0.43), 'per': 0.0, 'mos': 2.77, 'sim': 0.232, 'f0': 162.2, 's': 27.2} 
+s17_29_fine FAIBLE 2.746 {'prises': 9, 'duree': np.float64(0.21), 'per': 0.0, 'mos': 3.56, 'sim': 0.467, 'f0': 167.7, 's': 36.6} 
+h15d_52_aime BON 2.995 {'prises': 6, 'duree': np.float64(0.75), 'per': 0.0, 'mos': 3.52, 'sim': 0.265, 'f0': 152.1, 's': 19.8} 
+h15c_04_fine BON 2.838 {'prises': 9, 'duree': np.float64(0.46), 'per': 0.0, 'mos': 3.63, 'sim': 0.33, 'f0': 179.6, 's': 32.6} 
+h29_56_durance BON 1.981 {'prises': 9, 'duree': np.float64(0.33), 'per': 0.0, 'mos': 2.93, 'sim': 0.12, 'f0': 215.1, 's': 43.5} 
+h20e_02_fine BON 2.638 {'prises': 9, 'duree': np.float64(0.34), 'per': 0.0, 'mos': 2.92, 'sim': 0.353, 'f0': 201.8, 's': 33.3} 
+s25_06_zelie BON 3.057 {'prises': 3, 'duree': np.float64(0.41), 'per': 0.0, 'mos': 3.3, 'sim': 0.485, 'f0': 337.8, 's': 23.7} 
+h01_44_zef BON 3.222 {'prises': 6, 'duree': np.float64(1.6), 'per': 0.0, 'mos': 3.25, 'sim': 0.609, 'f0': 97.8, 's': 36.5} 
+h15d_69_zef BON 2.89 {'prises': 9, 'duree': np.float64(0.7), 'per': 0.091, 'mos': 3.17, 'sim': 0.713, 'f0': 129.0, 's': 38.4} Il y en a vu d'autres.
+h32b_20_zef BON 3.007 {'prises': 9, 'duree': np.float64(1.9), 'per': 0.0, 'mos': 2.71, 'sim': 0.578, 'f0': 138.2, 's': 35.2} 
+h25_36_helene BON 3.134 {'prises': 3, 'duree': np.float64(0.45), 'per': 0.0, 'mos': 3.43, 'sim': 0.483, 'f0': 147.5, 's': 16.0} 
+h17_10_fine BON 2.631 {'prises': 9, 'duree': np.float64(0.41), 'per': 0.0, 'mos': 3.44, 'sim': 0.593, 'f0': 222.4, 's': 24.3} 
+h09_06_zef BON 2.888 {'prises': 9, 'duree': np.float64(0.43), 'per': 0.0, 'mos': 2.59, 'sim': 0.438, 'f0': 106.9, 's': 33.9} 
+h14_26_zef BON 3.142 {'prises': 9, 'duree': np.float64(0.55), 'per': 0.0, 'mos': 3.66, 'sim': 0.286, 'f0': 128.8, 's': 35.4} 
+h32b_12_zelie BON 3.067 {'prises': 9, 'duree': np.float64(0.51), 'per': 0.0, 'mos': 3.16, 'sim': 0.377, 'f0': 219.5, 's': 41.8} 
+s13_08_ben BON 2.904 {'prises': 9, 'duree': np.float64(1.03), 'per': 0.0, 'mos': 2.53, 'sim': 0.46, 'f0': 177.7, 's': 25.0} 
+h09_110_jo FAIBLE 2.368 {'prises': 9, 'duree': np.float64(0.39), 'per': 0.0, 'mos': 2.18, 'sim': 0.311, 'f0': 213.7, 's': 34.9} 
+h15a_24_zef BON 3.48 {'prises': 9, 'duree': np.float64(0.96), 'per': 0.0, 'mos': 3.85, 'sim': 0.392, 'f0': 300.8, 's': 35.3} 
+h14_153_ravaleur BON 3.264 {'prises': 9, 'duree': np.float64(0.49), 'per': 0.0, 'mos': 3.72, 'sim': 0.349, 'f0': 96.0, 's': 26.0} 
+h15a_05_fine FAIBLE 2.938 {'prises': 9, 'duree': np.float64(0.23), 'per': 0.0, 'mos': 3.04, 'sim': 0.459, 'f0': 180.8, 's': 33.4} 
+h25_42_agent BON 3.236 {'prises': 9, 'duree': np.float64(0.52), 'per': 0.0, 'mos': 3.11, 'sim': 0.466, 'f0': 126.2, 's': 39.0} 
+h16_47_loire BON 3.382 {'prises': 9, 'duree': np.float64(0.46), 'per': 0.0, 'mos': 3.94, 'sim': 0.518, 'f0': 223.9, 's': 54.1} 
+c6_05_mado BON 3.224 {'prises': 9, 'duree': np.float64(0.49), 'per': 0.0, 'mos': 3.52, 'sim': 0.424, 'f0': 185.9, 's': 31.4} 
+h33_59_jo BON 3.312 {'prises': 6, 'duree': np.float64(1.32), 'per': 0.0, 'mos': 3.51, 'sim': 0.569, 'f0': 157.5, 's': 30.9} 
+h02_66_fine BON 3.06 {'prises': 9, 'duree': np.float64(0.39), 'per': 0.0, 'mos': 3.58, 'sim': 0.414, 'f0': 197.7, 's': 32.1} 
+h30_13_fine BON 3.06 {'prises': 9, 'duree': np.float64(1.4), 'per': 0.111, 'mos': 4.1, 'sim': 0.644, 'f0': 187.7, 's': 69.3} Mi reddo, sol.
+s17_02_gontran BON 2.859 {'prises': 9, 'duree': np.float64(1.21), 'per': 0.0, 'mos': 3.04, 'sim': 0.383, 'f0': 86.8, 's': 62.0} 
+h22_05_zef BON 3.344 {'prises': 3, 'duree': np.float64(2.09), 'per': 0.048, 'mos': 3.27, 'sim': 0.606, 'f0': 138.4, 's': 12.9} 
+h15d_54_fine BON 3.331 {'prises': 9, 'duree': np.float64(0.66), 'per': 0.0, 'mos': 3.68, 'sim': 0.56, 'f0': 180.4, 's': 36.6} 
+h20d_66_zef BON 3.399 {'prises': 6, 'duree': np.float64(1.25), 'per': 0.0, 'mos': 3.24, 'sim': 0.578, 'f0': 107.9, 's': 32.3} 
+s25_25_zef FAIBLE 2.243 {'prises': 9, 'duree': np.float64(0.32), 'per': 0.0, 'mos': 2.34, 'sim': 0.239, 'f0': 158.0, 's': 28.9} 
+h20d_48_zef BON 3.571 {'prises': 3, 'duree': np.float64(1.12), 'per': 0.0, 'mos': 3.26, 'sim': 0.633, 'f0': 112.1, 's': 13.3} 
+h17_22_aime BON 3.482 {'prises': 6, 'duree': np.float64(2.51), 'per': 0.0, 'mos': 3.93, 'sim': 0.475, 'f0': 109.8, 's': 36.5} 
+h32c_15_zef BON 3.499 {'prises': 6, 'duree': np.float64(1.19), 'per': 0.0, 'mos': 3.76, 'sim': 0.599, 'f0': 86.0, 's': 14.5} 
+h11b_02_zef BON 3.734 {'prises': 9, 'duree': np.float64(0.79), 'per': 0.0, 'mos': 3.48, 'sim': 0.6, 'f0': 137.1, 's': 34.4} 
+h03_63_durance BON 3.627 {'prises': 3, 'duree': np.float64(2.44), 'per': 0.0, 'mos': 3.98, 'sim': 0.599, 'f0': 255.6, 's': 13.5} 
+h15d_49_aime BON 2.991 {'prises': 9, 'duree': np.float64(2.56), 'per': 0.0, 'mos': 3.2, 'sim': 0.471, 'f0': 105.8, 's': 31.8} 
+s20_25_zef BON 3.471 {'prises': 9, 'duree': np.float64(0.37), 'per': 0.0, 'mos': 3.37, 'sim': 0.543, 'f0': 111.0, 's': 29.0} 
+s15_10_ben BON 3.672 {'prises': 3, 'duree': np.float64(0.7), 'per': 0.0, 'mos': 3.34, 'sim': 0.607, 'f0': 248.7, 's': 6.2} 
+s22_06_zef BON 3.467 {'prises': 6, 'duree': np.float64(1.33), 'per': 0.0, 'mos': 3.94, 'sim': 0.432, 'f0': 104.8, 's': 15.9} 
+s25_19_zef BON 3.464 {'prises': 3, 'duree': np.float64(1.78), 'per': 0.0, 'mos': 3.3, 'sim': 0.621, 'f0': 117.8, 's': 18.2} 
+h06_02_mado BON 3.634 {'prises': 3, 'duree': np.float64(0.68), 'per': 0.0, 'mos': 3.29, 'sim': 0.611, 'f0': 253.6, 's': 13.2} 
+h11d_67_zef BON 3.661 {'prises': 6, 'duree': np.float64(0.61), 'per': 0.0, 'mos': 4.26, 'sim': 0.381, 'f0': 130.2, 's': 28.2} 
+h15a_51_aime BON 3.119 {'prises': 9, 'duree': np.float64(0.73), 'per': 0.0, 'mos': 4.14, 'sim': 0.273, 'f0': 92.5, 's': 18.5} 
+h17_93_zef BON 3.713 {'prises': 3, 'duree': np.float64(2.34), 'per': 0.0, 'mos': 4.19, 'sim': 0.413, 'f0': 204.2, 's': 12.8} 
+c3_26_pinchard BON 3.592 {'prises': 3, 'duree': np.float64(7.78), 'per': 0.086, 'mos': 4.22, 'sim': 0.585, 'f0': 157.9, 's': 52.2} M. Bertet a fondé onze associations. Un seul membre, sa belle-mère, il lit le jo
+temps moteur {'langue': 352, 'dit': 525, 'vae': 142} audio 60 s
+fini en 1594 s
+Thu Dec 24 10:34:23 UTC 2026
