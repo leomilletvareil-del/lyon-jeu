@@ -97,16 +97,22 @@ export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmi
   /** avant la partie : fabrique et emploie une fois tout ce que contient la scène, visible ou non (image, ombres, vue du dessus, effets, traitement d'image, de jour comme de nuit). Ensuite, ce qui arrive de neuf ne fige plus rien (voir doux.js). */
   R.precompile = async (avance = () => {}) => {
     const c = renderer.getRenderTarget(), T = R.post.cibleScene, act = R.ombres.actif, om = scene.overrideMaterial, coin = (rt, f) => { if (!rt) { const v = renderer.getViewport(new THREE.Vector4()); renderer.setRenderTarget(null); renderer.setViewport(0, 0, 8, 8); f(); renderer.setViewport(v); return; } const v = rt.viewport.clone(); rt.viewport.set(0, 0, 8, 8); renderer.setRenderTarget(rt); f(); rt.viewport.copy(v); };
+    const passeImage = (l, lum) => { scene.children = [...lum, ...l]; coin(T, () => renderer.render(scene, camera)); };
     try {
       R.ombres.actif = false; renderer.setRenderTarget(T); renderer.compile(new THREE.Object3D(), camera, scene); // compte les lumières avant la première ombre
       R.doux.emploie = !mobile; await R.doux.repete([ // les ombres d'abord : l'image les lit
         (l, lum) => { scene.children = lum; R.ombres.repetition = l; coin(T, () => renderer.render(scene, camera)); },
-        (l, lum) => { scene.children = [...lum, ...l]; coin(T, () => renderer.render(scene, camera)); },
+        passeImage,
         (l, lum) => { scene.children = [...lum, ...l]; const e = scene.environment, b = scene.background; scene.background = null; scene.overrideMaterial = R.voute.matiere; coin(R.voute.a, () => renderer.render(scene, camera)); scene.overrideMaterial = om; scene.environment = e; scene.background = b; },
       ], (f) => avance(f * .8));
       renderer.setRenderTarget(T); await renderer.compileAsync(R.apres, camera); await R.post.precompile?.();
     } finally { scene.overrideMaterial = om; R.ombres.repetition = null; R.ombres.actif = act; renderer.setRenderTarget(c); R.ombres.toutRefaire(); R.doux.actif = R.doux.force ?? !simulee; }
-    if (!simulee) R.cadence.etalonne(() => { R.maj(1 / 60); R.rend(); }); setTimeout(() => R.mat.serre.depart(), 2500);
+    if (!simulee) {
+      const mesure = () => R.cadence.etalonne(() => { R.maj(1 / 60); R.rend(); }), ms = mesure();
+      // carte modeste (plus de 25 ms par image) : deux points par pixel au lieu de quatre, 10 ms de moins sur le petit Mac d'essai ; choisi ici une fois pour toutes, tout est réemployé derrière l'écran de chargement
+      if (!legere && R.dynamique && T.samples > 2 && ms > 1500 * R.cadence.cible) { const e = scene.children, act2 = R.ombres.actif; try { R.ombres.actif = false; R.post.echantillons(2); await R.doux.repete([passeImage]); } finally { scene.children = e; R.ombres.actif = act2; renderer.setRenderTarget(c); R.ombres.toutRefaire(); } mesure(); }
+    }
+    setTimeout(() => R.mat.serre.depart(), 2500);
   };
   return R;
 }

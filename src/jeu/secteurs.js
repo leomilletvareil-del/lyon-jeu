@@ -44,7 +44,7 @@ export class Secteurs {
   *monte(q, bat, infos) {
     const W = this.W, ox = q.x - COTE / 2, oz = q.z - COTE / 2; let n = 0, o = null, rang = -1; W.oublieSol?.();
     if (bat) for (let i = 0; i < bat.length;) {
-      const b = lit(bat, i, ox, oz); i = lit.i; if (b.trou && o) o.trous.push(b.p); else { const c = boite(b.p); o = { h: b.h < 2.2 ? 12 : b.h, y0: b.y0 < -900 ? W.relief.solAt(b.p[0], b.p[1]) : b.y0, p: b.p, trous: [], b: c, matiere: undefined, monument: W.monumentDe(c, b.p) }; rang = W.placeImmeuble(o); q.im.push(rang); W.gBat.mets(o, ...c); }
+      const b = lit(bat, i, ox, oz); i = lit.i; if (b.trou && o) o.trous.push(b.p); else { const c = boite(b.p); o = { h: b.h < 2.2 ? 12 : b.h, y0: b.y0 < -900 ? W.relief.solAt(b.p[0], b.p[1]) : b.y0, p: b.p, trous: [], b: c, matiere: undefined, monument: W.monumentDe(c, b.p) }; const l = Math.min(c[2] - c[0], c[3] - c[1]); if (!o.monument && o.h > 25 && o.h > l * 4) o.h = Math.max(6, l * 2); /* cabanon qui a reçu la hauteur de la tour voisine */ rang = W.placeImmeuble(o); q.im.push(rang); W.gBat.mets(o, ...c); }
       W.monteMurs(b.p, o.y0 - 6, o.y0 + o.h, rang, q.ids); if (++n % 10 === 0) yield; if (q.fini) return;
     }
     yield; if (infos) { for (const m of infos.marches) for (let i = 1; i + 3 < m.length; i += 2) q.marches.push(W.marches.ajoute(m[i] / 10, m[i + 1] / 10, m[i + 2] / 10, m[i + 3] / 10, m[0] / 10)); yield; W.ajouteCommerces(infos.commerces, q); } yield;

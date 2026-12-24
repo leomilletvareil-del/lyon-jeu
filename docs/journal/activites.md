@@ -17,9 +17,17 @@ Le pilote (`tools/activites/page.js`) part de l'épingle, appuie sur les vraies 
 | Commerces, logement | achat, caisse, enseigne, lit | même chose | ravitaillement et défense joués sans image |
 | Carnet de Lyon, lumignons | oui | | |
 
+## 24 décembre, 7 h 50 : la deuxième vague
+| Activité | Clavier | Doigt | État |
+|---|---|---|---|
+| Parachute « Le grand pas » | parvis Saint-Jean, posé debout à 8,8 m | place Saint-Paul, posé debout à 8,1 m | **branché** ; vol de MOUVEMENT, voile et marques à nous ; caméra reculée depuis (vue au film, contrôle parti sur la ferme : `activites-074956` -> `shots/activites/l`) |
+| Bourse « La Corbeille » | acheté, vendu, cours poussé par les vitres cassées | même chose | **branchée** |
+| Fléchettes, bras de fer | en route : `activites-071222` -> `shots/activites/i` | en route | dans `EN_ESSAI` : à brancher (une ligne dans `systeme.js`) dès que les images de la page sont bonnes ; Durance, au Pied Marin, main gauche, après h06 |
+| Garage : peinture, jantes, moteur | | | fait par VÉHICULES (`src/vehicules/atelier.js`), rien à faire ici |
+
 ## La suite, dans l'ordre
-1. Bars : fléchettes et bras de fer (points `flechettes`, `bras_de_fer` des trois bars ; appel de Durance déjà écrit).
-2. Garage : peinture et améliorations ; tatoueur ; banque ; bourse satirique « La Corbeille » (appels de Loïc déjà écrits).
+1. Bars : lire `shots/activites/i` et `l`, brancher.
+2. Tatoueur (Basile a son texte ; deux boutiques existent : `tatoueur_soie`, `tatoueur_encre`) : il faut une peau tatouée à MOUVEMENT, sinon rien ne se voit. Banque Aubépin : dépôt ou prêt au guichet, à accorder avec le braquage de HISTOIRE.
 3. Murs peints et panoramas de plus dans le Carnet (positions relevées dans OpenStreetMap : Bibliothèque de la Cité -99, -899 ; Tony Tollet -354, -1177 ; Route de la Soie -867, -1586 ; Cour des Loges -281, -794 ; histoires à vérifier).
 4. Courses de Choulans et du tunnel de la Croix-Rousse quand toute la ville s'ouvrira.
 

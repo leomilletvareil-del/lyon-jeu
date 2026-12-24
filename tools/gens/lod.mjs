@@ -3,14 +3,14 @@
 import { MeshoptSimplifier as Q } from 'meshoptimizer'; import fs from 'node:fs';
 await Q.ready; const D = '/home/claude/raw/eq_gens/etape/';
 const CIBLE = { // triangles visés : [moyen, loin] ; clé « page/option »
-  '0/0': [1350, 330], '1/0': [760, 170], '2/0': [900, 260], '3/0': [120, 40], '4': [760, 190], '5': [760, 190], '6': [760, 190], '3/2': [330, 90], '3/3': [130, 50], '3/4': [330, 90], '3/5': [230, 70], '3/6': [36, 0], '3/7': [170, 70] };
+  '0/0': [1350, 480], '1/0': [760, 440], '2/0': [900, 260], '3/0': [120, 40], '4': [760, 270], '5': [760, 270], '6': [760, 270], '3/2': [330, 90], '3/3': [130, 110], '3/4': [330, 90], '3/5': [230, 70], '3/6': [36, 0], '3/7': [170, 70] };
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : fs.readFileSync(new URL('./choisis.txt', import.meta.url), 'utf8').trim().split('\n'); let bilan = [0, 0]; const grossiers = {};
 for (const id of ids) {
   const j = JSON.parse(fs.readFileSync(D + id + '.lodin.json')), b = fs.readFileSync(D + id + '.lodin.bin'), ab = b.buffer.slice(b.byteOffset, b.byteOffset + b.length);
   const P = new Float32Array(ab, 0, j.n * 3), A = new Float32Array(ab, j.n * 12, j.n * 5); let o = j.n * 32;
   const sorties = [[], []];
   for (const g of j.groupes) {
-    const I = new Uint32Array(ab, o, g.m * 3); o += g.m * 12; const c = j.raide && g.page === 2 ? [560, 130] : CIBLE[g.page + '/' + g.opt] ?? CIBLE[g.page]; let prec = I;
+    const I = new Uint32Array(ab, o, g.m * 3); o += g.m * 12; const c = j.raide && g.page === 2 ? [560, 210] : CIBLE[g.page + '/' + g.opt] ?? CIBLE[g.page]; let prec = I;
     for (const k of [0, 1]) {
       const cible = Math.min(g.m, c[k]) * 3; if (!cible) continue;
       if (g.page === 2 && !j.raide) { // cheveux : des centaines de mèches détachées ; jamais de regroupement grossier (il reliait des mèches éloignées et montrait des morceaux de peau), on raccourcit les mèches puis on garde les plus grandes

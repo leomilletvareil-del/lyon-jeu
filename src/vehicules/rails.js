@@ -90,7 +90,7 @@ export class Rails {
     for (const v of j.circulation?.cars || []) if (Math.abs(v.x - m.x) < 60 && Math.abs(v.z - m.z) < 60 && (v.v || 0) < 2.5 && vu(v.x, v.z, .8)) return true; return false;
   }
   /** silhouettes dans les rames où il n'y a pas de vrais personnages : conducteur devant, voyageurs selon l'heure */
-  occupe(occ) { const n = this.service(); this.sousTerre?.occupe(occ); for (const r of this.rames.values()) { if (this.passagers.l.has(r.cle + ':c') || this.dans?.r === r) continue; r.mods.forEach((m, i) => { const b = (i ? 0 : 1) | (n && (n < 3 || i % 2) ? 2 : 0); if (b) occ.set(m.id, b); }); } }
+  occupe(occ) { const n = this.service(); this.sousTerre?.occupe(occ); for (const r of this.rames.values()) { const vrai = this.passagers.l.has(r.cle + ':c'); r.mods.forEach((m, i) => { const b = (i || vrai ? 0 : 1) | (n && (n < 3 || i % 2) ? 2 : 0); if (b) occ.set(m.id, b); }); } }
   // ---------- monter, voyager, descendre
   invite(J) {
     if (this.dans) { const r = this.dans.r, a = r.arret; return { d: 0, priorite: 3, texte: a ? `Descendre à ${a.nom}` : r.v > .3 ? `Prochain arrêt : ${this.suivant(r)?.nom || 'terminus'}` : 'Descendre', action: () => (a || r.v < .3 ? this.descend() : null) }; }
@@ -150,7 +150,7 @@ export class Rails {
   // ---------- à chaque pas
   maj(dt) {
     if (!this.trajets.length) return; const j = this.jeu; if ((this.t -= dt) <= 0) { this.t = .5; if (!j.J.salle) { this.veille(); this.poseVoies(); } }
-    if (!j.J.salle) { for (const [c, r] of this.rames) { this.avance(r, dt); if (r.fini) { if (this.dans?.r === r) this.descend(); this.retire(c); } } if (this.dans) this.suit(); else this.heurts(); this.passagers.maj(dt, this.rames); } if (this.sousTerre || /^metro_/.test(j.J.salle || '')) (this.sousTerre ||= new Metro(j)).maj(dt);
+    if (!j.J.salle) { for (const [c, r] of this.rames) { this.avance(r, dt); if (r.fini) { if (this.dans?.r === r) this.descend(); this.retire(c); } } if (this.dans) this.suit(); else this.heurts(); this.passagers.maj(dt, this.rames, this.dans?.r); } if (this.sousTerre || /^metro_/.test(j.J.salle || '')) (this.sousTerre ||= new Metro(j)).maj(dt);
   }
   /** une rame ne se traverse pas : voiture repoussée, piéton écarté ou renversé */
   heurts() {

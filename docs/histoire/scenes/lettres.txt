@@ -1,0 +1,25 @@
+@ lettres « Lettres mortes » — La sacoche de Léon, trente-trois lettres. Ce que disent Zef et Fine en les portant. Les lettres elles-mêmes se lisent (src/histoire/lettres_textes.js).
+
+== premiere_zef | La première. L'enveloppe est décollée par l'âge.
+1 zef : On n'ouvre pas. …Elle est ouverte. C'est pas nous, c'est la colle.
+
+== premiere_fine | La première. L'enveloppe est décollée par l'âge.
+2 fine : On n'ouvre pas le courrier des autres. On le finit.
+
+== onze_zef | Onze lettres portées.
+3 zef : Onze. Il les avait classées par étage. Pas par rue. Par étage.
+
+== onze_fine | Onze lettres portées.
+4 fine : Onze. La sacoche fait moins de bruit.
+
+== vingt_deux_zef | Vingt-deux lettres portées.
+5 zef : Y a des gens qui nous disent « déjà ? ». Déjà !
+
+== vingt_deux_fine | Vingt-deux lettres portées.
+6 fine : On m'a offert un café. Je l'ai bu. C'était pour lui.
+
+== trente_deux_zef | Trente-deux lettres portées. Il en reste une.
+7 zef : Fine ? Y en a une dernière. Elle a pas de timbre.
+
+== trente_deux_fine | Trente-deux lettres portées. Il en reste une.
+8 fine : Joseph. Venez rue d'Austerlitz. La dernière n'a pas de timbre.

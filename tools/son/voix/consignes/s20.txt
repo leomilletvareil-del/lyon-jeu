@@ -1,0 +1,38 @@
+02 calling, puzzled
+03 hoarse, tense, gruff
+04 curious
+05 hoarse, solemn, excited
+06 impressed
+07 hoarse, proud, embarrassed
+08 ironic, gentle
+09 hoarse, solemn, gruff
+[noue] hoarse, shouting orders, passionate
+11 hoarse, approving, moved
+14 complaining, cold
+15 worried
+16 weary, out of breath
+17 hesitant, embarrassed
+18 hoarse, casual, distracted
+19 embarrassed, gentle
+20 hoarse, very quiet, grave
+21 soft
+22 hoarse, barely audible
+23 hoarse, broken, very quiet
+24 hoarse, quiet, holding back tears
+25 gentle, worried
+26 hoarse, quiet, sad
+27 hoarse, worried, quiet
+28 firm, gentle
+29 hoarse, tender, holding back tears
+30 hoarse, anxious, quiet
+31 soft, moved
+32 hoarse, begging, quiet
+33 soft, describing, moved
+34 hoarse, fragile
+35 moved, soft
+36 hoarse, voice breaking, proud
+37 soft, smiling
+38 hoarse, anxious
+39 soft, firm, kind
+41 hoarse, bitter, sad
+42 dignified clerk, moved

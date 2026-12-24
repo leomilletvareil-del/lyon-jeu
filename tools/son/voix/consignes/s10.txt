@@ -1,0 +1,43 @@
+02 haughty politician, solemn
+03 puzzled
+04 vain politician, flattered
+05 curious
+06 politician, offended, without irony
+07 practical
+08 politician, solemn
+09 suspicious
+10 politician, very solemn
+[route_banc] politician, solemn, sure of himself
+11 casual
+13 sceptical
+15 sceptical
+17 suspicious
+[discours_banc] politician making a speech, projecting, grandiose
+23 politician making a speech, coming back to the microphone, dreamy
+24 politician making a speech, triumphant pause
+[route_vue] politician, dreamy, sure of himself
+25 ironic
+27 kind, ironic
+29 dry, ironic
+[discours_vue] politician making a speech, projecting, grandiose, lyrical
+35 politician making a speech, solemn pause
+[route_rien] politician, mysterious
+36 weary
+38 baffled
+[discours_rien] politician making a speech, projecting, mystical, grandiose
+45 politician making a speech, moved by himself
+[tousse] coughing loudly on purpose, embarrassed
+48 pretending to be alarmed
+49 shouting bravo, falsely enthusiastic
+[reprend] politician, moved, unstoppable
+[foule] bored bystander, puzzled
+57 sad bystander, soft
+58 politician, disappointed, dignified
+59 politician, begging for applause, dignified
+60 politician, triumphant
+61 cold, reproachful
+62 politician, without irony, satisfied
+63 dry, ironic
+64 politician, panicked, vexed
+65 politician, delighted
+66 dignified clerk, sad irony

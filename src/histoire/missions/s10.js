@@ -4,7 +4,7 @@ import { objet, toile, chauffe } from '../accessoires.js';
 const ETAPES = [['banc', 'sathonay', 'Place Sathonay : un banc', 'discours_banc'], ['vue', 'gourju', 'Place Antonin-Gourju : une vue', 'discours_vue'], ['rien', 'celestins', 'Place des Célestins : un emplacement', 'discours_rien']];
 
 export default {
-  id: 's10', ossature: 'conduite contre la montre, couper la parole', titre: 'Ruban', icone: 'R', de: 'clappier', genre: 'annexe', une: true, apres: ['h12'], personnage: 'zef', depart: 'terreaux', desc: 'Un adjoint, trois inaugurations, neuf minutes, une seule paire de ciseaux. L’ancien chauffeur a démissionné pendant le discours sur l’écoute.',
+  id: 's10', ossature: 'conduite contre la montre, couper la parole', titre: 'Ruban', icone: 'O', de: 'clappier', genre: 'annexe', une: true, apres: ['h12'], personnage: 'zef', depart: 'terreaux', desc: 'Un adjoint, trois inaugurations, neuf minutes, une seule paire de ciseaux. L’ancien chauffeur a démissionné pendant le discours sur l’écoute.',
   *recit(m) {
     const h = aide(m, 's10'), J = m.P.J, j = m.jeu, essai = !!(m.P.muet || j.faux); if (h.d('terreaux') > 60) yield* h.ellipse('Place des Terreaux, dix heures cinquante', { lieu: 'terreaux', heure: 10.8 }); chauffe(h, 'potelet', 'banc', 'souche'); const cl = h.acteur('clappier', h.pres('terreaux', 1.7, 0.2)); h.range();
     yield* h.scene('rendezvous', { plans: { 0: { cadre: 'large', sur: cl, avec: h.moi(), dist: 4.5 }, 1: { cadre: 'face', sur: h.moi(), avec: cl }, 2: { cadre: 'face', sur: cl, avec: h.moi(), dist: 1.3 }, 5: { cadre: 'duo', sur: h.moi(), avec: cl }, 6: { cadre: 'face', sur: cl, avec: h.moi() }, 8: { cadre: 'face', sur: cl, avec: h.moi(), dist: 1.05 } } });
