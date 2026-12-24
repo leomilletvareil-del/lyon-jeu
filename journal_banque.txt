@@ -1,0 +1,65 @@
+outils à jour : outils du son 24/12 01:48
+Thu Dec 24 00:53:02 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=paquets
++ '[' paquets = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ paquets == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q numpy soundfile librosa scipy pyloudnorm praat-parselmouth
++ exit 0
+lot {"n": "banque", "etape": "paquets", "faire": "bruits.banque:lot", "envoi": "bruits-214222"}
+France : amb_rue Paris Pedestrians Alcappuccino CC0 25.3 s
+France : amb_marche people talking at street market andrebola CC0 12.3 s
+France : amb_bistrot people talking at bar andrebola CC0 14.8 s
+France : amb_terrasse people talking at bar andrebola CC0 14.8 s
+France : amb_place street01.wav ptrckd CC0 20.2 s
+France : amb_metro_dedans MetroJussieu_AmbianceVagon.mp3 mromero CC0 8.8 s
+France : amb_gare TRAIN PASSING SLOWLY _CAZAPROD_ CC0 12.7 s
+France : amb_stade SPORTS7.aiff thorvandahl CC-BY 3.0 9.2 s
+France : amb_stade SPORTS4.aiff thorvandahl CC-BY 3.0 5.0 s
+France : amb_parc oiseaux Parc Heller.wav OhmOhm CC0 25.9 s
+France : sirene_deux_tons French police siren STE-025.wav clapclapcinoeil CC-BY 3.0 17.0 s
+France : cloche_grave 060922 - veauche bell.wav sazman CC-BY 3.0 16.0 s
+France : cloche_grave mourezebellsHPF1.wav AGC66 CC0 15.3 s
+France : glas funeral bell-cloche funèbre.wav aoristos CC0 28.9 s
+France : cloches_volee CHURCH BELLS AT NOON _CAZAPROD_ CC0 25.2 s
+France : cloches_volee Church bells.aif Peaveycroquette CC-BY 3.0 20.8 s
+France : bus Autobus, rue Serpenoise, Metz.mp3 schmutz CC0 17.0 s
+France : metro_portes metro01.aif oxymore CC0 3.8 s
+France : metro_portes subwayclosingdoors.wav schafferdavid CC-BY 3.0 5.0 s
+France : metro_arrive train-arrival.aif Tritus CC-BY 3.0 29.6 s
+France : metro_arrive subwaystoping.wav schafferdavid CC-BY 3.0 20.2 s
+France : metro_part subwaystartsequence.wav schafferdavid CC-BY 3.0 14.6 s
+France : voiture_passe parsian car pass 04.wav volivieri CC-BY 3.0 11.1 s
+France : voiture_passe parsian car pass 01.wav volivieri CC-BY 3.0 13.3 s
+France : rires_salle RIRES.aiff thorvandahl CC-BY 3.0 17.5 s
+France : rire_femme cackle laugh.wav ERH CC-BY 3.0 3.6 s
+France : rire_homme laugh loud.wav ERH CC-BY 3.0 2.5 s
+France : cygne swan birds-48k.wav deranged CC0 22.2 s
+France : feu Fire.MP3 tamogapo CC0 20.9 s
+rue          10 sons   1.22 Mo
+trafic        6 sons   0.89 Mo
+eau           9 sons   1.28 Mo
+nature        5 sons   0.71 Mo
+ciel         18 sons   2.00 Mo
+dessous      19 sons   2.27 Mo
+salles        3 sons   0.41 Mo
+cloches      19 sons   1.31 Mo
+base        205 sons   2.19 Mo
+vehicules    55 sons   6.46 Mo
+objets       38 sons   2.09 Mo
+betes        22 sons   1.68 Mo
+gens         27 sons   1.03 Mo
+armes        23 sons   1.37 Mo
+total 24.9 Mo ; manquent : amb_grillons pas_course parapluie tram_cloche daim culasse talkie boules
+fini en 34 s
+Thu Dec 24 00:53:54 UTC 2026
