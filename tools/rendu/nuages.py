@@ -1,6 +1,6 @@
 """Bruits des nuages du jeu, répétables : volume 128^3 (forme, détail) et filaments des cirrus 1024^2. Lus par src/rendu/nuages.js.
    tools/verrou.sh python3 tools/rendu/nuages.py      -> public/assets/ciel/nuages.pk (environ 30 s)"""
-import sys, os, io, numpy as np, numba as nb, cv2
+import sys, os, io, json, numpy as np, numba as nb, cv2
 from PIL import Image
 D = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.join(D, '..', '..'); sys.path.insert(0, os.path.join(D, '..', 'ville')); N = 128
 @nb.njit(fastmath=True, inline='always')
@@ -44,7 +44,7 @@ def cirrus(M):
     C = np.zeros((M, M, 2), np.float32)
     for j in nb.prange(M):
         for i in range(M):
-            x = i / M; y = j / M; wx = .10 * perlin(x * 3, y * 3, .3, 3, 5) + .045 * perlin(x * 8, y * 8, .6, 8, 6) + .018 * perlin(x * 21, y * 21, .1, 21, 9); wy = .12 * perlin(x * 3, y * 3, .8, 3, 7) + .05 * perlin(x * 7, y * 7, .2, 7, 8)
+            x = i / M; y = j / M; wx = .10 * perlin(x * 3, y * 3, .3, 3, 5) + .045 * perlin(x * 8, y * 8, .6, 8, 6) + .018 * perlin(x * 21, y * 21, .1, 21, 9); wy = .050 * perlin(x * 3, y * 3, .8, 3, 7) + .014 * perlin(x * 7, y * 7, .2, 7, 8)  # peu de travers : des cheveux, pas des volutes
             u = x + wx; v = y + wy; f = 0.; a = 1.; n = 0.; fu = 3; fv = 14
             for o in range(6): f += a * perlin(u * fu, v * fv, .37 + o, fu, 300 + o, fv); n += a; a *= .62; fu *= 2; fv *= 2
             g = 0.; a = 1.; m = 0.; fu = 4; fv = 40
@@ -56,6 +56,9 @@ def cirrus(M):
     return C
 if __name__ == '__main__':
     import paquet
+    if '--cirrus' in sys.argv:  # seulement les nappes d'altitude (15 s) : le reste du paquet est repris tel quel
+        s = os.path.join(RAC, 'public', 'assets', 'ciel', 'nuages.pk'); b = open(s, 'rb').read(); n = int.from_bytes(b[4:8], 'little'); T = json.loads(b[8:8 + n]); it = {k: (d, T[k][2]) for k, d in paquet.lit(s).items()}; C = cirrus(1024); u = lambda a: np.clip(np.round(a * 255), 0, 255).astype(np.uint8); w = lambda im, q: (lambda b: (Image.fromarray(im).save(b, 'WEBP', quality=q, method=5), b.getvalue())[1])(io.BytesIO())
+        it['cirrus'] = (w(u(C[..., 0]), 90), 'webp'); it['moutons'] = (w(u(C[..., 1]), 80), 'webp'); os.makedirs('/home/claude/raw/eq_lumiere/tmp/ap', exist_ok=True); cv2.imwrite('/home/claude/raw/eq_lumiere/tmp/ap/cirrus.jpg', u(C[..., 0])); paquet.ecrit(s + '.neuf', it); os.replace(s + '.neuf', s); print({k: len(v[0]) if hasattr(v[0], '__len__') else 0 for k, v in it.items()}); sys.exit(0)
     A, B = volumes(); print('volumes', A.min(), A.mean(), A.max(), B.min(), B.mean(), B.max()); a0, a1 = A.min(), A.max(); b0, b1 = B.min(), B.max(); C = cirrus(1024); print('cirrus', C.mean((0, 1)))
     pl = lambda V: V.reshape(8, 16, N, N).transpose(0, 2, 1, 3).reshape(8 * N, 16 * N)  # 128 tranches rangées en 16 x 8
     u = lambda a: np.clip(np.round(a * 255), 0, 255).astype(np.uint8); w = lambda im, q: (lambda b: (Image.fromarray(im).save(b, 'WEBP', quality=q, method=5), b.getvalue())[1])(io.BytesIO())

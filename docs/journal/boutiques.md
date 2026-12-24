@@ -72,3 +72,11 @@ Vrais intérieurs cuits (planque, Chez Mado, supérette, atelier de Fine, quinca
 - **Figements** : réserve de formes à intervalles recollés (`Place`, `Lot`) : plus jamais rangée ni renvoyée en entier ; deux mégaoctets de formes par image au plus ; pages de photos découpées avant l'envoi, deux devantures par appel.
 - **Ombres** : au-delà de la première cascade, seulement ce qui dépasse de la façade ; rien dans la plus grande.
 - Le dossier `raw/eq_boutiques/glb` (266 Mo de modèles, retéléchargeables) a été vidé pour libérer le disque : une scène Blender relancée ici les reprend un à un.
+- **Lueur au sol, deux causes** : elle était cachée sous le trottoir, et la part de lumière la nuit (`code`) manquait à la nouvelle version : `X.mat(T.LUEUR, …, { code: 255 })`, force `LUEURF` .14 dans `nuanceurs.js`. Elle est aussi posée près du joueur, plus faible, en plus des vraies lampes.
+- **Vitrines éteintes sans rideau** : un relevé sans rideau (`dv.rideau` nul) gardait la règle « rideau baissé, donc éteinte » : `a.baisse` dit maintenant si le tablier est vraiment dessiné.
+- **Correctif de FAÇADES-3D** posé sur les murs de près (`tools/kit-facades/pour_boutiques.diff`) : pierre et enduit plus unis à quelques pas, joints jamais noirs, grain fin à moins de 4 m.
+- **Approche d'un vrai intérieur** : une texture par image du jeu (`souffle`, `reel.js`), tout d'un coup seulement derrière le fondu (`e.presse`).
+- **Affiches qui disparaissaient** des murs mitoyens (`cachee`, `formes.js`) : seules les faces au ras du mur ou derrière lui sont retirées.
+- **Meubles nouveaux** : bureau de ministre, bibliothèque de registres, cheminée à trumeau, tapis d'Orient, tentures (notaire, hôtel Aubépin, appartement, banque, commissariat), postes de travail, classeurs.
+- Vus pour la première fois, et bons : le marché du quai Saint-Antoine (`/home/claude/raw/eq_boutiques/recu/fin8/lot-3/marche.jpg`), un kiosque (`kiosque.jpg`).
+**Si l'on s'arrête ici** : (1) `node /tmp/bq_perim.mjs` ou `tools/verrou.sh node tools/interieurs/lumieres.mjs --manque` dit et refait les lumières périmées ; (2) images de contrôle en attente sur la ferme : `tools/ferme/reprend.sh boutiques-ok-023153 <dossier> boutiques-vraies-023324 <dossier>`.
