@@ -93,7 +93,7 @@ export const VOUTE = /* glsl */`
 uniform highp sampler2D lyVouteT;  // hauteur du dessus, ciel vu depuis le sol, hauteur du sol, hauteur des toits alentour
 uniform vec4 lyVouteP, lyVouteL, lyVouteQ; // près, loin : x ouest, z sud, 1 / côté, actif ; part de la texture occupée par chacun
 uniform vec3 lyRebond, lyRebondDir; // lumière renvoyée par les façades, et surplus côté ensoleillé
-float lySolY = 0.; // hauteur du sol sous le point, d'après la voûte
+float lySolY = 0., lyArbre = 0.; // hauteur du sol sous le point, d'après la voûte ; 1 sous un couvert haut (feuillage : la pluie finit par passer), 0 à découvert ou sous un auvent
 vec2 lyVouteUv( vec2 q ) { return clamp( vec2( q.x - lyVouteP.x, lyVouteP.y - q.y ) * lyVouteP.z, .004, .996 ) * lyVouteQ.xy; } // dans les 300 m proches
 vec4 lyVLit( vec2 q, out float k ) { vec2 a = vec2( q.x - lyVouteP.x, lyVouteP.y - q.y ) * lyVouteP.z, b = min( a, 1. - a ); float n = lyVouteP.w * smoothstep( 0., .06, min( b.x, b.y ) ); vec4 v = vec4( 0. ); k = 1.; if ( n > 0. ) v = texture( lyVouteT, lyVouteUv( q ) ); if ( n < 1. ) { vec2 c = vec2( q.x - lyVouteL.x, lyVouteL.y - q.y ) * lyVouteL.z, d = min( c, 1. - c ); float m = lyVouteL.w * smoothstep( 0., .05, min( d.x, d.y ) ); if ( m > 0. ) v = mix( texture( lyVouteT, vec2( c.x * lyVouteQ.z, lyVouteQ.y + c.y * lyVouteQ.w ) ), v, n ); k = max( n, m ); } return v; }
 /** clarté que les lampes lointaines posent sur les rues et le bas des murs (éclairement), là où la grille des lampes proches s'arrête. Peinte par lueurs.js. */
@@ -105,7 +105,7 @@ vec3 lyLueurs( vec3 p, float ny, vec4 grille ) {
 /** x = part de ciel vue par la surface, y = 1 à découvert (la pluie tombe), z = part du reflet (direction r) bouchée par les immeubles */
 vec3 lyVoute( vec3 p, vec3 n, vec3 r, float rug ) {
   float k; vec4 v = lyVLit( p.xz + n.xz * 1.1, k ); if ( k <= 0. || v.x < -900. ) return vec3( 1., 1., 0. );
-  lySolY = v.z; float s0 = clamp( 1. - v.y, 0., .98 ), h0 = v.w - v.z, s = 0.;
+  lySolY = v.z; lyArbre = smoothstep( 4.2, 5.4, v.x - p.y ) * smoothstep( 27., 22., v.x - p.y ); float s0 = clamp( 1. - v.y, 0., .98 ), h0 = v.w - v.z, s = 0.;
   if ( h0 > .3 && s0 > .01 ) { float d = h0 * sqrt( 1. - s0 * s0 ) / s0, h = max( v.w - p.y, 0. ); s = h / sqrt( h * h + d * d ); }
   float mur = s, hor = max( length( r.xz ), .05 );
   #ifdef LY_ECRAN

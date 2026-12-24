@@ -28,5 +28,6 @@ export const RADIO = {
   police: ['Les bleus ! On finit quand même.', 'Gyrophares derrière. Ça met de l’ambiance.'],
   premier: ['Te voilà en tête. Regarde pas derrière, c’est moche.', 'Premier. Respire.'],
   dernier: ['T’es dernier. Quelqu’un devait l’être.', 'Derrière toi, y a plus que le balayage.'],
+  moteur: ['Ton moteur tousse. Il a connu pire. Non, il a pas connu pire.', 'Ça fume, mais ça roule. Comme Tonton.'],
   triche: ['Un pneu crevé, ça arrive. Trois, ça se remarque.'],
 };
