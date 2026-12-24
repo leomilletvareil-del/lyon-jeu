@@ -1,0 +1,21 @@
+[seul] talking to himself, dreamy
+[fourviere] talking to himself, soft, ironic
+[pluie] grumbling to himself, wet
+[nuit] tired, talking to himself, soft
+[matin] sleepy, grumbling
+[coin_pentes] talking to himself, tender, at home
+[coin_vieux] low voice, thoughtful
+[coin_presquile] talking to himself, amused
+[choc] startled, shouting, embarrassed
+[blesse] in pain, gasping
+[vole] calling out, apologetic, hurried
+[explosion] stunned, breathless
+[vitesse] excited, shouting over the engine
+[attente] bored, talking to himself
+[vu] panicked, shouting
+[recharge] panicked, shouting, fumbling
+[flanc] shouting, breathless, cheeky
+[perdu] whispering, worried
+[repli] shouting, panicked
+[esquive] shouting, panicked
+[grenade] shouting a warning

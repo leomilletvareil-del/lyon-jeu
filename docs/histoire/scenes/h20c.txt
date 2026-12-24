@@ -1,0 +1,53 @@
+@ h20c « La place de quelqu'un » — Vendredi 27 novembre, midi. Pour monter sur l'estrade, il faut un Danois de moins. Pour ne pas être vue, il faut un aspirateur.
+
+== pancarte | Place Bellecour. Un homme immense, pull blanc, valise minuscule. Zef tient un carton où il a écrit « HOLM ».
+1 passant~Monsieur Holm (très lentement) : Vous êtes mon silence de midi ?
+2 zef : Je suis le chauffeur.
+3 passant~Monsieur Holm : C'est la même chose. Le chauffeur conduit. Le silence aussi.
+
+== lecon [route] | Dans Gisèle. Il pose les phrases comme on pose des galets.
+4 passant~Monsieur Holm : Votre voiture respire mal.
+5 zef : C'est le joint.
+6 passant~Monsieur Holm : Un joint, c'est ce qui sépare. Séparer, c'est déjà aimer.
+7 zef : …Vous dites ça devant des gens ?
+8 passant~Monsieur Holm : Je le dis, et j'attends. S'ils ne comprennent pas, ils applaudissent.
+9 zef : Et s'ils comprennent ?
+10 passant~Monsieur Holm : Ce n'est jamais arrivé.
+11 passant~Monsieur Holm : Retenez trois choses. Le vide est plein. Le non est un oui qui a peur.
+12 zef (bon élève) : Le vide est plein. Le non a peur. Et la troisième ?
+13 passant~Monsieur Holm : Toujours finir par : « Merci d'être là où vous êtes. »
+
+== roanne | Un taxi de la Colline attend au bord du quai, moteur au ralenti.
+14 zef : Le séminaire a été déplacé.
+15 passant~Monsieur Holm : Où cela ?
+16 zef : À Roanne.
+17 passant~Monsieur Holm (il ferme les yeux) : Roanne. Ça ne veut rien dire. C'est parfait.
+18 karim (par la radio du taxi, la voix qui tremble) : Une course pour Roanne. Quinze ans de métier. Personne ne me l'avait jamais demandé.
+19 passant~Monsieur Holm (par la vitre) : Monsieur. Vous conduisez comme un homme à qui il manque un passager.
+20 zef : …Bonne route.
+
+== camionnette | Une camionnette blanche au bord du quai : « Blanc cassé, façades et nettoyage ». Deux hommes en combinaison déjeunent, assis sur leurs casques.
+21 fine : Des façadiers qui font le ménage.
+22 zef (dans l'oreille) : Y a pas de sot métier.
+23 fine : Il y a de drôles de clients.
+
+== vol [variantes] | Les deux hommes, la bouche pleine. Ils lèvent la tête de temps en temps, par habitude.
+24 ravaleur~Un façadier : T'as mis des cornichons ?
+25 ravaleur~L'autre façadier : Ça sèche, là-haut ?
+26 ravaleur~Un façadier : Ça sèche. Ça sèche toujours.
+27 ravaleur~L'autre façadier : J'ai cru entendre l'aspirateur.
+
+== bon | Dans la camionnette : des combinaisons, un aspirateur, un bon de commande agrafé au sac.
+28 fine (elle lit) : « Client : Entre-Deux. Signé : A. Valfleury. »
+29 zef (dans l'oreille) : C'est lui qui fait leur ménage ?
+30 fine : Il fait les murs, il fait les sols. Il fait tout ce qui recouvre quelque chose.
+
+== echec_vue [variantes] | Un casque blanc se pose sur l'épaule de Fine.
+31 ravaleur~Un façadier : Touchez pas. C'est frais.
+== echec_leve [variantes] | Holm a compris quelque chose.
+32 passant~Monsieur Holm : Arrêtez-vous. Je ressens un doute, et ce n'est pas le mien.
+
+== bilan_a | Procès-verbal, B. Mermet. Approche du Danois.
+33 basile : Un Danois en route pour Roanne, heureux. Le secrétaire l'envie.
+== bilan_b | Procès-verbal, B. Mermet. Approche de l'aspirateur.
+34 basile : Un aspirateur, deux combinaisons, un bon de commande. On nettoie, on nettoie, et c'est toujours le même monsieur qui paie.

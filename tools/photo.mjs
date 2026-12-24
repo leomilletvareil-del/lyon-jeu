@@ -35,7 +35,7 @@ const srv = http.createServer(async (q, r) => {
 });
 await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
 const { chromium } = await import('playwright');
-const launch = { headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] };
+const launch = process.env.CARTE ? { headless: false, args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu'] } /* vraie carte graphique : Mac de GitHub, tools/rendu/mac.sh */ : { headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] };
 let br; try { br = await chromium.launch(launch); } catch { br = await chromium.launch({ ...launch, channel: 'chrome' }); } (await import('./priorite.mjs')).devant();
 const pg = await br.newPage({ viewport: { width: 640, height: 360 } }); pg.setDefaultTimeout(+opt('attente', 420) * 1000);
 let err = 0;

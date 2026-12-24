@@ -79,6 +79,17 @@ def secteur(I, J):
             x, z = b[0][0] - b[1][0] * m, b[0][1] - b[1][1] * m
             if shapely.contains_xy(B, x, z): return None
         return x, z
+    ROUL = [(LineString(v['P']), v) for v in V if v['t'] <= 6 and (v['p'].get('tunnel') or 'no') == 'no' and v['p'].get('motor_vehicle') != 'no']; Tf_ = STRtree([g for g, _ in ROUL]) if ROUL else None
+    def en_file(x, z, r=.25):
+        """au milieu d'une file où l'on roule ? une borne y est escamotable (baissée le jour) ou n'existe plus : on ne la dresse pas"""
+        if Tf_ is None or not shapely.contains_xy(R, x, z): return False
+        for i in Tf_.query(Point(x, z), 'dwithin', 9.):
+            g, v = ROUL[int(i)]; p = v['p']; s_ = g.project(Point(x, z)); a_, b_ = g.interpolate(max(s_ - .5, 0)), g.interpolate(min(s_ + .5, g.length)); d_ = np.array([b_.x - a_.x, b_.y - a_.y]); d_ /= np.hypot(*d_) or 1; q_ = g.interpolate(s_); e_ = (x - q_.x) * -d_[1] + (z - q_.y) * d_[0]
+            if s_ < .3 or s_ > g.length - .3: continue
+            seul = p.get('oneway') in ('yes', '1', 'true', '-1') or p.get('junction') == 'roundabout'; nf = max(1, int(v['n'] or 1)); la = 3.1
+            F_ = [(k_ - (nf - 1) / 2) * la for k_ in range(nf)] if seul else [0.] if nf < 2 else [sg_ * (k_ + .5) * la for k_ in range(max(1, nf // 2)) for sg_ in (1, -1)]
+            if min(abs(e_ - q) for q in F_) < r + 1.05: return True
+        return False
     # ---------- éclairage : candélabres levés, complétés par OpenStreetMap et par des consoles dans les rues qui n'ont rien ----------
     lam = []; aff, at = S.P.get('affp', (np.zeros((0, 3)), np.zeros(0, int))); eau = [g for c, m, t, g in P['classes'] if c == 'eau']; Te = STRtree([q for g in eau for q in polys(g)]) if eau else None; osm_l = [(g.x, g.y, p) for p, k, g, A in S.osm if k == 'P' and p.get('highway') == 'street_lamp' and dehors(p)]; To = cKDTree(np.array([[a, b] for a, b, _ in osm_l])) if osm_l else None
     def quartier(x, z): return 'vieux' if x < -230 and -1050 < z < 250 and x > -620 else 'centre' if -260 < x < 520 and -1250 < z < 420 else 'autre'
@@ -192,7 +203,7 @@ def secteur(I, J):
         if g < .33:                                                         # tube ou fonte : au bord d'une chaussée ; sur la chaussée ce sont les clous d'un passage, à plat
             if b is None or not -.05 < b[2] < 2.6: continue
             if b[2] < .15: x, z = b[0][0] - b[1][0] * .25, b[0][1] - b[1][1] * .25
-        elif not debout(*m, g, b is not None and b[2] < -.6): continue      # borne de pierre : partout où le plan la lève, sauf si la photo de 2023 montre un sol vide (en pleine chaussée : seulement si on l'y voit)
+        elif not debout(*m, g, b is not None and b[2] < -.6) or b is not None and b[2] < -.5 and en_file(*m, g / 2): continue      # borne de pierre : partout où le plan la lève, sauf si la photo de 2023 montre un sol vide (en pleine chaussée : seulement si on l'y voit)
         if carre: pose('borne_cube' if g > .5 else 'borne_carree' if g > .24 else 'potelet', x, z, an, ecart=.45)
         else: pose('potelet' if g < .24 else 'borne_ronde' if g > .33 else 'borne_fonte', x, z, 0, ecart=.45)
     hp, ha = S.P.get('habp', (np.zeros((0, 3)), np.zeros(0, int))); hp = hp[np.asarray(ha, int) == 3][:, :2] if len(ha) else np.zeros((0, 2))      # potelets levés par un seul point ; serrés à moins de 85 cm, c'est une clôture
@@ -204,7 +215,7 @@ def secteur(I, J):
     for p, k, g, A in S.osm:
         if k != 'P' and p.get('amenity') != 'toilets' or not dehors(p): continue
         c = g.centroid; x, z = c.x, c.y; a = p.get('amenity'); SO[0] = 'osm'
-        if p.get('barrier') == 'bollard': vu('potelet', x, z); (shapely.contains_xy(B, x, z) or pose('borne_pierre' if p.get('material') in ('stone', 'granite', 'concrete') else 'potelet', x, z, 0, ecart=.8))
+        if p.get('barrier') == 'bollard': vu('potelet', x, z); (shapely.contains_xy(B, x, z) or en_file(x, z) or pose('borne_pierre' if p.get('material') in ('stone', 'granite', 'concrete') else 'potelet', x, z, 0, ecart=.8))
         elif a == 'vending_machine' and p.get('vending') == 'parking_tickets': simple('horodateur', x, z, True, 3)
         elif a == 'post_box' and p.get('post_box:type') != 'wall' and p.get('indoor') != 'yes': simple('boite_lettres', x, z, True, 3)
         elif a == 'drinking_water' and p.get('indoor') != 'yes': simple('fontaine', x, z, ecart=6)
@@ -282,6 +293,6 @@ def secteur(I, J):
             if ok: q = g.interpolate(d_); a, b = g.interpolate(max(d_ - 1, 0)), g.interpolate(min(d_ + 1, g.length)); t = np.array([b.x - a.x, b.y - a.y]); plaque(nm, np.array([q.x, q.y]), t / (np.hypot(*t) or 1))
     noms = sorted({q[0] for q in INST}); T = np.zeros((len(INST), 4), np.uint16)
     for i, (nom, x, z, k, var, pt) in enumerate(INST): T[i] = [min(65535, round((x - x0) * 100)), min(65535, round((z - z0) * 100)), int(round((k % (2 * math.pi)) / (2 * math.pi) * 65536)) % 65536, noms.index(nom) | (var << 8) | (int(pt) << 15)]
-    T = T[np.argsort(T[:, 3], kind='stable')]; f = RAC + f'/public/ville/sol/m_{I}_{J}.pk'; paquet.ecrit(f + '.tmp', {'meta': (dict(types=noms, n=len(T), feux=FEUX, panneaux=PAN, plaques=PLA, compte={k: {a: [int(c) for c in b] for a, b in v.items()} for k, v in COMPTE.items()}), 'json.gz'), 'inst': (T, 'bin.gz')}); os.replace(f + '.tmp', f); print(I, J, dict(n), 'feux', len(FEUX), 'panneaux', len(PAN), 'plaques', len(PLA), round(time.time() - t0, 1), 's', os.path.getsize(f) // 1024, 'Ko', flush=True)
+    T = T[np.argsort(T[:, 3], kind='stable')]; f = os.environ.get('SOL_SORTIE', RAC + '/public/ville/sol') + f'/m_{I}_{J}.pk'; paquet.ecrit(f + '.tmp', {'meta': (dict(types=noms, n=len(T), feux=FEUX, panneaux=PAN, plaques=PLA, compte={k: {a: [int(c) for c in b] for a, b in v.items()} for k, v in COMPTE.items()}), 'json.gz'), 'inst': (T, 'bin.gz')}); os.replace(f + '.tmp', f); print(I, J, dict(n), 'feux', len(FEUX), 'panneaux', len(PAN), 'plaques', len(PLA), round(time.time() - t0, 1), 's', os.path.getsize(f) // 1024, 'Ko', flush=True)
 if __name__ == '__main__':
     for a in sys.argv[1:]: secteur(*map(int, a.split('_')))

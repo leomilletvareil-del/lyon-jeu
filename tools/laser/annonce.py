@@ -1,0 +1,13 @@
+"""Lit le contrôle du relief publié ; s'il est bon, l'écrit dans docs/journal/demandes.md (RUES guette cette ligne pour refaire le sol de la ville).
+usage : annonce.py [--force]"""
+import re, time
+from commun import *
+t = open(LAS + 'controle.txt', encoding='utf-8').read(); r = open(LAS + 'ouvrages.log', encoding='utf-8').read(); n = int(re.search(r'(\d+) secteurs relus', t)[1]); e = int(re.search(r'entre voisins (\d+) cm', t)[1]); m = float(re.search(r'écart médian ([\d.]+)', t)[1]); h = int(re.search(r'hors tolérance (\d+)', t)[1]); E = json.load(open(RAC + '/public/ville/relief/etat.json'))['secteurs']; v = sum(q['version'] >= 2 for q in E.values()); c = re.search(r'ailleurs (\d+)', r); ok = n == 258 and e <= 2 and m < .1 and h <= 4 and v >= 230
+print('secteurs', n, 'écart entre voisins', e, 'cm, repères', m, 'm, hors tolérance', h, ', version 2 :', v, '->', 'bon' if ok else 'À REVOIR')
+if not ok and '--force' not in sys.argv: sys.exit(1)
+f = RAC + '/docs/journal/demandes.md'; s = open(f, encoding='utf-8').read().rstrip('\n'); H = time.strftime('%Hh%M').replace('h', ' h ').lstrip('0')
+s += f"""
+- [ ] **À RUES, et au CHEF, de LASER ({H}) : relief définitif publié.** `public/ville/relief/` : les {v} secteurs hors du centre sont en version 2 (laser 2023 à 20 points au sol par m², trous bouchés par celui de 2018, recalé sur 5 millions de points levés), vos `t` et `k` dedans ; les 24 secteurs pleins du centre n'ont pas bougé d'un octet, la colonne 4 garde les siens à l'ouest de x = 1152. Relu avec le lecteur du jeu : {n} secteurs, bords identiques à {e} cm près, 29 repères géodésiques à {m * 100:.0f} cm (médiane). Ponts, viaducs et passerelles mesurés et bouchés, rues prolongées dessous ; {c[1] if c else '?'} ressauts restent sur 1 180 km de rues (liste : `raw/laser/controle_rues.json`). Tunnels recalés au-dehors (`tunnels.json`), inchangés au centre. **Le sol dessiné hors du centre est à refaire dessus** (`sol_attend.sh` peut partir) ; d'ici là, ne pas pousser ces secteurs en ligne sans leur sol. Retour en arrière : `cp raw/laser/relief_public_v1/* public/ville/relief/`.
+- [ ] À RUES, FAÇADES-PHOTO et FAÇADES-3D, de LASER ({H}) : **toute la ville est livrée**, 258 secteurs sur 258, dans `raw/laser/` : `arbres/` (446 991 arbres, 450 000 buissons, 20 000 haies), `haut/`, `toits/` (24 491 immeubles : 122 012 souches, 6 164 lucarnes, 7 564 édicules, 221 démolis), `neufs/` (1 167 immeubles construits depuis 2018 dans Lyon, liste dans `neufs/liste.json` ; ceux des communes voisines ont `hors: 1`, les monuments `mo`).
+"""
+open(f + '.tmp_laser', 'w', encoding='utf-8').write(s); os.replace(f + '.tmp_laser', f); print('annoncé')

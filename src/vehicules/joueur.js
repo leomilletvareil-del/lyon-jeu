@@ -9,10 +9,14 @@ import { ecritIdentite, personnalise, doublure, emprise } from './flotte.js';
 import { Casse } from './casse.js';
 import { Traine } from './traine.js';
 const lisse = (a, b, v, dt) => a + (b - a) * (1 - Math.exp(-v * dt)), borne = THREE.MathUtils.clamp;
+/** tampons et listes de dessin d'un véhicule détaillé : coûteux à créer, donc gardés d'un véhicule à l'autre */
+const atelier = [], pieces = (ctx, flotte, mats) => { const res = new Reserve(64000, 240000), resV = new Reserve(4000, 12000); return { res, resV, lot: new Lot(ctx.scene, res, mats.joueur, flotte.reg, 16, { nom: 'vehicule_joueur' }), lotV: new Lot(ctx.scene, resV, mats.vitreJoueur, flotte.reg, 4, { ordre: 4, nom: 'vehicule_joueur' }), ombre: new Lot(ctx.scene, flotte.P[0].reserve, mats.loin, flotte.reg, 4, { ombre: true, nom: 'vehicule_joueur_ombre' }) }; };
 export class Joueur {
+  static prepare(ctx, flotte, mats) { if (!atelier.length) atelier.push(pieces(ctx, flotte, mats)); flotte.reserveJoueur = atelier; }
+  static oublie() { for (const q of atelier.splice(0)) { for (const l of [q.lot, q.lotV, q.ombre]) l.dispose(); q.res.dispose(); q.resV.dispose(); } }
   constructor(ctx, flotte, mats, effets) {
     this.ctx = ctx; this.flotte = flotte; this.reg = flotte.reg; this.charge_ = flotte.charge; this.effets = effets; const g = (this.groupe = new THREE.Group()); g.name = 'vehicule_joueur'; g.rotation.order = 'YXZ'; ctx.scene.add(g); this.caisse = new THREE.Group(); this.caisse.rotation.order = 'YXZ'; g.add(this.caisse);
-    this.res = new Reserve(52000, 210000); this.resV = new Reserve(3000, 9000); this.lot = new Lot(ctx.scene, this.res, mats.joueur, this.reg, 16, { nom: 'vehicule_joueur' }); this.lotV = new Lot(ctx.scene, this.resV, mats.vitreJoueur, this.reg, 4, { ordre: 4, nom: 'vehicule_joueur' }); this.ombre = new Lot(ctx.scene, flotte.P[0].reserve, mats.loin, this.reg, 4, { ombre: true, nom: 'vehicule_joueur_ombre' });
+Object.assign(this, atelier.pop() || pieces(ctx, flotte, mats));
     this.l = this.reg.prend(); this.places = {}; this.portes = {}; this.etat = { fumee: 0, degats: 0 }; this.t = 0; this.dist = 0; this.tan = 0; this.rou = 0; this.D = new Float32Array(16); this.M = new Float32Array(16); this.neuf = true;
   }
   charge(modele, couleur, o = {}) {
@@ -61,5 +65,5 @@ export class Joueur {
     const B = this.ctx.R?.lampes || this.ctx.lampes, suivi = !!this.ctx.R?.phares?.joueur; if (suivi) { if (this.phares) { this.phares.lampes.forEach((q) => { q.intensite = 0; }); this.phares.change(); } } else if (B?.ajoute) { if (!this.phares && lum > 0) this.phares = B.ajoute([0, 1].map(() => ({ x, y: y + .7, z, couleur: 0xfff0dc, portee: 46, intensite: 0, dir: [s, -.07, c], angle: .62, douceur: .8, halo: 0 }))); if (this.phares) { this.phares.lampes.forEach((q, i) => { const p = L?.av[i] || L?.av[0] || [0, .7, 2]; q.x = x + c * p[0] + s * (p[2] + .15); q.y = y + p[1] + p[2] * tan; q.z = z - s * p[0] + c * (p[2] + .15); const w = (i ? -1 : 1) * .05; q.dx = s * Math.cos(w) + c * Math.sin(w); q.dz = c * Math.cos(w) - s * Math.sin(w); q.dy = -.075 + tan; q.intensite = lum && ok(p, 0) ? 5.5 * (F[4] > 2.5 ? 2 : 1) : 0; }); this.phares.change(); } }
     else if (lum && L) this.effets.poseSol(x + s * L.zav, y + L.zav * tan, z + c * L.zav, cap, tan, rou, nuit * .8);
   }
-  dispose() { this.traine?.retire(); this.phares?.retire(); this.casse.delie(); this.lot.dispose(); this.lotV.dispose(); this.ombre.dispose(); this.res.dispose(); this.resV.dispose(); this.reg.rend(this.l); this.ctx.scene.remove(this.groupe); this.numero = -1; }
+  dispose() { this.traine?.retire(); this.phares?.retire(); this.casse.delie(); if (this.numero === -1) return; for (const l of [this.lot, this.lotV, this.ombre]) { l.debut(); l.fin(); } this.res.vide(); this.resV.vide(); this.G = null; atelier.push({ res: this.res, resV: this.resV, lot: this.lot, lotV: this.lotV, ombre: this.ombre }); this.reg.rend(this.l); this.ctx.scene.remove(this.groupe); this.numero = -1; }
 }

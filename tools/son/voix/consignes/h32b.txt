@@ -1,0 +1,20 @@
+01 gentle, teaching, tender
+02 curious, soft
+03 tender, smiling, poetic
+04 old lady, kind, talkative
+05 calm, relieved, moved
+06 amused, warm
+07 moved, searching for words, never finishing
+08 exhausted, wheezing, out of breath, proud
+09 focused, then delighted, soft
+10 shouting, very old deaf lady
+11 raising his voice, puzzled
+12 shouting stubbornly, very old deaf lady
+13 choked, very quiet
+15 dreamy, tender, far away
+16 worried, faltering
+17 firm, tender, refusing fear
+18 soft, childlike
+19 firm, tender promise
+20 soft, firm promise, moved
+21 dignified clerk, breathless, tender

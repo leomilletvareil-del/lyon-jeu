@@ -54,15 +54,27 @@ cd tools/vehicules && python3 deuxroues.py moto   # aperçu /tmp/eqv/moto.jpg en
 - Ne jamais lancer deux `compresse.mjs` en même temps (`fiches.js` est réécrit en entier) : passer par la ferme et `ferme.mjs --installe`.
 - `gh run download <numéro> -D <dossier>` rend les images dès que les machines ont fini, sans attendre l'étape de rangement.
 
-### État du parc (16 h 55, 17,5 Mo sur 25)
-- **Refaits par l'atelier, casse complète** : compacte, berline, break, suv, citadine, limousine, gt, bolide, populaire, cabriolet, pickup, suv_grand, utilitaire, fourgon_secours, intervention, camion, benne, bus, trolleybus (deux caisses), moto, moto_sport, moto_trail, scooter, scooter_gt, trottinette, velo, velo_libre, velo_course, zodiac, vedette, barque, aviron, peniche, peniche_fete, helico, montgolfiere.
-- **Ancienne génération** (ni portes, ni vitres séparées) : `ancienne`, `sportive`. À redessiner.
-- **Dessiné, à regarder en image avant d'installer** : `echelle` (modèle du catalogue : `pompiers_echelle`).
-- **Pas commencé** : camionnette de marché, tram, métro, funiculaire, train ; tuning ; passagers assis à toutes les places.
+## 23 décembre, 21 h 50 : conduite, rails, gens au volant, atelier
+**Fait ce soir**
+- `ancienne` et `sportive` redessinées par l'atelier : plus aucun modèle extérieur. Tous les modèles refabriqués (occultation sans éclats sombres), regardés en planche, installés : 48 fichiers, 20 Mo sur 25.
+- **Conduite** : `physique/voiture.js`, quatre roues ; branchée pour voitures, camions, bus. Chiffres dans `docs/equipes/vehicules.md`, essai `essai_conduite.mjs`. Fourgons rééquilibrés (ils patinaient en côte). Sons de moteur par genre demandés à JEU.
+- **Rails** : trams T1 à T6 sur leurs voies, vrais arrêts, vraies destinations sur les girouettes ; funiculaires F1 et F2 (portes de station, tunnel éclairé, jour au-dessus de Vieux Lyon) ; métro à quai dans les trois stations ; voies et fils dessinés. T7 est hors de la carte. `essai_rails.mjs`.
+- **Quelqu'un au volant** de tout ce qui roule, à toute distance, téléphone compris (`mannequins.js`) ; voyageurs dans les bus et les trams ; vrais personnages tout près (`passagers.js`).
+- Circulation selon l'heure (`debit`), salle des bus, trams et métros éclairée la nuit, gyrophares qui éclairent la rue en bleu, belles flammes des carcasses, porte coulissante du fourgon qui coulisse, véhicules cachés par les immeubles non dessinés.
+- **Atelier du garage** (`atelier.js`, s'ajoute tout seul à l'écran du garage) : peinture laquée, métallisée, nacrée, mate, deux tons, jantes et leur teinte, vitres fumées, aileron, suspensions, moteur, freins, pneus, renforts ; gardé dans la partie. `essai_atelier.mjs`.
+
+**Piège trouvé** : `V.flotte` est une façade, pas la vraie flotte. Tout ce que notre système veut y poser (`occupes`, `cache`, `rhabille`, `v`) doit y être déclaré dans `index.js`. `essai_atelier.mjs` branche le système entier sur la vraie flotte : à lancer après toute retouche.
+
+**Images en attente** : `tools/ferme/reprend.sh veh-soir-212442 shots/veh_soir` (film de conduite, poursuite de nuit, tram, funiculaire, métro, heure de pointe) et l'envoi `veh-soir3-…` (silhouettes, feu, atelier).
+
+### État du parc (48 fichiers, 20 Mo sur 25)
+- **Faits par l'atelier, casse complète** : compacte, berline, break, suv, citadine, ancienne, sportive, limousine, gt, bolide, populaire, cabriolet, pickup, suv_grand, utilitaire, fourgon_secours, intervention, camion, benne, echelle, bus, trolleybus (deux caisses), moto, moto_sport, moto_trail, scooter, scooter_gt, trottinette, velo, velo_libre, velo_course, zodiac, vedette, barque, aviron, peniche, peniche_fete, helico, montgolfiere.
+- **Rails** : tram_tete, tram_nacelle, tram_bogie, metro, metro_inter, funiculaire.
+- **Pas commencé** : camionnette de marché (recette), train régional ; pare-chocs et klaxons de l'atelier.
 ### Faiblesses connues
 - Petits détails (capteurs, catadioptres) mangés par la simplification du modèle détaillé : augmenter `cible_h` ou baisser l'erreur des petites pièces dans `compresse.mjs`.
 - Bus et trolleybus un peu cubiques ; diffuseur du bolide trop gros ; bande noire du SUV entre capot et aile un peu large.
 - Reflet de la rue sur les capots : approché (carte des hauteurs), taches claires possibles quand un mur ocre est tout près.
 - Une retouche de `essais.js` a fait écarter `systeme.js` du jeu entre 16 h 24 et 16 h 44 sans message visible : `essai_dessin.mjs` commence maintenant par assembler le module entier.
 ### Suite
-1. `ancienne` et `sportive` refaites ; photo de nuit d'une poursuite (gyrophares). 2. Rails (`rails.py`, module `rails` déjà prévu dans `fabrique.py`). 3. Tuning (données et pièces). 4. Passagers.
+1. Regarder les images en attente et corriger. 2. Train régional sur les vraies voies. 3. Camionnette de marché. 4. Portes des trams qui s'ouvrent à quai.

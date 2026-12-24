@@ -15,15 +15,20 @@ def dessine(f, lo, k=16):
         y = int((y1 - f['rd']['y']) * k); cv2.line(g, (0, y), (w, y), (255, 0, 0), 2)
         for l in f['rd']['lots']: cv2.putText(g, (l.get('nom') or l['t'][:3]).encode('ascii', 'replace').decode()[:14], (int(l['u0'] * k) + 2, min(h - 4, y + 20)), 0, .45, (0, 200, 255), 1)
     return g
-if __name__ == '__main__':
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 60; g = random.Random(int(sys.argv[2]) if len(sys.argv) > 2 else 1); out = sys.argv[3] if len(sys.argv) > 3 else EQ + 'pl/ech'; os.makedirs(os.path.dirname(out), exist_ok=True); seuls = {tuple(map(int, s.split(','))) for s in sys.argv[4].split(';')} if len(sys.argv) > 4 else None; L = []
+def tirage(n, graine, seuls=None):
+    """[(secteur, immeuble, rang de façade)] tirés au hasard parmi toutes les façades sur rue de la ville, et leur nombre total"""
+    L = []
     for p in sorted(os.listdir(R + '/public/ville/facades')):
         if not p.startswith('s_') or not p.endswith('.pk'): continue
         s = tuple(map(int, p[2:-3].split('_')))
         if seuls and s not in seuls: continue
         for k, v in lit(f'{R}/public/ville/facades/{p}').items():
             if k.startswith('t_'): L += [(s, b['id'], j) for b in v['im'] for j, f in enumerate(b['f']) if f['c'] == 0 and f['L'] > 5 and max(q[1] for q in f['p']) - min(q[1] for q in f['p']) > 7 and not b.get('mo')]
-    print(len(L), 'façades sur rue de plus de 5 m'); L = sorted(g.sample(L, n)); cases = []; S = Sol(); et = {}; cur = None
+    return sorted(random.Random(graine).sample(L, min(n, len(L)))), len(L)
+if __name__ == '__main__':
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 60; out = sys.argv[3] if len(sys.argv) > 3 else EQ + 'pl/ech'; os.makedirs(os.path.dirname(out), exist_ok=True)
+    L, N = tirage(n, int(sys.argv[2]) if len(sys.argv) > 2 else 1, {tuple(map(int, s.split(','))) for s in sys.argv[4].split(';')} if len(sys.argv) > 4 else None); cases = []; S = Sol(); et = {}; cur = None
+    print(N, 'façades sur rue de plus de 5 m', flush=True)
     for i, (s, id_, j) in enumerate(L):
         if s != cur: cur = s; D = lit(f'{R}/public/ville/facades/s_{s[0]}_{s[1]}.pk'); B = {b['id']: b for k, v in D.items() if k.startswith('t_') for b in v['im']}; q = f'{VILLE}s_{s[0]}_{s[1]}.pkl'; src = {b['id']: b for T in pickle.load(open(q, 'rb')).values() for b in T} if os.path.exists(q) else {}
         b = B[id_]; f = b['f'][j]; ims = []; F = src[id_]['facades'][j] if id_ in src else None

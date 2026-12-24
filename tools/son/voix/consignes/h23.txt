@@ -1,0 +1,63 @@
+01 out of breath, in pain, polite and calm
+02 cold, threatening, low
+03 gentle, tired, resigned
+04 out of breath, precise, urgent
+05 disbelief
+06 shocked, understanding
+07 sad, wise
+08 ashamed, soft
+09 gentle, kind irony, out of breath
+10 urgent, low voice
+11 slow, wise, out of breath
+12 cold, calm, muffled worker voice
+13 calm, careful, tender
+14 soft, realizing
+15 dignified, gentle
+16 straining, sarcastic, effort
+17 light, encouraging, out of breath
+18 shouting an order
+19 calm, tender memory, effort
+20 straining, breathless humour
+21 tender, moved
+22 tense, counting, breathless
+23 straining, tense humour
+24 kind teacher, straining with effort
+25 weak, wandering memories, breathless
+26 worried, warm
+27 weak, smiling, polite
+28 weak, lying gently, in pain
+29 throat tight, grave
+30 shouting in panic, effort
+31 calm, resigned, gentle
+32 cold, flat, very close
+33 soft, serene, fatherly
+34 refusing, choked, desperate
+35 tender, dignified farewell, smiling through pain
+36 choked, urging softly
+37 very tender, fatherly, effort
+38 peaceful, tender, weak
+39 gentle humour, effort
+40 pleading, voice breaking
+41 breathless, almost cheerful, very weak
+42 breathless, bewildered
+43 shouting desperately, crying
+44 fading voice, tender, last words
+45 broken, whispering, holding back tears
+46 blank, in shock
+47 blank, toneless
+48 blank, insisting weakly
+49 empty voice, exhausted
+50 hoarse with grief, tough and tender
+51 respectful, moved, simple
+52 moved, small smile, tearful
+53 choked, then generous, commanding
+54 very quiet, exhausted
+55 very quiet, dull
+56 reading slowly, voice trembling
+57 quiet, stunned
+58 quiet, moved
+59 quiet, determined, a sad smile
+60 weak, gentle, consoling
+61 crying out in panic
+62 exhausted, gentle, weak
+63 solemn, broken voice, slow

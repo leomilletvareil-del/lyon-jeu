@@ -1,0 +1,64 @@
+01 breathless, tense
+02 low, listening, grave
+03 low, understanding
+04 breathless, thinking
+05 low, grave
+06 breathless, professional
+07 breathless, dark humour, shivering
+08 breathless, claustrophobic, lying to himself
+10 very soft, calm, reassuring
+11 terrified, barely audible, choking
+12 very gentle, firm
+13 counting, trembling, breath by breath
+14 trembling, nervous laugh
+15 breathless, encouraging
+16 toneless, terrified of heights
+17 calm, tender, reassuring
+18 trembling, eyes closed, listening
+19 tender, smiling, encouraging
+20 breathless, trembling, tender teasing
+21 deep, calm, immovable
+22 very low, exhausted, threatening
+23 deep, calm, dry
+25 faltering, very low, asking for help for the first time
+26 voice breaking, pleading softly
+27 breathless, dry
+28 deep, calm, almost smiling
+29 sharp warning
+30 deep, peaceful, resigned
+31 soft, exhausted, nostalgic, sincere
+32 breathless, quiet, not cruel
+33 quiet, wounded pride, sincere
+34 very soft, broken, wondering
+35 cold, breathless
+36 soft, ashamed, childlike
+37 quiet, grave
+38 very slow, haunted, ashamed
+39 barely audible, horrified
+40 barely audible, devastating shame
+41 quiet, painful, no anger
+42 one word, broken
+43 lost, childlike, broken, absurd tenderness
+44 urgent, breathless
+45 urgent, thinking aloud, serious
+46 quiet, urgent
+47 tender, smiling sadly
+48 quiet, decided, moved
+49 quiet, decided, sad
+50 quiet, decided, luminous
+51 calm, dignified, resigned, effort
+52 quiet, firm, straining
+53 soft, moved, dignified
+54 soft, serious
+55 fragile, hopeful, soft
+56 gentle, simple, kind
+57 calm, resigned, soft, behind a door
+58 exhausted, childlike humour
+59 exhausted, soft smile
+60 exhausted, tender smile
+61 soft, wondering, moved
+62 panicked, calling, voice breaking
+63 barely audible, devastated
+64 dignified clerk, ashamed, moved
+09 gasping
+24 gasping

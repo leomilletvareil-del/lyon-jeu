@@ -14,6 +14,7 @@ if (niv) { // vues moyenne et lointaine : erreur visible à leur distance (mètr
   if (+niv >= 0.3 && R.length / 3 > +max * 1.5) { // maquettes toutes en coutures (ponts de chemin de fer, viaducs) : au loin, les coutures de la photo peuvent se refermer
     let m = R; for (e = +niv; e <= 3.2; e *= 1.4) { m = MeshoptSimplifier.simplifyWithAttributes(I, P, 3, at, 5, [e * 0.2, e * 0.2, e * 0.2, 8, 8], null, +max * 3, e, ['ErrorAbsolute', 'Prune', 'Permissive'])[0]; if (m.length / 3 <= +max * 1.3) break; }
     if (m.length && m.length < R.length) R = m;
+    if (process.env.SLOPPY && R.length / 3 > +max * 1.7) { const r = MeshoptSimplifier.simplifySloppy(R, P, 3, null, Math.round(+max * 1.3) * 3, 1)[0]; if (r.length > 300) R = r; } // dernier recours, pour les ponts au loin seulement : regroupement par cases (il étire les photos)
   }
 }
 const re = new Map(), N = new Uint32Array(R.length); let k = 0; for (let i = 0; i < R.length; i++) { let v = re.get(R[i]); if (v === undefined) re.set(R[i], (v = k++)); N[i] = v; }

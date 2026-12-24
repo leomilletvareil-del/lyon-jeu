@@ -1,0 +1,77 @@
+02 whispering, obsessed, listening closely
+03 whispering, sharp discovery
+04 whispering, tense
+05 whispering, thinking
+06 whispering, precise
+07 whispering, uneasy
+08 whispering, wary
+09 whispering, alert
+10 whispering, surprised
+11 whispering, shaken, slow
+12 whispering, refusing to believe
+13 whispering, urgent, panicked
+14 whispering, frightened
+15 whispering, anxious
+16 whispering, irritated
+17 low voice, placid, talking to his shoes
+18 low voice, casual, secretly kind
+19 low voice, surprised, grateful
+20 low voice, placid, deadpan
+21 whispering, tender, to a lock
+22 low voice, moved memory
+23 whispering, precise
+24 elderly man rehearsing, hesitant, moved
+25 elderly man rehearsing, dissatisfied
+26 joking nervously, awkward
+27 telling a story, then doubting
+28 blunt, then regretting
+29 fragile, sincere, awkward
+30 low, tender, smiling
+31 tender, mock grumpy
+32 solemn, then tender and amused
+33 tired, relieved, warm
+34 escaping sigh, moved
+35 calm, cold, armed
+36 cold, tense
+37 calm, polite irony
+38 disturbed, accusing
+39 quiet, intimate, sad
+40 imitating, voice cracking
+41 quiet, admitting
+42 icy, tense
+43 quiet, simple, heavy
+44 bitter, precise
+45 quiet, sad irony
+46 bitter, wounded
+47 quiet, bitter tenderness
+48 slow, deadly serious
+49 low, painful memory, slow
+50 very low, haunted
+51 sharp, demanding
+52 exhausted, simple
+53 quiet, pressing
+54 very low, voice breaking
+55 quiet, confessing, lonely
+56 cold judgement, soft
+57 bitter, self accusing, controlled
+58 very low, crushing guilt
+59 thoughtful, quiet
+60 professional, cold anger
+61 quiet, wary
+62 toneless, devastated
+63 quiet, careful, grave
+64 stunned, breath cut short
+65 quiet, gentle
+66 low, urgent
+67 very soft, sad
+68 soft, moved
+69 soft, small sad smile
+70 soft, moved
+71 embarrassed, vulnerable confession
+72 quiet, realizing, touched
+73 quiet, simple, moved
+74 surprised, slow understanding, soft
+75 gruff tenderness, soft
+76 whispering, defeated
+77 calm, icy irony
+78 dignified clerk, wistful

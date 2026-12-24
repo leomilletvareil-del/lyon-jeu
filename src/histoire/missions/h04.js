@@ -5,7 +5,7 @@ import { accorde } from '../epreuves.js';
 export default {
   id: 'h04', ossature: 'infiltration musicale', titre: 'L’accordeuse', icone: 'P', de: 'hortense', genre: 'histoire', une: true, apres: ['h03'], depart: 'aubepin', desc: 'Fine. Un dimanche chez les Aubépin, à Ainay. Un grand queue muet depuis neuf ans, vingt invités, et un registre dans une pièce fermée.',
   *recit(m) {
-    const h = aide(m, 'h04'), J = m.P.J, H = (p) => 'hotel_aubepin:' + p; yield* h.devient('fine', { texte: 'Dimanche 8 novembre, 15 h', lieu: 'aubepin', heure: 15, ambiance: 'apresmidi' }); h.range(); h.huisClos();
+    const h = aide(m, 'h04'), J = m.P.J, H = (p) => 'hotel_aubepin:' + p; yield* h.devient('fine', { texte: 'Dimanche 8 novembre, 15 h', lieu: 'aubepin', heure: 15, ambiance: 'apresmidi' }); m.decor({ foule: 0.15 }); h.range(); h.huisClos();
     const edmond = h.acteur('edmond', h.pres('aubepin', 1.4)); yield* h.scene('arrivee', { plans: { 0: { cadre: 'duo', sur: edmond, avec: h.moi() }, 3: { cadre: 'face', sur: edmond, avec: h.moi() } } }); yield* h.entre('hotel_aubepin', 'Entre chez les Aubépin'); edmond.place?.(...xz(h.pt(H('couloir'))));
 
     // le salon

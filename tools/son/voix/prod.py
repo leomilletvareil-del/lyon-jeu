@@ -2,11 +2,14 @@
 #   Chaque lot travaille par ordre de priorité jusqu'à son heure de fin (L['minutes'], 34 par défaut), puis rend ce qu'il a : rien n'est perdu si un lot s'arrête.
 import json, os, time, re, subprocess, glob, hashlib
 import numpy as np, soundfile as sf
-from voix.mesures import Oreille, allure, mono
+from voix.mesures import allure, mono
+try: from voix.mesures import Oreille
+except Exception: Oreille = None
 from voix.distribution import toutes, voix_de, FR
 from voix.texte import a_dire, consigne, fichiers, ORDRE
 S = 'sortie'; REFS = '/tmp/refs'
 
+def simple(o): return o.item() if hasattr(o, 'item') else str(o)                    # nombres et booléens de numpy : sans cela json refuse, et tout un lot est perdu (o002, o027)
 def depot(): return f"https://x-access-token:{os.environ['JETON']}@github.com/{os.environ['DEPOT']}.git" if os.environ.get('JETON') else subprocess.run(['git', '-C', 'tools', 'remote', 'get-url', 'origin'], capture_output=True, text=True).stdout.strip()
 def sh(c, d=None): return subprocess.run(c, shell=True, cwd=d, capture_output=True, text=True)
 class Partage:
@@ -33,7 +36,7 @@ def score_ref(r, v):
     s = r.get('mos', 0) - 5 * r.get('per', 1); f = r.get('f0'); a, b = v['f0']
     if v.get('chuchote'): s -= 2 * max(0, r.get('voise', 1) - 0.35)
     elif not f: s -= 2
-    elif f < a or f > b: s -= 0.22 * abs(12 * np.log2(f / (a if f < a else b)))
+    elif f < a or f > b: s -= 0.4 * abs(12 * np.log2(f / (a if f < a else b)))
     s += 0.06 * min(r.get('f0_etendue', 0), 9) - 0.6 * max(0, r.get('trou', 0) - 0.9); d = r.get('duree', 0) / max(1, len(v['ref']) / 15); s -= 1.2 * max(0, d - 1.5) + 1.5 * max(0, 0.62 - d); return round(float(s), 3)
 def casting(L, C):
     V = toutes(); o = Oreille(); R = []; t0 = time.time(); fin = t0 + 60 * L.get('minutes', 34); os.makedirs(f'{S}/refs', exist_ok=True); mot = L['moteur']; B = L.get('B', 4)
@@ -50,7 +53,7 @@ def casting(L, C):
         t = time.time() - t
         for k, i, x in W:
             r = o.juge(x, m.sr, a_dire(V[k]['ref'])); r.pop('emp', None); r['score'] = score_ref(r, V[k]); n = f"{k}~{mot}{L.get('graine', 5)}{i}"; sf.write(f'{S}/refs/{n}.flac', np.clip(coupe(mono(x), m.sr, r), -1, 1), m.sr, subtype='PCM_16'); R.append(dict(voix=k, moteur=mot, fichier=n, s=round(t / len(W), 1), **r)); print(n, r['score'], {a: r.get(a) for a in ('duree', 'per', 'mos', 'f0', 'f0_etendue', 'voise', 'trou')}, r.get('entendu', '')[:90], flush=True)
-        json.dump(R, open(f"{S}/casting_{L['n']}.json", 'w'), ensure_ascii=False, indent=0)
+        json.dump(R, open(f"{S}/casting_{L['n']}.json", 'w'), ensure_ascii=False, indent=0, default=simple)
     def range_(d):
         os.makedirs(f'{d}/refs', exist_ok=True)
         for k in {r['voix'] for r in R}:
@@ -58,7 +61,7 @@ def casting(L, C):
             if os.path.exists(p):
                 a = json.load(open(p))
                 if a.get('fige') or a['score'] >= b['score']: continue
-            sh(f"cp '{S}/refs/{b['fichier']}.flac' '{d}/refs/{k}.flac'"); json.dump(b, open(p, 'w'), ensure_ascii=False)
+            sh(f"cp '{S}/refs/{b['fichier']}.flac' '{d}/refs/{k}.flac'"); json.dump(b, open(p, 'w'), ensure_ascii=False, default=simple)
         return True
     Partage('refs').ecrit(range_, f"casting {L['n']}")
 def coupe(x, sr, r, avant=0.06, apres=0.14): 
@@ -81,7 +84,9 @@ def score(r, texte, i):
     if i < 0: s -= 1.2 * max(0, r.get('voise', 1) - 0.45)
     if r.get('clic', 0) > 60: s -= 0.5
     return round(float(s), 3)
-def bon(r, texte, i): return r.get('per', 1) <= (0.12 if len(texte) > 24 else 0.2) and r.get('sim', 0) > (0.3 if i < 0 else 0.42 if len(texte) > 24 else 0.3) and 0.4 < r.get('duree', 0) / (0.35 + len(texte) / 15.5) < 2.4 and r.get('mos', 0) > 2.4
+def bon(r, texte, i):
+    d = r.get('duree', 0); n = len(texte); sim = 0.08 if d < 0.9 else 0.2 if d < 1.3 else 0.27 if i < 0 or n <= 24 else 0.4                       # sur moins d'une seconde, l'empreinte de voix ne veut presque rien dire
+    return bool(r.get('per', 1) <= (0.12 if n > 24 else 0.2) and r.get('sim', 0) > sim and 0.4 < d / (0.35 + n / 15.5) < 2.4 and r.get('mos', 0) > 2.4)
 def finit(x, sr, r, i):
     """coupe, filtre le grave, règle le niveau (chuchoté plus bas, crié plus fort), fondus ; rend du 24 kHz"""
     import librosa, pyloudnorm as pn; from scipy.signal import butter, sosfiltfilt
@@ -116,7 +121,7 @@ def ouvrier(L, C):
         for p in glob.glob(f'{d}/fait/*.json'):
             for r in json.load(open(p)): 
                 k = (r['cle'], r['sign']); essais[k] = essais.get(k, 0) + 1
-                if r['ok']: fait.add(k)
+                if r['ok'] or bon(r, r['texte'], r['i']): fait.add(k)
         for p in glob.glob(f'{d}/pris/*.json'):
             q = json.load(open(p)); 
             if time.time() - q['t'] < 4200: pris |= set(q['cles'])
@@ -139,12 +144,12 @@ def ouvrier(L, C):
     for e, _, f, x in lot:
         if time.time() > fin: print('temps écoulé'); break
         t = time.time()
-        try: q = fait(o, m, f, x, tours=G.get('tours', 2) + (e > 0), B=G.get('B', 3), pas=G.get('pas', 10), graine0=1000 * e)
+        try: q = fait(o, m, f, x, tours=G.get('tours', 2) + (e > 0), B=G.get('B_ambiance', 2) if f.startswith('ambiance') else G.get('B', 3), pas=G.get('pas_ambiance', 8) if f.startswith('ambiance') else G.get('pas', 10), graine0=1000 * e)
         except Exception as ex: print('ERREUR', x['cle'], repr(ex)[:300]); continue
         if not q: continue
-        a, b, r = q; y = finit(a[2], m.sr, a[3], r['i']); sf.write(f"{S}/v/{x['cle']}.flac", y, 24000, subtype='PCM_16'); r['s'] = round(time.time() - t, 1); r['fichier'] = f; r['sign'] = sign(x, f); r['final'] = round(len(y) / 24000, 2); r['lot'] = n
+        a, b, r = q; y = finit(a[2], m.sr, a[3], r['i']); sf.write(f"{S}/v/{x['cle']}.flac", y, 24000, subtype='PCM_16'); r['s'] = round(time.time() - t, 1); r['fichier'] = f; r['sign'] = sign(x, f); r['final'] = round(len(y) / 24000, 2); r['lot'] = n; r['calcul'] = str(m.dt)[6:]
         if b: sf.write(f"{S}/seconde/{x['cle']}.ogg", finit(b[2], m.sr, b[3], r['i']), 24000, format='OGG', subtype='VORBIS')
         R.append(r); print(x['cle'], 'BON' if r['ok'] else 'FAIBLE', r['score'], {k: r.get(k) for k in ('prises', 'duree', 'per', 'mos', 'sim', 'f0', 's')}, r.get('entendu', '')[:80] if r['per'] > 0.05 else '', flush=True)
-    json.dump(R, open(f"{S}/prises.json", 'w'), ensure_ascii=False, indent=0); print('temps moteur', {k: round(v) for k, v in m.t.items()}, 'audio', round(sum(r['final'] for r in R)), 's')
-    def rend(d): sh(f'rm -f {d}/pris/{n}.json'); os.makedirs(f'{d}/fait', exist_ok=True); json.dump(R, open(f'{d}/fait/{n}.json', 'w'), ensure_ascii=False); return True
+    json.dump(R, open(f"{S}/prises.json", 'w'), ensure_ascii=False, indent=0, default=simple); print('temps moteur', {k: round(v) for k, v in m.t.items()}, 'audio', round(sum(r['final'] for r in R)), 's')
+    def rend(d): sh(f'rm -f {d}/pris/{n}.json'); os.makedirs(f'{d}/fait', exist_ok=True); json.dump(R, open(f'{d}/fait/{n}.json', 'w'), ensure_ascii=False, default=simple); return True
     P.ecrit(rend, f'rend {n}')

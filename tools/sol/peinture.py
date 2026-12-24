@@ -61,7 +61,7 @@ def symbole(r, vis, a, b, cx, cz, t):
         if n not in ('BUS', '30', 'velo') and barre(z) > v - .05: continue     # un simple trait ressemble à une flèche
         p = np.array([cx, cz]) + k * u * PAS - t * w * PAS; return (n, float(p[0]), float(p[1]), (float(t[0] * sg), float(t[1] * sg)), lo, la, v)
     return None
-SEUIL = {'BUS': .50, 'velo': .77, '30': .60, 'chevrons': .62, 'fauteuil': .66}
+SEUIL = {'BUS': .55, 'velo': .77, '30': .60, 'chevrons': .62, 'fauteuil': .66}
 def barre(z):
     """ressemblance d'une vignette avec un simple trait, entier ou interrompu"""
     h, w = z.shape; a = z - z.mean(); na = np.sqrt((a * a).sum()) or 1; X = np.arange(w)[None] + .5; Y = np.arange(h)[:, None] + .5; m = 0.

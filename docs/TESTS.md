@@ -19,6 +19,12 @@ node tools/histoire/joue.mjs [h00 h01] [--vrai]   # missions de l'histoire (équ
 node tools/sims/libre.mjs [graine] [secondes]  # vingt minutes d'un joueur curieux ; signale « ENNUI … » (coincé, sous le sol, commandes bloquées…)
 node tools/sims/ressauts.mjs [0.3] [5]        # marches d'escalier cachées en travers des rues
 node tools/sims/murets.mjs                    # murets et garde-corps du vrai sol qui coupent l'axe d'une rue
+node tools/sims/mobilier_rue.mjs [1.0]        # mobilier dur dans une file de circulation
+# sur le vrai sol dessiné par RUES, au millimètre (tools/sims/sol.mjs, `jeuSansImage({ sol: true })`) : à lancer avant chaque bascule du sol
+node tools/sims/rues_sol.mjs [0.35] [5] [--ville] [--depuis x,z]   # toutes les rues de proche en proche : murs et trous
+node tools/sims/escaliers.mjs [4] [--brut]    # chaque escalier, monté et descendu
+node tools/sims/ponts.mjs [nom]               # chaque pont, traversé en voiture avec la vraie physique
+node tools/sims/trajets.mjs [0,1]             # Croix-Rousse -> Gerland, Vaise -> Part-Dieu… au volant
 node tools/sims/ville.mjs                     # tout Lyon à 200 km/h : durée des pas, mémoire, secteurs
 ```
 
@@ -34,6 +40,8 @@ node tools/smoke.mjs --mobile --iphone --webkit --q legere     # dans le moteur 
 node tools/smoke.mjs --compresse              # avec le code compressé, comme la version publiée
 node tools/smoke.mjs --libre 3,700[,nage+pont]    # jeu libre au hasard : graine, secondes, épisodes ; une image par épisode et par ennui, puis qui dessine quoi
 node tools/smoke.mjs --ville                  # toute la ville (?ville)
+node tools/smoke.mjs --ville --trajets 0,1    # les mêmes traversées dans le vrai jeu, avec des photos
+node tools/smoke.mjs --q haute --tardifs 7    # ce qui part trop tard à la carte graphique (nuanceurs, images, formes), lieu par lieu et par équipe
 node tools/smoke.mjs --chute                  # comme si l'iPhone avait fermé la page : redémarrage allégé
 node tools/smoke.mjs --etapes '[{"js":"__game.tp(90,-1060,3)","avance":2,"photo":"terreaux"}]'
 node tools/photo.mjs lab/jeu.js bellecour,saint_jean --t 1600x900    # le jeu assemblé, sans interface

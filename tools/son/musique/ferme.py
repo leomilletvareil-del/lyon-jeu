@@ -18,7 +18,7 @@ def compose(L, C):
     for cle in L['morceaux']:
         if time.time() + duree > fin and R: print('temps écoulé avant', cle); break
         m = TOUT[cle]; t = time.time(); g = L.get('graine', 7) * 1000 + sum(map(ord, cle))
-        q = dict(caption=m['legende'], lyrics=m['paroles'], bpm=m['bpm'], duration=m['duree'], keyscale=m['ton'], timesignature=m['mes'], vocal_language=m['langue'], seed=g, use_cot_caption=False, lm_model=L.get('lm', 'acestep-5Hz-lm-1.7B-Q8_0'), synth_model=L.get('dit', 'acestep-v15-turbo-Q8_0'), output_format='wav16', lm_batch_size=1, synth_batch_size=1)
+        q = dict(caption=m['legende'], lyrics=m['paroles'], bpm=m['bpm'], duration=m['duree'], keyscale=m['ton'], timesignature=m['mes'], vocal_language=m['langue'], seed=g, use_cot_caption=False, lm_model='', synth_model='', output_format='wav16', lm_batch_size=1, synth_batch_size=1)
         for f in glob.glob('/tmp/q*'): os.remove(f)
         json.dump(q, open('/tmp/q.json', 'w')); a = sh(f'cd {T} && ./build/ace-lm --models models --request /tmp/q.json'); t1 = time.time(); b = sh(f'cd {T} && ./build/ace-synth --models models --request /tmp/q0.json'); W = [f for f in glob.glob('/tmp/q*') if f.endswith(('.wav', '.mp3'))]
         if not W: print('RATÉ', cle, a.stdout[-400:], b.stdout[-400:], b.stderr[-600:]); continue

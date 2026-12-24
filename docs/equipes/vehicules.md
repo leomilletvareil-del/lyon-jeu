@@ -50,19 +50,23 @@ Fumée, feu, étincelles et explosion partent d'elles-mêmes (`foyers.js`, `R.pa
 ### Système de jeu
 `jeu.systemes.get('vehicules')` : `amarre(modele, x, z)` range un bateau contre la rive la plus proche et le crée ; `amarres` ; `houle(x, z)` ; `essai(nom)` prépare une scène de contrôle (`rue`, `secours`, `casse`, `moto`, `zodiac`, `quai`, `helico`, `film`, `poursuite`, `volant`, `incendie`, `heure`, `tram`, `funi`, `metro` : `essais.js`).
 Conduites (`src/vehicules/physique/`, pas fixe de 1/120 s, même forme que `Voiture`) : `voiture.js` (quatre roues : charge de chaque pneu, plongée, roulis, blocage, dérive au frein à main, sol sec, mouillé, pavé), `moto.js` (inclinaison, roue arrière, dérapage, chute), `bateau.js` (houle, sillage), `helico.js`, `conduites.js` (masse, puissance, adhérence, son de chaque modèle). Le jeu les prend par `V.modeles[nom].physique`.
-Caractère d'une voiture : `CARACTERES` dans `voiture.js` (hauteur du centre de gravité, vivacité, roulis, facilité à dériver) ; matières du sol : `SOLS` (adhérence, perte sous la pluie, tremblement). Après toute retouche : `node tools/vehicules/essai_conduite.mjs [modèles]`.
+Caractère d'une voiture : `CARACTERES` dans `voiture.js` (hauteur du centre de gravité, roulis, facilité à dériver ; `tient` et `file` : part de l'adhérence que demande le volant à fond, en ville puis à grande vitesse ; `vif` : coup de volant en plus à l'attaque d'un virage) ; matières du sol : `SOLS` (adhérence, perte sous la pluie, tremblement). **Direction** : le volant demande un lacet que les pneus peuvent tenir ; les roues braquent un peu plus le temps d'y arriver, puis se recalent. Aucun dépassement à grande vitesse (avant : jusqu'à + 220 % à 170 km/h), et la voiture se redresse seule touche lâchée. **Deux-roues** : on se penche (0,45 s), la machine tourne ensuite. Sortie de dérapage gaz ouverts : l'élan de travers repart vers l'avant.
+Après toute retouche : `node tools/vehicules/essai_conduite.mjs [modèles]` et `node tools/vehicules/essai_clavier.mjs [modèles]`.
 
-| 23 décembre | 0 à 100 | 100 à 0 sec / mouillé / pavé mouillé | virage | frein à main |
-|---|---|---|---|---|
-| citadine | 10,7 s | 35 / 48 / 60 m | 1,06 g, roulis 5° | quart de tour en 1 s, dérive 61° |
-| berline | 6,9 s | 34 / 47 / 57 m | 1,14 g | 1 s, 59° |
-| SUV | 7,7 s | 37 / 50 / 63 m | 1,05 g | 1,2 s, 58° |
-| sportive | 3,8 s | 31 / 41 / 49 m | 1,44 g | 0,9 s, 59°, tient la dérive au gaz |
-| moto | 3,6 s | 41 / 52 / 62 m | 1,32 g, 49° d'angle | 0,7 s |
+| 24 décembre | 0 à 100 | 100 à 0 sec / mouillé / pavé mouillé | touche tenue : 90 % du virage à 50 / 130 km/h | touche brève (0,12 s) à 50 / 130 | frein à main |
+|---|---|---|---|---|---|
+| citadine | 10,7 s | 35 / 48 / 60 m | 0,28 / 0,33 s | 4,0° / 1,2° | quart de tour en 1 s, on repart à 17 km/h |
+| berline | 6,9 s | 34 / 47 / 57 m | 0,33 / 0,36 s | 4,1° / 1,2° | 1 s, 22 km/h |
+| SUV | 7,7 s | 37 / 50 / 63 m | 0,40 / 0,41 s | 3,7° / 1,0° | 1,2 s, 23 km/h |
+| sportive | 3,8 s | 32 / 42 / 49 m | 0,31 / 0,44 s | 4,7° / 1,6° | 0,9 s, 44 km/h, tient la dérive au gaz |
+| moto | 3,5 s | 32 / 44 / 54 m | 0,43 / 0,50 s | 4,7° / 1,8° | 0,7 s, 29 km/h |
 
 ### Rails (`rails.js`, `jeu.systemes.get('vehicules').rails`)
 Trams T1 à T6, funiculaires F1 et F2, métro en station. Tracés, arrêts, tunnels et arrêts de bus : `public/assets/vehicules/rails.json` (`tools/vehicules/voies.py`, OpenStreetMap et arrêts officiels). La position d'une rame est une fonction du temps (`Trajet.abscisse`) : rien n'est simulé au loin. Un départ toutes les 2 min 30 aux heures de pointe, 5 min en journée, 7 min 30 le soir, rien de 0 h 42 à 4 h 48. Une rame freine devant ce qui est sur la voie, et la circulation la voit. E pour attendre, monter, descendre à l'arrêt ; funiculaire : E à la porte de la station, voûte de pierre éclairée pendant la traversée du tunnel. `rails.dans` : rame où voyage le joueur.
 `debit(h)` : circulation selon l'heure, appliquée à `circulation.actif`. Girouettes : `LIGNES` dans `atlas.js` (`flotte.ajoute(m, couleur, { girouette })`). Salle éclairée la nuit : bus, trams, métro (`ECLAIRES` dans `flotte.js`).
+
+### Chargement
+Les `.glb` sont décodés par `ouvrier.js` (`decode.js`, sans three : sert aussi sous Node). Les réserves de sommets ont leur taille finale dès `creer()` ; toutes les matières existent dès le départ et dessinent un triangle pendant les quatre premières images (`flotte.chauffe`), pour que rien ne se compile en jeu. Tampons et listes du véhicule détaillé gardés d'une voiture à l'autre (`joueur.js`).
 
 ## Modèles
 Titres, livrées, options, couleurs, fréquences : `src/vehicules/catalogue.js`. Un même fichier sert plusieurs véhicules (`fourgon_secours` : ambulance, pompiers, police). Aucune marque ; emblèmes et livrées inventés.

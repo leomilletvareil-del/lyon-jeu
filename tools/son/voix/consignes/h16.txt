@@ -1,0 +1,85 @@
+01 slow, unhurried, grieving
+02 icy, exact
+03 hard, wounded
+04 slow, ominous
+05 flat
+06 careful, respectful
+07 slow, amused, dangerous
+08 guilty reminder
+09 sharp, dark humour
+10 slow, lazy offer
+11 icy business offer
+12 hard, proud, hurt
+13 slow, satisfied
+14 contemptuous, hurt
+15 icy, brisk
+16 bitter
+17 rough, hiding tenderness
+18 slow, amused
+19 very old referee, shouting rules, solemn and funny
+20 very old referee, loud, wise
+21 nervous
+22 hushed, wheezing, impressed
+23 nervous
+24 hushed, wheezing
+25 shouting, rowing captain, effort
+26 shouting, rowing captain, effort
+27 shouting, rowing captain, alarmed
+28 nervous, shaken
+29 nervous, shaken
+30 very old referee, shouting, ecstatic
+31 shouting, amazed
+32 winded, proud, breathless
+33 shouting, encouraging
+34 winded, joking
+35 very old referee, shouting
+36 very old referee, very soft, moved
+37 slow, unimpressed
+38 very old referee, shouting verdict
+39 reading minutes, wheezing, embarrassed
+40 rough, tender under the insult
+41 icy, alarmed for once
+42 slow, displeased
+43 alarmed
+44 sharp, already moving
+45 slow, calm, over an engine
+46 shouting, alarmed
+47 slow, calm
+48 slow, calm, practical
+49 slow, tender memory, then corrected
+50 icy, counting, over an engine
+51 shouting, scared
+52 icy, unimpressed
+53 icy, satisfied
+54 icy, over an engine
+55 shouting directions, exasperated
+56 shouting, defensive
+57 shouting, cutting
+58 shouting, vengeful joy
+59 shouting, lost
+60 screaming, exasperated
+61 shouting, urgent
+62 shouting, amazed
+63 shouting, joking in fear
+64 slow, satisfied
+65 out of breath
+66 slow, a rare smile
+67 icy, exact
+68 out of breath, curious
+69 icy, honest
+70 rough, almost tender
+71 out of breath, proud
+72 rough, soft
+73 low, respectful
+74 slow, moved
+75 icy, moved
+76 rough, very low, moved
+77 on the phone, placid
+78 on the phone, practical
+79 on the phone, placid
+80 on the phone, waiting
+81 on the phone, placid, simple
+82 on the phone, intrigued
+83 on the phone, placid, slow
+84 reading minutes, breathless, soaked
+85 slow, unhurried

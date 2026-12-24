@@ -10,7 +10,16 @@ DEPUIS = 1665500000                                               # 11 octobre 2
 def index():
     """panoramas depuis octobre 2022, séquences sous etalab-2.0 seulement"""
     if FERME: o = dict(np.load(PA + 'choix.npz')); o['arbre'] = cKDTree(np.c_[o['x'], o['z']]); return o      # kit : positions déjà triées et caps déjà lissés
-    d = np.load(PA + 'index.npz'); S = json.load(open(PA + 'sequences.json'))['liste']; L = json.load(open(PA + 'licences.json')); bon = np.array([(L.get(s) or {}).get('lic') == 'etalab-2.0' for s in S]); m = (d['t'] > DEPUIS) & bon[d['seq']]; o = {k: d[k][m] for k in ('id', 'x', 'z', 't', 'cap', 'dens', 'seq')}; o['cap'] = lisse(o); o['arbre'] = cKDTree(np.c_[o['x'], o['z']]); return o
+    d = np.load(PA + 'index.npz'); S = json.load(open(PA + 'sequences.json'))['liste']; L = json.load(open(PA + 'licences.json')); bon = np.array([(L.get(s) or {}).get('lic') == 'etalab-2.0' for s in S]); m = (d['t'] > DEPUIS) & bon[d['seq']]; o = {k: d[k][m] for k in ('id', 'x', 'z', 't', 'cap', 'dens', 'seq')}; o['cap'] = sens_de_marche(o, lisse(o)); o['arbre'] = cKDTree(np.c_[o['x'], o['z']]); return o
+def sens_de_marche(o, cap):
+    """l'avant d'une GoPro est le sens de la marche : quand toute une séquence annonce un quart ou un demi-tour de plus, c'est l'annonce qui est fausse (vérifié sur 9 000 images calées ; chercher la rotation dans l'image se trompe une fois sur cinq, une rue se ressemble dans les deux sens)"""
+    n = len(cap); r = np.lexsort((o['t'], o['seq'])); x, z, s, t = [o[k][r].astype(np.float64) for k in ('x', 'z', 'seq', 't')]; e = np.full(n, np.nan); dx, dz = x[2:] - x[:-2], z[2:] - z[:-2]; g = np.hypot(dx, dz); ok = (s[2:] == s[:-2]) & (g > 1.5) & (g < 40) & (t[2:] - t[:-2] < 40) & (o['dens'][r][1:-1] < 20); k = np.nonzero(ok)[0] + 1; e[k] = (o['cap'][r][k] - np.degrees(np.arctan2(dx, -dz))[k - 1] + 180) % 360 - 180; out = cap.copy(); b = np.r_[0, np.nonzero(np.diff(s))[0] + 1, n]; tot = 0
+    for i, j in zip(b[:-1], b[1:]):
+        v = e[i:j]; v = v[np.isfinite(v)]
+        if len(v) < 4: continue
+        m = np.exp(1j * np.radians(v)).mean(); a = math.degrees(np.angle(m))
+        if abs(m) > .6 and abs(a) > 50: out[r[i:j]] = (cap[r[i:j]] - round(a / 90) * 90) % 360; tot += j - i
+    return out
 def lisse(o):
     """le cap annoncé des GoPro saute de 20° d'une image à l'autre : on prend, sur les 9 images voisines de la séquence, la médiane des caps annoncés et de la direction parcourue"""
     n = len(o['x']); r = np.lexsort((o['t'], o['seq'])); cap = np.radians(o['cap'][r].astype(np.float64)); x, z, s, t = o['x'][r].astype(np.float64), o['z'][r].astype(np.float64), o['seq'][r], o['t'][r]; C = []; W = []
@@ -111,7 +120,7 @@ def quart(L, P, M):
 W_ = {}                                                           # état lu par les ouvriers
 def _suite(L):
     """une séquence : chaque image part du décalage de la précédente"""
-    P, M, t0, duree = W_['P'], W_['M'], W_['t0'], W_['duree']; F, REFS, A, emps = M; avant, der, D = None, None, {}; qt = quart(L, P, M)[0] if P['dens'][L[0]] < 20 else 0.
+    P, M, t0, duree = W_['P'], W_['M'], W_['t0'], W_['duree']; F, REFS, A, emps = M; avant, der, D = None, None, {}; qt = 0.
     for i in L:
         if time.time() - t0 > duree: break
         if der is not None and (P['t'][i] - P['t'][der] > 40 or math.hypot(P['x'][i] - P['x'][der], P['z'][i] - P['z'][der]) > 60): avant = None

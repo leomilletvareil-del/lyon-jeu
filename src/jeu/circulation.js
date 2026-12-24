@@ -57,8 +57,8 @@ export class Circulation {
   peuple(J, cam) {
     const rMax = 225, poids = (d) => (d < 90 ? 1 : Math.max(0.16, 1 - (d - 90) / 130));   // la ville est plus dense près du joueur : c'est là qu'on la regarde
     if (!this.cand.length || Math.hypot(J.x - this.cx, J.z - this.cz) > 35) {
-      this.cx = J.x; this.cz = J.z; const vu = new Set(), out = [], neuf = this.neuf(); let tot = 0; const M = this.R.hash.meta;
-      this.R.hash.autour(J.x, J.z, rMax, (id) => { const e = this.R.edges[Math.floor(M[id] / 4096)]; if (vu.has(e) || e.t > 7 || e.len < 14 || (!neuf && (e.t === 0 || e.tunnel)) || (e.tunnel && e.len > 500 && !this.R.sousTerre)) return; vu.add(e); pointSur(e.pts, e.cum, e.len / 2, t4); const p = e.len * [1.2, 1.2, 1, 0.8, 0.6, 0.4, 0.2, 0.06][e.t] * poids(Math.hypot(t4[0] - J.x, t4[1] - J.z)); tot += p; out.push([tot, e]); });
+      this.cx = J.x; this.cz = J.z; const vu = new Set(), out = []; let tot = 0; for (const c of [...this.cars]) if (c.F?.e?.b && this.absent(c.F.e)) this.enleve(c); const M = this.R.hash.meta;
+      this.R.hash.autour(J.x, J.z, rMax, (id) => { const e = this.R.edges[Math.floor(M[id] / 4096)]; if (vu.has(e) || e.t > 7 || e.len < 14 || ((e.b || e.t === 0 || e.tunnel) && this.absent(e)) || (e.tunnel && e.len > 500 && !this.R.sousTerre)) return; vu.add(e); pointSur(e.pts, e.cum, e.len / 2, t4); const p = e.len * [2.6, 2.9, 2.4, 1.5, 0.8, 0.32, 0.10, 0.03][e.t] * (e.o ? this.R.nbFiles(e) : this.R.nbFiles(e) * 2) / 2 * poids(Math.hypot(t4[0] - J.x, t4[1] - J.z)); tot += p; out.push([tot, e]); });
       this.cand = out; this.tot = tot;
     }
     if (!this.cand.length) return;
@@ -87,12 +87,18 @@ export class Circulation {
   /** choisit le tronçon suivant et la file */
   /** l'ancien sol ne dessine ni les viaducs de l'autoroute ni les trémies : personne n'y roule tant que le nouveau n'est pas là */
   neuf() { return this.W?.modules?.sol?.version === 2; }
+  /** un pont que le sol ne dessine pas (bretelles d'autoroute de la Quarantaine) : personne ne roule dans le vide. Vérifié dès qu'il est assez près pour être chargé */
+  absent(e) {
+    if (!this.neuf()) return e.t === 0 || !!e.tunnel; if (!e.b || e.tunnel) return false;
+    if (e.vu === undefined) { pointSur(e.pts, e.cum, e.len / 2, t4); const p = this.W.relief.pontAt(t4[0], t4[1]); if (p === null) e.vu = 1; else { const h = this.W.modules.sol.hauteur(t4[0], t4[1], p + 0.5, 0.4); if (h !== null && h !== undefined) e.vu = Math.abs(h - p) < 1.3 ? 1 : -1; } }
+    return e.vu === undefined ? e.t === 0 : e.vu < 0;
+  }
   suite(c) {
     const f = c.F, n = this.R.nodes[f.dir > 0 ? f.e.b2 : f.e.a]; pointSur(f.pts, f.cum, f.len, t4); const h = Math.atan2(t4[2], t4[3]); let b = -9, pick = null; const hv = [0, 0, 0, 0];
     for (const o of n.out) {
       if (o.e === f.e && n.out.length > 1) continue; const g = this.R.file(o.e, o.dir, 0); pointSur(g.pts, g.cum, 0, hv); const vir = ecartAngle(Math.atan2(hv[2], hv[3]), h);
       if (c.modele === 'bus' && (o.e.width < 5 || Math.abs(vir) > 1.9)) continue; if (Math.abs(vir) > 2.7 && n.out.length > 1) continue;
-      let q = Math.cos(vir) + this.r() * 1.15 - (o.e.t === 7 ? 1 : o.e.t === 6 ? 0.9 : 0) + (o.e.t < f.e.t ? 0.35 : 0); if (c.modele === 'bus' && o.e.t > 4) q -= 2; if (o.e.t === 0 && !this.neuf()) q -= 4; if (o.e.len < 10 && this.R.nodes[o.o].out.length < 2) q -= 3;
+      let q = Math.cos(vir) + this.r() * 1.15 - (o.e.t === 7 ? 1 : o.e.t === 6 ? 0.9 : 0) + (o.e.t < f.e.t ? 0.35 : 0); if (c.modele === 'bus' && o.e.t > 4) q -= 2; if ((o.e.b || o.e.t === 0 || o.e.tunnel) && this.absent(o.e)) q -= 4; if (o.e.len < 10 && this.R.nodes[o.o].out.length < 2) q -= 3;
       if (q > b) { b = q; pick = [o, vir]; }
     }
     if (!pick) { c.suiv = null; return; }
