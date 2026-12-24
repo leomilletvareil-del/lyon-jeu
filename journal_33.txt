@@ -1,0 +1,93 @@
+(1, 0) 114 façades à commerces, 491 panoramas utiles, 491 à recaler
+330 / 491 136 s
+491 / 491 236 s
+491 panoramas, 30 du relevé de la Métropole ; 183 recalés à moins de 11 cm ; 210 douteux ; {'pas assez de murs connus autour': 2, 'pas de mur connu autour': 96} 236 s
+  poses 236 s
+  liaisons : 113 paires, 3007 points ; 0 panoramas repris d’après leurs voisins 25 s
+  liaisons : 77 paires, 1971 points ; 148 panoramas repris d’après leurs voisins 50 s
+  glissement le long de la rue, séquence 0 : [-1.0, -1.0, -1.0, -1.25, -1.25, -1.25, -1.25, -1.25, -1.25, -1.25, -1.0, -1.0, -0.75, -0.5, -0.5, -0.5] gain 0.16 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 1 : [-3.0, -3.0, -2.25, -2.5, -2.25, -2.25, -2.25, -2.5, -2.75, -3.0, -3.0, -2.5, -2.5, -2.75] gain 0.126 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 2 : [0.25, 0.0, -0.5, 0.25, 0.5, -1.0, 3.25, -1.25, -1.25, -0.5, 0.75, 0.25, -1.0] gain 0.139 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 6 : [0.0, 0.0, 0.5, 0.5, 0.75, 0.75, 2.0, 2.0, 2.0, 2.0, 1.75, 1.25, 1.75, 1.75, 1.75, 1.75, 0.25, 0.25] gain 0.144 ; 21 votes du relevé, écart 1.03 m
+  glissement le long de la rue, séquence 7 : [0.0, 0.0] gain 0.0 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 8 : [0.5, 1.5, 1.0, 1.0, 1.0, 0.25, -1.25, -1.75, -1.5, -1.25, -1.25, -1.25, -1.25] gain 0.087 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 9 : [0.25, 0.0] gain 0.092 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 10 : [0.75, 0.75, 0.5, 0.5, 0.5, 0.5, 0.5, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, -0.25] gain 0.073 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 11 : [0.0, -0.25, -0.5, -0.5, -0.5, -0.75, -0.75, -0.75, -0.75, -0.75, -0.75, -0.5, 0.0, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5] gain 0.088 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 12 : [-6.75, -6.25, -0.25, -0.25] gain 0.303 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 13 : [-1.0, -0.5, -0.25, 0.25, 2.0, 2.0, 2.5, 2.5, 2.5, 2.5, 2.5, 3.0, 2.75] gain 0.11 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 14 : [0.0] gain 0.0 ; 0 votes du relevé, écart 0.0 m
+   72 s
+  liaisons : 103 paires, 2804 points ; 148 panoramas repris d’après leurs voisins 97 s
+  accord entre prises 0.057 m ; vraies fenêtres 0.034 m, tenues à part 0.051 m ( 1058 ) ; relevé de la Métropole déplacé de [0.35, 0.58] m 119 s
+  hauteurs d’appareil {43: 2.1, 249: 2.22, 620: 2.35, 800: 2.15, 1162: 2.08, 1226: 2.15, 1522: 2.25, 1552: 2.18, 1716: 2.87, 1802: 2.14, 2044: 2.25, 2428: 2.35, 2650: 2.17, 3029: 2.37, 3084: 2.23}
+  accord 355 s
+[0;93m2026-12-24 05:18:43.732118021 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:18:43.747680975 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:18:43.750399417 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:18:43.750456770 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+40 / 114 façades, 4 photographiées 9 s
+[0;93m2026-12-24 05:18:52.990270195 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:18:52.991791934 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:18:53.000730248 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:18:53.001471115 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+80 / 114 façades, 16 photographiées 30 s
+[0;93m2026-12-24 05:19:13.588253419 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:19:13.588253412 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:19:13.589944498 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:19:13.594319302 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+114 / 114 façades, 27 photographiées 77 s
+  enseignes :  0 façades décalées de 0 m, refaites
+[0;93m2026-12-24 05:20:00.851136483 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:20:00.859121351 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:20:00.876002921 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 05:20:00.886647388 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  photos (1, 0) {'échecs': 0, 'intrus effacés': 22, 'façades mal calées': 3, 'façades recalées': 8, 'mesurées': 26, 'boutiques': 27, 'refusées : autre enseigne': 4, 'refusées : photo ancienne sans enseigne lue': 18, 'façades': 27, 'noms lus': 8, 'refusées : floue': 0, 'refusées : la rue derrière': 2, 'livrées': 2, 'refusées : enseigne coupée': 2} 1 pages, 0.02 Mo 23 s
+(1, 0) 27 façades photographiées, 1.1 Mo, 454 s ; photos gardées 195M
+(-1, -1) 4 façades à commerces, 43 panoramas utiles, 43 à recaler
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/poses.py", line 127, in _suite
+    d = recale_un(i, P, F, REFS, A, emps, avant, qt)
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/poses.py", line 91, in recale_un
+    im = pano.image_sd(P['id'][i])
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/pano.py", line 25, in image_sd
+    def image_sd(i): p = sd(i); return None if p is None else cv2.imread(p)
+                         ~~^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/pano.py", line 24, in sd
+    def sd(i): i = i.decode() if isinstance(i, bytes) else i; return garde(SD, i + '.jpg', STO + chemin(i) + '/sd.jpg')
+                                                                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/pano.py", line 22, in garde
+    if _n[0] % 60 == 1: place()
+                        ~~~~~^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/pano.py", line 10, in place
+    F = [(e.stat().st_atime, e.stat().st_size, e.path) for d in (SD, HD) if os.path.isdir(d) for e in os.scandir(d) if e.is_file()]; tot = sum(f[1] for f in F); libre = shutil.disk_usage('/home').free
+          ~~~~~~^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raw/eq_devantures/pano/sd/c910b8d2319a405abf0bdd06cf3d20f8.jpg.tmp'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_lot.py", line 15, in lot
+    poses(I, J, duree=duree - (t - t0))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/poses.py", line 142, in poses
+    for d in carte(_suite, T[k:k + lot], 1): D.update(d)
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ensemble.py", line 10, in carte
+    with mp.get_context('fork').Pool(min(COEURS, len(L)), _pret) as p: return p.map(f, L, paquet or max(1, len(L) // (COEURS * 8)))
+                                                                              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raw/eq_devantures/pano/sd/c910b8d2319a405abf0bdd06cf3d20f8.jpg.tmp'
+ÉCHEC -1,-1
