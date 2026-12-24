@@ -1,0 +1,40 @@
+outils à jour : outils du son 24/12 01:54
+Thu Dec 24 01:01:29 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/mapper/cow-root  145G   64G   82G  44% /
++ E=paquets
++ '[' paquets = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ paquets == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q numpy soundfile librosa scipy pyloudnorm praat-parselmouth
++ exit 0
+lot {"n": "paquets", "etape": "paquets", "faire": "voix.paquets:lot"}
+h00 {'o': 1505376, 'n': 100, 's': 242} sur 101
+h01 {'o': 2328612, 'n': 157, 's': 375} sur 158
+h02 {'o': 1072724, 'n': 76, 's': 172} sur 76
+h03 {'o': 932640, 'n': 74, 's': 149} sur 121
+h04 {'o': 1189484, 'n': 67, 's': 192} sur 74
+h05 {'o': 1613736, 'n': 94, 's': 261} sur 94
+h06 {'o': 1006136, 'n': 72, 's': 162} sur 73
+h07 {'o': 864644, 'n': 57, 's': 139} sur 57
+h08 {'o': 1029328, 'n': 68, 's': 166} sur 68
+h09 {'o': 1373776, 'n': 107, 's': 220} sur 112
+h10 {'o': 795716, 'n': 62, 's': 127} sur 63
+h11a {'o': 1022440, 'n': 48, 's': 166} sur 48
+h11b {'o': 332444, 'n': 21, 's': 54} sur 21
+h11c {'o': 644996, 'n': 44, 's': 104} sur 44
+h11d {'o': 1416936, 'n': 89, 's': 228} sur 113
+h12 {'o': 2133900, 'n': 132, 's': 344} sur 153
+joueurs {'o': 327236, 'n': 24, 's': 53} sur 43
+ambiance_zef {'o': 1005620, 'n': 57, 's': 162} sur 74
+ambiance_fine {'o': 917328, 'n': 48, 's': 148} sur 74
+fini en 26 s
+Thu Dec 24 01:02:24 UTC 2026
