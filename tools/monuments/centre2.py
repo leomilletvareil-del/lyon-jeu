@@ -223,7 +223,8 @@ def ainay(m):
 # ===================================================================== musée des Beaux-Arts (palais Saint-Pierre)
 def beaux_arts(m):
     m.taille = 4096; m.dens_mur = 24; m.cell = 1024; m.cible = 198; m.nuit = dict(bas=(1.0, .72, .42), haut=(1.0, .7, .42), force=1.05); m.cours = True
-    A = [q for q in m.F if abs(q.az - 350) < 3 and q.centre[2] < -1035 and finesse(m, q) > 20]; f = m.facade(350, L=4.8); m.echantillon('pierre', f, .3, 13.6, 1.2, 17); m.echantillon('mur', f, .3, 8.9, 1.3, 10.4); fait = list(A); fen = image_fenetre(m, 'fen_ba', (236, 232, 222), 2, 4); vit = image_fenetre(m, 'vit_ba', (62, 66, 60), 4, 3); por = image_porte(m, 'porte', (98, 62, 46), 2, 5, 1); m.uni('marbre', (98, 96, 98), 8); m.uni('perron', (168, 160, 146), 5)
+    portail_ = lambda g: abs(g.az - 350) < 4 and 3.2 < g.L < 4.8 and g.y0 < 2 and g.y1 < 11 and np.hypot(g.centre[0] - 88, g.centre[2] + 1042) < 9      # fond du grand portail : dessiné à part, plus bas
+    A = [q for q in m.F if abs(q.az - 350) < 3 and q.centre[2] < -1035 and finesse(m, q) > 20 and not portail_(q)]; f = m.facade(350, L=4.8); m.echantillon('pierre', f, .3, 13.6, 1.2, 17); m.echantillon('mur', f, .3, 8.9, 1.3, 10.4); fait = list(A); fen = image_fenetre(m, 'fen_ba', (236, 232, 222), 2, 4); vit = image_fenetre(m, 'vit_ba', (62, 66, 60), 4, 3); por = image_porte(m, 'porte', (98, 62, 46), 2, 5, 1); m.uni('marbre', (98, 96, 98), 8); m.uni('perron', (168, 160, 146), 5)
     sol0 = f.y0
     def travee(q, u, porte=False, l=1.42):
         C = []

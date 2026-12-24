@@ -31,9 +31,61 @@
 },
 "_vus": {
 "lots": [
-"musique-012839-m00"
+"musique-012839-m00",
+"musique-012839-m01",
+"musique-012839-m02"
 ],
 "o": 0,
 "note": 0
+},
+"enterrement": {
+"lot": "musique-012839-m01",
+"note": 0.04,
+"tempo": 76.0,
+"muet": 0.051,
+"sature": 0.12,
+"s": 87.4,
+"o": 1224455,
+"gain": -4.8
+},
+"famille": {
+"lot": "musique-012839-m01",
+"note": 0.07,
+"tempo": 143.6,
+"muet": 0.032,
+"sature": 0.22,
+"s": 87.2,
+"o": 1221895,
+"gain": -5.0
+},
+"soeurs": {
+"lot": "musique-012839-m01",
+"note": 0.03,
+"tempo": 117.5,
+"muet": 0.068,
+"sature": 0.11,
+"s": 93.5,
+"o": 1310764,
+"gain": -1.6
+},
+"infiltration": {
+"lot": "musique-012839-m02",
+"note": 0.05,
+"tempo": 99.4,
+"muet": 0.031,
+"sature": 0.16,
+"s": 105.9,
+"o": 1483381,
+"gain": -7.2
+},
+"enquete": {
+"lot": "musique-012839-m02",
+"note": 0.06,
+"tempo": 89.1,
+"muet": 0.016,
+"sature": 0.19,
+"s": 108.2,
+"o": 1515198,
+"gain": -5.0
 }
 }

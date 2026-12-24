@@ -1,6 +1,6 @@
 // h01 « Deux fois la même fiche » — Zef conduit son père au cimetière, en retard, dans une camionnette. Il y a deux familles.
 import { aide } from '../recit.js';
-import { objet, toile } from '../accessoires.js';
+import { objet, toile, chauffe } from '../accessoires.js';
 import { PERSONNAGES } from '../personnages.js';
 const abri = (q) => ({ habits: { ...PERSONNAGES[q].habits, parapluie: 1 } });
 export const GISELE = { modele: 'utilitaire', couleur: '#e9e6dc' };
@@ -11,6 +11,7 @@ export default {
     const h = aide(m, 'h01'), J = m.P.J; if (m.jeu.personnages?.courant?.cle !== 'zef' || m.P.save.done.h00 === undefined) yield* h.devient('zef', { texte: 'Vendredi 6 novembre, 9 h 40' }); m.decor({ heure: 9.66, ambiance: 'pluie', foule: 0.1 });
     if (h.d('garage_paulo') > 60) yield* h.ellipse('Vendredi 6 novembre, 9 h 40', { lieu: 'garage_paulo', heure: 9.66, ambiance: 'pluie' });
 
+    chauffe(h, 'couronne');
     // le corbillard ne démarrera pas
     const co = h.voiture('garage_paulo@auto', { modele: ['corbillard', 'break'], couleur: '#101114' }), P = h.pt('garage_paulo@auto'), s = Math.sin(P.cap), c = Math.cos(P.cap), gi = h.voiture([P.x - s * 8.5, P.z - c * 8.5, P.cap], GISELE); co.verrou = true; const paulo = h.acteur('paulo', [co.x + s * 3 - c * 0.9, co.z + c * 3 + s * 0.9, P.cap + Math.PI]);
     h.figurants(2, 'garage_paulo', { rayon: 3.4, avatar: 'business-male-05 business-male-06' }); yield* h.scene('garage', { plans: { 0: { cadre: 'large', sur: paulo, avec: h.moi(), dist: 5.5 }, 4: { cadre: 'face', sur: paulo, avec: h.moi(), dist: 1.5 }, 5: { cadre: 'face', sur: h.moi(), avec: gi } } });

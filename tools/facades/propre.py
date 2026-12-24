@@ -126,22 +126,27 @@ def zones(X, W, m):
 
 # ---------- détails
 def _borne(d, bas, haut): return np.where(d < 0, -bas * np.tanh(-d / bas), haut * np.tanh(d / haut))
+def _longues(D, P, ppm, long_):
+    """lignes horizontales d'au moins long_ mètres : médiane le long de la ligne, gardée seulement si les trois quarts de sa longueur sont d'accord. Une tache, un halo de fenêtre, une fenêtre mal lue n'y passent pas"""
+    h, w = P.shape; n = max(1, int(round(w / (.5 * ppm)))); W = cv2.resize(P, (n, h), interpolation=cv2.INTER_AREA).reshape(h, n); A = cv2.resize(D * P[..., None], (n, h), interpolation=cv2.INTER_AREA).reshape(h, n, 3) / np.maximum(W, 1e-3)[..., None]
+    r = min(n, max(3, int(round(long_ / .5)))); i = np.clip(np.arange(n) - r // 2, 0, n - r)[:, None] + np.arange(r); K = (W > .3)[:, i]; V = np.where(K[..., None], A[:, i], np.inf); nb_ = K.sum(-1); S = np.sort(V, 2); c = np.maximum(nb_ - 1, 0) // 2; med = np.take_along_axis(S, c[..., None, None], 2)[:, :, 0]; med[nb_ == 0] = 0
+    q = np.where(K, A[:, i] @ LUM, 0); l = med @ LUM; accord = ((q * np.sign(l)[..., None] > .35 * np.abs(l)[..., None]) & K).sum(-1) / np.maximum(nb_, 1)
+    g = np.clip((accord - .70) / .14, 0, 1) * (nb_ >= max(2, .5 * r)) * np.clip((np.abs(l) - .035) / .03, 0, 1)
+    if h > 4: s = cv2.blur((np.abs(l) * g).astype(np.float32), (1, 3)); g = g * np.clip(3 * s / np.maximum(np.abs(l), 1e-3) - .9, 0, 1)      # une ligne d'un seul pixel d'épaisseur est un défaut de la photo
+    return cv2.resize((med * g[..., None]).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR).reshape(h, w, 3)
 def _detail(X, mur, det, ppm, chroma=.10):
-    """X : log de couleur, zones déjà retirées ; écarts au mur voisin, lignes d'architecture en entier, grain à moitié"""
+    """X : log de couleur, zones déjà retirées -> écarts des seules longues lignes d'architecture (bandeaux, corniches, refends : 6 m au moins ; pilastres, chaînes, descentes : deux étages au moins ; ou toute la façade si elle est plus petite).
+    Tout le reste est uni : un enduit lyonnais l'est presque, et le moteur ajoute lui-même le grain, la salissure sous les appuis, les encadrements"""
     h, w = mur.shape; k = 4 if ppm >= 12 else 3 if ppm > 7 else 2; ws, hs = max(2, w // k), max(2, h // k); m = ppm / k
     med = mdn0(X[mur]) if mur.sum() > 20 else mdn0(X.reshape(-1, 3)); R_ = X - med; L = R_ @ LUM; C = R_ - L[..., None]
-    # corps étrangers : ce qui tranche nettement et n'est pas une ligne (reste de vitre, enseigne, volet, feuillage)
-    g = int(.3 * ppm) | 1; O = ((np.abs(L) > .5) | (np.abs(C).max(-1) > .17)).astype(np.uint8); O = cv2.morphologyEx(O, cv2.MORPH_OPEN, np.ones((g, g), np.uint8)); O = cv2.dilate(O, np.ones((g, g), np.uint8)) > 0
+    g = int(.3 * ppm) | 1; O = ((np.abs(L) > .5) | (np.abs(C).max(-1) > .17)).astype(np.uint8); O = cv2.morphologyEx(O, cv2.MORPH_OPEN, np.ones((g, g), np.uint8)); O = cv2.dilate(O, np.ones((g, g), np.uint8)) > 0      # corps étrangers
     det = det & ~O; sur = mur & ~O & (np.abs(L) < .6)
     if sur.sum() < 30: return np.zeros((h, w, 3), np.float32), det
     W = cv2.resize(sur.astype(np.float32), (ws, hs), interpolation=cv2.INTER_AREA); A = cv2.resize(R_ * sur[..., None], (ws, hs), interpolation=cv2.INTER_AREA); n, d = A * 0., W * 0.
-    for s, p in ((.42, 1.), (1.1, .03), (3., .001)): n = n + p * cv2.GaussianBlur(A, (0, 0), s * m, borderType=cv2.BORDER_REPLICATE); d = d + p * cv2.GaussianBlur(W, (0, 0), s * m, borderType=cv2.BORDER_REPLICATE)
-    B = cv2.resize(n / np.maximum(d, 1e-5)[..., None], (w, h), interpolation=cv2.INTER_LINEAR)
-    P = det.astype(np.float32); D = (R_ - B) * P[..., None]; L = D @ LUM; C = D - L[..., None]; f = int(.75 * ppm) | 1; nh, nv = np.maximum(cv2.blur(P, (f, 1)), .15), np.maximum(cv2.blur(P, (1, f)), .15)
-    H, V = cv2.blur(L, (f, 1)) / nh, cv2.blur(L, (1, f)) / nv; S = np.where(np.abs(H) > np.abs(V), H, V); T = L - S                      # lignes horizontales et verticales, puis grain
-    ch, cv_ = cv2.blur(C, (f, 1)) / nh[..., None], cv2.blur(C, (1, f)) / nv[..., None]; C = np.where(np.abs(ch).max(-1, keepdims=True) > np.abs(cv_).max(-1, keepdims=True), ch, cv_)
-    b = np.clip(cv2.GaussianBlur(P, (0, 0), .06 * ppm) * 2 - 1, 0, 1) if ppm > 9 else P
-    return ((b * (_borne(S, .30, .15) + .5 * _borne(T, .14, .10)))[..., None] + b[..., None] * np.clip(C, -chroma, chroma)).astype(np.float32), det
+    for s, p in ((.7, 1.), (1.6, .03), (4., .001)): n = n + p * cv2.GaussianBlur(A, (0, 0), s * m, borderType=cv2.BORDER_REPLICATE); d = d + p * cv2.GaussianBlur(W, (0, 0), s * m, borderType=cv2.BORDER_REPLICATE)
+    B = cv2.resize(n / np.maximum(d, 1e-5)[..., None], (w, h), interpolation=cv2.INTER_LINEAR); P = det.astype(np.float32); D = ((R_ - B) * P[..., None]).astype(np.float32)
+    H = _longues(D, P, ppm, 6.5); V = _longues((D - H * P[..., None]).transpose(1, 0, 2), P.T, ppm, 6.).transpose(1, 0, 2); S = H + V; l = S @ LUM
+    return (_borne(l, .30, .15)[..., None] + np.clip(S - l[..., None], -.6 * chroma, .6 * chroma)).astype(np.float32), det
 def carte(c, mur, det, ppm, yc=0, vu=None, chroma=.10):
     """c : image du mur (BVR flottant, parties cachées déjà recopiées), mur : pixels sûrs de matière, det : pixels dont le détail compte (mur, moulures, bandeaux ; ni ouvertures, ni raccords), yc : bas du comble brisé (px)
     -> (M (h, w, 3) : multiplicateur de la teinte du mur, 1 en moyenne ; masque de la zone principale ; None ou écarts bruts (log) des autres zones)"""
