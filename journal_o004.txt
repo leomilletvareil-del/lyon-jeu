@@ -1,0 +1,66 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 07:00:36 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o004", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+466 répliques restent, ce lot en prend 28
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 07:02:24.420349372 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 87
+c2_32_marinier BON 4.239 {'prises': 3, 'duree': np.float64(4.08), 'per': 0.0, 'mos': 4.57, 'sim': 0.649, 'f0': 84.5, 's': 65.8} 
+c2_33_basile BON 4.474 {'prises': 3, 'duree': np.float64(7.29), 'per': 0.0, 'mos': 4.57, 'sim': 0.741, 'f0': 119.9, 's': 78.1} 
+c3_01_pinchard BON 3.976 {'prises': 3, 'duree': np.float64(4.01), 'per': 0.0, 'mos': 3.84, 'sim': 0.62, 'f0': 158.4, 's': 46.9} 
+c3_02_pinchard BON 4.063 {'prises': 3, 'duree': np.float64(5.34), 'per': 0.036, 'mos': 4.19, 'sim': 0.67, 'f0': 159.1, 's': 44.9} 
+c3_03_pinchard BON 3.47 {'prises': 3, 'duree': np.float64(4.49), 'per': 0.0, 'mos': 3.43, 'sim': 0.529, 'f0': 118.2, 's': 38.7} 
+c3_04_pinchard BON 4.174 {'prises': 3, 'duree': np.float64(4.33), 'per': 0.0, 'mos': 4.06, 'sim': 0.655, 'f0': 138.4, 's': 42.4} 
+c3_05_pinchard BON 3.915 {'prises': 3, 'duree': np.float64(4.67), 'per': 0.0, 'mos': 3.9, 'sim': 0.592, 'f0': 175.4, 's': 45.3} 
+c3_06_pinchard BON 3.8 {'prises': 3, 'duree': np.float64(5.81), 'per': 0.0, 'mos': 4.28, 'sim': 0.43, 'f0': 222.2, 's': 51.3} 
+c3_07_pinchard BON 3.604 {'prises': 3, 'duree': np.float64(5.08), 'per': 0.0, 'mos': 3.72, 'sim': 0.481, 'f0': 240.7, 's': 60.0} 
+c3_08_passant BON 4.126 {'prises': 3, 'duree': np.float64(4.18), 'per': 0.0, 'mos': 4.29, 'sim': 0.594, 'f0': 125.6, 's': 42.6} 
+c3_09_passant BON 3.603 {'prises': 3, 'duree': np.float64(3.77), 'per': 0.037, 'mos': 4.17, 'sim': 0.469, 'f0': 89.3, 's': 30.9} 
+c3_10_passant BON 4.574 {'prises': 3, 'duree': np.float64(3.17), 'per': 0.0, 'mos': 4.48, 'sim': 0.732, 'f0': 98.6, 's': 30.1} 
+c3_11_pinchard BON 4.356 {'prises': 3, 'duree': np.float64(5.62), 'per': 0.0, 'mos': 4.45, 'sim': 0.647, 'f0': 133.8, 's': 69.5} 
+c3_12_pinchard BON 4.283 {'prises': 6, 'duree': np.float64(6.03), 'per': 0.0, 'mos': 4.53, 'sim': 0.587, 'f0': 113.7, 's': 114.3} 
+c3_13_passante BON 3.962 {'prises': 3, 'duree': np.float64(2.81), 'per': 0.0, 'mos': 4.21, 'sim': 0.521, 'f0': 295.5, 's': 31.5} 
+c3_14_passante BON 4.286 {'prises': 3, 'duree': np.float64(3.24), 'per': 0.0, 'mos': 4.37, 'sim': 0.71, 'f0': 218.0, 's': 36.4} 
+c3_15_passante BON 4.395 {'prises': 3, 'duree': np.float64(5.84), 'per': 0.0, 'mos': 4.49, 'sim': 0.648, 'f0': 288.1, 's': 56.4} 
+c3_16_pinchard BON 4.093 {'prises': 6, 'duree': np.float64(5.35), 'per': 0.0, 'mos': 4.42, 'sim': 0.528, 'f0': 117.8, 's': 112.6} 
+c3_17_pinchard BON 4.262 {'prises': 3, 'duree': np.float64(3.53), 'per': 0.0, 'mos': 4.58, 'sim': 0.565, 'f0': 128.8, 's': 34.3} 
+c3_18_passant BON 3.743 {'prises': 3, 'duree': np.float64(1.7), 'per': 0.0, 'mos': 3.25, 'sim': 0.689, 'f0': 91.4, 's': 28.5} 
+c3_19_passant BON 4.229 {'prises': 3, 'duree': np.float64(3.24), 'per': 0.0, 'mos': 3.82, 'sim': 0.74, 'f0': 113.1, 's': 36.9} 
+c3_20_passant BON 4.334 {'prises': 3, 'duree': np.float64(3.62), 'per': 0.0, 'mos': 3.77, 'sim': 0.857, 'f0': 94.0, 's': 34.9} 
+c3_21_pinchard BON 4.068 {'prises': 3, 'duree': np.float64(7.06), 'per': 0.0, 'mos': 4.52, 'sim': 0.492, 'f0': 130.9, 's': 82.7} 
+c3_22_pinchard BON 3.726 {'prises': 3, 'duree': np.float64(5.8), 'per': 0.0, 'mos': 4.01, 'sim': 0.464, 'f0': 311.9, 's': 58.3} 
+c3_23_passante BON 4.093 {'prises': 3, 'duree': np.float64(1.55), 'per': 0.0, 'mos': 4.48, 'sim': 0.604, 'f0': 196.3, 's': 25.6} 
+c3_24_passante BON 4.0 {'prises': 3, 'duree': np.float64(3.41), 'per': 0.0, 'mos': 4.12, 'sim': 0.561, 'f0': 240.9, 's': 38.1} 
+c3_25_passante BON 3.81 {'prises': 3, 'duree': np.float64(3.7), 'per': 0.028, 'mos': 4.06, 'sim': 0.6, 'f0': 301.4, 's': 38.9} 
+c3_26_pinchard BON 3.295 {'prises': 3, 'duree': np.float64(6.73), 'per': 0.086, 'mos': 3.96, 'sim': 0.515, 'f0': 106.8, 's': 76.4} M. Bertet a fondé onze associations. Un seul membre, sa belle-mère. Il lit le jo
+temps moteur {'langue': 316, 'dit': 819, 'vae': 177} audio 129 s
+fini en 1542 s
+Thu Dec 24 07:26:51 UTC 2026
