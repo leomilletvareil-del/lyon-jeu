@@ -1,0 +1,65 @@
+outils à jour : outils du son 23/12 21:47
+Thu Dec 24 00:18:02 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o037", "etape": "vox", "faire": "voix.prod:ouvrier"}
+3388 répliques restent, ce lot en prend 34
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 00:19:43.363082720 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 80
+joueurs_33_zef BON 3.953 {'prises': 3, 'duree': np.float64(0.89), 'per': 0.0, 'mos': 4.52, 'sim': 0.519, 'f0': 167.3, 's': 63.5} 
+joueurs_34_zef BON 4.268 {'prises': 3, 'duree': np.float64(1.31), 'per': 0.0, 'mos': 4.51, 'sim': 0.585, 'f0': 177.9, 's': 37.6} 
+joueurs_35_zef BON 3.522 {'prises': 3, 'duree': np.float64(2.97), 'per': 0.0, 'mos': 3.29, 'sim': 0.551, 'f0': 115.5, 's': 57.1} 
+joueurs_36_zef BON 3.977 {'prises': 3, 'duree': np.float64(2.84), 'per': 0.0, 'mos': 4.49, 'sim': 0.458, 'f0': 261.3, 's': 81.7} 
+joueurs_37_zef BON 3.745 {'prises': 3, 'duree': np.float64(2.39), 'per': 0.048, 'mos': 4.35, 'sim': 0.533, 'f0': 148.0, 's': 61.3} 
+joueurs_38_zef BON 3.164 {'prises': 3, 'duree': np.float64(1.51), 'per': 0.071, 'mos': 3.77, 'sim': 0.462, 'f0': 149.1, 's': 43.8} Pas ici. Y'a du bruit ?
+joueurs_39_zef BON 3.684 {'prises': 3, 'duree': np.float64(2.25), 'per': 0.053, 'mos': 4.44, 'sim': 0.482, 'f0': 121.7, 's': 51.3} Pas ici, y'a pas assez de bruit.
+joueurs_40_zef BON 4.518 {'prises': 3, 'duree': np.float64(2.55), 'per': 0.0, 'mos': 4.53, 'sim': 0.694, 'f0': 135.7, 's': 59.5} 
+joueurs_41_zef BON 4.149 {'prises': 3, 'duree': np.float64(2.0), 'per': 0.0, 'mos': 4.25, 'sim': 0.596, 'f0': 164.6, 's': 51.0} 
+joueurs_42_zef BON 3.841 {'prises': 3, 'duree': np.float64(1.21), 'per': 0.0, 'mos': 3.64, 'sim': 0.654, 'f0': 125.5, 's': 32.7} 
+joueurs_43_zef BON 4.297 {'prises': 3, 'duree': np.float64(2.61), 'per': 0.0, 'mos': 4.18, 'sim': 0.681, 'f0': 136.7, 's': 66.3} 
+ambiance_zef_01_zef BON 3.736 {'prises': 3, 'duree': np.float64(1.68), 'per': 0.0, 'mos': 3.44, 'sim': 0.611, 'f0': 206.5, 's': 49.9} 
+ambiance_zef_02_zef BON 3.792 {'prises': 3, 'duree': np.float64(3.59), 'per': 0.037, 'mos': 4.02, 'sim': 0.636, 'f0': 119.3, 's': 93.0} 
+ambiance_zef_03_zef BON 4.056 {'prises': 3, 'duree': np.float64(3.53), 'per': 0.0, 'mos': 3.98, 'sim': 0.649, 'f0': 149.9, 's': 85.3} 
+ambiance_zef_04_zef BON 4.078 {'prises': 3, 'duree': np.float64(2.51), 'per': 0.0, 'mos': 4.15, 'sim': 0.589, 'f0': 143.9, 's': 64.2} 
+ambiance_zef_05_zef BON 4.017 {'prises': 6, 'duree': np.float64(2.19), 'per': 0.0, 'mos': 4.35, 'sim': 0.511, 'f0': 172.3, 's': 164.6} 
+ambiance_zef_06_zef BON 3.773 {'prises': 3, 'duree': np.float64(2.84), 'per': 0.057, 'mos': 3.84, 'sim': 0.683, 'f0': 153.5, 's': 74.2} 33 ans, une camionnette. Il y en a qui ont moins.
+ambiance_zef_07_zef BON 4.231 {'prises': 3, 'duree': np.float64(4.03), 'per': 0.0, 'mos': 4.42, 'sim': 0.631, 'f0': 101.6, 's': 89.7} 
+ambiance_zef_08_zef BON 4.121 {'prises': 3, 'duree': np.float64(3.2), 'per': 0.0, 'mos': 4.34, 'sim': 0.577, 'f0': 237.2, 's': 69.9} 
+ambiance_zef_09_zef BON 3.989 {'prises': 3, 'duree': np.float64(2.73), 'per': 0.0, 'mos': 3.66, 'sim': 0.696, 'f0': 144.5, 's': 64.1} 
+ambiance_zef_10_zef BON 3.952 {'prises': 3, 'duree': np.float64(3.57), 'per': 0.023, 'mos': 3.95, 'sim': 0.651, 'f0': 139.4, 's': 76.3} 
+ambiance_zef_11_zef BON 4.245 {'prises': 3, 'duree': np.float64(4.81), 'per': 0.0, 'mos': 4.44, 'sim': 0.654, 'f0': 129.3, 's': 125.0} 
+ambiance_zef_12_zef BON 3.961 {'prises': 3, 'duree': np.float64(3.41), 'per': 0.0, 'mos': 4.34, 'sim': 0.488, 'f0': 153.2, 's': 73.0} 
+ambiance_zef_13_zef BON 3.87 {'prises': 3, 'duree': np.float64(2.27), 'per': 0.069, 'mos': 4.36, 'sim': 0.63, 'f0': 176.0, 's': 57.0} Quand il y a de la lumière en haut, je me demande chez qui ?
+ambiance_zef_14_zef BON 3.774 {'prises': 3, 'duree': np.float64(2.15), 'per': 0.0, 'mos': 3.33, 'sim': 0.658, 'f0': 119.6, 's': 53.9} 
+ambiance_zef_15_zef BON 3.85 {'prises': 3, 'duree': np.float64(3.18), 'per': 0.071, 'mos': 4.45, 'sim': 0.604, 'f0': 158.8, 's': 67.2} Il pleuvait, il pleut, c'est la version officielle.
+ambiance_zef_16_zef BON 3.319 {'prises': 3, 'duree': np.float64(2.36), 'per': 0.059, 'mos': 3.46, 'sim': 0.6, 'f0': 107.5, 's': 62.0} Bonne mouillée, morale mouillée.
+ambiance_zef_17_zef BON 3.78 {'prises': 3, 'duree': np.float64(3.57), 'per': 0.0, 'mos': 4.22, 'sim': 0.436, 'f0': 180.2, 's': 66.9} 
+ambiance_zef_18_zef BON 4.35 {'prises': 3, 'duree': np.float64(3.96), 'per': 0.028, 'mos': 4.53, 'sim': 0.694, 'f0': 134.1, 's': 84.6} 
+temps écoulé
+temps moteur {'langue': 693, 'dit': 1163, 'vae': 73} audio 83 s
+fini en 2111 s
+Thu Dec 24 00:53:48 UTC 2026
