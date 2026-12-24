@@ -57,6 +57,8 @@ const PILE = new Int32Array(128);
 export class Volumes {
   constructor() { this.m = new Map(); }
   ajoute(cle, buf) { const v = new Volume(cle, buf); this.m.set(cle, v); return v; }
+  /** volume déjà monté dans l'ouvrier (travaux.js) : rien à calculer ici */
+  pose(v) { this.m.set(v.cle, Object.assign(Object.create(Volume.prototype), v)); }
   retire(cle) { this.m.delete(cle); }
   /** o, d : {x, y, z} (d de longueur 1) -> { t, x, y, z, nx, ny, nz, matiere, quoi: 'monument', cle } | null */
   rayon(o, d, portee = 200) {

@@ -63,3 +63,13 @@ Règle des trois notes (mi, sol dièse, si) : on n'en entend que deux avant la m
 - Événements émis : `fete { nom: 'lumieres', actif }` (8 décembre : VIE et LUMIÈRE peuvent allumer les fenêtres), `eclairage { actif, raison }`, `decision { cle, valeur }`, `histoire_finie { fin, marcel }`.
 - Choix gardés dans `save.recit` : morts_quai (noms), aime, clans, h32_app, film, fin (`acte` | `argent` | `image`), marcel (`tenue` | `lachee`), fini.
 - Images plan par plan : `node tools/histoire/plans.mjs --joue h26 --q moyenne` (ferme : `{"outil":"tools/histoire/plans.mjs","args":["--joue","h26"],"garde":"shots/smoke"}`).
+
+### Le 24 décembre, ce qui s'ajoute encore
+- `h.pose(q, [x, z, cap])` : pose quelqu'un, ou le joueur, à une place, sur une coupe. `h.scene(b, { debut: { camera, duree }, plans: { 2: { avant: { camera, duree, action }, … } } })` : plans muets, au début ou avant une réplique. `h.scene({ l: [répliques] })` : une liste au lieu d'un bloc.
+- `joueur.js` : `h.moi().joue(nom, { boucle, duree })`, `.parle`, `finGeste` : les gestes des acteurs, pour le corps du joueur.
+- `cadre.js` : une place est refusée dans un immeuble, dans un accessoire (`m.gabarits`, rempli par `objet` et `coque`), dans la voiture d'un autre ; quelqu'un d'assis est filmé du côté où il est tourné.
+- Pendant une scène : à chaque coupe, celui qui parle fait face à celui qui écoute (sauf `fixe: true`, `a.fixe`, `a.libre`) ; l'objectif suit une tête qui se lève ; les passants à moins de deux mètres de la conversation ne sont pas dessinés.
+- `accessoires.js` : `chauffe(h, 'couronne')` (fabrique une forme d'avance), `marionnette(h, acteur)` (Gnafron au bout du bras), et de nouveaux objets : couronne, cygne, longuevue, serenite, gueridon, aspirateur, balai, niche. Toiles : ruban, ruban_mardi, douceur.
+- `epreuves.js` : `longuevue(jeu, { veut, mode, surPhoto, surVolet, surVie })`.
+- Contrôles : `node tools/histoire/franchir.mjs [h33 …]` (un vrai chemin à pied jusqu'à chaque but, dans les pièces) ; `node tools/histoire/plans.mjs --joue h01 --q haute` (une image par plan ; erreurs du navigateur dans le journal).
+- Un personnage créé dans une pièce qui n'est pas encore chargée est remis à sa place à l'entrée (`remet`). Ne jamais donner un point de pièce à `regarde` : seulement `{ x, z }`, sinon les gens fixent le plafond.

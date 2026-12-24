@@ -55,7 +55,7 @@ def modeles(sauf=()):
     except Exception: return []
 def garde_modeles(D, par=26):
     """ajoute les meilleures façades du secteur à la réserve : au plus `par` par style et par tranche de hauteur"""
-    L = modeles({t[0]['id'] for t in D}) + [({k: b[k] for k in ('id', 'c', 'style', 'an')}, {k: f[k] for k in ('cl', 'L', 'v0', 'v1', 'sol', 'poly', 'o', 'd', 'n')} | {'rue': f.get('rue')}, {k: r[k] for k in ('e', 'lo', 'px', 'T', 'vu', 'Ly', 'Lx', 'rd', 'bas', 'etat', '_ex')}) for b, f, r in D]
+    L = modeles({t[0]['id'] for t in D}) + [({k: b[k] for k in ('id', 'c', 'style', 'an')}, {k: f[k] for k in ('cl', 'L', 'v0', 'v1', 'sol', 'poly', 'o', 'd', 'n')} | {'rue': f.get('rue')}, {k: r[k] for k in ('e', 'lo', 'px', 'T', 'vu', 'Ly', 'Lx', 'rd', 'bas', 'etat', '_ex', 'v') if k in r}) for b, f, r in D]
     G = {}
     for t in L: G.setdefault((t[0]['style'], int((t[1]['v1'] - t[1]['v0']) // 6)), []).append(t)
     L = [t for g in G.values() for t in sorted(g, key=lambda t: -t[2]['vu'] - .6 * al(t[0]['id']))[:par]]; pickle.dump(L, open(MOD + '.tmp', 'wb'), protocol=4); os.replace(MOD + '.tmp', MOD)
