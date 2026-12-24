@@ -1,0 +1,62 @@
+(9, 10) 22 façades à commerces, 0 panoramas utiles, 0 à recaler
+0 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {} 0 s
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_lot.py", line 15, in lot
+    poses(I, J, duree=duree - (t - t0)); D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); print('  poses', round(time.time() - t), 's', flush=True); Q = accorde(I, J, D); pickle.dump(Q, open(f'{EQ}poses/a_{I}_{J}.pkl', 'wb')); print('  accord', round(time.time() - t), 's', flush=True); r = robes(I, J, hd='LYON_SD' not in os.environ)
+                                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raw/eq_devantures/poses/s_9_10.pkl'
+ÉCHEC 9,10
+(7, 10) 11 façades à commerces, 45 panoramas utiles, 45 à recaler
+45 / 45 20 s
+45 panoramas, 3 du relevé de la Métropole ; 14 recalés à moins de 11 cm ; 15 douteux ; {'pas assez de murs connus autour': 16} 20 s
+  poses 20 s
+  liaisons : 19 paires, 433 points ; 0 panoramas repris d’après leurs voisins 1 s
+  liaisons : 21 paires, 465 points ; 18 panoramas repris d’après leurs voisins 2 s
+  glissement le long de la rue, séquence 0 : [4.5, 4.5, 4.5, 4.25, 4.0, 1.0, 1.0, 1.0, 1.25, 1.25, 1.5, 1.75, 1.75] gain 0.118 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 1 : [1.0, 1.0, 1.25, 1.5, 1.5, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5] gain 0.093 ; 0 votes du relevé, écart 0.0 m
+   3 s
+  liaisons : 33 paires, 823 points ; 18 panoramas repris d’après leurs voisins 4 s
+  accord entre prises 0.044 m ; vraies fenêtres 0.052 m, tenues à part 0.091 m ( 60 ) ; relevé de la Métropole déplacé de [0.43, 0.45] m 6 s
+  hauteurs d’appareil {459: 2.11, 843: 2.02, 3188: 2.13}
+  accord 26 s
+[0;93m2026-12-24 00:19:25.453313740 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 00:19:25.454641326 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+11 / 11 façades, 2 photographiées 31 s
+  enseignes :  0 façades décalées de 0 m, refaites
+[0;93m2026-12-24 00:19:56.457266837 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  photos (7, 10) {'échecs': 0, 'intrus effacés': 0, 'façades mal calées': 2, 'façades recalées': 0, 'mesurées': 7, 'boutiques': 7, 'refusées : autre enseigne': 1, 'refusées : photo ancienne sans enseigne lue': 2, 'façades': 2, 'noms lus': 2} 0 pages, 0.0 Mo 12 s
+(7, 10) 2 façades photographiées, 0.2 Mo, 69 s ; photos gardées 18M
+(5, 9) 24 façades à commerces, 53 panoramas utiles, 53 à recaler
+53 / 53 26 s
+53 panoramas, 17 du relevé de la Métropole ; 47 recalés à moins de 11 cm ; 6 douteux ; {} 26 s
+  poses 26 s
+  liaisons : 160 paires, 3927 points ; 0 panoramas repris d’après leurs voisins 3 s
+  liaisons : 149 paires, 3539 points ; 20 panoramas repris d’après leurs voisins 7 s
+  glissement le long de la rue, séquence 1 : [1.0, 0.75, 0.5, 0.25, 0.0, 0.5, 0.25, 0.0, -0.25, 0.5, 0.5, 0.0, -0.5, -0.75, -0.5, -0.75, -0.75, -0.75] gain 0.254 ; 3 votes du relevé, écart 7.25 m
+  glissement le long de la rue, séquence 2 : [0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.5, 0.75, 0.75, 0.25, 0.0, 2.25, 2.0, 1.75] gain 0.153 ; 11 votes du relevé, écart 0.31 m
+   9 s
+  liaisons : 231 paires, 5469 points ; 20 panoramas repris d’après leurs voisins 13 s
+  accord entre prises 0.107 m ; vraies fenêtres 0.062 m, tenues à part 0.062 m ( 164 ) ; relevé de la Métropole déplacé de [0.49, 0.62] m 16 s
+  hauteurs d’appareil {489: 2.6, 1145: 2.15, 1711: 2.25}
+  accord 42 s
+24 / 24 façades, 18 photographiées 43 s
+  enseignes :  0 façades décalées de 0 m, refaites
+  photos (5, 9) {'échecs': 0, 'intrus effacés': 11, 'façades mal calées': 5, 'façades recalées': 3, 'mesurées': 16, 'boutiques': 17, 'refusées : autre enseigne': 5, 'refusées : photo ancienne sans enseigne lue': 9, 'façades': 18, 'noms lus': 3, 'refusées : floue': 0, 'livrées': 2} 1 pages, 0.03 Mo 10 s
+(5, 9) 18 façades photographiées, 0.5 Mo, 95 s ; photos gardées 40M
+(10, 10) 15 façades à commerces, 36 panoramas utiles, 36 à recaler
+36 / 36 16 s
+36 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 24 douteux ; {'pas de mur connu autour': 1, 'pas assez de murs connus autour': 11} 16 s
+  poses 16 s
+  liaisons : 0 paires, 0 points ; 0 panoramas repris d’après leurs voisins 1 s
+  accord 18 s
+15 / 15 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(10, 10) 0 façades photographiées, 0.0 Mo, 18 s ; photos gardées 46M
+(4, 10) 2 façades à commerces, 0 panoramas utiles, 0 à recaler
+0 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {} 0 s
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_lot.py", line 15, in lot
+    poses(I, J, duree=duree - (t - t0)); D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); print('  poses', round(time.time() - t), 's', flush=True); Q = accorde(I, J, D); pickle.dump(Q, open(f'{EQ}poses/a_{I}_{J}.pkl', 'wb')); print('  accord', round(time.time() - t), 's', flush=True); r = robes(I, J, hd='LYON_SD' not in os.environ)
+                                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raw/eq_devantures/poses/s_4_10.pkl'
+ÉCHEC 4,10
