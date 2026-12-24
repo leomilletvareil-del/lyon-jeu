@@ -57,7 +57,7 @@ const MAP = /* glsl */`
 #else
   mPhoto = texture2D(map, vMapUv).rgb;
 #endif
-  mLum = dot(mPhoto, vec3(.3, .59, .11)); if (vMH.w > 0. && mMat != 5. && mMat != 11. && mMat != 13.) mPhoto = mix(mPhoto, mLum * vec3(1.2, .945, .74), vMH.w); diffuseColor.rgb = mPhoto; // photo prise au soleil bas : ramenée vers la teinte de la pierre vue de la rue mNor = normalize(vMN); if (!gl_FrontFacing) mNor = -mNor;
+  mLum = dot(mPhoto, vec3(.3, .59, .11)); if (vMH.w > 0. && mMat != 5. && mMat != 11. && mMat != 13.) mPhoto = mix(mPhoto, mLum * vec3(1.2, .945, .74), vMH.w); diffuseColor.rgb = mPhoto; /* photo prise au soleil bas : ramenée vers la teinte de la pierre vue de la rue */ mNor = normalize(vMN); if (!gl_FrontFacing) mNor = -mNor;
   if (mMat == 4. || mMat == 16.) diffuseColor.rgb = mPhoto * mix(.35, .95, smoothstep(.18, .5, mLum));
   else if (mMat == 5.) diffuseColor.rgb = vec3(1., .66, .2) * mix(.55, 1.05, smoothstep(.0, .55, mLum));
   else if (mMat == 13.) diffuseColor.rgb = mix(vec3(mLum), mPhoto, .6) * .30 + .012; // vu de dehors le jour, un vitrail est presque noir

@@ -2,6 +2,22 @@
 
 **Pour reprendre** : `cd /home/claude/raw/eq_photo && nohup setsid ./boucle.sh >> boucle.log 2>&1 &` : le centre (30 secteurs, le plus vu d'abord) puis toute la ville, tout seul ; une seconde boucle s'arrête d'elle-même. État : `eq_photo/etat.json` (par secteur : version, secondes de processeur, Mo). Après toute modification validée des outils : `./fige.sh` (la boucle travaille sur la copie figée `eq_photo/chaine/`).
 
+## 24 décembre, 6 h 50
+- **En ligne : version 11 réparée** (publiée à 6 h 32). Cinq des six immeubles manquants du centre remis à 2 h 38 (`eq_photo/qual/remet6.py`, puis `greffe.py`) ; le sixième, 69382AK50, est une fiche vide de la maquette.
+- **Version 12 partie : `ville-064609`** (toute la ville) et l'essai `essai12b-064134` (2_4, 8_2, 6_3). **Ne récolter la ville qu'après avoir regardé les planches de l'essai** (`tools/ferme/facades.sh recolte ville-064609`). `ville-021523` et `essai12-020955` sont abandonnés (erreur dans `prepare_vues` : aucune façade complétée depuis la rue ; annulé par moi à 2 h 40).
+- **Murs sales : corrigés à la source** (`propre._detail`, `_longues`) : l'image proche ne garde que la couleur, les zones de matière et les longues lignes (6 m, ou deux étages, d'accord sur les trois quarts de leur longueur). Avant, un trait de 75 cm suffisait : halos de fenêtres, bords d'ombre et fenêtres mal lues devenaient des taches et des arcs fantômes, que le moteur creusait encore. Comparer : `eq_photo/qual/avap.py`.
+- Volumes du laser : chaque mur est orienté d'après le toit qu'il porte (`immeubles.oriente`) ; marques `hors` (commune voisine) et `mo` (monument) prises en compte ; un immeuble « refait » ancien (avant 2016, écart de moins de 8 m) garde sa photo.
+
+## 24 décembre, 2 h 30
+**Où en est-on**
+- **Version 11 récoltée, puis réparée sur place** : mon contrôle a trouvé 4 858 volumes du laser sans murs (toits flottants) et 96 immeubles « refaits » retirés sans remplaçant. `eq_photo/qual/repare11.py` retire ces volumes et remet les immeubles (images reprises de la version 9) ; 41 secteurs lointains sont remis en version 9. Contrôle : `eq_photo/qual/controle11.py`.
+- **Version 12 partie sur la ferme : `ville-021523`** (223 secteurs) et l'essai `essai12-020955` (2_3, 6_3, 8_2, 0_8, avec planches `essai_I_J.jpg`). Récolte : `tools/ferme/facades.sh recolte ville-021523`, **après avoir regardé les planches de l'essai**.
+- Version 12 : volumes du laser avec leurs murs (retournés dans `immeubles.py`), un immeuble « refait » ne part que si un volume neuf couvre sa place, plus de fenêtres inventées sur les murs aveugles (lot `mur`), fenêtres soudées sur deux étages séparées quand une travée voisine sert de repère, bureaux tout en verre en mur-rideau, image proche des monuments (`mo`), `rd.tm` = couleur mesurée du mur au rez-de-chaussée, immeubles neufs lus dans les vues de rue d'après mars 2023, 25 227 panoramas accordés par DEVANTURES.
+- Garde-fous ajoutés à la récolte : un secteur dont plus de 4 % des immeubles n'ont aucun mur, ou qui perd plus de 2 % de ses immeubles, est refusé.
+**Leçon** : regarder un secteur contenant les données nouvelles AVANT d'envoyer toute la ville, et compter les murs, pas seulement les immeubles.
+**Comptage honnête (version 9, 60 façades au hasard) : 15 réussies, 26 moyennes, 19 ratées** (`docs/EXACTITUDE.md`, planches `eq_photo/pl/v9_0..3.jpg`). À refaire sur les mêmes façades avec la version 12.
+**Reste faible** : façades cachées des rues étroites, immeubles récents complexes (balcons, bardages colorés), fenêtres soudées sans travée voisine, couleurs vives un peu affadies.
+
 ## 23 décembre, 21 h
 **Fait**
 - 20 h 30 : **toute la ville récoltée et posée en version 9** : 223 secteurs, 24 503 immeubles, `s_*` 101 Mo + `p_*` 42 Mo, aucun refusé. 40 263 façades ont leur couleur mesurée depuis la rue. Chef prévenu (« ville posée »).

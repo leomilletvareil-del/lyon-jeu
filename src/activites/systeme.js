@@ -14,6 +14,7 @@ const MODULES = {
   collections: () => import('./collections.js'),
   rue: () => import('./rue.js'),
   applis: () => import('./applis.js'),
+  accroches: () => import('./accroches.js'),
 };
 export async function creer(jeu) {
   const A = (jeu.activites = new Noyau(jeu)), bruits = new Bruits(jeu); A.bruits = bruits;
