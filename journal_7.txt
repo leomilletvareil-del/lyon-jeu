@@ -1,0 +1,47 @@
+(3, 3) 135 façades à commerces, 946 panoramas utiles, 946 à recaler
+344 / 946 150 s
+691 / 946 339 s
+937 / 946 457 s
+946 / 946 475 s
+946 panoramas, 276 du relevé de la Métropole ; 706 recalés à moins de 11 cm ; 228 douteux ; {'pas assez de murs connus autour': 9, 'position au milieu des immeubles': 3} 475 s
+  poses 475 s
+  liaisons : 2892 paires, 69661 points ; 0 panoramas repris d’après leurs voisins 57 s
+  liaisons : 2924 paires, 71945 points ; 401 panoramas repris d’après leurs voisins 110 s
+  glissement le long de la rue, séquence 0 : [1.5, 1.5, 0.5, -0.5, -0.5, -0.5, -0.25, -0.25, -0.25, -0.25, -0.25, -1.25, -2.25, -2.75, -2.0, -0.75] gain 0.05 ; 152 votes du relevé, écart 1.22 m
+  glissement le long de la rue, séquence 1 : [4.0, 4.0, 4.25, 4.5, 4.5, 4.5, 4.5, 4.5, 4.75, 5.0, 5.25, 5.25, 5.5, 5.75] gain 0.404 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 3 : [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] gain 0.062 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 4 : [-0.25, -0.25, 0.0, -1.0, 0.0, 0.0, 0.0, 0.5, 0.0, -0.25, -0.5, -0.5, 0.0] gain 0.127 ; 7 votes du relevé, écart 1.0 m
+  glissement le long de la rue, séquence 5 : [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 0.75, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.5, 0.5, 0.25, 0.0, -3.0, -2.5, -2.0] gain 0.177 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 7 : [0.25, 0.25, 0.25, 0.25, 0.25] gain 0.165 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 8 : [-0.5, -0.5, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25] gain 0.077 ; 23 votes du relevé, écart 0.7 m
+  glissement le long de la rue, séquence 9 : [0.25, 0.75, 1.25, 1.5, 1.5, 0.25, -0.25, 1.75, -1.5, -0.5, 0.0, -0.25, -0.25] gain 0.062 ; 258 votes du relevé, écart 1.0 m
+  glissement le long de la rue, séquence 10 : [0.5, 0.25, 0.0, -0.25, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5] gain 0.033 ; 4 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 11 : [0.25, 5.25, 6.25, 6.5, 1.75, 2.0, 2.0, 0.0, 0.5, -0.75, -1.0, 0.0, 1.0] gain 0.099 ; 77 votes du relevé, écart 2.5 m
+  glissement le long de la rue, séquence 12 : [-5.0, -5.0, 1.0, 1.25, 1.75, 0.5, 0.5, 0.5, 0.75, -3.5, -3.5, -3.5, -3.5, -3.5, -3.5, -3.5, -3.5, -3.75, -4.0, -4.0, -4.0] gain 0.122 ; 39 votes du relevé, écart 0.45 m
+  glissement le long de la rue, séquence 14 : [0.75, 1.0, 0.25] gain 0.158 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 15 : [-0.5, -0.5, -0.25, 0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.5, 0.75, 0.75, 0.75, 0.75] gain 0.04 ; 1 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 16 : [2.0, 2.0, 2.5, 2.25, 2.25, 2.25] gain 0.175 ; 15 votes du relevé, écart 0.12 m
+  glissement le long de la rue, séquence 17 : [0.5, 0.5, 0.25, 0.25, 0.0, -0.25, -0.5] gain 0.219 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 19 : [4.0, 4.0] gain 0.311 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 20 : [-1.75] gain 0.111 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 21 : [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.0, 0.0, 0.0, -0.25, -0.25] gain 0.003 ; 23 votes du relevé, écart 1.0 m
+  glissement le long de la rue, séquence 23 : [-1.75, -1.25, -1.0, -1.0, -0.75, -0.5, 0.0, 0.25, 0.5, 1.0, 1.75, 1.0, 1.0] gain 0.075 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 25 : [2.0] gain -0.173 ; 5 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 26 : [-1.5, -1.25, -0.75, -0.75, -0.75, -0.75, -0.25, 0.0, 0.25, 0.25, 0.25, 0.0] gain 0.28 ; 56 votes du relevé, écart 0.23 m
+  glissement le long de la rue, séquence 27 : [-1.25, -1.25, -1.25, -1.25, -1.25, -1.25, -1.25, -1.25, -1.5, -1.75, -2.0, -2.0, -2.0, -2.0, -2.0] gain 0.06 ; 1 votes du relevé, écart 2.5 m
+  glissement le long de la rue, séquence 28 : [-0.25, -0.25, -0.25, -0.75] gain 0.133 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 29 : [5.75, 5.75, 5.5] gain 0.305 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 30 : [-2.0, -2.0] gain -0.105 ; 21 votes du relevé, écart 0.12 m
+   153 s
+  liaisons : 5114 paires, 122668 points ; 401 panoramas repris d’après leurs voisins 209 s
+  accord entre prises 0.086 m ; vraies fenêtres 0.054 m, tenues à part 0.054 m ( 5385 ) ; relevé de la Métropole déplacé de [0.45, 0.66] m 262 s
+  hauteurs d’appareil {48: 2.11, 265: 2.06, 469: 2.31, 600: 2.16, 619: 2.3, 623: 2.28, 833: 2.08, 883: 1.99, 1067: 2.02, 1076: 2.24, 1098: 1.99, 1179: 2.27, 1324: 2.12, 1357: 2.08, 1471: 2.15, 1502: 2.24, 1646: 1.98, 1682: 2.37, 1695: 2.29, 1856: 2.07, 1918: 2.19, 1942: 1.93, 2373: 2.36, 2474: 2.29, 2553: 2.18, 2582: 1.89, 2609: 1.57, 3007: 2.29, 3037: 1.92, 3046: 1.98, 3109: 1.81}
+  accord 737 s
+40 / 135 façades, 28 photographiées 79 s
+80 / 135 façades, 63 photographiées 268 s
+120 / 135 façades, 103 photographiées 453 s
+135 / 135 façades, 118 photographiées 504 s
+  enseignes :  7 façades décalées de 3.0 m, refaites
+  après correction, encore décalées : 2
+  photos (3, 3) {'échecs': 0, 'intrus effacés': 80, 'façades mal calées': 13, 'façades recalées': 27, 'mesurées': 192, 'boutiques': 193, 'refusées : autre enseigne': 33, 'refusées : photo ancienne sans enseigne lue': 80, 'refusées : floue': 0, 'façades': 118, 'noms lus': 71, 'refusées : la rue derrière': 5, 'livrées': 75, 'refusées : enseigne coupée': 5, 'refusées : vitrage introuvable': 1} 6 pages, 0.97 Mo 128 s
+(3, 3) 118 façades photographiées, 8.0 Mo, 1389 s ; photos gardées 473M
