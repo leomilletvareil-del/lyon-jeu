@@ -1,0 +1,92 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 05:12:18 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o033", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+319 répliques restent, ce lot en prend 54
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 05:14:17.803875623 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 84
+ambiance_mutuelle_90_mutualiste BON 4.166 {'prises': 2, 'duree': np.float64(3.53), 'per': 0.028, 'mos': 4.28, 'sim': 0.682, 'f0': 148.2, 's': 42.7} 
+ambiance_mutuelle_91_mutualiste BON 3.934 {'prises': 2, 'duree': np.float64(3.67), 'per': 0.05, 'mos': 4.08, 'sim': 0.865, 'f0': 117.2, 's': 29.9} 
+ambiance_mutuelle_92_mutualiste BON 4.498 {'prises': 2, 'duree': np.float64(3.4), 'per': 0.0, 'mos': 4.24, 'sim': 0.772, 'f0': 121.3, 's': 19.6} 
+ambiance_mutuelle_93_mutualiste BON 4.291 {'prises': 2, 'duree': np.float64(3.18), 'per': 0.0, 'mos': 4.04, 'sim': 0.853, 'f0': 128.0, 's': 18.5} 
+ambiance_mutuelle_94_mutualiste BON 4.151 {'prises': 2, 'duree': np.float64(2.55), 'per': 0.0, 'mos': 3.81, 'sim': 0.782, 'f0': 104.4, 's': 17.0} 
+ambiance_mutuelle_95_mutualiste BON 3.88 {'prises': 2, 'duree': np.float64(2.98), 'per': 0.071, 'mos': 4.11, 'sim': 0.833, 'f0': 121.0, 's': 24.2} Il y a encore de la lumière chez Solène. Elle compte les gens qui ne dorment pas
+ambiance_mutuelle_96_mutualiste BON 4.488 {'prises': 2, 'duree': np.float64(3.27), 'per': 0.0, 'mos': 4.37, 'sim': 0.784, 'f0': 220.8, 's': 25.7} 
+ambiance_mutuelle_97_mutualiste BON 4.167 {'prises': 2, 'duree': np.float64(3.43), 'per': 0.0, 'mos': 3.83, 'sim': 0.804, 'f0': 247.5, 's': 29.9} 
+ambiance_mutuelle_98_mutualiste BON 4.251 {'prises': 2, 'duree': np.float64(3.23), 'per': 0.0, 'mos': 4.11, 'sim': 0.775, 'f0': 209.2, 's': 18.8} 
+ambiance_mutuelle_99_mutualiste BON 4.293 {'prises': 2, 'duree': np.float64(3.75), 'per': 0.0, 'mos': 4.34, 'sim': 0.769, 'f0': 228.0, 's': 20.3} 
+ambiance_mutuelle_100_mutualiste BON 3.222 {'prises': 2, 'duree': np.float64(1.59), 'per': 0.071, 'mos': 2.97, 'sim': 0.736, 'f0': 242.0, 's': 13.5} On jure, on dormira. Faudra en discuter.
+ambiance_mariniers_01_marinier BON 3.395 {'prises': 2, 'duree': np.float64(1.31), 'per': 0.0, 'mos': 3.56, 'sim': 0.426, 'f0': 248.5, 's': 15.8} 
+ambiance_mariniers_02_marinier BON 2.953 {'prises': 4, 'duree': np.float64(1.89), 'per': 0.059, 'mos': 3.14, 'sim': 0.491, 'f0': 233.7, 's': 35.0} Là, y'a un poisson hors de l'eau !
+ambiance_mariniers_03_marinier BON 4.142 {'prises': 2, 'duree': np.float64(1.95), 'per': 0.0, 'mos': 4.19, 'sim': 0.608, 'f0': 174.1, 's': 16.7} 
+ambiance_mariniers_04_marinier BON 3.723 {'prises': 2, 'duree': np.float64(1.62), 'per': 0.0, 'mos': 3.88, 'sim': 0.495, 'f0': 181.9, 's': 12.6} 
+ambiance_mariniers_05_marinier BON 3.977 {'prises': 2, 'duree': np.float64(2.71), 'per': 0.0, 'mos': 4.08, 'sim': 0.572, 'f0': 120.8, 's': 16.3} 
+ambiance_mariniers_06_marinier BON 3.107 {'prises': 2, 'duree': np.float64(2.35), 'per': 0.067, 'mos': 3.79, 'sim': 0.442, 'f0': 135.9, 's': 15.9} Toi, tu montais ou tu coules ?
+ambiance_mariniers_07_marinier BON 3.71 {'prises': 2, 'duree': np.float64(2.1), 'per': 0.0, 'mos': 3.34, 'sim': 0.631, 'f0': 119.9, 's': 13.6} 
+ambiance_mariniers_08_marinier BON 3.318 {'prises': 2, 'duree': np.float64(1.65), 'per': 0.0, 'mos': 3.0, 'sim': 0.531, 'f0': 204.1, 's': 10.7} 
+ambiance_mariniers_09_marinier BON 2.833 {'prises': 2, 'duree': np.float64(0.69), 'per': 0.0, 'mos': 3.45, 'sim': 0.198, 'f0': 382.9, 's': 8.1} 
+ambiance_mariniers_10_marinier BON 2.069 {'prises': 2, 'duree': np.float64(2.51), 'per': 0.182, 'mos': 3.96, 'sim': 0.401, 'f0': 102.9, 's': 14.1} Un sec, un comble.
+ambiance_mariniers_11_marinier BON 4.216 {'prises': 2, 'duree': np.float64(1.63), 'per': 0.0, 'mos': 3.98, 'sim': 0.694, 'f0': 145.3, 's': 14.0} 
+ambiance_mariniers_12_marinier BON 3.616 {'prises': 2, 'duree': np.float64(1.96), 'per': 0.0, 'mos': 3.73, 'sim': 0.484, 'f0': 116.6, 's': 11.5} 
+ambiance_mariniers_13_marinier BON 4.25 {'prises': 2, 'duree': np.float64(2.3), 'per': 0.037, 'mos': 4.63, 'sim': 0.648, 'f0': 169.6, 's': 18.4} 
+ambiance_mariniers_14_marinier BON 3.702 {'prises': 2, 'duree': np.float64(1.36), 'per': 0.0, 'mos': 3.49, 'sim': 0.642, 'f0': 104.7, 's': 10.7} 
+ambiance_mariniers_15_marinier BON 3.029 {'prises': 2, 'duree': np.float64(1.28), 'per': 0.083, 'mos': 3.62, 'sim': 0.471, 'f0': 162.1, 's': 9.2} Et je remonte le courant !
+ambiance_mariniers_16_marinier BON 4.075 {'prises': 2, 'duree': np.float64(2.59), 'per': 0.0, 'mos': 4.1, 'sim': 0.6, 'f0': 230.9, 's': 15.5} 
+ambiance_mariniers_17_marinier BON 3.9 {'prises': 4, 'duree': np.float64(2.03), 'per': 0.0, 'mos': 4.31, 'sim': 0.468, 'f0': 160.8, 's': 26.9} 
+ambiance_mariniers_18_marinier BON 3.896 {'prises': 2, 'duree': np.float64(1.8), 'per': 0.0, 'mos': 3.72, 'sim': 0.618, 'f0': 230.5, 's': 11.6} 
+ambiance_mariniers_19_marinier BON 4.188 {'prises': 2, 'duree': np.float64(2.38), 'per': 0.0, 'mos': 4.55, 'sim': 0.539, 'f0': 156.7, 's': 20.2} 
+ambiance_mariniers_20_marinier BON 3.893 {'prises': 2, 'duree': np.float64(2.49), 'per': 0.0, 'mos': 3.91, 'sim': 0.565, 'f0': 132.6, 's': 14.4} 
+ambiance_mariniers_21_marinier BON 3.023 {'prises': 2, 'duree': np.float64(1.74), 'per': 0.0, 'mos': 2.84, 'sim': 0.437, 'f0': 125.1, 's': 13.9} 
+ambiance_mariniers_22_marinier BON 4.143 {'prises': 2, 'duree': np.float64(2.26), 'per': 0.0, 'mos': 3.96, 'sim': 0.666, 'f0': 104.4, 's': 13.6} 
+ambiance_mariniers_23_marinier BON 3.636 {'prises': 2, 'duree': np.float64(1.57), 'per': 0.0, 'mos': 3.61, 'sim': 0.623, 'f0': 107.9, 's': 12.3} 
+ambiance_mariniers_24_marinier BON 3.443 {'prises': 2, 'duree': np.float64(0.98), 'per': 0.0, 'mos': 3.52, 'sim': 0.551, 'f0': 88.9, 's': 7.6} 
+ambiance_mariniers_25_marinier BON 3.821 {'prises': 2, 'duree': np.float64(2.0), 'per': 0.0, 'mos': 3.84, 'sim': 0.636, 'f0': 99.8, 's': 15.9} 
+ambiance_mariniers_26_marinier BON 3.873 {'prises': 2, 'duree': np.float64(1.8), 'per': 0.056, 'mos': 4.02, 'sim': 0.681, 'f0': 136.5, 's': 11.9} Qu'il s'est envasé quelque part !
+ambiance_mariniers_27_marinier BON 4.03 {'prises': 2, 'duree': np.float64(4.02), 'per': 0.0, 'mos': 4.01, 'sim': 0.602, 'f0': 82.6, 's': 21.8} 
+ambiance_mariniers_28_marinier BON 3.901 {'prises': 2, 'duree': np.float64(1.52), 'per': 0.0, 'mos': 3.89, 'sim': 0.678, 'f0': 106.1, 's': 9.7} 
+ambiance_mariniers_29_marinier BON 3.601 {'prises': 2, 'duree': np.float64(2.68), 'per': 0.0, 'mos': 4.15, 'sim': 0.613, 'f0': 95.7, 's': 17.5} 
+ambiance_mariniers_30_marinier BON 3.318 {'prises': 2, 'duree': np.float64(2.21), 'per': 0.071, 'mos': 3.32, 'sim': 0.659, 'f0': 144.4, 's': 12.5} En largue ! On largue tout !
+ambiance_mariniers_31_marinier BON 3.0 {'prises': 2, 'duree': np.float64(1.57), 'per': 0.071, 'mos': 3.22, 'sim': 0.525, 'f0': 144.8, 's': 10.9} Demi-tour, y'a trop d'houles !
+ambiance_mariniers_32_marinier BON 3.258 {'prises': 2, 'duree': np.float64(1.73), 'per': 0.0, 'mos': 3.13, 'sim': 0.471, 'f0': 180.6, 's': 11.0} 
+ambiance_mariniers_33_marinier BON 3.804 {'prises': 2, 'duree': np.float64(2.09), 'per': 0.0, 'mos': 4.1, 'sim': 0.477, 'f0': 235.8, 's': 14.0} 
+ambiance_mariniers_34_marinier BON 2.929 {'prises': 2, 'duree': np.float64(0.96), 'per': 0.0, 'mos': 3.45, 'sim': 0.38, 'f0': 277.6, 's': 9.1} 
+ambiance_mariniers_35_marinier BON 2.597 {'prises': 2, 'duree': np.float64(1.99), 'per': 0.0, 'mos': 2.48, 'sim': 0.333, 'f0': 275.7, 's': 12.2} 
+ambiance_mariniers_36_marinier BON 4.018 {'prises': 2, 'duree': np.float64(2.56), 'per': 0.0, 'mos': 3.75, 'sim': 0.664, 'f0': 147.1, 's': 14.7} 
+ambiance_mariniers_37_marinier BON 3.628 {'prises': 2, 'duree': np.float64(1.51), 'per': 0.0, 'mos': 3.64, 'sim': 0.573, 'f0': 121.7, 's': 11.9} 
+ambiance_mariniers_38_marinier BON 3.626 {'prises': 2, 'duree': np.float64(2.21), 'per': 0.0, 'mos': 3.4, 'sim': 0.64, 'f0': 113.4, 's': 16.5} 
+ambiance_mariniers_39_marinier BON 3.97 {'prises': 2, 'duree': np.float64(2.6), 'per': 0.0, 'mos': 4.0, 'sim': 0.625, 'f0': 66.1, 's': 15.7} 
+ambiance_mariniers_40_marinier BON 3.928 {'prises': 2, 'duree': np.float64(2.54), 'per': 0.0, 'mos': 3.48, 'sim': 0.688, 'f0': 117.4, 's': 20.2} 
+ambiance_mariniers_41_marinier BON 4.406 {'prises': 2, 'duree': np.float64(2.68), 'per': 0.0, 'mos': 4.43, 'sim': 0.668, 'f0': 164.5, 's': 16.0} 
+ambiance_mariniers_42_marinier BON 4.023 {'prises': 2, 'duree': np.float64(2.78), 'per': 0.0, 'mos': 3.77, 'sim': 0.659, 'f0': 111.0, 's': 16.7} 
+ambiance_mariniers_43_marinier BON 4.091 {'prises': 2, 'duree': np.float64(2.98), 'per': 0.042, 'mos': 4.18, 'sim': 0.709, 'f0': 118.3, 's': 21.1} 
+temps moteur {'langue': 268, 'dit': 441, 'vae': 73} audio 130 s
+fini en 985 s
+Thu Dec 24 05:29:30 UTC 2026
