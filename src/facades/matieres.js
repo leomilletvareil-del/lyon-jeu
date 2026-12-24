@@ -169,7 +169,7 @@ float gRug = .9, gMet = 0., gOcc = 1., gSpec = -1., gDir = 1., gTilt = 0.; vec3 
     }
     if ((dr & ${DR.TOIT}) != 0) { float t1 = texture(uDet, vec3(vUvm.yx * .043 + .21, 1.)).r * 2. - 1.; k *= 1. + t1 * .9; }
   #endif
-    diffuseColor.rgb = base * k; gRug = clamp(d.a + (cc.y - .8) * 0., .05, 1.); gMet = cc.z; vec2 nxy = (d.gb * 2. - 1.) * fo + fin; gNor = vec3(nxy, sqrt(max(0., 1. - dot(nxy, nxy))));
+    diffuseColor.rgb = base * k; gRug = clamp(cc.y + (.5 - d.r) * .16, .05, 1.); gMet = cc.z; vec2 nxy = (d.gb * 2. - 1.) * fo + fin; gNor = vec3(nxy, sqrt(max(0., 1. - dot(nxy, nxy))));
     gRug = mix(gRug, gRug * .55, uMouille * step(.25, normalize(cross(dFdx(vMonde), dFdy(vMonde))).y)); if ((dr & ${DR.TOIT}) != 0) diffuseColor.rgb *= mix(1., .72, uMouille);
   }
   diffuseColor.rgb = clamp(diffuseColor.rgb * mix(1., gOcc, .45), 0., .93);

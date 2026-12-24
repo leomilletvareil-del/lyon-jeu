@@ -11,5 +11,5 @@ def lit(*f):
     return np.zeros((H, W, 3), np.uint8)
 def dit(im, t): (l, h), _ = cv2.getTextSize(t, 0, .5, 1); cv2.rectangle(im, (0, 0), (l + 16, h + 14), (20, 20, 20), -1); cv2.putText(im, t, (8, h + 7), 0, .5, (255, 255, 255), 1, cv2.LINE_AA); return im
 L = [np.hstack([dit(lit(f'compare/vrai_{v}.jpg'), v.replace('_', ' ') + ' : vrai'), dit(lit(f'lumiere/brut/{v}-a.jpg'), 'avant'), dit(lit(f'lumiere/apres/{v}.jpg'), 'apres')]) for v in LIEUX]
-P = [np.hstack([dit(lit(f'lumiere/brut/{v}-a.jpg', f'lumiere/brut/{v}.jpg', f'lumiere/brut2/{v}.jpg'), f'{v[2:]}, {h} : avant'), dit(lit(f'lumiere/apres/{v}.jpg'), 'apres')]) for v, h in HEURES]
+P = [np.hstack([dit(lit(*([f'lumiere/brut2/{v}.jpg'] if v[0] == 'c' else [f'lumiere/brut/{v}-a.jpg', f'lumiere/brut/{v}.jpg', f'lumiere/brut2/{v}.jpg'])), f'{v.split(chr(95), 1)[1]}, {h} : ' + ('avant' if not v.startswith('pn') else 'pas d image avant')), dit(lit(f'lumiere/apres/{v}.jpg'), 'apres')]) for v, h in HEURES]
 s = sys.argv[1] if len(sys.argv) > 1 else os.path.join(D, 'lumiere', 'planche_lieux.jpg'); cv2.imwrite(s, np.vstack(L), [1, 86]); cv2.imwrite(s.replace('lieux', 'heures'), np.vstack(P), [1, 86]); print(s)
