@@ -10,7 +10,7 @@ def trouve(cle, genre):
     for nom in ('sites', 'theatres', 'centre3', 'ville3', 'ponts2', 'centre2', 'details'):
         if os.path.exists(os.path.join(ICI, nom + '.py')):
             fn = getattr(importlib.import_module(nom), cle, None)
-            if fn: return fn
+            if fn and fn.__module__ == nom: return fn                              # écrite dans ce module, pas importée d'un autre : sinon une vieille version passe devant la bonne
     return details.pont_auto if genre == 'pont' else details.auto if genre == 'batiment' else None
 
 
