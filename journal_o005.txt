@@ -1,0 +1,73 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 07:44:06 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+CPU(s) scaling MHz:                      143%
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o005", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+983 répliques restent, ce lot en prend 34
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 07:45:42.258181642 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 72
+h34_36_zef BON 3.512 {'prises': 9, 'duree': np.float64(0.84), 'per': 0.0, 'mos': 3.53, 'sim': 0.541, 'f0': 111.2, 's': 68.9} 
+h00_59_lucien BON 3.744 {'prises': 6, 'duree': np.float64(0.67), 'per': 0.0, 'mos': 3.5, 'sim': 0.675, 'f0': 86.0, 's': 41.0} 
+h24_118_durance BON 3.811 {'prises': 3, 'duree': np.float64(3.64), 'per': 0.0, 'mos': 3.48, 'sim': 0.635, 'f0': 235.0, 's': 30.9} 
+h24_101_durance BON 4.071 {'prises': 3, 'duree': np.float64(3.48), 'per': 0.0, 'mos': 3.88, 'sim': 0.701, 'f0': 192.1, 's': 26.3} 
+h23_13_leon BON 3.915 {'prises': 3, 'duree': np.float64(3.42), 'per': 0.0, 'mos': 4.15, 'sim': 0.599, 'f0': 103.4, 's': 27.9} 
+h00_75_lucien BON 4.164 {'prises': 3, 'duree': np.float64(3.02), 'per': 0.0, 'mos': 4.03, 'sim': 0.699, 'f0': 90.7, 's': 22.2} 
+h23_53_mado BON 3.513 {'prises': 9, 'duree': np.float64(2.66), 'per': 0.095, 'mos': 4.27, 'sim': 0.561, 'f0': 232.8, 's': 63.3} Entrez, il y a du café. Entrez tous.
+h24_96_durance BON 3.879 {'prises': 3, 'duree': np.float64(2.24), 'per': 0.0, 'mos': 3.69, 'sim': 0.659, 'f0': 239.8, 's': 24.4} 
+h24_86_loire BON 4.065 {'prises': 6, 'duree': np.float64(0.78), 'per': 0.0, 'mos': 4.13, 'sim': 0.756, 'f0': 182.0, 's': 53.6} 
+h00_100_edmond BON 4.014 {'prises': 6, 'duree': np.float64(1.6), 'per': 0.0, 'mos': 3.89, 'sim': 0.661, 'f0': 75.0, 's': 34.6} 
+h24_111_jo BON 3.749 {'prises': 6, 'duree': np.float64(1.19), 'per': 0.0, 'mos': 4.12, 'sim': 0.565, 'f0': 161.9, 's': 44.0} 
+h24_102_durance BON 3.726 {'prises': 9, 'duree': np.float64(1.29), 'per': 0.083, 'mos': 3.95, 'sim': 0.744, 'f0': 225.3, 's': 47.4} Ré, dis-moi pourquoi.
+h24_104_zef BON 3.421 {'prises': 9, 'duree': np.float64(0.78), 'per': 0.0, 'mos': 4.35, 'sim': 0.393, 'f0': 141.5, 's': 30.5} 
+h24_27_zef BON 3.943 {'prises': 9, 'duree': np.float64(0.53), 'per': 0.0, 'mos': 4.36, 'sim': 0.501, 'f0': 143.0, 's': 44.6} 
+h24_108_jo BON 3.31 {'prises': 9, 'duree': np.float64(1.05), 'per': 0.0, 'mos': 3.77, 'sim': 0.505, 'f0': 155.0, 's': 55.4} 
+h23_16_zef BON 4.253 {'prises': 6, 'duree': np.float64(1.93), 'per': 0.0, 'mos': 4.34, 'sim': 0.621, 'f0': 189.1, 's': 24.7} 
+h26_33_lucien BON 4.217 {'prises': 6, 'duree': np.float64(3.12), 'per': 0.0, 'mos': 3.71, 'sim': 0.762, 'f0': 104.2, 's': 49.4} 
+h34_33_zef BON 3.724 {'prises': 3, 'duree': np.float64(0.99), 'per': 0.0, 'mos': 4.0, 'sim': 0.537, 'f0': 120.3, 's': 11.7} 
+h00_66_edmond BON 3.599 {'prises': 9, 'duree': np.float64(1.96), 'per': 0.0, 'mos': 3.73, 'sim': 0.476, 'f0': 111.5, 's': 47.8} 
+h24_39_zef BON 3.536 {'prises': 9, 'duree': np.float64(0.59), 'per': 0.0, 'mos': 3.98, 'sim': 0.385, 'f0': 124.7, 's': 37.6} 
+h24_80_isere BON 4.089 {'prises': 3, 'duree': np.float64(1.56), 'per': 0.0, 'mos': 4.09, 'sim': 0.661, 'f0': 180.6, 's': 20.4} 
+h24_45_zef BON 3.621 {'prises': 9, 'duree': np.float64(0.74), 'per': 0.0, 'mos': 3.55, 'sim': 0.613, 'f0': 112.2, 's': 41.5} 
+h24_67_mariniere BON 3.861 {'prises': 3, 'duree': np.float64(1.56), 'per': 0.0, 'mos': 4.22, 'sim': 0.566, 'f0': 143.3, 's': 28.4} 
+h00_26_lucien BON 4.04 {'prises': 3, 'duree': np.float64(0.8), 'per': 0.0, 'mos': 3.96, 'sim': 0.717, 'f0': 90.6, 's': 20.2} 
+h24_100_durance BON 3.946 {'prises': 9, 'duree': np.float64(1.98), 'per': 0.048, 'mos': 4.14, 'sim': 0.76, 'f0': 251.1, 's': 62.3} 
+h34_53_helene BON 3.808 {'prises': 3, 'duree': np.float64(0.7), 'per': 0.0, 'mos': 3.91, 'sim': 0.683, 'f0': 150.5, 's': 21.4} 
+h26_25_lucien BON 3.771 {'prises': 3, 'duree': np.float64(1.55), 'per': 0.0, 'mos': 3.89, 'sim': 0.653, 'f0': 84.6, 's': 27.7} 
+h23_44_leon BON 3.785 {'prises': 6, 'duree': np.float64(2.47), 'per': 0.042, 'mos': 4.41, 'sim': 0.53, 'f0': 115.2, 's': 38.8} 
+h24_11_fine BON 4.028 {'prises': 6, 'duree': np.float64(1.99), 'per': 0.0, 'mos': 3.7, 'sim': 0.796, 'f0': 200.0, 's': 39.4} 
+h24_113_jo BON 3.901 {'prises': 3, 'duree': np.float64(2.39), 'per': 0.0, 'mos': 4.29, 'sim': 0.651, 'f0': 164.6, 's': 16.9} 
+h26_75_jo BON 3.495 {'prises': 9, 'duree': np.float64(1.58), 'per': 0.0, 'mos': 3.88, 'sim': 0.58, 'f0': 161.5, 's': 65.7} 
+h34_49_zef BON 3.717 {'prises': 9, 'duree': np.float64(1.46), 'per': 0.0, 'mos': 3.57, 'sim': 0.581, 'f0': 117.6, 's': 57.1} 
+h23_41_leon BON 3.837 {'prises': 3, 'duree': np.float64(3.01), 'per': 0.0, 'mos': 4.24, 'sim': 0.466, 'f0': 155.8, 's': 27.7} 
+h24_75_durance BON 3.953 {'prises': 9, 'duree': np.float64(4.78), 'per': 0.0, 'mos': 3.46, 'sim': 0.716, 'f0': 306.8, 's': 96.5} 
+temps moteur {'langue': 327, 'dit': 522, 'vae': 115} audio 67 s
+fini en 1425 s
+Thu Dec 24 08:08:23 UTC 2026
