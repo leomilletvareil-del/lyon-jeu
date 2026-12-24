@@ -1,5 +1,6 @@
 # Récolte des voix : lit resultats/voix-etat, prend les meilleures prises dans les branches des lots, fabrique public/assets/son/voix/*.vx. Peut se relancer à volonté : ne télécharge que le nouveau.
 #   python3 tools/son/recolte.py            bilan puis paquets
+#   python3 tools/son/recolte.py h34 rue    ces paquets-là seulement (les autres restent tels quels)
 #   python3 tools/son/recolte.py bilan      bilan seulement (combien de faites, lesquelles sont faibles)
 import sys, os, subprocess, json, collections
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); sys.path.insert(0, 'tools/son')
@@ -19,4 +20,4 @@ if 'bilan' not in sys.argv:
         for l in lots:
             if not os.path.isdir(f'{B}/lots/{l}'): branche(f'resultats/voix-{l}', f'{B}/lots/{l}')
         return f'{B}/lots'
-    s = tout(B, f'{B}/etat', 'public/assets/son/voix', prends); print('total', round(sum(v['o'] for v in s.values()) / 1e6, 1), 'Mo,', sum(v['n'] for v in s.values()), 'répliques')
+    s = tout(B, f'{B}/etat', 'public/assets/son/voix', prends, seul=set(a for a in sys.argv[1:] if a != 'bilan') or None); print('total', round(sum(v['o'] for v in s.values()) / 1e6, 1), 'Mo,', sum(v['n'] for v in s.values()), 'répliques')

@@ -20,7 +20,7 @@ export function creer(jeu, A) {
     const B = jeu.ui.boutique({ titre: M.titre, sous: M.sous, bouton: 'Sortir', articles: lignes(),
       apercu: (k) => { if (!k || k === vu) return; vu = k; const a = PIECES[k]; montre({ ...ici, [a.genre]: k }); C.regle(a.genre === 'bonnet' || a.genre === 'echarpe' ? { dist: 1.5, vise: 1.5, cote: 0.34 } : a.genre === 'bas' ? { dist: 2.7, vise: 0.7, cote: 0.55 } : { dist: 3.1, vise: 0.98, cote: 0.62 }); },
       achete: (k) => { const a = PIECES[k]; if (S.a.includes(k)) { if (ici[a.genre] === k) { delete ici[a.genre]; jeu.son?.('tic'); } else ici = { ...ici, [a.genre]: k }; } else { if (A.argent < a.prix) return false; A.paie(-a.prix, `${M.titre} : ${a.nom}`); S.a.push(k); achats++; ici = { ...ici, [a.genre]: k }; jeu.son?.('piece'); A.parle(vendeur(cle), auHasard(M.merci)); } enfile(ici); montre(ici); return lignes(); },
-      fini: () => { montre(ici); finCadre(C); if (achats) { A.fait('vetements', achats); jeu.bus.emet('activite', { genre: 'tenue', gagne: true, n: achats }); jeu.sauve?.(); } } }); ouvert = B; return B;
+      fini: () => { montre(ici); finCadre(C); if (achats) { A.fait('vetements', achats); if (cle === 'valcourt') A.fait('valcourt', achats); jeu.bus.emet('activite', { genre: 'tenue', gagne: true, n: achats }); jeu.sauve?.(); } } }); ouvert = B; return B;
   }
   /** chez soi : ce que l'on possède, à mettre ou à ôter */
   function garderobe() {
