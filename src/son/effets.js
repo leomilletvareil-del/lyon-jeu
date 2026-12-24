@@ -11,6 +11,7 @@ export class Effets {
     on('bouscule', (e) => { const p = e.e || e; if (p?.x !== undefined) B.joue('tissu', { ...chez(p), v: 0.5, r: 4 }); });
     on('renverse', (e) => { const p = e.e || e.v; if (p) { B.joue('coup_poing', { ...chez(p), v: 0.9, r: 12, vite: 0.75 }); B.joue('corps_tombe', { ...chez(p), v: 0.8, r: 10, retard: 0.25 }); } });
     on('mort', (e) => { const c = e.cible; if (c?.x !== undefined && c.genre !== 'vehicule') B.joue('corps_tombe', { ...chez(c), v: 0.6, r: 8, retard: 0.35 }); });
+    const panique = (e) => { if (this.pan > jeu.temps) return; const n = jeu.M?.gens?.foule?.proches?.(jeu.J.x, jeu.J.z, 28)?.length || 0; if (n < 7 || jeu.W.salle) return; this.pan = jeu.temps + 45; B.joue('foule_panique', { x: e.x ?? jeu.J.x, z: e.z ?? jeu.J.z, v: borne(n / 18, 0.3, 0.8), r: 18, duree: 11, echo: 0.4, dest: 'lieux' }); }; on('tir', panique); on('explosion', panique);
     on('entre', () => B.joue('porte_bois', { v: 0.4, echo: 0.3 })); on('quitte', () => B.joue('porte_bois', { v: 0.35, echo: 0.3 }));
     on('photo', () => B.joue('photo', { v: 0.5 })); on('argent', (e) => { if (e.delta && !jeu.sceneActive) B.joue('piece', { v: 0.28 }); }); void J; }
   /** un son demandé par son nom (jeu.son(nom, …)) ; vrai si on l'a pris */
@@ -28,7 +29,7 @@ export class Effets {
     }
   }
   /** le sol sous les pieds : la salle, sinon ce que le jeu sait de la rue (W.matiereSol : pavés, gore, herbe, bois, dalle, asphalte…) */
-  matiere() { const j = this.jeu, J = j.J, W = j.W, S = W.salle, m = S ? String(S.matiereSol || S.sol || SALLES.find(([r]) => r.test(J.salle || ''))?.[1] || 'bois') : String(W.matiereSol?.(J.x, J.z) || ''); for (const [r, n] of SOLS) if (r.test(m)) return n; return 'pas_beton'; }
+  matiere() { const j = this.jeu, J = j.J, W = j.W, S = W.salle, m = S ? String(S.matiereSol || S.sol || SALLES.find(([r]) => r.test(J.salle || ''))?.[1] || 'bois') : String(W.matiereSol?.(J.x, J.z) || ''); if (m === 'eau' && (J.y ?? 0) > (W.YEAU ?? -6) + 0.35) return 'pas_beton'; /* un bas-port au ras de la rivière */ for (const [r, n] of SOLS) if (r.test(m)) return n; return 'pas_beton'; }
   /** un pas : la matière, l'allure, le pied gauche ou droit, l'eau par temps de pluie */
   pas(v) {
     const B = this.B, j = this.jeu; let n = this.matiere(); if (!B.a(n)) n = 'pas_beton'; if (!B.a(n)) return false; const y = j.J.y ?? 0, dy = Math.abs(y - (this.y0 ?? y)); this.y0 = y; if (dy > 0.19 && dy < 1 && !j.W.salle && B.a('pas_escalier')) n = 'pas_escalier'; /* on a monté ou descendu une marche depuis le pas d'avant */ const c = j.marcheur?.r?.mode === 'accroupi' || j.J.accroupi, f = c ? 0.16 : borne(0.26 + v * 0.085, 0.24, 0.85); this.pied ^= 1; B.joue(n, { v: f, pan: this.pied ? 0.12 : -0.12, echo: 0.16, vite: v > 3.6 ? 1.06 : 1, coupe: c ? 2600 : 0 }); if ((j.R?.ambiance?.mouille || 0) > 0.5 && !j.W.salle && Math.random() < 0.6) B.joue('pas_eau', { v: f * 0.45, pan: this.pied ? 0.12 : -0.12 }); if (Math.random() < 0.22) B.joue('tissu', { v: 0.07 }); return true;
@@ -36,7 +37,8 @@ export class Effets {
   /** les pas des passants les plus proches : chacun son allure, on les entend arriver derrière soi */
   maj(dt) {
     const B = this.B, j = this.jeu, c = j.camera.position, A = j.marcheur?.r?.actions; if (A && A.bruit !== this.reception) A.bruit = this.reception ||= (v) => { if (!this.sys.mix || this.sys.muet || !B.som) return; const n = this.matiere(), f = borne(Math.abs(v || 3) / 9, 0.2, 1); B.joue(B.a(n) ? n : 'pas_beton', { v: 0.4 + f * 0.6, vite: 0.82, echo: 0.3 }); if (f > 0.55) B.joue('corps_tombe', { v: f * 0.6, vite: 1.1, echo: 0.2 }); B.joue('tissu', { v: 0.2 }); }; /* réception d'un saut */
-    if (!B.som || !j.J.pied) return; if ((this.tG = (this.tG || 0) - dt) <= 0) { this.tG = 0.3; const F = j.M?.gens?.foule; this.pres = (F?.proches?.(c.x, c.z, 9) || []).filter((p) => p.v > 0.5 && !p.lieu).slice(0, 5); this.sol2 = this.matiere(); if (!B.a(this.sol2)) this.sol2 = 'pas_beton'; }
+    if (!B.som || !j.J.pied) return; const court = (j.J.v || 0) > 4.6 && !j.W.salle; this.effort = borne((this.effort || 0) + (court ? dt / 7 : -dt / 4), 0, 1.6);               // on s'essouffle au bout de sept secondes de course, on se remet en quelques-unes
+    if (this.effort > 1 && (this.tS = (this.tS || 0) - dt) <= 0) { this.tS = 2.6 + Math.random(); B.joue('souffle', { v: 0.16 * borne(this.effort - 0.6, 0.2, 1), duree: 2.4, montee: false, vite: /fine|jo\b/.test(j.personnages?.courant?.cle || '') ? 1.12 : 0.98 }); } if ((this.tG = (this.tG || 0) - dt) <= 0) { this.tG = 0.3; const F = j.M?.gens?.foule; this.pres = (F?.proches?.(c.x, c.z, 9) || []).filter((p) => p.v > 0.5 && !p.lieu).slice(0, 5); this.sol2 = this.matiere(); if (!B.a(this.sol2)) this.sol2 = 'pas_beton'; }
     for (const p of this.pres || []) { if (!(p.v > 0.5)) continue; const n = (this.phases ||= new WeakMap()).get(p) ?? Math.random(), q = n + (p.v * dt) / (0.55 + p.v * 0.16); if (q >= 1) B.joue(this.sol2, { x: p.x, y: (p.y || 0) + 0.1, z: p.z, v: 0.15 + p.v * 0.07, r: 2.6, vite: 0.92 + ((p.av || 3) % 5) * 0.05 }); this.phases.set(p, q % 1); }
   }
   dispose() { for (const f of this.fins) f(); }

@@ -15,7 +15,7 @@ export class Souterrains {
   /** chaussée du tunnel sous (x, z) quand on est dedans à la hauteur y (sans y : la plus proche de l'axe) ; null ailleurs */
   sol(x, z, y) {
     const l = this.m.get(cle(Math.floor(x / C), Math.floor(z / C))); if (!l) return null; let b = null, bd = 1e9;
-    for (let i = 0; i < l.length; i++) { const s = l[i], dx = x - s[0], dz = z - s[1], u = dx * s[2] + dz * s[3]; if (u < -0.8 || u > s[4] + 0.8) continue; const v = Math.abs(dz * s[2] - dx * s[3]); if (v > s[7]) continue; const h = s[5] + s[6] * Math.max(0, Math.min(s[4], u)); if (y !== undefined && (y < h - 2 || y > h + s[8] - 1.2)) continue; const d = y === undefined ? v : Math.abs(h - y); if (d < bd) { bd = d; b = h; } }
+    for (let i = 0; i < l.length; i++) { const s = l[i], dx = x - s[0], dz = z - s[1], u = dx * s[2] + dz * s[3]; if (u < -0.8 || u > s[4] + 0.8) continue; const v = Math.abs(dz * s[2] - dx * s[3]); if (v > s[7]) continue; const h = s[5] + s[6] * Math.max(0, Math.min(s[4], u)); if (y !== undefined && (y < h - 3 || y > h + s[8] - 1.2)) continue; const d = y === undefined ? v : Math.abs(h - y); if (d < bd) { bd = d; b = h; } }
     return b;
   }
 }

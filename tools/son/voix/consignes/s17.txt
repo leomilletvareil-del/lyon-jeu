@@ -1,0 +1,39 @@
+02 anxious, solemn, hushed
+03 dry, soft
+04 ashamed, faltering
+05 astonished, dry
+06 dreamy, ashamed
+07 gentle, curious
+08 miserable
+09 confiding, embarrassed
+10 calm, precise
+11 searching for the word, embarrassed
+12 calling softly, worried, tender
+[josiane] on the phone in the street, overwhelmed, excited, happy
+14 on the phone in the street, moved, soft
+16 on the phone in the street, stunned, lost
+[bernard] talking to himself, amazed, shy
+20 sad, resigned, soft
+[agente] humming, dreamy, talking to herself
+23 generous, joyful
+24 stunned, then strict again
+25 suspicious, polite
+26 caught, dignified
+27 embarrassed, dignified
+28 gentle, amused old lady
+29 honest, soft
+30 gentle, a little sad, old lady
+31 gentle, surprised
+32 tender, amused, sad, old lady
+33 tender, shy, hopeful, old lady
+34 anxious
+35 dry, tender
+36 anxious, shy
+37 gentle, meaningful
+38 worried
+39 soft, smiling
+40 stunned, very soft
+41 gentle
+42 moved, realizing, soft
+44 vexed, dry
+45 dignified clerk, tender

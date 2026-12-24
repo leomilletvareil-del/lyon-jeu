@@ -5,7 +5,7 @@
  },
  {
   "nom": "toutes, l'une après l'autre",
-  "js": "const j = __game.jeu, S = j.armes, A = S.arsenal, dors = (ms) => new Promise((r) => setTimeout(r, ms)), L = []; for (const c of S.sac.liste()) { if (c === 'poing') continue; const t = performance.now(); S.prend(c, true); let ok = 0; for (let i = 0; i < 200 && !ok; i++) { ok = S.vue && S.vue.cle === c; if (!ok) await dors(5); } L.push(c + ' ' + (ok ? Math.round(performance.now() - t) + ' ms' : 'ABSENTE')); __game.avance(0.2); __game.dessine(); } const avant = __carte().length; for (let i = 0; i < 9; i++) { __game.avance(1.4); await dors(20); } return [L.join(', '), 'sur la carte juste après : ' + avant, 'dix secondes plus tard : ' + __carte().join(' ')]"
+  "js": "const j = __game.jeu, S = j.armes, A = S.arsenal, dors = (ms) => new Promise((r) => setTimeout(r, ms)), L = [], gl = j.R.renderer.getContext(), px = new Uint8Array(4); for (const c of S.sac.liste()) { if (c === 'poing') continue; gl.finish(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); /* le dessin logiciel en retard ne compte pas */ await dors(0); const t = performance.now(); S.prend(c, true); const bloque = performance.now() - t; let ok = 0; for (let i = 0; i < 200 && !ok; i++) { ok = S.vue && S.vue.cle === c; if (!ok) await dors(5); } L.push(c + ' ' + (ok ? Math.round(performance.now() - t) + ' ms' : 'ABSENTE') + (bloque > 8 ? ' (dont ' + Math.round(bloque) + ' d’un bloc)' : '')); __game.avance(0.2); __game.dessine(); } const avant = __carte().length; for (let i = 0; i < 9; i++) { __game.avance(1.4); await dors(20); } return [L.join(', '), 'sur la carte juste après : ' + avant, 'dix secondes plus tard : ' + __carte().join(' ')]"
  },
  {
   "nom": "le pistolet, rendu puis repris",

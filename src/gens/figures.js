@@ -105,12 +105,12 @@ const CARTE = /* glsl */`
   gRug = mix(max(gRug, 0.57 * gPeau), 0.08, step(0.5, vOeil));
 #ifdef PLAIES
   for (int k = 0; k < 2; k++) { vec4 w = texelFetch(uPoses, ivec2(169 + k, int(vRep.w + 0.5)), 0); if (w.w > 0.0) { // sang bu par le tissu : bord déchiqueté, coulure vers le bas, plus luisant
-    vec3 d = vRep.xyz - w.xyz; d.y *= d.y < 0.0 ? 0.45 : 1.0; vec3 q = vRep.xyz * 58.0; float b = sin(q.x + 1.7 * sin(q.y * 1.3)) * sin(q.y * 1.1 + 2.1 * sin(q.z)) + 0.5 * sin(q.z * 2.3 + 1.3 * sin(q.x * 1.9)) * sin(q.y * 2.9), r = length(d) / w.w + b * 0.24, t = 1.0 - smoothstep(0.74, 1.0, r);
-    cG.rgb = mix(cG.rgb, vec3(0.058, 0.004, 0.003) * (0.7 + 0.6 * smoothstep(0.2, 0.9, r)), t * 0.94); gRug = mix(gRug, 0.30, t * 0.85); } }
+    vec3 d = vRep.xyz - w.xyz; d.y *= d.y < 0.0 ? 0.45 : 1.0; vec3 q = vRep.xyz * 31.0; float b = sin(q.x + 1.7 * sin(q.y * 1.3)) * sin(q.y * 1.1 + 2.1 * sin(q.z)) + 0.5 * sin(q.z * 2.3 + 1.3 * sin(q.x * 1.9)) * sin(q.y * 2.9), r = length(d) / w.w + b * 0.17, t = 1.0 - smoothstep(0.62, 1.0, r);
+    cG.rgb = mix(cG.rgb, vec3(0.030, 0.0022, 0.0018) * (0.75 + 0.7 * smoothstep(0.3, 0.95, r)), t * 0.93); gRug = mix(gRug, 0.42, t * 0.8); } }
 #endif
   diffuseColor.rgb *= cG.rgb;`;
 
-/** taches de sang sur les vêtements : éteintes tant que la vraie page ne les a pas validées ; F.taches(true) les allume */
+/** taches de sang sur les vêtements : allumées aux niveaux haut et moyen (vues dans le vrai jeu), éteintes au niveau léger ; F.taches(oui) change en cours de partie */
 export const PLAIES = { oui: false };
 function habille(mat, u, pres, bc = false) { // branche la lecture des sommets sur un matériau standard ou de profondeur
   mat.onBeforeCompile = (s) => {
@@ -147,7 +147,7 @@ class Figure {
 export class Figures {
   static async charge(ctx, info, anims, pq) { const F = new Figures(ctx, info, anims, pq); await F.prepare(); return F; }
   constructor(ctx, info, anims, pq) {
-    this.ctx = ctx; this.info = info; this.anims = anims; this.pq = pq; this.N = { ...(NIVEAUX[ctx.niveau] || NIVEAUX.haute), ...(ctx.mobile ? TELEPHONE : {}) }; this.R = ctx.R.renderer; this.liste = []; this.libres = Array.from({ length: this.N.max }, (_, i) => this.N.max - 1 - i); this.groupe = new THREE.Group(); this.groupe.name = 'gens'; ctx.scene.add(this.groupe); this.stats = { pres: 0, moyen: 0, loin: 0, ms: 0 }; this.im = 0; this.fr = new THREE.Frustum(); this.m4 = new THREE.Matrix4(); this.sph = new THREE.Sphere(); this.serre = new Serre(this.R);
+    this.ctx = ctx; this.info = info; this.anims = anims; this.pq = pq; this.N = { ...(NIVEAUX[ctx.niveau] || NIVEAUX.haute), ...(ctx.mobile ? TELEPHONE : {}) }; this.R = ctx.R.renderer; this.liste = []; this.libres = Array.from({ length: this.N.max }, (_, i) => this.N.max - 1 - i); this.groupe = new THREE.Group(); this.groupe.name = 'gens'; ctx.scene.add(this.groupe); this.stats = { pres: 0, moyen: 0, loin: 0, ms: 0 }; this.im = 0; this.fr = new THREE.Frustum(); this.m4 = new THREE.Matrix4(); this.sph = new THREE.Sphere(); this.serre = new Serre(this.R); PLAIES.oui = !ctx.mobile && ctx.niveau !== 'legere'; /* sang sur les vêtements : partout sauf au niveau léger */
     this.poses = new Float32Array(LP * this.N.max * 4); this.tPoses = new THREE.DataTexture(this.poses, LP, this.N.max, THREE.RGBAFormat, THREE.FloatType); this.tPoses.minFilter = this.tPoses.magFilter = THREE.NearestFilter; this.tPoses.needsUpdate = true;
   }
   async prepare() {

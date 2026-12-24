@@ -1,0 +1,43 @@
+[commande] theatrical lawyer on the phone, walking fast, grand
+06 theatrical lawyer on the phone, fast
+07 theatrical lawyer, exasperated, loud
+08 caught, defensive, embarrassed
+09 indignant, out of breath
+10 out of breath, naive pride
+11 theatrical lawyer on the phone, amused
+12 theatrical lawyer, exasperated then dreamy
+13 mysterious fortune teller, reproachful
+14 mysterious fortune teller, solemn
+15 mysterious fortune teller, hesitant, annoyed
+16 theatrical lawyer on the phone, fast
+17 theatrical lawyer, exasperated
+18 whispering, worried for the water
+19 defensive, naive
+20 salesman, dreamy, tempting
+21 theatrical lawyer on the phone, impressed
+22 theatrical lawyer, exasperated, loud
+23 polite, sly
+24 proud, bureaucratic
+25 embarrassed, amused
+26 theatrical lawyer on the phone, mysterious
+27 theatrical lawyer, haughty
+28 shouting solemnly, panicked
+29 proud, then lonely
+30 defensive, sincere
+31 theatrical lawyer on the phone, fast
+32 theatrical lawyer, exasperated, nostalgic
+33 panicked, out of breath, young man
+34 indignant, young man
+35 friendly, sly, young man
+[trouve] ironic, calling out politely
+[court] shouting, running, exasperated
+[prend] out of breath, kind
+[offre] whispering, begging, out of breath
+[lache] theatrical lawyer, ironic, icy
+[livre_entier] theatrical lawyer, disappointed then grand
+[livre_abime] theatrical lawyer, delighted then stingy
+54 theatrical lawyer, triumphant, self satisfied
+[echec_perdu] theatrical lawyer, philosophical
+[echec_mort] theatrical lawyer, sober, greedy
+57 dignified clerk, satisfied
+58 dignified clerk, suspicious

@@ -77,9 +77,9 @@ export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmi
   let tOeil = 0; const reg = new THREE.Vector3(), clair = (c) => .2126 * c.x + .7152 * c.y + .0722 * c.z; R.oeil = 1; const oeil = (dt) => {
     if ((tOeil -= dt) > 0) return; tOeil = .15; const g = R.image, a = R.ambiance, p = camera.position; camera.getWorldDirection(reg);
     // neuf points du sol devant nous : ciel, soleil et lampes, en moyenne logarithmique comme aux autres niveaux (une seule lampe tout près ne doit pas noircir la rue)
-    const amb = clair(U.lyCielC.value) * .45 * U.lyAmbiP.value.y + clair(U.lySoleilC.value) * Math.max(a.soleil.y, 0) * .5 * (a.nuit < .5 ? 1 : .3), reb = clair(U.lyRebond.value) * .25; let som = 0; for (const an of [-.5, 0, .5]) { const c = Math.cos(an), q = Math.sin(an), dx = reg.x * c - reg.z * q, dz = reg.x * q + reg.z * c; for (const d of [4, 10, 22]) som += Math.log(.34 * (amb + R.lampes.eclairement(p.x + dx * d, p.y - 1.7, p.z + dz * d)) / Math.PI + reb + 1e-5); }
+    const amb = clair(U.lyCielC.value) * .45 * U.lyAmbiP.value.y + clair(U.lySoleilC.value) * Math.max(a.soleil.y, 0) * .5 * (a.nuit < .5 ? 1 : .3), reb = clair(U.lyRebond.value) * .25; let som = 0, pic = 0; for (const an of [-.5, 0, .5]) { const c = Math.cos(an), q = Math.sin(an), dx = reg.x * c - reg.z * q, dz = reg.x * q + reg.z * c; for (const d of [4, 10, 22]) som += Math.log(.34 * (amb + R.lampes.eclairement(p.x + dx * d, p.y - 1.7, p.z + dz * d)) / Math.PI + reb + 1e-5); if (a.nuit > .3) for (const d of [2.5, 7]) pic = Math.max(pic, R.lampes.eclairement(p.x + dx * d, p.y, p.z + dz * d)); }
     const surface = Math.exp(som / 9), Q = U.lyBrumeQ.value, br = 1 - Math.exp(-Q.x * 80 * Math.exp(-Q.y * Math.max(p.y + 6, 0))), vue = (surface + (clair(U.lyBrumeF.value) - surface) * br * .75) * (1 - int.k) + (.3 * int.lum + .02) * int.k;
-    const v = Math.min(g.monte ?? 1.6, Math.max(.60, ((g.cle ?? .09) / Math.max(vue * .39, 1e-4)) ** (R.expoAuto ?? g.vif ?? .33))); R.oeil += (v - R.oeil) * (dt > .3 || !oeil.vu ? 1 : .22); oeil.vu = true; };
+    let v = Math.min(g.monte ?? 1.6, Math.max(.55, ((g.cle ?? .09) / Math.max(vue * .39, 1e-4)) ** ((R.expoAuto ?? g.vif ?? .45) * (1 + .3 * a.nuit)))) * (1 - .08 * a.nuit); /* sans exposition locale à ce niveau, l'oeil fait davantage la nuit : un mur sous sa lanterne ne brûle pas, une rue sombre se lit */ { const q = .42 * pic / Math.PI * g.expo * v; if (q > .32) v *= Math.max(.6, (.32 / q) ** .6); } /* un mur clair sous la lampe toute proche reste sous le blanc */ R.oeil += (v - R.oeil) * (dt > .3 || !oeil.vu ? 1 : .22); oeil.vu = true; };
   R.rend = () => {
     const dt = Math.min(cumul, 6), t = performance.now(); cumul = 0; if (R.doux.image()) { R.ombres.neuf = true; R.ombres.presque(); } if (derniere && t - derniere > 2) R.cadence.regle((t - derniere) / 1000); derniere = t; renderer.info.reset(); camera.updateMatrixWorld(); const saut = pos.distanceToSquared(camera.position) > 400; pos.copy(camera.position); if (saut) { R.post.oublie?.(); R.ombres.toutRefaire(); }
     { const n = Math.min(1, R.ambiance.nuit / .8), k = Math.max(n * n * (3 - 2 * n), int.k * .8); eclairs.maj(dt, camera.position, .045 + .30 * k); /* en plein jour, un tir ou une explosion n'ajoutent au mur d'en face qu'une à deux fois la lumière de l'ombre */ U.lyJourC.value = .14 + .86 * k; } P.remplit(); Dq.maj(dt, camera); R.filtres.maj(dt, camera);
@@ -97,16 +97,22 @@ export async function creerRendu({ canvas, niveau = 'haute', ambiance = 'apresmi
   /** avant la partie : fabrique et emploie une fois tout ce que contient la scène, visible ou non (image, ombres, vue du dessus, effets, traitement d'image, de jour comme de nuit). Ensuite, ce qui arrive de neuf ne fige plus rien (voir doux.js). */
   R.precompile = async (avance = () => {}) => {
     const c = renderer.getRenderTarget(), T = R.post.cibleScene, act = R.ombres.actif, om = scene.overrideMaterial, coin = (rt, f) => { if (!rt) { const v = renderer.getViewport(new THREE.Vector4()); renderer.setRenderTarget(null); renderer.setViewport(0, 0, 8, 8); f(); renderer.setViewport(v); return; } const v = rt.viewport.clone(); rt.viewport.set(0, 0, 8, 8); renderer.setRenderTarget(rt); f(); rt.viewport.copy(v); };
+    const passeImage = (l, lum) => { scene.children = [...lum, ...l]; coin(T, () => renderer.render(scene, camera)); };
     try {
       R.ombres.actif = false; renderer.setRenderTarget(T); renderer.compile(new THREE.Object3D(), camera, scene); // compte les lumières avant la première ombre
       R.doux.emploie = !mobile; await R.doux.repete([ // les ombres d'abord : l'image les lit
         (l, lum) => { scene.children = lum; R.ombres.repetition = l; coin(T, () => renderer.render(scene, camera)); },
-        (l, lum) => { scene.children = [...lum, ...l]; coin(T, () => renderer.render(scene, camera)); },
+        passeImage,
         (l, lum) => { scene.children = [...lum, ...l]; const e = scene.environment, b = scene.background; scene.background = null; scene.overrideMaterial = R.voute.matiere; coin(R.voute.a, () => renderer.render(scene, camera)); scene.overrideMaterial = om; scene.environment = e; scene.background = b; },
       ], (f) => avance(f * .8));
       renderer.setRenderTarget(T); await renderer.compileAsync(R.apres, camera); await R.post.precompile?.();
     } finally { scene.overrideMaterial = om; R.ombres.repetition = null; R.ombres.actif = act; renderer.setRenderTarget(c); R.ombres.toutRefaire(); R.doux.actif = R.doux.force ?? !simulee; }
-    if (!simulee) R.cadence.etalonne(() => { R.maj(1 / 60); R.rend(); }); setTimeout(() => R.mat.serre.depart(), 2500);
+    if (!simulee) {
+      const mesure = () => R.cadence.etalonne(() => { R.maj(1 / 60); R.rend(); }), ms = mesure();
+      // carte modeste (plus de 25 ms par image) : deux points par pixel au lieu de quatre, 10 ms de moins sur le petit Mac d'essai ; choisi ici une fois pour toutes, tout est réemployé derrière l'écran de chargement
+      if (!legere && R.dynamique && T.samples > 2 && ms > 1500 * R.cadence.cible) { const e = scene.children, act2 = R.ombres.actif; try { R.ombres.actif = false; R.post.echantillons(2); await R.doux.repete([passeImage]); } finally { scene.children = e; R.ombres.actif = act2; renderer.setRenderTarget(c); R.ombres.toutRefaire(); } mesure(); }
+    }
+    setTimeout(() => R.mat.serre.depart(), 2500);
   };
   return R;
 }
