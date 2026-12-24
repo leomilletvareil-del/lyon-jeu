@@ -18,13 +18,13 @@ export class Mixage {
     this.S = S; const ac = (this.ac = S.ac), G = (v, d) => { const g = ac.createGain(); g.gain.value = v; g.connect(d); return g; };
     this.sortie = G(1, S.maitre); const cv = ac.createDynamicsCompressor(); cv.threshold.value = -20; cv.ratio.value = 2.6; cv.attack.value = 0.006; cv.release.value = 0.18; const pv = ac.createBiquadFilter(); pv.type = 'peaking'; pv.frequency.value = 2700; pv.Q.value = 0.7; pv.gain.value = 2.2; this.gVoix = G(1.25, this.sortie); cv.connect(pv).connect(this.gVoix); this.voix = G(1, cv);
     this.gMusique = G(0.8, this.sortie); this.bMusique = G(1, this.gMusique); this.musique = this.bMusique; this.gLieux = G(0.8, this.sortie); this.bLieux = G(1, this.gLieux); this.lieux = this.bLieux; this.bruits = G(1, this.sortie);
-    this.gEcho = G(1, this.sortie); this.echo = new Echo(ac, this.gEcho); this.echo.va('rue', 0.22); this.parle = 0; this.volumes();
+    const H = S.radio?.hab; if (H) { this.bRadio = G(1, S.maitre); H.disconnect(); H.connect(this.bRadio); } /* la radio aussi s’efface devant la voix */ this.gEcho = G(1, this.sortie); this.echo = new Echo(ac, this.gEcho); this.echo.va('rue', 0.22); this.parle = 0; this.volumes();
   }
   /** réglages du menu : voix, musique, ville */
   volumes() { const r = this.S.r, t = this.ac.currentTime; this.gVoix.gain.setTargetAtTime(1.3 * (r.voix ?? 1), t, 0.1); this.gMusique.gain.setTargetAtTime(0.95 * (r.musique ?? 0.7), t, 0.1); this.gLieux.gain.setTargetAtTime(1.05 * (r.ville ?? 0.8), t, 0.1); this.r0 = [r.voix, r.musique, r.ville].join(); }
   /** quelqu'un parle : la musique et la ville s'effacent, puis reviennent doucement */
-  devant(n) { this.parle = Math.max(0, this.parle + n); const t = this.ac.currentTime, p = this.parle > 0; this.bMusique.gain.setTargetAtTime(p ? 0.34 : 1, t, p ? 0.12 : 0.7); this.bLieux.gain.setTargetAtTime(p ? 0.62 : 1, t, p ? 0.15 : 0.6); const R = this.S.radio?.out; if (R) this.S.radio.baisse = p; }
+  devant(n) { this.parle = Math.max(0, this.parle + n); const t = this.ac.currentTime, p = this.parle > 0; this.bMusique.gain.setTargetAtTime(p ? 0.34 : 1, t, p ? 0.12 : 0.7); this.bLieux.gain.setTargetAtTime(p ? 0.62 : 1, t, p ? 0.15 : 0.6); this.bRadio?.gain.setTargetAtTime(p ? 0.32 : 1, t, p ? 0.12 : 0.8); this.S.bus?.gain.setTargetAtTime(p ? 0.6 : 1, t, p ? 0.15 : 0.6); /* moteur du joueur, vent, pneus */ }
   maj() { const r = this.S.r; if ([r.voix, r.musique, r.ville].join() !== this.r0) this.volumes(); }
   /** où l'on est par rapport à l'oreille (la caméra) : { d, pan, derriere } */
-  place(x, y, z) { const m = this.S.j.camera.matrixWorld.elements, dx = x - m[12], dy = y - m[13], dz = z - m[14], d = Math.hypot(dx, dy, dz) || 1e-3; return { d, pan: borne((dx * m[0] + dy * m[1] + dz * m[2]) / d, -1, 1) * borne(d / 3, 0, 1) * 0.82, derriere: (dx * m[8] + dy * m[9] + dz * m[10]) / d }; }
+  place(x, y, z) { const m = this.S.j.camera.matrixWorld.elements, dx = x - m[12], dy = y - m[13], dz = z - m[14], d = Math.hypot(dx, dy, dz) || 1e-3; if (!Number.isFinite(Math.hypot(dx, dy, dz))) return { d: 2, pan: 0, derriere: 0 }; /* personnage sans position (retiré, pas encore posé) : on l’entend quand même */ return { d, pan: borne((dx * m[0] + dy * m[1] + dz * m[2]) / d, -1, 1) * borne(d / 3, 0, 1) * 0.82, derriere: (dx * m[8] + dy * m[9] + dz * m[10]) / d }; }
 }

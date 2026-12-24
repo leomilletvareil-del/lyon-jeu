@@ -66,7 +66,7 @@ export async function creer(jeu) {
     enCours = (async () => {
       if (!J.pied) jeu.joueur?.expulse?.(); jeu.bloque?.('interieur');
       try {
-        const go = async () => { const e = await prepare(c); if (courant) range(); courant = c; J.salle = c; W.salle = e.salle; const p = pt(c, ou === 'porte' && e.plan.points.dedans ? 'dedans' : ou) || pt(c, 'dedans'); place(p); montre(e, true); cacheVille(e); allume(e, fondu ? .05 : 0); peuple.entre(e); };
+        const go = async () => { const presse = lieuE(c); if (presse) presse.presse = true; /* derrière le fondu : plus besoin d'étaler */ const e = await prepare(c); if (courant) range(); courant = c; J.salle = c; W.salle = e.salle; const p = pt(c, ou === 'porte' && e.plan.points.dedans ? 'dedans' : ou) || pt(c, 'dedans'); place(p); montre(e, true); cacheVille(e); allume(e, fondu ? .05 : 0); peuple.entre(e); };
         if (fondu && jeu.ui?.fondu) await jeu.ui.fondu(l.nom, go, .4); else await go();
       } finally { jeu.debloque?.('interieur'); }
     })();
