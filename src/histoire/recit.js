@@ -295,7 +295,10 @@ export class Aide {
     return { get de() { return rel(f().de); }, get vers() { const v = f().vers; return f().tete ? f().tete : rel(v); }, get fov() { return f().fov; }, sur: c.sur };
   }
   /** caméra posée à la main, en coordonnées du monde (y absolu) : dans une pièce à étages, « 1,7 m au-dessus du sol » ne veut rien dire */
-  vue(de, vers, fov = 40, a = null) { const W = this.jeu.W, r = (p) => [p.x, p.y - W.h(p.x, p.z), p.z]; return { get de() { return r(de); }, get a() { return a ? r(a) : null; }, get vers() { return r(vers); }, fov, sur: true }; }
+  vue(de, vers, fov = 40, a = null) {
+    const W = this.jeu.W, r = (p) => [p.x, p.y - W.h(p.x, p.z), p.z], h = this; let vu = false; const libre = () => { if (vu || h.rapide || h.jeu.faux) return; vu = true; try { const K = (h.cadreur_ ||= new Cadreur(h.jeu, (k) => (k === '*' ? h.m.acteurs : h.a[k] || h.m.qui(k)?.acteur || null))), q = K.degage(a || de, vers), o = a || de, dx = q.x - o.x, dz = q.z - o.z; if (dx || dz) { de = { ...de, x: de.x + dx, z: de.z + dz }; if (a) a = { ...a, x: a.x + dx, z: a.z + dz }; } } catch (e) { console.warn('[histoire] vue', e.message); } };
+    return { get de() { libre(); return r(de); }, get a() { libre(); return a ? r(a) : null; }, get vers() { return r(vers); }, fov, sur: true };
+  }
   /** caméra posée devant le pare-brise d'un véhicule : on voit les deux de face */
   cabine(v, o = {}) { return { cadre: 'cabine', sur: v, ...o }; }
   /** scène entendue derrière une façade : la caméra regarde la fenêtre (éclairée, deux ombres à table) et s'approche très lentement */
