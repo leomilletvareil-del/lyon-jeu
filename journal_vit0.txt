@@ -1,0 +1,37 @@
+outils à jour : outils du son 24/12 01:28
+Thu Dec 24 00:29:23 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "vit0", "etape": "vox", "faire": "voix.banc:vitesse"}
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 00:30:40.066376568 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+f32_10 {'s': 411.8, 'audio': 45.9, 'rtf': 8.97, 'per': 0.037, 'mos': 3.702, 'sim': 0.598, 't': {'langue': 163.0, 'dit': 231.5, 'vae': 17.3}}
+f32_7 {'s': 285.2, 'audio': 46.9, 'rtf': 6.08, 'per': 0.042, 'mos': 3.587, 'sim': 0.602, 't': {'langue': 115.0, 'dit': 155.9, 'vae': 14.3}}
+int8langue_10 {'s': 280.6, 'audio': 45.1, 'rtf': 6.22, 'per': 0.065, 'mos': 3.707, 'sim': 0.666, 't': {'langue': 40.1, 'dit': 224.0, 'vae': 16.4}}
+int8tout_10 {'s': 472.0, 'audio': 136.0, 'rtf': 3.47, 'per': 0.993, 'mos': 1.218, 'sim': -0.018, 't': {'langue': 58.7, 'dit': 298.8, 'vae': 114.5}}
+int8tout_7 {'s': 362.6, 'audio': 133.8, 'rtf': 2.71, 'per': 1.0, 'mos': 1.227, 'sim': -0.016, 't': {'langue': 63.7, 'dit': 200.1, 'vae': 98.8}}
+fini en 2253 s
+Thu Dec 24 01:07:29 UTC 2026
