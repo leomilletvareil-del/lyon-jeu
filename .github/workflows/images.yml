@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux", "q": "legere"}]
+        lot: [{"fumee": ["--ville", "--q", "moyenne"], "etapes": [{"nom": "outil", "js": "// Qui dessine quoi : triangles et appels par passe (sc\u00e8ne, ombres\u2026) et par objet, pour une image. Dans la page : __passes() -> { total, passes, objets }\nglobalThis.__passes = function (n = 26) {\n  const g = globalThis.__game, R = g.jeu.R, r = R.renderer, f0 = r.renderBufferDirect, m0 = R.cadence?.marque, P = new Map(), O = new Map(); let passe = 'd\u00e9but'; if (R.cadence) R.cadence.marque = function (k) { if (k) passe = String(k); return m0?.call(this, k); };\n  r.renderBufferDirect = function (cam, sc, geo, mat, obj, grp) { const a = r.info.render.triangles, b = r.info.render.calls; f0.call(r, cam, sc, geo, mat, obj, grp); const t = r.info.render.triangles - a, c = r.info.render.calls - b; const qui = (() => { let o = obj; while (o?.parent && o.parent.parent) o = o.parent; return o?.name || o?.type || '?'; })(), nom = `${qui}/${(obj.name || obj.parent?.name || obj.type || '').replace(/[-\\d_]+/g, '#').slice(0, 26)}`, sorte = mat?.isMeshDepthMaterial || /ombre|depth|prof/i.test(mat?.name || '') || /ombre/i.test(passe) ? passe + '*' : passe; const p = P.get(sorte) || [0, 0]; p[0] += t; p[1] += c; P.set(sorte, p); const k = sorte + ' | ' + nom, o = O.get(k) || [0, 0]; o[0] += t; o[1] += c; O.set(k, o); };\n  let d; try { d = g.dessine(); } finally { r.renderBufferDirect = f0; if (R.cadence) R.cadence.marque = m0; } const l = (M) => [...M].sort((a, b) => b[1][0] - a[1][0]).map(([k, [t, c]]) => `${k} ${Math.round(t / 1000)}k en ${c}`); return { total: d, passes: l(P), objets: l(O).slice(0, n), appels: [...O].sort((a, b) => b[1][1] - a[1][1]).slice(0, 16).map(([k, [t, c]]) => `${k} ${c} appels, ${Math.round(t / 1000)}k`) };\n};\n\n;return 1"}, {"nom": "bellecour", "js": "const g=__game, q=g.jeu.partie.accroche(62,86,true); await g.tp(q.x,q.z,q.cap,{pied:true}); return [g.jeu.J.x|0,g.jeu.J.z|0]", "avance": 8, "photo": "appels_bellecour"}, {"nom": "passes_bellecour", "js": "const q=__passes(); return { total:q.total, appels:q.appels.slice(0,14) }"}, {"nom": "courmont", "js": "const g=__game, q=g.jeu.partie.accroche(430,-150,true); await g.tp(q.x,q.z,q.cap,{pied:true}); return [g.jeu.J.x|0,g.jeu.J.z|0]", "avance": 8, "photo": "appels_courmont"}, {"nom": "passes_courmont", "js": "const q=__passes(); return { total:q.total, appels:q.appels.slice(0,14) }"}, {"nom": "police", "js": "__game.setWanted(3); return 1", "avance": 25, "photo": "appels_police"}, {"nom": "passes_police", "js": "const q=__passes(); return { total:q.total, appels:q.appels.slice(0,18) }"}]}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
@@ -31,26 +31,3 @@ jobs:
           tail -40 sortie/journal_${{ strategy.job-index }}.txt
       - uses: actions/upload-artifact@v4
         with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1 }
-  range:
-    needs: photo
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
-      - uses: actions/download-artifact@v4
-        with: { path: /tmp/r, merge-multiple: true }
-      - name: renvoi des images sur une branche de résultats
-        run: |
-          N="${GITHUB_REF_NAME#images/}"
-          mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
-          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "images $N"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/$N"
-      - name: ménage des branches temporaires (celles de plus de deux heures, et celle de cet envoi)
-        run: |
-          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; M=$(TZ=Europe/Paris date +%H:%M | awk -F: '{print $1*60+$2}')
-          git push -q "$U" --delete "$GITHUB_REF_NAME" || true
-          for b in $(git ls-remote --heads "$U" 'refs/heads/images/*' 'refs/heads/resultats/*' | sed 's#.*refs/heads/##'); do
-            case "$b" in resultats/facades-*|resultats/sol-*|resultats/devantures-*|resultats/voix-*|resultats/calcul-*) continue;; esac   # longs calculs : gardés jusqu'à leur récolte
-            h=${b##*-}; case "$h" in [0-9][0-9][0-9][0-9][0-9][0-9]) a=$(( (M - (10#${h:0:2}*60 + 10#${h:2:2}) + 1440) % 1440 )); [ $a -gt 120 ] && [ $a -lt 1430 ] && git push -q "$U" --delete "$b" || true;; esac
-          done

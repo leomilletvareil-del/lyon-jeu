@@ -47,3 +47,62 @@ def gros_caillou(m):
     s = grille(P, True); s.A[:] = 38; s = s.prend(s.aires() > 1e-6)
     if (s.normales() * (s.centres() - [cx, s0 + .5, cz])).sum() < 0: s.P = s.P[:, ::-1]
     m.ajoute(m.mappe(s, 'roche'), 'moellon', L=2); print('  bloc de', round(2 * R_.mean(), 1), 'm, sommet à', round(P[..., 1].max() - s0, 2), 'm du sol', round(s0, 2))
+
+
+def porte_enfants_rhone(m):
+    """porte des Enfants du Rhône, grille monumentale du parc de la Tête d'Or : place du plan OpenStreetMap, travées et hauteurs mesurées sur une vue de rue de 2024 (Panoramax) ; volutes et rosaces simplifiées. Vantaux du milieu ouverts, comme le jour"""
+    m.taille = 1024; m.net = False; m.dens_mur = 40; m.dens_toit = 40; m.k_eq = 0; m.cell = 512; m.err = (.004, .004); m.tri = (6500, 900); m.nuit = dict(bas=(1.0, .8, .56), haut=(1.0, .8, .56), force=.5)
+    m.uni('vert', (24, 58, 48), 4); m.uni('dore', (214, 164, 62), 4); m.uni('verre_', (250, 232, 190), 3); m.uni('socle_', (176, 170, 158), 5)
+    a, b = np.array((978.3, -2175.4)), np.array((967.9, -2192.8)); t = (b - a) / np.linalg.norm(b - a); n = np.array((-t[1], t[0])); n = n if n[0] > 0 else -n; y0 = float(relief()(np.array([973.1]), np.array([-2184.1]))[0]); X = lambda u, v, w=0.: np.array([a[0] + t[0] * u + n[0] * w, y0 + v, a[1] + t[1] * u + n[1] * w])
+    V, D, G = [], [], []                                                                    # vert, doré, verre
+    def fer(p, q, r, ou): # barre carrée d'un point à l'autre
+        p, q = np.asarray(p, float), np.asarray(q, float); e = q - p; l = np.linalg.norm(e); e = e / l; c = np.cross(e, UP) if abs(e[1]) < .9 else np.cross(e, [1., 0, 0]); c = c / np.linalg.norm(c) * r; d = np.cross(e, c); g = grille(np.array([[p + c + d, q + c + d], [p - c + d, q - c + d], [p - c - d, q - c - d], [p + c - d, q + c - d]]), True)
+        if (g.normales() * (g.centres() - (p + q) / 2)).sum() < 0: g.P = g.P[:, ::-1]
+        g.A[:] = 20; g.gros = r >= .033; ou.append(g)
+    def pose(g, u, v, w, ou): P = g.P; g.P = np.stack([a[0] + t[0] * (u + P[..., 0]) + n[0] * (w + P[..., 2]), y0 + v + P[..., 1], a[1] + t[1] * (u + P[..., 0]) + n[1] * (w + P[..., 2])], -1); g.P = g.P if (g.normales() * (g.centres() - g.P.reshape(-1, 3).mean(0))).sum() > 0 else g.P[:, ::-1]; ou.append(g)
+    def bouton(u, v, r, w=0., k=8): [pose(tour([(0, -r * .5), (r * .75, -r * .4), (r, 0), (r * .75, r * .4), (0, r * .5)], k).bouge(np.array([[1, 0, 0], [0, 0, 1], [0, 1, 0.]])), u, v, w, D)]
+    def volute(u, v, r, s_=1, w=0.): z = np.linspace(0, 2.6 * np.pi, 15); q = r * (1 - z / (3.4 * np.pi)); P = [X(u + s_ * k * np.cos(x), v + k * np.sin(x), w) for k, x in zip(q, z)]; [fer(p, q_, .022, D) for p, q_ in zip(P[:-1], P[1:])]
+    U = (2.4, 6.7, 12.1, 16.4); solides = []
+    for i, u in enumerate(U):                                                             # quatre piliers : cage de fer, guirlande dorée, chapiteau, lanterne
+        for du in (-.24, .24):
+            for w in (-.24, .24): fer(X(u + du, .5, w), X(u + du, 5.3, w), .045, V)
+        pose(boite(-.2, 0, -.2, .2, 4.8, .2), u, .5, 0, V); pose(boite(-.42, 0, -.42, .42, .5, .42), u, 0, 0, V); pose(boite(-.38, 0, -.38, .38, .16, .38), u, 5.3, 0, V); pose(boite(-.3, 0, -.3, .3, .12, .3), u, 5.46, 0, D)
+        for w in (-.25, .25):
+            for k in range(9): bouton(u, .95 + k * .5, .085 if k % 4 else .16, w, 7)
+            volute(u - .1, 1.2, .3, -1, w); volute(u + .1, 1.2, .3, 1, w)
+        fer(X(u, 5.58), X(u, 6.35), .05, V); pose(tour([(.05, 0), (.17, .08), (.05, .2)], 10), u, 6.1, 0, D)
+        pose(tour([(.14, 0), (.27, .72), (.0, .72)], 6), u, 6.35, 0, G); pose(tour([(.32, 0), (.24, .12), (.12, .34), (.05, .42), (.09, .5), (0, .62)], 8), u, 7.07, 0, D)
+        for z in range(6): x = z * np.pi / 3; fer(X(u + .14 * np.cos(x), 6.35, .14 * np.sin(x)), X(u + .27 * np.cos(x), 7.07, .27 * np.sin(x)), .012, V)
+    def barreaux(u0, u1, haut, bas=.1, w=0., pas=.14, f=lambda u, w: (u, w), jambe=True):
+        N_ = max(2, int(round((u1 - u0) / pas)))
+        for k in range(1, N_): u = u0 + (u1 - u0) * k / N_; h = haut(u) if callable(haut) else haut; x, z = f(u, w); fer(X(x, bas, z), X(x, h, z), .013, V)
+    for u0, u1 in ((U[0] + .3, U[1] - .3), (U[2] + .3, U[3] - .3)):                         # portes latérales : cadre, soubassement à rosaces, linteau perlé, couronnement
+        c = (u0 + u1) / 2
+        for v, r in ((.12, .05), (.95, .035), (4.55, .05), (5.05, .06)): fer(X(u0, v), X(u1, v), r, V)
+        for u in (u0, c - .04, c + .04, u1): fer(X(u, .1), X(u, 5.05), .04, V)
+        barreaux(u0, u1, 4.55); [bouton(u0 + (u1 - u0) * (k + .5) / 8, .53, .15, w) for k in range(8) for w in (-.04, .04)]; [bouton(u0 + (u1 - u0) * (k + .5) / 14, 4.8, .07, w, 6) for k in range(14) for w in (-.05, .05)]
+        for d in (-1, 1): q = c + d * (u1 - u0) / 4; [bouton(q, 3.75, .3, w, 12) for w in (-.04, .04)]; volute(q - .12, 3.2, .26, -1); volute(q + .12, 3.2, .26, 1); volute(q, 1.45, .3, d); fer(X(q, 2.), X(q, 3.4), .02, D)
+        fer(X(u0 + .5, 5.05), X(u0 + .8, 5.55), .035, V); fer(X(u1 - .5, 5.05), X(u1 - .8, 5.55), .035, V); fer(X(u0 + .8, 5.55), X(u1 - .8, 5.55), .045, V); [volute(c + d * .32, 5.95, .32, d) for d in (-1, 1)]; [volute(c + d * .2, 6.5, .22, d) for d in (-1, 1)]; fer(X(c, 5.55), X(c, 7.0), .03, D); bouton(c, 6.2, .24, 0, 10); bouton(c, 7.05, .13, 0, 8); solides.append((u0, u1))
+    u0, u1 = U[1] + .3, U[2] - .3; c, r = (u0 + u1) / 2, (u1 - u0) / 2; arc_ = lambda u: 5.05 + 1.55 * np.sqrt(max(0, 1 - ((u - c) / r) ** 2)); z = np.linspace(-1, 1, 17) * r + c
+    for p, q in zip(z[:-1], z[1:]): fer(X(p, arc_(p)), X(q, arc_(q)), .07, V); fer(X(p, arc_(p) - .28), X(q, arc_(q) - .28), .04, V); [bouton((p + q) / 2, (arc_(p) + arc_(q)) / 2 - .14, .07, w, 6) for w in (-.05, .05)]
+    [fer(X(u, .0), X(u, 5.05), .06, V) for u in (u0, u1)]; [volute(c + d * .36, 7.05, .36, d) for d in (-1, 1)]; [volute(c + d * .24, 7.75, .26, d) for d in (-1, 1)]; fer(X(c - 1.1, 6.72), X(c + 1.1, 6.72), .05, V); fer(X(c, 6.6), X(c, 8.8), .03, D); bouton(c, 7.35, .28, 0, 10); bouton(c, 8.9, .16, 0, 8)
+    for d, g0 in ((1, u0), (-1, u1)):                                                       # vantaux ouverts vers le parc
+        o = np.radians(76); f = lambda u, w, g0=g0, d=d: (g0 + d * abs(u - g0) * np.cos(o), .06 + abs(u - g0) * np.sin(o)); h = lambda u, g0=g0: arc_(u) - .34; e = c - d * .03
+        for v, rr in ((.12, .045), (.95, .035)): fer(X(*[f(g0, 0)[0], v, f(g0, 0)[1]]), X(*[f(e, 0)[0], v, f(e, 0)[1]]), rr, V)
+        for u in (g0 + d * .04, e): x, w = f(u, 0); fer(X(x, .1, w), X(x, h(u), w), .04, V)
+        s_ = np.linspace(g0 + d * .04, e, 7); [fer(X(f(p, 0)[0], h(p), f(p, 0)[1]), X(f(q, 0)[0], h(q), f(q, 0)[1]), .035, V) for p, q in zip(s_[:-1], s_[1:])]; barreaux(min(g0, e), max(g0, e), h, f=f)
+        x, w = f((g0 + e) / 2, 0); B_ = len(D); [bouton(x, y, rr, w, 10) for y, rr in ((4.1, .3), (.53, .15), (2.4, .12))]
+    for L_ in ([(978.3, -2175.4), (977.9, -2172.9), (977.1, -2171.5), (975.1, -2169.6)], [(967.9, -2192.8), (967.4, -2193.4), (965.6, -2193.9), (965.1, -2194.2), (963.7, -2194.0), (962.2, -2193.1)]):   # grilles basses, jusqu'aux piliers
+        q = np.array(L_); q = np.r_[[a + t * (U[0] - .3) if q[0, 0] > 975 else a + t * (U[3] + .3)], q]; l = LineString(q); y = lambda p: float(relief()(np.array([p[0]]), np.array([p[1]]))[0]); N_ = int(l.length / .14); P = np.array([l.interpolate(k / N_, True).coords[0] for k in range(N_ + 1)]); Y = np.linspace(y(P[0]), y(P[-1]), len(P)); p3 = lambda k, v: np.array([P[k][0], Y[k] + v, P[k][1]])
+        for k in range(N_ + 1): fer(p3(k, .08), p3(k, 3.3 if k % 12 else 3.5), .012 if k % 12 else .035, V)
+        for v, r in ((.15, .03), (2.95, .025), (3.3, .03)): K = [*range(0, N_, 4), N_]; [fer(p3(i, v), p3(j, v), r, V) for i, j in zip(K[:-1], K[1:])]
+        for k in range(2, N_, 4): g = tour([(0, -.05), (.06, 0), (0, .05)], 6); g.P = g.P + p3(k, 3.12); D.append(g)
+        for k in range(0, N_, 8): j = min(N_, k + 8); m.solides = [*getattr(m, 'solides', []), grille(np.array([[p3(k, 0), p3(k, 3.2)], [p3(j, 0), p3(j, 3.2)]]))]
+    for u0, u1 in solides: m.solides = [*getattr(m, 'solides', []), grille(np.array([[X(u0, 0), X(u0, 5.)], [X(u1, 0), X(u1, 5.)]]))]
+    gros = lambda g: getattr(g, 'gros', False) or np.ptp(g.P.reshape(-1, 3), 0).max() > .9 and g.aires().sum() > .30
+    for L_, tex, mat in ((V, 'vert', 'fer'), (D, 'dore', 'or'), (G, 'verre_', 'lumiere')):
+        A_, B_ = [g for g in L_ if gros(g) or tex == 'verre_'], [g for g in L_ if not (gros(g) or tex == 'verre_')]
+        if A_: m.ajoute(m.mappe(joint(A_), tex), mat, L=2)
+        if B_: m.ajoute(m.mappe(joint(B_), tex), mat, L=0)
+    print('  porte : pied', round(y0, 2), len(V), 'barres vertes', len(D), 'pièces dorées')
+
