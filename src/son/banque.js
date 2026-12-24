@@ -3,7 +3,7 @@
 import { Paquets, AVANCE } from './paquets.js';
 import { borne } from './mixage.js';
 export class Banque {
-  constructor(jeu, sys) { this.jeu = jeu; this.sys = sys; this.P = new Paquets(jeu, (jeu.base || '') + 'assets/son/bruits/', { gardes: 9, decodes: 70 }); this.som = null; this.der = new Map(); this.bc = new Map(); this.n = 0; }
+  constructor(jeu, sys) { this.jeu = jeu; this.sys = sys; const petit = jeu.niveau === 'legere' || jeu.mobile; this.P = new Paquets(jeu, (jeu.base || '') + 'assets/son/bruits/', petit ? { gardes: 6, decodes: 36 } : { gardes: 9, decodes: 70 }); this.som = null; this.der = new Map(); this.bc = new Map(); this.n = 0; }
   async charge() { try { const r = await fetch(`${this.P.base}bruits.json`); if (r.ok) this.som = (await r.json()).sons; } catch { /* sons calculés du jeu */ } return !!this.som; }
   a(nom) { return !!this.som?.[nom]; }
   variantes(nom) { const s = this.som?.[nom]; return s ? s[1] : []; }
@@ -13,7 +13,7 @@ export class Banque {
   decode(id) { const p = this.paquetDe(id); return p ? this.P.decode(this.sys.mix.ac, p, id) : Promise.resolve(null); }
   fiche(id) { return this.P.pret(this.paquetDe(id))?.r[id]; }
   async boucle(id) {
-    let p = this.bc.get(id); if (!p) { p = this.decode(id).then((b) => { const f = this.fiche(id); if (!b || !f) return null; const ac = this.sys.mix.ac, n = Math.round((f[2] / 1000) * ac.sampleRate), a = Math.round((AVANCE + 0.1) * b.sampleRate); if (a + n > b.length) return b; const o = ac.createBuffer(1, n, ac.sampleRate); o.copyToChannel(b.getChannelData(0).subarray(a, a + n), 0); return o; }); this.bc.set(id, p); while (this.bc.size > 12) this.bc.delete(this.bc.keys().next().value); } return p;
+    let p = this.bc.get(id); if (!p) { p = this.decode(id).then((b) => { const f = this.fiche(id); if (!b || !f) return null; const n = Math.round((f[2] / 1000) * b.sampleRate), a = Math.round((AVANCE + 0.1) * b.sampleRate); if (a + n > b.length) return b; const o = this.sys.mix.ac.createBuffer(1, n, b.sampleRate); o.copyToChannel(b.getChannelData(0).subarray(a, a + n), 0); this.P.b.delete(this.paquetDe(id) + '/' + id); /* la boucle découpée suffit : on rend l'original */ return o; }); this.bc.set(id, p); while (this.bc.size > (this.jeu.niveau === 'legere' ? 8 : 12)) this.bc.delete(this.bc.keys().next().value); } return p;
   }
   /** joue un son. x, y, z : à cet endroit ; sinon au centre (pan). v volume, r distance de confort, vite hauteur, coupe filtre, dest 'bruits' | 'lieux', echo, duree (coupe en fondu), retard */
   async joue(nom, o = {}) {

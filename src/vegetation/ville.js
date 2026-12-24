@@ -23,7 +23,7 @@ export async function creerVille(ctx) {
     { vec3 vw = normalize( vLyM - cameraPosition ); float dos = pow( clamp( dot( vw, lySoleilDir ), 0., 1. ), 4. ), env = clamp( .5 - .5 * dot( normalize( vNormal * mat3( viewMatrix ) ), lySoleilDir ), 0., 1. ); // le soleil traverse les feuilles
       reflectedLight.directDiffuse += directionalLights[ 0 ].color * lyJour * diffuseColor.rgb * vec3( 1.25, 1.35, .38 ) * ( .10 * env + .42 * dos ); }
     #endif`;
-  const TETE = '#include <common>\nuniform float uVentT, uVentF, uSaison; uniform vec2 uRayons; attribute float aNiv; flat varying float vSais; varying vec2 vFondu;';
+  const TETE = '#include <common>\nuniform float uVentT, uVentF, uSaison; uniform vec2 uRayons; attribute float aNiv; flat varying float vSais; varying vec2 vFondu; flat varying float vProche;';
   const vent = (m, feuille, cle) => {
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, { uVentT: uT, uVentF: uV, uRayons: uR, uSaison: uSa });
@@ -35,15 +35,20 @@ export async function creerVille(ctx) {
         float ph = lieu.x * 0.13 + lieu.z * 0.17, hh = max(position.y - 2.0, 0.0) * 0.06; hh *= hh;
         transformed.xz += uVentF * hh * vec2(sin(uVentT * 0.9 + ph) + 0.5 * sin(uVentT * 2.1 + ph * 3.0), 0.6 * cos(uVentT * 0.7 + ph * 1.3)) * 0.16;
         ${feuille ? 'vec3 q = position * 1.7 + lieu; transformed += uVentF * 0.035 * vec3(sin(uVentT * 3.1 + q.x + q.y), sin(uVentT * 3.7 + q.z), cos(uVentT * 2.9 + q.y + q.z));' : ''}
+        vProche = 99.0;
+        #ifdef USE_BATCHING
+          /* une feuille trop près de la caméra disparaît entière (chaque triangle a sa distance), jamais en trame de points */
+          if (distance(lieu, cameraPosition) < 40.0) vProche = distance((modelMatrix * batchingMatrix * vec4(transformed, 1.0)).xyz, cameraPosition) - 1.3 * fract(sin(dot(position.xz, vec2(12.9898, 78.233))) * 43758.5453);
+        #endif
         float d = distance(lieu.xz, cameraPosition.xz), f0 = 1.0 - smoothstep(uRayons.x - 5.0, uRayons.x + 1.0, d), ry = aNiv > 3.5 ? uRayons.y * 1.8 : uRayons.y, f1 = 1.0 - smoothstep(ry - 12.0, ry, d); float n = mod(aNiv, 2.0); vFondu = n < 0.5 ? vec2(0.0, f0) : vec2(f0, f1);
         vSais = aNiv > 1.5 ? 0.0 : clamp(uSaison * 1.6 - 0.6 * fract(sin(dot(lieu.xz, vec2(12.9898, 78.233))) * 43758.5453), 0.0, 1.0); }`);
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nflat varying float vSais; varying vec2 vFondu;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n{ float g = lyIgn(gl_FragCoord.xy); if (g < vFondu.x || g >= vFondu.y) discard; ' + (feuille ? 'if (length(vViewPosition) < 1.4 + 2.4 * g) discard; ' : '') + '}');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nflat varying float vSais; varying vec2 vFondu; flat varying float vProche;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n{ float g = lyIgn(gl_FragCoord.xy); if (g < vFondu.x || g >= vFondu.y) discard; ' + (feuille ? 'if (vProche < 2.4) discard; ' : '') + '}');
       if (feuille) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize( vNormal ); vec3 nonPerturbedNormal = normal;').replace('#include <color_fragment>', '#include <color_fragment>\n{ float l = dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1)); diffuseColor.rgb = mix(diffuseColor.rgb, l * vec3(2.6, 1.55, 0.35), vSais); }').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + LUEUR);
     };
     m.customProgramCacheKey = () => cle; return mat.prepare(m, feuille ? { traverse: true } : {});
   };
-  const mBois = vent(new THREE.MeshStandardMaterial({ name: 'ecorce', map: tE, normalMap: tEn, normalScale: new THREE.Vector2(1.5, 1.5), vertexColors: true, roughness: 0.92 }), false, 'veg3-bois');
-  const mFeu = vent(new THREE.MeshStandardMaterial({ name: 'feuilles', map: tF, color: new THREE.Color(1.05, 1.02, 1.25), vertexColors: true, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.92, envMapIntensity: 0.6 }), true, 'veg5-feuilles');
+  const mBois = vent(new THREE.MeshStandardMaterial({ name: 'ecorce', map: tE, normalMap: tEn, normalScale: new THREE.Vector2(1.5, 1.5), vertexColors: true, roughness: 0.92 }), false, 'veg4-bois');
+  const mFeu = vent(new THREE.MeshStandardMaterial({ name: 'feuilles', map: tF, color: new THREE.Color(1.05, 1.02, 1.25), vertexColors: true, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.92, envMapIntensity: 0.6 }), true, 'veg6-feuilles');
   // ---------- géométries, rangées dans deux lots (un appel de dessin chacun) ----------
   const lots = [mBois, mFeu].map((m) => ({ m, nv: 0, ni: 0 })), geos = [];
   /* feuilles dans un ordre tiré au sort : en dessiner le premier tiers éclaircit tout l'arbre également (ombres lointaines) */

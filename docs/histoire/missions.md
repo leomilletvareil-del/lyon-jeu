@@ -4,6 +4,9 @@
 
 Chaque mission porte un numéro (`h00` à `h34` dans le code), un titre, un bilan signé Basile (« Procès-verbal »). Les scènes du centre (x −1 100 à 1 000, z −2 000 à 720) sont jouables avec la première version publiée : prologue, acte I, grand coup n° 2, missions 12, 14, 17, 25, 32, 33, 34.
 
+
+> **Lieux et formes définitifs (24 décembre), là où le jeu s'écarte de ce plan** : la zone jouable s'arrête au centre (x −1100..1000, z −2000..720). h18 : la Saône, du quai Saint-Vincent au quai de la Pêcherie, au lieu du lac. h19 : la longue-vue à pièces du belvédère du Gros Caillou, au lieu d'un studio. h20 : la halle de la Confluence (`entrepot_confluence`) au lieu de la tour ; approche B : l'aspirateur au lieu des vitres ; le badge à la salle de la rue Ferrandière (`salle_sport`) au lieu de la piscine ; fuite en montgolfière, de la place Carnot à la place Bellecour, au lieu du parachute ; la photo n'est pas dans la boîte, il n'en reste que le nom : « Original » (elle arrive à Zef par un numéro masqué, h24). h21 : station Vieux Lyon. h24 et h29 : berges du Rhône. h30 : étude de la notaire et 35, quai Saint-Antoine. h31 : le centre, vu comme un plateau. h32 : l'Opéra, la rue Joseph-Serlin, les Terreaux.
+
 ## Vue d'ensemble et variété
 
 | N° | Titre | Qui | Colonne vertébrale | Lieu | Date, heure, temps |
