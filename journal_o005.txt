@@ -1,0 +1,61 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 06:58:46 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o005", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+509 répliques restent, ce lot en prend 43
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 07:00:05.020925062 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 78
+h20c_01_passant BON 3.258 {'prises': 3, 'duree': np.float64(1.9), 'per': 0.0, 'mos': 3.4, 'sim': 0.458, 'f0': 123.9, 's': 170.1} 
+h20c_03_passant BON 4.209 {'prises': 3, 'duree': np.float64(4.34), 'per': 0.0, 'mos': 4.39, 'sim': 0.643, 'f0': 89.4, 's': 108.2} 
+h20c_04_passant BON 3.439 {'prises': 3, 'duree': np.float64(2.53), 'per': 0.0, 'mos': 3.97, 'sim': 0.441, 'f0': 69.5, 's': 54.6} 
+h20c_06_passant BON 4.405 {'prises': 3, 'duree': np.float64(4.05), 'per': 0.0, 'mos': 4.17, 'sim': 0.787, 'f0': 107.2, 's': 131.7} 
+h20c_08_passant BON 4.446 {'prises': 3, 'duree': np.float64(4.27), 'per': 0.0, 'mos': 4.31, 'sim': 0.716, 'f0': 89.0, 's': 127.3} 
+h20c_10_passant BON 4.07 {'prises': 3, 'duree': np.float64(1.89), 'per': 0.0, 'mos': 3.91, 'sim': 0.67, 'f0': 109.1, 's': 97.3} 
+h20c_11_passant BON 4.401 {'prises': 3, 'duree': np.float64(5.79), 'per': 0.0, 'mos': 4.52, 'sim': 0.65, 'f0': 130.7, 's': 132.8} 
+h20c_13_passant BON 4.501 {'prises': 3, 'duree': np.float64(3.69), 'per': 0.0, 'mos': 4.41, 'sim': 0.805, 'f0': 88.2, 's': 88.8} 
+h20c_15_passant BON 3.581 {'prises': 3, 'duree': np.float64(1.5), 'per': 0.0, 'mos': 3.69, 'sim': 0.478, 'f0': 153.8, 's': 37.7} 
+h20c_17_passant BON 3.343 {'prises': 3, 'duree': np.float64(3.93), 'per': 0.087, 'mos': 3.93, 'sim': 0.609, 'f0': 118.7, 's': 90.7} Ron, ça ne veut rien dire. C'est parfait.
+h20c_19_passant BON 4.06 {'prises': 3, 'duree': np.float64(5.7), 'per': 0.0, 'mos': 4.39, 'sim': 0.693, 'f0': 122.3, 's': 126.9} 
+h20c_32_passant BON 4.038 {'prises': 3, 'duree': np.float64(3.87), 'per': 0.0, 'mos': 3.85, 'sim': 0.66, 'f0': 142.3, 's': 138.5} 
+c2_01_marinier BON 4.356 {'prises': 3, 'duree': np.float64(3.17), 'per': 0.0, 'mos': 4.25, 'sim': 0.69, 'f0': 100.1, 's': 108.4} 
+c2_02_marinier BON 3.717 {'prises': 3, 'duree': np.float64(4.48), 'per': 0.079, 'mos': 4.44, 'sim': 0.644, 'f0': 113.1, 's': 121.4} Des Civelles. Il y en a une qui s'appelle Sylvie, on ne sait plus laquelle.
+c2_03_marinier FAIBLE 3.406 {'prises': 6, 'duree': np.float64(5.38), 'per': 0.129, 'mos': 4.57, 'sim': 0.621, 'f0': 81.8, 's': 296.1} Taus Kessis Idore un virage trop sec tu le réveilles.
+c2_04_marinier BON 4.24 {'prises': 3, 'duree': np.float64(5.47), 'per': 0.0, 'mos': 4.39, 'sim': 0.657, 'f0': 110.9, 's': 114.7} 
+c2_05_marinier BON 3.443 {'prises': 3, 'duree': np.float64(4.36), 'per': 0.083, 'mos': 4.06, 'sim': 0.549, 'f0': 94.7, 's': 117.4} Descends Marcelin, t'arrête pas. Si tu t'arrêtes, ils descendent.
+c2_06_marinier BON 4.342 {'prises': 3, 'duree': np.float64(4.18), 'per': 0.0, 'mos': 4.52, 'sim': 0.712, 'f0': 69.4, 's': 95.8} 
+c2_07_marinier BON 4.244 {'prises': 3, 'duree': np.float64(4.28), 'per': 0.0, 'mos': 4.1, 'sim': 0.677, 'f0': 111.1, 's': 119.6} 
+c2_08_marinier BON 4.369 {'prises': 3, 'duree': np.float64(3.63), 'per': 0.0, 'mos': 4.49, 'sim': 0.636, 'f0': 116.0, 's': 105.4} 
+c2_09_marinier BON 4.033 {'prises': 3, 'duree': np.float64(3.6), 'per': 0.037, 'mos': 4.25, 'sim': 0.659, 'f0': 66.6, 's': 88.8} 
+c2_10_marinier BON 3.362 {'prises': 3, 'duree': np.float64(2.63), 'per': 0.0, 'mos': 3.43, 'sim': 0.604, 'f0': 84.3, 's': 60.7} 
+c2_11_zef BON 3.617 {'prises': 3, 'duree': np.float64(1.42), 'per': 0.0, 'mos': 3.5, 'sim': 0.542, 'f0': 192.0, 's': 67.5} 
+temps écoulé
+temps moteur {'langue': 760, 'dit': 1557, 'vae': 129} audio 90 s
+fini en 2683 s
+Thu Dec 24 07:43:55 UTC 2026
