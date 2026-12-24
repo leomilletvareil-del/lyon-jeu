@@ -1,0 +1,70 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 02:59:12 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o061", "etape": "vox", "faire": "voix.prod:ouvrier"}
+2807 répliques restent, ce lot en prend 46
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 03:00:27.171126589 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 54
+h18_60_clarisse BON 4.414 {'prises': 3, 'duree': np.float64(2.82), 'per': 0.0, 'mos': 4.02, 'sim': 0.774, 'f0': 196.4, 's': 108.5} 
+h18_61_basile BON 4.335 {'prises': 3, 'duree': np.float64(7.06), 'per': 0.017, 'mos': 4.62, 'sim': 0.703, 'f0': 138.0, 's': 200.9} 
+h19_02_ondine BON 3.767 {'prises': 3, 'duree': np.float64(1.16), 'per': 0.0, 'mos': 4.14, 'sim': 0.541, 'f0': 187.7, 's': 46.5} 
+h19_03_fine BON 3.43 {'prises': 3, 'duree': np.float64(0.42), 'per': 0.0, 'mos': 3.2, 'sim': 0.532, 'f0': 245.3, 's': 52.2} 
+h19_04_ondine BON 4.422 {'prises': 3, 'duree': np.float64(3.88), 'per': 0.0, 'mos': 4.47, 'sim': 0.731, 'f0': 223.4, 's': 97.7} 
+h19_05_philomene BON 3.891 {'prises': 3, 'duree': np.float64(1.57), 'per': 0.0, 'mos': 3.85, 'sim': 0.631, 'f0': 305.9, 's': 54.0} 
+h19_06_fine BON 3.701 {'prises': 3, 'duree': np.float64(0.99), 'per': 0.0, 'mos': 3.47, 'sim': 0.592, 'f0': 246.9, 's': 30.0} 
+h19_07_philomene BON 3.708 {'prises': 3, 'duree': np.float64(3.14), 'per': 0.059, 'mos': 3.44, 'sim': 0.791, 'f0': 243.6, 's': 78.3} Planait, vu imprenable, sans plafond, je l'ai loué hier.
+h19_08_ondine BON 3.5 {'prises': 3, 'duree': np.float64(1.56), 'per': 0.067, 'mos': 3.91, 'sim': 0.662, 'f0': 172.6, 's': 47.6} En regarde les étoiles.
+h19_09_philomene BON 4.347 {'prises': 3, 'duree': np.float64(3.45), 'per': 0.0, 'mos': 3.84, 'sim': 0.808, 'f0': 247.3, 's': 75.5} 
+h19_10_ondine BON 4.075 {'prises': 3, 'duree': np.float64(8.44), 'per': 0.0, 'mos': 4.51, 'sim': 0.781, 'f0': 177.1, 's': 198.7} 
+h19_11_fine BON 4.167 {'prises': 3, 'duree': np.float64(1.1), 'per': 0.0, 'mos': 4.06, 'sim': 0.722, 'f0': 213.7, 's': 38.0} 
+h19_12_ondine BON 4.036 {'prises': 3, 'duree': np.float64(4.01), 'per': 0.034, 'mos': 4.29, 'sim': 0.666, 'f0': 171.9, 's': 106.5} 
+h19_13_fine BON 4.197 {'prises': 3, 'duree': np.float64(3.26), 'per': 0.0, 'mos': 4.17, 'sim': 0.864, 'f0': 182.1, 's': 89.8} 
+h19_14_ondine BON 4.403 {'prises': 3, 'duree': np.float64(4.48), 'per': 0.0, 'mos': 4.43, 'sim': 0.735, 'f0': 175.4, 's': 107.2} 
+h19_15_fine BON 4.122 {'prises': 3, 'duree': np.float64(3.26), 'per': 0.0, 'mos': 4.14, 'sim': 0.734, 'f0': 187.9, 's': 79.1} 
+h19_16_ondine BON 4.194 {'prises': 3, 'duree': np.float64(2.74), 'per': 0.0, 'mos': 4.04, 'sim': 0.669, 'f0': 176.9, 's': 71.7} 
+h19_17_fine BON 4.275 {'prises': 3, 'duree': np.float64(2.72), 'per': 0.0, 'mos': 4.5, 'sim': 0.743, 'f0': 178.5, 's': 82.2} 
+h19_18_ondine BON 3.892 {'prises': 3, 'duree': np.float64(4.86), 'per': 0.0, 'mos': 4.08, 'sim': 0.79, 'f0': 160.3, 's': 107.8} 
+h19_19_fine BON 4.111 {'prises': 3, 'duree': np.float64(1.27), 'per': 0.0, 'mos': 4.16, 'sim': 0.683, 'f0': 224.7, 's': 40.9} 
+h19_20_ondine BON 3.381 {'prises': 3, 'duree': np.float64(2.11), 'per': 0.0, 'mos': 3.6, 'sim': 0.464, 'f0': 243.1, 's': 54.3} 
+h19_21_fine BON 4.339 {'prises': 3, 'duree': np.float64(4.95), 'per': 0.0, 'mos': 4.53, 'sim': 0.795, 'f0': 175.7, 's': 128.2} 
+h19_22_ondine BON 4.277 {'prises': 3, 'duree': np.float64(2.76), 'per': 0.0, 'mos': 4.28, 'sim': 0.772, 'f0': 189.1, 's': 85.2} 
+h19_23_fine BON 4.008 {'prises': 3, 'duree': np.float64(0.9), 'per': 0.0, 'mos': 4.31, 'sim': 0.658, 'f0': 196.0, 's': 29.3} 
+h19_24_ondine BON 4.434 {'prises': 3, 'duree': np.float64(2.6), 'per': 0.0, 'mos': 4.44, 'sim': 0.792, 'f0': 168.0, 's': 81.7} 
+h19_25_zef BON 4.502 {'prises': 3, 'duree': np.float64(1.89), 'per': 0.0, 'mos': 4.44, 'sim': 0.709, 'f0': 134.8, 's': 68.0} 
+h19_26_fine BON 4.035 {'prises': 3, 'duree': np.float64(0.87), 'per': 0.0, 'mos': 3.72, 'sim': 0.677, 'f0': 238.4, 's': 28.3} 
+h19_27_zef BON 3.479 {'prises': 3, 'duree': np.float64(1.54), 'per': 0.08, 'mos': 4.18, 'sim': 0.66, 'f0': 109.1, 's': 45.3} Comment t'en fais bouger des gens qui méditent ?
+h19_28_zef BON 4.106 {'prises': 3, 'duree': np.float64(3.3), 'per': 0.0, 'mos': 4.23, 'sim': 0.609, 'f0': 126.5, 's': 92.0} 
+h19_29_zef BON 3.601 {'prises': 3, 'duree': np.float64(4.13), 'per': 0.0, 'mos': 4.6, 'sim': 0.516, 'f0': 91.3, 's': 88.9} 
+h19_30_zef BON 3.915 {'prises': 3, 'duree': np.float64(3.18), 'per': 0.054, 'mos': 4.31, 'sim': 0.622, 'f0': 173.5, 's': 123.7} C'est moi l'alarme ! Ils descendent pas ! Ils respirent tous ensemble !
+h19_31_fine BON 4.264 {'prises': 3, 'duree': np.float64(2.76), 'per': 0.0, 'mos': 4.11, 'sim': 0.816, 'f0': 198.0, 's': 62.7} 
+temps écoulé
+temps moteur {'langue': 745, 'dit': 1561, 'vae': 140} audio 98 s
+fini en 2659 s
+Thu Dec 24 03:43:58 UTC 2026
