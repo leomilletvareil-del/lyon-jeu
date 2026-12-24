@@ -1,0 +1,60 @@
+(1, -5) 12 façades à commerces, 2 panoramas utiles, 2 à recaler
+2 / 2 3 s
+2 panoramas, 1 du relevé de la Métropole ; 1 recalés à moins de 11 cm ; 0 douteux ; {'pas de mur connu autour': 1} 3 s
+  poses 3 s
+  accord 3 s
+12 / 12 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(1, -5) 0 façades photographiées, 0.0 Mo, 3 s ; photos gardées 5.8M
+(2, -5) 20 façades à commerces, 60 panoramas utiles, 60 à recaler
+60 / 60 22 s
+60 panoramas, 25 du relevé de la Métropole ; 25 recalés à moins de 11 cm ; 13 douteux ; {'pas de mur connu autour': 2, 'pas assez de murs connus autour': 20} 22 s
+  poses 22 s
+  liaisons : 22 paires, 461 points ; 0 panoramas repris d’après leurs voisins 1 s
+  liaisons : 23 paires, 508 points ; 0 panoramas repris d’après leurs voisins 2 s
+  glissement le long de la rue, séquence 1 : [0.0] gain 0.0 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 2 : [-0.75, -0.5, 1.75, 1.75, 1.5, 0.0] gain 0.036 ; 1 votes du relevé, écart 2.25 m
+  glissement le long de la rue, séquence 3 : [0.0] gain 0.0 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 5 : [-1.0, -0.75] gain 0.459 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 6 : [0.0, 0.0, -0.75] gain 0.01 ; 0 votes du relevé, écart 0.0 m
+   3 s
+  liaisons : 23 paires, 535 points ; 0 panoramas repris d’après leurs voisins 4 s
+  accord entre prises 0.082 m ; vraies fenêtres 0.04 m, tenues à part 0.043 m ( 8 ) ; relevé de la Métropole déplacé de [0.43, 0.58] m 5 s
+  hauteurs d’appareil {91: 2.06, 884: 2.13, 939: 2.19, 1575: 2.15, 2264: 2.15, 3009: 2.14, 3184: 2.15}
+  accord 28 s
+20 / 20 façades, 6 photographiées 14 s
+  enseignes :  0 façades décalées de 0 m, refaites
+  photos (2, -5) {'échecs': 0, 'intrus effacés': 2, 'façades mal calées': 1, 'façades recalées': 0, 'boutiques': 7, 'refusées : autre enseigne': 0, 'refusées : photo ancienne sans enseigne lue': 5, 'mesurées': 6, 'façades': 6, 'noms lus': 2, 'refusées : floue': 0} 0 pages, 0.0 Mo 5 s
+(2, -5) 6 façades photographiées, 0.3 Mo, 46 s ; photos gardées 25M
+(1, -6) 9 façades à commerces, 0 panoramas utiles, 0 à recaler
+0 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {} 0 s
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_lot.py", line 15, in lot
+    poses(I, J, duree=duree - (t - t0)); D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); print('  poses', round(time.time() - t), 's', flush=True); Q = accorde(I, J, D); pickle.dump(Q, open(f'{EQ}poses/a_{I}_{J}.pkl', 'wb')); print('  accord', round(time.time() - t), 's', flush=True); r = robes(I, J, hd='LYON_SD' not in os.environ)
+                                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raw/eq_devantures/poses/s_1_-6.pkl'
+ÉCHEC 1,-6
+(0, -4) 4 façades à commerces, 1 panoramas utiles, 1 à recaler
+1 / 1 1 s
+1 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {'pas de mur connu autour': 1} 1 s
+  poses 1 s
+  accord 1 s
+4 / 4 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(0, -4) 0 façades photographiées, 0.0 Mo, 1 s ; photos gardées 25M
+(0, -3) 2 façades à commerces, 3 panoramas utiles, 3 à recaler
+3 / 3 4 s
+3 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {'pas assez de murs connus autour': 3} 4 s
+  poses 4 s
+  accord 4 s
+2 / 2 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(0, -3) 0 façades photographiées, 0.0 Mo, 4 s ; photos gardées 26M
+(-2, -3) 5 façades à commerces, 4 panoramas utiles, 4 à recaler
+4 / 4 4 s
+4 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {'pas assez de murs connus autour': 4} 4 s
+  poses 4 s
+  accord 4 s
+5 / 5 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-2, -3) 0 façades photographiées, 0.0 Mo, 4 s ; photos gardées 27M
