@@ -1,0 +1,91 @@
+outils à jour : outils du son 24/12 06:31
+Thu Dec 24 05:34:06 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=paquets
++ '[' paquets = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ paquets == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q numpy soundfile librosa scipy pyloudnorm praat-parselmouth
++ exit 0
+lot {"n": "paquets", "etape": "paquets", "faire": "voix.paquets:lot"}
+h00 {'o': 1502040, 'n': 100, 's': 242} sur 101
+h01 {'o': 2328612, 'n': 157, 's': 375} sur 158
+h02 {'o': 1072724, 'n': 76, 's': 172} sur 76
+h03 {'o': 1417732, 'n': 120, 's': 227} sur 121
+h04 {'o': 1339032, 'n': 74, 's': 217} sur 74
+h05 {'o': 1665576, 'n': 94, 's': 269} sur 94
+h06 {'o': 1005264, 'n': 72, 's': 161} sur 73
+h07 {'o': 864644, 'n': 57, 's': 139} sur 57
+h08 {'o': 1029328, 'n': 68, 's': 166} sur 68
+h09 {'o': 1424736, 'n': 111, 's': 228} sur 112
+h10 {'o': 787872, 'n': 62, 's': 126} sur 63
+h11a {'o': 1022440, 'n': 48, 's': 166} sur 48
+h11b {'o': 332444, 'n': 21, 's': 54} sur 21
+h11c {'o': 647320, 'n': 44, 's': 104} sur 44
+h11d {'o': 1743280, 'n': 113, 's': 281} sur 113
+h12 {'o': 2559484, 'n': 151, 's': 413} sur 153
+joueurs {'o': 616368, 'n': 43, 's': 99} sur 43
+ambiance_zef {'o': 1274420, 'n': 74, 's': 206} sur 74
+ambiance_fine {'o': 1408764, 'n': 74, 's': 228} sur 74
+h13 {'o': 2112388, 'n': 102, 's': 342} sur 102
+h14 {'o': 2563960, 'n': 180, 's': 412} sur 182
+h15a {'o': 1279244, 'n': 69, 's': 207} sur 69
+h15b {'o': 576860, 'n': 42, 's': 93} sur 42
+h15c {'o': 666852, 'n': 52, 's': 107} sur 53
+h15d {'o': 1572208, 'n': 116, 's': 252} sur 119
+h16 {'o': 1198740, 'n': 83, 's': 193} sur 84
+h17 {'o': 1964936, 'n': 117, 's': 317} sur 117
+h18 {'o': 942108, 'n': 59, 's': 152} sur 59
+h19 {'o': 787776, 'n': 44, 's': 127} sur 44
+h20a {'o': 471812, 'n': 24, 's': 76} sur 24
+h20b {'o': 394616, 'n': 20, 's': 64} sur 23
+h20c {'o': 620188, 'n': 34, 's': 100} sur 34
+h20d {'o': 968704, 'n': 66, 's': 156} sur 67
+h20e {'o': 552464, 'n': 43, 's': 89} sur 43
+h20f {'o': 307684, 'n': 19, 's': 50} sur 19
+h21 {'o': 746416, 'n': 46, 's': 120} sur 46
+h22 {'o': 677232, 'n': 62, 's': 108} sur 62
+h23 {'o': 928096, 'n': 63, 's': 149} sur 63
+h24 {'o': 1779560, 'n': 121, 's': 286} sur 121
+h25 {'o': 1207112, 'n': 91, 's': 194} sur 92
+h26 {'o': 1443204, 'n': 77, 's': 234} sur 77
+h27 {'o': 1458636, 'n': 86, 's': 236} sur 88
+h28 {'o': 827936, 'n': 51, 's': 134} sur 52
+h29 {'o': 1116864, 'n': 78, 's': 180} sur 78
+h30 {'o': 1200904, 'n': 54, 's': 195} sur 55
+h31 {'o': 799576, 'n': 42, 's': 129} sur 42
+h32a {'o': 515268, 'n': 25, 's': 84} sur 25
+h32b {'o': 344460, 'n': 20, 's': 56} sur 21
+h32c {'o': 1000168, 'n': 65, 's': 161} sur 65
+h33 {'o': 896840, 'n': 62, 's': 144} sur 64
+h34 {'o': 665496, 'n': 36, 's': 108} sur 58
+c1 {'o': 515408, 'n': 18, 's': 84} sur 18
+c6 {'o': 517944, 'n': 32, 's': 83} sur 32
+s13 {'o': 425676, 'n': 35, 's': 68} sur 35
+s22 {'o': 775820, 'n': 57, 's': 124} sur 57
+s24 {'o': 710140, 'n': 47, 's': 114} sur 48
+activites {'o': 788948, 'n': 44, 's': 128} sur 44
+portes {'o': 721220, 'n': 42, 's': 116} sur 42
+rue {'o': 1598776, 'n': 112, 's': 257} sur 112
+ambiance_police {'o': 2908104, 'n': 150, 's': 471} sur 150
+radio_gongon {'o': 2146236, 'n': 69, 's': 350} sur 69
+ambiance_passants {'o': 5995068, 'n': 331, 's': 969} sur 400
+radio_traboule {'o': 325520, 'n': 11, 's': 53} sur 19
+radio_saone {'o': 138264, 'n': 9, 's': 22} sur 25
+radio_quatre {'o': 415232, 'n': 15, 's': 68} sur 15
+radio_onde {'o': 395424, 'n': 13, 's': 64} sur 13
+ambiance_soyeux {'o': 830988, 'n': 57, 's': 133} sur 100
+ambiance_mutuelle {'o': 1598632, 'n': 100, 's': 258} sur 100
+ambiance_mariniers {'o': 1784520, 'n': 100, 's': 288} sur 100
+ambiance_bienveillance {'o': 82612, 'n': 6, 's': 13} sur 100
+fini en 119 s
+Thu Dec 24 05:36:19 UTC 2026
