@@ -64,4 +64,11 @@ Lu : REPRISE, CONTRAT, CONTRAT2, VISION, équipes gens / véhicules / lumière /
 - **Reflet doré sur la crosse, par les yeux** : ce n'était pas la matière mais l'éclair du tir, qui rasait le dessus de la crosse alors que l'arme devrait la cacher. Dans cette vue, il part maintenant de sous le canon.
 - **Joueur immobile à découvert, trois étoiles, normal** : 6,5 points par seconde (16,7 avant le plafond). Il tient 13 s face à trois policiers, 29 s en doux, 6 s en dur. Un joueur qui riposte : 2,9.
 - **`essais/cout.mjs` mesurait surtout la charge de la machine** : il retire maintenant le temps passé à attendre un cœur et les pauses de mémoire de Node. Résultat, machine très chargée : première arme 1,0 ms, premiers tirs 6,6, quatre policiers 3,2, fusillade 2,1, première explosion 13,8 (la suivante 2,6).
+### 24 décembre, 7 h (contrôle final dans le vrai jeu et mémoire de la carte graphique)
+- **Joueur collé à un mur de pierre** : quatre balles tirées, quatre trous dans ce mur, aucun ailleurs.
+- **Vitrine au niveau téléphone** : elle s'étoile, s'effondre, les éclats tombent (merci à BOUTIQUES). Les étoiles restaient ensuite peintes dans le vide : elles partent maintenant avec le verre (`vitres.js`, `e.etoiles`).
+- **Bruit de verre** : l'équipe SON le joue avec une vraie prise ; le mien se tait quand elle est là.
+- **« L'image de la lunette, 170 Mo sur le Mac »** : la mesure montre que c'est l'image principale du jeu (`R.post.cibleScene`, lissée quatre fois), pas une lunette. Elle m'est comptée parce que mon préchauffage l'active le premier. Rien à gagner chez moi de ce côté ; expliqué à JEU et LUMIÈRE.
+- **Ce que j'occupais vraiment** : 10,7 Mo au départ, puis 5,3 Mo par arme à feu, jamais rendus (environ 75 Mo avec tout l'arsenal). Maintenant : les armes en vue et les deux dernières servies, le reste est rendu et refait depuis le fichier. Mesuré après avoir sorti quatorze armes : 26,7 Mo. Une arme rendue puis reprise arrive en main en 5 à 36 ms, sans blocage (machine de la ferme).
+- Le cadre de la lunette naît quand on regarde dedans et disparaît après (`etapes_arsenal.json`).
 

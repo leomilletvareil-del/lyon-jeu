@@ -1,0 +1,1 @@
+[{"outil":"tools/kit-facades/trajet_quais.mjs","args":["--kmh","110","--km","10","--debit","30"],"garde":"shots/rien"},{"outil":"tools/kit-facades/trajet_quais.mjs","args":["--kmh","110","--km","10","--debit","30","--q","legere","--etc"],"garde":"shots/rien"},{"fumee":["--q","haute","--etapes","tools/kit-facades/trajet_jeu.json"]}]

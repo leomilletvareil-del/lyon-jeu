@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { chargePaquet, oublie } from '../../core/paquet.js';
 import { Quad } from '../quad.js';
-const LIBRES = 4; // couches gardées pour les planches des autres équipes
+const LIBRES = 1; // couches gardées pour les planches des autres équipes
 export function creerPlanches(R, base, niveau) {
   const { renderer } = R, N = niveau === 'haute' ? 1024 : 512, noms = ['fumee', 'poussiere', 'feu', 'divers'], D = noms.length + LIBRES, planches = {}, vignettes = {};
   const cible = (n) => { const c = new THREE.WebGLArrayRenderTarget(n, n, D, { depthBuffer: false, type: THREE.UnsignedByteType, format: THREE.RGBAFormat, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }); c.texture.mipmapsAutoUpdate = false; c.texture.anisotropy = 1; return c; };
