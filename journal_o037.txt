@@ -1,0 +1,69 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 05:22:45 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/mapper/cow-root  145G   64G   82G  44% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o037", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+32 répliques restent, ce lot en prend 32
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 57
+h24_16_fine BON 2.873 {'prises': 3, 'duree': np.float64(0.25), 'per': 0.0, 'mos': 3.89, 'sim': 0.346, 'f0': 176.2, 's': 33.0} 
+h24_100_durance BON 3.324 {'prises': 6, 'duree': np.float64(3.08), 'per': 0.095, 'mos': 4.06, 'sim': 0.648, 'f0': 200.3, 's': 53.6} Chantal Géren, cinquante-cinq.
+h25_08_mado FAIBLE 3.128 {'prises': 9, 'duree': np.float64(3.01), 'per': 0.2, 'mos': 4.42, 'sim': 0.701, 'f0': 189.5, 's': 76.3} Il le transfère à 7h30, de la place en père au palais.
+h25_51_helene FAIBLE 1.956 {'prises': 9, 'duree': np.float64(1.87), 'per': 0.0, 'mos': 2.08, 'sim': 0.167, 'f0': 450.9, 's': 46.4} 
+h25_73_mado FAIBLE 3.219 {'prises': 9, 'duree': np.float64(1.68), 'per': 0.125, 'mos': 3.88, 'sim': 0.607, 'f0': 198.3, 's': 53.0} J'y sais, il y avait ma marmite.
+h27_72_come BON 3.392 {'prises': 3, 'duree': np.float64(3.2), 'per': 0.087, 'mos': 3.78, 'sim': 0.725, 'f0': 112.2, 's': 31.3} Je ne négocie paix pas avec le froid.
+h28_15_ravaleur BON 3.468 {'prises': 3, 'duree': np.float64(1.77), 'per': 0.0, 'mos': 3.58, 'sim': 0.454, 'f0': 243.8, 's': 17.8} 
+h29_41_zef BON 2.539 {'prises': 3, 'duree': np.float64(0.67), 'per': 0.1, 'mos': 3.55, 'sim': 0.487, 'f0': 109.5, 's': 23.8} Nadaj Collin
+h29_57_zef BON 2.683 {'prises': 6, 'duree': np.float64(0.38), 'per': 0.0, 'mos': 2.92, 'sim': 0.464, 'f0': 111.8, 's': 29.6} 
+h30_12_helene FAIBLE 1.78 {'prises': 9, 'duree': np.float64(3.08), 'per': 0.0, 'mos': 1.78, 'sim': 0.269, 'f0': 166.5, 's': 93.4} 
+h30_31_jo FAIBLE 1.765 {'prises': 9, 'duree': np.float64(3.7), 'per': 0.0, 'mos': 4.08, 'sim': 0.336, 'f0': 133.3, 's': 88.0} 
+h31_19_zef FAIBLE 1.624 {'prises': 9, 'duree': np.float64(0.65), 'per': 0.0, 'mos': 1.99, 'sim': 0.213, 'f0': 88.2, 's': 38.5} 
+h32c_43_jo FAIBLE 2.186 {'prises': 9, 'duree': np.float64(1.15), 'per': 0.0, 'mos': 2.1, 'sim': 0.383, 'f0': 156.0, 's': 31.9} 
+h32c_52_ravaleur BON 2.899 {'prises': 3, 'duree': np.float64(2.35), 'per': 0.0, 'mos': 2.93, 'sim': 0.358, 'f0': 280.4, 's': 18.8} 
+h33_27_zef BON 3.019 {'prises': 3, 'duree': np.float64(0.68), 'per': 0.111, 'mos': 3.69, 'sim': 0.571, 'f0': 125.0, 's': 15.3} Y'a une fissure.
+h33_55_valfleury BON 3.433 {'prises': 3, 'duree': np.float64(0.77), 'per': 0.0, 'mos': 2.96, 'sim': 0.593, 'f0': 91.3, 's': 27.0} 
+h34_54_mado FAIBLE 1.289 {'prises': 9, 'duree': np.float64(0.46), 'per': 0.333, 'mos': 3.69, 'sim': 0.513, 'f0': 370.7, 's': 34.1} Y'a rien !
+c6_15_passante BON 3.511 {'prises': 3, 'duree': np.float64(0.51), 'per': 0.0, 'mos': 4.15, 'sim': 0.348, 'f0': 242.6, 's': 15.7} 
+c6_20_passant FAIBLE 3.141 {'prises': 9, 'duree': np.float64(0.38), 'per': 0.0, 'mos': 3.69, 'sim': 0.425, 'f0': 99.7, 's': 42.5} 
+s22_46_zef BON 2.859 {'prises': 3, 'duree': np.float64(0.56), 'per': 0.0, 'mos': 3.23, 'sim': 0.454, 'f0': 98.8, 's': 16.4} 
+s24_46_ines BON 3.054 {'prises': 3, 'duree': np.float64(0.59), 'per': 0.0, 'mos': 3.32, 'sim': 0.483, 'f0': 157.1, 's': 17.9} 
+activites_08_paulo BON 2.976 {'prises': 3, 'duree': np.float64(3.33), 'per': 0.048, 'mos': 3.07, 'sim': 0.489, 'f0': 219.5, 's': 37.9} 
+rue_93_passant BON 1.291 {'prises': 3, 'duree': np.float64(0.51), 'per': 0.0, 'mos': 3.14, 'sim': 0.102, 'f0': None, 's': 13.2} 
+ambiance_passants_03_passante BON 2.758 {'prises': 2, 'duree': np.float64(1.29), 'per': 0.0, 'mos': 2.62, 'sim': 0.417, 'f0': 345.6, 's': 20.0} 
+ambiance_passants_13_passante BON 3.508 {'prises': 2, 'duree': np.float64(2.74), 'per': 0.062, 'mos': 3.97, 'sim': 0.544, 'f0': 247.0, 's': 18.5} Ils tirent ! Ils tirent pour de vrai !
+ambiance_passants_20_passant FAIBLE 2.44 {'prises': 6, 'duree': np.float64(2.37), 'per': 0.2, 'mos': 3.93, 'sim': 0.547, 'f0': 134.0, 's': 44.5} Recules, Recules, Recules.
+ambiance_passants_30_passant FAIBLE 2.512 {'prises': 6, 'duree': np.float64(1.76), 'per': 0.0, 'mos': 3.09, 'sim': 0.208, 'f0': 260.3, 's': 33.1} 
+ambiance_passants_42_passante BON 3.638 {'prises': 2, 'duree': np.float64(1.51), 'per': 0.0, 'mos': 3.91, 'sim': 0.549, 'f0': 239.3, 's': 12.9} 
+ambiance_passants_80_passant FAIBLE -2.787 {'prises': 6, 'duree': np.float64(0.54), 'per': 0.833, 'mos': 2.95, 'sim': 0.088, 'f0': 88.8, 's': 37.1} Mm.
+ambiance_passants_171_passant FAIBLE 3.272 {'prises': 6, 'duree': np.float64(2.49), 'per': 0.156, 'mos': 3.8, 'sim': 0.756, 'f0': 115.0, 's': 45.6} Ruyard à 11h, chemise à midi, manteau à 2h.
+ambiance_passants_199_passante BON 4.139 {'prises': 2, 'duree': np.float64(5.04), 'per': 0.021, 'mos': 4.35, 'sim': 0.624, 'f0': 322.8, 's': 28.0} 
+ambiance_mutuelle_81_mutualiste BON 3.552 {'prises': 4, 'duree': np.float64(2.8), 'per': 0.103, 'mos': 3.82, 'sim': 0.713, 'f0': 196.1, 's': 36.7} Entre eux, y'a de la soupe. Y'a toujours de la soupe. Aide-nous.
+temps moteur {'langue': 279, 'dit': 395, 'vae': 93} audio 60 s
+fini en 1191 s
+Thu Dec 24 05:43:29 UTC 2026
