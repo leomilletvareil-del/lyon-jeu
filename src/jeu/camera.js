@@ -28,16 +28,17 @@ export class Camera {
     const W = this.W, sp = Math.abs(E.vf), cam = this.cam, S = this.saut, der = Math.atan2(E.vl, Math.max(4, sp));       // la caméra regarde un peu vers où va la voiture, pas où elle pointe
     const capV = E.cap + (sp > 5 ? borne(der, -0.7, 0.7) * 0.55 : 0) + (E.arriere ? Math.PI : 0);
     this.lacet = S ? capV : amortiAngle(this.lacet, capV, 2.6 + sp * 0.09, dt);
-    const g = this.lacet + this.regX, base = (proche ? 2.3 : 3.55) + E.L / 2 + (E.L > 4.8 ? 0.6 : 0) + (cam.zoom < 0.95 ? (1 - cam.zoom) * 5 : 0) /* écran tenu droit */, dist0 = base + borne(sp * 0.03, 0, 1.4) + borne(E.axl * 0.05, -0.35, 0.45); this.recul = S ? dist0 : amorti(this.recul, dist0, 3.5, dt);
+    const g = this.lacet + this.regX, base = (proche ? 2.3 : 3.55) + E.L / 2 + (E.L > 4.8 ? 0.6 : 0) + (cam.zoom < 0.95 ? (1 - cam.zoom) * 5 : 0) /* écran tenu droit */, dist0 = base + borne(sp * 0.012, 0, 0.5) + borne(E.axl * 0.05, -0.35, 0.45); this.recul = S ? dist0 : amorti(this.recul, dist0, 3.5, dt);
     const el = 0.185 + (proche ? -0.03 : 0) + this.regY * 0.75 - borne(E.tang * 0.5, -0.12, 0.12), dist = this.recul, haut = (proche ? 1.12 : 1.25) + (E.h - 1.4) * 0.7, s = Math.sin(g), k = Math.cos(g), ce = Math.cos(el);
     // les murs repoussent la caméra : trois rayons pour prévoir, l'avance est rapide, le recul est lent
     const px = E.x, pz = E.z, lx = k * 0.55, lz = -s * 0.55, L = dist * ce + 0.35; let t = W.murs.rayon(px, pz, px - s * L, pz - k * L); t = Math.min(t, W.murs.rayon(px, pz, px - s * L + lx, pz - k * L + lz), W.murs.rayon(px, pz, px - s * L - lx, pz - k * L - lz)); t = Math.max(0.24, t * 0.94);
     this.libre = S ? t : t < this.libre ? amorti(this.libre, t, 16, dt) : amorti(this.libre, t, 2.4, dt); const D = dist * Math.min(this.libre, t + 0.04), leve = (1 - this.libre) * 0.95;
     const y = S || this.yb === undefined ? E.y : amorti(this.yb, E.y, 9, dt); this.yb = y;
     v.set(px - s * D * ce, y + haut + Math.sin(el) * D + leve, pz - k * D * ce); const sol = W.h(v.x, v.z, y + 1.5) + 0.35; if (v.y < sol) v.y = sol;
-    c.set(px + s * (2.2 + sp * 0.03), y + haut * 0.86 - this.regY * 1.6 + E.tang * 1.5, pz + k * (2.2 + sp * 0.03));
+    const gv = g + borne((E.ayl / Math.max(8, sp)) * 0.24, -0.2, 0.2); /* le regard va dans le virage : on en voit la sortie avant d'y être */
+    c.set(px + Math.sin(gv) * (2.2 + sp * 0.05), y + haut * 0.86 - this.regY * 1.6 + E.tang * 1.5, pz + Math.cos(gv) * (2.2 + sp * 0.05));
     cam.up.set(0, 1, 0); cam.position.copy(v); cam.lookAt(c); this.roul = amorti(this.roul, borne(-E.ayl * 0.0022, -0.028, 0.028), 4, dt); cam.rotateZ(this.roul);
-    this.fov = S ? 56 : amorti(this.fov, 54 + lisse(6, 50, sp) * 17 + (E.boost ? 5 : 0), 2.6, dt);
+    this.fov = S ? 56 : amorti(this.fov, 54 + lisse(6, 50, sp) * 13 + (E.boost ? 5 : 0), 2.6, dt);
   }
   embarquee(dt, E) {
     const cam = this.cam, interieur = this.mode === 'interieur', o = interieur ? E.oeil || [0.36, 1.14, 0.12] : (E.capot && [E.capot[0], E.capot[1] + 0.05, Math.min(E.capot[2] + 0.42, E.L / 2 - 0.35)]) || [0, E.h > 1.7 ? 1.32 : 1.06, E.L * 0.17 + 0.35]; e.set(-E.tang, E.cap, E.roul); q.setFromEuler(e); v.set(...o).applyQuaternion(q); cam.position.set(E.x + v.x, E.y + v.y, E.z + v.z);

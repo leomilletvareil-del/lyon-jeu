@@ -134,7 +134,7 @@ def saint_just(m):
         for g in neufs:                                                                  # jumelle : miroir par rapport à l'axe de la façade
             h = g.prend(np.ones(len(g), bool)); h.P = (h.P - 2 * ((h.P - o) @ f.a)[..., None] * f.a)[:, ::-1]; h.U = h.U[:, ::-1]; m.ajouts.append(h)
         fait.append(q)
-    P_ = pignons(m, [x for x in m.F if x not in fait and x.y0 < 84 and x.y1 - x.y0 > 5 and x.L > .6 and min(np.hypot(*(x.p3([u, 0]) - f.centre)[[0, 2]]) for u in (0, x.L)) < 19 and abs((x.az - f.az + 180) % 360 - 180) >= 28], (198, 184, 164)); fait += P_
+    P_ = pignons(m, [x for x in m.F if x not in fait and x.y0 < 84 and x.y1 - x.y0 > 5 and x.L > .3 and min(np.hypot(*(x.p3([u, 0]) - f.centre)[[0, 2]]) for u in (0, x.L)) < 19 and (abs((x.az - f.az + 180) % 360 - 180) >= 28 or x.L < 1.2)], (198, 184, 164)); fait += P_
     autres(m, [*fait, *[x for x in maisons(m, f) if x not in fait]], 25, seuil=.45, amin=.5, simp=.12)
 
 

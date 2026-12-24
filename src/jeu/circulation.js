@@ -36,10 +36,10 @@ export class Circulation {
     }
     for (const n of this.R.nodes) { n.dedans = []; n.approche = []; }
   }
-  // ---------- feux : 34 s par cycle, comme avant, avec un orange de 3 s
+  // ---------- feux : cycle de 27 s (10 s de vert, 2,5 s d'orange, 1 s tout au rouge, pour chaque axe) : attente moyenne de 5 s, au lieu de 7 avec 36 s
   feux(dt) {
-    this.tFeux = (this.tFeux + dt) % 36; const t = this.tFeux;
-    this.vert = t < 13 ? 0 : t < 18 ? -1 : t < 31 ? 1 : -1; this.orange = (t >= 13 && t < 16) || t >= 31 && t < 34; this.axeOrange = t < 18 ? 0 : 1;
+    this.tFeux = (this.tFeux + dt) % 27; const t = this.tFeux;
+    this.vert = t < 10 ? 0 : t < 13.5 ? -1 : t < 23.5 ? 1 : -1; this.orange = (t >= 10 && t < 12.5) || (t >= 23.5 && t < 26); this.axeOrange = t < 13.5 ? 0 : 1;
   }
   etatFeu(phase) { return this.vert === phase ? 'vert' : this.orange && this.axeOrange === phase ? 'orange' : 'rouge'; }
 

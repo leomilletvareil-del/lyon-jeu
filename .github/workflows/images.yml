@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere,vh"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux,vh", "q": "legere"}]
+        lot: [{"page": "lab/interieurs.js", "q": "haute", "t": "960x540", "vues": "planque.0,planque.1,planque.soir,bouchon_mado.0,bouchon_mado.1"}, {"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h20a"]}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }

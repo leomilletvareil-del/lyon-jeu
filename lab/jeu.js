@@ -36,7 +36,7 @@ export const VUES = {
 window.__VUES = VUES;   // le tour permanent (tools/tour.sh) y ajoute les vues demandées par les équipes
 const R = await creerRendu({ canvas, niveau, ambiance, base: '/' }); R.taille(LA, HA);
 const ouvrier = (chemin) => new Worker('/__w/' + chemin, { type: 'module' });
-const t0 = performance.now(), jeu = await creerJeu({ R, base: '/', niveau, ouvrier, choix, reglages: { histoire: false }, limite: 400000, etape: (t, f) => { if (q.has('bavard')) console.log(`${Math.round(f * 100)} % ${t} ${Math.round(performance.now() - t0)} ms`); } });
+const t0 = performance.now(), jeu = await creerJeu({ R, base: '/', niveau, ouvrier, choix, reglages: { histoire: false }, limite: 400000, ville: q.has('ville') && q.get('ville') !== '0', etape: (t, f) => { if (q.has('bavard')) console.log(`${Math.round(f * 100)} % ${t} ${Math.round(performance.now() - t0)} ms`); } });
 console.log('modules :', JSON.stringify(jeu.M.etat), Math.round(performance.now() - t0), 'ms'); jeu.cycle = false; jeu.partie.muet = true; window.__jeu = jeu;
 if (q.get('js')) await (0, eval)(q.get('js'));
 const vit = (s) => { for (let i = 0; i < s * 30; i++) jeu.pas(1 / 30); };
