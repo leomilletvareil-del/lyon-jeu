@@ -1,0 +1,33 @@
+(-2, 5) 2 façades à commerces, 0 panoramas utiles, 0 à recaler
+0 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {} 0 s
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_lot.py", line 15, in lot
+    poses(I, J, duree=duree - (t - t0)); D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); print('  poses', round(time.time() - t), 's', flush=True); Q = accorde(I, J, D); pickle.dump(Q, open(f'{EQ}poses/a_{I}_{J}.pkl', 'wb')); print('  accord', round(time.time() - t), 's', flush=True); r = robes(I, J, hd='LYON_SD' not in os.environ)
+                                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raw/eq_devantures/poses/s_-2_5.pkl'
+ÉCHEC -2,5
+(-3, 6) 2 façades à commerces, 3 panoramas utiles, 3 à recaler
+3 / 3 4 s
+3 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 3 douteux ; {} 4 s
+  poses 4 s
+  liaisons : 0 paires, 0 points ; 0 panoramas repris d’après leurs voisins 0 s
+  accord 4 s
+2 / 2 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-3, 6) 0 façades photographiées, 0.0 Mo, 4 s ; photos gardées 6.1M
+(-4, 6) 0 façades à commerces, 0 panoramas utiles, 0 à recaler
+0 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {} 0 s
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_lot.py", line 15, in lot
+    poses(I, J, duree=duree - (t - t0)); D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); print('  poses', round(time.time() - t), 's', flush=True); Q = accorde(I, J, D); pickle.dump(Q, open(f'{EQ}poses/a_{I}_{J}.pkl', 'wb')); print('  accord', round(time.time() - t), 's', flush=True); r = robes(I, J, hd='LYON_SD' not in os.environ)
+                                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raw/eq_devantures/poses/s_-4_6.pkl'
+ÉCHEC -4,6
+(-5, 7) 4 façades à commerces, 4 panoramas utiles, 4 à recaler
+4 / 4 3 s
+4 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {'pas assez de murs connus autour': 4} 3 s
+  poses 3 s
+  accord 3 s
+4 / 4 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-5, 7) 0 façades photographiées, 0.0 Mo, 3 s ; photos gardées 7.4M
