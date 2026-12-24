@@ -1,0 +1,22 @@
+[    0s] lot 3 ['1,0', '2,0'] 2 secteurs 2836 immeubles, 4 cœurs
+[    3s] kit en place
+[    3s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[    4s] bloc (2, 0) 1677 immeubles dont 1198 neufs, 27 disparus
+[    4s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[    6s] bloc (1, 0) 4128 immeubles dont 851 neufs, 76 disparus
+[    8s] façades {'rue': 7344, 'pignon': 1164, 'cour': 3235}
+[    8s] 180 commerces 245 numéros 111 seuils placés
+[    8s] bloc (2, 0) 719 immeubles 7 secteurs dont 7 nouveaux ou changés
+[   33s] façades {'rue': 24786, 'cour': 19627, 'pignon': 7873}
+[   34s] 2735 commerces 3795 numéros 4303 seuils placés
+[   35s] bloc (1, 0) 3328 immeubles 16 secteurs dont 16 nouveaux ou changés
+[   38s] blocs assemblés
+[   38s] photos : 2836 fichiers 
+[   48s] outils compilés
+[   71s] vues de rue : 214 façades mal vues d’avion, 23 servies, 72 panoramas, 51 sûrs
+[  116s] 24 / 358 immeubles
+[  116s] lecture finie, 58 s de processeur
+[  116s] couleurs relevées dans la rue : 0 façades sur 0 
+(6, 3) 28 immeubles 2 pages loin 4 pages proches 0.45 0.1 Mo rue : {'bon': '59%', 'illisible': '1%', 'mur': '1%', 'partiel': '11%', 'synthèse': '27%'}
+(8, 2) 330 immeubles 1 pages loin 5 pages proches 0.7 0.13 Mo rue : {'bon': '9%', 'illisible': '3%', 'mur': '0%', 'partiel': '1%', 'synthèse': '87%'}
+[  125s] 2 secteurs sur 2 en 2.1 min
