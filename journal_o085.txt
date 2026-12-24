@@ -1,0 +1,74 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 05:08:23 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o085", "etape": "vox", "faire": "voix.prod:ouvrier"}
+539 répliques restent, ce lot en prend 36
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 05:09:45.720240325 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 66
+radio_saone_17_jeando BON 4.097 {'prises': 3, 'duree': np.float64(3.31), 'per': 0.0, 'mos': 4.23, 'sim': 0.675, 'f0': 228.3, 's': 33.6} 
+radio_saone_18_priscilla BON 4.284 {'prises': 3, 'duree': np.float64(2.24), 'per': 0.0, 'mos': 4.35, 'sim': 0.678, 'f0': 383.4, 's': 16.8} 
+radio_saone_19_jeando BON 3.692 {'prises': 3, 'duree': np.float64(2.75), 'per': 0.0, 'mos': 3.36, 'sim': 0.611, 'f0': 259.7, 's': 12.9} 
+radio_saone_20_priscilla BON 4.149 {'prises': 6, 'duree': np.float64(2.58), 'per': 0.0, 'mos': 4.39, 'sim': 0.561, 'f0': 343.7, 's': 26.6} 
+radio_saone_21_jeando BON 3.616 {'prises': 3, 'duree': np.float64(2.26), 'per': 0.0, 'mos': 3.31, 'sim': 0.589, 'f0': 279.1, 's': 11.3} 
+radio_saone_22_priscilla BON 4.025 {'prises': 3, 'duree': np.float64(1.86), 'per': 0.0, 'mos': 4.16, 'sim': 0.592, 'f0': 298.6, 's': 9.6} 
+radio_saone_23_priscilla BON 4.191 {'prises': 3, 'duree': np.float64(2.73), 'per': 0.0, 'mos': 4.37, 'sim': 0.615, 'f0': 383.7, 's': 17.6} 
+radio_saone_24_jeando BON 3.906 {'prises': 3, 'duree': np.float64(1.56), 'per': 0.0, 'mos': 3.86, 'sim': 0.665, 'f0': 251.9, 's': 9.4} 
+radio_saone_25_priscilla BON 4.049 {'prises': 3, 'duree': np.float64(1.79), 'per': 0.0, 'mos': 4.42, 'sim': 0.508, 'f0': 339.7, 's': 9.9} 
+radio_quatre_01_q4 BON 4.506 {'prises': 3, 'duree': np.float64(3.07), 'per': 0.0, 'mos': 4.36, 'sim': 0.731, 'f0': 108.1, 's': 23.5} 
+radio_quatre_02_q4 BON 3.842 {'prises': 3, 'duree': np.float64(2.57), 'per': 0.087, 'mos': 4.37, 'sim': 0.666, 'f0': 119.4, 's': 16.5} 4 heures, je suis Q4, j'ai des mains.
+radio_quatre_03_q4 BON 4.341 {'prises': 3, 'duree': np.float64(5.99), 'per': 0.0, 'mos': 4.69, 'sim': 0.726, 'f0': 119.2, 's': 32.2} 
+radio_quatre_04_q4 BON 4.465 {'prises': 3, 'duree': np.float64(5.29), 'per': 0.045, 'mos': 4.5, 'sim': 0.805, 'f0': 105.4, 's': 28.8} 
+radio_quatre_05_q4 BON 4.446 {'prises': 3, 'duree': np.float64(3.84), 'per': 0.029, 'mos': 4.55, 'sim': 0.76, 'f0': 89.2, 's': 20.8} 
+radio_quatre_06_q4 BON 4.746 {'prises': 3, 'duree': np.float64(4.06), 'per': 0.0, 'mos': 4.62, 'sim': 0.775, 'f0': 114.2, 's': 23.5} 
+radio_quatre_07_q4 BON 4.673 {'prises': 3, 'duree': np.float64(4.4), 'per': 0.0, 'mos': 4.52, 'sim': 0.767, 'f0': 168.1, 's': 27.8} 
+radio_quatre_08_q4 BON 4.642 {'prises': 3, 'duree': np.float64(4.23), 'per': 0.0, 'mos': 4.33, 'sim': 0.8, 'f0': 129.8, 's': 24.4} 
+radio_quatre_09_q4 BON 4.613 {'prises': 3, 'duree': np.float64(5.71), 'per': 0.0, 'mos': 4.63, 'sim': 0.712, 'f0': 106.0, 's': 32.6} 
+radio_quatre_10_q4 BON 4.669 {'prises': 3, 'duree': np.float64(6.59), 'per': 0.0, 'mos': 4.44, 'sim': 0.785, 'f0': 126.7, 's': 33.2} 
+radio_quatre_11_q4 BON 4.541 {'prises': 3, 'duree': np.float64(5.58), 'per': 0.019, 'mos': 4.5, 'sim': 0.812, 'f0': 151.3, 's': 39.9} 
+radio_quatre_12_q4 BON 4.524 {'prises': 3, 'duree': np.float64(3.8), 'per': 0.0, 'mos': 4.5, 'sim': 0.713, 'f0': 141.7, 's': 25.1} 
+radio_quatre_13_q4 BON 4.677 {'prises': 3, 'duree': np.float64(6.83), 'per': 0.0, 'mos': 4.59, 'sim': 0.751, 'f0': 154.9, 's': 50.4} 
+radio_quatre_14_q4 BON 4.244 {'prises': 3, 'duree': np.float64(1.44), 'per': 0.0, 'mos': 4.56, 'sim': 0.698, 'f0': 155.1, 's': 15.5} 
+radio_quatre_15_q4 BON 4.268 {'prises': 3, 'duree': np.float64(2.2), 'per': 0.0, 'mos': 4.08, 'sim': 0.711, 'f0': 144.9, 's': 12.5} 
+radio_onde_01_anselme BON 3.721 {'prises': 6, 'duree': np.float64(0.97), 'per': 0.0, 'mos': 3.38, 'sim': 0.692, 'f0': 66.0, 's': 37.5} 
+radio_onde_02_anselme BON 2.212 {'prises': 3, 'duree': np.float64(3.73), 'per': 0.083, 'mos': 3.05, 'sim': 0.616, 'f0': 81.3, 's': 18.9} Hon de Fauvière. Oui.
+radio_onde_03_anselme BON 4.261 {'prises': 3, 'duree': np.float64(4.7), 'per': 0.026, 'mos': 4.15, 'sim': 0.743, 'f0': 101.0, 's': 29.8} 
+radio_onde_04_anselme BON 4.052 {'prises': 3, 'duree': np.float64(6.52), 'per': 0.023, 'mos': 4.25, 'sim': 0.617, 'f0': 110.5, 's': 42.9} 
+radio_onde_05_anselme BON 4.123 {'prises': 3, 'duree': np.float64(3.04), 'per': 0.0, 'mos': 3.78, 'sim': 0.702, 'f0': 82.8, 's': 17.9} 
+radio_onde_06_anselme BON 4.621 {'prises': 3, 'duree': np.float64(5.04), 'per': 0.0, 'mos': 4.5, 'sim': 0.748, 'f0': 70.7, 's': 27.0} 
+radio_onde_07_anselme BON 4.089 {'prises': 3, 'duree': np.float64(4.07), 'per': 0.0, 'mos': 3.67, 'sim': 0.714, 'f0': 86.7, 's': 20.6} 
+radio_onde_08_anselme BON 4.431 {'prises': 3, 'duree': np.float64(6.69), 'per': 0.0, 'mos': 4.44, 'sim': 0.763, 'f0': 106.9, 's': 43.2} 
+radio_onde_09_anselme BON 4.169 {'prises': 3, 'duree': np.float64(3.51), 'per': 0.0, 'mos': 4.19, 'sim': 0.668, 'f0': 85.1, 's': 23.4} 
+radio_onde_10_anselme BON 4.082 {'prises': 3, 'duree': np.float64(4.31), 'per': 0.0, 'mos': 3.88, 'sim': 0.658, 'f0': 86.7, 's': 26.0} 
+radio_onde_11_anselme BON 4.364 {'prises': 3, 'duree': np.float64(6.24), 'per': 0.0, 'mos': 4.55, 'sim': 0.687, 'f0': 76.6, 's': 39.3} 
+radio_onde_12_anselme BON 4.334 {'prises': 3, 'duree': np.float64(5.78), 'per': 0.05, 'mos': 4.43, 'sim': 0.779, 'f0': 80.9, 's': 37.7} 
+temps moteur {'langue': 224, 'dit': 451, 'vae': 155} audio 146 s
+fini en 988 s
+Thu Dec 24 05:25:15 UTC 2026
