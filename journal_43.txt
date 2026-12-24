@@ -1,0 +1,42 @@
+(-2, -1) 75 façades à commerces, 143 panoramas utiles, 143 à recaler
+143 / 143 78 s
+143 panoramas, 23 du relevé de la Métropole ; 95 recalés à moins de 11 cm ; 47 douteux ; {'pas de mur connu autour': 1} 78 s
+  poses 78 s
+  liaisons : 211 paires, 4430 points ; 0 panoramas repris d’après leurs voisins 8 s
+  liaisons : 232 paires, 5271 points ; 67 panoramas repris d’après leurs voisins 15 s
+  glissement le long de la rue, séquence 2 : [1.0, 0.0] gain 0.139 ; 1 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 4 : [2.75, 0.0, 0.0, 0.0, 0.25, 0.5, 1.0, 0.75, 0.5, 0.5, 1.0, 1.25, 1.25, 1.75, 2.0, 3.0] gain 0.173 ; 3 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 5 : [-0.25, -0.25, -0.25] gain 0.008 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 6 : [-4.75, -4.75, -4.25, -3.75, -3.75, 0.25, 0.25, 0.25, 0.0, -0.25, -0.5, -0.75] gain 0.225 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 7 : [-2.25, -2.25, -2.0, -1.75, -1.75, -1.25, -1.0, -1.25, -1.25, -1.5, -1.75, -2.0, 4.0, 4.5, 1.75, -1.5] gain 0.148 ; 2 votes du relevé, écart 4.88 m
+  glissement le long de la rue, séquence 8 : [0.25, 0.25, 0.0, 0.0, 0.25, 0.5, 0.75, 0.75, 0.75, 1.25, 1.25, 1.25, 1.25] gain 0.104 ; 5 votes du relevé, écart 0.0 m
+   22 s
+  liaisons : 379 paires, 8485 points ; 67 panoramas repris d’après leurs voisins 30 s
+  accord entre prises 0.101 m ; vraies fenêtres 0.052 m, tenues à part 0.06 m ( 439 ) ; relevé de la Métropole déplacé de [0.41, 0.65] m 37 s
+  hauteurs d’appareil {13: 2.16, 91: 2.07, 939: 2.19, 967: 2.23, 1663: 2.15, 2163: 2.41, 3009: 2.11, 3184: 2.27, 3307: 2.25}
+  accord 115 s
+40 / 75 façades, 8 photographiées 15 s
+75 / 75 façades, 20 photographiées 51 s
+  enseignes :  0 façades décalées de 0 m, refaites
+  photos (-2, -1) {'échecs': 0, 'intrus effacés': 33, 'façades mal calées': 4, 'façades recalées': 4, 'façades': 20, 'noms lus': 9, 'boutiques': 14, 'refusées : autre enseigne': 1, 'refusées : photo ancienne sans enseigne lue': 3, 'mesurées': 13, 'refusées : floue': 0, 'livrées': 3} 1 pages, 0.02 Mo 14 s
+(-2, -1) 20 façades photographiées, 0.8 Mo, 180 s ; photos gardées 63M
+(-1, 1) 22 façades à commerces, 156 panoramas utiles, 156 à recaler
+156 / 156 76 s
+156 panoramas, 112 du relevé de la Métropole ; 144 recalés à moins de 11 cm ; 12 douteux ; {} 76 s
+  poses 76 s
+  liaisons : 443 paires, 10810 points ; 0 panoramas repris d’après leurs voisins 6 s
+  liaisons : 455 paires, 11119 points ; 26 panoramas repris d’après leurs voisins 11 s
+  glissement le long de la rue, séquence 1 : [9.0, -0.25, 2.0, 0.0] gain 0.334 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 3 : [1.5, 1.75, 2.0, 2.25, 2.5, 2.75] gain 0.199 ; 0 votes du relevé, écart 0.0 m
+  glissement le long de la rue, séquence 4 : [0.25, -0.5, -0.25, 0.0, 0.0, -1.75, -2.0, -2.0, -2.0, -1.75, -1.75, -1.75, -1.75, -1.75] gain 0.065 ; 58 votes du relevé, écart 6.18 m
+  glissement le long de la rue, séquence 5 : [1.25, 0.25, 1.25, 1.75, 2.5, 2.25, 3.25, 4.25, 2.5, 2.5, 2.75, 2.75, 2.75, -2.25, -2.0, -1.75, -1.75, -1.75, -1.75, -1.75] gain 0.125 ; 44 votes du relevé, écart 0.71 m
+   18 s
+  liaisons : 566 paires, 13695 points ; 26 panoramas repris d’après leurs voisins 24 s
+  accord entre prises 0.121 m ; vraies fenêtres 0.048 m, tenues à part 0.053 m ( 342 ) ; relevé de la Métropole déplacé de [0.56, 0.66] m 30 s
+  hauteurs d’appareil {91: 2.22, 520: 2.22, 2281: 2.24, 2733: 2.12, 3184: 2.16, 3307: 2.08}
+  accord 107 s
+22 / 22 façades, 20 photographiées 61 s
+  enseignes :  3 façades décalées de 2.6 m, refaites
+  après correction, encore décalées : 0
+  photos (-1, 1) {'échecs': 0, 'intrus effacés': 14, 'façades mal calées': 2, 'façades recalées': 10, 'boutiques': 29, 'refusées : autre enseigne': 4, 'refusées : photo ancienne sans enseigne lue': 14, 'façades': 20, 'noms lus': 10, 'mesurées': 28, 'refusées : floue': 0, 'livrées': 10, 'refusées : enseigne coupée': 1} 1 pages, 0.1 Mo 13 s
+(-1, 1) 20 façades photographiées, 1.1 Mo, 193 s ; photos gardées 120M
