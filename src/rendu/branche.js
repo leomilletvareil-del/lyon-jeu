@@ -121,10 +121,10 @@ vec3 lyNg = normalize( nonPerturbedNormal * mat3( viewMatrix ) ), lyRw = normali
 float lyFl = 0., lyDe = lyInt( vLyM ); lyV = mix( lyV, vec3( 0., 0., 1. ), lyDe );
 #if defined( LY_MOUILLE ) && ! defined( LY_SEC )
 if ( lyTemps.z > .004 ) {
-  float haut = smoothstep( .3, .9, lyNg.y ), w = lyTemps.z * mix( .30, 1., haut ) * mix( .12, 1., lyV.y ) * ( 1. - lyDe ), poreux = smoothstep( .3, .8, roughnessFactor ) * ( 1. - metalnessFactor );
+  float haut = smoothstep( .3, .9, lyNg.y ), ouv = max( lyV.y, .8 * lyArbre * haut ), w = lyTemps.z * mix( .30, 1., haut ) * mix( .12, 1., ouv ) * ( 1. - lyDe ), poreux = smoothstep( .3, .8, roughnessFactor ) * ( 1. - metalnessFactor );
   #ifdef LY_SOL
     float n = texture( lyBruit, vLyM.xz * .041 ).r * .5 + texture( lyBruit, vLyM.xz * .0117 + .2 ).g * .5 - ( lyHaut - .5 ) * .16; float s = mix( 1.15, .56, lyNeige.z );
-    lyFl = smoothstep( s, s + .075, n ) * smoothstep( .985, .998, lyNg.y ) * step( .1, lyV.y ) * lyV.y; w = max( w, lyFl );
+    lyFl = smoothstep( s, s + .075, n ) * smoothstep( .985, .998, lyNg.y ) * step( .1, ouv ) * ouv; w = max( w, lyFl );
   #endif
   vec3 c = diffuseColor.rgb; c = mix( c, c * c / max( max( c.r, max( c.g, c.b ) ), 1e-3 ), .30 * w * poreux ); diffuseColor.rgb = c * mix( 1., .52, w * poreux ) * mix( 1., .7, lyFl );
   roughnessFactor = mix( roughnessFactor, max( roughnessFactor * .34, .10 ), w * haut + w * ( 1. - haut ) * .5 ); roughnessFactor = mix( roughnessFactor, .035, lyFl );

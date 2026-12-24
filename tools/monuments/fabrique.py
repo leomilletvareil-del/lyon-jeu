@@ -10,7 +10,7 @@ def trouve(cle, genre):
     for nom in ('sites', 'theatres', 'centre3', 'ville3', 'ponts2', 'centre2', 'details'):
         if os.path.exists(os.path.join(ICI, nom + '.py')):
             fn = getattr(importlib.import_module(nom), cle, None)
-            if fn: return fn
+            if fn and fn.__module__ == nom: return fn                              # écrite dans ce module, pas importée d'un autre : sinon une vieille version passe devant la bonne
     return details.pont_auto if genre == 'pont' else details.auto if genre == 'batiment' else None
 
 
@@ -90,7 +90,10 @@ def fabrique(cle):
     pr = niveau(s, 0); mo = niveau(s, 1); lo = niveau(s, 2); prims = []; nt = [0] * 4; ap = sommets(m, pr); jalon('occlusion'); mats = [dict(name=cle, pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=0, roughnessFactor=.9))]
     for g in (0, 1):                                                             # gros œuvre puis pièces fines : deux maillages, le second sans ombre au loin
         k = np.nonzero(pr.G == g)[0]
-        if len(k): a, idx = indexe(ap, k); nt[g] = len(idx) // 3; a, idx = allege(a, idx, 0, cle, getattr(m, 'err', (.008, .010))[g]); nt[g + 2] = len(idx) // 3; prims.append(dict(nom=['gros', 'fin'][g], prims=[dict(attrs=a, idx=idx, mat=0)]))
+        if len(k):
+            a, idx = indexe(ap, k); I = idx.reshape(-1, 3); nul = (I[:, 0] == I[:, 1]) | (I[:, 1] == I[:, 2]) | (I[:, 0] == I[:, 2]); A_ = pr.aires()[k]
+            if len(I) == len(k) and A_[nul].sum() < .004 * A_.sum(): idx = I[~nul].reshape(-1)                 # éclats de découpe refermés par la soudure : rien de visible, on les ôte ; une vraie perte de surface est refusée plus bas
+            nt[g] = len(idx) // 3; a, idx = allege(a, idx, 0, cle, getattr(m, 'err', (.008, .010))[g]); nt[g + 2] = len(idx) // 3; prims.append(dict(nom=['gros', 'fin'][g], prims=[dict(attrs=a, idx=idx, mat=0)]))
     for q in prims:
         I = q['prims'][0]['idx'].reshape(-1, 3); plat = ((I[:, 0] == I[:, 1]) | (I[:, 1] == I[:, 2]) | (I[:, 0] == I[:, 2])).mean()
         if plat > .02: raise RuntimeError(f'{cle} : {plat:.0%} de triangles sans surface dans « {q["nom"]} »')

@@ -25,7 +25,7 @@ export async function creer(jeu) {
   // ---------- quelqu'un au volant de tout ce qui roule : silhouettes (mannequins.js) là où le jeu n'assoit pas un vrai personnage
   const occ = new Map(), forces = new Set(); let to = 0; if (M.flotte) M.flotte.occupes = occ;
   const occupe = () => {
-    occ.clear(); const reels = jeu.occupants?.l, moi = jeu.vehicules?.joueur, V = M.flotte.v; for (const l of [jeu.circulation?.cars || [], jeu.pilotes?.l || []]) for (const c of l) {
+    occ.clear(); const reels = jeu.occupants?.l, moi = jeu.vehicules?.joueur, V = M.flotte.v || {}; for (const l of [jeu.circulation?.cars || [], jeu.pilotes?.l || []]) for (const c of l) {
       if (!c.conducteur || !(c.id >= 0) || c === moi) continue; let b = reels?.has(c) || c.conducteur.fig ? 0 : 1; if (/^(bus|trolleybus)/.test(c.modele) || (!c.passagers?.length && (c.id * 7919 + 13) % 10 < 4 && !rails.passagers.l.has('v' + c.id))) b |= 2; if (b) occ.set(c.id, b); for (const q of V[c.id]?.traine?.l || []) occ.set(q.id, 2); }
     for (const i of forces) occ.set(i, 1); rails.occupe(occ);
   };
