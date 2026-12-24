@@ -59,9 +59,12 @@ def symbole(r, vis, a, b, cx, cz, t):
             if v > SEUIL.get(n, .75): y, x = np.unravel_index(int(z.argmax()), z.shape); L.append((v + (.12 if n in ('BUS', '30', 'velo') else 0), v, n, sg, lo, la, x + x0 + g.shape[1] / 2 - W / 2, y + y0 + g.shape[0] / 2 - H / 2, c[y + y0:y + y0 + g.shape[0], x + x0:x + x0 + g.shape[1]]))
     for _, v, n, sg, lo, la, u, w, z in sorted(L, key=lambda q: -q[0]):
         if n not in ('BUS', '30', 'velo') and barre(z) > v - .05: continue     # un simple trait ressemble à une flèche
-        p = np.array([cx, cz]) + k * u * PAS - t * w * PAS; return (n, float(p[0]), float(p[1]), (float(t[0] * sg), float(t[1] * sg)), lo, la, v)
+        p = np.array([cx, cz]) + k * u * PAS - t * w * PAS
+        if n == 'BUS' and (v < .55 and not (-1280 < p[0] < 1280 and -2176 < p[1] < 896) or any(np.hypot(*(p - q)) < 6 for q in FAUX_BUS)): continue      # au centre, les 153 inscriptions ont été relues une à une sur la photo (shots/rues/bus_photo_aerienne.jpg)
+        return (n, float(p[0]), float(p[1]), (float(t[0] * sg), float(t[1] * sg)), lo, la, v)
     return None
-SEUIL = {'BUS': .55, 'velo': .77, '30': .60, 'chevrons': .62, 'fauteuil': .66}
+FAUX_BUS = [(-397, 124), (672, 294), (100, 167), (736, 320), (696, -20), (-106, -243), (-207, -137), (710, -326), (728, -70)]      # « 30 », « ZONE », pavés
+SEUIL = {'BUS': .50, 'velo': .77, '30': .60, 'chevrons': .62, 'fauteuil': .66}
 def barre(z):
     """ressemblance d'une vignette avec un simple trait, entier ou interrompu"""
     h, w = z.shape; a = z - z.mean(); na = np.sqrt((a * a).sum()) or 1; X = np.arange(w)[None] + .5; Y = np.arange(h)[:, None] + .5; m = 0.

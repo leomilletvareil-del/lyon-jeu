@@ -64,7 +64,7 @@ def ville_entiere():
                     if l['t'] != 'boutique' or l.get('ang'): continue
                     u = (l['u0'] + l['u1']) / 2; x, z = f['o'][0] + f['d'][0] * u, f['o'][1] + f['d'][1] * u; n = f['n']; e = dict(x=round(x + n[0] * 1.2, 1), z=round(z + n[1] * 1.2, 1), cap=round(math.atan2(n[0], n[1]), 3), l=round(l['u1'] - l['u0'], 1), im=b, k=fa['k'], u=[l['u0'], l['u1']], adr=(im['adr'] or '').split(';')[0], rue=f['rue'])
                     if l.get('id'): pos[l['id']] = e
-                    if l.get('etat') == 'vide': r = X.get(l.get('id'), {}); vides.append(dict(e, avant=r.get('avant'), vu=r.get('preuve'), conf=l.get('conf')))
+                    if l.get('etat') == 'vide': r = X.get(l.get('id'), {}); vides.append(dict(e, avant=r.get('avant'), vu=r.get('preuve'), conf=l.get('conf'), **({'enseigne': l['autre'], 'photo': fa.get('ph')} if l.get('autre') and fa.get('ph', '') >= '2025' else {})))
     out, noms = [], {}
     for r in X.values():
         if r['etat'] != 'ouvert' or r.get('rang') == 4 or r.get('flou') and r['id'] not in pos or not r.get('nom') or r['rang'] == 3 and r['cat'] not in ('library', 'townhall', 'police', 'post_office', 'arts_centre'): continue
