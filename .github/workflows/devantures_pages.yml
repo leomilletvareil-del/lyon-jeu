@@ -1,0 +1,51 @@
+# Pages de devantures : met en forme les bandes photographiées par devantures.yml (lumière, trous des vitres, atlas). Lancé par tools/ferme/devantures.sh pages, jamais à la main. Ne demande à Panoramax que quelques tuiles, pour relire de près les enseignes attendues.
+name: devantures-pages
+on:
+  push:
+    branches: ['pages/**']
+permissions:
+  contents: write
+concurrency: { group: devantures, cancel-in-progress: false }      # partagé avec devantures.yml : jamais plus de 8 machines sur Panoramax
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      lots: ${{ steps.p.outputs.lots }}
+      source: ${{ steps.p.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
+      - id: p
+        run: |
+          echo "lots=$(jq -c '[.lots[].n]' tools/ferme/commande_pages.json)" >> "$GITHUB_OUTPUT"
+          echo "source=$(jq -r '.source' tools/ferme/commande_pages.json)" >> "$GITHUB_OUTPUT"
+  lot:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        n: ${{ fromJSON(needs.plan.outputs.lots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: tools/ferme/devantures_exige.txt }
+      - run: pip install -q -r tools/ferme/devantures_exige.txt pillow && mkdir -p sortie bandes
+      - name: bandes déjà photographiées
+        run: |
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; git init -q --bare /tmp/b
+          for e in 1 2 3; do git -C /tmp/b fetch -q --depth 1 "$U" "refs/heads/resultats/devantures-${{ needs.plan.outputs.source }}-l${{ matrix.n }}:refs/heads/r" && break; sleep 10; done
+          git -C /tmp/b archive r | tar -x -C bandes; rm -rf /tmp/b; ls -la bandes
+      - name: mise en forme
+        run: |
+          set -o pipefail
+          python3 -u tools/devantures/ferme_pages.py lot ${{ matrix.n }} 2>&1 | tee sortie/journal_${{ matrix.n }}.txt
+      - name: renvoi sur une branche de résultats
+        if: always()
+        run: |
+          N="${GITHUB_REF_NAME#pages/}"; mkdir -p sortie /tmp/g && cd /tmp/g && git init -q && cp -r "$GITHUB_WORKSPACE/sortie/." . && ls -la && git add -A
+          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -q --allow-empty -m "pages $N lot ${{ matrix.n }}"
+          for e in 1 2 3 4; do git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/pages-$N-l${{ matrix.n }}" && break; sleep $((e*15)); done
