@@ -1,0 +1,38 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 06:55:52 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=qwen
++ '[' qwen = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ qwen == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos transformers==4.57.3 accelerate==1.12.0 onnxruntime sox
++ uv pip install --system -q --no-deps qwen-tts==0.1.1
++ sudo apt-get install -y -qq sox
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "v1", "etape": "qwen", "faire": "voix.prod:casting", "moteur": "qwen", "B": 5, "graine": 5, "voix": ["vialle"]}
+[0;93m2026-12-24 06:56:38.568441314 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+vialle~qwen50 4.465 {'duree': np.float64(8.46), 'per': 0.022, 'mos': 4.38, 'f0': 224.6, 'f0_etendue': 9.0, 'voise': 0.52, 'trou': 0.97} Bonsoir. Pendant 19 ans, j'ai dit le nom des stations. On m'entendait tous les jours et pe
+vialle~qwen51 4.74 {'duree': np.float64(9.96), 'per': 0.022, 'mos': 4.31, 'f0': 208.6, 'f0_etendue': 12.4, 'voise': 0.53, 'trou': 0.74} Bonsoir. Pendant 19 ans, j'ai dit le nom des stations. On m'entendait tous les jours et pe
+vialle~qwen52 4.614 {'duree': np.float64(9.13), 'per': 0.011, 'mos': 4.43, 'f0': 222.6, 'f0_etendue': 8.0, 'voise': 0.63, 'trou': 0.71} Bonsoir. Pendant 19 ans j'ai dit le nom des stations. On m'entendait tous les jours, et pe
+vialle~qwen53 3.889 {'duree': np.float64(8.96), 'per': 0.011, 'mos': 3.61, 'f0': 219.4, 'f0_etendue': 7.9, 'voise': 0.53, 'trou': 0.83} Bonsoir. Pendant 19 ans, j'ai dit le nom des stations. On m'entendait tous les jours, et p
+vialle~qwen54 4.454 {'duree': np.float64(8.71), 'per': 0.011, 'mos': 4.31, 'f0': 224.1, 'f0_etendue': 8.1, 'voise': 0.58, 'trou': 0.75} Bonsoir. Pendant 19 ans j'ai dit le nom des stations. I m'entendait tous les jours and per
+fini en 269 s
+Thu Dec 24 07:01:09 UTC 2026
