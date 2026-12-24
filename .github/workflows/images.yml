@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00"]}, {"fumee": ["--q", "haute", "--joue", "h02,h03"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,vh"}]
+        lot: [{"outil": "tools/interieurs/lumieres.mjs", "args": ["notaire,metro_bellecour,appart_haussmann,bouchon_zelie,dernier_etage,superette_vaise,bitume,salon_raymonde,bar_pied_marin,bijouterie_aurelien,discotheque", "--formes", "formes_v2.js", "--vers", "lum_neuf"], "garde": "lum_neuf"}, {"outil": "tools/interieurs/lumieres.mjs", "args": ["ficelle,metro_vieux_lyon,armurerie_beraud,opera,superette_raspail,armurerie_paul_bert,valcourt,meche_courte,bar_franc_jeu,casino", "--formes", "formes_v2.js", "--vers", "lum_neuf"], "garde": "lum_neuf"}, {"outil": "tools/interieurs/lumieres.mjs", "args": ["hotel_aubepin,salle_sport,bar_navettes,lanterne,superette_plateau,armurerie_vaise,crampon,bouchon_fernande,bar_velours,musee", "--formes", "formes_v2.js", "--vers", "lum_neuf"], "garde": "lum_neuf"}, {"outil": "tools/interieurs/lumieres.mjs", "args": ["banque,canut_zelie,superette_saint_georges,loft,superette_monplaisir,fripes,barbier,bouchon_pot_fele,bijouterie_valmorel,metro_croix_rousse", "--formes", "formes_v2.js", "--vers", "lum_neuf"], "garde": "lum_neuf"}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }

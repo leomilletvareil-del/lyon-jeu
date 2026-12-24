@@ -138,6 +138,8 @@ export class Voiture {
     for (let i = 0; i < 4; i++) { const av = i === 0 ? p0 : i === 1 ? p1 : i === 2 ? p2 : p3, dh = H[i] - av, prevu = Math.tan(this.solT) * this.vf * dt * (1); const saut = dh - prevu; if (Math.abs(saut) > 0.045 && Math.abs(saut) < 0.6) { const k = Math.abs(saut) * Math.min(1.6, 0.35 + this.vitesse * 0.09); this.secousse = Math.max(this.secousse, k); const perte = 1 - Math.min(0.05, Math.abs(saut) * 0.18); this.vx *= perte; this.vz *= perte; } }
     const yT = (H[0] + H[1] + H[2] + H[3]) / 4, tT = Math.atan2((H[0] + H[1] - H[2] - H[3]) / 2, f.emp), rT = Math.atan2((H[0] + H[2] - H[1] - H[3]) / 2, f.voie);
     const vT = borne((yT - (this.yT ?? yT)) / dt, -12, 12); this.yT = yT; this.solT += (tT - this.solT) * Math.min(1, dt * 14); this.solR += (rT - this.solR) * Math.min(1, dt * 14); this.pente = this.solT;
+    /* le sol vient de monter d'un coup sous la voiture (secteur qui arrive, bosse du relief) : on la pose dessus ; sans cela le ressort, comprimé de plusieurs mètres, l'envoyait à cent mètres de haut */
+    if (yT - this.y > 0.6) { this.y = yT - 0.05; this.vy = 0; }
     const ecart = yT - this.y, SOUPLE = 0.13;
     if (ecart > -SOUPLE) { const k = 210, am = 15; this.vy += (k * ecart - am * (this.vy - vT)) * dt; this.contact = Math.min(1, this.contact + dt * 8); } else { this.vy -= G * dt; this.contact = Math.max(0, this.contact - dt * 7); }
     this.y += this.vy * dt;

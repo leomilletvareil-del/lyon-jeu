@@ -77,7 +77,7 @@ export async function creer(ctx) {
   function oublieMoyen(m) { if (m.moyen === 'absent') return; if (reg.plat) oublie(m); volumes.retire(m.cle); if (m.maille) { groupe.remove(m.maille); m.maille.geometry.dispose(); m.maille = null; } if (m.couche !== undefined) reserve.rend(m.couche); m.couche = undefined; m.moyen = 'absent'; }
 
   // ---------- preuve du modèle proche : il ne remplace le moyen qu'après un premier vrai dessin.
-  // Vraie carte graphique : rien n'est relu ni demandé à la carte (une seule question l'oblige à finir tout son retard : 240 à 1 096 ms sur un Mac). Le dessin envoyé dans l'image du jeu suffit (m.dessine) ; le programme, commun à tous, est vérifié une fois pendant le chargement (temoin).
+  // Vraie carte graphique : rien n'est relu ni demandé à la carte (une seule question l'oblige à finir tout son retard : 240 à 1 096 ms sur un Mac). Le dessin envoyé dans l'image du jeu suffit (m.dessine), et R.doux n'envoie rien avant que le programme soit prêt ; ce programme, commun à tous, est fabriqué pendant le chargement (temoin).
   // Photos d'essai et carte simulée : dessin à part dans une petite image, compté en pixels. (?vraie : essaie sur une carte simulée le chemin des vraies cartes)
   const COUCHE = 29, PX = 48, px = new Uint8Array(PX * PX * 4), teinte0 = new THREE.Color(), photo = typeof location !== 'undefined' && /[?&]photo/.test(location.search) && !/[?&](vif|vraie)/.test(location.search), pixels = !(typeof location !== 'undefined' && /[?&]vraie/.test(location.search)) && (photo || R?.simulee === true || !R?.doux); let petite = null, oeil = null, mesure = null;
   const vise = (m) => { petite ||= new THREE.WebGLRenderTarget(PX, PX, { depthBuffer: true }); oeil ||= new THREE.PerspectiveCamera(45, 1, 1, 6000); const s = m.boite.getSize(v5).length() / 2, c = m.boite.getCenter(v6); oeil.position.set(c.x + s * 1.5, c.y + s * 0.8, c.z + s * 1.5); oeil.lookAt(c); oeil.updateMatrixWorld(); oeil.layers.set(COUCHE); };
@@ -148,7 +148,7 @@ export async function creer(ctx) {
     if (m.vu === 'p' && !pixels && !m.dessine && m.avant) { visible(m, 'p', false); m.vu = m.avant; m.avant = null; force_(m, m.vu, 1); enFondu.delete(m); if (m.vu === n) return; } // le proche n'est jamais parti à la carte : on n'a rien quitté
     if (m.avant && m.avant !== n) visible(m, m.avant, false); m.avant = m.vu; m.vu = n; m.t = 0; visible(m, n, true); force_(m, n, 0.001); force_(m, m.avant, -0.001); enFondu.add(m);
   };
-  const avance = (dt) => { for (const m of enFondu) { if (m.vu === 'p' && !pixels && !m.dessine) continue; m.t = m.direct ? 1 : Math.min(1, m.t + dt / FONDU); if (m.t >= 1) { force_(m, m.vu, 1); force_(m, m.avant, 1); visible(m, m.avant, false); m.avant = null; m.direct = false; enFondu.delete(m); } else { force_(m, m.vu, Math.max(0.001, m.t)); force_(m, m.avant, -Math.max(0.001, m.t)); } } };
+  const avance = (dt) => { for (const m of enFondu) { if (m.vu === 'p' && !pixels && !m.dessine) continue; m.t = m.direct ? 1 : Math.min(1, m.t + dt / FONDU); if (m.t >= 1) { force_(m, m.vu, 1); force_(m, m.avant, 1); visible(m, m.avant, false); m.avant = null; if (m.vu === 'p') m.direct = false; enFondu.delete(m); } else { force_(m, m.vu, Math.max(0.001, m.t)); force_(m, m.avant, -Math.max(0.001, m.t)); } } };
   const choisit = (p, tout = false) => {
     if (joueur) joueur.getWorldDirection(v7); const att = [], lf = Math.hypot(v7.x, v7.z) || 1; // rang : distance, corrigée par la taille ; ce que le joueur a dans le dos passe après
     for (const m of mons) { m.d = m.boite.distanceToPoint(p); const c = m.boite.getCenter(v6), dx = c.x - p.x, dz = c.z - p.z, l = Math.hypot(dx, dz) || 1; m.rang = (m.d + 8) / m.loupe * (joueur && m.d > 4 ? 1.7 - 0.9 * (dx * v7.x + dz * v7.z) / l / lf : 1); } const L = mons.filter((m) => m.d < reg.moyen * 1.3 || m.moyen !== 'absent' || m.etat !== 'absent').sort((a, b) => a.d - b.d), demande = []; let gardes = 0;
@@ -162,11 +162,9 @@ export async function creer(ctx) {
   /** un petit triangle par matière, jamais montré : R.precompile (équipe lumière) fabrique et emploie avec lui, derrière l'écran de chargement, les programmes du niveau moyen et du niveau proche, communs à tous les monuments */
   const temoin = (() => {
     const q = loin.mailles[0], at = {}; for (const k in q.attributs) { const a = q.attributs[k]; at[k] = { t: a.t.slice(0, a.pas * 3), pas: a.pas, norme: a.norme }; } const g = geometrie({ attributs: at, indices: new Uint16Array([0, 1, 2]) }), t = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true;
-    const mp = matierePres(ctx, t, mons[0].reglages, 'essai'), L = [matMoyen, mp].map((m) => { const o = new THREE.Mesh(g, m); o.name = 'monuments_temoin'; o.castShadow = o.receiveShadow = true; o.visible = false; groupe.add(o); return o; }); let vu = false;
+    const mp = matierePres(ctx, t, mons[0].reglages, 'essai'), L = [matMoyen, mp].map((m) => { const o = new THREE.Mesh(g, m); o.name = 'monuments_temoin'; o.castShadow = o.receiveShadow = true; o.visible = false; groupe.add(o); return o; });
     return {
       prepare: () => (pixels ? (async () => { const e = new THREE.Group(); for (const o of L) { const c = o.clone(); c.visible = true; e.add(c); } await compile(e, mons[0]); })().catch((e) => console.warn('[monuments] préchauffe :', e.message)) : null),
-      /** une fois, avant la partie : si la carte refuse le programme du niveau proche, on garde partout le niveau moyen */
-      verifie() { if (vu || pixels) return; const p = renderer.properties.get(mp).currentProgram; if (!p) return; vu = true; const gl = renderer.getContext(); if (gl.getProgramParameter(p.program, gl.LINK_STATUS) === false) { reg.pres = 0; for (const m of mons) if (m.pres) oublie(m); console.warn('[monuments] la carte graphique refuse le programme du niveau proche ; le niveau moyen reste à l’écran partout'); } },
       range() { g.dispose(); t.dispose(); mp.dispose(); for (const o of L) groupe.remove(o); },
     };
   })();
@@ -179,7 +177,7 @@ export async function creer(ctx) {
       for (const m of mons) if (m.pres && (!m.prouve || !m.dessine)) m.direct = true; if (pixels) for (const m of mons) if (m.pres && !m.prouve) await verifie(m); if (photo) await pompe((async () => { while (mons.some((m) => m.grands?.length) || bandes) { precise(); await new Promise((ok) => setTimeout(ok, 8)); } })()); choisit(p); avance(9); fontaines.maj(0, p);
     },
     maj(dt, camera) {
-      commun.uTemps.value = (commun.uTemps.value + dt) % 1000; horloge += dt; joueur = camera; camera.getWorldPosition(v3); if (++tour === 2) temoin.verifie();
+      commun.uTemps.value = (commun.uTemps.value + dt) % 1000; horloge += dt; joueur = camera; camera.getWorldPosition(v3); tour++;
       if (pixels && !mesure) for (const m of mons) if (m.pres && !m.prouve && images && (m.essais < 4 || tour % 20 === 0)) { const suite = () => { if (!m.prouve) return; choisit(v3); if (m.direct) { m.direct = false; avance(9); } }, p = verifie(m); if (direct) suite(); else p.then(suite); break; }
       if (horloge > 0.25) { horloge = 0; if (!ctx.flux) flux.place(v3.x, v3.z); choisit(v3); } if (enFondu.size) avance(dt); if (!(tour & 255) && renderer.getContext().isContextLost?.()) for (const m of mons) if (m.pres) refuse(m, 'carte graphique perdue'); if (!ctx.flux) flux.maj(3); fontaines.maj(dt, v3);
     },

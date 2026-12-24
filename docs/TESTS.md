@@ -23,6 +23,8 @@ node tools/sims/mobilier_rue.mjs [1.0]        # mobilier dur dans une file de ci
 # sur le vrai sol dessiné par RUES, au millimètre (tools/sims/sol.mjs, `jeuSansImage({ sol: true })`) : à lancer avant chaque bascule du sol
 node tools/sims/rues_sol.mjs [0.35] [5] [--ville] [--depuis x,z]   # toutes les rues de proche en proche : murs et trous
 node tools/sims/escaliers.mjs [4] [--brut]    # chaque escalier, monté et descendu
+node tools/sims/noms.mjs [dossiers…]          # noms employés sans exister (« j is not defined »), dans tout le code ; l'assemblage le fait aussi
+node tools/sims/lots_calcul.mjs               # src/coeur/lots.js dessine exactement les morceaux que three dessinerait (lots_essai.mjs : la même chose en image, dans un navigateur)
 node tools/sims/ponts.mjs [nom]               # chaque pont, traversé en voiture avec la vraie physique
 node tools/sims/trajets.mjs [0,1]             # Croix-Rousse -> Gerland, Vaise -> Part-Dieu… au volant
 node tools/sims/ville.mjs                     # tout Lyon à 200 km/h : durée des pas, mémoire, secteurs
@@ -42,6 +44,7 @@ node tools/smoke.mjs --libre 3,700[,nage+pont]    # jeu libre au hasard : graine
 node tools/smoke.mjs --ville                  # toute la ville (?ville)
 node tools/smoke.mjs --ville --trajets 0,1    # les mêmes traversées dans le vrai jeu, avec des photos
 node tools/smoke.mjs --q haute --tardifs 7    # ce qui part trop tard à la carte graphique (nuanceurs, images, formes), lieu par lieu et par équipe
+tools/rendu/mac.sh shots/mac_jeu haute 1512x945 chromium,webkit   # l'état actuel sur un vrai Mac de GitHub (20 à 40 min) : étapes du chargement, cinq lieux, première arme, lots, conduite ; « étalon » mesure la machine, à comparer avant de comparer deux essais
 node tools/smoke.mjs --chute                  # comme si l'iPhone avait fermé la page : redémarrage allégé
 node tools/smoke.mjs --etapes '[{"js":"__game.tp(90,-1060,3)","avance":2,"photo":"terreaux"}]'
 node tools/photo.mjs lab/jeu.js bellecour,saint_jean --t 1600x900    # le jeu assemblé, sans interface

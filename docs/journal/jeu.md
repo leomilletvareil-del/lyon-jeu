@@ -1,5 +1,20 @@
 # Journal de l'équipe JEU
 
+## 24 décembre, 7 h 42 (reprise de 6 h 32)
+**Toute la ville est ouverte** (`TOUTE_LA_VILLE` dans `src/jeu/index.js`, décision du CHEF à 7 h 33), et peut l'être au téléphone : `jeu-villem-072533` y roule dans huit quartiers (24 s de départ, 73 Mo, 73 à 96 appels ; seules erreurs, quatre demandes de façade arrivées après la fermeture d'un secteur, écrites à FAÇADES-3D). Second passage ici, avec quatre dessous de ponts : `/tmp/jeu/s13.log`, en file.
+
+**Voitures noyées dans les trémies** (LASER, 7 h 45, touche la version en ligne) : `surEau` écarte maintenant la terre ferme plus basse que le fleuve (`public/ville/relief/sec.json`), posé à 7 h 51.
+
+**Vert** : h00, h01 (téléphone), h02 (niveau haut), h03, h05, jeu libre 2, huit quartiers roulés au niveau moyen (0 erreur, 441 Mo, 250 à 331 appels de dessin), départ complet au téléphone à 7 h 38 (0 erreur, 414 Mo, 90 appels).
+
+**Figements** (`src/coeur/lots.js`, `?lots=0` pour l'ôter) : les tableaux des lots ne sont plus réécrits dans une texture dont la carte se sert encore ; comparé dans le vrai jeu sur quatre vues, même image. Mac, 2 h 20 puis 6 h 58, Chrome : République 5 puis 25 images/s, Terreaux 6 puis 35, conduite 19 puis 37 ; Safari : 4 puis 5, 0,6 puis 8, 13 puis 16. Ces mesures sont d'avant les lots : la suivante est `mac/jeu-lots` (`/tmp/jeu/mac_lots.log`, dossier `shots/mac_lots/`). Reste sous Safari : les images données en `ImageBitmap` (demande de 7 h 31).
+
+**Rues hors du centre** (`rues_sol.mjs 0.35 6 --ville`, `/tmp/jeu/rsv.log`) : 842 km, 279 marches de plus de 35 cm, presque toutes parce que le sol dessiné a posé un pont de chemin de fer en travers de la rue. LASER a corrigé le relief (7 h 11), RUES refait les secteurs. En attendant, un garde-fou (`plat`, `bouche`) garderait la voiture à l'étage de la rue : il est **seulement dans ma copie** `/tmp/jeu/garde/src/jeu/monde.js`, parce que son premier essai créait des marches ailleurs (279 devenues 467). Contrôle de la version stricte : `/tmp/jeu/rsc3.log` (centre), `ponts3.log`, `rsv3.log` (ville), à comparer à l'état commun `rsc_base.log`, `ponts_base.log`. Ne le poser que si le centre ne bouge pas ; inutile dès que RUES a refait les secteurs.
+
+**Aussi** : joueur tombé sous le sol remis sur la rue la plus proche (`repeche`) ; voiture plus lancée en l'air par une marche (`conduite.js`) ; circulation : carrefours débloqués, plus de voitures qui se traversent (Bellecour 94 chevauchements en 90 s, puis 2), feux de 27 s, bus qui repartent ; nage dans le lac de la Tête d'Or ; image titre neuve et textes « tout Lyon ».
+
+**À faire ensuite** : refaire `reseau.pk` quand `/tmp/sol_suite.log` dit « suite finie » (`tools/verrou.sh --fond python3 src/jeu/donnees/reseau_ville.py`) ; `circulation.mjs` et `police.mjs` à rejouer ; tour de Fourvière comptée deux fois (ACTIVITÉS, 7 h 31) ; tunnel de la rue Terme (axe de LASER 5,6 m trop haut en bas, 13 m trop bas en haut, sol non dessiné) ; étape 5.
+
 ## 24 décembre, 2 h 40 (reprise de 1 h 28)
 **La version en ligne (1 h 24) arrête le joueur** : avec le nouveau sol, 8 ponts sur 13 et 171 escaliers sur 482 ne se passent pas. Réparé dans l'état commun (`src/jeu/monde.js`, `solDessine`, `fente`, `rampeCulee`, `mondeAPied`) : 480 escaliers sur 482 (`node tools/sims/escaliers.mjs`), 13 ponts (`node tools/sims/ponts.mjs`), 13 marches de plus de 35 cm sur 87 km de rues (`node tools/sims/rues_sol.mjs`).
 

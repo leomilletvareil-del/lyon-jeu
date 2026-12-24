@@ -90,7 +90,7 @@
 **Reste** : échangeur de Perrache et montée de Choulans à revoir après la récolte ; JEU doit refaire `reseau.pk` ; fente d'un demi-mètre aux bouches de tunnel (corrigée dans `souterrains.py` après l'envoi) ; ménage des anciens fichiers.
 
 ## 24 décembre, 7 h 25
-**État** : les 17 lots finis de `sol/ville-023056` sont installés ; toute la ville est repartie avec le code corrigé : `sol/reprise-072330` (54 secteurs : le centre, les trois lots échoués, huit secteurs refusés) et `sol/reste-072400` (180 secteurs). Récoltes et suite en fond (`/tmp/recolte_reprise.log`, `/tmp/recolte_reste.log`, `/tmp/sol_suite.log`). **Après une coupure** (les travaux de fond ne survivent pas à un redémarrage du serveur) : `tools/ferme/sol_recolte.sh sol/reprise-072330`, `tools/ferme/sol_recolte.sh sol/reste-072400`, puis `tools/ferme/sol_suite.sh sol/reprise-072330 sol/reste-072400`.
+**État** : les 17 lots finis de `sol/ville-023056` sont installés ; toute la ville est repartie avec le code corrigé : `sol/reprise-073213` (54 secteurs : le centre, les trois lots échoués, huit secteurs refusés) et `sol/reste-073224` (180 secteurs). Récoltes et suite en fond (`/tmp/recolte_reprise.log`, `/tmp/recolte_reste.log`, `/tmp/sol_suite.log`). **Après une coupure** (les travaux de fond ne survivent pas à un redémarrage du serveur) : `tools/ferme/sol_recolte.sh sol/reprise-073213`, `tools/ferme/sol_recolte.sh sol/reste-073224`, puis `tools/ferme/sol_suite.sh sol/reprise-073213 sol/reste-073224`.
 
 | Corrigé ce matin | Où |
 |---|---|
@@ -102,5 +102,6 @@
 | perrons de MONUMENTS respectés | `tuiles.perrons` |
 | « BUS » relus un par un sur la photo, neuf fausses lectures ôtées | `peinture.py`, `shots/rues/bus_photo_aerienne.jpg` |
 | feuilles trop proches : elles disparaissent entières | `src/vegetation/ville.js` |
+| **rails du tramway et du train**, chacun levé au plan à 10 cm, et traverses sur le ballast | `tuiles.marques` |
 
 **Mesures** : `rues_libres.mjs --ville` : 1 306 km de files, 1 287 endroits barrés avant cette passe (dont 540 rues qui sortent simplement de la carte). Les pires : échangeur de Perrache (`2_6`, plusieurs tabliers l'un sur l'autre, qu'une seule couche de tablier ne sait pas dire), périphérique nord, boulevard des Hespérides (le relief y prend un tablier pour le sol).

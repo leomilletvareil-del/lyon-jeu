@@ -78,3 +78,29 @@ cd tools/vehicules && python3 deuxroues.py moto   # aperçu /tmp/eqv/moto.jpg en
 - Une retouche de `essais.js` a fait écarter `systeme.js` du jeu entre 16 h 24 et 16 h 44 sans message visible : `essai_dessin.mjs` commence maintenant par assembler le module entier.
 ### Suite
 1. Regarder les images en attente et corriger. 2. Train régional sur les vraies voies. 3. Camionnette de marché. 4. Portes des trams qui s'ouvrent à quai.
+
+## 24 décembre, 7 h 40 : casse, portes, trains, métro, voyageurs
+**Fait cette nuit et ce matin**
+- **Direction au clavier** : commande en lacet voulu (`CARACTERES` : `tient`, `file`, `vif`), dépassement de 10 % au plus (il montait à 220 %) ; motos qui se couchent d'abord (`roule()`), `essai_clavier.mjs`.
+- **Casse** : poutre, traverse et radiateur sous la peau (`carrosserie.py`, `structure()`), tôle réellement pliée dans le nuanceur (`pliV`), 16 caisses refaites. `Casse.etale` : deux nœuds voisins du treillis ne se rapprochent jamais de plus de la moitié de leur écart (après trois chocs au même endroit, 13 % du capot se retournait et devenait brun).
+- **Rames** : portes coulissantes des trams, métros, funiculaires (`F.coulisse`), trains régionaux R1 et R2 (`train_tete`, `train_inter`, altitude relevée d'avance dans `rails.json`).
+- **Voyage vérifié dans le vrai jeu, aux deux niveaux** (scènes `voyage` et `voyageMetro` de `essais.js`, par les vraies invites) : tram Guillotière -> Liberté ; **métro** (`metro.js`) Bellecour <-> Vieux Lyon et Croix-Rousse -> Bellecour : quai qui s'éloigne, tunnel, station suivante. Le corps du joueur attend sur le quai (les intérieurs y tiennent), seule la vue voyage.
+- **Voyageurs** : `voyageurs.glb` (26 corps de MOUVEMENT figés, 930 et 255 triangles, `voyageurs.py`) remplace les silhouettes calculées ; près de nous les vrais personnages prennent leur place un par un (`flotte.masque`). Les silhouettes calculées restent pour les deux-roues et si le fichier manque.
+- Décodage des modèles dans un ouvrier, réserves à leur taille finale, matières préparées pendant le chargement (`rode`).
+- **Atelier du garage** essayé de bout en bout sur la ferme aux deux niveaux : achat, départ, sauvegarde, rechargement.
+
+**Fautes trouvées (à ne pas refaire)**
+- `Reserve.ajoute` ne disait pas toujours quoi envoyer à la carte : si un tampon encore vide avait déjà servi (préchauffage), la carrosserie n'arrivait jamais, seules les roues roulaient. Essai ajouté dans `essai_dessin.mjs`.
+- `marcheur.hauteur` est en lecture seule dans le vrai jeu : le voyageur ne pouvait plus monter. Régler `marcheur.r.camTan`.
+- Reflet de la rue (`rueV`) : une position comptée depuis Bellecour, multipliée par un angle mesuré, donnait des lignes de niveau sur un vrai Mac. Toujours compter depuis un repère proche. Les arbres de la carte des hauteurs recevaient des fenêtres.
+- Une scène d'essai qui remet `jeu.cameraPrise` à zéro montre une vue qui n'existe pas dans le jeu.
+
+**Mesures** (ferme, navigateur) : circulation 0,15 ms par image en jeu libre au niveau haut (1,8 au pire), 0,03 au téléphone ; nos rames et systèmes 0,12 et 0,02. À l'arrivée dans un lieu, `stationnement.maj` et `circulation.peuple` créent 60 à 120 voitures dans la même image (`banc_circulation.mjs`) : c'est là que le Mac voyait 2 à 7 ms de moyenne.
+
+### En route à 7 h 57 (à reprendre après une coupure)
+- **Ferme** : `tools/ferme/reprend.sh veh-bord2-073734 shots/veh_bord2` (rames éclaircies et barres relevées, voyageurs figés, jantes, reflets sur les toits, funiculaire, deux voyages, jeu libre).
+- **Ici, dans la file commune** (journaux dans `/tmp/eqv/`) : `barque.log` (barque aux rames facultatives), `altitudes.log` (altitude des trains sur le relief définitif de LASER, écrit `rails.json`), `marche.log` (camion-magasin de marché : recette `lourds.py`, `marche`). Si un journal ne finit pas par FINI, relancer la commande.
+- **Camion de marché** (`src/vehicules/marche.js`) : les vrais marchés de la Métropole (places et jours, par `assets/son/lieux.json`), de 6 h 24 à 13 h 24 ; un camion prend la place d'une voiture garée hors de la vue, volet levé côté trottoir (`flotte.articule`), vendeur et clients. Dort tant que `marche.glb` n'existe pas. À voir en images : quai Saint-Antoine (-66, -457), mardi à samedi matin.
+- Montgolfière : `v.bruleur` ; avertisseurs du garage prêts, attendent une ligne chez JEU (`klaxonMoi`).
+### Suite
+1. Regarder ces images. 2. Pare-chocs dans l'atelier (il faut des pièces neuves). 3. Murs du bout des quais à percer (demande aux INTÉRIEURS). 4. Idée : prendre un taxi comme passager.

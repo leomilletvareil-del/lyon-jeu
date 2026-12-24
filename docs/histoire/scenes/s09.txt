@@ -1,0 +1,50 @@
+@ s09 « Fumé » — Zef, de jour, après s08. La machine à fumée du chef Cardon s'est emballée. Tout le quartier des Célestins sent la truite. On cherche les bouches à l'odeur, dans un brouillard de hêtre.
+
+== annonce [sms:ambroise]
+1 ambroise : Ma machine à fumée a pris une initiative. Venez au marché. Suivez l'odeur. Ne respirez pas trop, c'est au menu.
+
+== rendezvous | Quai Saint-Antoine. On ne voit pas l'autre trottoir. Une silhouette blanche tousse.
+2 zef : Chef ?
+3 ambroise : À gauche. L'autre gauche.
+4 zef : C'est quoi, cette fumée ?
+5 ambroise : Du hêtre. Dix-huit mois de séchage. Elle devait durer trois secondes, sur un œuf.
+6 zef : Et là ?
+7 ambroise : Et là, elle est dans les conduits. Quatre bouches ouvertes, quelque part dans le quartier.
+8 zef : Vous savez où ?
+9 ambroise : Où ça sent le plus. C'est toute ma vie, cette phrase.
+10 ambroise : Trois minutes. Après, les pompiers viennent, et ils auront faim.
+
+== chaud [variantes] | À l'oreille, au téléphone. On s'approche.
+11 ambroise : Vous sentez ? La noisette ? Vous y êtes presque !
+12 ambroise : Ah, vous toussez mieux ! C'est par là !
+13 zef : Là, ça pique. C'est bon signe ?
+
+== froid [variantes] | À l'oreille, au téléphone. On s'éloigne.
+14 ambroise : Qu'est-ce que vous sentez ? La Saône ? Alors c'est non. Demi-tour.
+15 zef : Ça sent plus que la ville, ici.
+16 ambroise : Vous vous éloignez du plat principal !
+
+== bouche [variantes] | Une grille fermée, d'un coup de talon.
+17 zef : Fermée ! J'ai la veste qui sent le jambon !
+18 zef : Et une de moins ! Y a un pigeon qui a cuit un peu !
+19 ambroise : Bravo ! Je vois mes mains ! Elles tremblent, mais je les vois !
+
+== passants [fond] | Dans la fumée, des voix.
+20 passante : C'est un incendie ou un restaurant ?
+21 passant : J'ai faim. J'ai honte, mais j'ai faim.
+22 passante : Gérard ? Tu es là ? Vous n'êtes pas Gérard.
+23 passant : Ça sent mon grand-père.
+
+== fin | Le quai réapparaît, un platane après l'autre. Cinquante personnes sont assises par terre, et elles sourient.
+24 ambroise : Elles n'ont rien mangé.
+25 zef : Et elles s'en vont pas.
+26 ambroise (il regarde les gens, longtemps) : Vingt ans que je cherche un plat qui fasse ça.
+27 zef : Vous le mettrez à la carte ?
+28 ambroise : À quel prix ? C'était de l'air.
+29 zef : À Lyon, c'est pas un problème.
+
+== echec_temps [variantes] | Une sirène, et des fourchettes.
+30 ambroise : Trop tard. Les pompiers sont là. Ils demandent le pain.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+31 basile : Un quartier fumé à froid. Cinquante témoins, tous d'accord pour revenir.

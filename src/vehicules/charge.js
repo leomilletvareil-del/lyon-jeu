@@ -6,7 +6,7 @@ import { mesurePieces } from './debris.js';
 import { prepareCoque } from './parties.js';
 import { PIECES } from './trame.js';
 import FICHES from './fiches.js';
-import { conducteur, garnit, passagers } from './mannequins.js';
+import { aSalle, conducteur, garnit, passagers } from './mannequins.js';
 /** centres des optiques avant et arrière, d'après les feux portés par les sommets */
 function lampes(m) {
   const P = m.position, C = m.aCanal, S = {}; let zav = -9, zar = 9; for (let i = 0; i < m.n; i++) { const c = C[i * 4], x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; if (z > zav) zav = z; if (z < zar) zar = z; if (c !== 1 && c !== 3) continue; const k = c + (x > .12 ? 'g' : x < -.12 ? 'd' : 'c'), s = S[k] ||= [0, 0, 0, 0]; s[0] += x; s[1] += y; s[2] += z; s[3]++; }
@@ -34,7 +34,7 @@ export class Chargeur {
   /** ceux qu'on voit à bord : hommes[0] et gens[0] de près, [1] de loin, plusieurs variantes au niveau haut ; sur téléphone, les corps légers partout */
   peuple(m, f) {
     const nv = this.ctx.niveau, fin = nv !== 'legere', N = fin ? (nv === 'moyenne' ? 2 : 3) : 1, range = (fn, max) => { const l = [[], []]; for (let n = 0; n < max; n++) { const p = fin ? fn(f, 'p', n) : fn(f, 'l', n) || fn(f, 'p', n), q = fin ? fn(f, 'l', n) : null; if (!p) break; const a = this.corps.ajoute(p); l[0].push(a); l[1].push(q ? this.corps.ajoute(q) : a); } return l[0].length ? l : null; };
-    m.hommes = range(conducteur, N); m.gens = range(passagers, f.longueur > 6.5 ? 1 : Math.min(2, N)); if (m.hommes) m.homme = m.hommes[0][0];
+    m.hommes = range(conducteur, N); m.gens = range(passagers, aSalle(f.nom) ? 1 : Math.min(2, N)); if (m.hommes) m.homme = m.hommes[0][0];
   }
   pret(nom) { const m = this.M.get(nom); return m?.pret ? m : null; }
   /** demande un modèle ; le même appel deux fois rend la même promesse */

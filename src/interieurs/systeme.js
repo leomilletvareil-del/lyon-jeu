@@ -46,12 +46,12 @@ export async function creer(jeu) {
   const allume = (e, s = .4) => {
     const b = boite(e), a = e.plan.ambiance, D = e.dessin; let l = a.lumiere, c = a.couleur;
     if (D?.regle) { poids(e); const q = D.ambiance(...e.F.local(J.x, J.z)); if (q) { l = Math.max(.012, .3 * q[0] + .6 * q[1] + .1 * q[2]); c = [Math.min(2, q[0] / l), Math.min(2, q[1] / l), Math.min(2, q[2] / l)]; } }
-    R.interieur?.(true, { boite: b, couleur: c, lumiere: l * (e.courant || D?.regle ? 1 : .18), jour: D?.ouvert ? 0 : a.jour * .3, expo: a.expo ?? 1, duree: s }); ULIEU.value.set(e.courant ? 1 : .1, e.courant ? 1 : .12, e.courant ? 1 : .16, e.courant ? 1 : .03); if (D?.regle) return; e.lampes?.retire(); e.lampes = null;
+    R.interieur?.(true, { boite: b, couleur: c, lumiere: l * (e.courant || D?.regle ? 1 : .18), jour: D?.ouvert ? 0 : a.jour * .3, expo: (a.expo ?? 1) * (ctx.niveau === 'legere' ? (D?.regle ? .82 : .62) : 1), duree: s }); /* au niveau léger l'oeil estime la clarté sans relire l'image : une pièce claire y brûlait */ ULIEU.value.set(e.courant ? 1 : .1, e.courant ? 1 : .12, e.courant ? 1 : .16, e.courant ? 1 : .03); if (D?.regle) return; e.lampes?.retire(); e.lampes = null;
     if (e.courant && R.lampes?.ajoute) e.lampes = R.lampes.ajoute(e.plan.lampes.slice(0, 24).map(([x, y, z, f = 3, p = 7, c = null]) => ({ ...e.F.monde(x, y, z), couleur: c || a.couleur, portee: p, intensite: f * .035, jour: 1 })));
   };
   /** lieu fabriqué : part du jour, des lampes et du soleil selon l'heure, le temps et le courant */
   const poids = (e) => {
-    const U = ctx.mat?.uniformes || {}, A = R.ambiance || {}, nuit = Math.min(1, Math.max(0, A.nuit || 0)), ci = U.lyCielC?.value, so = U.lySoleilC?.value, d = U.lySoleilDir?.value, a = e.plan.ambiance, k = Math.max(.004, (1 - nuit) ** 1.6), j = ci ? Math.min(1.6, (.3 * ci.r ?? .3 * ci.x) || 0) : 0; void j;
+    const U = ctx.mat?.uniformes || {}, A = R.ambiance || {}, nuit = Math.min(1, Math.max(0, A.nuit || 0)), ci = U.lyCielC?.value, so = U.lySoleilC?.value, d = U.lySoleilDir?.value, a = e.plan.ambiance, k = Math.max(.004, (1 - nuit) ** 1.6);
     const cx = ci ? [ci.x ?? ci.r, ci.y ?? ci.g, ci.z ?? ci.b] : [1, 1, 1], cl = .3 * cx[0] + .6 * cx[1] + .1 * cx[2] || 1, t = cx.map((v) => .55 + .45 * (v / cl)), f = k * Math.min(1.25, cl / CIEL_REF); let ps = 0; if (so && d && a.soleil) { const s = a.soleil, w = [s[0] * e.F.rx - s[1] * e.F.nx, s[2], s[0] * e.F.rz - s[1] * e.F.nz], c = w[0] * d.x + w[1] * d.y + w[2] * d.z, q = Math.min(1, Math.max(0, (c - .90) / .07)); ps = q * q * (3 - 2 * q) * Math.min(1.2, (.3 * (so.x ?? so.r) + .6 * (so.y ?? so.g) + .1 * (so.z ?? so.b)) / SOLEIL_REF) * (1 - (A.pluie || 0)); }
     const maison = a.lampes === 'soir', l = e.courant ? (maison ? Math.min(1, .30 + 1.1 * nuit + (f < .35 ? .4 : 0)) : 1) : 0; e.dessin.regle([t[0] * f, t[1] * f, t[2] * f], l, [ps, ps, ps], e.courant ? 1 : 0); e.poids = { f, l, ps };
   };

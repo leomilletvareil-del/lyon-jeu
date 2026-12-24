@@ -1,0 +1,4 @@
+// Tous les personnages aux niveaux moyen et lointain, cadrés tête et buste puis en entier. tools/gens/essai.sh niveaux loin|moyen [id,id] [entier]
+import { studio } from '../studio.mjs'; const [niv = 'loin', qui = '', entier = ''] = process.argv.slice(2), S = await studio({ L: entier ? 150 : 200, Ht: entier ? 330 : 210 }), L = qui ? qui.split(',') : S.G.info.avatars.map((a) => a.id); S.niveau = niv; S.camera([0, 1.4, 3], [0, 1, 0]);
+for (const id of L) { const f = S.F.cree({ avatar: id, habits: {} }); f.etat.joue('souffle', { t: 0.4, fondu: 0 }); S.poses(); const h = f.sq.haut * f.ech * 1.62; for (const an of entier ? [0.6] : [0.5, 2.4]) await S.case({ cam: { de: [Math.sin(an) * 4, entier ? 1.2 : h + 0.05, Math.cos(an) * 4], vers: [0, entier ? 0.92 : h, 0], fov: entier ? 28 : 9.5 }, texte: id }); f.visible = false; f.retire?.(); }
+await S.planche('niveau_' + niv, entier ? 11 : 10);

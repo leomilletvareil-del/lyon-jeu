@@ -29,3 +29,25 @@
 - Reprise après la coupure de 11 h 12 : rien de perdu, les deux boucles tournaient encore. État : relief v2 60 / 234, dalles 58 / 310, arbres 41 secteurs, toits 8.
 - Disque : intermédiaires effacés (2 Go -> 0,9 Go). `suite.py` efface chaque dalle réduite dès que tous ses secteurs ont arbres, toits et neufs (noms gardés dans `raw/laser/dalles/faites.txt`).
 - `structures.py` : 135 ponts, viaducs et passerelles nommés dans `raw/laser/structures.json` ; à relancer quand le relief v2 est complet.
+
+## 24 décembre, 7 h 50 : tout est livré
+**État** : relief définitif, arbres, hauteurs, toits et immeubles neufs des 258 secteurs ; ouvrages d'art remis à hauteur hors du centre. RUES redessine le sol dessus (`sol/reprise-072330`, `sol/reste-072400`, puis treize secteurs, `sol_vite.sh arcs`).
+
+| Fait cette nuit et ce matin | Où |
+|---|---|
+| Tout Lyon calculé sur la ferme GitHub en 15 minutes (258 secteurs, 230 dalles du laser 2023) au lieu de 9 heures ici | `tools/ferme/laser.sh`, `laser_kit.py`, `laser_lot.py`, `laser_range.py` |
+| Relief version 2 publié à 2 h 31 : recalé sur 5 millions de points levés, écart médian 6 cm avec 29 repères, bords identiques à 1 cm | `couture.py --recale`, `publie.py`, `controle.mjs` |
+| **Ouvrages d'art** : 804 ponts repris le long de leur axe, 155 rues, voies ferrées et promenades redescendues sous les ponts (elles montaient de 1 à 10 m), arcs et câbles retirés des tabliers | `dessous.py` |
+| Contrôle « en roues » : 991 km de rues suivies avec le lecteur du jeu, marches de plus d'un mètre 92 -> 33 ; tous les ponts hors du centre traversés en voiture avec la physique du jeu : 91 sur 94 ; passages dessous, montées, bretelles : 27 sur 28 (le dernier attend le correctif de l'eau chez JEU) | `roues.mjs`, `conduite.mjs` |
+| Terre ferme plus basse que le fleuve (11,7 ha : trémies, quais bas, M7 à Perrache) : le jeu y noyait les voitures, y compris au centre ; liste publiée, correctif de deux lignes donné à JEU | `sec.py` -> `public/ville/relief/sec.json` |
+| Tunnels refaits (397), avec les deux quais couverts de Perrache que rien ne signalait | `tunnels.py` |
+| Immeubles neufs : hauteur des tours corrigée (l'outil gardait les douze paliers les plus bas : tour Silex 2 à 36 m) | `neufs.py` |
+
+**Ce qui reste, honnêtement**
+- 182 marches de plus de 30 cm sur 991 km : bords de trémies et bretelles où l'axe d'OpenStreetMap passe sur un mur (Perrache, Garibaldi, Vivier-Merle), bout nord du pont de la rue des Docteurs-Cordier (1,1 m). `tuiles.rubans` de RUES les reprend dans le sol dessiné ; la liste : `node tools/laser/roues.mjs --n 200`.
+- Promenades : 779 marches de plus de 60 cm sur 1 404 km, presque toutes des escaliers ou des murs que l'axe coupe ; pas reprises une à une.
+- Rien n'a été regardé dans le vrai jeu hors du centre : le sol dessiné n'y était pas encore refait.
+- Relief version 2 du centre prêt dans `raw/laser/relief/centre2/` (23 secteurs sur 24) : à RUES de décider.
+- Des machines de GitHub ne joignent pas le serveur de la Métropole : un lot qui dit « ne joint pas » est à renvoyer. Je n'ai pas le droit d'effacer mes branches `calcul-laser-*` et `resultats/calcul-laser-*` : ménage au chef.
+
+**Pour reprendre** : `dessous.py` repart toujours des originaux (`relief/avant_dessous/`) ; retour en arrière complet du relief : `cp raw/laser/relief_public_v1/* public/ville/relief/`.

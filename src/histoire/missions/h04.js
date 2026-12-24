@@ -1,5 +1,6 @@
 // h04 « L'accordeuse » — tant que Fine travaille, on l'oublie. Dès que le piano se tait, tout le salon écoute.
 import { aide } from '../recit.js';
+import { toile } from '../accessoires.js';
 import { accorde } from '../epreuves.js';
 
 export default {
@@ -24,7 +25,7 @@ export default {
     // le couloir, le cabinet, le registre
     const G = [h.acteur('portegant', H('office'), { nom: 'Un maître d’hôtel' })]; h.ronde(G[0], [H('office'), H('couloir'), H('bibliotheque')], { pause: 6 }); let excuses = 0; const D = h.discret({ gardes: [G[0], edmond], vue: 5.5, ouie: 2.6, assomme: false, dur: 0.8, vu: () => { if (excuses++ < 2) { h.un('rencontre'); D.niveau = 0; D.actif = true; D.fin = h.chaque((dt) => D.maj(dt)); } else h.rate('echec_bureau'); } }); if (!m.rapide) h.ronde(edmond, [H('couloir'), H('office')], { pause: 9 });
     m.ligne = 'Trouve le cabinet. Reviens tendre une corde avant le silence'; yield* h.agit(H('bureau'), 'Crocheter le secrétaire', { ligne: 'Au bout du couloir. Le piano ne doit pas se taire', r: 1.8 }); h.joue('bureau'); if (!(yield* m.epreuve('serrure', { niveau: 1, titre: 'Le secrétaire' }))) h.rate('echec_bureau');
-    yield* h.point('registre'); h.moi().joue('photo', { duree: 1.6 }); m.jeu.son?.('photo'); yield* h.joue('registre'); h.save('coffre', 69);
+    yield* h.point('registre'); h.moi().joue('photo', { duree: 1.6 }); m.jeu.son?.('photo'); { const P = h.repere(H('bureau'), 6.3, 1.6, 0), a = P(6.3, 2.5, 180, 0.785); toile(h, 'registre', a, { L: 0.62, H: 0.42, finesse: 1100, plat: true }); yield* h.scene('registre', { fixe: true, plans: { 0: { camera: h.vue(P(6.36, 2.16, 0, 1.4), P(6.4, 2.5, 0, 0.785), 30, P(6.42, 2.3, 0, 1.18)) }, 1: { cadre: 'face', sur: h.moi(), dist: 1.2 } } }); } h.save('coffre', 69);
 
     // derrière la cloison
     hortense.place?.(...xz(h.pres(H('bibliotheque'), 0.8))); edmond.libre = true; edmond.place?.(...xz(h.pres(H('bibliotheque'), 1.2, 0.8))); yield* h.agit(H('coffre'), 'Coller l’oreille à la cloison', { ligne: 'Des voix, derrière la cloison (X)', r: 2 }); m.ecoute = true; m.jeu.bus.emet('oreille', { actif: true }); yield* h.joue('cloison'); m.jeu.bus.emet('oreille', { actif: false }); m.ecoute = false; h.save('photo_bleu', true);

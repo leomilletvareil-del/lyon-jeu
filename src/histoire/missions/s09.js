@@ -1,0 +1,23 @@
+// s09 « Fumé » — Quatre bouches d'aération à trouver dans un brouillard de hêtre. Pas de croix sur la carte : une jauge d'odeur, et le chef au téléphone qui dit chaud ou froid.
+import { aide } from '../recit.js';
+const hyp = Math.hypot;
+
+export default {
+  id: 's09', libres: ['chaud', 'froid', 'bouche', 'passants'], ossature: 'chercher à l’odeur, dans le brouillard', titre: 'Fumé', icone: 'B', de: 'ambroise', genre: 'annexe', une: true, apres: ['s08'], personnage: 'zef', depart: 'marche', desc: 'La machine à fumée du chef Cardon a pris une initiative. On ne voit plus le trottoir d’en face, et tout le monde a faim.',
+  *recit(m) {
+    const h = aide(m, 's09'), J = m.P.J, j = m.jeu, essai = !!(m.P.muet || j.faux); if (h.d('marche') > 60 || j.heure < 9 || j.heure > 17) yield* h.ellipse('Quai Saint-Antoine, onze heures et demie', { lieu: 'marche', heure: 11.5 }); h.range(); h.meteo('brouillard', 3); m.decor({ foule: 0.7, circulation: 0.15 }); const am = h.acteur('ambroise', h.pres('marche', 1.6, 0.3));
+    yield* h.scene('rendezvous', { plans: { 0: { cadre: 'large', sur: h.moi(), avec: am, dist: 5 }, 1: { cadre: 'face', sur: am, avec: h.moi(), dist: 1.4 }, 2: { cadre: 'face', sur: h.moi(), avec: am }, 3: { cadre: 'face', sur: am, avec: h.moi(), dist: 1.2 }, 5: { cadre: 'duo', sur: am, avec: h.moi() }, 6: { cadre: 'face', sur: h.moi(), avec: am }, 7: { cadre: 'face', sur: am, avec: h.moi(), dist: 1.1 } } }); yield* h.point('cherche');
+
+    // quatre bouches, contre de vrais murs, entre le quai et les Célestins : jamais les mêmes
+    const B = m.memo(() => { const o = h.pt('marche'), L = []; for (let i = 0; i < 160 && L.length < 4; i++) { const g = Math.random() * 6.283, r = 40 + Math.random() * 150, q = j.partie.accroche(o.x + 45 + Math.sin(g) * r, o.z + 60 + Math.cos(g) * r, true), d = j.partie.devant(q.x, q.z); if (d.ok === false || j.W.batimentA(d.x, d.z) || j.W.surEau?.(d.x, d.z) || L.some((p) => hyp(p.x - d.x, p.z - d.z) < 45) || hyp(d.x - o.x, d.z - o.z) < 28) continue; L.push({ x: d.x, z: d.z }); } while (L.length < 4) { const p = h.pres('marche', 30 + L.length * 22, L.length); L.push({ x: p.x, z: p.z }); } return L; }), reste = B.map((p) => ({ ...p }));
+    const fond = h.fond('passants', { ecart: 11, r: 400 }), P = j.R?.particules; let der = 1e9, tP = 0, tC = 0; m.chrono(200, { texte: 'Les pompiers ont faim', echec: h.texte('echec_temps') });
+    while (reste.length && !m.rapide) {
+      const p = reste.reduce((a, b) => (hyp(b.x - J.x, b.z - J.z) < hyp(a.x - J.x, a.z - J.z) ? b : a)), d = hyp(p.x - J.x, p.z - J.z), nez = m.borne(1 - d / 95, 0, 1); m.ligne = 'Trouve les bouches d’aération, à l’odeur'; m.extra = `Encore ${reste.length}`; m.jauge('odeur', { valeur: nez, texte: nez > 0.86 ? 'Ça pique les yeux' : nez > 0.55 ? 'Ça sent le hêtre' : nez > 0.25 ? 'Ça sent vaguement la truite' : 'Ça sent la Saône', couleur: nez > 0.86 ? '#e0a04a' : '' });
+      if ((tC += m.dt) > 9) { tC = 0; h.un(d < der - 6 ? 'chaud' : d > der + 6 ? 'froid' : 'chaud', { repos: 8 }); der = d; } if (essai) m.P.but(p, { libre: true, pied: true }); if ((tP -= m.dt) <= 0) { tP = 0.12; for (const q of reste) if (hyp(q.x - J.x, q.z - J.z) < 70) try { P?.emet?.('fumee', { x: q.x, y: j.W.h(q.x, q.z) + 0.3, z: q.z, n: 2 }); } catch { /* sans particules */ } }
+      if (!p.inv) { for (const q of reste) if (q !== p && q.inv) { q.inv.retire(); q.inv = null; } p.inv = j.invites.point({ x: p.x, z: p.z, r: 2.4, priorite: 4, texte: 'Refermer la bouche', si: () => J.pied, action: () => { p.fait = true; } }); m.defait.push(() => p.inv?.retire?.()); }
+      if (p.fait || (essai && d < 2.6)) { p.inv?.retire?.(); reste.splice(reste.indexOf(p), 1); m.P.but(null); h.moi().joue('pousse', { duree: 0.9 }); j.son?.('metal', 0.5); h.un('bouche', { urgent: true }); if (reste.length === 1) h.meteo('brume', 8); der = 1e9; } yield;
+    }
+    m.chrono(null); m.jauge('odeur', null); m.extra = ''; fond.arrete?.(); h.meteo('beau', 10); yield* h.point('fini'); yield* m.attend(essai ? 0.1 : 1.4); yield* h.marche(am, 'Retrouve le chef, au marché', { rayon: 3 }); const G = h.figurants(9, h.pres('marche', 5.5, 0.9), { rayon: 2.6 }); for (const a of G) try { a.posture = 'assis'; a.fixe = true; } catch { /* corps simple */ }
+    yield* h.scene('fin', { plans: { 0: { cadre: 'large', sur: am, avec: h.moi(), dist: 6 }, 1: { cadre: 'face', sur: h.moi(), avec: am }, 2: { cadre: 'face', sur: am, avec: h.moi(), dist: 1.15 }, 3: { cadre: 'face', sur: h.moi(), avec: am }, 4: { cadre: 'face', sur: am, avec: h.moi(), dist: 1.2 }, 5: { cadre: 'duo', sur: h.moi(), avec: am } } }); return h.fin(900);
+  },
+};

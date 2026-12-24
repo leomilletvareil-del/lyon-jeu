@@ -11,7 +11,7 @@ const SEUILS = { haute: [20, 58, 420, 75], moyenne: [12, 38, 300, 45], legere: [
 const _e = new THREE.Euler(0, 0, 0, 'YXZ'), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _m = new THREE.Matrix4(), _f = new THREE.Frustum(), _sp = new THREE.Sphere(), _t = new THREE.Matrix4();
 const hz = (g, k) => { const x = Math.sin(g * 1271.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 /** transports dont la salle est éclairée la nuit, quand ils roulent */
-const ECLAIRES = /^(bus|trolleybus|tram_|train_|metro|funiculaire)/;
+const ECLAIRES = /^(bus|trolleybus|tram_|train_|metro|funiculaire|marche)/;
 /** écrit la ligne fixe d'un véhicule : peinture, identité, gabarit, roues, articulations */
 export function ecritIdentite(reg, l, v, d = MODELES[v.modele] || {}) {
   const f = v.fiche, T = FIXE; metsPeinture(reg, l, v); let bits = 0; for (const o of v.options) if (OPTIONS[o]) bits += 2 ** OPTIONS[o]; reg.met(l, T.IDENT, v.graine, d.livree || 0, bits, v.usure || 0);
@@ -48,6 +48,10 @@ export class Flotte {
   }
   /** vantaux coulissants d'une rame : c = 'g' ou 'd', k = 0 fermés … 1 ouverts */
   coulisse(id, c, k) { const v = this.v[id], P = v?.fiche.pieces; if (!P || v.l < 0) return; for (const n of ['porte_av', 'porte_ar']) { const p = P[n + c]; if (p) this.reg.met(v.l, texelPiece(PIECES.indexOf(n + c)), p.pivot[0], p.pivot[1], p.pivot[2], p.angle * k); } }
+  /** ouvre une pièce mobile (volet d'un camion-magasin) : k = 0 fermée … 1 ouverte */
+  articule(id, nom, k) { const v = this.v[id], p = v?.fiche.pieces?.[nom], i = PIECES.indexOf(nom); if (p && v.l >= 0 && i >= 0) this.reg.met(v.l, texelPiece(i), p.pivot[0], p.pivot[1], p.pivot[2], p.angle * k); }
+  /** cache des voyageurs figés (vrais personnages assis à leur place) : bas = places 0 à 19, haut = 20 à 39, un bit par place (mannequins.js, occupees) */
+  masque(id, bas, haut = 0) { const v = this.v[id]; if (!v || v.l < 0 || (v.mb || 0) === bas && (v.mh || 0) === haut) return; v.mb = bas; v.mh = haut; this.reg.met(v.l, FIXE.ROUES, v.fiche.rouesW || .22, -1, bas, haut); }
   /** change les réglages de garage (atelier.js) d'un véhicule déjà posé */
   rhabille(id, T) { const v = this.v[id]; if (!v) return; habille(v, T, false); if (v.l < 0) return; ecritIdentite(this.reg, v.l, v); if (v.casse) v.casse.lie(v, this.reg); }
   /** ce véhicule a-t-il une carrosserie à l'écran ? Tant que c'est non, personne ne doit s'asseoir dedans. */

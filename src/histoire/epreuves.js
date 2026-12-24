@@ -6,7 +6,7 @@ const ENCRE = '#f5f1e8', DOUX = 'rgba(245,241,232,.55)', FIN = 'rgba(245,241,232
 const police = (g, t, p = 600) => { g.font = `${p} ${t}px Archivo, sans-serif`; };
 
 /** ouvre un panneau à canevas ; fabrique(E) -> { maj(dt), dessine(g), nav?, valide?, clic?, glisse?, lache? } ; E.finit(resultat) */
-function ouvre(jeu, genre, { titre, aide, L = 640, H = 350, fabrique, defaut = true }) {
+export function ouvre(jeu, genre, { titre, aide, L = 640, H = 350, fabrique, defaut = true }) {
   if (jeu.ui.actif === false || typeof document === 'undefined') return Promise.resolve(jeu.ui.reussit ? jeu.ui.reussit(genre, {}) && defaut : defaut);
   return new Promise((ok) => {
     const el = document.createElement('div'), cv = document.createElement('canvas'), p = document.createElement('p'), dpr = Math.min(2, devicePixelRatio || 1), g = cv.getContext('2d'); cv.width = L * dpr; cv.height = H * dpr; cv.style.cssText = `display:block;width:100%;aspect-ratio:${L}/${H};touch-action:none;border-radius:10px`; p.textContent = aide; p.style.cssText = 'margin:12px 0 0;color:var(--doux);font-size:15px'; el.append(cv, p);
