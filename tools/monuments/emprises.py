@@ -9,6 +9,12 @@ from liste import *
 Y0 = 168
 
 
+def neufs(N, noms):
+    """tours plus récentes que la maquette"""
+    from shapely.geometry import Polygon
+    return [dict(cle=k, nom=noms[k], genre='batiment', ids_batiments=v['ids'], y0=v['y0'], hauteur=v['h'], centre=[round(Polygon(v['poly']).centroid.x, 1), round(Polygon(v['poly']).centroid.y, 1)], collision=True, polygone=[list(p) for p in v['poly']], trous=[], autres=[]) for k, v in N.items()]
+
+
 def emprise(surfs, types=None):
     ps = []
     for s in surfs:
@@ -59,6 +65,8 @@ def main():
             print(cle, genre, len(L), round(sum(p.area for p in L)), out[-1]['y0'], out[-1]['hauteur'], len(out[-1]['polygone']), len(out[-1]['trous']))
     from sites import SITES, LIEUX; from liste import SITES_NOMS
     for cle, S in {**SITES, **LIEUX}.items(): P = Polygon(S['poly']); out.append(dict(cle=cle, nom=SITES_NOMS[cle], genre='site', ids_batiments=[], y0=88.0 if cle in SITES else 25.0, hauteur=22.0, centre=[round(P.centroid.x, 1), round(P.centroid.y, 1)], collision=False, polygone=[list(p) for p in S['poly']], trous=[], autres=[]))
+    from liste import NEUFS
+    out += neufs(NEUFS, SITES_NOMS)
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'emprises_tout.json')
     json.dump(out, open(d + '.part', 'w'), ensure_ascii=False, separators=(',', ':')); os.replace(d + '.part', d)
     print(os.path.getsize(d))

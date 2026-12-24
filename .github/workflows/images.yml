@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux", "q": "legere"}]
+        lot: [{"vues": "f_parvis,f_parvis_pres,f_vue,f_quai,f_quai_nuit", "t": "1280x720", "n": 3, "js": "Object.assign(window.__VUES,{\"f_parvis\":[-829,-489,-790,-484,true,\"apresmidi\",\"poursuite\",{\"place\":[-837.9,-490.1,1.443],\"de\":[-829,-489,1.7],\"vers\":[-790,-484,15.57],\"fov\":74,\"fait\":\"jeu.circulation.vide()\"}],\"f_parvis_pres\":[-812,-492,-792,-481,true,\"apresmidi\",\"poursuite\",{\"place\":[-819.9,-496.3,1.068],\"de\":[-812,-492,1.7],\"vers\":[-792,-481,4.52],\"fov\":72,\"fait\":\"jeu.circulation.vide()\"}],\"f_vue\":[-722,-534,-300,-470,true,\"matin\",\"poursuite\",{\"place\":[-730.9,-535.3,1.42],\"de\":[-722,-534,1.7],\"vers\":[-300,-470,-23.51],\"fov\":62,\"fait\":\"jeu.circulation.vide()\"}],\"f_quai\":[-128,-392,-745,-468,true,\"matin\",\"poursuite\",{\"place\":[-119.1,-390.9,-1.693],\"de\":[-128,-392,2.2],\"vers\":[-745,-468,128.0],\"fov\":32,\"fait\":\"jeu.circulation.vide()\"}],\"f_quai_nuit\":[-128,-392,-745,-468,true,\"nuit\",\"poursuite\",{\"place\":[-119.1,-390.9,-1.693],\"de\":[-128,-392,2.2],\"vers\":[-745,-468,128.0],\"fov\":32,\"fait\":\"jeu.circulation.vide()\"}]});(() => { // vues automatiques auto_<cle>[__nuit] : point de vue d\u00e9gag\u00e9, \u00e0 hauteur d'homme, choisi avec les vrais immeubles du jeu\n  const J = window.__jeu, W = J.W, M = J.M.monuments.monuments, V = window.__VUES, o = window.__photo; const lib = (x, z, cle) => { const b = W.batimentA(x, z); return !b || b.monument === cle; };\n  const cadre = (cle, amb, pref, prox) => { const m = M[cle]; if (!m) return null; const cx = (m.min[0] + m.max[0]) / 2, cz = (m.min[2] + m.max[2]) / 2, a = (m.max[0] - m.min[0]) / 2, b = (m.max[2] - m.min[2]) / 2, H = m.max[1] - m.min[1]; let best = null;\n    for (let k = 0; k < 48; k++) { const t = (k * Math.PI) / 24, dx = Math.sin(t), dz = -Math.cos(t), bord = Math.min(a / Math.max(Math.abs(dx), 1e-3), b / Math.max(Math.abs(dz), 1e-3));\n      for (const d of prox ? [3.5, 6, 9] : [16, 24, 34, 46, 62, 80, 105]) { const x = cx + dx * (bord + d), z = cz + dz * (bord + d); if (!lib(x, z)) continue; let ok = 0, n = 0; for (let e = 2; e < d; e += 2) { n++; if (lib(cx + dx * (bord + d - e), cz + dz * (bord + d - e), cle)) ok++; } const h = W.h(x, z), vue = ok / Math.max(n, 1), ideal = prox ? 5 : Math.min(70, Math.max(18, H * 0.9)), ecart = pref == null ? 0 : Math.abs(((((t * 180) / Math.PI - pref + 540) % 360) + 360) % 360 - 180) / 180;\n        const s = vue * 3 - Math.abs(d - ideal) / 60 - ecart * 1.6 - (h < -3 ? 2 : 0) - Math.max(0, m.min[1] - h - 12) / 20; if (!best || s > best.s) best = { s, x, z, h, t, d, vue }; } }\n    const y = Math.max(m.min[1], best.h - 1) + (prox ? Math.min(3.2, H * 0.4) : Math.min(H * 0.42, 24)); const px = cx + (prox ? Math.sin(best.t) * 0 : 0), l = Math.hypot(cx - best.x, cz - best.z); return [best.x, best.z, px, cz, true, amb, 'poursuite', { place: [best.x - ((cx - best.x) / l) * 9, best.z - ((cz - best.z) / l) * 9, Math.atan2(cx - best.x, cz - best.z)], de: [best.x, best.z, 1.7], vers: [px, cz, y - best.h], fov: 64 }]; };\n  window.__photo = async (v, n) => { const g = /^auto_(.+?)(?:__(\\w+))?(?:@(-?\\d+))?(!?)$/.exec(v); if (g) { const m0 = M[g[1]]; if (m0) await J.force({ x: (m0.min[0] + m0.max[0]) / 2, y: 0, z: (m0.min[2] + m0.max[2]) / 2 }); const c = cadre(g[1], g[2] || 'apresmidi', g[3] === undefined ? null : +g[3], !!g[4]); if (!c) throw new Error('monument inconnu ' + g[1]); c[7].fait = `jeu.circulation.vide(); await jeu.force({ x: ${c[7].de[0]}, y: 0, z: ${c[7].de[1]} });`; V[v] = c; console.log('CADRE ' + v + ' ' + JSON.stringify(c[7].de.concat(c[7].vers).map((q) => +q.toFixed(1)))); } return o(v, n); };\n  return 1; })()\n;(()=>{const o=window.__photo;window.__photo=async(v,n)=>{const r=await o(v,n);const M=window.__jeu.M.monuments.monuments;console.log('MON '+v+' : '+(j=>'J '+Math.round(j.J.x)+','+Math.round(j.J.z)+' cam '+Math.round(j.camera.position.x)+','+Math.round(j.camera.position.z)+' loin '+(v.startsWith('auto_')?(m=>m?m.vu+' '+Math.round(m.d):'?')(M[v.slice(5).replace(/[@!].*|__.*/,'')]):'')+' | ')(window.__jeu)+Object.values(M).filter(m=>m.d<260).sort((a,b)=>a.d-b.d).slice(0,9).map(m=>[m.cle,Math.round(m.d),m.etat,m.moyen,m.vu+(m.avant||''),m.pres?(m.pres.visible?'V':'-')+(m.pres.parent?'P':'?')+(m.uni?m.uni[1].w.toFixed(2):''):'',m.maille?(m.maille.visible?'V':'-'):''].join('/')).join('  '));return r};return 1})()"}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
@@ -31,26 +31,3 @@ jobs:
           tail -40 sortie/journal_${{ strategy.job-index }}.txt
       - uses: actions/upload-artifact@v4
         with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1 }
-  range:
-    needs: photo
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
-      - uses: actions/download-artifact@v4
-        with: { path: /tmp/r, merge-multiple: true }
-      - name: renvoi des images sur une branche de résultats
-        run: |
-          N="${GITHUB_REF_NAME#images/}"
-          mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
-          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "images $N"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/$N"
-      - name: ménage des branches temporaires (celles de plus de deux heures, et celle de cet envoi)
-        run: |
-          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; M=$(TZ=Europe/Paris date +%H:%M | awk -F: '{print $1*60+$2}')
-          git push -q "$U" --delete "$GITHUB_REF_NAME" || true
-          for b in $(git ls-remote --heads "$U" 'refs/heads/images/*' 'refs/heads/resultats/*' | sed 's#.*refs/heads/##'); do
-            case "$b" in resultats/facades-*|resultats/sol-*|resultats/devantures-*|resultats/voix-*|resultats/calcul-*) continue;; esac   # longs calculs : gardés jusqu'à leur récolte
-            h=${b##*-}; case "$h" in [0-9][0-9][0-9][0-9][0-9][0-9]) a=$(( (M - (10#${h:0:2}*60 + 10#${h:2:2}) + 1440) % 1440 )); [ $a -gt 120 ] && [ $a -lt 1430 ] && git push -q "$U" --delete "$b" || true;; esac
-          done

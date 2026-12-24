@@ -1,5 +1,5 @@
 // Déplacements : scénarios de commandes, mesures (glissement, temps de réponse, sauts de pose) et planches.
-//   tools/gens/essai.sh marche [scenario,scenario] [film]
+//   tools/gens/essai.sh marche [scenario,scenario] [film]      ralenti : DE=3.4 A=4.6 PAS=2 tools/gens/essai.sh marche sprint film
 import { studio } from '../studio.mjs'; import { creer } from '../../../src/gens/systeme.js';
 const S = await studio({ L: 190, Ht: 250 }), sys = await creer(S.jeu), A = S.jeu.acteurs, film = process.argv.includes('film'), detail = process.argv.includes('detail'); S.camera([4, 1.4, 4], [0, 1, 0]);
 // [durée, vitesse, cap de la commande (degrés), cap du corps imposé (visée) ou null, options]
@@ -18,7 +18,7 @@ for (const n of choix) {
     if (o?.arme) { a.arme = 'fusil'; a.vise({ x: 0, y: 1.4, z: 60 }); a.sansCap = true; } if (o?.acc) a.posture = 'accroupi'; if (o?.boite) a.boite = o.boite;
     const nu = [Math.sin(rad(c)) * v, Math.cos(rad(c)) * v, corps === null ? null : rad(corps)]; if (Math.hypot(nu[0] - u[0], nu[1] - u[1]) > 0.9) change = { t, vx: a.vx, vz: a.vz, dx: nu[0] - a.vx, dz: nu[1] - a.vz }; u = nu;
     for (let k = 0; k < d * 60; k++) {
-      if (film && im % 9 === 0) { S.poses(); await S.case({ cam: { de: [a.x + 3.4, 1.35, a.z + 1.5], vers: [a.x, 0.86, a.z], fov: 32 }, texte: `${n} ${t.toFixed(2)} ${a.v.toFixed(1)} ${a.e.nom === 'allures' ? a.al.clip.nom.replace('m_', '') + (a.al.m ? "'" : '') : a.e.nom}` }); img++; }
+      if (film && im % +(process.env.PAS || 9) === 0 && t >= +(process.env.DE || 0) && t <= +(process.env.A || 99)) { S.poses(); await S.case({ cam: { de: [a.x + 3.4, 1.35, a.z + 1.5], vers: [a.x, 0.86, a.z], fov: 32 }, texte: `${n} ${t.toFixed(2)} ${a.v.toFixed(1)} ${a.e.nom === 'allures' ? a.al.clip.nom.replace('m_', '') + (a.al.m ? "'" : '') : a.e.nom}` }); img++; }
       const t0 = performance.now(); sys.maj(DT); ms += performance.now() - t0; S.pas(DT); im++; t += DT;
       if (change) { const l = Math.hypot(change.dx, change.dz), p = ((a.vx - change.vx) * change.dx + (a.vz - change.vz) * change.dz) / (l * l); if (p > 0.10) { rep.push((t - change.t) * 1000); change = null; } }
       // pieds affichés : glissement pendant que la pointe touche le sol
