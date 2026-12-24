@@ -1,0 +1,43 @@
+01 picking up the conversation, casual, slightly shaken
+02 resuming, deadpan, after a crash
+03 reassuring himself, out of breath
+04 collecting himself, awkward
+05 shaken, falsely proud
+06 resuming, dry
+07 resuming, dry irony after a crash
+08 resuming, thoughtful then sure
+09 resuming, stiff
+10 resuming, tender to his car
+11 looking for his thread, amused
+12 dry, waiting
+13 sarcastic after a crash
+14 shouting over his shoulder, scared
+15 to his camera, overexcited, relieved
+16 resuming, mumbling
+17 waking up, amused
+18 innocent, lazy
+19 startled, half asleep
+20 unconvincing, lazy
+21 bored, playful
+22 low, sheepish
+23 confessing in steps, amused
+24 calm, distracted
+25 professional, dry
+26 dry, slightly bored
+27 dignified, slightly embarrassed
+28 precise, dry
+29 soft, dry
+30 dreamy, soft
+31 low, avoiding
+32 quick excuse
+33 light, trying to dismiss it, voice tight
+34 weak excuse
+35 promising himself, unconvinced
+36 low, troubled
+37 low, moved, shaken
+38 quick excuse, uneasy
+39 low, honest, sad humour
+40 low, reasoning, wounded
+41 low, tender, sad
+42 low, decided, sad
+43 low, wry, tender

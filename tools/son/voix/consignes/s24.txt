@@ -1,0 +1,47 @@
+01 soft, amused
+02 dry, precise, soft
+03 warm, a little shy
+04 dry, then softer
+05 amused, soft
+06 pretending indifference, soft
+07 laughing softly, passionate
+08 factual, soft
+09 dreamy, passionate, soft
+10 quiet, attentive
+11 gentle, a little provocative
+12 professional, soft
+13 practical, soft
+14 calm, passionate, soft
+15 whispering, exasperated, funny
+16 whispering, meticulous
+17 whispering, dry
+18 whispering, soft, amused
+19 whispering, awkward, funny
+20 whispering, optimistic
+21 soft, listening, wondering
+22 soft, wondering
+23 soft, thoughtful
+24 very soft, troubled
+25 soft, daring a personal question
+26 evasive, soft
+27 soft, gentle insistence
+28 soft, honest, vulnerable
+29 whispering, waiting
+30 soft, curious
+31 dreamy, tender, soft
+32 soft, curious
+33 soft, meaningful, tender
+34 professional, soft
+35 dry humour, soft
+36 focused, soft
+38 whispering, troubled
+39 whispering, simple
+40 whispering, breath held
+41 whispering, moved
+42 soft, secretive, moved
+43 worried, soft
+44 soft, tender
+45 soft, pretending to complain, tender
+46 soft, amused, tender
+47 soft, admitting, smiling
+48 dignified clerk, discreet, tender

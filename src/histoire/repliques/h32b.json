@@ -1,0 +1,23 @@
+[
+{"cle":"h32b_01_mado","qui":"mado","texte":"Les rouges, c’est pour tourner. Les blanches, c’est tout droit.","jeu":"","contexte":"Rue René-Leynaud. La nuit tombe. Mado tire un chariot à commissions plein de petits verres.","bloc":"chariot"},
+{"cle":"h32b_02_zef","qui":"zef","texte":"Et si on se trompe ?","jeu":"","contexte":"Rue René-Leynaud. La nuit tombe. Mado tire un chariot à commissions plein de petits verres.","bloc":"chariot"},
+{"cle":"h32b_03_mado","qui":"mado","texte":"On a l’air de tout le monde. C’est ça qu’est bien, le 8.","jeu":"","contexte":"Rue René-Leynaud. La nuit tombe. Mado tire un chariot à commissions plein de petits verres.","bloc":"chariot"},
+{"cle":"h32b_04_ferlay","qui":"ferlay","texte":"C’est vous, le petit ? Posez-la là. Il compte les marches, lui aussi. Le chat.","jeu":"","contexte":"Une fenêtre au premier. Le chat est dedans.","bloc":"ferlay"},
+{"cle":"h32b_05_passant","qui":"passant","texte":"On l’a pas pris, l’appartement. On est allés voir mon père.","jeu":"","contexte":"Un rez-de-chaussée, deux manteaux dans l’entrée.","bloc":"noe","nom":"Noé"},
+{"cle":"h32b_06_passante","qui":"passante","texte":"Son père l’a pris.","jeu":"","contexte":"Un rez-de-chaussée, deux manteaux dans l’entrée.","bloc":"noe","nom":"Aline"},
+{"cle":"h32b_07_paulo","qui":"paulo","texte":"Moi, j’ai pas de… Mais j’ai une… Tiens, mets-la sur le… Voilà.","jeu":"","contexte":"Une porte de garage, un verre posé sur un pneu.","bloc":"paulo"},
+{"cle":"h32b_08_basile","qui":"basile","texte":"C’est… pour la… visibilité.","jeu":"il a monté cinq étages","contexte":"Un cinquième étage. Une main, une bougie, une respiration.","bloc":"basile"},
+{"cle":"h32b_09_ines","qui":"ines","texte":"Ne bougez pas. …Merci. Vous avez bougé, tous les deux. C’est mieux.","jeu":"","contexte":"Un trépied, sur un trottoir.","bloc":"ines"},
+{"cle":"h32b_10_zelie","qui":"zelie","texte":"LUCIEN EN METTAIT TROIS !","jeu":"elle crie","contexte":"Son fauteuil est tourné vers la fenêtre. Le métier est couvert d’un drap.","bloc":"zelie"},
+{"cle":"h32b_11_zef","qui":"zef","texte":"Trois quoi ?","jeu":"","contexte":"Son fauteuil est tourné vers la fenêtre. Le métier est couvert d’un drap.","bloc":"zelie"},
+{"cle":"h32b_12_zelie","qui":"zelie","texte":"TROIS !","jeu":"elle montre le rebord ; il y a déjà trois verres, un rouge, un gris, un jaune","contexte":"Son fauteuil est tourné vers la fenêtre. Le métier est couvert d’un drap.","bloc":"zelie"},
+{"cle":"h32b_13_mado","qui":"mado","texte":"Celle-là, c’est moi.","jeu":"","contexte":"Une fenêtre éteinte. Il n’y a plus personne pour l’allumer.","bloc":"leon"},
+{"cle":"h32b_14_zef","qui":"zef","texte":"…","jeu":"il tient l’échelle, il ne dit rien","contexte":"Une fenêtre éteinte. Il n’y a plus personne pour l’allumer.","bloc":"leon"},
+{"cle":"h32b_15_mado","qui":"mado","texte":"Il disait que c’était la seule nuit où on voyait par où y passait.","jeu":"","contexte":"En haut des pentes. En bas, toutes les fenêtres, l’une après l’autre.","bloc":"haut"},
+{"cle":"h32b_16_zef","qui":"zef","texte":"Maman. Si ça tourne mal…","jeu":"","contexte":"En haut des pentes. En bas, toutes les fenêtres, l’une après l’autre.","bloc":"haut"},
+{"cle":"h32b_17_mado","qui":"mado","texte":"J’ai mis un gratin. Il est pour demain. Alors demain, vous êtes là.","jeu":"","contexte":"En haut des pentes. En bas, toutes les fenêtres, l’une après l’autre.","bloc":"haut"},
+{"cle":"h32b_18_zef","qui":"zef","texte":"Demain soir ?","jeu":"","contexte":"En haut des pentes. En bas, toutes les fenêtres, l’une après l’autre.","bloc":"haut"},
+{"cle":"h32b_19_mado","qui":"mado","texte":"Demain soir.","jeu":"","contexte":"En haut des pentes. En bas, toutes les fenêtres, l’une après l’autre.","bloc":"haut"},
+{"cle":"h32b_20_zef","qui":"zef","texte":"Je rentre.","jeu":"il s’éloigne ; il se retourne","contexte":"En haut des pentes. En bas, toutes les fenêtres, l’une après l’autre.","bloc":"haut"},
+{"cle":"h32b_21_basile","qui":"basile","texte":"Huit cents bougies. Le secrétaire en a allumé une. Il a fallu trois allumettes et un inhalateur.","jeu":"","contexte":"Procès-verbal, B. Mermet.","bloc":"bilan"}
+]

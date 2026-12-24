@@ -1,0 +1,113 @@
+01 whispering in an earpiece, stage manager, tense precision
+02 whispering in an earpiece, stern
+03 whispering in an earpiece, slow countdown
+04 muffled behind a wooden mask, complaining, low
+05 low, dry
+06 loud theatrical puppet voice, cheerful, addressing a crowd
+07 absent-minded old lady, polite
+08 gentle, explaining patiently
+09 old lady, brisk, unimpressed
+10 whispering in an earpiece, delighted
+11 low, quick, leaving
+12 panicked, low
+13 dry, already gone
+14 friendly host, chatting to a crowd
+15 kind, considerate, loud enough for all
+16 reassuring, honest, to a crowd
+17 friendly question to a crowd
+18 loud threat, clumsy
+19 loud, warning, trying to be tough
+20 loud, falsely angry, then losing confidence
+21 hushed, sitting on the floor, curious old bourgeois
+22 hushed, obvious
+23 hushed, delighted
+24 hushed, insisting old lady
+25 hushed, very old man, nostalgic, connoisseur
+26 hushed, admiring
+27 hushed, tired guard
+28 whispering in an earpiece, urgent
+29 calling out, forced friendliness, tense
+30 whispering tenderly to a steel door
+31 whispering, concentrated, then moved
+32 whispering in an earpiece, urgent, elegant
+33 radio dispatcher, velvet, warning calmly
+34 coughing between words, suffocating, panicked, heroic
+35 loud, showman, radiant
+36 old lady, stubborn, indignant
+37 kind, quick, gallant
+38 low, concentrated, hand on stone
+39 whispering in an earpiece, precise
+40 stiff bank director, closed
+41 undertaker, solemn, slow
+42 stiff, shaken, yielding
+43 undertaker salesman, solemn, smooth
+44 nervous bank director
+45 undertaker salesman, soft, persuasive
+46 intrigued despite himself
+47 soft triumph, encouraging
+48 cautious, interested
+49 deadpan, solemn
+50 alarmed, stiff
+51 falsely innocent, improvising
+52 smooth, quick excuse
+53 suspicious, listening
+54 solemn, poetic excuse
+55 whispering, sharp
+56 whispering, counting the rhythm
+57 whispering, precise, disappointed
+58 calm, out of breath, dusty
+59 solemn, putting his hat back on, smooth
+60 yelling, unfinished sentences, exhilarated driver
+61 yelling, confused directions, exhilarated
+62 yelling to his camera, overexcited, in a car chase
+63 yelling, thrilled then terrified
+64 raising her voice, dry, in a car chase
+65 yelling, driving fast
+66 dry, precise, raising her voice
+67 yelling, worried
+68 dry, raising her voice
+69 yelling, laughing
+70 barely moving her lips, tense, low
+71 holding back laughter, strangled voice
+72 low, tense, helpful
+73 strangled, low
+74 low, simple, sad
+75 low, sobered, no longer laughing
+76 low, observing
+77 low, worried
+78 low, amazed
+79 low, moved
+80 low, soft
+81 solemn, respectful police officer
+82 formal mourning, dignified, dry
+83 low, warning, dry
+84 low, urgent, dry
+85 low, impatient, dry
+86 hushed, solemn director
+87 tired, puzzled
+88 hushed, sincere, moved
+89 hushed, dry accounts
+90 low, revealing, serious
+91 curious, tired
+92 low, exact
+93 lost
+94 low, one word, weight
+95 reading his father's note, slowly, moved
+96 frustrated, low
+97 low, bitter tenderness
+98 reading an invoice, precise
+99 confused
+100 low, thoughtful, discovering
+101 hushed, grave, cold
+102 very low, holding back anger and grief
+103 hushed, grim
+104 hushed, proud, moved
+105 casual, tired
+106 hushed, horrified, frozen
+107 hushed, bitter critic
+108 shouting, desperate showman
+109 hushed, professional disappointment
+110 icy, shaken bank director
+111 loud, suspicious police officer
+112 reading minutes, breathless, satisfied
+113 reading minutes, breathless, moved
