@@ -1,0 +1,19 @@
+01 tired, moved, low
+02 worried
+03 deadpan, soft
+04 relieved, exhausted, very soft
+05 low, serious
+06 flat, disappointed
+07 low, puzzled, worried
+08 impatient, low
+09 reading, slow, grave
+10 slow, shaken, low
+11 low, chilled
+12 low, icy anger, shocked
+13 flat, incredulous
+14 flat
+15 deadpan
+16 absent-minded, puzzled
+17 soft, polite
+18 soft, strange sadness
+19 dignified clerk, mysterious

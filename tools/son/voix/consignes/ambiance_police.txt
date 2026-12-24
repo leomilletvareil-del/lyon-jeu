@@ -1,0 +1,20 @@
+[vu] shouting police orders, tense
+[recharge] shouting, tense
+[flanc] shouting, breathless
+[mort] shouting, shocked, angry
+[perdu] breathless, frustrated, puzzled
+[repli] shouting, panicked
+[grenade] shouting a warning
+[esquive] shouting in panic
+[rend] frightened, giving up
+[sommation] firm, polite, suspicious
+[arrete] firm, breathless, satisfied
+[poursuite] shouting into a police radio, breathless
+[radio] monotone police dispatcher on the radio, weary, deadpan
+[planton] bored, chatting, low voice
+[passant] tired, polite, bureaucratic
+[scene] tired, factual, disillusioned
+[jo] low voice, gossiping, impressed
+[verbalise] bored, disapproving, writing
+[foule] loud, firm, weary
+[ronde_nuit] tired, low voice, chatting at night

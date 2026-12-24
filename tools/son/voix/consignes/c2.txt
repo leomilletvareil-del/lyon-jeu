@@ -1,0 +1,21 @@
+[commande_civelles] whispering, secretive, serious
+[commande_vin] whispering, secretive, tender
+[commande_fromage] whispering, holding his breath, disgusted
+[commande_truffes] whispering, hurried, secretive
+[monte] whispering, conspiratorial
+[civelles_mal] startled, apologetic
+13 dry, attentive
+[vin_mal] worried, wincing
+15 dry, precise
+16 dry, precise, sorry
+[fromage_mal] disgusted, holding their nose, loud
+20 shouting, embarrassed
+[truffes_mal] anxious, funny
+22 dry, precise
+[attaque] whispering in a car radio, alarmed
+[semes] relieved, proud
+26 dry, satisfied
+[livre_bien] suspicious, then pleased, low
+[livre_mal] disappointed, pained
+[echec] whispering in a car radio, resigned
+33 dignified clerk, discreet

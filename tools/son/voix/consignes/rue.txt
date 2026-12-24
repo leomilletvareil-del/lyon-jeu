@@ -1,0 +1,88 @@
+01 calling out, friendly
+02 startled, amazed
+03 amused
+04 grateful, embarrassed
+05 calling, polite
+06 startled, worried
+07 dry, amused
+08 stunned, grateful
+09 suspicious, disappointed
+10 meticulous, annoyed
+11 dry, reproachful
+12 reading a note, gentle, sad
+[bugne] angry driver, arguing in the street, exasperated
+[bugne_stylo] calming down, slightly charmed
+24 shy, charmed
+25 shouting in panic, running
+26 shouting, breathless, desperate
+27 shouting, horrified
+28 out of breath, relieved
+29 friendly, amused
+30 out of breath, grateful
+31 dry, gentle
+32 worried, out of breath
+33 gentle, satisfied
+34 amazed, whispering
+35 heartbroken, deadpan
+[mime] arguing, puzzled, playful
+[mime_voleur] caught, panicked, bad faith
+[mime_merci] arguing tenderly, amused
+44 exasperated, affectionate
+45 fake authority, loud
+46 worried tourist
+47 fake authority, sly
+48 fake authority, sly, greedy
+49 calm, threatening
+50 nervous, sweating, faltering
+51 mocking, calm
+52 defeated, embarrassed
+53 dry, precise
+54 nervous, bad faith
+55 dry
+56 defeated, embarrassed
+57 surprised tourist
+58 naive, satisfied tourist
+59 falsely caring start-up employee, menacing
+60 frightened, protesting
+61 falsely cheerful start-up employee
+62 falsely caring start-up employee, menacing
+63 grateful, shy
+64 grateful, warm, moved
+65 rude, hurried
+66 indignant, loud
+67 mocking, loud
+68 indignant, loud, exaggerating
+69 calm, firm, amused
+70 arrogant
+71 dry, triumphant
+72 icy, calm
+73 deflated, ashamed
+74 amazed, admiring
+75 warm, grateful
+[vote] bureaucratic activist, loud, enthusiastic
+[vote_attendre] bureaucratic activist, solemn, proud
+[vote_urne] bureaucratic activist, cheerful
+82 indignant, shouting
+[vote_trottoir] bureaucratic activist, perplexed
+[course_defi] cocky young driver, provocative
+[course_gagne] out of breath, bad loser
+[course_perd] cocky young driver, mocking
+91 whispering, calling from above, embarrassed
+92 whispering, professional
+93 whispering, embarrassed
+94 whispering, curious
+95 whispering, ashamed, indignant
+96 whispering, precise, instructing
+97 breathless, admiring
+98 dry, modest
+99 calling up, puzzled
+100 whispering, pretending calm
+101 calling up, helpful
+102 frightened, protesting
+103 calling up, changing his mind
+104 breathless, relieved, embarrassed
+[velo] sad, resigned, philosophical
+[velo_zef] sad, resigned, soft
+107 kind, helpful
+109 dry, kind
+[blanc] cold, flat, unsettling
