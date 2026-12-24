@@ -106,6 +106,9 @@ const LIT = /* glsl */`
 }
 `;
 const SURFACE = /* glsl */`
+// ce que les autres équipes ont écrit avant nous : une normale, une rugosité ou une couleur folle deviendrait un blanc éclatant au soleil sous Safari
+if ( lyFou( normal.x + normal.y + normal.z ) || dot( normal, normal ) < .04 ) normal = nonPerturbedNormal; if ( lyFou( normal.x + normal.y + normal.z ) ) normal = vec3( 0., 0., 1. );
+if ( lyFou( roughnessFactor ) ) roughnessFactor = .85; roughnessFactor = clamp( roughnessFactor, .03, 1. ); if ( lyFou( metalnessFactor ) ) metalnessFactor = 0.; metalnessFactor = clamp( metalnessFactor, 0., 1. ); if ( lyFou( diffuseColor.r + diffuseColor.g + diffuseColor.b ) ) diffuseColor.rgb = vec3( .30, .28, .25 ); diffuseColor.rgb = clamp( diffuseColor.rgb, 0., 4. );
 vec3 lyNg = normalize( nonPerturbedNormal * mat3( viewMatrix ) ), lyRw = normalize( reflect( vLyM - cameraPosition, normalize( normal * mat3( viewMatrix ) ) ) );
 #ifdef LY_VOUTE
   vec3 lyV = lyVoute( vLyM, lyNg, lyRw, roughnessFactor );
@@ -121,10 +124,10 @@ vec3 lyNg = normalize( nonPerturbedNormal * mat3( viewMatrix ) ), lyRw = normali
 float lyFl = 0., lyDe = lyInt( vLyM ); lyV = mix( lyV, vec3( 0., 0., 1. ), lyDe );
 #if defined( LY_MOUILLE ) && ! defined( LY_SEC )
 if ( lyTemps.z > .004 ) {
-  float haut = smoothstep( .3, .9, lyNg.y ), w = lyTemps.z * mix( .30, 1., haut ) * mix( .12, 1., lyV.y ) * ( 1. - lyDe ), poreux = smoothstep( .3, .8, roughnessFactor ) * ( 1. - metalnessFactor );
+  float haut = smoothstep( .3, .9, lyNg.y ), ouv = max( lyV.y, .8 * lyArbre * haut ), w = lyTemps.z * mix( .30, 1., haut ) * mix( .12, 1., ouv ) * ( 1. - lyDe ), poreux = smoothstep( .3, .8, roughnessFactor ) * ( 1. - metalnessFactor );
   #ifdef LY_SOL
     float n = texture( lyBruit, vLyM.xz * .041 ).r * .5 + texture( lyBruit, vLyM.xz * .0117 + .2 ).g * .5 - ( lyHaut - .5 ) * .16; float s = mix( 1.15, .56, lyNeige.z );
-    lyFl = smoothstep( s, s + .075, n ) * smoothstep( .985, .998, lyNg.y ) * step( .1, lyV.y ) * lyV.y; w = max( w, lyFl );
+    lyFl = smoothstep( s, s + .075, n ) * smoothstep( .985, .998, lyNg.y ) * step( .1, ouv ) * ouv; w = max( w, lyFl );
   #endif
   vec3 c = diffuseColor.rgb; c = mix( c, c * c / max( max( c.r, max( c.g, c.b ) ), 1e-3 ), .30 * w * poreux ); diffuseColor.rgb = c * mix( 1., .52, w * poreux ) * mix( 1., .7, lyFl );
   roughnessFactor = mix( roughnessFactor, max( roughnessFactor * .34, .10 ), w * haut + w * ( 1. - haut ) * .5 ); roughnessFactor = mix( roughnessFactor, .035, lyFl );
@@ -241,6 +244,7 @@ reflectedLight.directDiffuse *= mix( 1., lyOcc, .22 );
 { float m = max( totalEmissiveRadiance.r, max( totalEmissiveRadiance.g, totalEmissiveRadiance.b ) ), s = smoothstep( .14, 1., lyJourC ), cap = .20 + 30. * s; if ( m > cap ) totalEmissiveRadiance *= ( cap + ( m - cap ) * mix( .09, 1., s ) ) / m; } // les lumières artificielles sont réglées pour la nuit ; au soleil, un feu arrière brille à peine plus que sa carrosserie
 `;
 const BRUME = /* glsl */`
+if ( lyFou( gl_FragColor.r + gl_FragColor.g + gl_FragColor.b ) ) gl_FragColor.rgb = vec3( .05 ); gl_FragColor.rgb = min( gl_FragColor.rgb, vec3( 400. ) ); // jamais une valeur folle dans l'image : le halo l'étalerait
 #ifndef LY_SANS_BRUME
   { vec3 lyA, lyT; lyBrumes( cameraPosition, vLyM, lyA, lyT );
     #ifdef LY_ECLAIRE
