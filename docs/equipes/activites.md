@@ -11,7 +11,7 @@ Tout ce qu'on fait entre deux missions. Code : `src/activites/`, un système de 
 | `metiers` | Zou (voiture avec chauffeur : douze clients qui parlent, humeur, avis, pourboire) ; Debout les colis (quatre livraisons, objets fragiles) | gare Saint-Paul, Bellecour, Croix-Rousse ; Terreaux, Saint-Georges |
 | `sport` | La Fonte : tapis, barre, sac ; une séance de chaque par jour ; endurance, force, coffre changent la course, les coups, la vie | 31 rue Ferrandière |
 | `style` | trois magasins, essayage en direct, garde-robe chez soi ; le barbier Coupe-Gorge change le signalement et lâche des rumeurs | Fripe Canut, BITUME, Maison Valcourt, rue Tupin |
-| `biens` | cinq commerces inventés dans de vrais locaux vides (caisse, stock à ravitailler, visiteurs à raccompagner, agrandissements) ; logements à acheter (lit, coffre, garde-robe) | Terreaux, République, Saint-Jean, Tramassac, Croix-Rousse ; quai Saint-Antoine |
+| `biens` | cinq commerces inventés dans de vrais locaux vides (caisse, stock à ravitailler, visiteurs à raccompagner, agrandissements) ; logements à acheter (lit, coffre, garde-robe) | Terreaux, rue Gentil, Saint-Jean, rue de l'Angile, Croix-Rousse ; quai Saint-Antoine |
 | `collections` | cinquante lumignons ; Carnet de Lyon : dix histoires vraies, vérifiées et sourcées (`donnees/histoires.js`) | partout, à pied |
 | `rue` | dix-neuf événements de rue, ajoutés à ceux de HISTOIRE | au hasard, devant le joueur |
 | `parachute` | « Le grand pas » : chute libre, voile que l'on dirige et que l'on freine, vent du midi, trois places où se poser, distance à la marque | du haut de la tour métallique ; parvis Saint-Jean, place Saint-Paul, jardin sous la basilique |
@@ -32,7 +32,7 @@ cadre(jeu, { angle, dist, vise, cote, fov })    // cadre.js : la caméra cherche
 Événement émis à chaque fin : `activite { genre, gagne, … }` (`petanque`, `course`, `photo`, `zou`, `colis`, `sport`, `tenue`, `coiffeur`, `achat`, `caisse`, `ravitaillement`, `defense`, `lumignon`, `histoire_vraie`, `parachute`, `caisse_perdue`). Sauvegarde : `save.activites` (records, faits, un objet par module).
 
 ## 3. Règles tenues
-- Un lieu inventé ne prend que des locaux relevés vides (`public/ville/devantures/vides.json`, date de relevé en commentaire) ou des lieux de BOUTIQUES. Les vrais commerces servent de repère ou d'arrêt, jamais de cible.
+- Un lieu inventé ne prend que des locaux relevés vides et **sans enseigne sur les photos récentes** (`public/ville/devantures/vides.json` : champ `enseigne` absent ; date de relevé en commentaire). À revérifier quand DEVANTURES met la liste à jour : `node tools/activites/joue.mjs biens` le contrôle ou des lieux de BOUTIQUES. Les vrais commerces servent de repère ou d'arrêt, jamais de cible.
 - Terrains de pétanque, points de vue et rues : OpenStreetMap et relief du jeu. Histoires vraies : page citée, phrase réécrite.
 - Aucun prix réel, aucun argent réel. Une chose à la fois : pas d'offre de mission pendant une activité.
 

@@ -1,0 +1,78 @@
+@ s17 « Ça retombe » — Fine, de jour, après h08. Quand le vent du midi souffle, Gontran Peyrache s'ouvre. Il a demandé quatre personnes en mariage en une heure. Le vent est tombé.
+
+== annonce [sms:gontran]
+1 gontran : Mademoiselle Passot, le vent est tombé. J'ai honte. Place Sathonay, si vous voulez bien.
+
+== rendezvous | Place Sathonay. Gontran Peyrache, un écrin vide dans chaque main. Pas un souffle.
+2 gontran : Le vent est tombé.
+3 fine : Je l'entends.
+4 gontran : Quand il souffle, je… je m'ouvre. J'ai demandé quatre personnes en mariage.
+5 fine : Dans la même journée ?
+6 gontran : Entre onze heures et midi. C'était une très belle heure.
+7 fine : Et qu'ont-elles répondu ?
+8 gontran : Oui. C'est bien le problème.
+9 gontran : Ce sont les bagues de ma mère. Elle en avait quatre. Elle avait quatre maris aussi. Pas le même vent.
+10 fine : Vous voulez que je les vole.
+11 gontran : Que vous les… déproposiez.
+
+== consigne [route] | Fine s'éloigne. Il la rappelle, sans oser lever la voix.
+12 gontran : Doucement, hein. Ce sont des gens bien. J'étais très convaincant.
+
+== josiane [fond] | Rue Terme. Une femme de cinquante ans, au téléphone, la main tendue devant elle.
+13 passante~Josiane : Comme ça, dans la rue ! Avec le vent ! Il avait les cheveux dans tous les sens !
+14 passante~Josiane : Non, je le connais pas. Mais il était sûr, tu comprends. Moi, on m'a jamais été sûr.
+15 passante~Josiane : Elle est un peu grande. Je vais mettre du coton.
+
+== josiane_fait | La bague a changé de main.
+16 passante~Josiane : Attends. …Attends, j'ai plus rien au doigt. Allô ?
+
+== bernard [fond] | Place Chardonnet. Un homme de soixante ans, assis très droit, qui parle à son sandwich.
+17 passant~Bernard : J'ai dit oui. J'ai pas réfléchi. J'étais dans un courant d'air.
+18 passant~Bernard : Faut que je prévienne le chat.
+19 passant~Bernard : Elle me va bien, en plus. Même à l'auriculaire.
+
+== bernard_fait | La bague a changé de main.
+20 passant~Bernard : Ah. …C'était donc ça, un mariage.
+
+== agente [fond] | Rue Burdeau. Une agente verbalise une camionnette, puis la suivante. Elle chantonne.
+21 passante~L'agente : Moi, on me demande jamais rien. À part pourquoi.
+22 passante~L'agente : « Voulez-vous. » Il a dit « voulez-vous ». J'ai failli lui enlever son amende.
+23 passante~L'agente : Allez, vingt minutes de tolérance pour tout le monde. C'est la journée.
+
+== agente_fait | La bague a changé de main.
+24 passante~L'agente : Où est… ? Bon. Fini, la tolérance.
+
+== vu [variantes] | On l'a vue faire.
+25 passante~Josiane : Pardon ? Vous vouliez quelque chose, madame ?
+26 fine : Je vérifiais l'heure. Sur vous.
+27 fine : Pardon. J'ai cru que vous étiez un piano.
+
+== simone | Place Colbert. Une dame de soixante et onze ans, sur un banc. Elle a vu Fine arriver de très loin.
+28 passante~Simone : Vous venez pour la bague.
+29 fine (un temps) : Oui.
+30 passante~Simone (elle l'enlève) : Prenez. C'est la quatrième fois qu'il me demande. Une fois par an, quand ça souffle.
+31 fine : Et vous dites oui à chaque fois ?
+32 passante~Simone : Il s'en souvient jamais. Ça fait quatre fiançailles. J'en ai pas eu tant que ça, avant.
+33 passante~Simone : Dites-lui rien. Dites-lui juste… qu'il ventera bien encore.
+
+== retour | Place Sathonay. Quatre bagues dans quatre écrins.
+34 gontran : Elles ont pleuré ?
+35 fine : Une a pris vingt minutes à toute la rue. Un autre prévient son chat.
+36 gontran : Et la dame du banc ?
+37 fine (un silence) : Elle vous fait dire qu'il ventera encore.
+38 gontran : …C'est une menace ?
+39 fine : Je ne crois pas, non.
+
+== retour_dit | Fine a choisi de lui dire.
+40 gontran (longtemps) : Quatre fois ?
+41 fine : La même. Chaque année.
+42 gontran : Alors ce n'est peut-être pas le vent.
+
+== apres [sms:gontran] | Quelques jours plus tard.
+43 gontran : Il ne vente pas. J'y suis allé quand même. Elle a fait semblant d'être surprise.
+
+== echec_vu [variantes] | Tout le monde s'est retourné.
+44 fine : Je n'ai jamais été aussi mauvaise. Je recommence.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+45 basile : Quatre fiançailles rompues sans un mot. Le secrétaire a gardé la météo.

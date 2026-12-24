@@ -211,7 +211,8 @@ def laser():
     Z, partis, N = {}, set(), []
     for f in glob.glob(RAW + 'laser/toits/*.json'): Z.update(json.load(open(f)))
     partis |= {i for i, v in Z.items() if v.get('demoli')}
-    for f in glob.glob(RAW + 'laser/neufs/*.json'): partis |= set(json.load(open(f)).get('demolis', []))
+    for f in glob.glob(RAW + 'laser/neufs/*.json'):
+        d = json.load(open(f)); partis |= set(d.get('demolis', [])) if isinstance(d, dict) else set()          # liste.json est une liste de noms, pas un secteur
     for f in glob.glob(RAW + 'laser/neufs/*.pkl'): N += [q for q in map(neuf, pickle.load(open(f, 'rb'))) if q]
     if N:
         H, S = cartes(); V = Toits([b['c'] for b in N], N)

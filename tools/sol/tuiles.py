@@ -2,7 +2,7 @@
 usage : tuiles.py I_J …   -> public/ville/sol/t_I_J.pk      (format : docs/equipes/rues.md)"""
 import relief1m as R1, ortho5, souterrains
 import sys, os, pickle, math, time, collections, json, zlib, functools
-import numpy as np, cv2, shapely, pythoncdt as cdt
+import numpy as np, cv2, shapely, shapely.ops, pythoncdt as cdt
 from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 from shapely.geometry import Polygon, MultiPolygon, LineString, Point, box
@@ -462,6 +462,21 @@ def marques(P, T):
     else: q = {'autos': []}
     # plaques, avaloirs, regards, bouches à clé : à leur vraie place, à leur vraie taille
     d = np.load(f'{SRC}pcrs_{I}_{J}.npz'); R = [str(r) for r in d['reseaux']]; pris = []
+    if 'rail_c' in d.files:                                                  # rails du tramway et du train, chacun levé au plan à 10 cm : un trait d'acier ; traverses là où le sol est du ballast
+        c, o = d['rail_c'], d['rail_o']; RL = [shapely.simplify(LineString(c[o[i]:o[i + 1], :2].astype(float)), .015) for i in range(len(o) - 1) if o[i + 1] - o[i] > 1]; RL = [g for g in RL if g.length > .3]
+        for g in RL:
+            lr = np.asarray(seg(g, 4.).coords)[:, :2]
+            for p0, p1 in zip(lr[:-1], lr[1:]):
+                l = float(np.hypot(*(p1 - p0)))
+                if l > .04: rect((p0 + p1) / 2, math.atan2(p1[1] - p0[1], p1[0] - p0[0]), l + .04, .075, c565(.27, .27, .28)); n['rail'] += 1
+        Ba = U([g for c_, m_, t_, g in P['classes'] if c_ == 'voie_ferree'])
+        if RL and not Ba.is_empty:
+            shapely.prepare(Ba); Tr_ = STRtree(RL); pas_ = .6 if sum(g.length for g in RL) < 6000 else 1.2
+            for k_, g in enumerate(RL):
+                if not g.intersects(Ba): continue
+                for s_ in np.arange(pas_ / 2, g.length, pas_):
+                    e_, f_ = g.interpolate(max(s_ - .3, 0)), g.interpolate(min(s_ + .3, g.length)); t_ = np.array([f_.x - e_.x, f_.y - e_.y]); t_ /= np.hypot(*t_) or 1; m_ = np.array([(e_.x + f_.x) / 2, (e_.y + f_.y) / 2]); n_ = np.array([-t_[1], t_[0]]); v_ = Point(m_ + n_ * 1.5)
+                    if len(Tr_.query(v_, 'dwithin', .16)) and shapely.contains_xy(Ba, *(m_ + n_ * .75)): rect(m_ + n_ * .75, math.atan2(n_[1], n_[0]), 2.5, .24, c565(.33, .31, .28)); n['traverse'] += 1
     if 'affe_c' in d.files:
         c, o, a = d['affe_c'], d['affe_o'], d['affe_a']
         for i in range(len(a)):
@@ -673,12 +688,24 @@ def perrons(P, T):
 def masque(g, T):
     """cases de 1 m du relief couvertes par une surface"""
     m = np.zeros(T.H1.shape, np.uint8); [cv2.fillPoly(m, [np.round((np.asarray(r.coords)[:, :2] - [T.x0, T.z0]) * 16).astype(np.int32) for r in (p.exterior, *p.interiors)], 1, cv2.LINE_8, 4) for p in polys(g)]; return m > 0
+def roule(v):
+    """demi-largeur que prennent les files d'une rue (la largeur mesurée englobe parfois tout un carrefour)"""
+    return max(1, int(v['n'] or 1)) * 1.6 + 1.
 def jonctions(P, T, creux=2.4, pente=.10):
     """bouts de ponts : le tablier va jusqu'à la terre ferme (le relief plonge vers le quai bas ou l'eau avant lui), puis la rue monte en pente douce jusqu'à son niveau. Sans cela une marche barre la chaussée"""
     if not P['ponts']: return 0, 0.
     D = U([g for *_, g in P['ponts']]); M = masque(D, T)
     if not M.any(): return 0, 0.
-    pub = [q for q in P['classes'] if q[0] in PUBLIC or q[0] == 'chaussee']; lar = lambda v: min(9., max([2.6] + [float(np.nanmedian(np.asarray(q, float))) for q in v['w'].values() if np.size(q) and np.isfinite(np.asarray(q, float)).any()])); Po = [(LineString(v['P']), lar(v)) for v in P['voies'] if v['pont'] and v['t'] <= 6 and len(v['P']) > 1]; Ec, Et = U([g.buffer(w + .4, cap_style='flat') for g, w in Po]), U([g.buffer(w + 3.2, cap_style='flat') for g, w in Po]); R_ = U([Et] + [shapely.clip_by_rect(q[3], *D.buffer(18.).bounds) for q in pub]); d = ndi.distance_transform_edt(~M); V_ = (T.H1 < T.pp - creux) & ~M & (d < 16) & masque(R_, T); lab, n = ndi.label(V_ | (M & (d < 1)), np.ones((3, 3))); touche = set(np.unique(lab[M])) - {0}; V_ &= np.isin(lab, list(touche)); aire = 0.
+    pub = [q for q in P['classes'] if q[0] in PUBLIC or q[0] == 'chaussee']; lar = lambda v: min(9., max([2.6] + [float(np.nanmedian(np.asarray(q, float))) for q in v['w'].values() if np.size(q) and np.isfinite(np.asarray(q, float)).any()])); Po = [(LineString(v['P']), lar(v)) for v in P['voies'] if v['pont'] and len(v['P']) > 1]
+    # couloirs : la rue du pont, et les premiers mètres des rues qui s'y accrochent ; jamais à côté, où passent la rue du dessous et le quai bas
+    BP = np.array([c for g, _ in Po for c in (g.coords[0], g.coords[-1])]).reshape(-1, 2); suite = []
+    for v in P['voies']:
+        if v['pont'] or len(v['P']) < 2 or not len(BP): continue
+        g = LineString(v['P']); w = min(lar(v), roule(v))
+        for sens in (0, 1):
+            if np.hypot(*(BP - v['P'][-sens]).T).min() < 1.6: suite.append((shapely.ops.substring(g, 0, 40.) if not sens else shapely.ops.substring(g, max(0, g.length - 40.), g.length), w))
+    Ec, Et = U([g.buffer(w + .4, cap_style='square') for g, w in Po]), U([g.buffer(w + 3.2, cap_style='square') for g, w in Po] + [g.buffer(w + 2.4, cap_style='flat') for g, w in suite if g.length > .5]); K_ = masque(Et, T)
+    d = ndi.distance_transform_edt(~M); V_ = ((T.H1 < T.pp - creux - .12 * d) & (d < 16) | (d < 1.1)) & ~M & K_; lab, n = ndi.label(V_ | (M & (d < 1)), np.ones((3, 3))); touche = set(np.unique(lab[M])) - {0}; V_ &= np.isin(lab, list(touche)); aire = 0.
     if V_.any():                                                             # le vide entre la rue et le tablier devient tablier, avec un mètre de recouvrement
         j, i = np.where(V_); G = shapely.union_all(shapely.box(T.x0 + i - .55, T.z0 + j - .55, T.x0 + i + .55, T.z0 + j + .55)).buffer(1., join_style=2).difference(D).buffer(-.05).buffer(.05)
         for c, m, t, g in pub:
@@ -689,7 +716,10 @@ def jonctions(P, T, creux=2.4, pente=.10):
             z = MultiPolygon([w for w in polys(z) if w.area > .4])
             if q_ is not None and not z.is_empty: P['ponts'].append((*q_[:3], z)); aire += z.area
         D = U([g for *_, g in P['ponts']]); M = masque(D, T); d = ndi.distance_transform_edt(~M)
-    haut = (T.H1 > T.pp - creux) & ~V_; vise = T.pp - .03 - pente * d; k = ndi.binary_dilation(haut & (d < 24), iterations=2) & (d < 24) & (vise > T.H1); H = T.H1.copy(); H[k] = vise[k]; e = H - T.H1; T.H1 = H; T.H2 = T.H2 + e[::2, ::2][:T.H2.shape[0], :T.H2.shape[1]]
+    haut = (T.H1 > T.pp - creux - .12 * d) & ~V_ & K_; vise = T.pp - .03 - pente * d; k = (haut | ndi.binary_dilation(haut & (d < 36), iterations=1) & V_) & (d < 36) & (vise > T.H1); e = np.where(k, vise - T.H1, 0.)
+    if k.any():                                                              # sur les côtés, la rampe s'éteint en talus doux : pas de marche entre deux files voisines
+        dl, ix = ndi.distance_transform_edt(~k, return_indices=True); lat = e[ix[0], ix[1]] - .20 * dl; e = np.where((T.H1 > T.pp - creux - .12 * d) & ~V_ & ~M & (dl > 0) & (dl < 14), np.maximum(lat, 0), e)
+    T.H1 = T.H1 + e; T.H2 = T.H2 + e[::2, ::2][:T.H2.shape[0], :T.H2.shape[1]]
     return int(k.sum()), aire
 def rubans(P, T, saut=.35, pente=.10, tetes=()):
     """dernier contrôle, rue par rue : le long de l'axe, le sol ou le tablier est continu. Là où il saute (bout de pont, mur qui traverse, relief qui plonge), la chaussée est reposée en pente douce entre les deux bords sains : terre remuée si c'est moins d'un mètre, dalle au-dessus du vide sinon"""
@@ -714,13 +744,20 @@ def rubans(P, T, saut=.35, pente=.10, tetes=()):
         elif dans.any():                                                     # les autres : dessus si elles y arrivent à son niveau (ou s'accrochent au bout d'un pont), dessous sinon
             lab, m_ = ndi.label(dans)
             for r_ in range(1, m_ + 1):
-                w_ = np.where(lab == r_)[0]; r0, r1 = w_[0], w_[-1]; bo_ = [abs(hs[e_] - hp[i_]) < 1.3 for e_, i_ in ((r0 - 1, r0), (r1 + 1, r1)) if 0 <= e_ < n]; colle_ = len(BP) and any(np.hypot(*(BP - q[i_]).T).min() < 1.6 for i_ in ([0] if r0 == 0 else []) + ([n - 1] if r1 == n - 1 else [])); sur[w_] = colle_ or bool(bo_) and all(bo_)
+                w_ = np.where(lab == r_)[0]; r0, r1 = w_[0], w_[-1]; bo_ = ([np.abs(hs[max(0, r0 - 10):r0] - hp[r0]).min() < 1.3] if r0 else []) + ([np.abs(hs[r1 + 1:r1 + 11] - hp[r1]).min() < 1.3] if r1 < n - 1 else []); colle_ = len(BP) and any(np.hypot(*(BP - q[i_]).T).min() < 1.6 for i_ in ([0] if r0 == 0 else []) + ([n - 1] if r1 == n - 1 else [])); sur[w_] = colle_ or bool(bo_) and all(bo_)
         h = np.where(sur, hp, hs)
+        w = min(9., max([2.6] + [float(np.nanmedian(np.asarray(c, float))) for c in v['w'].values() if np.size(c) and np.isfinite(np.asarray(c, float)).any()])) + .4; w = min(w, roule(v) + .6)
+        lab, m_ = ndi.label(sur)
+        for r_ in range(1, m_ + 1):                                          # viaduc plus étroit que la chaussée : le tablier est élargi à la largeur roulée
+            w_ = np.where(lab == r_)[0]
+            if len(w_) < 4: continue
+            G = MultiPolygon([c for c in polys(LineString(q[w_]).buffer(w, cap_style='flat').difference(D)) if c.area > .8 and c.buffer(-.12).area > .1])
+            if not G.is_empty and G.area < 1.5 * len(w_) * w:
+                P['ponts'].append((*tc[:3], G)); aire += G.area; D = U([D, G])
         for bout, (na, y_) in fixe.items():
             w_ = slice(n - na, n) if bout else slice(0, na); h[w_] = y_; sur[w_] = False
         J_ = np.where(np.abs(np.diff(h)) > saut)[0]
         if not len(J_): continue
-        w = min(9., max([2.6] + [float(np.nanmedian(np.asarray(c, float))) for c in v['w'].values() if np.size(c) and np.isfinite(np.asarray(c, float)).any()])) + .4
         for gr in np.split(J_, np.where(np.diff(J_) > 7)[0] + 1):
             a, b = int(gr[0]), int(gr[-1]) + 1
             for _ in range(28):                                              # on recule du côté de la terre ferme, jamais loin sur le tablier

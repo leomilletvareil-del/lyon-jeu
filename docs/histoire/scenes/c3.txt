@@ -1,0 +1,97 @@
+@ c3 « Affaire Pinchard » — Contrat à répétition. Les clients de Maître Pinchard oublient de se présenter au tribunal. On les retrouve avec une phrase, on les ramène entiers.
+
+== commande [variantes] | Au téléphone. Maître Pinchard, dans un couloir du palais, plaide en marchant.
+1 pinchard : Bonjour. Voilà, ça a commencé. J'ai un client qui a oublié son procès.
+2 pinchard : Audience à seize heures, mon client est introuvable. Moi je suis trouvable, et c'est facturé.
+3 pinchard : J'ai plaidé quarante minutes devant une chaise vide. La chaise a pris du sursis.
+4 pinchard : Un innocent, ça se voit. Le mien court. Ramenez-le avant qu'il ait l'air coupable.
+5 pinchard : Entier, s'il vous plaît. Abîmé, le juge s'attendrit, et je perds mon effet.
+
+== compost | Dossier Chapuy : quarante tonnes de compost, vendues avant d'exister.
+6 pinchard : Monsieur Chapuy a vendu quarante tonnes de compost. Il attend qu'elles se fassent. Il déjeune tous les jours sous la queue du cheval.
+7 pinchard : La queue du cheval ! Bellecour, le roi, la statue ! Vous êtes lyonnais ou vous êtes en stage ?
+8 passant~Monsieur Chapuy : C'est pas moi. Bon, c'est moi. Mais c'est pas ce que vous croyez.
+9 passant~Monsieur Chapuy : Y voulaient du naturel. Le naturel, c'est LONG !
+10 passant~Monsieur Chapuy : Dites au juge que ça chauffe au milieu. C'est très bon signe.
+
+== voyante | Dossier Odin : madame Odin, voyante, avait prédit un non-lieu.
+11 pinchard : Madame Odin, voyante. Elle avait prédit un non-lieu. Elle consulte dehors, devant un immeuble où les gens sont peints aux fenêtres.
+12 pinchard : La fresque, au bout de la Martinière. Trente Lyonnais sur un mur, et pas un qui bouge. Mon jury idéal.
+13 passante~Madame Odin : Je vous attendais. Vous avez quatre minutes de retard.
+14 passante~Madame Odin : Je vois un homme en robe. Il est fatigué. Il a mal au dos.
+15 passante~Madame Odin : Je vois six mois. Avec sursis. Non, ferme. Non. C'est flou, c'est vos vitres.
+
+== etang | Dossier Bressand : le même étang, trois fois.
+16 pinchard : Monsieur Bressand a vendu trois fois le même étang. Au même pêcheur. Il achète une truite au marché du quai, et il la relâche.
+17 pinchard : Le marché Saint-Antoine, au bord de la Saône. Suivez la truite.
+18 passant~Monsieur Bressand : Doucement ! Vous faites peur à l'eau.
+19 passant~Monsieur Bressand : Trois ventes, trois clients contents. Enfin, un. Trois fois.
+20 passant~Monsieur Bressand : Il est magnifique, cet étang. Si ça vous dit, je vous fais un prix.
+
+== tampons | Dossier Vernay : faux tampons, vrais formulaires.
+21 pinchard : Mademoiselle Vernay fait des tampons. Officiels. Elle a validé elle-même sa remise en liberté. Elle attend devant des chevaux de plomb qui fument du nez.
+22 pinchard : La fontaine des Terreaux ! Quatre chevaux, une dame, de la vapeur ! On passe devant pour aller payer ses amendes !
+23 passante~Mademoiselle Vernay : J'ai un papier qui dit que je suis pas là.
+24 passante~Mademoiselle Vernay : « Vu et approuvé. » C'est moi qui ai vu. C'est moi qui ai approuvé.
+25 passante~Mademoiselle Vernay : Le tampon du juge, c'est un des miens. Ça va être délicat.
+
+== assos | Dossier Pupier : onze associations, un membre.
+26 pinchard : Monsieur Pupier a fondé onze associations. Un seul membre : sa belle-mère. Il lit le journal devant un théâtre, sur une place qui porte un nom de moines.
+27 pinchard : Les Célestins. Des moines. Avant le théâtre. Je vous facture l'histoire de la ville.
+28 passant~Monsieur Pupier : L'assemblée générale est REPORTÉE !
+29 passant~Monsieur Pupier : J'ai l'Amicale, le Collectif, la Fédération et le Cercle. Le Cercle, c'est moi sur une chaise.
+30 passant~Monsieur Pupier : On était tous d'accord. J'ai voté à l'unanimité.
+
+== cartes | Dossier Meunier : trafic de cartes de fidélité.
+31 pinchard : Le petit Meunier, trente et un ans. Trafic de cartes de fidélité. Onze mille cafés gratuits. Il dort chez une tante, dans une cour qui porte un nom d'affamés.
+32 pinchard : Les Voraces ! La cour des Voraces ! Le grand escalier ! J'y ai perdu une chaussure, à la fac.
+33 passant~Meunier : Attendez, attendez ! Y m'en manque un, et le dixième est offert !
+34 passant~Meunier : J'ai volé personne. C'est des POINTS !
+35 passant~Meunier : Vous avez une carte, vous ? Je vous en fais une. Vous êtes déjà à six.
+
+== trouve [variantes] | On l'a repéré.
+36 zef : Maître Pinchard vous embrasse. Enfin, il vous facture.
+37 zef : Bougez pas. …Il bouge.
+38 fine : Vous êtes attendu. Depuis le douze octobre.
+39 fine : Ne courez pas. J'ai de bonnes chaussures.
+
+== court [variantes] | Il détale.
+40 zef : Oh non. Pourquoi y courent TOUS ?
+41 zef : On pourrait en parler assis !
+42 fine : Monsieur ! On vous reconnaît aussi de dos !
+
+== prend [variantes] | On l'a rattrapé. Il est plié en deux.
+43 zef : Voilà. On respire. On y va à votre rythme.
+44 fine : Vous courez mieux que vous ne mentez.
+
+== offre [variantes] | Il a sorti une liasse d'une chaussette.
+45 passant~Le client : Écoutez. Je vous donne le double, et vous m'avez pas vu.
+46 passant~Le client : J'ai du liquide, une montre, et une barquette de fraises. On s'arrange ?
+
+== lache [variantes] | Il est reparti en marchant très vite.
+47 pinchard : Introuvable ? C'est curieux. Il vient de m'envoyer une carte postale. De Lyon.
+48 pinchard : Pas trouvé ? Très bien. Je plaiderai l'absence. C'est mon meilleur témoin.
+
+== livre_entier [variantes] | Sur les marches du palais, sous les colonnes.
+49 pinchard : Pas une égratignure ? C'est ennuyeux, j'avais prévu d'émouvoir.
+50 pinchard : Parfait. On sourit, on se tait, et surtout pas la vérité. Elle n'est pas prête.
+51 pinchard : Seize heures moins deux. Vous êtes plus ponctuel que la justice. C'est pas dur.
+
+== livre_abime [variantes] | Sur les marches du palais. Le client boite.
+52 pinchard : Il boite ? Très bien, ça. Moins pour vous : je retiens la moitié.
+53 pinchard : Je vois. On dira qu'il est tombé amoureux d'un escalier.
+
+== serie | Six clients rendus à la justice.
+54 pinchard : Six sur six. Le bâtonnier me demande mon secret. Je lui ai dit : la confiance. Il a ri. Je lui ai facturé le rire.
+
+== echec_perdu [variantes] | Il a disparu.
+55 pinchard : Il court toujours ? Alors il est en forme. Je plaiderai la santé.
+
+== echec_mort [variantes] | Il ne se présentera plus nulle part.
+56 pinchard : Un client décédé ne paie pas. J'ai vérifié plusieurs fois.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+57 basile : Un justiciable, rendu à la justice contre reçu. Le reçu est au dossier.
+
+== bilan_lache [variantes] | Procès-verbal, B. Mermet.
+58 basile : Un justiciable non trouvé. Très bien payé, pour quelqu'un qu'on n'a pas trouvé.

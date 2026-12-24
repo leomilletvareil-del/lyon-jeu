@@ -46,7 +46,7 @@ export async function creer(jeu) {
       if (estHelico(v.modele) && o) { o.rotor = V.rotor || 0; if (J.pied) { V.arret = true; V.rotor = Math.max(0, (V.rotor || 0) - dt / 7); if (V.rotor < .05) V.pret = false; } else V.arret = false; const E = jeu.ctx.R?.particules; if (E && V.rotor > .6 && (V.altitude ?? 9) < 7 && (S.ts = (S.ts || 0) - dt) <= 0) { S.ts = .06; const a = Math.random() * 6.283, r = 3.5 + Math.random() * 2; E.emet(W.surEau(V.x, V.z) ? 'ecume' : 'poussiere', { x: V.x + Math.cos(a) * r, y: (V.pl ?? V.y) + .15, z: V.z + Math.sin(a) * r, vx: Math.cos(a) * 6, vy: .6, vz: Math.sin(a) * 6, n: 1 }); } }
     },
     /** scènes préparées pour le tour de photos : essai: ['vehicules', 'quai' | 'rue' | 'moto' | 'helico' | 'zodiac' | 'casse'] ; rend { de, vers, fov, avant } */
-    async essai(nom, o = {}) { jeu.cameraPrise = null; const { essais } = await import('./essais.js'), r = await essais[nom]?.(jeu, S, o); if (r?.de) { const h = W.h(r.de[0], r.de[1]); jeu.cameraPrise = (c) => { c.position.set(r.de[0], h + r.de[2], r.de[1]); c.fov = r.fov || 58; c.lookAt(r.vers[0], h + r.vers[2], r.vers[1]); c.updateMatrixWorld(true); }; } return r; },
+    async essai(nom, o = {}) { if (!rails.dans && !rails.sousTerre?.bord) jeu.cameraPrise = null; const { essais } = await import('./essais.js'), r = await essais[nom]?.(jeu, S, o); if (r?.de) { const h = W.h(r.de[0], r.de[1]); jeu.cameraPrise = (c) => { c.position.set(r.de[0], h + r.de[2], r.de[1]); c.fov = r.fov || 58; c.lookAt(r.vers[0], h + r.vers[2], r.vers[1]); c.updateMatrixWorld(true); }; } return r; },
     sauve: () => null, dispose() { rails.dispose(); atelier.dispose(); sillage?.dispose(); },
   };
   return S;
