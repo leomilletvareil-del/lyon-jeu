@@ -1,0 +1,41 @@
+(-3, 0) 40 façades à commerces, 30 panoramas utiles, 30 à recaler
+30 / 30 30 s
+30 panoramas, 0 du relevé de la Métropole ; 21 recalés à moins de 11 cm ; 6 douteux ; {'pas assez de murs connus autour': 3} 30 s
+  poses 30 s
+  liaisons : 26 paires, 517 points ; 0 panoramas repris d’après leurs voisins 3 s
+  liaisons : 44 paires, 829 points ; 23 panoramas repris d’après leurs voisins 5 s
+  glissement le long de la rue, séquence 0 : [0.25, 0.25, 1.75, 2.25, 2.0, -0.5, 0.0, -0.25, -0.25, 0.0, 0.0, -0.5, -0.75, -1.0] gain 0.117 ; 0 votes du relevé, écart 0.0 m
+   7 s
+  liaisons : 51 paires, 1158 points ; 23 panoramas repris d’après leurs voisins 9 s
+  accord entre prises 0.057 m ; vraies fenêtres 0.046 m, tenues à part 0.056 m ( 84 ) ; relevé de la Métropole déplacé de [0.0, 0.0] m 12 s
+  hauteurs d’appareil {1663: 2.23}
+  accord 42 s
+[0;93m2026-12-24 00:02:49.567320720 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 00:02:49.567320698 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 00:02:49.567514939 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 00:02:49.570564205 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+40 / 40 façades, 17 photographiées 43 s
+  enseignes :  0 façades décalées de 0 m, refaites
+[0;93m2026-12-24 00:03:33.209407160 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 00:03:33.239406242 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 00:03:33.277113317 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-24 00:03:33.277113269 [W:onnxruntime:Default, device_discovery.cc:146 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  photos (-3, 0) {'échecs': 0, 'intrus effacés': 21, 'façades mal calées': 5, 'façades recalées': 6, 'mesurées': 20, 'boutiques': 20, 'refusées : autre enseigne': 3, 'refusées : photo ancienne sans enseigne lue': 7, 'façades': 17, 'noms lus': 9, 'refusées : floue': 0, 'livrées': 5, 'refusées : la rue derrière': 1} 1 pages, 0.06 Mo 17 s
+(-3, 0) 17 façades photographiées, 0.8 Mo, 102 s ; photos gardées 28M
+(-3, 1) 11 façades à commerces, 0 panoramas utiles, 0 à recaler
+0 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 0 douteux ; {} 0 s
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/devantures/ferme_lot.py", line 15, in lot
+    poses(I, J, duree=duree - (t - t0)); D = pickle.load(open(f'{EQ}poses/s_{I}_{J}.pkl', 'rb')); print('  poses', round(time.time() - t), 's', flush=True); Q = accorde(I, J, D); pickle.dump(Q, open(f'{EQ}poses/a_{I}_{J}.pkl', 'wb')); print('  accord', round(time.time() - t), 's', flush=True); r = robes(I, J, hd='LYON_SD' not in os.environ)
+                                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raw/eq_devantures/poses/s_-3_1.pkl'
+ÉCHEC -3,1
+(-2, 2) 15 façades à commerces, 3 panoramas utiles, 3 à recaler
+3 / 3 5 s
+3 panoramas, 0 du relevé de la Métropole ; 0 recalés à moins de 11 cm ; 3 douteux ; {} 5 s
+  poses 5 s
+  liaisons : 0 paires, 0 points ; 0 panoramas repris d’après leurs voisins 0 s
+  accord 5 s
+15 / 15 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-2, 2) 0 façades photographiées, 0.0 Mo, 5 s ; photos gardées 29M
