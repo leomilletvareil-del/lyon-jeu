@@ -78,7 +78,12 @@ export class Flotte {
       if (!mort && (D[4] > 1.5 && nuit > .2 || D[5])) this.eclaire(v, d, nuit, m.lampes);
     }
     for (const j of joueurs || []) if (j.D?.[7] > 1.5 && j.groupe?.visible && !j.casse?.mort) { const g = j.groupe; this.urg.push([0, j, g.position.x, g.position.y, g.position.z, g.rotation.y]); } this.gyros(nuit, cx, cz);
-    for (const x of this.debris) x.dessine(this, cx, cy, cz, dt); for (const p of P) p.fin(); this.V.fin(); this.O?.fin(); this.stats = { proches: n0, moyens: n1, lointains: n2, caches, triangles: P[0].tri + P[1].tri + P[2].tri + this.V.tri };
+    for (const x of this.debris) x.dessine(this, cx, cy, cz, dt); if (this.chauffe > 0) this.rode(cx, cy, cz); for (const p of P) p.fin(); this.V.fin(); this.O?.fin(); this.stats = { proches: n0, moyens: n1, lointains: n2, caches, triangles: P[0].tri + P[1].tri + P[2].tri + this.V.tri };
+  }
+  /** pendant le chargement : chaque matière dessine un triangle minuscule, pour que la carte graphique prépare tout d'avance */
+  rode(cx, cy, cz) {
+    this.chauffe--; const g = this.charge.M.values().next().value, e = this.effets; if (!g?.pret) return; const un = { debut: g.L2.debut, nombre: 3 }, v = g.V0 && { debut: g.V0.debut, nombre: 3 }; for (const l of [...this.P, ...(this.O ? [this.O] : [])]) if (!l.n) l.met(un, 0); if (v && !this.V.n) this.V.met(v, 0);
+    for (const q of this.reserveJoueur || []) { if (!q.res.i) { q.res.v = q.res.i = 0; } q.lot.debut(); q.lot.met({ debut: 0, nombre: 3 }, 0); q.lot.fin(); q.lotV.debut(); q.lotV.met({ debut: 0, nombre: 3 }, 0); q.lotV.fin(); if (this.chauffe === 0) for (const l of [q.lot, q.lotV]) { l.debut(); l.fin(); } } e.poseHalo(cx, cy - 60, cz, .001, 0, 0, 0, 0, 1, 0); e.poseOmbre(cx, cy - 60, cz, 0, .001, .001, 0, 0); e.poseSol(cx, cy - 60, cz, 0, 0, 0, 0);
   }
   /** lumière bleue que les gyrophares jettent sur la rue, au rythme exact de leurs éclats : les trois véhicules d'urgence les plus proches */
   gyros(nuit, cx, cz) {

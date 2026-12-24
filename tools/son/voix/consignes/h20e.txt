@@ -1,0 +1,41 @@
+01 urgent, breathless
+02 flat refusal, frightened
+03 urgent, reasoning
+04 frightened, dry
+05 screaming with outrage
+06 shouting, urgent, effort
+07 terrified, teeth clenched
+08 teasing, breathless
+09 screaming with fear and anger
+10 satisfied, gentle teasing
+11 worried, searching
+12 eyes closed, concentrating, slowly calming down
+13 soft, amazed, gentle
+14 frightened, soft
+15 soft, wondering, poetic
+16 soft, curious
+17 soft, tender, smiling
+18 soft, moved, discovering
+19 breath taken away, soft
+20 soft, happy
+21 soft, precise, moved
+22 soft, surprised
+23 soft, wistful, sad
+24 very soft, thoughtful, moved
+25 soft, matter of fact
+26 soft, surprised
+27 soft, tender, fragile
+[bas] alarmed, funny
+[haut] cold, frightened, shivering
+32 worried, shouting
+33 resigned, frightened, dry
+34 relieved, breathless
+35 weak, dignified
+36 amused, breathless
+37 dry, recovering
+38 teasing, tender
+39 dignified, embarrassed
+40 shouting in panic, then puzzled
+41 lost, faint
+42 embarrassed
+43 dignified clerk, tender, precise

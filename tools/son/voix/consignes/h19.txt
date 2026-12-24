@@ -1,0 +1,34 @@
+02 flat, tired
+03 precise
+04 deadpan
+05 estate agent, overexcited, cheerful
+06 dry, puzzled
+07 estate agent, enthusiastic, very fast
+08 flat, deadpan
+09 estate agent, serious, professional
+10 low, focused, listing
+11 soft, surprised
+12 soft, a hint of tenderness, tired
+[vies] low, observing, quietly
+[volet] low, dry, ironic
+25 on the phone, impatient
+26 on the phone, dry
+27 on the phone, perplexed
+28 on the phone, amused, disappointed
+29 on the phone, ashamed, breathless
+30 on the phone, exasperated, amazed
+31 low, precise, discovering
+32 low, self mocking, bitter
+33 low, precise
+34 low, factual
+35 slow, deciphering, puzzled
+36 deadpan
+37 reading, dry
+38 low, recognizing, tense
+39 low, attentive
+40 low, troubled
+41 low, noticing
+42 very low, shocked
+43 low, surprised
+44 cold, wounded
+45 dignified clerk, wary, wise

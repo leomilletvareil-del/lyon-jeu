@@ -1,0 +1,16 @@
+[vu] butler, icy and polite, projecting
+[recharge] butler, polite, slightly embarrassed, projecting
+[flanc] butler, polite, projecting
+[mort] butler, dignified, shaken
+[perdu] butler, puzzled, dignified
+[repli] butler, hurried, dignified, projecting
+[grenade] butler, polite, ironic, projecting
+[esquive] butler, alarmed, shouting
+[rend] butler, frightened, polite
+[menace] butler, polite, menacing, low
+[garde] butler, murmuring, gossiping, deadpan
+[cris] butler, shouting, outraged and polite
+[foulques] butler, weary, polite
+[ami] butler, warm, respectful
+[froid] butler, icy, low
+[nuit] butler, murmuring, melancholic

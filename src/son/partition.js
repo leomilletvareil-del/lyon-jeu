@@ -1,0 +1,9 @@
+// Quelle musique, quand : un thème par mission (tools/son/musique/morceaux.py), et ce que veulent dire les noms donnés par l'histoire à m.musique('…').
+export const NOMS = { poursuite: 'poursuite', banc: 'theme_nuit', deux_notes: 'soeurs', trois_pateres: 'theme_nuit', combat: 'combat', infiltration: 'infiltration', tension: 'tension', deuil: 'deuil', final: 'final', theme: 'theme' };
+/** mission -> [thème des scènes à pied, thème de l'action] ; la radio de la voiture garde la main tant qu'on roule sans danger */
+export const MISSIONS = {
+  h00: ['prologue', 'tension'], h01: ['enterrement', null], h02: ['infiltration', 'poursuite_1'], h03: ['tension', 'poursuite_1'], h04: ['soyeux', 'infiltration'], h05: ['famille', null], h06: ['famille', 'poursuite_1'], h07: ['famille', 'combat'], h08: ['soeurs', null], h09: ['interrogatoire', 'casse_matinee'], h10: ['infiltration', 'tension'],
+  h11a: ['enquete', null], h11b: ['enterrement', 'casse_matinee'], h11c: ['casse_matinee', 'infiltration'], h11d: ['casse_artistes', 'poursuite_2'], h12: ['tension', 'combat'], h13: ['valfleury', 'poursuite_2'], h14: ['famille', null], h15a: ['enquete', null], h15b: ['casse_artistes', 'tension'], h15c: ['casse_matinee', 'infiltration'], h15d: ['casse_artistes', 'poursuite_2'],
+  h16: ['fleuve', 'combat'], h17: [null, 'toits'] /* l’orchestre de l’Opéra joue déjà (src/histoire/orchestre.js) */, h22: ['theme_nuit', null], h23: ['deuil', null], h24: ['enquete', 'poursuite_2'], h25: ['famille', 'infiltration'], h26: ['theme_nuit', null], h27: ['tension', 'combat'], h28: ['tension', 'combat'], h29: ['fleuve', 'combat'], h30: ['valfleury', 'toits'], h31: ['prologue', 'poursuite_3'], h32a: ['final', null], h32b: ['final', null], h32c: ['deuil', 'toits'], h33: ['theme_nuit', null], h34: ['final', null],
+  s13: ['casse_matinee', 'poursuite_1'], s22: ['interrogatoire', null], s24: ['soeurs', null], c1: ['enquete', 'poursuite_1'], c6: ['famille', null],
+};

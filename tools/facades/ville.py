@@ -51,7 +51,7 @@ def range_photos(E):
     for f in os.listdir(VILLE + 'src/bati'):
         if f.startswith('b_'): i, j, k = f[2:-4].split('_'); A.setdefault(int(k), []).append(E.get(f'{i}_{j}', {}).get('v') == VERSION)
     for k, v in sorted(A.items()):
-        if all(v) and os.path.isdir(dossier(k)): efface(k); print('arrondissement', k, 'fini : photos effacées', flush=True)
+        if all(v) and (n := efface(k)): print('arrondissement', k, 'fini :', n, 'photos effacées', flush=True)
 def un_secteur(I, J, mon, t0, dur):
     """-> 0 fait, 3 temps écoulé (la suite reprendra là)"""
     k = f'{I}_{J}'; dos = f'{F_}s_{I}_{J}/'; os.makedirs(dos, exist_ok=True); n = 0; t1 = time.time(); c1 = time.process_time(); E = etat(); prepare(I, J); B = [b for T in secteur(I, J).values() for b in T]

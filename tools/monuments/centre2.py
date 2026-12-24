@@ -8,7 +8,7 @@ def fourviere(m):
     s = m.s
     for t in ('16_BT_8.jpg', '16_BT_10.jpg'): m.retire(s.T == [i for i, p in enumerate(IMGS) if p.endswith(t)][0])      # statues photographiées sur panneaux
     f = m.facade(275, -789, -487, y=145); g = sorted([q for q in m.F if abs(q.az - 275) < 3 and abs(q.L - 18.1) < .6], key=lambda q: q.y1)[0]; S0 = m.facade(185, -759, -472, L=49.2); N0 = m.facade(6, -761, -495, L=47.8)
-    m.echantillon('pierre', S0, 1.2, 134, 4.2, 145); m.uni('granit', (150, 150, 152), 6); m.uni('cuivre', (96, 142, 122), 6); m.uni('or', (214, 160, 60), 4); m.uni('bronze', (104, 140, 122), 6)
+    m.echantillon('pierre', S0, 1.2, 134, 4.2, 145); m.uni('granit', (92, 96, 102), 6); m.uni('cuivre', (96, 142, 122), 6); m.uni('or', (214, 160, 60), 4); m.uni('bronze', (104, 140, 122), 6)
     vit = vitrail(m, 'vitrail', 1.6, 8.5, 1, 0); vit2 = vitrail(m, 'vitrail2', 2.1, 11, 5, 1); n = s.normales(); c = s.centres()
     m.escalier((n[:, 1] > .5) & (n[:, 1] < .82) & (c[:, 1] < 131.2) & (c[:, 0] < -788) & (s.ty != 'R'), tex='pierre')
     fait = [f, g, S0, N0]
@@ -223,7 +223,7 @@ def ainay(m):
 # ===================================================================== musée des Beaux-Arts (palais Saint-Pierre)
 def beaux_arts(m):
     m.taille = 4096; m.dens_mur = 24; m.cell = 1024; m.cible = 198; m.nuit = dict(bas=(1.0, .72, .42), haut=(1.0, .7, .42), force=1.05); m.cours = True
-    A = [q for q in m.F if abs(q.az - 350) < 3 and q.centre[2] < -1035 and finesse(m, q) > 20]; f = m.facade(350, L=4.8); m.echantillon('pierre', f, .3, 13.6, 1.2, 17); m.echantillon('mur', f, .3, 8.9, 1.3, 10.4); fait = list(A); fen = image_fenetre(m, 'fen_ba', (236, 232, 222), 2, 4); vit = image_fenetre(m, 'vit_ba', (62, 66, 60), 4, 3); por = image_porte(m, 'porte', (70, 52, 40), 2, 5, 1)
+    A = [q for q in m.F if abs(q.az - 350) < 3 and q.centre[2] < -1035 and finesse(m, q) > 20]; f = m.facade(350, L=4.8); m.echantillon('pierre', f, .3, 13.6, 1.2, 17); m.echantillon('mur', f, .3, 8.9, 1.3, 10.4); fait = list(A); fen = image_fenetre(m, 'fen_ba', (236, 232, 222), 2, 4); vit = image_fenetre(m, 'vit_ba', (62, 66, 60), 4, 3); por = image_porte(m, 'porte', (98, 62, 46), 2, 5, 1); m.uni('marbre', (98, 96, 98), 8); m.uni('perron', (168, 160, 146), 5)
     sol0 = f.y0
     def travee(q, u, porte=False, l=1.42):
         C = []
@@ -239,9 +239,12 @@ def beaux_arts(m):
         if q.y1 > 25 and q.L > 15 and q.y0 < 2: m.corniche(q, 0, q.L, 24.55, .7, .75); modillons(m, q, 0, q.L, 24.1, .45, .4, .2, .62)
         if q.y0 > 20 and q.y1 > 31 and q.L > 10: cs = (2.55, 7.05, 11.4); m.sculpte(q, [R(rect(u - .68, 27.55, u + .68, 30.2), -.28, img=fen, mat='verre') for u in cs]); [m.corniche(q, u - 1.05, u + 1.05, 30.35, .28, .32) for u in cs]; m.corniche(q, 0, q.L, 27.05, .35, .3); m.corniche(q, 0, q.L, 31.55, .6, .65); modillons(m, q, 0, q.L, 31.15, .4, .4, .2, .62)
     q = m.facade(350, L=21.6)     # grand portail
-    if q.y0 < 2: fronton(m, q, 6.75, 2.95, 10.1, 1.6, .9, .1)
+    if q.y0 < 2:
+        fronton(m, q, 6.75, 2.95, 10.1, 1.6, .9, .1); d = q.n[[0, 2]]                                    # colonnes de marbre gris et perron : photo de la maquette, vues de rue 2022, sol au laser (place 1,90 m, seuil 2,80 m)
+        for u in (4.46, 9.34): m.ajoute(m.mappe(m.en_place(boite(-.6, 1.2, -.3, .6, 2.45, .78), q, u, 0, 0), 'mur'), 'taille', L=2); m.ajoute(m.mappe(m.en_place(colonne(6.05, .40, 20, 'ionique'), q, u, 2.45, .28), 'marbre'), L=1); m.ajoute(m.mappe(m.en_place(boite(-.56, 8.5, -.3, .56, 10.1, .74), q, u, 0, 0), 'pierre'), 'taille', L=1)
+        m.ajoute(m.mappe(m.en_place(boite(3.7, 1.3, -.55, 10.1, 2.8, .8), q, 0, 0, 0), 'perron'), 'taille', L=2); m.ajoute(m.mappe(marches(q.p3([3.4, 0], .8)[[0, 2]], q.p3([10.4, 0], .8)[[0, 2]], d, 5, .18, .35, 1.9), 'perron'), 'taille', L=1)
     for g in m.F:
-        if abs(g.az - 350) < 4 and 3.2 < g.L < 4.8 and g.y0 < 2 and g.y1 < 11 and np.hypot(g.centre[0] - 88, g.centre[2] + 1042) < 9 and g not in fait: m.sculpte(g, [R(rect(g.L / 2 - 1.15, g.y0, g.L / 2 + 1.15, 6.6), -.5, img=por, mat='bois')]); fait.append(g)
+        if abs(g.az - 350) < 4 and 3.2 < g.L < 4.8 and g.y0 < 2 and g.y1 < 11 and np.hypot(g.centre[0] - 88, g.centre[2] + 1042) < 9 and g not in fait: m.sculpte(g, [R(rect(g.L / 2 - 1.42, 2.8, g.L / 2 + 1.42, 7.75), -.45, img=por, mat='bois')]); fait.append(g)
     # façades latérales : dessin du palais repris (les photos d'avion n'y valent rien)
     for q in m.F:
         if q in fait or q.L < 3 or q.y1 - q.y0 < 8: continue

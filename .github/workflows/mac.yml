@@ -1,0 +1,24 @@
+# Vitesse réelle du jeu sur un Mac (puce Apple) de GitHub. Lancé par tools/ferme/mac.sh, jamais à la main.
+name: mac
+on:
+  push:
+    branches: ['mac/**']
+permissions:
+  contents: write
+jobs:
+  photo:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund && npx playwright install chromium webkit
+      - run: sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; system_profiler SPDisplaysDataType | head -30
+      - run: node build.mjs && (python3 -m http.server 8000 -d public > /dev/null 2>&1 &) && sleep 2 && mkdir -p sortie && (node tools/rendu/mac_passes.mjs http://localhost:8000/ haute 1512x945 chromium > sortie/journal.txt 2>&1 || true); cat sortie/journal.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: lot-0, path: sortie, retention-days: 1 }
+      - run: git push -q origin --delete "$GITHUB_REF_NAME" || true
+

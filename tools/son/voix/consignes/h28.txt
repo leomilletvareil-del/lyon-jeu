@@ -1,0 +1,51 @@
+02 low, uneasy humour
+03 low, dry
+04 in an earpiece, calm, deadpan
+05 low, teasing
+06 in an earpiece, deadpan
+07 whispering, frightened
+08 whispering, eerie realization
+09 whispering, very uneasy
+10 muffled, cold, calm
+11 shouting over gunfire
+12 shouting, breathless
+13 shouting, ironic, breathless
+14 shouting, worried craftsman
+15 shouting, desperate craftsman
+16 shouting, outraged craftsman
+17 shouting, despairing craftsman
+18 shouting apologies, panicked, breathless
+19 breathless, amazed
+20 shouting in rising panic
+21 breathless, shouting, desperate humour
+22 whispering, solemn old stage manager
+23 soft, sad reproach
+24 whispering, proud and lost, elderly
+25 blunt, sad
+26 poetic, soft, elderly
+27 quiet, accusing, heavy
+28 broken, elderly, slow memory
+29 cold, sad
+30 lost, naive guilt, elderly
+31 cold, disappointed
+32 resigned, dignified, elderly
+33 soft, firm, kind
+34 broken, elderly, ashamed
+35 tender, dry humour
+36 cold, quiet, harsh
+38 calling from a height, calm, proud
+39 shouting up, mischievous
+40 calling, worried despite himself
+41 whispering, solemn warning
+42 shouting a warning, ironic
+43 coughing, breathless
+44 listening closely, low, breathless
+45 reading aloud, puzzled
+46 puzzled
+47 in an earpiece, urgent, understanding
+48 low, horrified
+49 disbelief, anger rising
+50 in an earpiece, grave, precise
+51 dignified clerk, deadpan
+52 worried, then calling
+53 dignified clerk, deadpan

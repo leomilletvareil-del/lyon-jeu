@@ -1,0 +1,32 @@
+01 gruff, soft
+02 puzzled
+03 soft, nostalgic
+04 protesting, shy
+05 firm, tender
+06 gruff, respectful
+07 brief, ready
+08 soft, precise, nostalgic
+09 warm, soft
+10 warm, observant, elderly
+11 warm, teasing
+12 polite, then embarrassed and moved
+13 warm, inviting
+14 gentle humour, moved
+15 suspicious, behind a door
+16 friendly, then embarrassed, behind a door
+17 amused, precise, behind a door
+18 calling, friendly, behind a door
+19 approving, soft, behind a door
+20 surprised, mocking
+21 suspicious
+22 disapproving
+23 casual, attentive
+24 proud
+25 soft, thoughtful
+26 tender, hiding her sadness
+27 gruff, kind
+28 quiet, puzzled
+29 tender, amused, sad
+30 soft, surprised, touched
+31 gruff, comforting
+32 dignified clerk, peaceful

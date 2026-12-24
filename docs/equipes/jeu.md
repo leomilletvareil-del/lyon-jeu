@@ -129,6 +129,9 @@ ui.bandes(oui)                               // bandes noires de cinéma
 ```
 Pendant `choix`, `roue`, `boutique`, `panneau`, le personnage ne bouge plus ; clavier, manette et doigt marchent partout.
 
+- **Carte** : `jeu.epingles.push(() => [{ x, z, ic, c?, r?, nom, sous?, colle?, min?, action?, bouton? }])` : sur la mini-carte hors mission (relu deux fois par seconde), sur la grande carte sous le filtre « Activités », avec un bouton dans la fiche si `action` existe. Une liste qui échoue est retirée.
+- **Téléphone** : `jeu.applis.push({ cle, nom, icone, neuf?, page() -> html ou [{ titre, sous, texte, image, bouton, action }], clic?(donnee, telephone) })`, placées après « Album ». Dans une page en HTML, `data-a="x:donnee"` appelle `clic('donnee')`. `jeu.tel` et `jeu.menu` sont le téléphone et le menu.
+
 ## 8. Missions
 Inscrire (HISTOIRE, ACTIVITÉS, VIE), depuis `systeme.js` :
 ```js

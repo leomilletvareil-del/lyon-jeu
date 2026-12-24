@@ -13,7 +13,7 @@ async function mouvements(ctx, anims) {
 }
 export async function creer(ctx) {
   const pq = await chargePaquet((ctx.base || '') + 'assets/gens/base.pk'); const info = await pq.json('info.json'); const anims = new Anims(info, await pq.bin('anims.bin'));
-  const figures = await Figures.charge(ctx, info, anims, pq); figures.mvt = await mouvements(ctx, anims); const foule = new Foule(ctx, figures), conducteurs = new Conducteurs(ctx, figures);
+  const figures = await Figures.charge(ctx, info, anims, pq); figures.precharge(); figures.mvt = await mouvements(ctx, anims); const foule = new Foule(ctx, figures), conducteurs = new Conducteurs(ctx, figures);
   const G = {
     figures, foule, conducteurs, info,
     /** Personnage du joueur : { collision(x,z,rayon) -> {x,z}, vueLibre?, avatar? } ; appeler marcheur.maj(dt, entrees, camera) avant G.maj. */

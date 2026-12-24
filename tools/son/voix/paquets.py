@@ -2,7 +2,7 @@
 #   Un paquet = « VXL1 », longueur (uint32), fiche JSON { r: { clé: [début, octets, durée en ms, lèvres, manière] } } (manière : t téléphone, d derrière une vitre ou une porte, f au fond, s on chuchote, c on crie), puis les MP3 mis bout à bout (24 kHz mono, chaque réplique se décode seule : rien d'autre en mémoire).
 #   Lèvres : une image tous les 40 ms, deux chiffres hexadécimaux : ouverture (0 à F), arrondi (0 étirée, 8 neutre, F ronde).
 #   Sur la ferme : lot { faire: 'voix.paquets:lot' }. Ici : python3 tools/son/recolte.py
-import json, os, glob, struct, subprocess, concurrent.futures as cf
+import json, os, glob, struct, subprocess, hashlib, concurrent.futures as cf
 import numpy as np, soundfile as sf
 
 def meilleures(etat):
@@ -12,9 +12,10 @@ def meilleures(etat):
         for r in json.load(open(p)): R.setdefault(r['cle'], []).append(r)
     return R
 def choisit(R, signature=None):
+    from voix.prod import bon
     S = {}
     for cle, L in R.items():
-        s = signature(cle) if signature else None; A = [r for r in L if r['sign'] == s] or L; S[cle] = max(A, key=lambda r: (bool(r['ok']), r['score']))
+        s = signature(cle) if signature else None; A = [r for r in L if r['sign'] == s] or L; S[cle] = max(A, key=lambda r: (bool(r['ok'] or bon(r, r['texte'], r['i'])), r['score']))
     return S
 def levres(x, sr=24000):
     n = int(sr * 0.04); m = max(1, len(x) // n); X = np.pad(x, (0, max(0, m * n + n - len(x))))[:m * n + n]; o = []; w = np.hanning(2 * n)
@@ -31,7 +32,7 @@ def maniere(f, x):
 def paquet(nom, cles, manieres, sortie, kb=48):
     """cles : { clé: chemin du flac } dans l'ordre ; manieres : { clé: lettres }"""
     def un(k): p = cles[k]; x, sr = sf.read(p, dtype='float32'); return k, mp3(p, kb), round(len(x) / sr * 1000), levres(x, sr)
-    with cf.ThreadPoolExecutor(4) as ex: L = list(ex.map(un, cles))
+    with cf.ThreadPoolExecutor(3) as ex: L = list(ex.map(un, cles))
     r = {}; o = 0; B = []
     for k, b, d, l in L:
         if len(b) < 200: continue
@@ -42,14 +43,19 @@ def paquet(nom, cles, manieres, sortie, kb=48):
 def tout(base, etat, sortie, prends, kb=48):
     """prends(liste de lots) -> dossier où chaque lot est rangé (<lot>/v/<clé>.flac)"""
     from voix.texte import fichiers, ORDRE
-    F = fichiers(); S = choisit(meilleures(etat)); D = prends(sorted({r['lot'] for r in S.values()})); V = {}; som = {}
+    F = fichiers(); S = choisit(meilleures(etat)); D = prends(sorted({r['lot'] for r in S.values()})); V = {}; som = {}; J = '/home/claude/raw/eq_son/paquets_vus.json' if os.path.isdir('/home/claude/raw/eq_son') else f'{sortie}/../paquets_vus.json'; vu = json.load(open(J)) if os.path.exists(J) else {}; anc = json.load(open(f'{sortie}/voix.json'))['f'] if os.path.exists(f'{sortie}/voix.json') else {}
+    os.makedirs(sortie, exist_ok=True)
     for f in ORDRE:
         c = {}
         for x in F.get(f, []):
             r = S.get(x['cle']); p = r and f"{D}/{r['lot']}/v/{x['cle']}.flac"
-            if p and os.path.exists(p) and (r['ok'] or r['per'] < 0.45): c[x['cle']] = p
+            if p and os.path.exists(p) and r['per'] < 0.45: c[x['cle']] = p
+        g = hashlib.md5(json.dumps([[k, S[k]['lot'], S[k]['sign']] for k in c]).encode()).hexdigest()[:12]
+        if c and vu.get(f) == g and os.path.exists(f'{sortie}/{f}.vx') and f in anc: som[f] = anc[f]; continue          # rien de neuf dans ce paquet
+        vu[f] = g
         if c: v = paquet(f, c, {x['cle']: maniere(f, x) for x in F[f]}, sortie, kb); del v['cles']; som[f] = v; print(f, v, f"sur {len(F[f])}", flush=True)
-    json.dump({'v': 1, 'f': som}, open(f'{sortie}/voix.json', 'w'), separators=(',', ':')); return som
+        json.dump(vu, open(J, 'w')); json.dump({'v': 1, 'f': som}, open(f'{sortie}/voix.json', 'w'), separators=(',', ':'))
+    return som
 def lot(L, C):
     from voix.prod import Partage, depot, sh
     def prends(lots):

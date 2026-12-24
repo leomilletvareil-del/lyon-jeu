@@ -7,10 +7,10 @@ export default {
   *recit(m) {
     const h = aide(m, 'h02'), J = m.P.J; yield* h.devient('fine', { texte: 'Vendredi 6 novembre, 18 h 30', lieu: 'pont_bonaparte', heure: 18.5, ambiance: 'heuredoree' }); m.decor({ foule: 1 });
     // trois pas derrière elle
-    const b0 = h.pres('pont_bonaparte', 13, Math.PI), S = h.figurants(2, b0, { rayon: 3 }), basile = h.acteur('basile', b0); for (const a of [...S, basile]) a.suit?.(J, 11); m.jeu.personnages && (m.jeu.histoire?.apprend?.('oreille')); h.joue('pont'); yield* h.marche([-331, -238, -2.6], 'Rentre à Saint-Georges par le pont. Tends l’oreille (X)', { rayon: 6 });
+    const b0 = h.pres('pont_bonaparte', 13, Math.PI), S = h.figurants(2, b0, { rayon: 3 }), basile = h.acteur('basile', b0); for (const a of [...S, basile]) a.suit?.(J, 11); m.jeu.personnages && (m.jeu.histoire?.apprend?.('oreille')); h.joue('pont'); yield* h.marche([-326, -223.5, -2.6], 'Rentre à Saint-Georges par le pont. Tends l’oreille (X)', { rayon: 4 });
     // pardon, excusez-moi, je prends ça, merci
     basile.place?.(...xz(h.pres(J, 1.6, 0.6))); basile.regarde?.(J); yield* h.scene('arrache', { plans: { 0: { cadre: 'duo', sur: basile, avec: h.moi() }, 2: { cadre: 'large', sur: basile, dist: 6 } } }); for (const a of S) a.arrete?.(); h.save('boite', 'volee'); yield* h.point('vol', () => basile.place?.(...xz(h.pres(J, 6, 0))));
-    h.cause('course', { apres: 1.2, ecart: 1.4 }); basile.place?.(...xz(h.pres(J, 5, 0))); yield* h.talonne(basile, [[-360, -352], [-363, -420], 'longue_a'], { ligne: 'Rattrape le jeune homme qui s’excuse' }); basile.place?.(...xz(h.pt('longue_b')));
+    h.cause('course', { apres: 1.2, ecart: 1.4 }); basile.place?.(...xz(h.pres(J, 5, 0))); yield* h.talonne(basile, [[-298, -304], [-318, -346], [-345, -399], [-381, -418], 'longue_a'], { ligne: 'Rattrape le jeune homme qui s’excuse' }); basile.place?.(...xz(h.pt('longue_b')));
 
     // trois portes, une seule respire
     h.bavarde?.arrete(); const L = h.pt('longue_a'), P = { nord: [L.x + 0.3, L.z - 5.2, L.cap], sud: [L.x - 0.5, L.z + 5.2, L.cap], longue: 'longue_a' }; yield* m.va(L, { pied: true, libre: true, rayon: 9, texte: 'Il est entré quelque part' }); yield* h.joue('trois_portes'); m.jeu.bus.emet('oreille', { indice: L });
