@@ -97,3 +97,19 @@ Lot d'images `shots/lumiere/lot2/` (après) ; planches de feu, fumée, poussièr
 - Vu, pas à moi : sur Mac, rue Gentil la nuit, deux couleurs se battent sur la tôle du fourgon et de la voiture (`macphotos2/5/boum_nuit_02.jpg`) ; rue Saint-Jean la nuit, un mur moucheté de points blancs (`lot8/1/n_saint_jean.jpg`, code de 6 h 34).
 - En file : `images/lumu-063209` (lots 0, 2, 3), `images/lumserre-064004`, `mac/lumiere-063702` (tout le jeu de vues, `shots/lumiere/macphotos3`).
 
+## 24 décembre, 7 h 30
+- **Blanc éclatant de Safari** : cause trouvée chez MONUMENTS (un `//` au milieu d'une ligne de nuanceur avalait le calcul de la normale ; réparé par le chef à 7 h 01). Filet posé dans la lumière commune : `lyFou` (`glsl.js`), `SURFACE` et `BRUME` (`branche.js`). Pas encore vu dans Safari par moi : contrôle du chef, `shots/mac_c6/`.
+- `doux.js` sous Safari : un programme à la fois en jeu, quatre au chargement, délai avant la question appris en jouant. Essai sans écran, horloge simulée : `node tools/rendu/essai_doux.mjs` (cinq cas, tout finit par être dessiné).
+- `cadence.js` demandait `GPU_DISJOINT` à chaque image : cela arrêtait le jeu (580 ms vus sur Mac rue de la République). Retiré, une mesure sur huit images.
+- Nuit : téléphone, rue de la République, clarté du sol 14 -> 21 (`lot11/0`) ; un mur sous sa lanterne est retenu sous le blanc (écrit à 7 h 13, à voir) ; oeil plus fort la nuit (0,62). Jour : rues à l'ombre un peu plus ouvertes (`lot13/1`) : sol de la rue de la République 22 -> 25, rue Saint-Jean 33 ; charte inchangée (154 pour le gris 18 %, 234 pour le blanc).
+- Matières comprimées : échange vu sans carte (4,6 s, image identique, `lot9/1`), secours vu aussi (`lot12/0`). Toujours coupé ; l'envoi `mac/lumiere-072152` les allume sur une vraie carte, et mesure ce que coûte chaque partie de l'image (`shots/lumiere/mac_passes`).
+- À comparer avec prudence : entre `shots/mac4` (avant `doux.js`) et `shots/mac5` (avec), les grands arrêts tombent de 5 065 à 1 205 ms au pire, mais les images par seconde baissent aussi (conduite 44 -> 19). Machine partagée, donc pas sûr ; suspects chez moi : la question `GPU_DISJOINT` et le MSAA qui ne descend plus à 2 quand la carte peine.
+
+## 24 décembre, 7 h 45
+- **Premier vrai coût de l'image** (`shots/lumiere/mac_passes/journal.txt`, Mac partagé, 1512 x 945) : 49 à 66 ms ; sol 8 à 27, végétation 7 à 20, façades 4 à 18, traitement d'image 9 à 14, quatre points par pixel au lieu de deux 6 à 19 (Chrome). Bruit de 5 à 10 ms. Transmis à RUES, VÉGÉTATION et FAÇADES-3D.
+- Matières comprimées : échange réussi dans Chrome et dans Safari sur ce Mac (« matières : fait »), images justes : **allumées** (`SERRE = true`).
+- Écrit entre 7 h 28 et 7 h 38, **pas encore vu dans le vrai jeu** : filtre d'ombre qui s'arrête quand cinq lectures sont d'accord (`lyCascade`, `glsl.js`) ; deux points par pixel choisis au chargement si une image dépasse 25 ms (`R.precompile`, `index.js`) ; mur sous une lanterne retenu sous le blanc au niveau léger ; oeil de nuit 0,62.
+- À récolter : `images/lumombre-073841` (`shots/lumiere/lot14` : 0 = pénombres et nuit, 1 = départ en niveau haut, 2 = prologue sur téléphone), `mac/lumiere-073730` (Safari et Chrome, six lieux, `shots/lumiere/safari`), `mac/lumiere-073800` (coûts après ces changements, `shots/lumiere/mac_passes2`).
+- Si une pénombre paraît cassée ou bruitée dans `lot14/0` : retirer le bloc `#if LY_TAPS > 9 { // le centre et quatre points du bord … }` de `lyCascade`, rien d'autre n'en dépend.
+- Ensuite : relire `mac_passes2` ; essayer l'anisotropie 4 ; alléger le traitement d'image (`lisse`, rais).
+

@@ -73,3 +73,12 @@ Règle des trois notes (mi, sol dièse, si) : on n'en entend que deux avant la m
 - `epreuves.js` : `longuevue(jeu, { veut, mode, surPhoto, surVolet, surVie })`.
 - Contrôles : `node tools/histoire/franchir.mjs [h33 …]` (un vrai chemin à pied jusqu'à chaque but, dans les pièces) ; `node tools/histoire/plans.mjs --joue h01 --q haute` (une image par plan ; erreurs du navigateur dans le journal).
 - Un personnage créé dans une pièce qui n'est pas encore chargée est remis à sa place à l'entrée (`remet`). Ne jamais donner un point de pièce à `regarde` : seulement `{ x, z }`, sinon les gens fixent le plafond.
+
+### Le 24 décembre au matin
+- **Preuve qu'une mission se joue** : `node tools/histoire/joue.mjs h12 --honnete` (aucune téléportation ; une ligne « AIDE » quand le pilote a dû être aidé) ; dans le vrai navigateur, `tools/histoire/plans.mjs --joue h12 --honnete --q legere` (à la ferme, jamais derrière `tools/verrou.sh`). `node tools/histoire/franchir.mjs h32b --dehors` : un chemin à pied existe-t-il jusqu'à chaque but de la rue ?
+- `h.vide(lieu, r)` : enlève les voitures garées autour d'un point. `h.ecarteRue(gens)` : la circulation se tient à distance ; `h.scene` l'appelle seule, comme `h.vide` autour des caméras posées à la main.
+- `cadre.js` : `poteau` (panneaux et réverbères près de l'objectif), `degage(de, vers)` (une caméra fixe se décale d'elle-même ; appelée par `h.vue`).
+- `def.libres: ['bloc', …]` : blocs qui dépendent de ce que fait le joueur (le contrôle ne les réclame pas). `def.loin: true` : mission hors du centre, proposée seulement quand toute la ville est ouverte (`missions(ville)`).
+- `peinture.js` : `peinture(l, h)` -> `{ g, T, envoie() }`, une texture dessinée, donnée en octets (Safari). `toile(…, { texte })`.
+- `studio.js` : `traversant(jeu, { but, secondes })`, casse-tête de meubles ; `note(places)` se vérifie sans écran.
+- Un essai sans mains (`essai = !!(m.P.muet || j.faux)`) répond tout seul aux épreuves d'adresse : la mission dit elle-même comment (voir `s15.js`, `s10.js`).

@@ -58,6 +58,12 @@ export const LIEUX = {
   aubepin: I('L’hôtel Aubépin', 'Place d’Ainay', 'hotel_aubepin', [-400.5, 447.9, -2]),
   surete: I('La Sûreté', 'Rue Jarente', 'surete', [-262.8, 419.2, 1]),
   perrache_quai: L('Place Carnot, sous la gare', 'Place Carnot', [-262, 668, 0.4], [-298.4, 685.5, 1.2]),
+  crimee: L('Rue de Crimée', 'Rue de Crimée', [-365.2, -1728.2, 1.6]),
+  austerlitz: L('Rue d’Austerlitz', 'Rue d’Austerlitz', [213.6, -1929.4, 1.2]),
+  pont_guillotiere: L('Le pont de la Guillotière', 'Pont de la Guillotière', [424, 60, 1.2], [381.2, 45.3, 2.9], { pont: true }),
+  ampere: L('Place Ampère', 'Place Ampère', [-201.3, 509.4, 0.4], [-198, 517.3, 1.2]),
+  roi: L('Sous la queue du cheval', 'Place Bellecour', [3.5, 7, 0]),
+  fresque: L('La fresque des Lyonnais', 'Quai Saint-Vincent', [-353, -1129.5, 2.6]),
   pont_bonaparte: L('Pont Bonaparte', 'Pont Bonaparte', [-240, -163, -1.9], null, { pont: true }),
 
   // ---------- Vieux Lyon, Fourvière
@@ -82,6 +88,7 @@ export const LIEUX = {
   // ---------- plus loin : acte II et suivants (coordonnées du répertoire, à confirmer quand les secteurs seront ouverts)
   gare_vaise: L('La gare de Vaise', 'Rue Laure-Diebold', [-2180, -2480, 0], null, { loin: true }),
   quai_arloing: L('Quai Arloing', 'Quai Arloing', [-1760, -1695, 0], null, { loin: true }),
+  pointe: L('La pointe de la Confluence', 'Esplanade François-Mitterrand', [-985, 3205, 0], null, { loin: true }),
   darse: L('La darse de la Confluence', 'Quai Antoine-Riboud', [-1152, 1770, 0], null, { loin: true }),
   lac: L('Le lac de la Tête d’Or', 'Parc de la Tête d’Or', [1499, -2610, 0], null, { loin: true }),
   vingt_quatre: L('Les vingt-quatre colonnes', 'Quai Romain-Rolland', [-280, -440, 1.3], [-257.5, -437, 2.86]),

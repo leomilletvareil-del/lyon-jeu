@@ -1,0 +1,44 @@
+02 young video host, mysterious, excited
+03 suspicious
+04 young video host, proud, excited
+05 dry
+06 young video host, embarrassed, optimistic
+07 worried
+08 young video host, reassuring
+09 suspicious
+10 young video host, small voice
+11 young video host, solemn then embarrassed
+[gauche] screaming with excitement, breathless
+[droite] screaming with excitement, breathless
+[vite] screaming with excitement, terrified
+[chante] screaming with excitement, joyful
+[recule] screaming with excitement, amazed
+[freine] screaming, urgent
+[demitour] screaming with excitement, breathless
+[bravo] shouting with joy, breathless
+32 shouting over the engine, sarcastic
+33 shouting over the engine, annoyed
+[rate] shouting, panicked, disappointed
+37 shouting over the engine, exasperated
+38 shouting over the engine, begging
+39 screaming with delight and panic
+40 shouting, embarrassed
+41 quiet, sincere
+42 quiet, fragile, honest
+43 gruff, kind
+44 surprised, small voice
+45 warm, simple
+46 screaming with excitement, solemn
+47 out of breath, amazed, proud
+48 out of breath, weary
+49 moved, incredulous, soft
+50 curious
+51 smiling, soft
+52 smiling, soft
+53 tender, embarrassed
+54 disappointed, trying to stay positive
+55 gentle
+56 small voice, sad
+57 whispering, urgent
+58 deflated, very sad, funny
+59 dignified clerk, amused

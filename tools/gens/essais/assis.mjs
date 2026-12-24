@@ -1,0 +1,7 @@
+// Regard des gens assis et debout : tête vers la personne visée. Imprime l'angle réel de la tête et l'angle voulu. tools/gens/essai.sh assis
+import { studio } from '../studio.mjs'; import { creer } from '../../../src/gens/systeme.js';
+const S = await studio({ L: 260, Ht: 260 }), sys = await creer(S.jeu), A = S.jeu.acteurs, D = 57.3; S.camera([2, 1.4, 2], [0, 1, 0]);
+for (const av of ['male-adult-12', 'female-adult-07', 'female-adult-13']) for (const [clip, but] of [['assis', 1], ['assis', 0], ['assis2', 1], ['attable', 1], ['attable2', 1], ['parle', 1], ['ecoute', 1]]) {
+  const a = A.cree({ avatar: av, x: 0, z: 0, cap: 0, habits: {} }); a.fig.actif = true; if (/^a(ssis|tt)/.test(clip)) a.posture = 'assis'; a.joue(clip, { boucle: true }); if (but) a.regarde({ x: 0.4, y: 1.25, z: 2 }); let m = 0, n = 0; const o = a.fig.ligne * 57 * 12 + 66; for (let i = 0; i < 150; i++) { sys.maj(1 / 30); S.pas(1 / 30); if (i > 75) { S.poses(); m += Math.asin(S.F.poses[o]) * D; n++; } }
+  const E = a.oeil(), v = Math.atan2(1.25 - E[1], 2 - E[2]) * D; console.log(av, clip, but ? 'regarde quelqu’un' : 'rien', 'tête', (m / n).toFixed(0), 'voulu', but ? v.toFixed(0) : '-', 'clip', a.fig.etat.nom, a.fig.etat.h?.nom || ''); await S.case({ cam: { de: [1.15, E[1] + 0.05, 1.35], vers: [0, E[1] - 0.12, 0], fov: 34 }, texte: `${clip} ${but ? 'regarde' : 'libre'}` }); a.retire(); }
+await S.planche('assis', 7);

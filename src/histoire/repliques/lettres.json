@@ -1,0 +1,10 @@
+[
+{"cle":"lettres_01_zef","qui":"zef","texte":"On n’ouvre pas. …Elle est ouverte. C’est pas nous, c’est la colle.","jeu":"","contexte":"La première. L’enveloppe est décollée par l’âge.","bloc":"premiere_zef"},
+{"cle":"lettres_02_fine","qui":"fine","texte":"On n’ouvre pas le courrier des autres. On le finit.","jeu":"","contexte":"La première. L’enveloppe est décollée par l’âge.","bloc":"premiere_fine"},
+{"cle":"lettres_03_zef","qui":"zef","texte":"Onze. Il les avait classées par étage. Pas par rue. Par étage.","jeu":"","contexte":"Onze lettres portées.","bloc":"onze_zef"},
+{"cle":"lettres_04_fine","qui":"fine","texte":"Onze. La sacoche fait moins de bruit.","jeu":"","contexte":"Onze lettres portées.","bloc":"onze_fine"},
+{"cle":"lettres_05_zef","qui":"zef","texte":"Y a des gens qui nous disent « déjà ? ». Déjà !","jeu":"","contexte":"Vingt-deux lettres portées.","bloc":"vingt_deux_zef"},
+{"cle":"lettres_06_fine","qui":"fine","texte":"On m’a offert un café. Je l’ai bu. C’était pour lui.","jeu":"","contexte":"Vingt-deux lettres portées.","bloc":"vingt_deux_fine"},
+{"cle":"lettres_07_zef","qui":"zef","texte":"Fine ? Y en a une dernière. Elle a pas de timbre.","jeu":"","contexte":"Trente-deux lettres portées. Il en reste une.","bloc":"trente_deux_zef"},
+{"cle":"lettres_08_fine","qui":"fine","texte":"Joseph. Venez rue d’Austerlitz. La dernière n’a pas de timbre.","jeu":"","contexte":"Trente-deux lettres portées. Il en reste une.","bloc":"trente_deux_fine"}
+]

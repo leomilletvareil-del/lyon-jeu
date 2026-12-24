@@ -138,7 +138,8 @@ def ouvrier(L, C):
                 for x in F.get(f, []):
                     if x['cle'] in pris or not a_dire(x['texte']) or reference(voix_de(x))[0] is None: continue
                     k = (x['cle'], sign(x, f)); n0 = note.get(k, -99); L = 1.0 if re.match(r'[hcs]\d', f) else 0.0                 # l'histoire passe avant les figurants
-                    if essais.get(k, 0) < G.get('essais', 3) + 1 and n0 < G['soigne'] + 0.2 * L: A.append((essais.get(k, 0), n0 - L, f, x))
+                    cher = G.get('chers', {}).get(f)                                                                # scènes qui comptent le plus : (presque) toutes leurs répliques repassent, en premier
+                    if essais.get(k, 0) < G.get('essais', 3) + 1 and n0 < (cher or G['soigne'] + 0.2 * L): A.append((essais.get(k, 0), n0 - L - (10 if cher else 0), f, x))
             A.sort(key=lambda a: a[1])
         for a in A:
             if c > G.get('lettres', 2000): break

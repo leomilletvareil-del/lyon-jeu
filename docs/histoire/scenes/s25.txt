@@ -1,0 +1,71 @@
+@ s25 « Le fil » — Zef et Fine, après h28. Zélie Brossard, 87 ans, veut descendre en ville, une fois, voir la mer. Moment calme.
+
+== annonce [sms:fine]
+1 fine : Madame Brossard a mis son chapeau. Elle est assise sur son palier. Je crois qu'elle vous attend.
+
+== demande | Rue Lebrun. Zélie sur le pas de sa porte, un chapeau de paille en décembre.
+2 zelie : JE VEUX VOIR LA MER !
+3 zef : Zélie, la mer, elle est à trois cents kilomètres.
+4 zelie : Lucien m'a dit : à la Confluence ! Y a la mer, à la Confluence !
+5 fine (bas) : Ce sont les deux fleuves qui se rejoignent.
+6 zelie : QUOI ?
+7 zef (il hurle) : ELLE DIT : ON Y VA !
+
+== descente [route] | Dans Gisèle, à trois devant. Zélie n'est pas descendue du plateau depuis 1991.
+8 zelie : Où y sont, les métiers ?
+9 zef : Y en a plus, Zélie.
+10 zelie : C'est pour ça qu'on entend rien.
+11 fine (un temps) : Moi, j'entends.
+12 zelie : Y a du monde. Y a toujours eu tout ce monde ?
+13 fine : Il en arrive.
+14 zelie : Dites-leur qu'y a du saucisson.
+15 zelie (elle regarde les façades des quais) : C'était NOIR, tout ça ! Noir comme un four ! Vous avez lavé ?
+16 zef : Un peu, oui.
+17 zelie : Fallait pas tout enlever ! Ça tenait chaud !
+18 zelie : Et celui-là, il a pas de chapeau. Et lui non plus. Y sont tous en deuil ?
+19 zef : Non. C'est la mode.
+20 zelie : Eh ben, ça fait froid.
+
+== avant | Le bout de la ville. Il n'y a plus que de l'herbe, des rails et du vent.
+21 zelie : C'est loin, la mer.
+22 zef : On y est presque.
+23 zelie : Donne-moi ton bras. Pas toi. Elle.
+
+== mer | La pointe. À gauche un fleuve, à droite l'autre. Devant, il n'y en a plus qu'un.
+24 zelie : C'est elle ?
+25 zef : Oui.
+26 zelie (longtemps) : Elle est petite.
+27 fine : Elle descend. Elle va grandir.
+28 zelie : De ce côté elle est verte. Et là, elle est grise. Elles se mélangent pas ?
+29 fine : Pas tout de suite. Elles font un moment côte à côte.
+30 zelie (elle les regarde, l'un, puis l'autre) : C'est bien ce que je vois.
+31 zef (un temps) : Zélie…
+32 zelie : Et là, au milieu. Regardez. Là où ça se touche. Y a un fil.
+
+== fil | Elle a sorti une bobine de sa poche. Elle noue le bout à la rambarde, elle lance le reste.
+33 zelie : Voilà. Comme ça, je saurai où c'est.
+
+== retour [route] | Dans Gisèle. Il fait presque nuit.
+34 zelie : Je croyais que ça ferait plus de bruit.
+35 zef : La mer ?
+36 zelie : La ville.
+37 fine : Moi aussi.
+38 zef (plus tard, tout bas) : Elle dort.
+39 fine : Non. Regardez son pied.
+40 zef : …Bis. Tan.
+41 fine : Claque.
+
+== rentre | Rue Lebrun. Elle s'arrête sur la première marche.
+42 zelie : C'était bien. On y retourne pas.
+43 zef : Non, Zélie.
+44 zelie : Ton père, y m'avait promis de m'emmener. Un mardi. Il a pas eu le temps.
+45 zelie (elle leur tapote la joue, trop fort) : À vous deux, vous faites presque une personne qui tient parole.
+
+== rentre_trois | Rue Lebrun. Elle s'arrête sur la première marche.
+46 zelie : La prochaine fois, amenez la troisième. Y a de la place, devant. Elle est mince.
+
+== echec_voiture [variantes] | La voiture ne roule plus.
+47 zelie : C'EST CASSÉ ? Alors on y va à pied ! J'ai que quatre-vingt-sept ans !
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+48 basile : Vu la mer. Un fil noué à la rambarde. Le secrétaire est allé vérifier : il tient.
