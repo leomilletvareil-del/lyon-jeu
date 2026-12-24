@@ -1,0 +1,31 @@
+[jingle] radio host, warm, weary, ironic
+[ouverture] radio host, warm, weary, ironic
+[appel_gerard] on live radio, furious caller and dry host
+[appel_banc] on live radio, indignant and funny
+[appel_claudius] on live radio, very slow, solemn
+[appel_volets] on live radio, low voice, conspiratorial
+[appel_couple] on live radio, bickering couple
+[meteo] radio host, reluctant, dry
+[trafic] taxi dispatcher on the radio, warm, poetic
+[pub_entredeux] commercial voice-over, silky, warm, elegant
+[pub_serenite] commercial voice-over, soothing, sugary, unsettling
+[pub_quenelle] amateur local commercial, enthusiastic, awkward
+[pub_pigeonnier] commercial voice-over, extremely fast, enthusiastic
+[pub_clappier] pompous politician, solemn, smiling
+[pub_zou] commercial voice-over, very relaxed, cool
+[flash_h01] news reader, neutral, deadpan
+[flash_h03] news reader, neutral, deadpan
+[flash_h05] news reader, neutral, deadpan
+[flash_h06] news reader, neutral, deadpan
+[flash_h07] news reader, neutral, deadpan
+[flash_h09] news reader, neutral, deadpan
+[flash_h10] news reader, neutral, deadpan
+[flash_h11] news reader, neutral, deadpan
+[flash_h11_mort] news reader, grave
+[flash_h12] news reader, grave, moved
+[acte_fusillade] news reader, neutral, deadpan
+[acte_poursuite] news reader, neutral, deadpan
+[acte_explosion] news reader, neutral, deadpan
+[acte_accident] news reader, neutral, deadpan
+[acte_calme] news reader, neutral, slightly disappointed
+[fermeture] radio host, warm, tired, ironic

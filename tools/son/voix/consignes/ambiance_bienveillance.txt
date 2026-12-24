@@ -1,0 +1,16 @@
+[vu] start-up coach, falsely cheerful, shouting
+[recharge] start-up coach, falsely cheerful, shouting
+[flanc] start-up coach, enthusiastic, shouting
+[mort] start-up coach, shocked, trying to stay positive
+[perdu] start-up coach, disappointed, falsely calm
+[repli] start-up coach, panicked, shouting
+[grenade] start-up coach, enthusiastic, shouting
+[esquive] start-up coach, panicked, shouting
+[rend] young intern, terrified, shouting
+[menace] start-up coach, sugary, menacing
+[garde] start-up coach, chatting, falsely cheerful
+[cris] start-up coach, shouting, losing his calm
+[clarisse] start-up coach, nervous, falsely cheerful
+[ami] start-up coach, over-friendly
+[froid] start-up coach, sugary, icy
+[nuit] exhausted employee, soft, sad

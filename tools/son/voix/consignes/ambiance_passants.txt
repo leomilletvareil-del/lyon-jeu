@@ -1,0 +1,23 @@
+[peur] screaming in panic
+[colere] shouting, outraged
+[indifference] annoyed, hurried
+[galant] charming, shy, smiling
+[potins] gossiping, delighted, low voice
+[meteo] casual, chatting
+[foot] passionate, complaining
+[travaux] exasperated, ironic
+[immobilier] exasperated, ironic, chatting
+[coin_pentes] chatting, friendly, a little out of breath
+[coin_vieux] chatting, friendly
+[coin_presquile] chatting, casual
+[nuit] tired, a bit tipsy
+[pluie] grumbling, hurried
+[matin] sleepy, grumbling
+[apres_fait] gossiping, thrilled, shocked
+[clans] low voice, fearful, gossiping
+[voleur] shouting, outraged, running
+[arme] frightened, trembling, trying to stay calm
+[salut] cheerful, friendly
+[telephone] on the phone in the street, animated
+[gourmand] delighted, passionate about food
+[touriste] curious, enthusiastic

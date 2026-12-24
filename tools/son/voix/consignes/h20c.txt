@@ -1,0 +1,31 @@
+01 very slow, solemn wise man, soft
+02 puzzled
+03 very slow, solemn wise man, soft
+04 very slow, solemn wise man, concerned
+05 practical, casual
+06 very slow, solemn wise man, dreamy
+07 amazed, suspicious
+08 very slow, calm honesty
+09 curious
+10 very slow, calm, a little sad
+11 very slow, teaching
+12 repeating like a good pupil, focused
+13 very slow, solemn wise man, soft
+14 lying badly, casual
+15 very slow, curious
+16 lying, improvising
+17 very slow, delighted, dreamy
+18 taxi dispatcher on the radio, moved, trembling voice
+19 very slow, solemn wise man, moved
+20 touched, soft
+21 whispering, suspicious, dry
+22 in an earpiece, whispering, casual
+23 whispering, suspicious
+[vol] speaking with his mouth full, lazy, casual
+28 whispering, reading
+29 in an earpiece, astonished, low
+30 whispering, thoughtful, grim
+31 cold, calm, laconic
+32 very slow, suspicious, soft
+33 dignified clerk, dreamy, envious
+34 dignified clerk, suspicious

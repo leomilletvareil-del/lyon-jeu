@@ -1,0 +1,8 @@
+[vu] cold, laconic, low
+[recharge] cold, laconic
+[flanc] cold, laconic, low
+[mort] cold, emotionless
+[perdu] cold, laconic, low
+[repli] cold, laconic
+[menace] cold, unsettling, polite
+[garde] low, monotone, laconic

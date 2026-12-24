@@ -1,0 +1,39 @@
+{
+"theme": {
+"lot": "musique-012839-m00",
+"note": 0.04,
+"tempo": 92.3,
+"muet": 0.027,
+"sature": 0.13,
+"s": 116.8,
+"o": 1636981,
+"gain": -5.5
+},
+"theme_nuit": {
+"lot": "musique-012839-m00",
+"note": 0.04,
+"tempo": 99.4,
+"muet": 0.077,
+"sature": 0.14,
+"s": 95.3,
+"o": 1335998,
+"gain": 1.0
+},
+"prologue": {
+"lot": "musique-012839-m00",
+"note": 0.06,
+"tempo": 42.4,
+"muet": 0.141,
+"sature": 0.2,
+"s": 123.0,
+"o": 1722924,
+"gain": -4.8
+},
+"_vus": {
+"lots": [
+"musique-012839-m00"
+],
+"o": 0,
+"note": 0
+}
+}

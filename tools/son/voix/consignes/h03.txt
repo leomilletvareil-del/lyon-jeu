@@ -1,0 +1,121 @@
+01 from the dark, low, cutting, amused
+02 screaming in fright, very short
+03 recovering, nervous charm
+04 deadpan, dry
+05 stumbling, nervous
+06 flat, threatening
+07 brave cheerfulness
+08 flat, implacable
+09 defensive, muttering
+10 cutting, quick
+11 changing subject, nervous
+12 brisk orders, businesslike
+13 wary
+14 flat, too quick
+15 alarmed
+16 deadpan, dangerous
+17 on the phone, barely breathed whisper, frightened but composed
+18 on the phone, cheerful, lying
+19 on the phone, whispered, tense
+20 on the phone, worried
+21 on the phone, whispered, dry
+22 on the phone, not understanding
+23 on the phone, whispered, each word separated, exasperated
+24 on the phone, urgent, reassuring
+25 on the phone, whispered irony
+26 suspicious, jealous
+27 simple, quick
+28 certain, flat
+29 sheepish, driving
+30 eyes on the mirror, quick, professional
+31 nervous joke
+32 warning, tension rising
+33 shouting, overconfident
+34 yelling in panic
+35 cheeky, delighted, driving down stairs
+36 casual, mocking, shaken by the road
+37 whispered through a loudspeaker, dry
+38 startled
+39 embarrassed
+40 whispered, suspicious, icy
+41 evasive
+42 cutting correction
+43 whispered, practical
+44 flat, precise
+45 whispered, despairing irony
+46 trying to be calm, then yelling
+47 whispered, in pain, dignified
+48 reluctant admiration
+49 honest, amused
+50 whispered, terrified, counting
+51 urgent, naive
+52 whispered, sarcastic
+53 low, practical advice
+54 whispered, exquisite sarcasm
+55 enthusiastic
+56 whispered, counting down
+57 casual, curious
+58 surprisingly sincere, soft
+59 whispered, dry, almost tender
+60 terse countdown
+61 cutting, dry
+62 mocking, imitating him
+63 urgent, cutting
+64 dry satisfaction
+65 shouting out the window, apologetic
+66 sarcastic, imitating a wellness coach
+67 shouting with joy, shaken by stairs
+68 yelling, teeth rattling
+69 shouting, laughing
+70 shouting, exasperated
+71 low, daring him
+72 puzzled, disgusted
+73 proud, low, businesslike
+74 sincere disbelief
+75 cynical, slow
+76 cutting, closing the lid
+77 protesting weakly
+78 final, no discussion
+79 softer, leaning at the window
+80 hopeful
+81 unreadable, half smile
+82 on the phone, even lower whisper, frozen
+83 on the phone, urgent
+84 on the phone, whispered reproach, precise
+85 on the phone, sheepish
+86 whispered, listening
+87 whispered, professional pride
+88 after a silence, whispered relief
+89 delighted
+90 dry, exhausted
+91 worried, gentle
+92 icy, showing her watch
+93 guilty
+94 exact, cold
+95 cheeky, philosophical
+96 tired, closing the door
+97 obvious, kind
+98 immediate
+99 trying
+100 immediate, lower
+101 after a hesitation, shy offer
+102 suspicious
+103 tender introduction, playful
+104 quiet, night, dry
+105 quiet smile
+106 after a silence, low, careful
+107 low, closing up
+108 low, vulnerable
+109 lying, slightly too high
+110 lying too, looking away, low
+111 quiet, formal, sleepy
+112 soft correction
+113 soft, stubborn, almost kind
+114 fatalistic, dry
+115 hopeful, breathless
+116 grim, dry
+117 very calm, terrifying
+118 panicked, louder the second time
+119 dry, almost proud
+120 very dignified, caught, polite
+121 reading minutes, breathless, administrative

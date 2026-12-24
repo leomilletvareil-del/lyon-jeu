@@ -1,0 +1,13 @@
+01 whispering, precise
+[inspire] yoga teacher, slow, soothing, sugary
+[bloque] yoga teacher, very soft, firm, unsettling
+[souffle] yoga teacher, breathing out slowly, soothing
+[soupcon] yoga teacher, suddenly suspicious, soft and cold
+14 whispering, focused
+15 whispering, amused
+16 whispering, mischievous, precise
+19 blowing out loudly, exaggerated
+20 yoga teacher, moved, soft
+21 sugary, delighted, menacing
+22 sugary, icy
+23 dignified clerk, precise, amused
