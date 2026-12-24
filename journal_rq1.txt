@@ -1,0 +1,81 @@
+outils à jour : outils du son 24/12 01:29
+Thu Dec 24 00:32:28 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=qwen
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos transformers==4.57.3 accelerate==1.12.0 onnxruntime sox
++ uv pip install --system -q --no-deps qwen-tts==0.1.1
++ sudo apt-get install -y -qq sox
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "rq1", "etape": "qwen", "faire": "voix.prod:casting", "moteur": "qwen", "B": 6, "graine": 31, "minutes": 45, "voix": ["passant.4", "agent.2", "marinier.0", "marinier.2", "mariniere.1", "passante.4", "jeando", "pinchard"]}
+[0;93m2026-12-24 00:33:06.225405039 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+passant.4~qwen310 5.002 {'duree': np.float64(8.56), 'per': 0.012, 'mos': 4.66, 'f0': 105.5, 'f0_etendue': 6.7, 'voise': 0.6, 'trou': 0.75} Bonjour ma petite dame. Il m'en reste trois, des comme ça. Non, c'est pas frais, c'est viv
+passant.4~qwen311 4.472 {'duree': np.float64(10.11), 'per': 0.012, 'mos': 4.07, 'f0': 96.5, 'f0_etendue': 7.7, 'voise': 0.49, 'trou': 0.74} Bonjour, ma petite dame, il m'en reste trois, dès comme ça. Non, c'est pas frais, c'est vi
+passant.4~qwen312 4.719 {'duree': np.float64(8.77), 'per': 0.012, 'mos': 4.55, 'f0': 141.2, 'f0_etendue': 13.5, 'voise': 0.59, 'trou': 0.51} Bonjour, ma petite dame. Il m'en reste trois, des comme ça. Non, c'est pas frais, c'est vi
+passant.4~qwen313 4.73 {'duree': np.float64(12.41), 'per': 0.012, 'mos': 4.46, 'f0': 104.6, 'f0_etendue': 10.2, 'voise': 0.51, 'trou': 1.25} Bonjour, ma petite dame. Il m'en reste trois, dès comme ça. Non, c'est pas frais, c'est vi
+passant.4~qwen314 4.24 {'duree': np.float64(9.15), 'per': 0.06, 'mos': 4.01, 'f0': 135.2, 'f0_etendue': 15.7, 'voise': 0.72, 'trou': 0.4} Bonjour, my petite dame, it m'en reste trois comme ça. No, c'est pas frais, c'est vivant. 
+passant.4~qwen315 3.934 {'duree': np.float64(9.88), 'per': 0.012, 'mos': 4.46, 'f0': 156.1, 'f0_etendue': 12.5, 'voise': 0.56, 'trou': 0.72} Bonjour, ma petite dame. Il m'en reste trois, des comme ça. Non, c'est pas frais, c'est vi
+agent.2~qwen310 4.853 {'duree': np.float64(9.51), 'per': 0.011, 'mos': 4.47, 'f0': 126.8, 'f0_etendue': 7.3, 'voise': 0.48, 'trou': 0.63} Central, je l'ai en visuel. Il a pris à gauche, vers le quai. Il roule sans lumière. On le
+agent.2~qwen311 1.135 {'duree': np.float64(8.39), 'per': 0.0, 'mos': 4.29, 'f0': 274.6, 'f0_etendue': 6.2, 'voise': 0.71, 'trou': 0.44} Centrale, je l'ai en visuel ! Il a pris à gauche vers le quai, il roule sans lumière ! On 
+agent.2~qwen312 4.848 {'duree': np.float64(7.43), 'per': 0.022, 'mos': 4.52, 'f0': 118.6, 'f0_etendue': 7.3, 'voise': 0.66, 'trou': 0.15} Centra, je l'ai en visuel. Il a pris à gauche vers le quai. Il roule sans lumière, on le s
+agent.2~qwen313 4.584 {'duree': np.float64(9.46), 'per': 0.022, 'mos': 4.28, 'f0': 143.3, 'f0_etendue': 6.9, 'voise': 0.51, 'trou': 0.5} Central, je l'ai en visuel. Il a pris à gauche, vers le quai. Il roule sans lumière. On ne
+agent.2~qwen314 3.074 {'duree': np.float64(9.29), 'per': 0.0, 'mos': 4.08, 'f0': 206.1, 'f0_etendue': 8.9, 'voise': 0.59, 'trou': 0.9} Central, je l'ai en visuel, il a pris à gauche, vers le quai. Il roule sans lumière. On le
+agent.2~qwen315 4.865 {'duree': np.float64(10.15), 'per': 0.011, 'mos': 4.59, 'f0': 112.1, 'f0_etendue': 7.6, 'voise': 0.47, 'trou': 1.11} Central ! Je l'ai en visuel ! Il appris à gauche vers le quai. Il roule sans lumière. On l
+marinier.0~qwen310 4.973 {'duree': np.float64(8.93), 'per': 0.015, 'mos': 4.55, 'f0': 124.2, 'f0_etendue': 8.3, 'voise': 0.61, 'trou': 0.62} Tire sur la mare, pas celle-là, l'autre. Voilà, le fleuve attend pas, mon gars. Il n'a jam
+marinier.0~qwen311 4.711 {'duree': np.float64(10.19), 'per': 0.015, 'mos': 4.42, 'f0': 103.2, 'f0_etendue': 7.1, 'voise': 0.39, 'trou': 1.0} Tire sur la mare, pas celle-là, l'autre. Voilà. Le fleuve attend pas, mon gars. Il n'a jam
+marinier.0~qwen312 4.96 {'duree': np.float64(8.76), 'per': 0.044, 'mos': 4.64, 'f0': 85.0, 'f0_etendue': 12.5, 'voise': 0.55, 'trou': 0.51} Tire sur la mare, pas celle-là, l'autre. Voilà. The fleuve attend pas, mon gars. It's jama
+marinier.0~qwen313 5.175 {'duree': np.float64(8.41), 'per': 0.015, 'mos': 4.74, 'f0': 78.9, 'f0_etendue': 8.6, 'voise': 0.35, 'trou': 0.91} Tire sur la mare. Pas celle-là, l'autre. Voilà. Le fleuve attend pas, mon gars. Il n'a jam
+marinier.0~qwen314 4.94 {'duree': np.float64(8.95), 'per': 0.044, 'mos': 4.62, 'f0': 101.7, 'f0_etendue': 27.3, 'voise': 0.45, 'trou': 0.72} Tire sur la main, pas celle-là, l'autre. Voilà. Le fleuve attend pas mon gars. Il n'a jama
+marinier.0~qwen315 4.865 {'duree': np.float64(8.92), 'per': 0.015, 'mos': 4.4, 'f0': 99.5, 'f0_etendue': 10.7, 'voise': 0.52, 'trou': 0.89} Tire sur la mare. Pas celle-là, l'autre. Voilà. Le fleuve attend pas, mon gars. Il n'a jam
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+marinier.2~qwen310 4.657 {'duree': np.float64(7.37), 'per': 0.048, 'mos': 4.64, 'f0': 93.6, 'f0_etendue': 6.0, 'voise': 0.7, 'trou': 0.27} Tu vas glisser avec tes chaussures de ville. Non mais vas-y, on regarde, on a le temps. On
+marinier.2~qwen311 1.866 {'duree': np.float64(6.29), 'per': 0.048, 'mos': 3.43, 'f0': 189.8, 'f0_etendue': 11.1, 'voise': 0.75, 'trou': 0.12} Tu vas glisser avec tes chaussures de ville ! Non mais vas-y, on regarde, on a le temps. O
+marinier.2~qwen312 4.8 {'duree': np.float64(6.68), 'per': 0.036, 'mos': 4.44, 'f0': 132.3, 'f0_etendue': 10.9, 'voise': 0.73, 'trou': 0.76} Tu vas glisser avec tes chaussures de ville ? Non mais vas-y, on regarde, on a le temps. O
+marinier.2~qwen313 3.975 {'duree': np.float64(7.84), 'per': 0.071, 'mos': 3.89, 'f0': 147.1, 'f0_etendue': 13.5, 'voise': 0.61, 'trou': 0.29} Tu vas glisser avec tes chaussures de ville. Non mais vas-y, regarde, on a le temps. On es
+marinier.2~qwen314 4.396 {'duree': np.float64(8.14), 'per': 0.024, 'mos': 4.49, 'f0': 89.2, 'f0_etendue': 7.7, 'voise': 0.61, 'trou': 0.61} Tu vas glisser avec tes chaussures de ville. Non mais vas-y, on regarde, on a le temps, on
+marinier.2~qwen315 4.265 {'duree': np.float64(8.56), 'per': 0.036, 'mos': 4.38, 'f0': 152.5, 'f0_etendue': 6.9, 'voise': 0.56, 'trou': 0.65} Tu vas glisser avec tes chaussures de ville. Non mais vas-y, on regarde, on a le temps. On
+mariniere.1~qwen310 4.808 {'duree': np.float64(8.26), 'per': 0.016, 'mos': 4.6, 'f0': 165.7, 'f0_etendue': 4.8, 'voise': 0.49, 'trou': 0.73} On largue dans deux minutes, et que je vois personne avec les mains dans les poches. Le Rh
+mariniere.1~qwen311 4.904 {'duree': np.float64(6.95), 'per': 0.016, 'mos': 4.57, 'f0': 171.7, 'f0_etendue': 6.9, 'voise': 0.61, 'trou': 0.62} On largue dans deux minutes. Et que je vois personne avec les mains dans les poches. Le Rh
+mariniere.1~qwen312 5.09 {'duree': np.float64(8.74), 'per': 0.016, 'mos': 4.63, 'f0': 164.7, 'f0_etendue': 9.5, 'voise': 0.51, 'trou': 0.88} On largue dans deux minutes, et que je vois personne avec les mains dans les poches. Le Rh
+mariniere.1~qwen313 2.782 {'duree': np.float64(8.43), 'per': 0.049, 'mos': 4.61, 'f0': 255.7, 'f0_etendue': 7.9, 'voise': 0.68, 'trou': 0.63} On largue dans deux minutes et que je vois personne avec les mains dans les poches, L'euro
+mariniere.1~qwen314 4.415 {'duree': np.float64(8.46), 'per': 0.049, 'mos': 4.36, 'f0': 175.2, 'f0_etendue': 6.0, 'voise': 0.41, 'trou': 1.0} On largue dans deux minutes, et que je vois personne avec les mains dans les poches. Le Ro
+mariniere.1~qwen315 5.058 {'duree': np.float64(6.71), 'per': 0.016, 'mos': 4.7, 'f0': 187.4, 'f0_etendue': 7.3, 'voise': 0.57, 'trou': 0.75} On largue dans deux minutes. Et que je vois personne avec les mains dans les poches. Le Rh
+passante.4~qwen310 4.425 {'duree': np.float64(7.84), 'per': 0.0, 'mos': 4.42, 'f0': 225.3, 'f0_etendue': 8.2, 'voise': 0.54, 'trou': 0.81} Allez, un euro le bouquet, et je vous mets le sourire avec. Faites pas cette tête, il va f
+passante.4~qwen311 4.714 {'duree': np.float64(7.74), 'per': 0.0, 'mos': 4.24, 'f0': 207.0, 'f0_etendue': 7.9, 'voise': 0.42, 'trou': 0.85} Allez, un euro le bouquet. Et je vous mets le sourire avec. Faites pas cette tête, il va f
+passante.4~qwen312 3.126 {'duree': np.float64(6.26), 'per': 0.0, 'mos': 3.78, 'f0': 248.0, 'f0_etendue': 8.3, 'voise': 0.6, 'trou': 0.53} Allez, un euro le bouquet, et je vous mets le sourire avec. Faites pas cette tête, il va f
+passante.4~qwen313 4.403 {'duree': np.float64(7.19), 'per': 0.0, 'mos': 4.31, 'f0': 224.0, 'f0_etendue': 9.1, 'voise': 0.56, 'trou': 0.87} Allez, un euro le bouquet, et je vous mets le sourire avec. Faites pas cette tête, il va f
+passante.4~qwen314 5.02 {'duree': np.float64(6.7), 'per': 0.016, 'mos': 4.56, 'f0': 206.8, 'f0_etendue': 10.2, 'voise': 0.59, 'trou': 0.51} Allez, 1 euro le bouquet et je vous mets le sourire avec. Faites pas cette tête, il va fai
+passante.4~qwen315 4.74 {'duree': np.float64(8.75), 'per': 0.0, 'mos': 4.2, 'f0': 191.3, 'f0_etendue': 9.0, 'voise': 0.5, 'trou': 0.69} Allez, un euro le bouquet, et je vous mets le sourire avec. Faites pas cette tête, il va f
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jeando~qwen310 1.153 {'duree': np.float64(7.66), 'per': 0.0, 'mos': 4.55, 'f0': 309.0, 'f0_etendue': 13.0, 'voise': 0.69, 'trou': 0.35} Ha ! Exactement ! Et je rappelle à nos auditeurs que j'ai dormi dans ma voiture, donc je s
+jeando~qwen311 1.953 {'duree': np.float64(8.99), 'per': 0.034, 'mos': 4.16, 'f0': 253.9, 'f0_etendue': 10.8, 'voise': 0.58, 'trou': 0.39} Ha! Exactement! And je rappelle à nos auditeurs que j'ai dormi dans ma voiture, donc je su
+jeando~qwen312 4.66 {'duree': np.float64(8.7), 'per': 0.068, 'mos': 4.46, 'f0': 161.6, 'f0_etendue': 17.7, 'voise': 0.6, 'trou': 0.79} Exactly! And I rappelle a nos auditors that j'ai dormant, don't you try in form. Allez, on
+jeando~qwen313 2.063 {'duree': np.float64(10.08), 'per': 0.034, 'mos': 4.3, 'f0': 255.0, 'f0_etendue': 14.1, 'voise': 0.66, 'trou': 0.49} Ha! Exactement! And je rappelle à nos auditeurs que j'ai dormi dans ma voiture, donc je su
+jeando~qwen314 2.104 {'duree': np.float64(9.26), 'per': 0.011, 'mos': 4.1, 'f0': 250.4, 'f0_etendue': 16.5, 'voise': 0.56, 'trou': 0.32} Ha! Exactly! And I rappelle to our auditors that I've dormant in my voice. Don't be very i
+jeando~qwen315 1.866 {'duree': np.float64(8.36), 'per': 0.034, 'mos': 4.32, 'f0': 263.1, 'f0_etendue': 13.9, 'voise': 0.61, 'trou': 0.45} Ha! Exactement! And je rappelle à nos auditeurs que j'ai dormi dans ma voiture donc je sui
+pinchard~qwen310 3.42 {'duree': np.float64(10.21), 'per': 0.0, 'mos': 4.18, 'f0': 187.0, 'f0_etendue': 13.7, 'voise': 0.55, 'trou': 0.75} Mon cher client, mon cher ami, vous êtes innocent, c'est 120 euros. Et si vous me dites qu
+pinchard~qwen311 5.0 {'duree': np.float64(10.9), 'per': 0.0, 'mos': 4.46, 'f0': 124.7, 'f0_etendue': 15.4, 'voise': 0.64, 'trou': 0.2} Mon cher client, mon cher ami, vous êtes innocent, c'est 120 euros. Et si vous me dites qu
+pinchard~qwen312 4.977 {'duree': np.float64(14.5), 'per': 0.02, 'mos': 4.59, 'f0': 104.2, 'f0_etendue': 12.6, 'voise': 0.53, 'trou': 0.78} My chair client, mon cher ami, vous êtes innocent. C'est 120 euros. Et si vous me dites qu
+pinchard~qwen313 5.18 {'duree': np.float64(11.88), 'per': 0.0, 'mos': 4.64, 'f0': 136.2, 'f0_etendue': 14.4, 'voise': 0.6, 'trou': 0.69} Mon cher client, mon cher ami, vous êtes innocent. C'est cent vingt euros. Et si vous me d
+pinchard~qwen314 2.523 {'duree': np.float64(11.3), 'per': 0.0, 'mos': 4.23, 'f0': 210.9, 'f0_etendue': 7.1, 'voise': 0.72, 'trou': 0.28} Mon cher client, mon cher ami, vous êtes innocent, c'est 120 euros. Et si vous me dites qu
+pinchard~qwen315 4.89 {'duree': np.float64(11.58), 'per': 0.0, 'mos': 4.35, 'f0': 146.2, 'f0_etendue': 13.6, 'voise': 0.44, 'trou': 0.88} Mon cher client, mon cher ami, vous êtes innocent. C'est 120 euros. Et si vous me dites qu
+fini en 1200 s
+Thu Dec 24 00:53:07 UTC 2026
