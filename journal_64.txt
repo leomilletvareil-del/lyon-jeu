@@ -1,0 +1,33 @@
+(-2, 4) 7 façades à commerces, 22 panoramas utiles, 22 à recaler
+22 / 22 17 s
+22 panoramas, 0 du relevé de la Métropole ; 1 recalés à moins de 11 cm ; 21 douteux ; {} 17 s
+  poses 17 s
+  liaisons : 0 paires, 0 points ; 0 panoramas repris d’après leurs voisins 1 s
+  accord 18 s
+7 / 7 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-2, 4) 0 façades photographiées, 0.0 Mo, 18 s ; photos gardées 12M
+(-5, 4) 11 façades à commerces, 62 panoramas utiles, 62 à recaler
+62 / 62 17 s
+62 panoramas, 0 du relevé de la Métropole ; 2 recalés à moins de 11 cm ; 7 douteux ; {'pas assez de murs connus autour': 53} 17 s
+  poses 17 s
+  liaisons : 2 paires, 47 points ; 0 panoramas repris d’après leurs voisins 1 s
+  liaisons : 1 paires, 30 points ; 7 panoramas repris d’après leurs voisins 1 s
+  glissement le long de la rue, séquence 0 : [0.0, 0.0, 0.0, 0.0, -0.25, -0.25, -0.25, -0.25, -0.25] gain 0.042 ; 0 votes du relevé, écart 0.0 m
+   2 s
+  liaisons : 1 paires, 30 points ; 7 panoramas repris d’après leurs voisins 3 s
+  accord entre prises 0.041 m ; vraies fenêtres 0.041 m, tenues à part 0.045 m ( 24 ) ; relevé de la Métropole déplacé de [0.0, 0.0] m 4 s
+  hauteurs d’appareil {2510: 2.27}
+  accord 20 s
+11 / 11 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-5, 4) 0 façades photographiées, 0.0 Mo, 20 s ; photos gardées 15M
+(-3, 3) 7 façades à commerces, 75 panoramas utiles, 75 à recaler
+75 / 75 15 s
+75 panoramas, 0 du relevé de la Métropole ; 1 recalés à moins de 11 cm ; 13 douteux ; {'pas assez de murs connus autour': 61} 15 s
+  poses 15 s
+  liaisons : 0 paires, 0 points ; 0 panoramas repris d’après leurs voisins 1 s
+  accord 15 s
+7 / 7 façades, 0 photographiées 0 s
+  enseignes :  0 façades décalées de 0 m, refaites
+(-3, 3) 0 façades photographiées, 0.0 Mo, 15 s ; photos gardées 20M
