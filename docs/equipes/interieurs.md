@@ -106,7 +106,7 @@ Ordre de fabrication : planque, supérette, armurerie, vêtements, garage, bouch
 |---|---|---|---|---|
 | `armurerie_beraud` | Armurerie Béraud | 32 rue du Plat, 2e | -303, 132 | Maison de chasse en boiseries sombres, entre Bellecour et Ainay ; stand de tir au sous-sol. En plus : `escalier`, `stand`, `cible_1`, `cible_2`, `cible_3`. |
 | `quincaillerie` | Quincaillerie Grenaille | 9 rue du Griffon, 1er | 300, -1230 | Chez la Mère Grenaille : mille tiroirs de bois, échelles sur rail ; derrière, les armes ; en dessous, le stand de tir. En plus : `tiroirs`, `echelle`, `escalier`, `stand`, `cible_1`, `cible_2`, `cible_3`. |
-| `armurerie_paul_bert` | Chasse & Rivière | 36 rue Paul-Bert, 3e | 1166, 130 | Pêche, chasse, couteaux ; l'arrière-boutique vend le reste. |
+| `armurerie_paul_bert` | Chasse & Rivière | 45 rue Paul-Bert, 3e | 1215, 99 | Pêche, chasse, couteaux ; l'arrière-boutique vend le reste. |
 | `armurerie_vaise` | Au Sanglier Vert | 13 rue Marietton, 9e | -2018, -1871 | Grande surface de tir et de plein air, murs de contreplaqué, stand au fond. |
 
 **Vêtements** (genre `vetements`). Points : `comptoir`, `caisse`, `employe`, `portant_1`, `portant_2`, `portant_3`, `chaussures`, `accessoires`, `miroir`, `cabine`, `reserve`, `client_1`, `client_2`, `sortie_secours`.
@@ -165,7 +165,7 @@ Ordre de fabrication : planque, supérette, armurerie, vêtements, garage, bouch
 
 | Clé | Nom | Adresse | Porte (x, z) | Pour l’écrire |
 |---|---|---|---|---|
-| `bijouterie_valmorel` | Joaillerie Valmorel | 98 rue du Président-Édouard-Herriot, 2e | 136, -156 | Tout près de la place Bellecour, dans la rue des grands joailliers : six vitrines, atelier et coffre derrière. |
+| `bijouterie_valmorel` | Joaillerie Valmorel | 20 rue Gasparin, 2e | 83, -83 | À deux pas de la place Bellecour : six vitrines, atelier et coffre derrière. |
 | `bijouterie_aurelien` | Maison Aurélien | 30 cours Vitton, 6e | 1604, -1331 | Bijoutier discret des Brotteaux, un vigile à la porte. |
 
 **Banque** (genre `banque`). Points : `sas`, `file`, `guichet_1`, `guichet_2`, `guichet_3`, `employe_1`, `employe_2`, `employe_3`, `bureau_directeur`, `escalier`, `securite`, `tableau_electrique`, `grille`, `salle_des_coffres`, `porte_coffre`, `casier_1`, `casier_2`, `casier_3`, `mur_mitoyen`, `garde_1`, `garde_2`, `garde_3`, `client_1`, `client_2`, `client_3`, `client_4`, `client_5`, `couvert_1`, `couvert_2`, `couvert_3`, `couvert_4`, `couvert_5`, `couvert_6`, `couvert_7`, `couvert_8`, `sortie_secours`.

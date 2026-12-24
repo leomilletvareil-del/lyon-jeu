@@ -3,7 +3,7 @@
 import sys
 from synthese import *
 from paquet import ecrit; from atlas import range_
-from couleurs import releve, etalon, recale, de_la_rue
+from couleurs import releve, etalon, recale, de_la_rue, teinte_voisine
 from locaux import verrou, numerote, corrige_locaux
 from PIL import Image; import io
 from shapely.geometry import Polygon as Poly
@@ -87,7 +87,10 @@ def exporte(I, J, prov=False):
         im = []
         for b in T:
             if b['id'] not in R_: continue
-            Q = R_[b['id']]; Cb, Mr = de_la_rue(b, Q['F'], recale(b, Q['F'], Et), Dr); Ts = teinte_sure(b, Q['F'], Cb); Tf = [Mr.get(k, t) for k, t in enumerate(harmonise(b, Q['F'], Cb))]; Ts = Ts if Ts is not None or not Mr else next(iter(Mr.values())); o = dict(id=b['id'], adr=b['adr'], an=b['an'], niv=b['niv'], st=b['style'], us=b['usage'], vo=b['volets'], y0=r2(b['y0']), h=r2(b['h']), te=[205, 190, 165], tt=Q['tt'], f=[], t=[])
+            Q = R_[b['id']]; Cb, Mr = de_la_rue(b, Q['F'], recale(b, Q['F'], Et), Dr); Ts = teinte_sure(b, Q['F'], Cb); Tf = [Mr.get(k, t) for k, t in enumerate(harmonise(b, Q['F'], Cb))]; Ts = Ts if Ts is not None or not Mr else next(iter(Mr.values())); laser = b['id'].startswith('N')
+            if laser and Ts is None: Ts = teinte_neuve(b) if b.get('neuf') else teinte_voisine(b); Tf = [Ts if t is None else t for t in Tf]      # une seule couleur pour tout l'immeuble
+            plat = laser and not (not b.get('neuf') and b['h'] < 12 and b['emprise'].area < 260)      # volumes du laser : toits plats ; seules les petites maisons des communes voisines gardent des tuiles
+            o = dict(id=b['id'], adr=b['adr'], an=b['an'], niv=b['niv'], st=b['style'], us=b['usage'], vo=b['volets'], y0=r2(b['y0']), h=r2(b['h']), te=[205, 190, 165], tt=Q['tt'], f=[], t=[])
             if b['id'] in mon: o['mo'] = mon[b['id']]
             for f, r, tf in zip(b['facades'], Q['F'], Tf):
                 H = f['v1'] - f['v0']; A = f['L'] * H
@@ -106,8 +109,9 @@ def exporte(I, J, prov=False):
                 if r['lo']: lo.append((pose(e, 'lo'), mini(net8(teint(dec(r['lo']))), RED[f['cl']] * loin)))
                 elif 'aplat' in r: lo.append((pose(e, 'lo'), r['aplat']))
                 if r['px']: px.append((pose(e, 'px'), net8(teint(dec(r.get('pxh') or r['px'])))))
+            if plat: o['tt'] = [int(v * (.9 + .2 * al(b['id'] + 'toit'))) for v in (142, 140, 136)]; Q['T'] = [dict(q, m='toit_bitume') for q in Q['T']] if Q['T'] else None
             if Ts is not None: o['te'] = [int(v) for v in Ts[::-1]]
-            for t, q in zip(b['toits'], Q['T'] or [dict(m='tuile_canal', lo=None)] * len(b['toits'])):
+            for t, q in zip(b['toits'], Q['T'] or [dict(m='toit_bitume' if plat else 'tuile_canal', lo=None)] * len(b['toits'])):
                 e = dict(p=[[r2(v) for v in p] for p in t['r']], tr=[[[r2(v) for v in p] for p in z] for z in t['trous']], m=q['m'], lo=None); o['t'].append(e)
                 if q['lo']: g = dec(q['lo']); lo.append((pose_toit(e, q['uv'], g.shape[1], g.shape[0]), mini(g, RED['toit'] * loin)))
             z = Lz.get(b['id'], {}); ch = z.get('ch') if z.get('vu', 0) > .5 else Q.get('ch')      # souches, lucarnes et édicules mesurés au laser (équipe LASER) ; à défaut, souches devinées d'après leur ombre
