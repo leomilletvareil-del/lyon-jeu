@@ -90,7 +90,8 @@ export function immeuble(b, det) {
     }
     if (det === 0) return;
     // cordon de pierre au-dessus du rez-de-chaussée : cache le raccord avec le mur photographié
-    const o = B.O, co = []; for (const l of tout) { const y = l.haut || yT, c = co[co.length - 1]; if (c && Math.abs(c[2] - y) < .02) c[1] = l.u1; else co.push([l.u0, l.u1, y]); } o.mat(B.fa.taille.m, B.fa.taille.col);
+    const o = B.O, co = []; for (const l of tout) { const e = l.dv?.bandeau?.[3], y = l.haut || (e > yT - .06 ? e + .03 : yT), c = co[co.length - 1]; // jamais en travers d'une enseigne plus haute que le rez-de-chaussée
+      if (c && Math.abs(c[2] - y) < .02) c[1] = l.u1; else co.push([l.u0, l.u1, y]); } o.mat(B.fa.taille.m, B.fa.taille.col);
     for (const [a, z, y] of co) if (/moderne|contemporain/.test(b.st)) o.boite(a, z, y - .05, y + .02, 0, y > yT ? .045 : .02, 'fgdhb'); else if (det > 1) o.profil(a, z, [[0, y + .05], [.10, y + .03], [.10, y - .02], [.075, y - .045], [.05, y - .075], [.03, y - .10], [.03, y - .16], [0, y - .16]]); else o.boite(a, z, y - .12, y + .04, 0, .09, 'fgdhb'); // à hauteur de la photo là où elle dépasse
     for (const q of B.lampes) { const [x, z] = W(q[0], q[2]); sortie.lampes.push([x, q[1], z, q[3], q[4], q[5], q[6], nx, nz, q[7] ?? -1]); } for (const q of B.obst) { const [x, z] = W(q[0], q[1]); sortie.obst.push([x, z, q[2], q[3], Math.atan2(dx, dz), q[4], marche(x, z)]); }
     for (const [i0, n0, u, yy, w, l, h, vit] of B.vitres) { const [x, z] = W(u, w); sortie.vitres.push([i0, n0, x, yy, z, l, h, nx, nz, vit ?? 0]); } seuls++;

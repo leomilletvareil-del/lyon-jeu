@@ -23,7 +23,7 @@ export function lit(bat, i, ox = 0, oz = 0) { const m = bat[i++], trou = (m & 0x
 
 export class Secteurs {
   constructor(W, { base = '', flux, index }) {
-    this.W = W; this.base = base; this.flux = flux; this.S = new Map(); this.x = 1e9; this.z = 1e9; this.liste = new Set(index.secteurs('relief/r').map(([i, j]) => i + '_' + j)); this.E = new Map(); this.quandMonte = []; this.quandDemonte = [];
+    this.W = W; this.base = base; this.flux = flux; this.S = new Map(); this.x = 1e9; this.z = 1e9; const sols = new Set((index.secteurs('sol/t') || []).map(([i, j]) => i + '_' + j)); /* on ne joue que là où le sol est dessiné : le relief va plus loin */ this.liste = new Set(index.secteurs('relief/r').map(([i, j]) => i + '_' + j).filter((k) => !sols.size || sols.has(k))); this.E = new Map(); this.quandMonte = []; this.quandDemonte = [];
     for (const e of W.edges) { const v = new Set(), n = Math.max(1, Math.ceil(e.len / 40)); for (let i = 0; i <= n; i++) { pointSur(e.pts, e.cum, (e.len * i) / n, t); v.add(cleSecteur(t[0], t[1])); } e.sect = [...v]; for (const k of v) { let l = this.E.get(k); if (!l) this.E.set(k, (l = [])); l.push(e); } }
   }
   /** ce point est-il dans la ville ? */
@@ -44,7 +44,7 @@ export class Secteurs {
   *monte(q, bat, infos) {
     const W = this.W, ox = q.x - COTE / 2, oz = q.z - COTE / 2; let n = 0, o = null, rang = -1; W.oublieSol?.();
     if (bat) for (let i = 0; i < bat.length;) {
-      const b = lit(bat, i, ox, oz); i = lit.i; if (b.trou && o) o.trous.push(b.p); else { const c = boite(b.p); o = { h: b.h < 2.2 ? 12 : b.h, y0: b.y0 < -900 ? W.relief.solAt(b.p[0], b.p[1]) : b.y0, p: b.p, trous: [], b: c, matiere: undefined, monument: W.monumentDe(c, b.p) }; rang = W.placeImmeuble(o); q.im.push(rang); W.gBat.mets(o, ...c); }
+      const b = lit(bat, i, ox, oz); i = lit.i; if (b.trou && o) o.trous.push(b.p); else { const c = boite(b.p); o = { h: b.h < 2.2 ? 12 : b.h, y0: b.y0 < -900 ? W.relief.solAt(b.p[0], b.p[1]) : b.y0, p: b.p, trous: [], b: c, matiere: undefined, monument: W.monumentDe(c, b.p) }; const l = Math.min(c[2] - c[0], c[3] - c[1]); if (!o.monument && o.h > 25 && o.h > l * 4) o.h = Math.max(6, l * 2); /* cabanon qui a reçu la hauteur de la tour voisine */ rang = W.placeImmeuble(o); q.im.push(rang); W.gBat.mets(o, ...c); }
       W.monteMurs(b.p, o.y0 - 6, o.y0 + o.h, rang, q.ids); if (++n % 10 === 0) yield; if (q.fini) return;
     }
     yield; if (infos) { for (const m of infos.marches) for (let i = 1; i + 3 < m.length; i += 2) q.marches.push(W.marches.ajoute(m[i] / 10, m[i + 1] / 10, m[i + 2] / 10, m[i + 3] / 10, m[0] / 10)); yield; W.ajouteCommerces(infos.commerces, q); } yield;

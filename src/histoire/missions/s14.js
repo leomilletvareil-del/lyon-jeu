@@ -1,0 +1,22 @@
+// s14 « Collaboration » — Fine conduit, Ben lit son contrat à voix haute. Une clause abusive : on dit non (E) avant qu'il ait paraphé. Une bonne clause : on se tait.
+import { aide } from '../recit.js';
+/** clauses : [bloc, faut-il barrer ?] */
+const CLAUSES = [['c_neuf', true], ['c_bonjour', false], ['c_sourire', true], ['c_deces', true], ['c_sympa', false], ['c_malaise', true], ['c_mere', true], ['c_chat', false], ['c_grimace', true], ['c_partir', false], ['c_foie', true], ['c_merci', false]];
+
+export default {
+  id: 's14', libres: ['mauvais', 'trop', 'rate', 'apres'], ossature: 'écouter une clause, barrer ou non, en conduisant', titre: 'Collaboration', icone: 'R', de: 'ben', genre: 'annexe', une: true, apres: ['s13'], personnage: 'fine', depart: 'colbert', desc: 'Turbogone, la boisson qui débaroule, veut la voiture de Ben, son sourire et son foie. Il signe dans cinq minutes. Fine lit les petites lignes.',
+  *recit(m) {
+    const h = aide(m, 's14'), J = m.P.J, j = m.jeu, essai = !!(m.P.muet || j.faux); if (h.d('colbert') > 60) yield* h.ellipse('Place Colbert', { lieu: 'colbert' }); h.range(); const ben = h.acteur('ben', h.pres('colbert', 1.6, 0.3)), B = (o = {}) => ({ cadre: 'face', sur: ben, avec: h.moi(), ...o }), F = (o = {}) => ({ cadre: 'face', sur: h.moi(), avec: ben, ...o });
+    yield* h.scene('rendezvous', { plans: { 0: B({ dist: 1.3 }), 1: F(), 2: B({ dist: 1.15 }), 3: F(), 4: B(), 5: F({ dist: 1.15 }), 6: { cadre: 'duo', sur: ben, avec: h.moi() }, 7: F({ dist: 1.05 }) } }); const v = h.voiture('colbert@auto', { modele: ['compacte', 'citadine', 'berline'], couleur: '#c9a43a' }); yield* m.vole(v, { texte: 'Prends le volant de Ben' }); h.embarque(ben, v); yield* h.point('page_une', () => { j.joueur.attache?.(v); h.embarque(ben, v); }); const casse = h.chaque(() => { if (v.etat === 'epave' && !m.rapide) h.rate('echec_voiture'); });
+
+    // le contrat se lit en roulant ; l'ordre change à chaque fois, la dernière clause est toujours « merci »
+    const suite = m.memo(() => { const L = CLAUSES.slice(0, -1); for (let i = L.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [L[i], L[k]] = [L[k], L[i]]; } return [...L, CLAUSES[CLAUSES.length - 1]].map((c) => c[0]); }); let bons = 0; const but = h.pt('terreaux@auto'); if (!m.rapide) m.P.but(but, { libre: true }); yield* m.attend(essai ? 0.1 : 2);
+    for (const [i, c] of suite.entries()) {
+      if (m.rapide) break; const abus = CLAUSES.find((q) => q[0] === c)[1]; if (i === 6) { const r = h.joue('route'); while (!r.fini) yield; } let non = false; const inv = j.invites.point({ x: J.x, z: J.z, r: 1e4, priorite: 6, texte: 'Dire non', action: () => { non = true; } }); m.defait.push(() => inv.retire()); const f = h.joue(c); m.ligne = 'Conduis aux Terreaux. Une clause abusive : dis non (E)'; let t = 0, T = 0;
+      while (!non) { inv.x = J.x; inv.z = J.z; if (f.fini) T += m.dt; t += m.dt; m.jauge('stylo', { valeur: f.fini ? Math.max(0, 1 - T / 2.6) : 1, texte: f.fini ? 'Il va signer' : `Article ${i + 1} sur ${suite.length}`, couleur: f.fini ? 'var(--rouge)' : '' }); if (essai && t > 0.8 && abus && i % 5 !== 4) non = true; if (T > (essai ? 0.2 : 2.6)) break; yield; }
+      inv.retire(); if (non) j.dialogues?.coupe?.(); const juste = non === abus; if (juste) bons++; h.un(non ? (abus ? 'barre' : 'trop') : abus ? 'rate' : 'garde', { urgent: true }); m.jauge('stylo', { valeur: 0, texte: juste ? 'Bien lu' : 'Mal lu', couleur: juste ? '#5fae7a' : 'var(--rouge)' }); let r = 0; while (r < (essai ? 0.1 : 2.4)) { r += m.dt; yield; }
+    }
+    m.jauge('stylo', null); const net = m.memo(() => bons); yield* m.va(but, { rayon: 13, arret: true, texte: 'Place des Terreaux. On signe' }); casse(); yield* h.point('signature', () => j.joueur.attache?.(v)); ben.descend?.(); const re = h.acteur('passante', h.pres('terreaux', 1.8, 0.3), { nom: 'La représentante', avatar: 'business-female-04', habits: { couleurs: { haut: 0xc9a43a, bas: 0xb08f30 } } }); yield* h.marche(re, 'Une femme en tailleur doré attend', { rayon: 3 }); { const p = h.pres(re, 1.5, 0.9); ben.place?.(p.x, p.z, Math.atan2(re.x - p.x, re.z - p.z)); }
+    const R = (o = {}) => ({ cadre: 'face', sur: re, avec: h.moi(), dist: 1.3, ...o }), bien = net >= 9; yield* h.scene(bien ? 'bon' : 'mauvais', { plans: bien ? { 0: R(), 1: B(), 2: R({ dist: 1.1 }), 3: F(), 4: R({ dist: 1.05 }) } : { 0: R(), 1: B(), 2: F(), 3: B({ dist: 1.1 }), 4: F({ dist: 1.1 }) } }); if (bien) h.apres('apres', 500); return h.fin(bien ? 1200 : 400);
+  },
+};

@@ -1,0 +1,96 @@
+@ s14 « Collaboration » — Fine, de jour, après s13. Une marque de boisson veut la voiture de Ben, son sourire et son foie. Fine conduit, Ben lit le contrat à voix haute, une clause après l'autre. Il signe tout ce qu'on ne barre pas.
+
+== annonce [sms:ben]
+1 ben : Votre frère dit que vous lisez les petites lignes. J'ai QUE ça. Place Colbert, je signe dans cinq minutes.
+
+== rendezvous | Place Colbert. Ben, une canette dorée dans une main, quarante pages dans l'autre.
+2 ben : J'ai un sponsor ! Un vrai ! « Turbogone, la boisson qui débaroule. »
+3 fine : Vous en avez bu ?
+4 ben : Une. Hier. J'entends encore les couleurs.
+5 fine : Et vous signez ?
+6 ben : Dans cinq minutes, aux Terreaux. Le stylo est dans le contrat. Article un.
+7 fine (elle prend les clés) : Lisez. À voix haute. Je conduis, et je barre.
+8 ben : Vous barrez comment, en conduisant ?
+9 fine : Je dis non. Vous barrez.
+
+== c_neuf | Clause. À barrer.
+10 ben : « Le Créateur boit le produit neuf fois par jour, et en rit. »
+
+== c_bonjour | Clause. À garder.
+11 ben : « Le Créateur dit bonjour. »
+
+== c_sourire | Clause. À barrer.
+12 ben : « Le Créateur cède son sourire à la Marque, pour la durée de ses dents. »
+
+== c_deces | Clause. À barrer.
+13 ben : « Le paiement intervient au décès de l'une des parties. »
+
+== c_sympa | Clause. À garder.
+14 ben : « La Marque s'engage à être sympathique. »
+
+== c_malaise | Clause. À barrer.
+15 ben : « En cas de malaise, le Créateur le fait face à la caméra. »
+
+== c_mere | Clause. À barrer.
+16 ben : « Le logo figure sur la voiture, la veste, et la mère du Créateur. »
+
+== c_chat | Clause. À garder.
+17 ben : « Le Créateur garde ses clés, son nom et son chat. »
+
+== c_grimace | Clause. À barrer.
+18 ben : « Toute grimace sera facturée au Créateur, à la pièce. »
+
+== c_partir | Clause. À garder.
+19 ben : « Le Créateur peut s'en aller quand il veut. »
+
+== c_foie | Clause. À barrer.
+20 ben : « Le foie reste la propriété de la Marque. »
+
+== c_merci | Clause. À garder.
+21 ben : « À la fin, on se dit merci. »
+
+== barre [variantes] | Fine a dit non.
+22 fine : Non.
+23 fine : Barrez.
+24 fine : Certainement pas.
+25 ben : Barré ! Oh, ça fait du bien !
+
+== garde [variantes] | Fine n'a rien dit.
+26 ben : Je signe. Elle est jolie, celle-là.
+27 ben : Paraphé !
+
+== rate [variantes] | Une clause est passée.
+28 ben : Je viens de signer. J'ai peut-être vendu un organe.
+29 ben : Trop tard, c'est paraphé. J'ai mis un petit cœur.
+30 fine : Vous signez plus vite que vous ne lisez.
+
+== trop [variantes] | Fine a barré une bonne clause.
+31 ben : Oh. Celle-là, elle était gentille.
+32 fine : Réflexe. Excusez-moi. J'ai fréquenté des notaires.
+
+== route [route] | On roule. Ben a tourné la page.
+33 ben : Pourquoi vous faites ça ? Vous m'aimez pas.
+34 fine : Je n'aime pas qu'on lise mal.
+
+== bon | Place des Terreaux. Une femme en tailleur doré tourne les pages. Presque tout est barré.
+35 passante~La représentante : Il reste… « bonjour », « sympathique », et le chat.
+36 ben : C'est le meilleur contrat que j'aie jamais eu.
+37 passante~La représentante (un temps, elle retire ses lunettes) : C'est le seul que j'aurais signé, moi.
+38 fine : Il manque votre paraphe, page douze. « Merci. »
+39 passante~La représentante (elle signe) : …Merci.
+
+== mauvais | Place des Terreaux. Une femme en tailleur doré tourne les pages. Elle sourit de plus en plus.
+40 passante~La représentante : Parfait. On passera prendre le sourire jeudi.
+41 ben : Elle rigole ?
+42 fine : Non. C'est la clause trois.
+43 ben : …Je peux résilier ?
+44 fine : Au décès de l'une des parties.
+
+== apres [sms:ben] | Le soir.
+45 ben : Ma mère a encadré le contrat. Elle dit que c'est la première fois que quelqu'un me lit jusqu'au bout.
+
+== echec_voiture [variantes] | La voiture ne roule plus.
+46 ben : Attendez, c'est prévu. Article trente. « Le Créateur marche. »
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+47 basile : Quarante pages, dont cinq honnêtes. Le secrétaire les a recopiées pour lui.

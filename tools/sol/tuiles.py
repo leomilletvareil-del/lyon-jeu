@@ -2,7 +2,7 @@
 usage : tuiles.py I_J …   -> public/ville/sol/t_I_J.pk      (format : docs/equipes/rues.md)"""
 import relief1m as R1, ortho5, souterrains
 import sys, os, pickle, math, time, collections, json, zlib, functools
-import numpy as np, cv2, shapely, shapely.ops, pythoncdt as cdt
+import numba as nb, numpy as np, cv2, shapely, shapely.ops, pythoncdt as cdt
 from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 from shapely.geometry import Polygon, MultiPolygon, LineString, Point, box
@@ -40,6 +40,12 @@ class Terrain:
     def h(s, x, z): return bil(s.H2, (np.asarray(x, float) - s.x0) / 2, (np.asarray(z, float) - s.z0) / 2)
     def h1(s, x, z): return bil(s.H1, np.asarray(x, float) - s.x0, np.asarray(z, float) - s.z0)
     def k(s, x, z): return bil(s.K, (np.asarray(x, float) - s.x0) / 2, (np.asarray(z, float) - s.z0) / 2)
+    vol = None
+    def abords(s, x, z): a, b = (np.asarray(x, float) - s.x0) * 2, (np.asarray(z, float) - s.z0) * 2; return bil(s.vol[1], a, b), bil(s.vol[0], a, b)      # abords des escaliers (volees) : poids, altitude du sol
+    def sol(s, x, z):
+        y = s.h(x, z) + s.k(x, z)
+        if s.vol is not None: w, v = s.abords(x, z); y = y * (1 - w) + w * v
+        return y
     def tablier(s, x, z): return bil(s.pp, np.asarray(x, float) - s.x0, np.asarray(z, float) - s.z0)
 # ---------- murs ----------
 class Passages:
@@ -158,6 +164,7 @@ def tuile(T, cl, x0, z0, niv, pont=False):
         for g_, h_ in T.bas:
             b_ = g_.bounds; e_ = (x > b_[0]) & (x < b_[2]) & (z > b_[1]) & (z < b_[3])
             if e_.any(): w_ = np.where(e_)[0]; y[w_[shapely.contains_xy(g_, x[w_], z[w_])]] = h_
+        if T.vol is not None: w_, v_ = T.abords(x, z); y = y * (1 - w_) + w_ * (v_ - T.k(x, z))
         return y
     mp = img(U([g for c, m, t, g in cl if c in PUBLIC]), pas, ox, oz, n); g2 = np.arange(2, 128, 2.); gx, gz = [a.ravel() for a in np.meshgrid(x0 + g2, z0 + g2)]; a = ((gx - ox) / pas).astype(int); b = ((gz - oz) / pas).astype(int); y = zsol(gx, gz).reshape(63, 63)
     L = np.abs(cv2.Laplacian(y.astype(np.float32), cv2.CV_32F)).ravel(); ip = mp[b, a] > 0; dd = dl[b, a]; I_, J_ = [q.ravel() + 1 for q in np.meshgrid(np.arange(63), np.arange(63))]; r = lambda k: (I_ % k == 0) & (J_ % k == 0)
@@ -208,6 +215,16 @@ def assemble(T, t, niv, V, ctx):
         if len(be):
             i, j = be[:, 0], be[:, 1]; kb, kn = kind[be[:, 2]], kind[be[:, 3]]; bi, bj = Z[i, kb] - CREUX - .02, Z[j, kb] - CREUX - .02; hi_, hj_ = np.maximum(Z[i, kn], Z[i, kb]), np.maximum(Z[j, kn], Z[j, kb]); L_ = np.hypot(*(P[j] - P[i]).T); o_ = np.zeros(len(be)); A, B, C2, D = (np.stack([P[v, 0], y_, P[v, 1]], 1) for v, y_ in ((i, bi), (j, bj), (j, hj_), (i, hi_))); u_ = (np.c_[o_, o_], np.c_[L_, o_], np.c_[L_, hj_ - bj], np.c_[o_, hi_ - bi])
             V.quad('bordure', A, B, C2, D, *u_, .8); V.quad('bordure', B, A, D, C2, u_[1], u_[0], u_[3], u_[2], .8)
+    # cage des escaliers : ce qui domine la marche (mur, talus, trottoir) descend jusqu'à elle
+    if niv == 0 and ctx['pas'] is not None:
+        kd, zp = ctx['pas']; zp = np.r_[zp, np.inf]
+        def pied(p): d_, k_ = kd.query(p, k=6, distance_upper_bound=.9); b_ = np.where(d_ < .12, zp[k_], np.inf).min(1); return np.where(np.isfinite(b_), b_, zp[k_[:, 0]])
+        for ka in (0, 1, 2):
+            f_ = aretes(ka, 4)
+            if not len(f_): continue
+            i, j = f_[:, 0].copy(), f_[:, 1].copy(); nn = (P[i] + P[j]) / 2 - P[tri[f_[:, 2]]].mean(1); d_ = P[j] - P[i]; r = -d_[:, 1] * nn[:, 0] + d_[:, 0] * nn[:, 1] < 0; i[r], j[r] = j[r], i[r].copy(); bi, bj = pied(P[i]), pied(P[j]); hi_, hj_ = Z[i, ka], Z[j, ka]; g = np.isfinite(bi) & np.isfinite(bj) & (np.maximum(hi_ - bi, hj_ - bj) > .02) & (np.hypot(*(P[j] - P[i]).T) > .01)
+            if not g.any(): continue
+            i, j, bi, bj, hi_, hj_ = i[g], j[g], bi[g] - .3, bj[g] - .3, hi_[g], hj_[g]; hi_, hj_ = np.maximum(hi_, bi), np.maximum(hj_, bj); L_ = np.hypot(*(P[j] - P[i]).T); o_ = np.zeros(len(i)); V.quad('bordure' if ka < 2 else 'moellon', *(np.stack([P[v, 0], y_, P[v, 1]], 1) for v, y_ in ((i, bi), (j, bj), (j, hj_), (i, hi_))), np.c_[o_, o_], np.c_[L_, o_], np.c_[L_, hj_ - bj], np.c_[o_, hi_ - bi], .8)
     # murs de soutènement : faces inclinées entre le haut et le bas
     w = np.where(kind == 2)[0]
     if len(w):
@@ -235,33 +252,27 @@ def assemble(T, t, niv, V, ctx):
     return Z, ch, ht
 def dressees(P, T, seuls, x0, z0, niv, V, ctx):
     """marches, murs isolés, clôtures : éléments posés sur le sol, rangés dans la tuile de leur milieu"""
-    ici = lambda x, z: x0 <= x < x0 + 128 and z0 <= z < z0 + 128; sol = lambda p: T.h(p[:, 0], p[:, 1]) + T.k(p[:, 0], p[:, 1])
+    ici = lambda x, z: x0 <= x < x0 + 128 and z0 <= z < z0 + 128; sol = lambda p: T.sol(p[:, 0], p[:, 1])
     if niv == 0:
         import mapbox_earcut as ec
-        for c, ar in P['escaliers']:
+        for no, (c, ar) in enumerate(P['escaliers']):
             m = c[:, :2].mean(0)
             if not ici(*m): continue
             n = len(c); tri = ec.triangulate_float64(c[:, :2], np.array([n], np.uint32)).reshape(-1, 3)
             if not len(tri): continue
             e = np.roll(c[:, :2], -1, 0) - c[:, :2]; k = int(np.argmax(np.hypot(*e.T))); t = e[k] / max(np.hypot(*e[k]), 1e-6); uv = np.stack([c[:, :2] @ t, c[:, :2] @ [-t[1], t[0]]], 1); p = c[:, [0, 2, 1]]; q = p[tri]; nv = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])[:, 1]; tri[nv < 0] = tri[nv < 0][:, [0, 2, 1]]; te = .97 + .06 * (H_(round(m[0], 1)) - .5); V.tri('bordure', p[tri], uv[tri], te)
-            haut = {i for i, *_ in ar}; ce = np.array([c[:, 0].mean(), c[:, 1].mean()]); fd = min([h_ - CREUX - .02 for g_, h_ in T.bas if g_.intersects(box(*c[:, :2].min(0), *c[:, :2].max(0)))], default=99.)      # fond du bassin touché : la contremarche descend jusque-là
-            for i, y0, y1, h0, h1 in ((i_, min(p_, fd), min(q_, fd), *r_) for i_, p_, q_, *r_ in ar):                                     # contremarche, tournée vers le giron du bas ; nez usé, plus clair
-                a, b = c[i, :2], c[(i + 1) % n, :2]; L = np.hypot(*(b - a)); nn = np.array([b[1] - a[1], a[0] - b[0]]) / max(L, 1e-6); nn = nn if nn @ (ce - (a + b) / 2) > 0 else -nn; f = [[a[0], y0 - .02, a[1]], [b[0], y1 - .02, b[1]], [b[0], h1, b[1]], [a[0], h0, a[1]]]; u = [[0, 0], [L, 0], [L, h1 - y1], [0, h0 - y0]]
-                if np.cross(np.subtract(f[1], f[0]), np.subtract(f[3], f[0])) @ [nn[0], 0, nn[1]] < 0: f = [f[1], f[0], f[3], f[2]]; u = [u[1], u[0], u[3], u[2]]
-                V.quad('bordure', *f, *u, .80)
-            y = sol(c[:, :2])
-            for i in range(n):                                               # joue : ferme le giron jusque sous le sol
-                a, b = i, (i + 1) % n
-                if i in haut or ctx['joints'].get((round(c[a, 0] + c[b, 0], 1), round(c[a, 1] + c[b, 1], 1)), 0) > 1: continue
-                ya, yb = min(y[a], c[a, 2], fd) - .35, min(y[b], c[b, 2], fd) - .35; L = np.hypot(*(c[b, :2] - c[a, :2]))
+            fd = min([h_ - CREUX - .02 for g_, h_ in T.bas if g_.intersects(box(*c[:, :2].min(0), *c[:, :2].max(0)))], default=99.)      # fond du bassin touché : la contremarche descend jusque-là
+            y = sol(c[:, :2]); d_ = np.roll(c, -1, 0); L_ = np.hypot(*(d_[:, :2] - c[:, :2]).T); f_ = np.array([.12, .5, .88]); ech = (c[:, None, :2] * (1 - f_)[None, :, None] + d_[:, None, :2] * f_[None, :, None]).reshape(-1, 2); qi, qm = ctx['marches'].query(shapely.points(ech), 'dwithin', .05); g_ = qm != no; vois = np.full((len(ech), 1), np.nan)[:, 0]
+            for u_, v_ in zip(qi[g_], qm[g_]): vois[u_] = np.fmin(vois[u_], ctx['niv_marche'][v_])
+            vois = vois.reshape(n, 3); sg = 1. if ((c[:, 0] * d_[:, 1] - d_[:, 0] * c[:, 1]).sum()) > 0 else -1.
+            for i in range(n):                                               # chaque bord descend jusqu'à la marche voisine telle qu'elle est posée, ou jusque sous le sol : aucune fente, même là où le plan ne donne pas de contremarche
+                L = L_[i]; k = (i + 1) % n; ha, hb = c[i, 2], c[k, 2]
                 if L < .02: continue
-                if y[a] > c[a, 2] + .015 or y[b] > c[b, 2] + .015:              # giron plus bas que le sol voisin : la paroi se voit de l'intérieur
-                    ni = np.array([c[b, 1] - c[a, 1], c[a, 0] - c[b, 0]]) / L; ni = ni if ni @ (ce - (c[a, :2] + c[b, :2]) / 2) > 0 else -ni; f = [[c[a, 0], c[a, 2] - .02, c[a, 1]], [c[b, 0], c[b, 2] - .02, c[b, 1]], [c[b, 0], max(y[b], c[b, 2]), c[b, 1]], [c[a, 0], max(y[a], c[a, 2]), c[a, 1]]]; u = [[0, 0], [L, 0], [L, f[2][1] - f[1][1]], [0, f[3][1] - f[0][1]]]
-                    if np.cross(np.subtract(f[1], f[0]), np.subtract(f[3], f[0])) @ [ni[0], 0, ni[1]] < 0: f = [f[1], f[0], f[3], f[2]]; u = [u[1], u[0], u[3], u[2]]
-                    V.quad('bordure', *f, *u, .8)
-                nn = np.array([c[b, 1] - c[a, 1], c[a, 0] - c[b, 0]]) / L; nn = nn if nn @ ((c[a, :2] + c[b, :2]) / 2 - ce) > 0 else -nn; f = [[c[a, 0], ya, c[a, 1]], [c[b, 0], yb, c[b, 1]], [c[b, 0], c[b, 2], c[b, 1]], [c[a, 0], c[a, 2], c[a, 1]]]; u = [[0, 0], [L, 0], [L, c[b, 2] - yb], [0, c[a, 2] - ya]]
-                if np.cross(np.subtract(f[1], f[0]), np.subtract(f[3], f[0])) @ [nn[0], 0, nn[1]] < 0: f = [f[1], f[0], f[3], f[2]]; u = [u[1], u[0], u[3], u[2]]
-                V.quad('bordure', *f, *u, .84)
+                v = vois[i]; seule = np.isnan(v).any(); lo = min(np.nanmin(v) - .08 if not np.isnan(v).all() else 99., min(y[i], y[k], ha, hb) - .5 if seule else 99., fd)
+                if not seule and min(ha, hb) - (lo + .08) < .008: continue      # la voisine est au même niveau ou plus haute : c'est elle qui ferme
+                a, b = c[i, :2], c[k, :2]; f = [[a[0], lo, a[1]], [b[0], lo, b[1]], [b[0], hb, b[1]], [a[0], ha, a[1]]]; u = [[0, 0], [L, 0], [L, hb - lo], [0, ha - lo]]
+                if sg > 0: f = [f[1], f[0], f[3], f[2]]; u = [u[1], u[0], u[3], u[2]]      # face tournée vers l'extérieur
+                V.quad('bordure', *f, *u, .80 if not seule else .84)
     DH = {0: .85, 1: 1.6, 2: .75, 3: 1.3, 4: .6, 5: .5, 6: .6}
     for a, b, ep, mes, t in seuls:
         if b is None:                                                        # contour exact d'un muret relevé des deux côtés
@@ -462,6 +473,21 @@ def marques(P, T):
     else: q = {'autos': []}
     # plaques, avaloirs, regards, bouches à clé : à leur vraie place, à leur vraie taille
     d = np.load(f'{SRC}pcrs_{I}_{J}.npz'); R = [str(r) for r in d['reseaux']]; pris = []
+    if 'rail_c' in d.files:                                                  # rails du tramway et du train, chacun levé au plan à 10 cm : un trait d'acier ; traverses là où le sol est du ballast
+        c, o = d['rail_c'], d['rail_o']; RL = [shapely.simplify(LineString(c[o[i]:o[i + 1], :2].astype(float)), .015) for i in range(len(o) - 1) if o[i + 1] - o[i] > 1]; RL = [g for g in RL if g.length > .3]
+        for g in RL:
+            lr = np.asarray(seg(g, 4.).coords)[:, :2]
+            for p0, p1 in zip(lr[:-1], lr[1:]):
+                l = float(np.hypot(*(p1 - p0)))
+                if l > .04: rect((p0 + p1) / 2, math.atan2(p1[1] - p0[1], p1[0] - p0[0]), l + .04, .075, c565(.27, .27, .28)); n['rail'] += 1
+        Ba = U([g for c_, m_, t_, g in P['classes'] if c_ == 'voie_ferree'])
+        if RL and not Ba.is_empty:
+            shapely.prepare(Ba); Tr_ = STRtree(RL); pas_ = .6 if sum(g.length for g in RL) < 6000 else 1.2
+            for k_, g in enumerate(RL):
+                if not g.intersects(Ba): continue
+                for s_ in np.arange(pas_ / 2, g.length, pas_):
+                    e_, f_ = g.interpolate(max(s_ - .3, 0)), g.interpolate(min(s_ + .3, g.length)); t_ = np.array([f_.x - e_.x, f_.y - e_.y]); t_ /= np.hypot(*t_) or 1; m_ = np.array([(e_.x + f_.x) / 2, (e_.y + f_.y) / 2]); n_ = np.array([-t_[1], t_[0]]); v_ = Point(m_ + n_ * 1.5)
+                    if len(Tr_.query(v_, 'dwithin', .16)) and shapely.contains_xy(Ba, *(m_ + n_ * .75)): rect(m_ + n_ * .75, math.atan2(n_[1], n_[0]), 2.5, .24, c565(.33, .31, .28)); n['traverse'] += 1
     if 'affe_c' in d.files:
         c, o, a = d['affe_c'], d['affe_o'], d['affe_a']
         for i in range(len(a)):
@@ -635,19 +661,21 @@ def pierre(P):
     P['classes'] = o
     if nb: print('  dallages reconnus', nb, round(a), 'm2', flush=True)
 def soigne(P, T):
-    """girons dont l'altitude ne colle pas au sol (escalier de passerelle au-dessus du quai, ligne mal levée) : ils redeviennent du sol ; teintes des bassins et des ponts ; fond des bassins à plat"""
-    bons, esc, faux = [], [], []; a = np.arange(8) * math.pi / 4; dx = np.concatenate([[0], .7 * np.cos(a), 1.5 * np.cos(a)]); dz = np.concatenate([[0], .7 * np.sin(a), 1.5 * np.sin(a)]); M_ = P['marches']; tm = STRtree(M_) if M_ else None
+    """volées d'escalier : les hauteurs relatives sont celles du plan (10 cm), l'ensemble est ramené en douceur au niveau du relief ; un giron n'est rendu au sol que si son altitude ne ressemble ni au sol ni à ses voisins (escalier de passerelle, ligne mal levée, volée souterraine) ; teintes des bassins et des ponts ; fond des bassins à plat"""
+    bons, esc, faux = [], [], []; M_ = P['marches']; tm = STRtree(M_) if M_ else None; L_ = []
     for q, e in zip(M_, P['escaliers']):
-        c = e[0]; y = c[:, 2]; m = q.representative_point(); hm = float(T.h1(np.array([m.x]), np.array([m.y]))[0]); seul = not e[1] and len(tm.query(q, 'dwithin', .03)) < 2
+        c = e[0]; y = c[:, 2]
         if not np.isfinite(y).all() or np.ptp(y) > .7: faux.append(q); continue
-        ym = float(np.median(y))
-        if seul: ok = abs(ym - hm) < .35                                      # un giron isolé doit être au ras du sol
-        else: h = T.h1((c[:, :1] + dx).ravel(), (c[:, 1:2] + dz).ravel()); ok = h.min() - .4 < ym < h.max() + .4 and abs(ym - hm) < 1.3
-        (bons.append(q), esc.append(e)) if ok else faux.append(q)
-    if esc:                                                                  # les volées gardent leurs hauteurs de marche ; l'ensemble est ramené en douceur au niveau du relief publié
-        m = np.array([[q.representative_point().x, q.representative_point().y] for q in bons]); y = np.array([np.median(e[0][:, 2]) for e in esc]); de = T.h1(m[:, 0], m[:, 1]) - y; k = cKDTree(m).query_ball_point(m, 9.); D_ = np.zeros(len(m))
-        for i, v in enumerate(k): v = np.array(v); w = np.exp(-((m[v] - m[i]) ** 2).sum(1) / 18.); D_[i] = (w * de[v]).sum() / w.sum()
-        esc = [(np.c_[c[:, :2], c[:, 2] + d], [(i, a_ + d, b_ + d, c_ + d, e_ + d) for i, a_, b_, c_, e_ in ar]) for (c, ar), d in zip(esc, D_)]
+        L_.append((q, e, float(np.median(y)), not e[1] and len(tm.query(q, 'dwithin', .03)) < 2))
+    if L_:
+        m = np.array([[q.representative_point().x, q.representative_point().y] for q, *_ in L_]); hm = T.h1(m[:, 0], m[:, 1]); de = hm - np.array([y for *_, y, _ in L_]); k = cKDTree(m).query_ball_point(m, 9.); D_ = np.zeros(len(m)); seul = np.array([x[3] for x in L_])
+        for i, v in enumerate(k):                                            # écart de la volée au relief : médiane pondérée des girons voisins, insensible à une ligne mal levée
+            v = np.array(v); v = v[~seul[v]] if not seul[i] and (~seul[v]).any() else v; w = np.exp(-((m[v] - m[i]) ** 2).sum(1) / 18.); o = np.argsort(de[v]); cw = np.cumsum(w[o]); D_[i] = de[v][o][np.searchsorted(cw, cw[-1] / 2)]
+        for i, v in enumerate(k): v = np.array(v); w = np.exp(-((m[v] - m[i]) ** 2).sum(1) / 10.); de[i] = (w * D_[v]).sum() / w.sum() if not seul[i] else D_[i]      # puis lissée
+        for (q, (c, ar), y, s_), d, x in zip(L_, de, hm):
+            ok = abs(y - x) < .35 if s_ else abs(d) < 2.6 and abs(y + d - x) < .95
+            if not ok: faux.append(q); continue
+            d = 0. if s_ else d; bons.append(q); esc.append((np.c_[c[:, :2], c[:, 2] + d], [(i, a_ + d, b_ + d, c_ + d, e_ + d) for i, a_, b_, c_, e_ in ar]))
     P['marches'], P['escaliers'] = bons, esc; pal = P['palette']
     if faux: pal.append(DEF['dalles']); P['classes'].append(('place', 'dalles', len(pal) - 1, U(faux)))
     pal.append((.20, .27, .24)); k = len(pal) - 1; T.bas = []
@@ -760,8 +788,58 @@ def rubans(P, T, saut=.35, pente=.10, tetes=()):
                 if not G.is_empty: P['ponts'].append((*tc[:3], G)); aire += G.area
             nb += 1
     T.H2 = T.H2 + (T.H1 - H0)[::2, ::2][:T.H2.shape[0], :T.H2.shape[1]]; return nb, aire
+@nb.njit(cache=True)
+def _detend(h, mu, A, B, L, tours):
+    """rapproche deux à deux les altitudes trop écartées, chacune selon sa liberté, jusqu'à ce que tout se monte"""
+    for k in range(tours):
+        m = 0.
+        for e in range(len(A)):
+            a, b = A[e], B[e]; d = h[a] - h[b]; x = abs(d) - L[e]; s = mu[a] + mu[b]
+            if x <= 0 or s <= 0: continue
+            x = x if d > 0 else -x; h[a] -= x * mu[a] / s; h[b] += x * mu[b] / s; m = max(m, abs(x))
+        if m < .003: return k
+    return tours
+def volees(P, T, pas=.21):
+    """marches, paliers et abords mis d'accord : d'une marche à la suivante, ou de la marche au sol, jamais plus de 21 cm ; ce que le relevé a manqué (marches cachées sous un arbre, ligne mal levée) est réparti sur la volée et son palier. Les chaussées ne bougent pas, un mur ou une clôture coupe le lien. Le sol des abords (3 m) suit : T.vol"""
+    M_, E_ = P['marches'], P['escaliers']; T.vol = None
+    if not M_: return 0, 0.
+    e = .5; N = 2 * T.n + 1; pt = lambda g, r: [np.round((np.asarray(c.coords)[:, :2] - [T.x0, T.z0]) / r * 16).astype(np.int32) for q in polys(g) for c in [q.exterior, *q.interiors]]; S = np.zeros((N, N), np.uint8); W = np.zeros((2 * N, 2 * N), np.uint8)
+    for q in M_: c = pt(q, e); cv2.fillPoly(S, c, 1, cv2.LINE_8, 4); cv2.polylines(S, c, True, 1, 1, cv2.LINE_8, 4)
+    d = ndi.distance_transform_edt(~(S > 0)) * e; pr = d < 4.
+    for c, m, t, g in P['classes']:
+        if c in ('mur', 'eau'): [cv2.fillPoly(W, pt(q, e / 2), 1, cv2.LINE_8, 4) for q in polys(g)]
+    if not P['B'].is_empty: [cv2.fillPoly(W, pt(q, e / 2), 1, cv2.LINE_8, 4) for q in polys(P['B'])]
+    for l in [a for a, t in P['murs']] + [c for c in P['clotures']]: cv2.polylines(W, [np.round((np.asarray(l, float)[:, :2] - [T.x0, T.z0]) / (e / 2) * 16).astype(np.int32)], False, 1, 1, cv2.LINE_8, 4)
+    route = np.zeros((N, N), np.uint8); [cv2.fillPoly(route, pt(q, e), 1, cv2.LINE_8, 4) for c, m, t, g in P['classes'] if c in ('chaussee', 'voie_ferree') for q in polys(g)]
+    jj, ii = np.nonzero(pr & (W[:2 * N:2, :2 * N:2] == 0)); x, z = T.x0 + ii * e, T.z0 + jj * e; tm = STRtree(M_); dans = np.zeros(len(x), bool); dans[tm.query(shapely.points(x, z), 'intersects')[0]] = True; jj, ii, x, z = jj[~dans], ii[~dans], x[~dans], z[~dans]
+    n = len(M_); num = np.full((N, N), -1); num[jj, ii] = n + np.arange(len(x)); y0 = np.array([float(np.median(c[:, 2])) for c, _ in E_]); h0 = np.r_[y0, T.h1(x, z) + T.k(x, z)]; h = h0.copy(); mu = np.r_[np.ones(n), np.clip((4. - d[jj, ii]) / 2.5, 0, 1) * (route[jj, ii] == 0)]; A, B, L = [], [], []
+    for dj, di in ((0, 1), (1, 0)):                                          # du sol au sol : la pente du terrain, ou 12 %
+        k = (jj + dj < N) & (ii + di < N); a = num[jj[k], ii[k]]; b = num[jj[k] + dj, ii[k] + di]; o = (b >= 0) & (W[2 * jj[k] + dj, 2 * ii[k] + di] == 0); a, b = a[o], b[o]; dl = np.abs(h0[a] - h0[b]); A.append(a); B.append(b); L.append(np.maximum(np.minimum(dl, .3), .06))
+    ax = []
+    for q in M_: c = np.asarray(q.minimum_rotated_rectangle.exterior.coords)[:4] if q.area > 1e-4 else np.zeros((4, 2)); v = np.roll(c, -1, 0) - c; l = np.hypot(*v.T); k = int(np.argmax(l[:2])); ax.append((v[k] / max(l[k], 1e-6), l[k] / max(l[1 - k], 1e-6)))
+    a_, b_ = tm.query(M_, 'dwithin', .04); o = a_ < b_; a_, b_ = a_[o], b_[o]; Mo = np.array(M_, object); cm_ = shapely.get_coordinates(shapely.centroid(Mo)); cm = shapely.intersection(shapely.boundary(Mo[a_]), shapely.buffer(Mo[b_], .05)); lo = shapely.length(cm); P1 = []
+    for a, b, g, l in zip(a_, b_, cm, lo):                                   # de marche à marche, par le long côté
+        if l < .25 or abs(y0[a] - y0[b]) > 1.2: continue
+        c = shapely.get_coordinates(g); c = c - c.mean(0); v = np.linalg.svd(c, full_matrices=False)[2][0] if len(c) > 1 else ax[a][0]
+        if any(ax[k][1] > 1.8 and abs(v @ ax[k][0]) < .6 for k in (a, b)): continue
+        P1.append((a, b, pas))
+    q_ = shapely.points(x, z); g_, m_ = tm.query(q_, 'dwithin', .75)
+    if len(g_):
+        s_ = shapely.shortest_line(Mo[m_], q_[g_]); c = shapely.get_coordinates(s_).reshape(-1, 2, 2); v = c[:, 1] - c[:, 0]; l = np.hypot(*v.T); li = np.ones(len(l), bool)
+        for f in (.0, .35, .7): p = c[:, 0] + v * f; li &= W[np.clip(np.round((p[:, 1] - T.z0) / (e / 2)).astype(int), 0, 2 * N - 1), np.clip(np.round((p[:, 0] - T.x0) / (e / 2)).astype(int), 0, 2 * N - 1)] == 0
+        cote = collections.defaultdict(list)                                 # par quel côté une marche touche-t-elle ses voisines ? le sol n'est lié que là où il n'y a pas d'autre marche
+        for a, b, *_ in P1: w = cm_[b] - cm_[a]; cote[a].append(w); cote[b].append(-w)
+        for a, b, u, r, k in zip(m_, g_, v, l, li):                          # de la marche au sol, au bout de la volée seulement : sur les côtés, une joue ferme le vide
+            if not k or r < .03 or abs(y0[a] - h0[n + b]) > 1.2 or ax[a][1] > 1.5 and abs(u @ ax[a][0]) / r > .5 or any(u @ w > .5 * r * np.hypot(*w) for w in cote[a]): continue
+            P1.append((a, n + b, pas - .02 + .12 * r))
+    if P1: p = np.array(P1); A.append(p[:, 0].astype(int)); B.append(p[:, 1].astype(int)); L.append(p[:, 2])
+    A, B, L = np.concatenate(A).astype(np.int64), np.concatenate(B).astype(np.int64), np.concatenate(L).astype(float); _detend(h, mu.astype(float), A, B, L, 1500); de = h[:n] - y0
+    for k in np.nonzero(np.abs(de) > .004)[0]: c, ar = E_[k]; w = float(de[k]); E_[k] = (np.c_[c[:, :2], c[:, 2] + w], [(i, p + w, q + w, r + w, s + w) for i, p, q, r, s in ar])
+    Hv = np.zeros((N, N)); ok = np.zeros((N, N), bool); Hv[jj, ii] = h[n:]; ok[jj, ii] = True
+    if ok.any(): Hv = Hv[tuple(ndi.distance_transform_edt(~ok, return_distances=False, return_indices=True))]; T.vol = (Hv, np.clip((3. - d) / 1.8, 0, 1) * (ndi.distance_transform_edt(~ok) < 2.5))
+    r = np.abs(h[A] - h[B]) - L; return int((np.abs(de) > .05).sum()), float(np.max(r[A < n], initial=0.))
 def secteur(I, J):
-    t0 = time.time(); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); T = Terrain(I, J, P); accorde(P); pierre(P); soigne(P, T); pe = perrons(P, T); jo = jonctions(P, T); pe and print('  perrons laissés aux monuments :', pe, 'marches ôtées', flush=True); print('  bouts de ponts : rue relevée', jo[0], 'm2, tablier prolongé', round(jo[1]), 'm2', flush=True); tun_ = souterrains.prepare(T, I, J); ru = rubans(P, T, tetes=[t_ for g_ in tun_ for t_ in g_.tetes]); print('  rues remises en pente douce', ru[0], 'endroits, dalles', round(ru[1]), 'm2', flush=True); bandes, seuls = murs(P, T); trous = U(P['marches']); bandes = bandes.difference(trous); PA = Passages(P, T); ouvre = PA.coupe(bandes); n0 = len(seuls); bandes = bandes if ouvre.is_empty else MultiPolygon([q for q in polys(bandes.difference(ouvre)) if q.area > .15])
+    t0 = time.time(); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); T = Terrain(I, J, P); accorde(P); pierre(P); soigne(P, T); pe = perrons(P, T); jo = jonctions(P, T); pe and print('  perrons laissés aux monuments :', pe, 'marches ôtées', flush=True); print('  bouts de ponts : rue relevée', jo[0], 'm2, tablier prolongé', round(jo[1]), 'm2', flush=True); tun_ = souterrains.prepare(T, I, J); ru = rubans(P, T, tetes=[t_ for g_ in tun_ for t_ in g_.tetes]); print('  rues remises en pente douce', ru[0], 'endroits, dalles', round(ru[1]), 'm2', flush=True); vo = volees(P, T); print('  volées accordées : marches déplacées', vo[0], 'écart restant', round(vo[1], 2), 'm', flush=True); bandes, seuls = murs(P, T); trous = U(P['marches']); bandes = bandes.difference(trous); PA = Passages(P, T); ouvre = PA.coupe(bandes); n0 = len(seuls); bandes = bandes if ouvre.is_empty else MultiPolygon([q for q in polys(bandes.difference(ouvre)) if q.area > .15])
     def libre(q):
         if q[1] is not None: return not PA.barre(q[0], q[1])
         r = np.asarray(q[0].minimum_rotated_rectangle.exterior.coords)[:4]; e = np.hypot(*(np.roll(r, -1, 0) - r).T); i = int(np.argmax(e[:2])); return not PA.barre((r[i] + r[(i + 3) % 4]) / 2, (r[(i + 1) % 4] + r[(i + 2) % 4]) / 2)
@@ -773,10 +851,8 @@ def secteur(I, J):
             if r is not None and not z.is_empty: cl.append((*r[:3], z)); g = MultiPolygon(polys(g.difference(ouvre)))
         if c == 'mur': c, m, t = 'cour', 'beton', next((k for k, p in enumerate(P['palette']) if k and abs(p[0] - DEF['beton'][0]) < .06), 1)
         q = g.difference(bandes) if not bandes.is_empty and g.intersects(bandes) else g; q = MultiPolygon(polys(q)); cl += [(c, m, t, q)] if not q.is_empty else []
-    clL = [q if q[0] != 'trou' else ('marches', 'bordure', 0, q[3]) for q in cl]; E = [q for c, m, t, g in cl if c == 'eau' for q in polys(seg(g, 60))]; joints = collections.Counter()
-    for c, ar in P['escaliers']:
-        for a, b in zip(c, np.roll(c, -1, 0)): joints[(round(a[0] + b[0], 1), round(a[1] + b[1], 1))] += 1
-    Bl = lignes(seg(P['B'].boundary, 60)); clo = clotures(P); n0 = len(clo); clo = [q for q in clo if not PA.barre(q[0], q[1])]; print('  en travers des rues : murs ouverts', retires[0], 'murets', retires[1], 'garde-corps', n0 - len(clo), flush=True); ctx = dict(eau=STRtree(E) if E else None, marches=STRtree(P['marches']), clot=STRtree([LineString([a, b]) for a, b, h in clo]), cl_seg=clo, bati=STRtree(np.array([LineString(c) for l in Bl for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 12)) if len(c) > 1], object)) if Bl else None, joints=joints, axes=orientation(P), poses=poses(P), tunnels=tun_, obst=[], soutien=STRtree(polys(bandes)) if not bandes.is_empty else None, passages=PA); ctx['cl_y'] = niveaux(clo, T, ctx['marches'] if P['marches'] else None, U([g for *_, g in P['ponts']]).buffer(.8).difference(ponts_modeles()) if P['ponts'] else None); M, n = marques(P, T); it, meta, tot = {}, {}, np.zeros(2); print('  prêt', round(time.time() - t0, 1), 's', dict(n), 'murs isolés', len(seuls), 'clôtures', len(clo), flush=True)
+    clL = [q if q[0] != 'trou' else ('marches', 'bordure', 0, q[3]) for q in cl]; E = [q for c, m, t, g in cl if c == 'eau' for q in polys(seg(g, 60))]
+    Bl = lignes(seg(P['B'].boundary, 60)); clo = clotures(P); n0 = len(clo); clo = [q for q in clo if not PA.barre(q[0], q[1])]; print('  en travers des rues : murs ouverts', retires[0], 'murets', retires[1], 'garde-corps', n0 - len(clo), flush=True); ctx = dict(eau=STRtree(E) if E else None, marches=STRtree(P['marches']), clot=STRtree([LineString([a, b]) for a, b, h in clo]), cl_seg=clo, bati=STRtree(np.array([LineString(c) for l in Bl for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 12)) if len(c) > 1], object)) if Bl else None, niv_marche=np.array([float(np.median(c[:, 2])) for c, _ in P['escaliers']]), axes=orientation(P), poses=poses(P), tunnels=tun_, obst=[], soutien=STRtree(polys(bandes)) if not bandes.is_empty else None, passages=PA, pas=(lambda q: (cKDTree(q[:, :2]), q[:, 2]))(np.concatenate([c for c, _ in P['escaliers']])) if P['escaliers'] else None); ctx['cl_y'] = niveaux(clo, T, ctx['marches'] if P['marches'] else None, U([g for *_, g in P['ponts']]).buffer(.8).difference(ponts_modeles()) if P['ponts'] else None); M, n = marques(P, T); it, meta, tot = {}, {}, np.zeros(2); print('  prêt', round(time.time() - t0, 1), 's', dict(n), 'murs isolés', len(seuls), 'clôtures', len(clo), flush=True)
     for i in range(I * 4, I * 4 + 4):
         for j in range(J * 4, J * 4 + 4):
             for niv in (0, 1):

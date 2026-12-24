@@ -61,9 +61,9 @@ export class Circulation {
       this.R.hash.autour(J.x, J.z, rMax, (id) => { const e = this.R.edges[Math.floor(M[id] / 4096)]; if (vu.has(e) || e.t > 7 || e.len < 14 || ((e.b || e.t === 0 || e.tunnel) && this.absent(e)) || (e.tunnel && e.len > 500 && !this.R.sousTerre)) return; vu.add(e); pointSur(e.pts, e.cum, e.len / 2, t4); const p = e.len * [2.6, 2.9, 2.4, 1.5, 0.8, 0.32, 0.10, 0.03][e.t] * (e.o ? this.R.nbFiles(e) : this.R.nbFiles(e) * 2) / 2 * poids(Math.hypot(t4[0] - J.x, t4[1] - J.z)); tot += p; out.push([tot, e]); });
       this.cand = out; this.tot = tot;
     }
-    if (!this.cand.length) return;
+    if (!this.cand.length) { this.premier = false; return; }
     const voulu = Math.min(this.actif, Math.round(this.actif * (this.part ?? 1) * this.densite * borne(this.tot / 950, 0.15, 1)));
-    let essais = 0; const lot = this.premier ? 400 : 6; while (this.cars.length < voulu && essais++ < lot) this.apparait(J, cam, this.premier);
+    let essais = 0; const lot = this.premier ? 50 : 6; while (this.cars.length < voulu && essais++ < lot) this.apparait(J, cam, this.premier); if (this.premier && (this.cars.length >= voulu || (this.nPremier = (this.nPremier || 0) + 1) >= 8)) { this.premier = false; this.nPremier = 0; }
   }
   apparait(J, cam, partout) {
     const a = this.r() * this.tot; let lo = 0, hi = this.cand.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (this.cand[m][0] < a) lo = m + 1; else hi = m; }
@@ -135,7 +135,7 @@ export class Circulation {
         if (n.out.length + n.deg > 3 && !affole && !this.libre(c, n, D)) { const d = D - av - 0.4; c.cede = true; if (d > -1.5 && d < gap) { gap = Math.max(0.05, d); vd = 0; c.gene = 'priorite'; } }
       }
       // arrêt de bus
-      if (c.modele === 'bus' && P.e.arrets) for (const q of P.e.arrets) if (q.dir === P.dir && c.vuArret !== q) { const d = (P.dir > 0 ? q.s - P.ra : P.e.len - q.s - P.rb) - c.s; if (d > -1 && d < 40) { if (d < 1.2 && v < 0.6) { c.vuArret = q; c.arret = 7 + this.r() * 6; } else vl = Math.min(vl, approche(d - 0.6, 0, 1.3)); } }
+      if (c.modele === 'bus' && P.e.arrets) for (const q of P.e.arrets) if (q.dir === P.dir && !c.vusArrets?.includes(q)) { const d = (P.dir > 0 ? q.s - P.ra : P.e.len - q.s - P.rb) - c.s; if (d > -1 && d < 40) { if (d < 1.2 && v < 0.6) { (c.vusArrets ||= []).push(q); if (c.vusArrets.length > 6) c.vusArrets.shift(); /* deux poteaux côte à côte : le bus ne repartait jamais, il s'arrêtait à l'un puis à l'autre */ c.arret = 7 + this.r() * 6; } else vl = Math.min(vl, approche(d - 0.6, 0, 1.3)); } }
     }
     if (c.arret > 0) { c.lim = 0; c.gap = 1e9; return; }
     // obstacles sur le chemin
@@ -229,7 +229,7 @@ export class Circulation {
   }
 
   maj(dt, J, cam) {
-    this.feux(dt); this.tPeuple -= dt; if (this.tPeuple <= 0) { this.tPeuple = 0.12; this.peuple(J, cam); this.premier = false; }
+    this.feux(dt); this.tPeuple -= dt; if (this.tPeuple <= 0) { this.peuple(J, cam); this.tPeuple = this.premier ? 0 : 0.12; }
     const cars = this.cars;
     for (let i = cars.length - 1; i >= 0; i--) {
       const c = cars[i], d = long(c.x - J.x, c.z - J.z);

@@ -47,7 +47,14 @@ def prismes(m, Z, i0, j0, x0, z0):
     for i in sorted(P, key=lambda i: -h[i]):
         if all(abs(i - j) > 2.6 for j in pics): pics.append(i)
     if not pics: pics = [int(np.argmax(h))]
-    niv = np.array([np.median(v[np.abs(v - e0 - i - .5) < 1.6]) for i in sorted(pics[:14])]); f = ndi.median_filter(np.where(np.isfinite(z), z, np.nanmedian(v)), 5); q = np.abs(f[..., None] - niv).argmin(-1); q[~m] = -1; out = []; k = np.ones((7, 7), np.uint8)
+    niv = [float(np.median(v[np.abs(v - e0 - i - .5) < 1.6])) for i in pics[:14]]
+    for _ in range(10):                                                      # toits étagés ou inclinés (tours) : aucun palier ne domine, on ajoute des niveaux tant qu'il reste 25 m2 à plus de 5 m de tous les autres
+        r = v[np.abs(v[:, None] - np.array(niv)[None]).min(1) > 5] if len(niv) else v
+        if len(r) < 400: break
+        g, b = np.histogram(r, np.arange(r.min(), r.max() + 5, 4.)); i = int(g.argmax()); w = r[(r >= b[i]) & (r < b[i + 1])]
+        if len(w) < 160: break
+        niv.append(float(np.median(w)))
+    niv = np.array(sorted(niv)); f = ndi.median_filter(np.where(np.isfinite(z), z, np.nanmedian(v)), 5); q = np.abs(f[..., None] - niv).argmin(-1); q[~m] = -1; out = []; k = np.ones((7, 7), np.uint8)
     for a in range(len(niv)):                                                # du plus bas au plus haut : chaque palier porte ceux du dessus
         w = cv2.morphologyEx(cv2.morphologyEx((q >= a).astype(np.uint8), cv2.MORPH_OPEN, k), cv2.MORPH_CLOSE, k)
         for g in contour(w, i0, j0, x0, z0):

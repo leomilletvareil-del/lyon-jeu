@@ -92,6 +92,17 @@ Lu : REPRISE, CONTRAT, CONTRAT2, VISION, équipes gens / jeu / véhicules, tout 
 - **Parachute** prêt pour ACTIVITÉS (`shots/gens/film/parachute.jpg`), **lèvres** sur les voix de SON.
 - Chute à moto dans le vrai jeu : corps entier, `shots/gens/ferme7/m01_choc.jpg` à `m05_releve.jpg`. Terrasses pleines : `g02_saint_jean.jpg`, `g11_terrasse.jpg`.
 - Vrai Mac du chef (`shots/mac5`, avant ces changements) : `gens` 0,4 à 1,8 ms aux Terreaux, Jacobins, quai ; 6 ms rue de la République quand tout le reste rame (neuf images par seconde).
+- **Versé après la publication de 7 h 23** (pas encore en ligne) : graphe des trottoirs repris sans tout refaire quand on avance (2 à 8 ms, seuls les nouveaux tronçons sont fabriqués, chacun garde sa rue), foule allégée quand le jeu tourne lentement et en cas de panique au loin, caméra qui tombe avec le joueur dans une longue chute, parachute (ouverture plus franche, jambes pendantes). Mesuré : 0,6 à 1,2 ms par image pour 154 personnes.
+- Vrai Mac de 6 h 58 (LUMIÈRE, `lumiere-065801`), dans le jeu, Chrome et Safari : personnages intacts, `gens` 0,4 à 1,4 ms une fois installé, 1,25 rue de la République (3 à 6 avant).
+- Parachute dans le vrai jeu au-dessus de Bellecour : `shots/gens/ferme10/p02_voile.jpg`, `p03_pose.jpg`.
 ### En cours
-- Copie de travail `/tmp/devgens` : graphe des trottoirs repris sans tout refaire quand on avance (2 à 8 ms au lieu de tout reconstruire), foule allégée quand le jeu tourne lentement. À verser dans `src/gens/foule.js` après la publication de 7 h 30.
-- Mac : `mac2` (`lumiere-070627`) -> `shots/gens/mac2`, trois niveaux de près. Ferme : `mvt8`, `mvt9`.
+- Ferme : `mvt10-072055` (dames et taches de sang de près) -> `shots/gens/ferme10` ; `mvt11-073512` (niveaux moyen et lointain de près, parachute) -> `shots/gens/ferme11`. Mac : `lumiere-071839` (le vrai jeu, Chrome et Safari, `tools/gens/mac_jeu.mjs`) -> `shots/gens/mac3` ; `lumiere-070627` a été annulé avant de tourner.
+- Taches de sang sur les vêtements : vues dans le vrai jeu (`shots/gens/ferme10/s02_taches.jpg`), trop vives et trop striées ; assombries et plus compactes (`shots/gens/film/taches.jpg`), allumées aux niveaux haut et moyen. À revoir une fois dans le jeu.
+### Reste à faire
+- Chiens tenus en laisse : aucun modèle réaliste libre trouvé. Files de boulangerie qui avancent. Tenues selon la pluie au-delà du parapluie. Gens de la foule lointaine toujours sur des cycles.
+
+## 7 h 54, 24 décembre
+- **Le regard vertical était à l'envers** (depuis le début) : on baissait la tête vers quelqu'un de plus haut, on la levait vers quelqu'un de plus bas ; même chose pour la cambrure du buste quand on vise haut ou bas, et l'essoufflement penchait en arrière. Corrigé dans `corps.js` (`e.tangage` positif = tête basse). `tools/gens/essai.sh signe` le mesure.
+- Regard d'une personne assise (demande d'HISTOIRE, 7 h 44) : l'inclinaison que donne la capture est mesurée sur la dernière pose et rattrapée ; la tête arrive à 1 à 5 degrés de la personne regardée, assise, attablée ou debout (`essai.sh assis`). Sans cible, un assis relève la tête de 60 %. Foule assise : même correction, fixe.
+- Debout, la jambe d'appui se tend (elle gardait 18 degrés de flexion à cause du calage des pieds) : c'est ce qui donnait à Fine l'air de plier les genoux.
+- Têtes du niveau lointain moins simplifiées (au téléphone il commence à 9 m) : `base.pk` refait à 7 h 43, 673 k coins sur 1 048 k. À vérifier sur `loin_0..10` (ferme).

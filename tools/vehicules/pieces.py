@@ -16,7 +16,7 @@ ALPHA = dict(verre=.26, verre_depoli=.90, verre_flou=.10, verre_teinte=.54, verr
 FEU = dict(rien=0, croisement=1, jour=2, arriere=3, stop=4, clign_g=5, clign_d=6, recul=7, ecran=8, girouette=9, gyro_a=10, gyro_b=11, taxi=12, plafond=13, route=14, plaque_n=15, decor=16, compteur=17, calandre=18, gyro_orange=19, neon=20, fanal=21)
 PIECES = ['caisse', 'capot', 'coffre', 'porte_avg', 'porte_avd', 'porte_arg', 'porte_ard', 'pc_av', 'pc_ar', 'retro_g', 'retro_d', 'volant', 'aileron', 'mobile1', 'mobile2', 'mobile3', 'battant_g', 'battant_d', 'mobile4', 'mobile5']
 VITRES = {n: i+1 for i, n in enumerate(['pare_brise', 'lunette', 'avg', 'avd', 'arg', 'ard', 'cg', 'cd', 'opt_avg', 'opt_avd', 'opt_arg', 'opt_ard', 'toit', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11'])}
-OPTIONS = dict(rien=0, barres=1, galerie=2, coffre_toit=3, aileron=4, antenne=5, autocollants=6, bache=7, attelage=8, gyrophare=9, lumineux=10, toit=32)  # toit : deuxième couleur (toit contrasté, bandes)
+OPTIONS = dict(rien=0, barres=1, galerie=2, coffre_toit=3, aileron=4, antenne=5, autocollants=6, bache=7, attelage=8, gyrophare=9, lumineux=10, rames=12, toit=32)  # toit : deuxième couleur (toit contrasté, bandes)
 class Lot:
     """Une pile de morceaux. mat : nom de matière ou tableau de noms par triangle."""
     def __init__(s): s.P, s.N, s.F, s.T, s.B, s.C, s.U, s.n = [], [], [], [], [], [], [], 0
