@@ -1,0 +1,62 @@
+[    1s] lot 3 ['1,0', '2,0'] 2 secteurs 2836 immeubles, 4 cœurs
+[    5s] kit en place
+[    4s] bloc (2, 0) 1677 immeubles dont 1199 neufs, 28 disparus
+[    4s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[   13s] bloc (1, 0) 4133 immeubles dont 867 neufs, 87 disparus
+[   14s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[   15s] façades {'rue': 7371, 'pignon': 1167, 'cour': 3245}
+[   16s] 180 commerces 245 numéros 111 seuils placés
+[   16s] bloc (2, 0) 719 immeubles 7 secteurs dont 7 nouveaux ou changés
+[   76s] façades {'rue': 24864, 'cour': 19656, 'pignon': 7853}
+[   79s] 2735 commerces 3795 numéros 4306 seuils placés
+[   80s] bloc (1, 0) 3334 immeubles 16 secteurs dont 16 nouveaux ou changés
+[   86s] blocs assemblés
+[   86s] photos : 2836 fichiers 
+[  106s] outils compilés
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/facades.py", line 48, in vues_rue
+    return I, J, len(B), *(rue.prepare_vues(I, J, F, set(B)) if B else (0, 0, 0)), round(time.time() - t)
+                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/rue.py", line 258, in prepare_vues
+    if Nn: T |= {k for K in plan_vues(Nn, np.nonzero((P['t'] > RECENT) & (P['dens'] != 16))[0]).values() for k in K}
+           ^
+UnboundLocalError: cannot access local variable 'T' where it is not associated with a value
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/facades.py", line 48, in vues_rue
+    return I, J, len(B), *(rue.prepare_vues(I, J, F, set(B)) if B else (0, 0, 0)), round(time.time() - t)
+                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/rue.py", line 258, in prepare_vues
+    if Nn: T |= {k for K in plan_vues(Nn, np.nonzero((P['t'] > RECENT) & (P['dens'] != 16))[0]).values() for k in K}
+           ^
+UnboundLocalError: cannot access local variable 'T' where it is not associated with a value
+[  107s] vues de rue : 0 façades mal vues d’avion, 0 servies, 0 panoramas, 0 sûrs
+[  205s] 24 / 358 immeubles
+[  205s] lecture finie, 117 s de processeur
+[  205s] couleurs relevées dans la rue : 0 façades sur 0 
+(6, 3) 28 immeubles 2 pages loin 4 pages proches 0.47 0.31 Mo rue : {'bon': '52%', 'illisible': '1%', 'mur': '1%', 'partiel': '11%', 'synthèse': '35%'}
+(8, 2) 330 immeubles 1 pages loin 5 pages proches 0.72 0.34 Mo rue : {'bon': '9%', 'illisible': '3%', 'mur': '0%', 'partiel': '1%', 'synthèse': '87%'}
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/facades.py", line 101, in controle
+    try: outils(); import voir; voir.planche_rue(I, J, p, 26)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/voir.py", line 28, in planche_rue
+    planche(C, out, W=1900, H=260)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/base.py", line 148, in planche
+    os.makedirs(os.path.dirname(chemin), exist_ok=True); cv2.imwrite(chemin, out, [cv2.IMWRITE_JPEG_QUALITY, 88])
+                                                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.0.0) /io/opencv/modules/imgcodecs/src/loadsave.cpp:1174: error: (-215:Assertion failed) !_img.empty() in function 'imwrite'
+
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/facades.py", line 101, in controle
+    try: outils(); import voir; voir.planche_rue(I, J, p, 26)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/voir.py", line 28, in planche_rue
+    planche(C, out, W=1900, H=260)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/base.py", line 148, in planche
+    os.makedirs(os.path.dirname(chemin), exist_ok=True); cv2.imwrite(chemin, out, [cv2.IMWRITE_JPEG_QUALITY, 88])
+                                                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.0.0) /io/opencv/modules/imgcodecs/src/loadsave.cpp:1174: error: (-215:Assertion failed) !_img.empty() in function 'imwrite'
+
+[  218s] 2 secteurs sur 2 en 3.6 min

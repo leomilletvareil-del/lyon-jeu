@@ -1,0 +1,37 @@
+[    0s] lot 0 ['0,0'] 1 secteurs 3947 immeubles, 4 cœurs
+[    4s] kit en place
+[   21s] bloc (0, 0) 5463 immeubles dont 103 neufs, 69 disparus
+[   22s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[   96s] façades {'cour': 26097, 'rue': 18028, 'pignon': 11771}
+[  100s] 3161 commerces 4659 numéros 8330 seuils placés
+[  101s] bloc (0, 0) 3992 immeubles 16 secteurs dont 16 nouveaux ou changés
+[  107s] blocs assemblés
+[  107s] photos : 3947 fichiers 
+[  119s] outils compilés
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/facades.py", line 48, in vues_rue
+    return I, J, len(B), *(rue.prepare_vues(I, J, F, set(B)) if B else (0, 0, 0)), round(time.time() - t)
+                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/rue.py", line 258, in prepare_vues
+    if Nn: T |= {k for K in plan_vues(Nn, np.nonzero((P['t'] > RECENT) & (P['dens'] != 16))[0]).values() for k in K}
+           ^
+UnboundLocalError: cannot access local variable 'T' where it is not associated with a value
+[  120s] vues de rue : 0 façades mal vues d’avion, 0 servies, 0 panoramas, 0 sûrs
+[  154s] 48 / 380 immeubles
+[  196s] 264 / 380 immeubles
+[  210s] lecture finie, 254 s de processeur
+[  210s] couleurs relevées dans la rue : 0 façades sur 0 
+(2, 3) 380 immeubles 2 pages loin 8 pages proches 1.51 0.79 Mo rue : {'bon': '41%', 'illisible': '1%', 'mur': '1%', 'partiel': '43%', 'synthèse': '14%'}
+Traceback (most recent call last):
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/ferme/facades.py", line 101, in controle
+    try: outils(); import voir; voir.planche_rue(I, J, p, 26)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/voir.py", line 28, in planche_rue
+    planche(C, out, W=1900, H=260)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lyon-jeu/lyon-jeu/tools/facades/base.py", line 148, in planche
+    os.makedirs(os.path.dirname(chemin), exist_ok=True); cv2.imwrite(chemin, out, [cv2.IMWRITE_JPEG_QUALITY, 88])
+                                                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cv2.error: OpenCV(5.0.0) /io/opencv/modules/imgcodecs/src/loadsave.cpp:1174: error: (-215:Assertion failed) !_img.empty() in function 'imwrite'
+
+[  225s] 1 secteurs sur 1 en 3.7 min
