@@ -1,0 +1,14 @@
+     2 s relevés plus récents posés
+     2 s kit déballé 1 secteurs
+    53 s photo aérienne 36 sur 36
+    53 s réseau des véhicules True
+   121 s fini 1 secteurs sur 1
+4_-2 plan 21 s, processeur 21 s
+4_-2 peinture 25 s, processeur 34 s
+4_-2 tk 0 s, processeur 0 s
+4_-2 tuiles 13 s, processeur 13 s
+4_-2 mobilier 0 s, processeur 0 s
+4_-2 arbres 6 s, processeur 6 s
+4_-2 pietons 0 s, processeur 0 s
+secteurs finis dans cette tranche 1 reste 233 68 s
+
