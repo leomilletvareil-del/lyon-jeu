@@ -1,0 +1,21 @@
+01 bored guard, not looking up
+02 grave, solemn, lying
+03 bored, suspicious
+04 moved, solemn, pointing
+05 taken aback, softened, respectful
+06 eulogy, moved, deadpan
+07 hushed respect, moved
+08 to his dead father, soft, awkward
+09 to his dead father, tender, wry
+10 driving a hearse, amazed, softly
+11 driving, delighted, thinking aloud
+12 dreamy, amused
+13 shouting, realising
+14 shouting after him, sentimental logic
+15 overwhelmed with love for an engine, unfinished
+16 practical
+17 dreaming aloud, unfinished sentences, excited
+18 content, one word
+19 curious
+20 blissful, mysterious
+21 reading minutes, breathless, touched

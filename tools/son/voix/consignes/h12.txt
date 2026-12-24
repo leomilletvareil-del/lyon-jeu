@@ -1,0 +1,153 @@
+01 tense, busy, setting a table
+02 practical
+03 tender memory, low
+04 reciting rules, brisk
+05 reciting rules, amused
+06 reciting rules, dry
+07 reciting rules, dry
+08 reciting rules, blunt
+09 reciting rules, contemptuous
+10 after a long silence, moved, low
+11 shaking her head, dark humour
+12 dark humour, blunt
+13 teacher, patient, serious
+14 thunderous joyful entrance
+15 silky perfidious compliment
+16 loud, formal, booming
+17 lukewarm, new-age, smiling
+18 blunt, enjoying it
+19 formal, courteous, deadpan
+20 polite, practical, unafraid
+21 low, seductive threat
+22 light, teasing
+23 dry, amused
+24 loud, provocative, sincere
+25 silky, cutting
+26 thunderous, generous
+27 silky, amused, venomous
+28 friendly, clueless
+29 exquisitely polite, closing the subject
+30 suave, touching her shoulder
+31 silky, slightly deaf dignity
+32 silky, poisonous compliment
+33 low, amused, dangerous
+34 condescending, smiling
+35 dry comeback
+36 jovial teasing, booming
+37 dry teasing
+38 delighted roar, toasting
+39 formal, attentive
+40 wary, dry
+41 suave diagnosis
+42 instant, flat
+43 firm, administrative
+44 cutting comeback
+45 thunderous proposal
+46 lukewarm politeness, smiling
+47 firm, militant
+48 amused bass, calm
+49 suave, touching his arm, clinical
+50 after a pause, suddenly very soft, melted
+51 low threat, smiling
+52 instant, scared
+53 loud, sincerely worried
+54 smug, dreamy
+55 thunderous laugh, eating
+56 loud, curious, tactless
+57 deep, discreet, chilling modesty
+58 suave, touching him
+59 proud, booming, happy
+60 patronising, casual
+61 deep, simple, chilling
+62 invasive softness
+63 dry, proud
+64 suave, admiring
+65 deep, formal, chilling
+66 low, professional curiosity
+67 deep, respectful memory
+68 firm, formal, putting money down
+69 dry, sniffing the banknotes
+70 loud, warm, moved
+71 disgusted politeness
+72 formal, dry figure
+73 calm, firm
+74 silky, turning serious
+75 putting down her fork, alarmed, low
+76 dropping the smile, sharp
+77 puzzled, booming low
+78 alarmed
+79 very gentle, terrible
+80 cold order
+81 firm, chairing
+82 silky courtesy, wary
+83 nervous politeness
+84 grave, tired, commanding silence
+85 reading an old text, clear, solemn
+86 dry
+87 reading an old text, clear, solemn
+88 reading, slowing down, then stopping
+89 low, troubled
+90 silky, falsely regretful
+91 embarrassed, suspicious
+92 evasive, too quick
+93 mouth full, delighted, loud
+94 soft warning, one word
+95 happy, talkative, mouth full, cut off mid-sentence
+96 surprised, very low, fading
+97 whispered disbelief, then a scream
+98 screaming, broken voice, accusing
+99 shouting orders, panicked authority
+100 shouting, lost
+101 shouting, panicked, new-age jargon
+102 raised voice, formal in a gunfight
+103 raised thin voice, dignified in a gunfight
+104 screaming with rage
+105 shouting, urgent
+106 shouting, urgent, decided
+107 behind a door, distinguished, trembling politeness
+108 behind a door, gruff, shaken
+109 behind a door, very quiet recognition
+110 behind a door, very quiet recognition, gruff
+111 behind a door, after a long silence, delicate
+112 behind a door, blunt, almost laughing
+113 behind a door, after a pause, sincere, refined
+114 behind a door, gruff, curious, tender
+115 behind a door, dry admission, complicit
+116 urgent, short, out of breath
+117 distinguished, automatic, shaken
+118 urgent, loud, out of breath
+119 concentrated, quick, then bitter realisation
+120 stunned, very low, a wound opening
+121 shouting, chasing, out of breath, outraged
+122 shouting, out of breath, furious
+123 shouting, exhausted, furious
+124 calm, muffled, flat
+125 out of breath, shouting upwards
+126 muffled, flat
+127 -
+128 screaming, hanging from a gutter
+129 slow, tired, grim deadpan
+130 low, firm, protecting him
+131 confused, exhausted
+132 low, insisting, final
+133 exhausted irony
+134 low, after a hesitation, softer
+135 exhausted, low
+136 dry, tired, tender
+137 haunted, low
+138 low, worried, simple
+139 low, surprised, a smile rising
+140 embarrassed, dry
+141 childish, tender, weak
+142 firm, tender
+143 weak, smiling through pain
+144 serious radio news bulletin, neutral
+145 serious radio news bulletin, neutral
+146 horrified, low
+147 delighted, weak laugh
+148 horrified, distinct
+149 broken, very low
+150 weak, distinguished, gasping
+151 screaming then cut off
+152 bitter, out of breath, disgusted with himself
+153 reading minutes, breathless, shaken, close to tears
