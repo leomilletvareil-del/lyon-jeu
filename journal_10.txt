@@ -1,0 +1,54 @@
+[    0s] lot 10 ['0,2', '-1,2', '0,3'] 24 secteurs 716 immeubles, 4 cœurs
+[    4s] kit en place
+[    2s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[    2s] bloc (-1, 2) 317 immeubles dont 298 neufs, 15 disparus
+[    3s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[    3s] façades {'cour': 1399, 'rue': 1579, 'pignon': 33}
+[    3s] 21 commerces 4 numéros 47 seuils placés
+[    3s] bloc (-1, 2) 157 immeubles 4 secteurs dont 4 nouveaux ou changés
+[    4s] bloc (0, 2) 1026 immeubles dont 269 neufs, 67 disparus
+[    1s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[    1s] bloc (0, 3) 346 immeubles dont 297 neufs, 21 disparus
+[    4s] façades {'rue': 2062, 'pignon': 276, 'cour': 3276}
+[    4s] 37 commerces 7 numéros 16 seuils placés
+[    4s] bloc (0, 3) 313 immeubles 13 secteurs dont 13 nouveaux ou changés
+[   16s] façades {'cour': 10567, 'rue': 10647, 'pignon': 1784}
+[   17s] 373 commerces 1157 numéros 956 seuils placés
+[   17s] bloc (0, 2) 809 immeubles 16 secteurs dont 16 nouveaux ou changés
+[   22s] blocs assemblés
+[   22s] photos : 716 fichiers 
+[   22s] outils compilés
+[  228s] vues de rue : 2251 façades mal vues d’avion, 527 servies, 1191 panoramas, 983 sûrs
+[  258s] 52 / 850 immeubles
+[  318s] 95 / 850 immeubles
+[  364s] 281 / 850 immeubles
+[  411s] 462 / 850 immeubles
+[  462s] 526 / 850 immeubles
+[  509s] 729 / 850 immeubles
+[  518s] lecture finie, 847 s de processeur
+[  518s] couleurs relevées dans la rue : 0 façades sur 0 
+(0, 10) 8 immeubles 1 pages loin 1 pages proches 0.02 0.0 Mo rue : {'illisible': '4%', 'synthèse': '96%'}
+(-1, 8) 20 immeubles 1 pages loin 1 pages proches 0.06 0.01 Mo rue : {'bon': '55%', 'illisible': '1%', 'synthèse': '43%'}
+(0, 9) 13 immeubles 1 pages loin 1 pages proches 0.13 0.02 Mo rue : {'bon': '83%', 'illisible': '0%', 'mur': '2%', 'partiel': '2%', 'synthèse': '13%'}
+(1, 12) 5 immeubles 1 pages loin 1 pages proches 0.03 0.0 Mo rue : {'bon': '84%', 'mur': '2%', 'partiel': '14%'}
+(1, 13) 6 immeubles 1 pages loin 1 pages proches 0.01 0.0 Mo rue : {'illisible': '2%', 'synthèse': '98%'}
+(1, 11) 23 immeubles 1 pages loin 1 pages proches 0.12 0.02 Mo rue : {'bon': '51%', 'illisible': '1%', 'mur': '0%', 'partiel': '6%', 'peint': '1%', 'synthèse': '41%'}
+(0, 8) 30 immeubles 1 pages loin 2 pages proches 0.19 0.03 Mo rue : {'bon': '45%', 'illisible': '1%', 'mur': '0%', 'partiel': '1%', 'synthèse': '53%'}
+(1, 8) 35 immeubles 1 pages loin 2 pages proches 0.29 0.04 Mo rue : {'bon': '64%', 'illisible': '1%', 'mur': '0%', 'partiel': '7%', 'synthèse': '27%'}
+(1, 10) 28 immeubles 2 pages loin 4 pages proches 0.41 0.09 Mo rue : {'bon': '63%', 'illisible': '0%', 'mur': '1%', 'partiel': '10%', 'synthèse': '26%'}
+(2, 12) 7 immeubles 1 pages loin 1 pages proches 0.03 0.0 Mo rue : {'bon': '97%', 'partiel': '2%', 'synthèse': '1%'}
+(2, 13) 15 immeubles 1 pages loin 1 pages proches 0.07 0.01 Mo rue : {'bon': '96%', 'mur': '2%', 'partiel': '2%'}
+(1, 9) 40 immeubles 1 pages loin 3 pages proches 0.4 0.07 Mo rue : {'bon': '87%', 'illisible': '1%', 'mur': '1%', 'partiel': '7%', 'synthèse': '5%'}
+(2, 14) 7 immeubles 1 pages loin 0 pages proches 0.01 0.0 Mo rue : {}
+(2, 11) 31 immeubles 1 pages loin 1 pages proches 0.17 0.01 Mo rue : {'bon': '20%', 'illisible': '1%', 'mur': '0%', 'partiel': '1%', 'synthèse': '78%'}
+(2, 10) 81 immeubles 2 pages loin 5 pages proches 0.61 0.12 Mo rue : {'bon': '70%', 'illisible': '1%', 'mur': '1%', 'partiel': '11%', 'synthèse': '17%'}
+(3, 10) 39 immeubles 1 pages loin 3 pages proches 0.38 0.07 Mo rue : {'bon': '87%', 'illisible': '1%', 'mur': '1%', 'partiel': '10%', 'synthèse': '2%'}
+(2, 8) 64 immeubles 1 pages loin 3 pages proches 0.45 0.08 Mo rue : {'bon': '76%', 'illisible': '1%', 'mur': '1%', 'partiel': '6%', 'synthèse': '16%'}
+(3, 11) 21 immeubles 1 pages loin 1 pages proches 0.14 0.02 Mo rue : {'bon': '51%', 'illisible': '0%', 'mur': '0%', 'partiel': '1%', 'synthèse': '48%'}
+(3, 13) 7 immeubles 1 pages loin 0 pages proches 0.02 0.0 Mo rue : {}
+(3, 12) 11 immeubles 1 pages loin 1 pages proches 0.06 0.01 Mo rue : {'bon': '64%', 'partiel': '23%', 'synthèse': '13%'}
+(3, 14) 2 immeubles 1 pages loin 1 pages proches 0.04 0.0 Mo rue : {'bon': '91%', 'mur': '5%', 'partiel': '4%'}
+(2, 9) 88 immeubles 2 pages loin 5 pages proches 0.62 0.11 Mo rue : {'bon': '85%', 'illisible': '0%', 'mur': '1%', 'partiel': '8%', 'synthèse': '5%'}
+(3, 9) 169 immeubles 2 pages loin 5 pages proches 0.73 0.13 Mo rue : {'bon': '78%', 'illisible': '1%', 'mur': '1%', 'partiel': '6%', 'peint': '0%', 'synthèse': '14%'}
+(3, 8) 98 immeubles 2 pages loin 6 pages proches 0.8 0.15 Mo rue : {'bon': '70%', 'illisible': '1%', 'mur': '1%', 'partiel': '9%', 'synthèse': '19%'}
+[  536s] 24 secteurs sur 24 en 8.9 min

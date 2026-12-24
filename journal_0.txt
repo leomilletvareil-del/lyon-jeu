@@ -1,0 +1,58 @@
+[    0s] lot 0 ['0,0'] 16 secteurs 3947 immeubles, 4 cœurs
+[    4s] kit en place
+[   12s] sources : 90433 voies 19468 lieux 27844 fiches 43449 seuils 33043 numéros
+[   22s] bloc (0, 0) 5460 immeubles dont 78 neufs, 47 disparus
+[   96s] façades {'cour': 26064, 'rue': 17978, 'pignon': 11813}
+[  101s] 3161 commerces 4659 numéros 8329 seuils placés
+[  102s] bloc (0, 0) 3989 immeubles 16 secteurs dont 16 nouveaux ou changés
+[  107s] blocs assemblés
+[  107s] photos : 3947 fichiers 
+[  128s] outils compilés
+[  888s] vues de rue : 7322 façades mal vues d’avion, 3621 servies, 7090 panoramas, 6372 sûrs
+[  954s] 24 / 3989 immeubles
+[  999s] 153 / 3989 immeubles
+[ 1035s] 280 / 3989 immeubles
+[ 1181s] 379 / 3989 immeubles
+[ 1217s] 801 / 3989 immeubles
+[ 1276s] 838 / 3989 immeubles
+[ 1311s] 982 / 3989 immeubles
+[ 1355s] 1102 / 3989 immeubles
+[ 1395s] 1196 / 3989 immeubles
+[ 1577s] 1407 / 3989 immeubles
+[ 1659s] 1976 / 3989 immeubles
+[ 1703s] 2150 / 3989 immeubles
+[ 1735s] 2342 / 3989 immeubles
+[ 1776s] 2414 / 3989 immeubles
+[ 1815s] 2534 / 3989 immeubles
+[ 1849s] 2606 / 3989 immeubles
+[ 1884s] 2721 / 3989 immeubles
+[ 1940s] 2817 / 3989 immeubles
+[ 1983s] 2937 / 3989 immeubles
+[ 2025s] 3033 / 3989 immeubles
+[ 2090s] 3180 / 3989 immeubles
+[ 2127s] 3300 / 3989 immeubles
+[ 2171s] 3463 / 3989 immeubles
+[ 2210s] 3570 / 3989 immeubles
+[ 2254s] 3618 / 3989 immeubles
+[ 2300s] 3738 / 3989 immeubles
+[ 2372s] 3834 / 3989 immeubles
+[ 2437s] 3944 / 3989 immeubles
+[ 2437s] lecture finie, 4881 s de processeur
+[ 2438s] couleurs relevées dans la rue : 0 façades sur 0 
+(0, 2) 99 immeubles 1 pages loin 3 pages proches 0.39 0.05 Mo rue : {'bon': '61%', 'illisible': '1%', 'mur': '1%', 'partiel': '16%', 'synthèse': '21%'}
+(0, 3) 38 immeubles 1 pages loin 3 pages proches 0.33 0.08 Mo rue : {'bon': '66%', 'illisible': '0%', 'mur': '2%', 'partiel': '21%', 'peint': '3%', 'synthèse': '7%'}
+(0, 0) 129 immeubles 1 pages loin 3 pages proches 0.56 0.07 Mo rue : {'bon': '83%', 'illisible': '1%', 'mur': '1%', 'partiel': '9%', 'synthèse': '7%'}
+(0, 1) 127 immeubles 2 pages loin 4 pages proches 0.61 0.1 Mo rue : {'bon': '69%', 'illisible': '1%', 'mur': '1%', 'partiel': '18%', 'peint': '0%', 'synthèse': '10%'}
+(1, 2) 235 immeubles 2 pages loin 5 pages proches 0.94 0.14 Mo rue : {'bon': '55%', 'illisible': '1%', 'mur': '1%', 'partiel': '29%', 'peint': '1%', 'synthèse': '14%'}
+(1, 0) 421 immeubles 2 pages loin 6 pages proches 1.1 0.15 Mo rue : {'bon': '86%', 'illisible': '1%', 'mur': '1%', 'partiel': '9%', 'synthèse': '4%'}
+(1, 1) 334 immeubles 2 pages loin 7 pages proches 1.14 0.16 Mo rue : {'bon': '75%', 'illisible': '0%', 'mur': '0%', 'partiel': '17%', 'peint': '0%', 'synthèse': '7%'}
+(1, 3) 257 immeubles 2 pages loin 6 pages proches 1.1 0.17 Mo rue : {'bon': '57%', 'illisible': '0%', 'mur': '0%', 'partiel': '32%', 'synthèse': '10%'}
+(2, 0) 486 immeubles 2 pages loin 6 pages proches 1.21 0.16 Mo rue : {'bon': '80%', 'illisible': '0%', 'mur': '0%', 'partiel': '14%', 'peint': '0%', 'synthèse': '5%'}
+(3, 0) 155 immeubles 1 pages loin 3 pages proches 0.5 0.07 Mo rue : {'bon': '77%', 'illisible': '0%', 'mur': '0%', 'partiel': '16%', 'synthèse': '7%'}
+(2, 3) 379 immeubles 2 pages loin 8 pages proches 1.47 0.25 Mo rue : {'bon': '60%', 'illisible': '1%', 'mur': '1%', 'partiel': '26%', 'synthèse': '12%'}
+(2, 1) 547 immeubles 3 pages loin 9 pages proches 1.84 0.24 Mo rue : {'bon': '64%', 'illisible': '1%', 'mur': '1%', 'partiel': '26%', 'synthèse': '8%'}
+(2, 2) 363 immeubles 3 pages loin 9 pages proches 1.71 0.29 Mo rue : {'bon': '57%', 'illisible': '1%', 'mur': '1%', 'partiel': '28%', 'peint': '0%', 'synthèse': '13%'}
+(3, 1) 144 immeubles 1 pages loin 4 pages proches 0.66 0.11 Mo rue : {'bon': '55%', 'illisible': '1%', 'mur': '1%', 'partiel': '36%', 'synthèse': '7%'}
+(3, 2) 158 immeubles 2 pages loin 5 pages proches 0.83 0.13 Mo rue : {'bon': '67%', 'illisible': '0%', 'mur': '1%', 'partiel': '26%', 'synthèse': '6%'}
+(3, 3) 117 immeubles 2 pages loin 5 pages proches 0.78 0.13 Mo rue : {'bon': '78%', 'illisible': '0%', 'mur': '2%', 'partiel': '15%', 'synthèse': '5%'}
+[ 2497s] 16 secteurs sur 16 en 41.6 min
