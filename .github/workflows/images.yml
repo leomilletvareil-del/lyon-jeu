@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere"}, {"vues": "vh,republique_nuit,jacobins", "q": "legere"}]
+        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux", "q": "legere"}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }

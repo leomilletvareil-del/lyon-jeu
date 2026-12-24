@@ -133,7 +133,7 @@ def planche(cases, chemin, W=1800, H=420, marge=8, fond=40):
     lig, cur, x = [], [], 0
     for titre, ims in cases:
         ims = [cv2.cvtColor(i, cv2.COLOR_GRAY2BGR) if i.ndim == 2 else i for i in ims]
-        k = min(H / max(i.shape[0] for i in ims), W / (sum(i.shape[1] for i in ims) + 4 * len(ims)))
+        k = min(H / max(i.shape[0] for i in ims), (W - 12) / (sum(i.shape[1] for i in ims) + 4 * len(ims)))
         ims = [cv2.resize(i, (max(1, int(i.shape[1] * k)), max(1, int(i.shape[0] * k))), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC) for i in ims]
         w = sum(i.shape[1] + 4 for i in ims); c = np.full((H + 18, max(w, 60), 3), fond, np.uint8); a = 0
         for i in ims: c[18:18 + i.shape[0], a:a + i.shape[1]] = i; a += i.shape[1] + 4

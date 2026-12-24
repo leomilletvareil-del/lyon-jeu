@@ -1,0 +1,44 @@
+01 on the phone, pompous, cheerful, loud
+02 on the phone, flat
+03 on the phone, pompous, insisting
+06 on the phone, embarrassed, never finishing
+07 on the phone, puzzled
+08 on the phone, excited, stumbling
+11 on the phone, amused, decisive
+12 on the phone, dry, puzzled
+13 on the phone, soft, persuasive
+16 taxi dispatcher on the phone, mock offended
+17 on the phone, weary
+18 on the phone, theatrical, wounded, funny
+20 on the phone, suspicious, reproachful mother
+21 on the phone, weary
+22 on the phone, reproachful, funny
+24 on the phone, challenging, playful
+25 on the phone, amused, wary
+26 on the phone, teasing, short
+30 on the phone, gruff, mocking
+31 on the phone, puzzled
+32 on the phone, gruff, dry
+34 on the phone, shouting in the wind, exalted
+35 on the phone, calming him, worried
+36 on the phone, shouting in the wind, thrilled
+37 on the phone, flat, worried
+38 on the phone, shouting in the wind, joyful
+44 on the phone, estate agent, mysterious enthusiasm
+45 on the phone, practical
+46 on the phone, dry, quick
+48 on the phone, fast, counting, strict
+49 on the phone, casual
+50 on the phone, strict, fast, kind
+53 on the phone, enthusiastic, shy, fast
+54 on the phone, sceptical
+55 on the phone, naive, confident
+58 on the phone, old lady, talkative, worried
+59 on the phone, attentive
+60 on the phone, old lady, placid
+63 on the phone, deep voice, proud liar
+64 on the phone, dry
+65 on the phone, deep voice, worried
+70 on the phone, gentle, wise, slow
+71 on the phone, curious
+72 on the phone, gentle, wise, smiling

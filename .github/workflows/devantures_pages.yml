@@ -1,10 +1,11 @@
-# Pages de devantures : met en forme les bandes photographiées par devantures.yml (lumière, trous des vitres, atlas). Lancé par tools/ferme/devantures.sh pages, jamais à la main. Ne demande rien à Panoramax.
+# Pages de devantures : met en forme les bandes photographiées par devantures.yml (lumière, trous des vitres, atlas). Lancé par tools/ferme/devantures.sh pages, jamais à la main. Ne demande à Panoramax que quelques tuiles, pour relire de près les enseignes attendues.
 name: devantures-pages
 on:
   push:
     branches: ['pages/**']
 permissions:
   contents: write
+concurrency: { group: devantures, cancel-in-progress: false }      # partagé avec devantures.yml : jamais plus de 8 machines sur Panoramax
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -24,7 +25,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 8
       matrix:
         n: ${{ fromJSON(needs.plan.outputs.lots) }}
     steps:

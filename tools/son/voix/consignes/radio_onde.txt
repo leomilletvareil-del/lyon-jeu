@@ -1,0 +1,3 @@
+[jingle] very slow, peaceful, deep, soft
+[veille] very slow, peaceful, contemplative
+[sommeil] sleepy, slow, then embarrassed

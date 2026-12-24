@@ -62,3 +62,40 @@ def qwen(L, C):
     t = time.time(); w = m.clone([j[1] for j in J], [P[j[0]] for j in J], graine=3); T['clone45'] = [round(time.time() - t, 1), round(sum(len(x) for x in w) / m.sr, 1)]; print(T, flush=True)
     for n, (j, x) in enumerate(zip(J, w)): note(R, o, f'qwen_{j[0]}_{j[3]}_clone{n % 3}', x, m.sr, j[1], emp[j[0]], genre='clone', jeu=j[2]); garde(f'qwen_{j[0]}_{j[3]}_clone{n % 3}', x, m.sr)
     json.dump({'T': T, 'R': R}, open('sortie/banc_qwen.json', 'w'), ensure_ascii=False, indent=0)
+
+def vitesse(L, C):
+    """compare vitesse et qualité : nombre de pas, calcul allégé (int8, bf16) ; mêmes phrases, mêmes graines"""
+    import torch, copy
+    from voix.moteurs import Vox
+    from voix.prod import reference, fichiers, consigne, a_dire, voix_de
+    from voix.distribution import toutes
+    F = fichiers(); K = ['h00_07_mado', 'h01_10_zef', 'h01_41_fine', 'h00_89_lucien', 'h04_46_hortense', 'h03_35_zef']; X = [(f, x) for f in ('h00', 'h01', 'h03', 'h04') for x in F[f] if x['cle'] in K]
+    m = Vox(); o = Oreille(); E = {}; R = []
+    for f, x in X: y, sr = sf.read(reference(voix_de(x))[0], dtype='float32'); E[voix_de(x)] = o.juge(y, sr, 'a', None)['emp']
+    drap = open('/proc/cpuinfo').read(); T = {}
+    def passe(nom, pas=10, auto=False):
+        t0 = time.time(); m.t = {k: 0 for k in m.t}; d = 0
+        for f, x in X:
+            t = a_dire(x['texte'])
+            with torch.autocast('cpu', dtype=torch.bfloat16, enabled=auto): w = m.genere(f"({consigne(f, x)[0]}){t}", B=3, ref=reference(voix_de(x))[0], graine=77, pas=pas, max_s=8)
+            for j, y in enumerate(w): d += len(y) / m.sr; r = o.juge(y, m.sr, t, E[voix_de(x)]); r.pop('emp', None); R.append(dict(essai=nom, cle=x['cle'], **r)); garde(f"v_{nom}_{x['cle']}_{j}", y, m.sr)
+        V = [r for r in R if r['essai'] == nom]; T[nom] = dict(s=round(sum(m.t.values()), 1), audio=round(d, 1), rtf=round(sum(m.t.values()) / d, 2), **{k: round(float(np.mean([r.get(k) or 0 for r in V])), 3) for k in ('per', 'mos', 'sim')}, t={k: round(v, 1) for k, v in m.t.items()}); print(nom, T[nom], flush=True); json.dump({'T': T, 'R': R, 'cpu': [k for k in ('amx_bf16', 'avx512_bf16', 'avx512_vnni', 'avx512f', 'avx2') if k in drap]}, open(f"sortie/vitesse_{L['n']}.json", 'w'), ensure_ascii=False)
+    passe('f32_10'); passe('f32_7', 7)
+    if 'avx512_bf16' in drap or 'amx_bf16' in drap: passe('bf16_10', 10, True); passe('bf16_7', 7, True)
+    from torch.ao.quantization import quantize_dynamic, per_channel_dynamic_qconfig
+    q = lambda M: quantize_dynamic(M, {torch.nn.Linear: per_channel_dynamic_qconfig}, inplace=False)
+    M = m.m; M.base_lm = q(M.base_lm); M.residual_lm = q(M.residual_lm); passe('int8langue_10'); M.feat_encoder = q(M.feat_encoder); M.feat_decoder.estimator = q(M.feat_decoder.estimator); passe('int8tout_10'); passe('int8tout_7', 7)
+
+def bf16(L, C):
+    """vérifie que le calcul en bf16 donne la même qualité (machines qui le savent)"""
+    import torch
+    from voix.moteurs import Vox
+    from voix.prod import reference, fichiers, consigne, a_dire, voix_de
+    F = fichiers(); K = ['h00_07_mado', 'h01_10_zef', 'h01_41_fine', 'h00_89_lucien', 'h04_46_hortense', 'h03_35_zef']; X = [(f, x) for f in ('h00', 'h01', 'h03', 'h04') for x in F[f] if x['cle'] in K]; m = Vox(); o = Oreille(); E = {}; R = []; T = {}
+    for f, x in X: y, sr = sf.read(reference(voix_de(x))[0], dtype='float32'); E[voix_de(x)] = o.juge(y, sr, 'a', None)['emp']
+    for pas in (10, 7):
+        nom = f'{str(m.dt)[6:]}_{pas}'; m.t = {k: 0 for k in m.t}; d = 0
+        for f, x in X:
+            t = a_dire(x['texte']); w = m.genere(f"({consigne(f, x)[0]}){t}", B=3, ref=reference(voix_de(x))[0], graine=77, pas=pas, max_s=8)
+            for j, y in enumerate(w): d += len(y) / m.sr; r = o.juge(y, m.sr, t, E[voix_de(x)]); r.pop('emp', None); R.append(dict(essai=nom, cle=x['cle'], **r))
+        V = [r for r in R if r['essai'] == nom]; T[nom] = dict(s=round(sum(m.t.values()), 1), audio=round(d, 1), rtf=round(sum(m.t.values()) / d, 2), **{k: round(float(np.mean([r.get(k) or 0 for r in V])), 3) for k in ('per', 'mos', 'sim')}, t={k: round(v, 1) for k, v in m.t.items()}); print(nom, T[nom], flush=True); json.dump({'T': T, 'R': R}, open(f"sortie/bf16_{L['n']}.json", 'w'), ensure_ascii=False)

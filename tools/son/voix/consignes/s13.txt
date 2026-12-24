@@ -1,0 +1,27 @@
+01 overexcited young video host, shouting, fast
+02 flat, dry
+03 overexcited young video host, shouting
+04 excited, fast, cheeky
+05 suspicious, calm
+06 proud, careless
+07 worried
+08 suddenly worried
+[escalier] screaming with excitement, breathless
+[derape] screaming with excitement, breathless
+[frole] screaming with excitement, breathless
+[vite] screaming, terrified and thrilled
+[recule] screaming with excitement, breathless
+[malaise] weak, nauseous, very calm, trying not to be sick
+23 bored, worried
+24 impatient, nagging
+25 disappointed, solemn
+26 very dignified, sick, weak
+27 shouting in panic
+28 embarrassed, disappointed
+29 triumphant, breathless
+30 surprised
+31 deflated, small voice
+32 puzzled
+33 deflated, honest
+34 grateful, cheerful
+35 dignified clerk, disapproving and amused

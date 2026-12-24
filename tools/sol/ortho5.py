@@ -7,10 +7,10 @@ import os, sys, subprocess, math, functools, time
 import numpy as np, cv2
 OX, OY = 1842511.1137, 5174721.0176; D5 = '/home/claude/raw/eq_rues/ortho/'; D = '/home/claude/raw/eq_rues/ortho128/'; X0, Z0, T, N = -1280, -2176, 128, 2552
 W = 'https://download.data.grandlyon.com/wms/grandlyon?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3946&FORMAT=image/jpeg&LAYERS=grandlyon:ortho_2023'
-def requete(x0, z0, x1, z1, w, h, f, essais=5):
+def requete(x0, z0, x1, z1, w, h, f, essais=2 if os.environ.get('LYON_FERME') else 5):
     u = f'{W}&BBOX={x0 + OX:.3f},{OY - z1:.3f},{x1 + OX:.3f},{OY - z0:.3f}&WIDTH={w}&HEIGHT={h}'; t = f'{f}.{os.getpid()}.tmp'
     for k in range(essais):
-        subprocess.run(['curl', '-s', '-m', '120', '-o', t, u])
+        subprocess.run(['curl', '-s', '-m', '45', '--connect-timeout', '10', '-o', t, u])
         if os.path.exists(t) and os.path.getsize(t) > 2000:
             with open(t, 'rb') as q: ok = q.read(2) == b'\xff\xd8'
             if ok: os.replace(t, f); return True

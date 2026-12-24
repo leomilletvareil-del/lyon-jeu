@@ -13,7 +13,7 @@ export class Voile {
   maj(cam, encore = false) {
     if (!encore) this.refaits = 0;
     const { x, y, z } = cam, H = this.H; this.x = x; this.y = y; this.z = z; this.pret = false; if (!this.actif) return;
-    if (Math.hypot(x - this.x0, z - this.z0) > 6 || this.nS !== this.col.tour) { const q = this.col.ecrans(x, z, PORTEE); this.W = q.W; this.nW = q.n; this.x0 = x; this.z0 = z; this.nS = this.col.tour; }
+    if (Math.hypot(x - this.x0, z - this.z0) > 9 || this.nS !== this.col.tour) { const q = this.col.ecrans(x, z, PORTEE); this.W = q.W; this.nW = q.n; this.x0 = x; this.z0 = z; this.nS = this.col.tour; }
     if (!this.nW) return; H.fill(-1e9); const W = this.W;
     for (let w = 0, a = 0; w < this.nW; w++, a += 6) {
       const ox = W[a] - x, oz = W[a + 1] - z, dx = W[a + 2], dz = W[a + 3], L = W[a + 4], h = W[a + 5] - .15 - y, nx = -dz, nz = dx, D = ox * nx + oz * nz; if (D > -.25) continue;                    // vu de dos ou par la tranche

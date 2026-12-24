@@ -20,6 +20,12 @@ function tableau(renderer, images, cote, srgb, aniso) {
   images.forEach((im, i) => { if (!im) return; const x = new THREE.Texture(im); x.flipY = false; x.generateMipmaps = false; x.minFilter = x.magFilter = THREE.LinearFilter; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.needsUpdate = true; u.c.value = x; renderer.setRenderTarget(c, i); q.rend(renderer); x.dispose(); im.close?.(); }); renderer.setRenderTarget(rt); q.dispose();
   const gl = renderer.getContext(), w = renderer.properties.get(t).__webglTexture; if (w) { renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, w); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); renderer.state.unbindTexture(); } return c;
 }
+/** images de même taille -> couches d'une seule texture, sans retournement ni niveaux : les trois lumières cuites, puis les deux panoramas (une carte graphique de Mac ou de téléphone ne lit que seize textures à la fois) */
+function couches(renderer, images) {
+  const v = images.find(Boolean), c = new THREE.WebGLArrayRenderTarget(v?.width || 1, v?.height || 1, images.length, { depthBuffer: false, type: THREE.UnsignedByteType, format: THREE.RGBAFormat, colorSpace: THREE.NoColorSpace, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  const u = { c: { value: null } }, q = new Quad('uniform sampler2D c; varying vec2 vUv; void main(){ gl_FragColor = vec4( texture2D( c, vUv ).rgb, 1. ); }', u, VERT), rt = renderer.getRenderTarget();
+  images.forEach((im, i) => { if (!im) return; const x = plate(im); u.c.value = x; renderer.setRenderTarget(c, i); q.rend(renderer); x.dispose(); im.close?.(); }); renderer.setRenderTarget(rt); q.dispose(); return c;
+}
 const plate = (im) => { const t = new THREE.Texture(im); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true; return t; };
 const noir = () => { const t = new THREE.DataTexture(new Uint8Array(4), 1, 1); t.needsUpdate = true; return t; };
 const lit = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' : ' + r.status); return r.blob(); }).then((b) => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }));
@@ -27,14 +33,14 @@ const TV = /* glsl */`attribute vec2 aU, aL; attribute vec4 aT, aM; attribute ve
 varying vec2 vU, vLu; varying vec4 vT; flat varying vec4 vM; varying vec3 vLj, vLl, vLs;`;
 const SV = /* glsl */`vU = aM.x > 254.5 ? aU / 32000. : aU / 512.; vLu = aL / 32. / uLmT; vT = aT; vM = aM; vLj = vJ * vJ * 4.; vLl = vL * vL * 4.; vLs = vS * vS * 4.;`;
 const TF = /* glsl */`
-uniform mediump sampler2DArray tMc, tMn; uniform sampler2D tIm, tLj, tLl, tLs, tSj, tSl; uniform vec3 uGj, uGl, uGs, uSc, uSa, uSb; uniform vec4 uSr;
+uniform mediump sampler2DArray tMc, tMn; uniform mediump sampler2DArray tLm, tSo; uniform sampler2D tIm; uniform vec3 uGj, uGl, uGs, uSc, uSa, uSb; uniform vec4 uSr;
 varying vec2 vU, vLu; varying vec4 vT; flat varying vec4 vM; varying vec3 vLj, vLl, vLs; vec3 iNg;
 mat3 iRep( vec3 p, vec3 N, vec2 uv ) { vec3 a = dFdx( p ), b = dFdy( p ); vec2 s = dFdx( uv ), t = dFdy( uv ); vec3 u = cross( b, N ), w = cross( N, a ); vec3 T = u * s.x + w * t.x, B = u * s.y + w * t.y; float d = max( dot( T, T ), dot( B, B ) ); d = d == 0. ? 0. : inversesqrt( d ); return mat3( T * d, B * d, N ); }
 vec3 iLoc( vec3 w ) { return vec3( dot( w.xz, uSr.xy ), - dot( w.xz, uSr.zw ), w.y ); }
 /** panorama de la pièce, cinq niveaux de flou rangés l'un sous l'autre ; d en repère du lieu */
 vec3 iPan( vec3 d, float n ) {
   d = normalize( d ); vec2 e = vec2( fract( atan( d.x, d.y ) * .15915494 ), acos( clamp( d.z, -1., 1. ) ) * .31830989 ); n = clamp( n, 0., 4. ); float a = floor( n ), k = n - a; vec3 r = vec3( 0. );
-  for ( int i = 0; i < 2; i ++ ) { float q = min( a + float( i ), 4. ), s = exp2( - q ), y = 1. - s; vec2 t = vec2( clamp( e.x * 256. * s, .5, 256. * s - .5 ) / 256., ( 256. * y + clamp( e.y * 128. * s, .5, 128. * s - .5 ) ) / 256. ); vec3 j = texture( tSj, t ).rgb, l = texture( tSl, t ).rgb; r += ( i == 0 ? 1. - k : k ) * ( j * j * uGj + l * l * uGl ) * 4.; }
+  for ( int i = 0; i < 2; i ++ ) { float q = min( a + float( i ), 4. ), s = exp2( - q ), y = 1. - s; vec2 t = vec2( clamp( e.x * 256. * s, .5, 256. * s - .5 ) / 256., ( 256. * y + clamp( e.y * 128. * s, .5, 128. * s - .5 ) ) / 256. ); vec3 j = texture( tSo, vec3( t, 0. ) ).rgb, l = texture( tSo, vec3( t, 1. ) ).rgb; r += ( i == 0 ? 1. - k : k ) * ( j * j * uGj + l * l * uGl ) * 4.; }
   return r;
 }
 /** direction corrigée : ce qu'on voit depuis p en regardant vers r, sur les murs de la boîte */
@@ -50,7 +56,7 @@ const COULEUR = /* glsl */`
 `;
 const LUM = /* glsl */`
 vec3 iN = normalize( geometryNormal * mat3( viewMatrix ) ), iPl = iLoc( vLyM - vec3( uO ) );
-if ( vM.w > .5 ) { vec3 j = texture( tLj, vLu ).rgb, l = texture( tLl, vLu ).rgb, s = texture( tLs, vLu ).rgb; gCuite = ( j * j * uGj + l * l * uGl + s * s * uGs ) * 4.; } else gCuite = vLj * uGj + vLl * uGl + vLs * uGs;
+if ( vM.w > .5 ) { vec3 j = texture( tLm, vec3( vLu, 0. ) ).rgb, l = texture( tLm, vec3( vLu, 1. ) ).rgb, s = texture( tLm, vec3( vLu, 2. ) ).rgb; gCuite = ( j * j * uGj + l * l * uGl + s * s * uGs ) * 4.; } else gCuite = vLj * uGj + vLl * uGl + vLs * uGs;
 float iE = dot( iPan( iBoite( iPl, iLoc( iNg ) ), 4. ), vec3( .3, .6, .1 ) ), iL = dot( gCuite, vec3( .3, .6, .1 ) );
 { float a = dot( iPan( iBoite( iPl, iLoc( iN ) ), 4. ), vec3( .3, .6, .1 ) ); gCuite *= clamp( ( a + .02 ) / ( iE + .02 ), .55, 1.5 ); }
 gCuite *= uLieu.xyz;
@@ -63,8 +69,8 @@ const VERRE = 'float iF = .04 + .96 * pow( 1. - clamp( abs( dot( normal, normali
 export async function dessinReel(ctx, e, entree) {
   const { renderer, R, niveau = 'haute', base = '', flux } = ctx, B = base + 'assets/interieurs/', pk = await chargePaquet(`${B}${e.cle}.pk`, flux, { garde: false }), meta = await pk.json('meta'), F = e.F, gr = new THREE.Group(), jete = [], cote = COTE[niveau] || 512;
   const images = await Promise.all(meta.mats.flatMap((m) => [lit(`${B}mat/${m.tex}_c.webp`), lit(`${B}mat/${m.tex}_n.webp`)])), an = Math.min(renderer.capabilities.getMaxAnisotropy(), niveau === 'haute' ? 8 : 4), Mc = tableau(renderer, images.filter((_, i) => !(i & 1)), cote, true, an), Mn = tableau(renderer, images.filter((_, i) => i & 1), cote, false, an); jete.push(Mc, Mn);
-  const im = async (n) => { const t = pk.a(n) ? plate(await pk.image(n)) : noir(); jete.push(t); return t; }, G = meta.groupes, vide = new THREE.Vector3();
-  const u = { tMc: { value: Mc.texture }, tMn: { value: Mn.texture }, tIm: { value: await im('images') }, tLj: { value: await im('lm_jour') }, tLl: { value: await im('lm_lampes') }, tLs: { value: await im('lm_soleil') }, tSj: { value: await im('sonde_jour') }, tSl: { value: await im('sonde_lampes') }, uGj: { value: new THREE.Vector3(1, 1, 1) }, uGl: { value: new THREE.Vector3(1, 1, 1) }, uGs: { value: vide }, uLmT: { value: new THREE.Vector2(...meta.lm) }, uSc: { value: new THREE.Vector3(...meta.centre) }, uSa: { value: new THREE.Vector3(...meta.boite.slice(0, 3)) }, uSb: { value: new THREE.Vector3(...meta.boite.slice(3)) }, uSr: { value: new THREE.Vector4(F.rx, F.rz, F.nx, F.nz) }, uO: { value: new THREE.Vector3(F.x, F.y, F.z) }, uLieu: { value: new THREE.Vector4(1, 1, 1, 1) } };
+  const im = async (n) => { const t = pk.a(n) ? plate(await pk.image(n)) : noir(); jete.push(t); return t; }, serie = async (...L) => { const c = couches(renderer, await Promise.all(L.map((n) => (pk.a(n) ? pk.image(n) : null)))); jete.push(c); return c.texture; }, vide = new THREE.Vector3();
+  const u = { tMc: { value: Mc.texture }, tMn: { value: Mn.texture }, tIm: { value: await im('images') }, tLm: { value: await serie('lm_jour', 'lm_lampes', 'lm_soleil') }, tSo: { value: await serie('sonde_jour', 'sonde_lampes') }, uGj: { value: new THREE.Vector3(1, 1, 1) }, uGl: { value: new THREE.Vector3(1, 1, 1) }, uGs: { value: vide }, uLmT: { value: new THREE.Vector2(...meta.lm) }, uSc: { value: new THREE.Vector3(...meta.centre) }, uSa: { value: new THREE.Vector3(...meta.boite.slice(0, 3)) }, uSb: { value: new THREE.Vector3(...meta.boite.slice(3)) }, uSr: { value: new THREE.Vector4(F.rx, F.rz, F.nx, F.nz) }, uO: { value: new THREE.Vector3(F.x, F.y, F.z) }, uLieu: { value: new THREE.Vector4(1, 1, 1, 1) } };
   let tri = 0; for (const [q, L] of Object.entries(meta.lots)) {
     const { X, I } = defait(new Uint8Array(await pk.bin(q)), L), g = new THREE.BufferGeometry(), at = (n, c, norm) => c && g.setAttribute(n, new THREE.BufferAttribute(c[0], c[1], norm)); at('position', X.p, false); at('normal', X.n, true); at('aU', X.u, false); at('aL', X.l, false); at('aT', X.t, true); at('aM', X.m, false); at('vJ', X.v_jour, true); at('vL', X.v_lampes, true); at('vS', X.v_soleil, true); g.setIndex(new THREE.BufferAttribute(I, 1)); const s = 33000 * L.f; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 33000 * 1.75); void s;
     const ver = q === 'v', m = new THREE.MeshStandardMaterial({ name: 'interieur ' + e.cle, color: 0xffffff, roughness: 1, metalness: 0, transparent: ver, depthWrite: !ver, ...(ver ? { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor } : {}) }); m.defaultAttributeValues = { vJ: [0, 0, 0], vL: [0, 0, 0], vS: [0, 0, 0] };

@@ -16,6 +16,7 @@ export const dansHeures = (h, plage) => { if (!plage) return true; const [a, b] 
 export const euros = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ' ') + ' €';
 // icônes ajoutées à celles du jeu, même trait, 24 x 24
 Object.assign(TRACES, {
+  boutique: 'M4.500 9.500 6 5h12l1.500 4.500M5.800 11.500V19h12.400v-7.500M4.500 9.500a2.500 2.500 0 0 0 5 0 2.500 2.500 0 0 0 5 0 2.500 2.500 0 0 0 5 0M10 19v-4.500h4V19',
   boule: 'M12 5.5a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM6 10.200c3.800 1.500 8.200 1.500 12 0M6 13.800c3.800 1.500 8.200 1.500 12 0', velo: 'M6.500 13a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM17.500 13a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM6.500 16.500 9.500 9h5l3 7.500M9.500 9l3 7.500h-6M14.500 9l-2 7.500M13 6h2.500M8 7.500h3',
   flechette: 'M12 4.500a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM12 12l7-7M17 4.500V7h2.500', bras: 'M5 19v-6l4-3 2.500 1.500L15 9l4 2v8M9 10V6.500a1.500 1.500 0 0 1 3 0M12 11V5.500a1.500 1.500 0 0 1 3 0V9', parachute: 'M4 11a8 7 0 0 1 16 0zM4 11l8 8.500 8-8.500M9.300 11l2.700 8.500 2.700-8.500M9.300 11C9.300 7 10.500 4 12 4s2.700 3 2.700 7',
   haltere: 'M4 9.500v5M6.500 7.500v9M17.500 7.500v9M20 9.500v5M6.500 12h11', fresque: 'M4 5h16v11H4zM4 16v3M20 16v3M7 13l3-4 2.500 3L15 9.500l2.500 3.500', lumignon: 'M8 11h8l-1 8.500H9zM12 11V8.500M12 3.500c1.600 1.700 1.600 3.600 0 5-1.600-1.400-1.600-3.300 0-5z', ciseaux: 'M7 5l9 11M17 5 8 16M7 15.500a2.300 2.300 0 1 0 0 4.500 2.300 2.300 0 0 0 0-4.500zM17 15.500a2.300 2.300 0 1 0 0 4.500 2.300 2.300 0 0 0 0-4.500z',
@@ -30,7 +31,7 @@ export class Noyau {
   }
   // ---------- épingles
   /** o : { cle, nom, sous, ic, x, z, y?, heure?, si?(), texte?, action?, r?, halo?, colle?, couleur?, voiture? (peut se lancer au volant), carte? (faux : invisible sur la carte), loin? } ; rend { retire(), maj(o) } */
-  epingle(o) { const q = { ic: 'manette', r: 2.6, halo: 1.1, sous: '', ...o }; this.l.set(q.cle, q); this.tV = 0; q.retire = () => { this.l.delete(q.cle); this.eteint(q); this.tV = 0; }; return q; }
+  epingle(o) { const q = Object.defineProperties({ ic: 'manette', r: 2.6, halo: 1.1, sous: '' }, Object.getOwnPropertyDescriptors(o)); /* nom, couleur ou action peuvent changer d'eux-mêmes (get) */ this.l.set(q.cle, q); this.tV = 0; q.retire = () => { this.l.delete(q.cle); this.eteint(q); this.tV = 0; }; return q; }
   ouverte(q) { return dansHeures(this.jeu.heure, q.heure); }
   /** épingles montrées en ce moment, relues toutes les secondes */
   get visibles() { const t = this.jeu.temps; if (!this.lv || t - this.tV > 1 || t < this.tV) { this.tV = t; this.lv = []; const W = this.jeu.W; for (const q of this.l.values()) if (W.dedans(q.x, q.z) && (!q.si || q.si())) this.lv.push(q); } return this.lv; }
@@ -40,15 +41,15 @@ export class Noyau {
   dit(h) { h = ((h % 24) + 24) % 24; const m = Math.round((h % 1) * 60); return h === 0 ? 'minuit' : `${Math.floor(h)} h${m ? ' ' + String(m).padStart(2, '0') : ''}`; }
   propose(J) {
     const P = this.jeu.partie; if (P.m || this.jeu.W.salle || !this.lv) return null; let b = null, bd = 1e9; for (const q of this.lv) { if (!q.action || (!J.pied && !q.voiture)) continue; const d = Math.hypot(q.x - J.x, q.z - J.z), r = J.pied ? q.r : Math.max(q.r, 7); if (d < r && d < bd && (q.y === undefined || Math.abs(q.y - J.y) < 3) && (J.pied || this.jeu.V.vitesse < 4)) { bd = d; b = q; } }
-    if (!b) return null; const o = this.ouverte(b), i = this.inv; i.d = bd; i.texte = o ? (typeof b.texte === 'function' ? b.texte() : b.texte) || b.nom : `${b.nom} : reviens à ${this.dit(b.heure[0])}`; i.action = () => { if (!o) { this.jeu.ui.toast(this.fiche(b, false)); return; } if (this.jeu.police?.etoiles > 0 && b.police !== true) { this.jeu.ui.toast('Pas avec la police sur le dos.'); return; } b.action(b); }; return i;
+    if (!b) return null; const o = this.ouverte(b), i = this.inv; i.d = bd; i.priorite = b.priorite ?? 0.5; i.texte = o ? (typeof b.texte === 'function' ? b.texte() : b.texte) || b.nom : `${b.nom} : reviens à ${this.dit(b.heure[0])}`; i.action = () => { if (!o) { this.jeu.ui.toast(this.fiche(b, false)); return; } if (this.jeu.police?.etoiles > 0 && b.police !== true) { this.jeu.ui.toast('Pas avec la police sur le dos.'); return; } b.action(b); }; return i;
   }
-  allume(q) { const R = this.jeu.reperes; if (!R?.halo || this.halos.has(q) || !q.halo) return; const h = R.halo(0xd9a25a, q.halo); h.scale.y = 0.7; h.visible = true; h.position.set(q.x, (q.y ?? this.jeu.W.h(q.x, q.z)) - 0.05, q.z); this.halos.set(q, h); }
+  allume(q) { const R = this.jeu.reperes; if (!R?.halo || this.halos.has(q) || !q.halo) return; const h = R.halo(0xd9a25a, q.halo); h.material.fragmentShader = h.material.fragmentShader.replace('pow(h,', 'pow(max(h, 0.0),'); /* sans cela, des tirets blancs en haut du halo */ h.scale.y = 0.55; h.visible = true; h.position.set(q.x, (q.y ?? this.jeu.W.h(q.x, q.z)) - 0.05, q.z); this.halos.set(q, h); }
   eteint(q) { const h = this.halos.get(q); if (!h) return; this.halos.delete(q); this.jeu.reperes.groupe.remove(h); h.geometry.dispose(); h.material.dispose(); }
 
   // ---------- lancer une activité : un récit caché de la liste des missions, avec toutes les règles d'une mission (mort, police, objets rangés à la fin)
   joue({ id, titre, recit, icone = 'O', de = null, reprise = false }) { const P = this.jeu.partie; if (P.m) { this.jeu.ui.toast('Une chose à la fois : tu es déjà en mission.'); return false; } const d = { id: 'act:' + id, titre, icone, de, genre: reprise ? 'annexe' : 'activite', cachee: true, une: false, desc: '', recit }; P.inscris({ missions: [d] }); this.courante = id; const ok = P.lance(d.id); if (!ok) this.courante = null; return ok; }
   /** annonce la fin d'une activité, à la place de « Mission réussie » */
-  banniere(titre, texte, gain = 0) { this.jeu.ui.banniere(titre, texte, gain || null); this.jeu.son?.(gain ? 'reussite' : 'echec'); }
+  banniere(titre, texte, gain = 0, ok = gain > 0) { this.jeu.ui.banniere(titre, texte, ok ? gain : null); this.jeu.son?.(ok ? 'reussite' : 'echec'); }
   /** garde un record ; sens : 'haut' (le plus grand gagne) ou 'bas' ; vrai s'il est battu */
   record(cle, v, sens = 'haut') { const a = this.records[cle]; if (a !== undefined && (sens === 'haut' ? v <= a : v >= a)) return false; this.records[cle] = v; return true; }
   fait(cle, n = 1) { return (this.faits[cle] = (this.faits[cle] || 0) + n); }
@@ -73,7 +74,7 @@ export class Noyau {
   get(nom) { return this.modules.get(nom); }
   panne(nom, s, e, ou) { s.pannes_ = (s.pannes_ || 0) + 1; if (s.pannes_ === 1) console.error(`[activités] « ${nom} », ${ou} :`, e.stack || e); if (s.pannes_ > 3) { console.error(`[activités] « ${nom} » écartée`); this.modules.delete(nom); } }
   maj(dt) {
-    this.cmd.maj(dt); this.ecran.maj(dt); for (const [nom, s] of this.modules) if (s.maj) try { s.maj(dt); if (s.pannes_) s.pannes_ = 0; } catch (e) { this.panne(nom, s, e, 'maj'); }
+    if (this.cmd.actif && this.jeu.partie.tOffre < 12) this.jeu.partie.tOffre = 12; /* personne ne propose de travail au milieu d'une partie */ this.cmd.maj(dt); this.ecran.maj(dt); for (const [nom, s] of this.modules) if (s.maj) try { s.maj(dt); if (s.pannes_) s.pannes_ = 0; } catch (e) { this.panne(nom, s, e, 'maj'); }
     if ((this.t -= dt) > 0) return; this.t = 0.4; const J = this.jeu.J, libre = !this.jeu.partie.m && !this.jeu.W.salle && !this.jeu.sceneActive, V = this.visibles;
     for (const q of V) { const d = Math.hypot(q.x - J.x, q.z - J.z); if (libre && d < VU && this.ouverte(q)) this.allume(q); } for (const [q, h] of this.halos) { const d = Math.hypot(q.x - J.x, q.z - J.z); if (!libre || d > OUBLI || !V.includes(q) || !this.ouverte(q)) this.eteint(q); else { h.material.uniforms.t.value = this.jeu.temps; h.material.uniforms.k.value = 0.55; if (!q.poseFine && this.jeu.W.relief.fin?.(q.x, q.z) !== false) { q.poseFine = true; h.position.y = (q.y ?? this.jeu.W.h(q.x, q.z)) - 0.05; } } }
   }

@@ -1,0 +1,63 @@
+@ h20e « Lâcher prise » — Vendredi 27 novembre, 19 h. La sortie de derrière donne sur une cour, et dans la cour il y a la montgolfière du séminaire. On ne conduit pas un ballon : on choisit son vent. Fine a le vertige.
+
+== nacelle | Une montgolfière au bout d'une corde : « OSER LA DOUCEUR ». Le brûleur gronde.
+1 zef : Monte.
+2 fine : Non.
+3 zef : C'est un panier.
+4 fine : C'est un panier avec du feu.
+5 clarisse (débouche dans la cour, une carte de café à la main) : LE ONZIÈME OFFERT ?!
+6 zef (la soulève, la pose dedans) : Monte !
+
+== corde | La corde file. La ville descend d'un coup.
+7 fine (accroupie au fond, les yeux fermés) : Je vous hais.
+8 zef : Tu.
+9 fine : Je TE HAIS !
+10 zef : Voilà. Ça vient.
+
+== vent | Elle a toujours les yeux fermés. Elle écoute.
+11 zef : Où est le volant ?
+12 fine : Il n'y en a pas. Le vent du bas chante en mi, il pousse vers la colline. Celui du haut chante en la, il pousse vers le Rhône. Choisis ta note.
+
+== vol [route] | Au-dessus d'Ainay, puis de la Presqu'île. Toutes les fenêtres. Aucun bruit, sauf le feu.
+13 zef : Tu peux regarder.
+14 fine : Décris.
+15 zef : Y a les deux fleuves. On dirait qu'y se parlent pas. Et puis, tout au bout, si.
+16 fine : Et Fourvière ?
+17 zef : Allumée. Elle nous regarde passer comme si on rentrait tard.
+18 zef : Je vois chez moi. …Et chez toi. D'ici, elles se touchent.
+19 fine (elle ouvre un œil) : …Oh.
+20 zef : Tu vois ?
+21 fine : Onze minutes. D'une maison à l'autre, à pied, sans se presser.
+22 zef : T'as compté ?
+23 fine : À douze ans. Je ne savais pas ce que je comptais.
+24 zef (après un long moment) : Y devait nous voir tous les deux, de là-haut. S'il était monté.
+25 fine : Il avait le vertige.
+26 zef : Ah bon ?
+27 fine : Moi aussi, c'est lui.
+
+== bas [variantes] | Trop bas : les toits, les cheminées.
+28 fine : J'entends des tuiles.
+29 zef : Y a une dame qui nous salue. En chemise de nuit. De très près.
+== haut [variantes] | Trop haut : le froid, le silence.
+30 fine : Je n'entends plus rien. C'est mauvais signe.
+31 zef : On va croiser un avion, on aura l'air de quoi ?
+
+== freine | La place Bellecour approche, rouge et vide.
+32 zef : Comment on freine ?
+33 fine : On ne freine pas. On descend, et on s'excuse.
+
+== atterri | La nacelle racle le gore rouge, penche, s'arrête. Au-dessus d'eux, un cheval de bronze.
+34 zef : On est posés.
+35 fine (toujours assise au fond) : Je reste un peu.
+36 zef : Il a pas bougé, lui.
+37 fine : Il a l'habitude. Tout le monde lui tourne autour.
+38 zef : …T'as dit « tu ».
+39 fine : J'étais en danger.
+
+== echec_toit [variantes] | Un clocher, une cheminée, un accroc.
+40 zef : On perd de l'air ! …C'était le nôtre ?
+== echec_loin [variantes] | Le vent a décidé.
+41 fine : Où sommes-nous ?
+42 zef : À droite. Très à droite.
+== bilan [variantes] | Procès-verbal, B. Mermet.
+43 basile : Un ballon rendu à la ville. Altitude : trop. Le secrétaire note un tutoiement, à dix-neuf heures douze.

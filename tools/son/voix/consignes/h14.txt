@@ -1,0 +1,183 @@
+01 reading an address, neutral then stopping
+02 quiet realisation
+03 low, uneasy
+04 dry, cold
+05 uneasy, observing
+06 low, noticing
+07 very low, looking up
+08 yelling with joy, deaf old lady
+09 raising his voice, amused
+10 loud, deaf
+11 shouting, articulated
+12 loud, triumphant, mishearing
+13 dry, puzzled
+14 loud, cheerful, a crack of loneliness
+15 awkward, raising his voice, guilty
+16 suddenly not shouting, low, lucid
+17 low, lucid, bitter humour
+18 soft
+19 loud again, defiant, laughing
+20 whispering, uncomfortable
+21 whispering, ashamed
+22 loud, curious
+23 lying badly, small voice
+24 -
+25 low, not shouting, wise and hurt
+26 choked, ashamed
+27 low, generous, heartbreaking
+28 low, dignified, giving him the plate
+29 whispered, cold
+30 low, broken
+31 blunt, surprised
+32 blunt, dry joke
+33 low threat, trembling with anger
+34 blunt, bureaucratic
+35 on the phone, warm, satisfied, insinuating
+36 on the phone, closed, guilty
+37 on the phone, smooth, falsely kind
+38 on the phone, low, sad anger
+39 on the phone, polite, puzzled
+40 on the phone, quick, hiding
+41 relieved, decided
+42 loud, deaf
+43 shouting, articulated, proud
+44 loud, tender, teasing
+45 bright sales voice coming from below, unstoppable
+46 loud, complaining, amused
+47 raising her voice, curious
+48 loud, indignant
+49 a plan forming, playful
+50 yelling, deaf
+51 mischievous, satisfied
+52 teacher, precise, conspiratorial
+53 amused, admiring
+54 dry
+55 strategic, precise
+56 curious
+57 dry, matter-of-fact
+58 low, embarrassed
+59 precise, deadpan
+60 sales pitch, enthusiastic whisper
+61 greedy investor, casual
+62 greedy investor, casual, cold
+63 sales pitch, dreamy, proud
+64 startled, shaken by noise
+65 panicked improvising, bright
+66 snobbish approval
+67 calculating, pleased
+68 sales pitch, proud
+69 outraged, dripping wet
+70 panicked improvising, enthusiastic
+71 pleased, planning
+72 sales pitch, proud
+73 screaming, scandalised
+74 perplexed
+75 panicked improvising
+76 pleased, planning
+77 polite escape
+78 calling after them, desperate cheer
+79 hushed, delighted
+80 hushed, precise
+81 soft-spoken, spiritual, smug
+82 misunderstanding, enthusiastic
+83 soft-spoken, smug, expensive
+84 whispering, tender, amused
+85 sales pitch, lyrical
+86 calm, puzzled in the dark
+87 panicked improvising
+88 flat, disappointed
+89 blissful, ridiculous
+90 sales pitch, breathing deeply
+91 disgusted, soft-spoken
+92 panicked improvising, lyrical
+93 blissful, ridiculous
+94 sales pitch, hushed, dramatic
+95 yelling over a machine
+96 yelling over a machine, desperate
+97 whispering, greedy
+98 sales pitch, intimate, dreamy
+99 uneasy, soft-spoken
+100 offended, soft-spoken
+101 blissful
+102 polite spiritual refusal
+103 calling after them, desperate
+104 dry, leaving
+105 enchanted, tender, young couple
+106 enchanted, tender
+107 suspicious, dropping her sales voice
+108 careful, hesitant, waiting for the worst
+109 amazed, delighted
+110 delighted
+111 apologising, lost
+112 delighted, laughing
+113 careful, resigned
+114 delighted
+115 delighted, tender
+116 resigned, honest
+117 shouting cheerfully out of a window
+118 low, amused
+119 cheerful, convinced
+120 low, desperate, moved
+121 low, listening
+122 low, pleading, funny
+123 raising her voice, polite, decided
+124 loud, then moved
+125 soft request
+126 low, moved, not shouting
+127 delighted, exclaiming
+128 whispering, despairing
+129 moved, in love
+130 tender, amused
+131 tender, sincere
+132 whispering, moved, despairing
+133 after a long silence, very soft, sad
+134 very soft, tender
+135 very soft, shy
+136 very soft, decided, loving
+137 low, impressed
+138 low, precise, thoughtful
+139 low, curious
+140 low, closing a cloth
+141 very low, not shouting, moved
+142 low, tired, no sales voice left
+143 innocent, failing
+144 tired, admiring
+145 low, exhausted, shy
+146 yelling an order, tender
+147 mouth full, tired, honest
+148 gentle, curious
+149 dry, proud despite everything
+150 tired smile, decided
+151 low, shy, moved, from the door
+152 casual, suspicious
+153 blunt
+154 cool, polite
+155 blunt, slow
+156 casual
+157 low, blunt, chilling
+158 light, protective
+159 slow, unworried, menacing
+160 on the phone, velvet, amused, dangerous
+161 on the phone, lying badly
+162 on the phone, laughing warmly, then a memory
+163 on the phone, light, a hidden warning
+164 low, chilled
+165 low, tense
+166 low, frightened, joking
+167 panicked improvising, bright
+168 wary, calling
+169 panicked, contradicting herself
+170 panicked improvising, bright
+171 dry whisper, teacher
+172 dry whisper, disappointed
+173 whisper, teacher
+174 loud, protective
+175 loud, suspicious
+176 loud, amazed
+177 loud, excited, delighted
+178 loud, generous
+179 horrified, louder the second time
+180 flat, horrified
+181 reading minutes, breathless, amused
+182 reading minutes, breathless, sad
+183 fallback, sincere

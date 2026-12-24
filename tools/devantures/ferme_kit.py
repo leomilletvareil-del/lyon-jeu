@@ -36,6 +36,7 @@ def ses_lots(i, j):
         from habille import lots_du_jeu
         im, TE, OU = lots_du_jeu(i, j); os.makedirs(EQ + 'ferme/lots', exist_ok=True); json.dump(dict(im=im, TE=TE, OU=OU), open(p + '.tmp', 'w'), ensure_ascii=False); os.replace(p + '.tmp', p); affectation.cache_clear(); fiche.cache_clear()
     return open(p, 'rb').read()
+def _lots(s): ses_lots(*s)
 def une(s):
     """tout ce qu'il faut garder prêt pour un secteur (rien à refaire si c'est à jour)"""
     i, j = s; t = time.time(); fi = fiche(i, j); p = f'{EQ}ferme/ref/s_{i}_{j}.pkl'; q = f'{tu.FAC}s_{i}_{j}.pk'
@@ -47,15 +48,18 @@ def ordre():
     C = collections.Counter((int((r['x'] - TX0) // COTE), int((r['z'] - TZ0) // COTE)) for r in registre().values() if r.get('rang', 9) < 3 and r['etat'] == 'ouvert'); P = {tuple(map(int, re.match(r'.*s_(-?\d+)_(-?\d+)\.pk$', q).groups())) for q in glob.glob(tu.FAC + 's_*.pk')}; return [(s, C[s]) for s in sorted(P, key=lambda s: -C[s])]
 if __name__ == '__main__':
     if sys.argv[1] == 'lots':                                      # lots du jeu, teintes et fenêtres de chaque secteur, pour mettre en forme les pages sur la ferme
-        for s, n in ordre():
-            if n >= 3: ses_lots(*s)
+        from ensemble import carte
+        O = [s for s, n in ordre() if n >= 3]
+        for k in range(0, len(O), 12): carte(_lots, O[k:k + 12], 1); print(k + 12, '/', len(O), flush=True)
         print('lots prêts'); sys.exit()
     if sys.argv[1] == 'caches':                                    # à lancer d'avance : 2 à 4 s de calcul par secteur
         from ensemble import carte
         O = ordre(); print(len(O), 'secteurs,', sum(n for _, n in O), 'commerces ; les premiers :', O[:12], flush=True)
+        if len(sys.argv) > 2: V = {(i + a, j + b) for i, j in map(tuple, json.load(open(sys.argv[2]))) for a in (-1, 0, 1) for b in (-1, 0, 1)}; O = [(s, max(n, 1)) for s, n in O if s in V]
         for k in range(0, len(O), 8): print([r for r in carte(une, [s for s, n in O[k:k + 8] if n], 1)], flush=True)
         sys.exit()
     a = sys.argv[1:]; S = [tuple(map(int, q.split(','))) for q in a[1:] if re.fullmatch(r'-?\d+,-?\d+', q)]
     if 'centre' in a: S = CENTRE
+    if a[-1].endswith('.json'): S = [tuple(q) for q in json.load(open(a[-1]))]
     if 'tout' in a: S = [s for s, n in ordre() if n >= 3]
     kit(a[0], S)
