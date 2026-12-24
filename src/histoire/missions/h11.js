@@ -1,6 +1,7 @@
 // h11 « Le 69 » — le premier grand coup : la banque Aubépin, un dimanche entre onze heures et midi. Repérages, corbillard, préparatif selon l'approche, le jour J.
 // Le dimanche, personne ne meurt : article premier. Un mort coûte dix mille euros à la bande, et une phrase de Fine.
 import { aide } from '../recit.js';
+import { marionnette } from '../accessoires.js';
 import { PORTES_INTERIEURS } from '../lieux.js';
 const xz = (p) => [p.x, p.z, p.cap, p.y], F = (p) => 'ficelle:' + p, B = (p) => 'banque:' + p;
 /** choix retenus d'une mission à l'autre */
@@ -43,7 +44,7 @@ const h11c = {
   *recit(m) {
     const h = aide(m, 'h11c'), J = m.P.J, ap = h.save('casse')?.approche || 'a';
     if (ap === 'a') { // Fine joue Madelon, face à Gnafron, devant six spectateurs
-      yield* h.devient('fine', { texte: 'Samedi 14 novembre, 20 h', lieu: 'ficelle', heure: 20, ambiance: 'nuit' }); h.range(); yield* h.entre('ficelle', 'Entre au théâtre'); const hi = h.acteur('hippolyte', F('coulisses')); yield* h.marche(hi, 'Le marionnettiste est en coulisses', { rayon: 2.8 }); yield* h.scene('gnafron', { vers: hi, plans: { 0: { cadre: 'face', sur: hi, avec: h.moi(), dist: 1.3 }, 3: { cadre: 'duo', sur: hi, avec: h.moi() } } });
+      yield* h.devient('fine', { texte: 'Samedi 14 novembre, 20 h', lieu: 'ficelle', heure: 20, ambiance: 'nuit' }); h.range(); yield* h.entre('ficelle', 'Entre au théâtre'); const hi = h.acteur('hippolyte', F('coulisses')); marionnette(h, hi); yield* h.marche(hi, 'Le marionnettiste est en coulisses', { rayon: 2.8 }); yield* h.scene('gnafron', { vers: hi, plans: { 0: { cadre: 'face', sur: hi, avec: h.moi(), dist: 1.3 }, 3: { cadre: 'duo', sur: hi, avec: h.moi() } } });
       const sp = h.figurants(6, F('rang_2'), { rayon: 1.8 }); sp.forEach((a) => { try { a.posture = 'assis'; } catch { /* corps simple */ } }); hi.place?.(...xz(h.pres(F('castelet'), 0.8, 0.6))); yield* h.agit(F('castelet'), 'Prendre Madelon', { ligne: 'Six spectateurs, un seau. Rideau' }); yield* h.point('rideau'); h.moi().joue('accroupi', { boucle: true, duree: 60 }); let rires = 0;
       for (const [b, r] of [['castelet', 'replique_un'], ['castelet_deux', 'replique_deux'], ['castelet_trois', 'replique_trois']]) { yield* h.scene(b, { vers: hi, camera: { cadre: 'duo', sur: hi, avec: h.moi(), dist: 2.6 } }); const L = h.l(r), c = yield* m.choix('Madelon répond', L.map((l, i) => ({ cle: String(i), texte: l.texte })), { secondes: 8, defaut: '2' }); yield* h.dis(L[+c || 0]); if (c !== '2') rires++; yield* h.un(c !== '2' ? 'public_rit' : 'public_froid'); if (c !== '2') for (const a of sp) a.joue?.('rit', { duree: 2.5 }); }
       yield* h.scene('masques', { vers: hi, plans: { 0: { cadre: 'duo', sur: hi, avec: h.moi() }, 2: { cadre: 'face', sur: hi, avec: h.moi(), dist: 1.1 } } }); casse(h, { prepa: true, rires }); yield* h.sort(); return h.fin(rires * 40, 'bilan_masques');

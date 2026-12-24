@@ -19,7 +19,7 @@ def teintes(T):
     for o in T:
         m = {}
         for t in o['t']: m[t['m']] = m.get(t['m'], 0) + (abs(cv2.contourArea(np.float32([[p[0], p[2]] for p in t['p']]))) if len(t['p']) > 2 else 0)
-        D[o['id']] = dict(te=o['te'], tt=o['tt'], m=max(m, key=m.get) if m else 'tuile_canal', st=o['st'], niv=o['niv'])
+        D[o['id']] = dict(te=o['te'], tt=o['tt'], m=max(m, key=m.get) if m else 'tuile_canal', st=o['st'], niv=o['niv'], co=1)
     return D
 def main(d, force):
     E = {}; D = {}; pb = []

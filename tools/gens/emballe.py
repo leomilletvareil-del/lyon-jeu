@@ -35,12 +35,12 @@ def lit_etape(i):
     """Avatar assemblé ; les manches de chemise sont cachées sous celles du manteau (elles ressortaient au pli du coude)."""
     b = dict(np.load(BRUT + f'etape/{i}.npz')); cfg = GARDE_ROBE[i]
     if not cfg.get('manteau'): return b
-    R = {k: np.array(v) for k, v in json.load(open(BRUT + f'etape/{i}.json'))['repos'].items()}; P, B, pg = b['P'], b['B'][:, 0], b['page']; corps = (pg == 0) & (b['opt'] == 0); man = np.isin(pg, (4, 5, 6)); cov = np.zeros(len(P), bool)
+    R = {k: np.array(v) for k, v in json.load(open(BRUT + f'etape/{i}.json'))['repos'].items()}; P, B, pg = b['P'], b['B'][:, 0], b['page']; corps = (pg == 0) & (b['opt'] == 0); man = np.isin(pg, (4, 5, 6)); cov = np.zeros(len(P), bool); long = np.zeros(len(P), bool)
     for c in 'LR':
         a = R[c + ' Forearm'][:3, 3]; d = R[c + ' Hand'][:3, 3] - a; t = (P - a) @ d / (d @ d); f = OS.index(c + ' Forearm'); m = man & np.isin(B, (f, OS.index(c + ' Hand')))
         if m.sum() < 20: continue
-        fin = np.percentile(t[m], 97); cov |= corps & (B == OS.index(c + ' UpperArm')); cov |= corps & (B == f) & (t < fin - .07)
-    if cfg.get('manteau_toujours'): b['tri'] = b['tri'][~cov[b['tri']].all(1)]
+        fin = np.percentile(t[m], 97); cov |= corps & (B == OS.index(c + ' UpperArm')); cov |= corps & (B == f) & (t < fin - .07); long |= corps & np.isin(B, (f, OS.index(c + ' Hand'))) & (t < fin + .012)
+    if cfg.get('manteau_toujours'): b['tri'] = b['tri'][~(cov[b['tri']].any(1) & (cov | long)[b['tri']].all(1))]      # y compris les longs triangles qui vont du coude au poignet
     else: b['cache'] = b['cache'].copy(); b['cache'][cov] |= 1
     b['couvert'] = cov if cfg.get('manteau_toujours') else np.zeros(len(P), bool); return b
 
