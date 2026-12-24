@@ -7,7 +7,7 @@ from toits import toiture, souches
 from propre import carte, pose, masques_mur, mesure_teinte, teinte_vraie, neutre, CAL
 from rue import marie
 warnings.filterwarnings('ignore', category=RuntimeWarning)
-VERSION = 11
+VERSION = 12
 def signature(b):
     """tout ce qui, dans un immeuble, décide de ses images : murs, photos, commerces, portes, étages (un immeuble inchangé n'est pas refait quand son bloc est réassemblé)"""
     return hashlib.md5(repr([[(f['cl'], r2(f['L']), r2(f['v0']), r2(f['v1']), len(f['poly']), [r2(v) for v in f['o']], [round(v) for v in f['sol'] or ()], len(f['src']), [(q.get('nom'), q.get('cat'), q.get('u')) for q in f['boutiques']], f.get('nums'), f.get('seuils'), f.get('peint'), f.get('rue')) for f in b['facades']], b['an'], b['niv'], b['style'], len(b['toits'])]).encode()).hexdigest()[:12]
@@ -317,6 +317,9 @@ def facade(b, f, P, sans_px=False):
     if 'rue' in a or 'seul' in a: e['vr'] = 1                  # complétée (ou lue) depuis la rue
     if rue: e['rd'] = rez(f, b, d, p, vis, im, ppm, Tv)
     if rue: moderne(f, b, d, e, p, n, vis, ppm)
+    if e.get('rd') and r['lim'] < len(mur) - ppm:              # vraie couleur du mur au rez-de-chaussée (pierre, souvent d'une autre teinte), quand on en voit assez
+        z = r['mur'][r['lim']:] & ~r['bad'][r['lim']:]; hau, bas_ = couleur(r['im'], mur & Z), couleur(r['im'][r['lim']:], z) if z.sum() > 2.5 * ppm * ppm else None
+        if hau is not None and bas_ is not None: L_ = lambda t: np.power(np.maximum(np.float32(t), 2) / 255, 2.2); e['rd']['tm'] = [int(round(v)) for v in (255 * np.power(np.clip(L_(Tv) * np.clip(L_(bas_) / L_(hau), .3, 1.6), 0, 1), 1 / 2.2))[::-1]]
     lim = r['lim']; loin = fenetres(mur_.copy(), im, d, Tv, ppm)
     if e['rd']: loin[lim:] = Tv; loin = peint_rez(loin, f, e['rd'], d['bas'], Tv, np.zeros(vis.shape, bool), ppm)
     r_['lo'] = enc(reduit(loin, f, ppm_loin(f)))
@@ -331,7 +334,7 @@ def immeuble(b, dos, mon):
     t = f"{dos}{b['id']}.pkl"
     P = lis(b); F = []
     for f in b['facades']:
-        try: r = facade(b, f, P, b['id'] in mon)
+        try: r = facade(b, f, P)                             # les monuments aussi gardent leur image proche : elle sert quand leur modèle n'est pas chargé (petits appareils)
         except Exception as x:
             print('  !', b['id'], f['cl'], type(x).__name__, x, flush=True); r = dict(e=base(f, b), px=None, lo=None, T=None, etat='illisible', vu=0.)
         F.append(r)

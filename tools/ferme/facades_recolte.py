@@ -8,6 +8,8 @@ import cv2, numpy as np
 def controle(d, k, n):
     s, p = lit(f'{d}/s_{k}.pk'), lit(f'{d}/p_{k}.pk'); T = [b for q, v in s.items() if q.startswith('t_') for b in v['im']]; F = [f for b in T for f in b['f'] if f['c'] == 0]
     if len(T) < .98 * n: return None, f'{len(T)} immeubles sur {n}'
+    sans = sum(not b['f'] for b in T)
+    if sans > 3 + .04 * len(T): return None, f'{sans} immeubles sans aucun mur'
     lo = {q for q in s if q.startswith('lo_')}; im = [f['lo'][0] for f in F if f.get('lo')]
     if any(f'lo_{i}' not in lo for i in set(im)) or any(f"px_{f['px'][0]}" not in p for f in F if f.get('px')): return None, 'page d’images absente'
     rue = [f for f in F if f['L'] > 4]; vraies = sum(bool(f.get('q')) for f in rue) / max(1, len(rue))
@@ -32,6 +34,8 @@ def main(d, force):
         if os.path.exists(x):
             o = lzma.open(x).read(); p = f'{VILLE}s_{k}.pkl'
             if not os.path.exists(p) or open(p, 'rb').read() != o: open(p + '.tmp', 'wb').write(o); os.replace(p + '.tmp', p)
+        p = f'{SORTIE}s_{k}.pk'; avant = {b['id'] for q, v in lit(p).items() if q.startswith('t_') for b in v['im']} if os.path.exists(p) else set(); perdus = avant - {b['id'] for b in T}
+        if len(perdus) > 2 + .02 * len(avant) and not force: pb.append((k, f'{len(perdus)} immeubles disparaissent : {sorted(perdus)[:6]}')); print('!!', *pb[-1], flush=True); continue
         os.makedirs(SORTIE, exist_ok=True)
         with verrou(I, J):
             for q in 'ps': b = open(f'{d}/{q}_{k}.pk', 'rb').read(); t = f'{SORTIE}{q}_{k}.pk'; open(t + '.tmp', 'wb').write(b); os.replace(t + '.tmp', t)

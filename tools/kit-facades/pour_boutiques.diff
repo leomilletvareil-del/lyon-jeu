@@ -1,0 +1,15 @@
+--- a/src/boutiques/nuanceurs.js
++++ b/src/boutiques/nuanceurs.js
+@@ -65,7 +65,11 @@
+   int co = int(vInf.x + .5), cd = int(vInf.z + .5); float re = vInf.w / 255.; vec2 dx = dFdx(vUvm), dy = dFdy(vUvm); vec3 base = vCo.rgb; bOcc = vCo.a;
+   if (co >= ${DECO}) { vec4 d = textureGrad(uDeco, vec3(vUvm, float(co - ${DECO})), dx, dy); if (cd == ${CODE.FEUILLE}) { float w = max(fwidth(d.a), 1e-3); d.a = clamp((d.a - .42) / w + .5, 0., 1.); if (d.a < .5) discard; } base *= d.rgb; bRug = cd == ${CODE.FEUILLE} ? .62 : .7; }
+   #ifdef B_LIB
+-  else { vec4 t = uTab[co]; vec4 a = textureGrad(uLibA, vec3(vUvm * t.x, float(co)), dx * t.x, dy * t.x), b = textureGrad(uLibB, vec3(vUvm * t.x, float(co)), dx * t.x, dy * t.x); vec3 tx = a.rgb / uMoy[co]; base *= clamp(mix(vec3(dot(tx, vec3(.33))), tx, t.w), .25, 2.6); bRug = b.b; bMet = t.z; bOcc *= mix(1., b.a, .8); vec2 n = (b.rg * 2. - 1.); bNor = vec3(n, sqrt(max(.05, 1. - dot(n, n)))); }
++  else { vec4 t = uTab[co]; vec4 a = textureGrad(uLibA, vec3(vUvm * t.x, float(co)), dx * t.x, dy * t.x), b = textureGrad(uLibB, vec3(vUvm * t.x, float(co)), dx * t.x, dy * t.x); vec3 tx = a.rgb / uMoy[co]; float pm = 0.;
++    if (co < 9 && cd != ${CODE.DEDANS}) { pm = 1. - smoothstep(1.1, 3.8, vViewPosition.z); float fo = mix(.44, .90, 1. - smoothstep(1.4, 7., vViewPosition.z)); tx = max(pow(max(tx, vec3(.02)), vec3(fo)), vec3(.46)); }   // murs : à quelques pas une pierre de taille ou un enduit est presque uni ; les joints ne sont jamais noirs
++    base *= clamp(mix(vec3(dot(tx, vec3(.33))), tx, t.w), .25, 2.6); bRug = b.b; bMet = t.z; bOcc *= mix(1., b.a, .8); vec2 n = (b.rg * 2. - 1.);
++    if (pm > .01) { int kg = co == 4 || co == 5 ? 5 : co == 6 ? 6 : 1; float eg = uTab[kg].x * 4.6; vec3 qg = vec3(vUvm * eg + .37, float(kg)); float gr = textureGrad(uLibA, qg, dx * eg, dy * eg).g / uMoy[kg].g; vec4 ng = textureGrad(uLibB, qg, dx * eg, dy * eg); base *= mix(1., clamp(pow(gr, 1.3), .58, 1.5), pm * .85); n += (ng.rg * 2. - 1.) * pm * .9; bOcc *= mix(1., ng.a, pm * .5); }   // à bout de nez : le grain de la pierre ou de l'enduit, cinq fois plus fin, reste net
++    bNor = vec3(n, sqrt(max(.05, 1. - dot(n, n)))); }
+   #else
+   else { vec4 t = uTab[co]; bRug = t.y; bMet = t.z; }
+   #endif

@@ -22,7 +22,7 @@ recolte() {                                                       # range chaque
   for k in $(seq 1 $(( ${2:-600} * 2 ))); do
     for b in $(git ls-remote --heads "$U" "refs/heads/resultats/devantures-$N-l*" 2>/dev/null | sed 's#.*refs/heads/##'); do
       l=${b##*-l}; [ -e "$REC/$N/recu_$l" ] && continue; D=$(mktemp -d /tmp/ferme-dev-XXXX); git init -q --bare "$D"
-      if git -C "$D" fetch -q --depth 1 "$U" "refs/heads/$b:refs/heads/r"; then git -C "$D" archive r | tar -x -C "$REC/$N"; : > "$REC/$N/recu_$l"; for f in "$REC/$N"/r_*.pkl; do [ -e "$f" ] && mv -f "$f" $RAW/robes/; done; for f in "$REC/$N"/a_*.pkl; do [ -e "$f" ] && mv -f "$f" $RAW/poses/; done; mkdir -p $RAW/pages; for f in "$REC/$N"/h_*.json.gz "$REC/$N"/[rb]_*.webp; do [ -e "$f" ] && mv -f "$f" $RAW/pages/; done; echo "$(date +%H:%M) lot $l reçu : $(tail -n 1 "$REC/$N/journal_$l.txt" 2>/dev/null)"; git push -q "$U" --delete "$b" 2>/dev/null || true; fi; rm -rf "$D"
+      if git -C "$D" fetch -q --depth 1 "$U" "refs/heads/$b:refs/heads/r"; then git -C "$D" archive r | tar -x -C "$REC/$N"; : > "$REC/$N/recu_$l"; rm -f "$REC/$N"/r_*.pkl; for f in "$REC/$N"/a_*.pkl; do [ -e "$f" ] && mv -f "$f" $RAW/poses/; done; mkdir -p $RAW/pages; for f in "$REC/$N"/h_*.json.gz "$REC/$N"/[rb]_*.webp; do [ -e "$f" ] && mv -f "$f" $RAW/pages/; done; echo "$(date +%H:%M) lot $l reçu : $(tail -n 1 "$REC/$N/journal_$l.txt" 2>/dev/null)"; git push -q "$U" --delete "$b" 2>/dev/null || true; fi; rm -rf "$D"
     done
     [ "$(ls "$REC/$N"/recu_* 2>/dev/null | wc -l)" -ge "$n" ] && { git push -q "$U" --delete "devantures/$N" 2>/dev/null || true; echo "$N : tout est là"; return 0; }; sleep 30
   done; echo "$N : il manque des lots"; return 1

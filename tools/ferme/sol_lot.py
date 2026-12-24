@@ -9,9 +9,14 @@ with lzma.open(f'{RAC}/kit/lot_{LOT["n"]}.xz') as z:
         except EOFError: break
         sol_kit.pose(f, g, sol_kit.desserre(b))
 dit('kit déballé', len(S), 'secteurs')
-import ortho5
+os.environ['LYON_FERME'] = '1'; import ortho5
 carres = sorted({q for s in S for q in ortho5.carres(*map(int, s.split('_')))})
-with cf.ThreadPoolExecutor(3) as x: ok = sum(x.map(lambda q: bool(ortho5.prend(*q)), carres))                # trois demandes à la fois au plus : c'est un service public
+RATE = [0]
+def prise(q):
+    if RATE[0] > 12: return False                                            # douze refus de suite : le service ne répond pas à cette machine
+    r = bool(ortho5.prend(*q)); RATE[0] = 0 if r else RATE[0] + 1; return r
+with cf.ThreadPoolExecutor(3) as x: ok = sum(x.map(prise, carres))                # trois demandes à la fois au plus : c'est un service public
+if ok < .9 * len(carres): dit('PHOTO INJOIGNABLE', ok, 'sur', len(carres)); sys.exit(75)      # le lot échoue tout de suite ; sol_recolte.sh le relance sur une autre machine
 dit('photo aérienne', ok, 'sur', len(carres)); dit('réseau des véhicules', os.path.exists(EQ + 'modele/yolo11s-obb.onnx'))
 N = min(os.cpu_count() or 4, 4); P = []
 for k in range(N):

@@ -21,6 +21,10 @@ const CONSEILS = {
   portes: (t) => `Un trousseau, quarante et une clés. Les petites portes de la ville s’ouvrent (${t('action')}).`,
   porte: () => 'Une porte de plus sur le trousseau.',
   viser: (t, q) => (q === 'tactile' ? 'Viser, puis tirer. Retiens ton souffle : la lunette se calme.' : `${t('viser')} : viser à la lunette. ${t('tirer')} : tirer. Bouge le moins possible.`),
+  cygne: (t, q) => (q === 'tactile' ? 'Pouce gauche : pédaler et tourner. Relâche de temps en temps : les mollets reviennent.' : `${t('haut')} : pédaler. Relâche de temps en temps : les mollets reviennent.`),
+  quatre: (t) => `Marche quand ils respirent fort. Dans le silence, ne bouge plus. ${t('accroupi')} : à pas de loup.`,
+  aspirateur: (t, q) => (q === 'tactile' ? 'Bouton d’action : aspirer. Tant que ça ronfle, personne ne te voit. Le fil fait neuf mètres.' : `${t('action')}, tenu : aspirer. Tant que ça ronfle, personne ne te voit. Le fil fait neuf mètres.`),
+  ballon: (t, q) => (q === 'tactile' ? 'Pouce gauche, vers le haut : le feu, on monte. Vers le bas : on descend. Le vent change avec la hauteur.' : `${t('haut')} : le feu, on monte. ${t('bas')} : on descend. Le vent change avec la hauteur.`),
   joute: (t, q) => `${q === 'tactile' ? 'Le manche, gauche et droite' : `${t('gauche')} et ${t('droite')}`} : l’équilibre. ${q === 'tactile' ? 'Haut et bas' : `${t('haut')} et ${t('bas')}`} : la lance. ${t('action')}, tenu juste avant le choc : encaisser.`,
 };
 

@@ -62,3 +62,13 @@ Vrais intérieurs cuits (planque, Chez Mado, supérette, atelier de Fine, quinca
 - **Teintes des pièces** : parquet, brique, tomette et bois moins orangés.
 - **Vitres** : cassables aussi en qualité légère.
 **Si l'on s'arrête ici** : (1) `python3 -I /tmp/bq_prend.py` ou `gh run download` pour l'envoi `interieurs-213347`, puis `python3 tools/interieurs/recolte.py <dossier du lot>`, puis `python3 tools/boutiques/pieces.py` ; (2) `tools/verrou.sh node tools/interieurs/lumieres.mjs --manque` (lumière des pièces simples).
+
+### 24 décembre, 1 h 25 à 2 h 15
+- **Cinq vrais intérieurs en service** (`reels.json`, plus d'erreur 404) : planque, Chez Mado, supérette des Pentes, quincaillerie (armurerie cachée), atelier de Fine. Quatorze textures par programme au lieu de dix-sept (un Mac et un iPhone en lisent seize) : trois lumières et deux panoramas en deux tableaux de couches (`couches`, `reel.js`). Points gênés replacés tout seuls (`tools/interieurs/place.mjs`), toiles à carreaux refaites (`matieres.py`).
+- **Lumières des 69 pièces simples** : rangées et contrôlées (empreintes justes). La Ficelle (castelet, marionnettes, fauteuils, rideau) et la cave (tonneaux, casier, trou de l'escalier bouché) refaites depuis.
+- **38 pièces de vitrine** au lieu de 22 (`vitrines.pk`, 1,7 Mo) : primeur, tabac, antiquaire, galerie, hôtel, musique, jouets, atelier, décoration, caviste, chocolatier, cosmétique, mode vive, pizzeria, asiatique, banque.
+- **Photos de DEVANTURES** : dessinées jusqu'à `photo.y1`, 3 cm devant le mur ; enseignes entières.
+- **Nuit** : vitrines éclairées jusqu'à 300, 220 et 160 m (`lointaine`), lueur au sol de quatre mètres qui passe devant les bosses du trottoir (elle était cachée dessous), rideaux baissés cinq fois plus rares, vitrines fermées plus claires.
+- **Figements** : réserve de formes à intervalles recollés (`Place`, `Lot`) : plus jamais rangée ni renvoyée en entier ; deux mégaoctets de formes par image au plus ; pages de photos découpées avant l'envoi, deux devantures par appel.
+- **Ombres** : au-delà de la première cascade, seulement ce qui dépasse de la façade ; rien dans la plus grande.
+- Le dossier `raw/eq_boutiques/glb` (266 Mo de modèles, retéléchargeables) a été vidé pour libérer le disque : une scène Blender relancée ici les reprend un à un.

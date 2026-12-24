@@ -278,6 +278,18 @@ def compartiment(s, detail=3, arriere=False, y0=.24, hybride=False):
         for q in ([(.30, yt-.03, zc+.12), (.36, yt+.01, zc), (.20, yt+.0, zc-.18), (.02, yt-.02, zc-.24)], [(-.28, yt-.05, zc-.12), (-.40, yt-.0, zc+.02), (-.36, yt-.05, zb-.06)], [(.10, yt-.02, zb-.05), (.22, yt+.0, zb-.12), (.30, yt-.05, zc+.10)]): L.ajoute(*tube(lisse_courbe(q, 5), .021, 8), 'noir', angle=60)
         for k in range(4): b(-.16+k*.12, yt-.005, zc-.03, .07, .02, lz*.40, 'alu_noir')
     return L
+def structure(s, detail=2):
+    """Derrière les pare-chocs : poutre d'acier, absorbeurs, longerons, radiateur ; ce qu'on voit quand un pare-chocs tombe."""
+    C = s.C; L = Lot(); y = .31+C.R*.48; l = min(.66, C.d*.78)
+    def b(x, y, z, sx, sy, sz, mat, c=None, e=.008): P, F = boite(x, y, z, sx, sy, sz, min(e, sx/3, sy/3, sz/3), 1, 1); L.ajoute(P, F, mat, couleur=c)
+    for g, z in ((1, C.zf), (-1, C.zr)):
+        n = 13 if detail == 2 else 7; P, F = tube(s.bout(g, np.linspace(-l, l, n), y, .085), .042, 8 if detail == 2 else 5); L.ajoute(P, F, 'acier', couleur=(.23, .23, .24), angle=60); P, F = tube(s.bout(g, np.linspace(-l*.82, l*.82, n), y-.15, .10), .016, 6 if detail == 2 else 4); L.ajoute(P, F, 'noir', angle=60)
+        for x in (.44, -.44): b(x, y, z-g*.31, .085, .11, .30, 'acier', (.16, .16, .17)); detail == 2 and [b(x, y, z-g*(.20+k*.035), .10, .125, .008, 'acier', (.20, .20, .21), .003) for k in range(4)]
+        if g > 0:
+            b(0, y, z-.36, .82, .37, .035, 'alu_noir', (.075, .078, .082))
+            if detail == 2: [b(0, y-.155+k*.0345, z-.338, .78, .007, .012, 'alu', (.30, .30, .31), .002) for k in range(10)]; [b(x, y, z-.345, .035, .40, .05, 'plastique', (.02, .02, .022)) for x in (.425, -.425)]
+        else: b(0, y+.05, z+.24, min(1.30, C.d*1.55), .40, .02, 'peinture')
+    return L
 def soute(s, z0, z1, y0, y1, w, mat='moquette'):
     """Coffre à bagages : bac ouvert vers le haut et l'arrière."""
     L = Lot(); P = np.array([[x, y, z] for x in (-w, w) for y in (y0, y1) for z in (z0, z1)], float); F = [(0, 4, 5), (0, 5, 1), (0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 2, 6), (0, 6, 4)]; L.ajoute(P, F, mat, angle=20); L.ajoute(P, np.array(F)[:, ::-1], mat, angle=20); return L
@@ -287,6 +299,7 @@ def interieur(s, H, moteur=True, coffre=None, arriere=False):
     if 'plage' in D and D['plage'] is None: D.pop('plage')
     V.portes_z = s.__dict__.get('portes_z'); V.termine(D, s.T, passages=False)
     if moteur: V.interieur.verse(compartiment(s, 3, arriere)); V.interieur2.verse(compartiment(s, 1, arriere))
+    V.interieur.verse(structure(s, 2)); V.interieur2.verse(structure(s, 1))
     if coffre: q = soute(s, *coffre); V.interieur.verse(q); V.interieur2.verse(q)
 def articulations(s, capot=None, coffre=None, av=None, ar=None, coulissante=False):
     """Charnières. capot, coffre : (y, z) ; av, ar : z du bord avant de chaque porte."""

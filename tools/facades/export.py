@@ -101,9 +101,11 @@ def exporte(I, J, prov=False):
                 bilan[f['cl'], r['etat']] = bilan.get((f['cl'], r['etat']), 0) + A
                 e = r['e']; o['f'].append(e)
                 teint = (lambda z: reteinte(z, r['T'], tf)) if r['T'] is not None and tf is not None and r['etat'] in ('bon', 'partiel', 'mur') and np.abs(np.float32(tf) - r['T']).max() > 1.5 else (lambda z: z)
+                tm = (e.get('rd') or {}).get('tm')
+                if tm and r['T'] is not None and tf is not None: L_ = lambda t: np.power(np.maximum(np.float32(t), 2) / 255, 2.2); e['rd']['tm'] = [int(round(v)) for v in 255 * np.power(np.clip(L_(tm) * L_(tf)[::-1] / L_(r['T'])[::-1], 0, 1), 1 / 2.2)]
                 if r['lo']: lo.append((pose(e, 'lo'), mini(net8(teint(dec(r['lo']))), RED[f['cl']] * loin)))
                 elif 'aplat' in r: lo.append((pose(e, 'lo'), r['aplat']))
-                if r['px'] and b['id'] not in mon: px.append((pose(e, 'px'), net8(teint(dec(r.get('pxh') or r['px'])))))
+                if r['px']: px.append((pose(e, 'px'), net8(teint(dec(r.get('pxh') or r['px'])))))
             if Ts is not None: o['te'] = [int(v) for v in Ts[::-1]]
             for t, q in zip(b['toits'], Q['T'] or [dict(m='tuile_canal', lo=None)] * len(b['toits'])):
                 e = dict(p=[[r2(v) for v in p] for p in t['r']], tr=[[[r2(v) for v in p] for p in z] for z in t['trous']], m=q['m'], lo=None); o['t'].append(e)

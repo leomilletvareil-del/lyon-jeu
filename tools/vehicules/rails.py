@@ -7,8 +7,10 @@ def essieux_rail(E, Z, x=.72, r=.30, l=.12, mat='acier'):
         for s_ in (1, -1): E.cyl((s_*(x-l/2), r, z), (s_*(x+l/2), r, z), r, mat, 26); E.cyl((s_*(x-l/2-.02), r, z), (s_*(x-l/2), r, z), r+.025, mat, 26)
         E.cyl((-x, r, z), (x, r, z), .07, 'dessous', 10)
 def porte_rail(E, v, z, l=1.30, y0=.40, y1=2.46, w=1.2, seuil='orange'):
-    """Porte double vitrée, des deux côtés."""
-    for a, b in ((z-l/2, z-.007), (z+.007, z+l/2)): v.baie(flanc(a, b, y0, y1, .05), 'v2', mat='verre', cadre='laque', bord=.075, prof=.014)
+    """Porte double vitrée, des deux côtés ; les deux vantaux coulissent le long de la caisse (porte_ar* vers l'arrière, porte_av* vers l'avant)."""
+    for a, b, pi, k in ((z-l/2, z-.007, 'porte_ar*', -1), (z+.007, z+l/2, 'porte_av*', 1)):
+        v.baie(flanc(a, b, y0, y1, .05), 'v2', mat='verre', cadre='laque', bord=.075, prof=.014, piece=pi); [E.V.articule(pi[:-1]+c, (g*w, (y0+y1)/2, 0), (0, 0, 1), k*(l/2-.03)) for g, c in ((1, 'g'), (-1, 'd'))]
+    E.V.meta['coulisse'] = [round(l/2-.03, 3), .055, 2]
     for s_ in (1, -1): E.boite((s_*(w-.06), y0-.025, z), (.14, .025, l), seuil, .006); E.boite((s_*(w+.004), y1+.10, z), (.012, .03, l*.8), 'led', .004, feu='decor')
 def salle(E, zf, zr, w=1.2, y=.36, haut=2.92, portes=(), assise=(.10, .16, .30), pas=.86, large=True):
     """Plancher, plafond lumineux, sièges dos à dos, barres."""

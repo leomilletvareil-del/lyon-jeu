@@ -24,8 +24,9 @@ Tout est dans `src/rendu/`. Aucune bibliothèque d'effets : les passes d'image s
 ## Interface
 `R = { renderer, scene, camera, mat, niveau, ambiance, regle(nom, duree), maj(dt, cible), rend(), taille(l, h) }`, plus :
 - `R.lampes.ajoute([{ x, y, z, couleur, portee, intensite, dir?, angle?, douceur?, halo?, actif? }])` rend `{ lampes, change(), retire() }`. Pour des phares : modifier `lampes[i].x…` puis `change()`. Intensité 1 = un lampadaire. `dir` + `angle` (rad) = faisceau. `halo: 0` = pas de halo.
-- `R.vitesse` (m/s, flou de mouvement au-dessus de 4), `R.distanceNette` (m, ce qui est plus près reste net : la voiture du joueur), `R.post.dof = { distance, ouverture, max }` ou `null` (vues fixes), `R.expoAuto` (0 = exposition fixe).
-- `R.echelle`, `R.echelleMin`, `R.dynamique` : définition interne. `await R.precompile()` après avoir ajouté des objets.
+- `R.vitesse` (m/s, flou de mouvement au-dessus de 4), `R.distanceNette` (m, ce qui est plus près reste net : la voiture du joueur), `R.post.dof = { distance, ouverture, max }` ou `null` (vues fixes), `R.expoAuto` (force de l'œil, 0,33 ; 0 = exposition fixe).
+- `R.echelle`, `R.echelleMin`, `R.dynamique` : définition interne. `await R.precompile()` une fois, à la fin du chargement (voir « Rien ne se fige »).
+- `R.doux.attente` : nombre d'objets pas encore montrés parce que leur programme se fabrique (0 = l'image est complète) ; `await R.doux.pret(6)` attend ce moment, six secondes au plus : utile sous un écran noir. `R.carte` : nom de la carte graphique ; `R.simulee` : vrai dans nos essais sans carte.
 - `R.cadence.texte()` (une ligne pour l'affichage de contrôle), `R.cadence.etat()` -> `{ gpu, duree, limite: 'carte graphique' | 'processeur' | '', echelle, palier, passes }` en millisecondes ; `R.cadence.detail = true` mesure aussi chaque étape. La définition ne baisse que si c'est la carte graphique qui peine ; `R.cadence.cible = 1 / 120` pour un écran rapide. `R.cadence.conseil()` : le niveau qui conviendrait à cette machine (null pendant les 20 premières secondes).
 - `creerRendu({ …, ultra: true })` ou `?ultra` dans l'adresse (niveau haut seulement) : reflets d'écran sur toutes les matières lisses, ombres de contact, pénombres et rais plus fins.
 - `R.voute.maj(1, camera, true)` : à appeler si des immeubles apparaissent d'un coup (sinon, refait tout seul au plus tard 5 s après). `R.ombres.neuf = true` : même chose pour l'ombre lointaine de la ville (sinon, au plus tard 5 s après un changement du nombre de géométries).
@@ -101,9 +102,20 @@ Projetés sur ce qui est vraiment dessiné (profondeur de l'image) : ils épouse
 - Le panorama des nuages garde des parts de lumière (soleil, ciel, sol), pas des couleurs : l'heure et la foudre changent la teinte sans rien recalculer.
 - Second dessin (`R.apres`) : après la scène, sur l'image déjà réunie (sans MSAA), avec relecture de la vraie profondeur : décalques, particules, puis rais de lumière.
 
+## Rien ne se fige (`src/rendu/doux.js`)
+Fabriquer un programme de la carte graphique prend de 20 ms à une seconde, et son premier emploi autant sur un Mac ; mesuré avant ce travail : jusqu'à 16 s d'arrêt en arrivant à Bellecour, 5 s rue de la République.
+- **Au chargement**, `R.precompile()` prend un exemplaire de chaque sorte d'objet de la scène, visible ou caché, et le dessine dans un coin de huit points, réduit à cent triangles : image, ombres, vue du dessus, effets, chaque passe du traitement d'image et ses variantes (flou de vitesse, profondeur de champ, filtres). Sur petit appareil (`mobile`), les programmes sont fabriqués mais rien n'est dessiné : JEU réduit les grandes photos juste après.
+- **En jeu**, une matière neuve est lancée à côté ; l'objet apparaît quand son programme est prêt, un programme neuf par image et 5 ms de travail au plus. Les ombres incomplètes se refont toutes seules.
+- **Les autres équipes n'ont rien à faire**, sauf : ne pas mettre `needsUpdate = true` sur une matière déjà montrée si cela change sa forme (poser une image blanche dès le début, puis changer l'image), et partager les matières plutôt qu'en créer une par objet.
+- Une heure, un temps, un effet ne changent que des nombres : jamais un programme. Essai : `tools/rendu/programmes.js` (compte les programmes ajoutés par l'heure, la pluie, la neige, une explosion, cinq lieux, puis compare l'image douce à l'image directe).
+- Dans nos essais (carte simulée), rien n'est remis à plus tard et les fautes des nuanceurs sont lues ; sur une vraie carte on ne les demande pas, chaque question l'arrêterait.
+- Le nombre de points par pixel (MSAA) ne change jamais en jeu : sur un Mac, cela refait tous les programmes.
+
 ## Étalonner l'image contre de vraies photos
 L'image est réglée hors ligne : `tools/rendu/decompose.js` donne, pour chaque vue, trois images HDR (tout, sans soleil, sans soleil ni rebond) ; `tools/rendu/etalonne.py` les recombine et les compare aux vraies rues de `shots/compare/` (`tools/ferme/compare.py`). But : clarté L* de 5, 14, 25, 40, 60, 74, 91 aux centiles 2, 10, 25, 50, 75, 90, 98 en moyenne, couleur moyenne faible (C* de 6). Ne pas toucher à `JOUR` sans refaire cet essai. Planches : `python3 tools/rendu/planche.py`.
 - `chaud`, `froid` (JOUR) : part de leur couleur que gardent le soleil et la lumière diffuse du ciel. À midi une pierre blanche reste blanche, au couchant tout dore.
+- `cle` : clarté moyenne (logarithmique) pour laquelle l'œil ne corrige rien : 0,085 de jour, 0,135 la nuit. En dessous il s'ouvre, au-dessus il se ferme, à la puissance `R.expoAuto` (0,33), entre 0,60 et `monte`. Une valeur loin de la vraie clarté bloque l'œil sur sa limite : c'était le défaut du 23 décembre (places trop blanches, rues à l'ombre trop sombres).
+- **Charte de gris** : vues `charte_midi`, `charte_matin`, `charte_apresmidi`, `charte_soir` de `tools/rendu/vues.js`. Au soleil de midi, à plat : le gris 18 % doit être lu entre 130 et 150, le blanc 90 % entre 236 et 246, jamais 255 ; à l'ombre, le gris 18 % entre 70 et 95.
 - `contraste` : pente des clairs ; `pied` : pente des ombres ; `blanc` : point blanc ; `local`, `monte` : exposition locale et plafond de l'exposition automatique (les monter aplatit l'image).
 - `LY_SOL` : la clarté des sols est plafonnée (environ 0,35) ; `LY_CONTACT` : ombres de contact d'écran, niveau haut seulement.
 
@@ -123,7 +135,7 @@ tools/verrou.sh python3 tools/rendu/materiaux.py                  # matériaux (
 Photos : le panorama de nuages (10 s sans carte graphique) est gardé dans `/home/claude/raw/eq_lumiere/cache/` et repris par toutes les équipes.
 
 ## Limites
-- La vitesse réelle n'a pas pu être mesurée : pas de carte graphique ici.
+- La vitesse réelle se mesure sur les Mac de GitHub : `tools/rendu/mac.sh shots/lumiere/mac` (dossier de travail, pas le site en ligne) et `OUTIL=tools/rendu/mac_passes.mjs tools/rendu/mac.sh shots/lumiere/mac_passes haute 1512x945 chromium` (ce que coûte chaque partie). Leur carte est partagée, donc plus lente que celle d'un portable.
 - Les lampes n'ont pas d'ombre portée : leur lumière peut traverser un mur mince.
 - Le lissage temporel ne connaît pas le mouvement propre des objets : une voiture qui traverse l'écran est lissée un peu moins finement.
 - Au-delà de 460 m, une seule ombre pour toute la ville (texels de 2 m, refaite quand on se déplace de 260 m, que le soleil tourne de 1° ou que des immeubles arrivent) : celle des immeubles et des collines (groupe « sol lointain »), pas celle des petits objets. Quand le soleil est bas, cette ombre sert aussi près de nous : au couchant, le Vieux Lyon est vraiment dans l'ombre de Fourvière.

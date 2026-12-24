@@ -24,7 +24,10 @@ export const VUES = {
   republique_nuit: [274.5, -452, 278, -640, true, 'nuit'],
   capot: [205, -760, 180, -900, false, 'apresmidi', 'capot'],
   interieur: [205, -760, 180, -900, false, 'heuredoree', 'interieur'],
-  accueil: [-262, -174, -210, -154, false, 'heuredoree', 'poursuite', { place: [-258.2, -174.8, 1.18], de: [-253.6, -166.4, 1.35], vers: [-290, -200, 3.1], fov: 46 }],   // la voiture à droite, le titre se pose à gauche ; image de l'écran titre : pont Bonaparte, cathédrale et basilique
+  // écran titre : la passerelle rouge du palais de justice devant Fourvière au couchant ; le mât au tiers droit, le titre se pose en bas à gauche
+  accueil: [-58, -371, -300, -400, true, 'heuredoree', null, { de: [-66, -380, 4], vers: [-378, -452, 38], fov: 46 }],
+  accueil2: [-58, -371, -300, -400, true, 'heuredoree', null, { de: [-70, -372, 2.4], vers: [-380, -440, 44], fov: 50 }],
+  accueil3: [-58, -371, -300, -400, true, 'heuredoree', null, { de: [-84, -352, 3.2], vers: [-372, -470, 40], fov: 48 }],
   pentes_voiture: [-105, -1420, -120, -1600, false, 'matin', 'poursuite'],
 };
 window.__VUES = VUES;   // le tour permanent (tools/tour.sh) y ajoute les vues demandées par les équipes

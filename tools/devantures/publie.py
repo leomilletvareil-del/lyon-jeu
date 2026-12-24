@@ -18,15 +18,19 @@ def secteur(I, J):
             for k, fa in enumerate(b['f']):
                 rd = fa.get('rd')
                 if rd and json.dumps(rd['lots']) != av[f"{b['id']}/{k}"]: im.setdefault(b['id'], []).append(dict(o=fa['o'], L=fa['L'], y=rd['y'], lots=rd['lots'], k=k))
-    ph = photographiees(I, J, im); os.makedirs(SOR, exist_ok=True); q = f'{SOR}d_{I}_{J}.pk'; ecrit(q + '.tmp', {'lots': (dict(v=1, im=im), 'json.gz')}); os.replace(q + '.tmp', q); bilan['façades en photo'] = ph; return bilan, absents, os.path.getsize(q)
-def photographiees(I, J, im):
+    ph = photographiees(I, J, im, T, bilan); os.makedirs(SOR, exist_ok=True); q = f'{SOR}d_{I}_{J}.pk'; ecrit(q + '.tmp', {'lots': (dict(v=1, im=im), 'json.gz')}); os.replace(q + '.tmp', q); bilan['façades en photo'] = ph; return bilan, absents, os.path.getsize(q)
+def photographiees(I, J, im, T, bilan):
     """façades relevées sur photo : leurs lots, mesures et morceaux de photo remplacent les lots calculés ; pages copiées à côté"""
     p, n = f'{PAGES}h_{I}_{J}.json.gz', 0; voulues = set()
     if os.path.exists(p):
-        H = json.load(gzip.open(p, 'rt'))
+        H = json.load(gzip.open(p, 'rt')); TF = {b['id']: b['f'] for t in T.values() for b in t['im']}
         for b, L in H['im'].items():
             for fa in L:
-                l = im.setdefault(b, []); k = next((i for i, o in enumerate(l) if o['k'] == fa['k']), None); fa = {c: v for c, v in fa.items() if v not in (None, [])}; n += bool(fa.get('photo')); voulues |= {f"{t}_{I}_{J}_{q['p']}.webp" for q in fa.get('photo', []) for t in 'rb'}
+                C = [(math.hypot(q['o'][0] - fa['o'][0], q['o'][1] - fa['o'][1]) + abs(q['L'] - fa['L']), i) for i, q in enumerate(TF.get(b, [])) if q['c'] == 0]; e, i = min(C, default=(9, -1))      # façades refaites depuis la photo : même mur, à 40 cm près, sinon on n'y colle rien
+                if e > .4: bilan['façades refaites, photo écartée'] += 1; continue
+                q = TF[b][i]; fa.update(k=i, o=q['o'], L=q['L'], y=(q.get('rd') or fa)['y'])
+                for v in fa['lots']: v['u1'] = min(v['u1'], q['L'])
+                l = im.setdefault(b, []); k = next((i for i, o in enumerate(l) if o['k'] == fa['k']), None); fa = {c: v for c, v in fa.items() if c == 'lots' or v not in (None, [])}; n += bool(fa.get('photo')); voulues |= {f"{t}_{I}_{J}_{q['p']}.webp" for q in fa.get('photo', []) for t in 'rb'}
                 if k is None: l.append(fa)
                 else: l[k] = fa
         for f in voulues:

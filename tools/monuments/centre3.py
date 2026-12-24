@@ -144,3 +144,20 @@ def temple_change(m):
     m.ajoute(m.mappe(marches(pt(ua, e0), pt(ub, e0), f.n[[0, 2]], n_, (s0 - bas) / n_, .33, bas), 'pierre'), 'taille', L=1)
     for q in ([(.1, .3), (.1, e1 - .1), (ua - .12, e1 - .1), (ua - .12, e0)], [(L_ - .1, .3), (L_ - .1, e1 - .1), (ub + .12, e1 - .1), (ub + .12, e0)]): garde_corps(m, [pt(*x) for x in q], lambda p: np.full(len(p), s0), 'barreaux', 1.0, 0, pas=.14)
     autres(m, [f, *maisons(m, f)], 25, seuil=.45, amin=.5, simp=.12)
+
+
+# ===================================================================== murs peints : la photo de la maquette officielle, telle quelle, sur un mur plat (rien n'y est creusé ni redessiné)
+def mur_peint(m, vues):
+    """vues = [(azimut, largeur minimale)] des pans peints ; les autres façades sont celles d'un immeuble ordinaire"""
+    m.taille = 2048; m.dens_mur = 56; m.dens_toit = 10; m.net = False; m.k_eq = .12; m.cible = 182; m.nuit = dict(bas=(1.0, .86, .66), haut=(1.0, .86, .66), force=.7)
+    f = [q for q in m.F if any(abs((q.az - a + 180) % 360 - 180) < 6 and q.L > l for a, l in vues)]; print('  pans peints :', [(round(q.az), round(q.L, 1)) for q in f]); autres(m, f, 25, seuil=.45, amin=.5, simp=.12)
+    for i, q in enumerate(f):                                                             # photo prise à l'ombre : éclaircie sans toucher aux teintes, posée à plat à tous les niveaux
+        p, M_ = q.photo(.036); p = p.astype(np.float32); Y = p.mean(2, keepdims=True) / 255; p = (p * np.minimum(np.maximum(Y, .02) ** (.68 - 1), 2.6) * 1.06).clip(0, 250).astype(np.uint8); k = (M_ == 0).astype(np.uint8)
+        if k.any(): p = cv2.inpaint(p, k, 3, cv2.INPAINT_TELEA) if k.mean() < .2 else p
+        facade_nette(m, q, [R(q.union, 0., img=enregistre(f'{m.cle}:peint{i}', p), mat='enduit', cadre=(0, q.y0, q.L, q.y1))])
+
+
+def mur_canuts(m): mur_peint(m, [(9, 30)])
+
+
+def fresque_lyonnais(m): mur_peint(m, [(21, 18), (286, 6), (98, 4)])

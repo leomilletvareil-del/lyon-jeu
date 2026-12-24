@@ -1,0 +1,62 @@
+01 whispering, curious
+02 low voice, concentrated
+03 whispering, puzzled
+04 low voice, matter of fact
+05 low voice, dry humour
+06 quiet, surprised, relieved
+07 quiet, plain
+08 quiet, amazed, tender humour
+09 quiet, thinking aloud
+10 barely audible, awestruck, as in a church
+11 quiet, firm
+12 quiet, obedient
+13 quiet, absent, already distracted
+14 quiet, hurt, tender
+15 quiet, bitter tenderness
+16 quiet, slowly noticing
+17 quiet, sulky, sad
+18 quiet, gentle
+19 quiet, intrigued
+20 quiet, moved, recognizing something
+21 quiet, sceptical
+22 quiet, mysterious
+23 quiet, remembering, sad
+24 quiet, noticing a detail
+25 wounded, disbelieving
+26 quiet, adding to a long list, bitter
+27 quiet, factual
+28 quiet, dry irony
+29 quiet, sharp deduction
+30 taken aback, voice caught in the throat
+31 suspicious, attentive
+32 too quick, lying badly
+33 calm, she knows he is lying
+34 embarrassed, evasive
+35 patient, gentle, waiting
+36 reading aloud, flat
+37 weary, ironic
+38 reading aloud slowly, disturbed
+39 very tender, holding back tears
+40 noticing, neutral
+41 defensive, moved
+42 slow, realizing something
+43 dreamy, listening to a sound
+44 naive, soft
+45 moved, revelation
+46 uneasy joke
+47 quiet, troubled
+48 practical, uneasy
+49 choked, astonished
+50 voice breaking a little
+51 reading a label, trembling
+52 stunned, soft
+53 stunned, very soft
+54 overwhelmed, slow, almost no voice
+55 nervous joke to hide emotion
+56 dry, trembling underneath
+57 quoting, slow, understanding at last
+58 quiet, understanding
+59 grave, hushed
+60 whispering, alert
+61 whispering, fast, precise, alert
+62 dignified clerk, moved, slow

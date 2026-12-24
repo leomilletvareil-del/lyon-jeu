@@ -20,10 +20,21 @@ export class Reserve {
   }
   dispose() { this.tex.dispose(); }
 }
-/** texture seule à partir des réductions rendues par l'ouvrier */
-export function textureSeule(im, bc, aniso) {
-  const mips = im.L.map((data, i) => ({ data, width: im.cote >> i, height: im.cote >> i })); let t;
-  if (bc) t = new THREE.CompressedTexture(mips, im.cote, im.cote, bc === 'etc' ? THREE.RGB_ETC2_Format : THREE.RGB_S3TC_DXT1_Format, THREE.UnsignedByteType);
-  else { t = new THREE.DataTexture(mips[0].data, im.cote, im.cote, THREE.RGBAFormat); t.mipmaps = mips; }
-  t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.generateMipmaps = false; t.anisotropy = aniso; t.needsUpdate = true; return t;
+/** texture seule envoyée par morceaux : les petits niveaux d'abord (l'image se voit tout de suite, un peu douce), puis les grands, bande par bande. La place est réservée d'un coup, la carte ne lit que ce qui est arrivé (net). */
+export class TextureMorceaux {
+  constructor(renderer, cote, depart, bc, aniso) {
+    const gl = renderer.getContext(), T2 = gl.TEXTURE_2D; Object.assign(this, { r: renderer, gl, cote, depart, bc, niveaux: Math.log2(cote) - 1 });
+    this.f = bc === 'etc' ? FORMAT_SRGB : bc ? gl.getExtension('WEBGL_compressed_texture_s3tc_srgb').COMPRESSED_SRGB_S3TC_DXT1_EXT : gl.SRGB8_ALPHA8; this.h = gl.createTexture(); this.lie(); gl.texStorage2D(T2, this.niveaux, this.f, cote, cote);
+    gl.texParameteri(T2, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(T2, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(T2, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(T2, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(T2, gl.TEXTURE_MAX_LEVEL, this.niveaux - 1);
+    const x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameterf(T2, x.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(aniso, gl.getParameter(x.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); this.net(depart);
+    this.tex = new THREE.ExternalTexture(this.h); this.tex.colorSpace = THREE.SRGBColorSpace;
+  }
+  lie() { const { gl, r } = this, st = r.state; st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, this.h); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.bindBuffer(gl.PIXEL_UNPACK_BUFFER, null); }
+  /** lignes y à y + h du niveau k */
+  envoie(k, y, h, a) { const { gl } = this, w = this.cote >> k; if (!this.h) return; this.lie(); if (this.bc) gl.compressedTexSubImage2D(gl.TEXTURE_2D, k, 0, y, w, h, this.f, a); else gl.texSubImage2D(gl.TEXTURE_2D, k, 0, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, a); }
+  /** le niveau k est complet : la carte peut s'en servir */
+  net(k) { if (!this.h) return; this.lie(); this.gl.texParameterf(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_LOD, k); this.depart = k; }
+  /** grands niveaux encore à envoyer : [niveau, y, lignes, dernière bande du niveau ?], 256 Ko chacune une fois compressées */
+  reste() { const L = []; for (let k = this.depart - 1; k >= 0; k--) { const c = this.cote >> k, h = Math.min(c, Math.max(32, 524288 / c)); for (let y = 0; y < c; y += h) L.push([k, y, h, y + h >= c]); } return L; }
+  dispose() { if (!this.h) return; this.r.state.unbindTexture?.(); this.gl.deleteTexture(this.h); this.h = null; this.tex.dispose(); }
 }

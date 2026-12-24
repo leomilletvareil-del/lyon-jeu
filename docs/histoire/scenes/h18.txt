@@ -1,0 +1,91 @@
+@ h18 « La poursuite la plus lente du monde » — Jeudi 26 novembre, 11 h. Zef et Ondine Perrussel, au milieu de la Saône, dans un pédalo en forme de cygne. Personne ne dépasse cinq kilomètres à l'heure. Personne n'élève la voix.
+
+== annonce [sms:basile] | Le matin même. Basile n'a pas vu d'écriture depuis longtemps.
+1 basile : Une dame a laissé un mot pour toi aux Voraces. Sur du papier. Avec un stylo. J'ai eu peur.
+2 basile : « Onze heures, le milieu de la Saône. » Elle a souligné « milieu ».
+
+== ponton | Le bas-port. Un cygne de plastique blanc, deux mètres de cou. Une jeune femme y est déjà assise, dos à la ville, une glacière sur les genoux.
+3 ondine (sans se retourner) : Votre téléphone.
+4 zef : Bonjour.
+5 ondine (elle ouvre la glacière) : Là-dedans. Avec le mien.
+6 zef : Il va avoir froid.
+7 ondine : Il va être sourd. C'est l'idée.
+8 zef (regarde l'embarcation) : C'est un cygne.
+9 ondine : Pas de moteur, pas de puce, pas de mot de passe. Pédalez.
+
+== large [route] | Le milieu de la rivière. Elle parle enfin, en remuant à peine les lèvres.
+10 ondine : Sérénité, c'est moi qui l'ai dessinée.
+11 zef : L'application ?
+12 ondine : La petite voix qui dit « Respirez ». C'est ma tante. Elle fume.
+13 ondine : Quand on respire, on se tait. Quand on se tait, on entend ce qu'il y a autour. Elle écoute ce qu'il y a autour.
+14 zef : Chez qui ?
+15 ondine : Deux cent mille personnes. Quatre clans. Une notaire. Votre mère.
+16 zef : Ma mère respire toute seule.
+17 ondine : Elle s'en sert pour les œufs.
+18 ondine : Tout tient dans une boîte, grande comme une boîte à chaussures. Et dans la boîte, il y a un dossier qui porte une date.
+19 zef : Laquelle ?
+20 ondine : Le 3 novembre.
+
+== cygnes | Derrière eux, trois autres cygnes, en triangle. Des doudounes sans manches. Clarisse tient la barre du premier, un mégaphone à la main.
+21 clarisse (mégaphone, très tendre) : Ondine ! On s'inquiète !
+22 ondine : Ne vous retournez pas.
+23 zef (retourné) : Ils sont en cygne.
+24 ondine : J'ai réservé le nôtre à mon nom. Dix ans d'études.
+25 clarisse (mégaphone) : On vient en toute bienveillance !
+26 zef : Ça va à combien, ces machins ?
+27 ondine : Cinq à l'heure. Avec le courant.
+
+== pedale [route] | La poursuite. On se parle d'un cygne à l'autre, presque à voix normale.
+28 clarisse (mégaphone) : Zef ! Tu as les genoux qui rentrent ! C'est très mauvais pour les ménisques !
+29 zef : Elle a raison ?
+30 ondine : Elle était kiné.
+31 loic (d'un autre cygne, sans mégaphone) : Bonjour ! C'est Loïc ! J'ai une crampe !
+32 clarisse (mégaphone) : On accueille la crampe, Loïc !
+33 zef : Ils se rapprochent.
+34 ondine : De combien ?
+35 zef : D'un petit mètre. Ça fait dix minutes.
+36 clarisse (mégaphone) : On a tout notre temps, vous savez !
+37 ondine : C'est leur devise. Je l'avais écrite pour une maison de retraite.
+
+== mollets [variantes] | Zef n'a plus de jambes.
+38 zef : J'ai plus de jambes. J'ai deux amis qui me suivent.
+39 zef : Mes mollets parlent entre eux. C'est pas des compliments.
+40 zef : Si je m'arrête, je coule, ou je dors ?
+
+== oiseau | Un vrai cygne, un grand, se range à côté d'eux et règle son allure sur la leur.
+41 ondine : Ne regardez pas le grand. Il croit qu'on est de la famille.
+42 zef : Y nous suit.
+43 ondine : Il nous trouve courageux.
+
+== aviron | Un bateau d'aviron les dépasse dans un souffle : huit messieurs, une barreuse.
+44 passante~La barreuse (au porte-voix) : Sur votre gauche, les amoureux !
+45 zef : On n'est pas…
+46 ondine : Laissez. C'est une très bonne couverture. Un peu froide.
+
+== berge | Le quai Saint-Antoine. On débarque. Personne n'a plus de genoux.
+47 zef (debout, ou presque) : On court.
+48 ondine : Allez-y. Je regarde comment vous faites.
+49 clarisse (débarque, marche comme un compas) : On en reste là. …Non. On continue.
+
+== course [route] | La course à pied la plus lente du monde.
+50 loic (très loin, à quatre pattes) : Partez sans moi !
+51 clarisse : Personne ne part, Loïc.
+52 zef : Je l'entends respirer.
+53 ondine : Elle fait ça très bien. C'est son métier.
+
+== gisele | Dans la camionnette, portes fermées. Quatre mollets sur le tableau de bord.
+54 ondine : La boîte dort dans leur tour, au dernier étage. Demain soir, elle sort. Une fois par an, pour le Grand Séminaire.
+55 zef : Et dans le dossier du 3 novembre, y a quoi ?
+56 ondine : Une image. Je n'ai vu que son nom.
+57 zef : C'est quoi, son nom ?
+58 ondine : « Original ».
+
+== echec_rattrape [variantes] | Trois cygnes l'entourent. On lui met une couverture.
+59 clarisse : Voilà. On est tous ensemble. Souffle. On a tout notre temps.
+60 clarisse : Tu trembles. C'est l'acide lactique, ou c'est la vérité ?
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+61 basile : Vitesse moyenne : quatre kilomètres à l'heure. Blessés : des mollets. Le cygne est rentré avec son cou.
+
+== apres_clarisse [sms:clarisse] | Le soir.
+62 clarisse : Bois de l'eau et surélève tes jambes. Cette fois, c'est un conseil.

@@ -213,7 +213,7 @@ def assemble(T, t, niv, V, ctx):
             for c in chaines(ar[:, :2].tolist()):
                 c = np.array(c); p = P[c]
                 if np.hypot(*np.diff(p, axis=0).T).sum() < 3: continue
-                nn = normales2(P, c); f = ar[(ar[:, 0] == c[0]) & (ar[:, 1] == c[1])][0, 2]; nn *= -(np.sign(np.dot(nn[0], P[tri[f]].mean(0) - p[0])) or 1); ax = p + nn * .12; y = Z[c, 2]; pr = ctx['eau'] is not None and len(ctx['eau'].query(Point(*p[len(p) // 2]), 'dwithin', 60)) > 0
+                nn = normales2(P, c); f = ar[(ar[:, 0] == c[0]) & (ar[:, 1] == c[1])][0, 2]; nn *= -(np.sign(np.dot(nn[0], P[tri[f]].mean(0) - p[0])) or 1); ax = p + nn * .12; y = lisse(p, Z[c, 2]); pr = ctx['eau'] is not None and len(ctx['eau'].query(Point(*p[len(p) // 2]), 'dwithin', 60)) > 0
                 for k in range(len(c) - 1):
                     sg = LineString([p[k], p[k + 1]])
                     if len(ctx['marches'].query(sg, 'dwithin', 1.0)): continue
@@ -271,13 +271,28 @@ def dressees(P, T, seuls, x0, z0, niv, V, ctx):
         h = min(max(mes, .3), 3.5) if mes is not None and mes > .25 else DH.get(t, .8) if mes is None else .35; y = sol(np.array([a, b])); V.boite('moellon' if h > 1.2 else 'quai', a, b, ep, (y[0] - .5, y[1] - .5), (y[0] + h, y[1] + h), .94, True)
         if niv == 0: ctx['obst'].append((*a, *b, float(y.mean()) + h + .07, ep + .08, 0))
         if niv == 0: V.boite('bordure', a, b, ep + .08, (y[0] + h, y[1] + h), (y[0] + h + .07, y[1] + h + .07), 1, True)
-    for a, b, h in ctx['cl_seg']:
+    for (a, b, h), y in zip(ctx['cl_seg'], ctx['cl_y']):
         if ici(*((a + b) / 2)):
-            y = sol(np.array([a, b])); sg = LineString([a, b])
-            if ctx['soutien'] is not None and len(ctx['soutien'].query(sg, 'dwithin', .6)) and not len(ctx['marches'].query(sg, 'dwithin', .8)):      # en crête d'un mur de soutènement : posé sur le niveau du haut
-                c_ = np.arange(8) * math.pi / 4; y = np.array([T.h1(p_[0] + 1.3 * np.cos(c_), p_[1] + 1.3 * np.sin(c_)).max() for p_ in (a, b)]) + T.k(np.array([a[0], b[0]]), np.array([a[1], b[1]]))
-            if niv == 0: ctx['obst'].append((*a, *b, float(y.mean()) + h, .06, 1))
+            if niv == 0: ctx['obst'].append((*a, *b, float(np.mean(y)) + h, .06, 1))
             grille(V, a, b, y[0], y[1], h, niv, 'grille', .045)
+def lisse(p, y, fixe=None, R_=5.):
+    """altitudes le long d'une ligne sans dents de scie : un creux de moins de 10 m n'existe pas (le relief mord dans le vide au bord d'un quai) ; la pente de la ligne est gardée"""
+    n = len(p); y = np.asarray(y, float)
+    if n < 3: return y
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; d = np.polyval(np.polyfit(s, y, 1), s) if s[-1] > .1 else y.mean(); r = y - d; w = np.abs(s[:, None] - s[None]) <= R_; di = np.where(w, r[None], -9e9).max(1); z = np.where(w, di[None], 9e9).min(1); z = np.maximum(z, r)
+    if n > 4: q = z.copy(); q[1:-1] = .25 * z[:-2] + .5 * z[1:-1] + .25 * z[2:]; z = q
+    z = z + d; return z if fixe is None else np.where(fixe, y, z)
+def niveaux(clo, T, tm):
+    """pied de chaque clôture, (début, fin) : le côté haut quand elle borde un vide (quai, mur, trémie), puis lissé le long de la ligne ; près des marches, le sol lui-même"""
+    o, i = [], 0
+    while i < len(clo):
+        j = i
+        while j + 1 < len(clo) and np.hypot(*(clo[j + 1][0] - clo[j][1])) < .05: j += 1
+        p = np.array([clo[i][0]] + [q[1] for q in clo[i:j + 1]], float); t = np.gradient(p, axis=0); t /= np.maximum(np.hypot(*t.T), 1e-6)[:, None]; m = np.stack([-t[:, 1], t[:, 0]], 1); y = T.h(p[:, 0], p[:, 1]) + T.k(p[:, 0], p[:, 1]); c = [(T.h1(*(p + m * 1.4 * g).T) + T.h1(*(p + m * 2. * g).T)) / 2 + T.k(*(p + m * 1.4 * g).T) for g in (1, -1)]
+        y = np.where(np.abs(c[0] - c[1]) > .35, np.maximum(*c), y); fixe = np.zeros(len(p), bool)
+        if tm is not None: fixe[np.unique(tm.query(shapely.points(p), 'dwithin', .9)[0])] = True
+        y = lisse(p, y, fixe); o += [(float(y[k]), float(y[k + 1])) for k in range(len(p) - 1)]; i = j + 1
+    return o
 def clotures(P):
     """lignes de clôture et de garde-corps du plan, par segments : (a, b, hauteur)"""
     o = []; Bb = STRtree(np.array(lignes(P['B'].boundary), object)); R = P['R']; Rb = STRtree(polys(R)) if not R.is_empty else None; esc = STRtree(P['marches']) if P['marches'] else None
@@ -575,8 +590,11 @@ def pierre(P):
         beton = c == 'place' and m == 'beton'
         if not beton and (c not in ('trottoir', 'pieton', 'place') or m != 'asphalte' or L < .25): o.append((c, m, t, g)); continue
         d, r_ = [], []
-        for q in polys(g): j = joints(q) if q.area > 40 else None; ok = j is not None and j > (.12 if L > .275 or beton else .35); (d if ok else r_).append(q)
-        if beton and sum(q.area for q in d) > .4 * g.area: d, r_ = d + r_, []            # une place dallée l'est partout
+        J = [(q, joints(q) if q.area > 40 else None) for q in polys(g)]
+        for q, j in J: (d if j is not None and j > (.12 if L > .275 or beton else .35) else r_).append(q)
+        if beton:                                                            # une place claire de Lyon est en pierre, et l'est partout ; du béton seulement si la photo le montre lisse
+            v = [(q.area, j) for q, j in J if j is not None]
+            if not v or sum(x * y for x, y in v) / sum(x for x, _ in v) > .045: d, r_ = d + r_, []
         if d: o.append((c, 'dalles', t, MultiPolygon(d))); a += sum(q.area for q in d); nb += len(d)
         if r_: o.append((c, 'beton' if L > .275 else m, t, MultiPolygon(r_)))
     P['classes'] = o
@@ -605,8 +623,29 @@ def soigne(P, T):
     for i, (c, m, t, g) in enumerate(P['ponts']):
         if t == 0: pal.append(DEF.get(m, DEF['asphalte'])); P['ponts'][i] = (c, m, len(pal) - 1, g)
     if faux: print('  girons rendus au sol', len(faux), 'sur', len(faux) + len(bons), flush=True)
+def masque(g, T):
+    """cases de 1 m du relief couvertes par une surface"""
+    m = np.zeros(T.H1.shape, np.uint8); [cv2.fillPoly(m, [np.round((np.asarray(r.coords)[:, :2] - [T.x0, T.z0]) * 16).astype(np.int32) for r in (p.exterior, *p.interiors)], 1, cv2.LINE_8, 4) for p in polys(g)]; return m > 0
+def jonctions(P, T, creux=1.6, pente=.10):
+    """bouts de ponts : le tablier va jusqu'à la terre ferme (le relief plonge vers le quai bas ou l'eau avant lui), puis la rue monte en pente douce jusqu'à son niveau. Sans cela une marche barre la chaussée"""
+    if not P['ponts']: return 0, 0.
+    D = U([g for *_, g in P['ponts']]); M = masque(D, T)
+    if not M.any(): return 0, 0.
+    pub = [q for q in P['classes'] if q[0] in PUBLIC or q[0] == 'chaussee']; lar = lambda v: min(9., max([2.6] + [float(np.nanmedian(np.asarray(q, float))) for q in v['w'].values() if np.size(q) and np.isfinite(np.asarray(q, float)).any()])); Po = [(LineString(v['P']), lar(v)) for v in P['voies'] if v['pont'] and v['t'] <= 6 and len(v['P']) > 1]; Ec, Et = U([g.buffer(w + .4, cap_style='flat') for g, w in Po]), U([g.buffer(w + 3.2, cap_style='flat') for g, w in Po]); R_ = U([Et] + [shapely.clip_by_rect(q[3], *D.buffer(18.).bounds) for q in pub]); d = ndi.distance_transform_edt(~M); V_ = (T.H1 < T.pp - creux) & ~M & (d < 16) & masque(R_, T); lab, n = ndi.label(V_ | (M & (d < 1)), np.ones((3, 3))); touche = set(np.unique(lab[M])) - {0}; V_ &= np.isin(lab, list(touche)); aire = 0.
+    if V_.any():                                                             # le vide entre la rue et le tablier devient tablier, avec un mètre de recouvrement
+        j, i = np.where(V_); G = shapely.union_all(shapely.box(T.x0 + i - .55, T.z0 + j - .55, T.x0 + i + .55, T.z0 + j + .55)).buffer(1., join_style=2).difference(D).buffer(-.05).buffer(.05)
+        for c, m, t, g in pub:
+            q = MultiPolygon([z for z in polys(g.intersection(G)) if z.area > .4])
+            if not q.is_empty: P['ponts'].append((c, m, t, q)); aire += q.area
+        reste = G.difference(U([q[3] for q in pub if q[3].intersects(G)]).buffer(.02)); tc = next((q for q in P['ponts'] if q[0] == 'chaussee'), None) or next((q for q in P['classes'] if q[0] == 'chaussee'), None); tt = next((q for q in P['ponts'] if q[0] == 'trottoir'), tc)      # sous la rue d'un pont, là où le plan ne dit rien : chaussée dans l'axe, trottoir au bord
+        for q_, z in ((tc, reste.intersection(Ec)), (tt, reste.intersection(Et).difference(Ec))):
+            z = MultiPolygon([w for w in polys(z) if w.area > .4])
+            if q_ is not None and not z.is_empty: P['ponts'].append((*q_[:3], z)); aire += z.area
+        D = U([g for *_, g in P['ponts']]); M = masque(D, T); d = ndi.distance_transform_edt(~M)
+    haut = (T.H1 > T.pp - creux) & ~V_; vise = T.pp - .03 - pente * d; k = ndi.binary_dilation(haut & (d < 24), iterations=2) & (d < 24) & (vise > T.H1); H = T.H1.copy(); H[k] = vise[k]; e = H - T.H1; T.H1 = H; T.H2 = T.H2 + e[::2, ::2][:T.H2.shape[0], :T.H2.shape[1]]
+    return int(k.sum()), aire
 def secteur(I, J):
-    t0 = time.time(); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); T = Terrain(I, J, P); accorde(P); pierre(P); soigne(P, T); bandes, seuls = murs(P, T); trous = U(P['marches']); bandes = bandes.difference(trous); PA = Passages(P, T); ouvre = PA.coupe(bandes); n0 = len(seuls); bandes = bandes if ouvre.is_empty else MultiPolygon([q for q in polys(bandes.difference(ouvre)) if q.area > .15])
+    t0 = time.time(); P = pickle.load(open(f'{EQ}plan/{I}_{J}.pkl', 'rb')); T = Terrain(I, J, P); accorde(P); pierre(P); soigne(P, T); jo = jonctions(P, T); print('  bouts de ponts : rue relevée', jo[0], 'm2, tablier prolongé', round(jo[1]), 'm2', flush=True); bandes, seuls = murs(P, T); trous = U(P['marches']); bandes = bandes.difference(trous); PA = Passages(P, T); ouvre = PA.coupe(bandes); n0 = len(seuls); bandes = bandes if ouvre.is_empty else MultiPolygon([q for q in polys(bandes.difference(ouvre)) if q.area > .15])
     def libre(q):
         if q[1] is not None: return not PA.barre(q[0], q[1])
         r = np.asarray(q[0].minimum_rotated_rectangle.exterior.coords)[:4]; e = np.hypot(*(np.roll(r, -1, 0) - r).T); i = int(np.argmax(e[:2])); return not PA.barre((r[i] + r[(i + 3) % 4]) / 2, (r[(i + 1) % 4] + r[(i + 2) % 4]) / 2)
@@ -621,7 +660,7 @@ def secteur(I, J):
     clL = [q if q[0] != 'trou' else ('marches', 'bordure', 0, q[3]) for q in cl]; E = [q for c, m, t, g in cl if c == 'eau' for q in polys(seg(g, 60))]; joints = collections.Counter()
     for c, ar in P['escaliers']:
         for a, b in zip(c, np.roll(c, -1, 0)): joints[(round(a[0] + b[0], 1), round(a[1] + b[1], 1))] += 1
-    Bl = lignes(seg(P['B'].boundary, 60)); clo = clotures(P); n0 = len(clo); clo = [q for q in clo if not PA.barre(q[0], q[1])]; print('  en travers des rues : murs ouverts', retires[0], 'murets', retires[1], 'garde-corps', n0 - len(clo), flush=True); ctx = dict(eau=STRtree(E) if E else None, marches=STRtree(P['marches']), clot=STRtree([LineString([a, b]) for a, b, h in clo]), cl_seg=clo, bati=STRtree(np.array([LineString(c) for l in Bl for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 12)) if len(c) > 1], object)) if Bl else None, joints=joints, axes=orientation(P), poses=poses(P), tunnels=souterrains.prepare(T, I, J), obst=[], soutien=STRtree(polys(bandes)) if not bandes.is_empty else None, passages=PA); M, n = marques(P, T); it, meta, tot = {}, {}, np.zeros(2); print('  prêt', round(time.time() - t0, 1), 's', dict(n), 'murs isolés', len(seuls), 'clôtures', len(clo), flush=True)
+    Bl = lignes(seg(P['B'].boundary, 60)); clo = clotures(P); n0 = len(clo); clo = [q for q in clo if not PA.barre(q[0], q[1])]; print('  en travers des rues : murs ouverts', retires[0], 'murets', retires[1], 'garde-corps', n0 - len(clo), flush=True); ctx = dict(eau=STRtree(E) if E else None, marches=STRtree(P['marches']), clot=STRtree([LineString([a, b]) for a, b, h in clo]), cl_seg=clo, bati=STRtree(np.array([LineString(c) for l in Bl for c in np.array_split(np.asarray(l.coords), max(1, len(l.coords) // 12)) if len(c) > 1], object)) if Bl else None, joints=joints, axes=orientation(P), poses=poses(P), tunnels=souterrains.prepare(T, I, J), obst=[], soutien=STRtree(polys(bandes)) if not bandes.is_empty else None, passages=PA); ctx['cl_y'] = niveaux(clo, T, ctx['marches'] if P['marches'] else None); M, n = marques(P, T); it, meta, tot = {}, {}, np.zeros(2); print('  prêt', round(time.time() - t0, 1), 's', dict(n), 'murs isolés', len(seuls), 'clôtures', len(clo), flush=True)
     for i in range(I * 4, I * 4 + 4):
         for j in range(J * 4, J * 4 + 4):
             for niv in (0, 1):

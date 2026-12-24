@@ -94,7 +94,7 @@ class Vehicule:
         if s.volant: tout.verse(s.volant, s.M_volant, piece='volant')
         scene = Lot(); scene.verse(tout); scene.verse(placees(1)); f = scene.fond(); R = Rayons(f['P'], f['F']); hors = np.isin(f['C'][:, 4], [PIECES.index('capot'), PIECES.index('coffre')])[f['F'][:, 0]]; ouvert = Rayons(f['P'], f['F'][~hors]) if hors.any() else R; nint = sum(L.n for L in ([s.interieur] if s.interieur else [])); n0 = ext.n
         def ao(d, n=n_ao, dmax=1.5, g=.85, R=R, dedans=None):
-            d = dict(d); d['B'] = d['B'].copy(); o = occlusion(d['P'], d['N'], R, n, dmax); lisse_ = np.flatnonzero((d['T'][:, 3] > .78) | (d['B'][:, 1] > .5)); o[lisse_] = np.maximum(o[lisse_], occlusion(d['P'][lisse_], d['N'][lisse_], R, n, dmax, eps=.030))  # tôle et métal : départ des rayons au-delà des baguettes
+            d = dict(d); d['B'] = d['B'].copy(); o = occlusion(d['P'], d['N'], R, n, dmax); lisse_ = np.flatnonzero((d['T'][:, 3] > .78) | (d['B'][:, 1] > .5)); o[lisse_] = np.maximum(o[lisse_], occlusion(d['P'][lisse_], d['N'][lisse_], R, n, dmax, eps=.046))  # tôle et métal : départ des rayons au-delà des baguettes
             if dedans is not None and ouvert is not R: a, b = dedans; o[a:b] = occlusion(d['P'][a:b], d['N'][a:b], ouvert, n, dmax)  # sous le capot et dans le coffre : on calcule la lumière panneaux ouverts
             d['B'][:, 3] = np.maximum(np.clip(o, 0, 1)**g, .05); return d
         if hero: O.append(objet('H', ao(tout.fond(), dedans=(n0, n0+nint)))); vit.n and O.append(objet('H_v', vit))

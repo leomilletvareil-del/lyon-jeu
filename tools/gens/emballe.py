@@ -6,7 +6,7 @@ from anims_choix import CLIPS, prepare, squelette, NB, longueurs
 from textures import F, vlin
 from PIL import Image
 import io, paquet
-S_ = RAC + '/public/assets/gens/'; PAR = 4
+S_ = BRUT + 'paquets/'; PUB = RAC + '/public/assets/gens/'; PAR = 4                # tout est préparé à part, puis mis en service d'un coup : jamais une base neuve avec d'anciens modèles fins
 FEM = {'h': 'h', 'f': 'f'}; TYPE = {'h': 'male-adult-07', 'f': 'female-adult-05'}
 def webp(im, q, qa=80, taille=None, plancher=False):
     """plancher : masque de teinte ramené dans 64..255 (un alpha nul ferait perdre la couleur au redimensionnement)."""
@@ -127,3 +127,4 @@ if __name__ == '__main__':
     q = sys.argv[1:] or ['base', 'pres']
     if 'base' in q: base()
     if 'pres' in q: pres()
+    os.makedirs(PUB, exist_ok=True); L = sorted(n for n in os.listdir(S_) if n.endswith('.pk')); [os.replace(S_ + n, PUB + n) for n in L]; print('en service :', len(L), 'paquets')

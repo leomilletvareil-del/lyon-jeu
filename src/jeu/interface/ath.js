@@ -47,7 +47,7 @@ export class Ath {
   lieu(nom, n, tot, g, tout) { this.titreMission(nom, tout ? `Tous les lieux découverts : +${g} €` : `Lieu découvert, ${n} sur ${tot}`); }
   station(n, t) { this.e.radio.innerHTML = `<b>${echappe(n)}</b><span>${echappe(t || '')}</span>`; this.bref('radio', this.e.radio, 'on', 3); }
   ambiance(n) { this.nomAmb = NOMS_AMBIANCES[n]; }
-  fondu(texte, milieu, duree = 0.75) { const n = this.e.noir, T = this.e.titre; n.textContent = texte || ''; n.classList.add('on'); if (T.classList.contains('on')) { T.classList.remove('on'); this.titreDu = true; } return new Promise((ok) => setTimeout(async () => { await milieu?.(); setTimeout(() => { n.classList.remove('on'); if (this.titreDu) { this.titreDu = false; setTimeout(() => this.bref('titre', T, 'on', 3.4), 700); } ok(); }, duree * 1000); }, 400)); }
+  fondu(texte, milieu, duree = 0.75) { const n = this.e.noir, T = this.e.titre; n.textContent = texte || ''; n.classList.add('on'); if (T.classList.contains('on')) { T.classList.remove('on'); this.titreDu = true; } return new Promise((ok) => setTimeout(async () => { const J = this.j.J, x = J.x, z = J.z; await milieu?.(); if (Math.hypot(J.x - x, J.z - z) > 40 && !this.j.W.salle) await this.j.arrive?.(); /* on ne rouvre les yeux que sur une image complète */ setTimeout(() => { n.classList.remove('on'); if (this.titreDu) { this.titreDu = false; setTimeout(() => this.bref('titre', T, 'on', 3.4), 700); } ok(); }, duree * 1000); }, 400)); }
   repere() {} garage() {}
 
   // ---------- à chaque image
