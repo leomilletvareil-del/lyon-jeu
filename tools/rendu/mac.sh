@@ -2,7 +2,7 @@
 # Vitesse réelle, sur un Mac de GitHub, du dossier de travail tel qu'il est (et non du site en ligne) : tools/rendu/mac.sh <dossier de sortie> [niveau] [1512x945] [chromium,webkit]
 # Envoie l'état actuel sur une branche temporaire, y construit le jeu, le sert sur place et lance tools/ferme/mac.mjs (cinq lieux et une conduite). Compter 20 à 30 minutes. OUTIL=tools/rendu/mac_passes.mjs : ce que coûte chaque partie de l'image. LOTS=lots.json OUTIL=tools/rendu/mac_lots.mjs : photos du vrai jeu sur une vraie carte, en quelques minutes.
 set -e; cd "$(dirname "$0")/../.."; S="$1"; N="lumiere-$(date +%H%M%S)"; D=$(python3 -c "import json; print(json.load(open('package.json'))['repository']['depot'])")
-I=$(mktemp -u /tmp/ferme-idx-XXXX); export GIT_INDEX_FILE=$I; cp .git/index $I 2>/dev/null || git read-tree HEAD; git add -A . 2>/dev/null || true; git add -f -- public/ville public/assets; git ls-files | grep -E '\.(tmp|t|neuf)$|~$' | xargs -r git rm -q --cached
+I=$(mktemp -u /tmp/ferme-idx-XXXX); export GIT_INDEX_FILE=$I; cp .git/index $I 2>/dev/null || git read-tree HEAD; git add -A . 2>/dev/null || true; for e in 1 2 3 4 5; do git add -f -- public/ville public/assets 2>/dev/null && break; sleep 2; done; git ls-files | grep -E '\.(tmp|t|neuf)$|~$' | xargs -r git rm -q --cached
 Y=$(python3 - "${2:-haute} ${3:-1512x945} ${4:-chromium,webkit}" "${OUTIL:-tools/ferme/mac.mjs}" <<'P' | git hash-object -w --stdin
 import sys
 s = open('.github/workflows/mac.yml', encoding='utf-8').read()

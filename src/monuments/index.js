@@ -55,8 +55,8 @@ export async function creer(ctx) {
   /** un morceau du modèle proche est parti à la carte : le suivant part à l'image d'après (4 Mo par image au plus) ; tous partis, le fondu commence */
   const parti = (m, o) => { o.userData.parti = true; const s = m.gros.find((q) => !q.userData.parti); if (s) s.visible = true; else m.dessine = true; };
   let joueur = null; const voile = (m, o) => {
-    const g = o.geometry, b = m.boite; let appels = 0; o.onBeforeRender = (r, sc, cam) => { if (cam !== joueur) return; appels = r.info.render.calls; if (ctx.cache?.(b.min.x, b.min.z, b.max.x, b.max.z, b.max.y)) g.setDrawRange(0, 0); };
-    o.onAfterRender = (r, sc, cam) => { if (g.drawRange.count === 0) g.setDrawRange(0, Infinity); else if (cam === joueur && !m.dessine && o.material === m.mat && r.info.render.calls > appels) parti(m, o); }; // appel vraiment parti (R.doux peut le remettre à plus tard)
+    const g = o.geometry, b = m.boite; let appels = 0; o.onBeforeRender = (r, sc, cam) => { appels = r.info.render.calls; if (cam === joueur && ctx.cache?.(b.min.x, b.min.z, b.max.x, b.max.z, b.max.y)) g.setDrawRange(0, 0); };
+    o.onAfterRender = (r, sc, cam, g_, mat) => { if (g.drawRange.count === 0) g.setDrawRange(0, Infinity); else if (!m.dessine && mat === m.mat && m.mat && r.info.render.calls > appels) parti(m, o); }; // appel vraiment parti (R.doux peut le remettre à plus tard)
   };
   const parCle = Object.fromEntries(mons.map((m) => [m.cle, m])), secteurs = new Map(), volumes = new Volumes(), fontaines = creerFontaines(ctx, groupe);
 

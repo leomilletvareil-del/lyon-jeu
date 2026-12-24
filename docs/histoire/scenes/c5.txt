@@ -1,0 +1,45 @@
+@ c5 « État des lieux » — Contrat à répétition. Un immeuble reçoit la visite des Ravaleurs. Ils collent des avis sur la porte. À trois avis, tout le monde s'en va. Il faut tenir la porte.
+
+== commande [variantes] | Au téléphone. La Mutuelle.
+1 solene : Un immeuble appelle. Des hommes en blanc comptent leurs fenêtres. On a voté pour t'envoyer. C'était serré.
+2 solene : Ils ont annoncé leur passage entre huit heures et midi. Comme les plombiers. Eux, ils viennent.
+3 bebert : Y a des blancs qui font un « état des lieux ». Va leur faire le nôtre.
+
+== arrive [variantes] | Devant la porte. Des fenêtres s'ouvrent.
+4 passante~La dame du premier : C'est vous, la Mutuelle ? J'ai fait du café. Il est pour après.
+5 passant~Le monsieur du quatrième : Ils arrivent ! Trois ! Non, quatre ! J'ai pas mes lunettes !
+6 passante~La dame du premier : Si vous cassez un pot de fleurs, c'est pas grave. Sauf le bleu.
+
+== vague [variantes] | Des combinaisons blanches, un rouleau, un seau de colle.
+7 ravaleur : Bonjour ! Simple état des lieux. On vient constater que vous partez.
+8 ravaleur : C'est pour votre confort. Reculez.
+9 ravaleur : Y en a pour cinq minutes. Après, y aura plus personne.
+10 ravaleur : C'est marqué « mise en valeur ». Vous, vous valorisez pas.
+
+== affiche [variantes] | Un avis vient d'être collé sur la porte.
+11 passante~La dame du premier : Y viennent d'en coller une ! C'est écrit tout petit ! C'est jamais bon, tout petit !
+12 passant~Le monsieur du quatrième : Ah ben ça y est, je suis expulsé. J'ai même pas fini ma soupe.
+13 zef : Eh ! On colle pas ! On colle PAS !
+14 fine : Elle est de travers. Et elle est à enlever.
+
+== arrache [variantes] | L'avis est par terre.
+15 passante~La dame du premier : Bravo ! Donnez, ça fait un bon fond de cage !
+16 zef : Voilà. Résilié.
+17 fine : Une faute à « préavis ». Je la garde.
+
+== entre [variantes] | Le trottoir est calme. Pas pour longtemps.
+18 passante~La dame du premier : C'était mieux que la télé. Vous voulez un sablé ?
+19 passant~Le monsieur du quatrième : J'en vois d'autres au bout de la rue. Ou c'est des arbres.
+
+== gagne [variantes] | Le fourgon est reparti. Toutes les fenêtres sont ouvertes.
+20 passante~La dame du premier : On s'est cotisés. Quarante euros par jour. C'est pas un loyer, hein. C'est pour le café.
+21 passant~Le monsieur du quatrième : Ils s'en vont. Ils ont même pas constaté !
+
+== loyer [sms:solene] | L'enveloppe des immeubles sauvés.
+22 solene : Les immeubles ont fait la quête. C'est dans la boîte à chaussures. On a recompté devant témoins.
+
+== echec_affiches [variantes] | Trois avis sur la porte.
+23 solene : Trois avis. Avec ça, ils vident l'immeuble avant Noël. On y retourne. C'est déjà voté.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+24 basile : Un immeuble de dix logements. Dix logements occupés. État des lieux : habité.

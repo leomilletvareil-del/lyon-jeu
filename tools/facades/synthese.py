@@ -116,7 +116,11 @@ def harmonise(b, F, C):
         t = lab(t); n = r.get('n') or 1.; k = n / (n + (12 if f['cl'] == 'rue' else 25 if f['cl'] == 'cour' else 40)); e = float(np.hypot(*(t - lp)[1:])); k *= .55 if e < 7 else .8 if e < 13 else 1.; out.append(bgr(lp + (t - lp) * k))
     return out
 NEUVES = [(228, 226, 220), (236, 234, 230), (214, 208, 196), (198, 196, 192), (226, 216, 200), (176, 172, 168), (150, 112, 92), (92, 92, 94)]      # enduits, béton clair, terre cuite et métal des immeubles d'après 2018 (sRGB)
-def teinte_neuve(b): g = al(b['id'] + 'neuve'); return np.array(NEUVES[int(g ** 1.35 * len(NEUVES)) % len(NEUVES)][::-1], float)
+CLAIRES = [(198, 200, 202), (178, 180, 182), (214, 214, 212)]       # métal et verre des tours et des bureaux
+def teinte_neuve(b):
+    g = al(b['id'] + 'neuve')
+    if b['h'] > 48 or b['usage'] == 'Tertiaire': return np.array(CLAIRES[int(g * 3) % 3][::-1], float)
+    return np.array(NEUVES[int(g ** 1.35 * len(NEUVES)) % len(NEUVES)][::-1], float)
 def verriere(b, f, r):
     """immeuble construit après les photos : bureaux, hôtels et tours en façade vitrée (mur-rideau), logements d'après une façade contemporaine"""
     e = r['e']; bas = e['rd']['y'] if e.get('rd') else f['v0']; H = f['v1'] - bas; g = al(b['id'] + 'verre')

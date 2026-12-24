@@ -139,6 +139,7 @@ export class Corps {
   place1(p) { const s = Math.sin(p.cap), c = Math.cos(p.cap); let h = this.sol(p.x, p.z, this.y); const t = this.sol(p.x - s * 0.16, p.z - c * 0.16, this.y); if (Math.abs(h - t) > 0.075) for (const q of [0.05, -0.05, 0.10, -0.10, 0.15, -0.15]) { const x = p.x + s * q, z = p.z + c * q, a = this.sol(x, z, this.y), b = this.sol(x - s * 0.16, z - c * 0.16, this.y); if (Math.abs(a - b) < 0.05) { p.x = x; p.z = z; h = a; break; } } p.y = h; }
   // ---------- buste : visée, regard, coups reçus (rotations ajoutées à la pose, avant l'enchaînement des os)
   buste(Q, T, nb, dt) {
+    if (this.plis) { const [h, g, d] = this.plis; surZ(Q, 40, h + d); surZ(Q, 44, g); surZ(Q, 72, h - d); surZ(Q, 76, g); } /* cuisses et genoux pliés par le jeu (parachute) */
     if (this.incl) { inclineOs(Q, 0, null, 1, 0, 0, this.incl[0]); if (this.incl[1]) inclineOs(Q, 0, null, 0, 0, 1, this.incl[1]); } const v = this.vis, h = this.hanches; if (Math.abs(h) > 0.002) { inclineOs(Q, 0, null, 0, 1, 0, h); const t = -h / 3; surX(Q, 4, t); surX(Q, 8, t); surX(Q, 12, t); }
     const a = this.a0 || 0; if (a > 0) { surZ(Q, 4, -0.24 * a); surZ(Q, 8, -0.14 * a); surZ(Q, 16, 0.18 * a); surZ(Q, 20, 0.16 * a); }
     if (this.fatigue > 0.15) { const h2 = Math.sin(this.tHalete * 2.2) * 0.035 * this.fatigue * (this.v < 1 ? 1.5 : 0.6), b = 0.10 * this.fatigue * (this.v < 0.4 ? 1 : 0.3); surZ(Q, 8, h2 - b); surZ(Q, 12, h2 - b * 0.6); surZ(Q, 20, -h2 + b); } // hors d'haleine : la poitrine se soulève

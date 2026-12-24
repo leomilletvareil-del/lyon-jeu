@@ -35,14 +35,17 @@ import h31 from './h31.js';
 import { h32 } from './h32.js';
 import h33 from './h33.js';
 import h34 from './h34.js';
+import s10 from './s10.js';
 import s13 from './s13.js';
+import s15 from './s15.js';
 import s22 from './s22.js';
+import s23 from './s23.js';
 import s24 from './s24.js';
 import { c1, c6 } from './contrats.js';
 
 export const LISTE = [h00, h01, h02, h03, h04, h05, h06, h07, h08, h09, h10, ...h11, h12, h13, h14, ...h15, h16, h17, h18, h19, ...h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, ...h32, h33, h34];
 /** les originaux et les proches : missions secondaires, indépendantes de l'ordre du récit */
-export const ANNEXES = [s13, s22, s24, c1, c6];
+export const ANNEXES = [s10, s13, s15, s22, s23, s24, c1, c6];
 /** les départs sont des noms de lieux (« bouchon », « bourse@auto ») : résolus ici, une fois les vraies portes connues */
 export const place = (d) => { if (typeof d !== 'string') return d; const [c, m] = d.split('@'), L = LIEUX[c]; return !L ? null : m === 'auto' && L.auto ? L.auto : [L.x, L.z, L.cap]; };
 export const missions = () => [...LISTE, ...ANNEXES].map((d) => ({ ...d, depart: place(d.depart) }));
