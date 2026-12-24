@@ -72,7 +72,7 @@ export class Casse {
       for (let c = 0; c < NZ; c++) for (let b = 0; b < NY; b++) for (let a = 0; a < NX; a++) {
         const x = (a / (NX - 1) - .5) * l, y = (b / (NY - 1)) * h, z = (c / (NZ - 1) - .5) * L, e = Math.hypot((x - p.x) * .85, (y - p.y) * .75, z - p.z) / R; if (e >= 1) continue; const i = (a + b * NX + c * NX * NY) * 3, w = (1 - e * e) ** 2, cabine = 1 - .62 * lisse(L * .30, L * .12, Math.abs(z + L * .04)), j = Math.sin(a * 12.9 + b * 78.2 + c * 37.7 + this.t) * .5, q = prof * w * cabine * (1 + j * .45);
         T[i] += dx * q + (x > 0 ? 1 : -1) * Math.abs(dz) * q * .10; T[i + 1] += dy * q + Math.abs(dz) * q * (.16 * (b === 1 ? 1 : .2) + j * .25); T[i + 2] += dz * q; const m = Math.hypot(T[i], T[i + 1], T[i + 2]), max = (.62 - .30 * (1 - cabine)) * souple; if (m > max) { T[i] *= max / m; T[i + 1] *= max / m; T[i + 2] *= max / m; }
-      }
+      } this.etale(T, l, L);
     }
     // panneaux proches
     for (const [nom, q] of Object.entries(this.pieces)) { if (q.partie) continue; const c = this.centres[nom]; if (!c) continue; const e = Math.hypot((c[0] - p.x) * (/capot|coffre|pc_/.test(nom) ? .45 : 1), (c[1] - p.y) * .6, c[2] - p.z), w = 1 - lisse(.35, 1.45, e); if (w > .05) this.tire(nom, w * k * (/^pc_/.test(nom) ? 1.05 : /^retro/.test(nom) ? 1.8 : .72), p, { x: dx * k * 6, y: 1.5 + k * 3, z: dz * k * 6 }); }
@@ -80,6 +80,11 @@ export class Casse {
     for (const [nom, c] of Object.entries(this.lieuxVitres())) { const e = Math.hypot(c[0] - p.x, c[1] - p.y, c[2] - p.z), w = k * (1 - lisse(.4, 2.1, e)); if (nom.startsWith('opt')) { if (e < .62 && k > .12) { this.vitre(nom, 2); this.phare(numVitre(nom) - 9); } } else if (TREMPEES.has(nom)) { if (w > .30) this.vitre(nom, 2); } else if (w > .62) this.vitre(nom, 2); else if (w > .20) this.vitre(nom, 1); }
     // roues, mécanique
     (f.roues || []).forEach((r, i) => { const e = Math.hypot(r[0] - p.x, r[2] - p.z); if (e < .75 && k > .55) { this.creve(i); if (k > 1.0 && e < .5) this.arracheRoue(i, { x: dx, z: dz }); } }); const B = this.boites.moteur, pm = 1 - lisse(.2, 1.3, Math.abs(p.z - (B[2] + B[5]) / 2)); if (f.deuxRoues && k > .16) this.couche = Math.abs(dx) > .15 ? Math.sign(dx) : p.x > 0 ? -1 : 1; if (!this.sansMoteur) this.moteur = Math.max(0, this.moteur - k * k * 62 * pm * souple); this.caisse = Math.max(0, this.caisse - k * 36 * souple); if (k > .04) this.erafle(p, .07 + .42 * k); if (this.moteur <= 0 && !this.feu && Math.random() < .35) this.enflamme(); this.sale = true;
+  }
+  /** une tôle s'écrase, elle ne se replie pas à travers elle-même : l'écrasement se transmet vers la cabine, et deux nœuds voisins ne se rapprochent jamais de plus de la moitié de leur écart */
+  etale(T, l, L) {
+    const passe = (n, pas, i0, k, lim) => { for (const [de, a, s] of [[n - 1, n >> 1, -1], [0, (n - 1) >> 1, 1]]) { for (let c = de; c !== a; c += s) { const i = (i0 + c * pas) * 3 + k, j = i + s * pas * 3, e = (T[i] - T[j]) * s; if (e > lim) T[j] += .6 * (e - lim) * s; } for (let c = a; c !== de; c -= s) { const j = (i0 + c * pas) * 3 + k, i = j - s * pas * 3, e = (T[i] - T[j]) * s; if (e > lim) T[i] = T[j] + lim * s; } } };
+    for (let b = 0; b < NY; b++) for (let a = 0; a < NX; a++) passe(NZ, NX * NY, a + b * NX, 2, .52 * L / (NZ - 1)); for (let c = 0; c < NZ; c++) for (let b = 0; b < NY; b++) passe(NX, 1, b * NX + c * NX * NY, 0, .50 * l / (NX - 1));
   }
   lieuxVitres() { if (this._lv) return this._lv; const f = this.f, L = f.longueur, l = f.largeur, h = f.hauteur, y = h * .80; return (this._lv = f.lieuxVitres || { pare_brise: [0, y, L * .16], lunette: [0, y, -L * .40], avg: [l * .42, y, L * .06], avd: [-l * .42, y, L * .06], arg: [l * .42, y, -L * .15], ard: [-l * .42, y, -L * .15], cg: [l * .42, y, -L * .29], cd: [-l * .42, y, -L * .29], opt_avg: [l * .36, h * .48, L * .46], opt_avd: [-l * .36, h * .48, L * .46], opt_arg: [l * .38, h * .60, -L * .47], opt_ard: [-l * .38, h * .60, -L * .47] }); }
   /** frottement contre un mur : éraflures au point p (repère du véhicule), sinon rayures légères sur les flancs */
