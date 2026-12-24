@@ -13,10 +13,10 @@ export async function creerLoin(ctx, racine, ordre = (m, ici) => Promise.resolve
     m.onBeforeCompile = (s) => {
       s.uniforms.uT = { value: mt.t }; s.uniforms.uB = { value: mb.t };
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vTu;').replace('#include <begin_vertex>', `#include <begin_vertex>\nvTu = ((modelMatrix * vec4(position, 1.0)).xz - vec2(${TX0.toFixed(1)}, ${TZ0.toFixed(1)})) / ${TUILE.toFixed(1)};`);
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vTu; uniform sampler2D uT, uB;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+      s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n{ float lc = dot( diffuseColor.rgb, vec3( .21, .72, .07 ) ); diffuseColor.rgb *= mix( 1., .66, smoothstep( .07, .32, lc ) ); }').replace('#include <common>', '#include <common>\nvarying vec2 vTu; uniform sampler2D uT, uB;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         { ivec2 t = ivec2(floor(vTu)) + ${DT}; if (t.x >= 0 && t.y >= 0 && t.x < ${NT} && t.y < ${NT} && texelFetch(uT, t, 0).r > 0.5) discard; ${global ? `ivec2 b = ivec2(floor(vTu / 16.0)) + ${DB}; if (b.x >= 0 && b.y >= 0 && b.x < ${NB} && b.y < ${NB} && texelFetch(uB, b, 0).r > 0.5) discard;` : ''} }`);
     };
-    m.customProgramCacheKey = () => 'sol-loin' + (global ? 'g' : ''); ctx.mat.prepare(m); return perce ? perce(m) : m;
+    m.customProgramCacheKey = () => 'sol-loin2' + (global ? 'g' : ''); ctx.mat.prepare(m); return perce ? perce(m) : m;
   };
   async function maille(pk, global) {
     const q = await pk.json('meta'), m = { genre: 'loin', q, p: await pk.bin('p'), i: await pk.bin('i') }, { P, U, N, ix, y } = await ordre(m, () => monteMaille(m));

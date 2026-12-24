@@ -1,0 +1,42 @@
+02 uneasy, claustrophobic
+03 factual
+04 anxious, begging
+05 low, precise
+06 worried
+07 factual, dry
+08 anxious, voice rising
+09 in an earpiece, deadpan
+10 low, suspicious
+11 low, suspicious, dry
+12 shouting across the platform, calm, threatening
+[rame] in an earpiece, shouting warnings, tense
+[eux] shouting, workmanlike, cold
+18 breathless, worried
+19 firm, calm
+20 flat refusal, terrified
+21 soft, reassuring
+22 anxious, nervous humour
+23 in an earpiece, grave, precise
+24 frightened, low
+25 low, precise, reassuring
+26 frightened, low
+27 dry, calm
+[niche] shouting an urgent warning
+30 very soft, protective, breathless
+31 very soft, calm, reassuring
+32 panting, terrified
+33 soft, calm, encouraging
+34 panting, trembling, trying to calm down
+35 low, certain
+36 trembling, low
+37 low, listening closely, commanding
+38 low, relieved, amazed
+39 low, astonished
+40 low, suspicious, precise
+41 low, chilled, amazed
+42 low, puzzled
+43 low, worried
+44 low, slow, mysterious
+45 in an earpiece, sorry, deadpan
+46 gentle, worried, reassuring
+47 dignified clerk, uneasy

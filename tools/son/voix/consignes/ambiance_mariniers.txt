@@ -1,0 +1,16 @@
+[vu] gruff boatman, shouting
+[recharge] gruff boatman, shouting
+[flanc] gruff boatman, shouting orders
+[mort] gruff boatman, shocked, hoarse
+[perdu] gruff boatman, puzzled
+[repli] gruff boatman, shouting, hurried
+[grenade] gruff boatman, shouting, laughing
+[esquive] gruff boatman, shouting a warning
+[rend] gruff boatman, defeated
+[menace] gruff boatman, low, menacing
+[garde] gruff boatman, chatting, slow, low voice
+[cris] gruff boatman, shouting, furious
+[filles] gruff boatman, low, respectful, worried
+[ami] gruff boatman, warm, friendly
+[froid] gruff boatman, low, icy
+[nuit] gruff boatman, whispering, melancholic

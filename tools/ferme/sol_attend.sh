@@ -8,7 +8,6 @@ while true; do
   [ "$R" = 0 ] && { [ "$N" -ge 150 ] || [ "$A" -gt 0 ]; } && break; sleep 30
 done
 echo "$(date +%H:%M:%S) relief prêt ($N paquets refaits, annonce $A) : j'envoie toute la ville"; rm -f "$T"
-tools/ferme/sol.sh ville tout > /tmp/sol_ville2.log 2>&1 &
-while ! grep -q '^[0-9:]* envoyé : sol/' /tmp/sol_ville2.log 2>/dev/null; do sleep 15; kill -0 $! 2>/dev/null || { echo "$(date +%H:%M:%S) envoi manqué : voir /tmp/sol_ville2.log"; tail -3 /tmp/sol_ville2.log; exit 1; }; done
-B=$(grep -o 'sol/ville-[0-9]*' /tmp/sol_ville2.log | head -1); echo "$(date +%H:%M:%S) envoyé : $B"; sleep 90; tools/ferme/sol_recolte.sh "$B"
+tools/ferme/sol_vite.sh ville avec > /tmp/sol_ville2.log 2>&1 || { echo "$(date +%H:%M:%S) envoi manqué"; tail -3 /tmp/sol_ville2.log; exit 1; }
+B=$(grep -o 'sol/ville-[0-9]*' /tmp/sol_ville2.log | tail -1); echo "$(date +%H:%M:%S) envoyé : $B"; sleep 90; tools/ferme/sol_recolte.sh "$B"
 python3 -W ignore tools/sol/arbres_secteur.py --loin | tail -1; python3 tools/index_ville.py > /dev/null; echo "$(date +%H:%M:%S) ville rangée"

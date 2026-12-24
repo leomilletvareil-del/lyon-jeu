@@ -7,7 +7,7 @@ from shapely.geometry import LineString, Polygon, Point, box
 from shapely.strtree import STRtree
 from scipy.spatial import cKDTree
 from plan import U, polys, lignes, seg, X0, Z0, C
-RAC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); TR = .65; PAS = 8.      # trottoir de service ; une lampe tous les 8 m
+RAC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); TR = .65; AV = .7; PAS = 8.      # trottoir de service ; une lampe tous les 8 m
 @functools.lru_cache(1)
 def tous():
     f = RAC + '/public/ville/relief/tunnels.json'; o = []
@@ -30,9 +30,13 @@ class Groupe:
                 if not cou[i]: i += 1; continue
                 j = i
                 while j + 1 < n and (cou[j + 1] or cou[j + 1:j + 5].any()): j += 1
+                doux = t['genre'] == 'doux'                                  # vraiment sous terre ? une traboule, un passage sous un immeuble ou un porche n'est pas un tunnel : le sol y est au niveau de la rue
+                if (np.median(ter[i:j + 1]) < .65 * h or ter[i:j + 1].max() < h if doux else ter[i:j + 1].max() < .85 * h) or 'raboule' in t['nom']: i = j + 1; continue
                 if u[j] - u[i] > 7:
                     q = p[i:j + 1]; e0, e1 = i > 0 or t['bouts'][0] == 'portail', j < n - 1 or t['bouts'][1] == 'portail'; x = q[:, :2].copy()
                     if not e0 and t['bouts'][0] == 'suite': x = np.r_[[x[0] - g[i] * .6], x]
+                    if e0: x = np.r_[[x[0] - g[i] * AV], x]                  # le sol du tunnel déborde un peu sur la rampe : pas de fente au passage
+                    if e1: x = np.r_[x, [x[-1] + g[j] * AV]]
                     if not e1 and t['bouts'][1] == 'suite': x = np.r_[x, [x[-1] + g[j] * .6]]
                     F.append(LineString(x).simplify(.03).buffer(w, cap_style=2, join_style=2)); P.append(q); S.append(u[i:j + 1]); H.append(np.full(len(q), h)); W.append(np.full(len(q), w))
                     for ok, c, sg, v in ((e0, i, 1, ter[i:j + 1]), (e1, j, -1, ter[i:j + 1][::-1])):
@@ -40,7 +44,7 @@ class Groupe:
                 i = j + 1
         s.F = None
         if not F: return
-        s.F = U(F).buffer(.35, join_style=2).buffer(-.35, join_style=2); s.axes = [LineString(p[:, :2]).simplify(.03) for p in P]; s.s0 = [float(q[0]) for q in S]; s.P, s.S, s.H, s.W = map(np.concatenate, (P, S, H, W)); s.T = cKDTree(s.P[:, :2]); s.bouches = [LineString([(x - dz * w * 1.05 - dx * .02, z + dx * w * 1.05 - dz * .02), (x + dz * w * 1.05 - dx * .02, z - dx * w * 1.05 - dz * .02)]) for x, z, dx, dz, w, *_ in s.tetes]
+        s.F = U(F).buffer(.35, join_style=2).buffer(-.35, join_style=2); s.axes = [LineString(p[:, :2]).simplify(.03) for p in P]; s.s0 = [float(q[0]) for q in S]; s.P, s.S, s.H, s.W = map(np.concatenate, (P, S, H, W)); s.T = cKDTree(s.P[:, :2]); s.bouches = [LineString([(x - dz * w * 1.05 - dx * (AV + .02), z + dx * w * 1.05 - dz * (AV + .02)), (x + dz * w * 1.05 - dx * (AV + .02), z - dx * w * 1.05 - dz * (AV + .02))]) for x, z, dx, dz, w, *_ in s.tetes]
         t = np.gradient(s.P[:, :2], axis=0); s.D = t / np.maximum(np.hypot(*t.T), 1e-6)[:, None]; s.jour = np.array([[x, z] for x, z, *_ in s.tetes]).reshape(-1, 2)
     def lit(s, p):
         """(sol, hauteur sous voûte, abscisse, écart à l'axe) au plus proche des axes"""
@@ -104,7 +108,7 @@ def pose(L, x0, z0, V):
         # voûte : même surface vue de dessous, cintrée près des murs
         o = maille(F, x0, z0, r, 6.)
         if o is not None and len(o[1]):
-            P, tri = o; y, h, a, e = G.lit(P); d = shapely.distance(G.F.boundary, shapely.points(P)); lar = np.minimum(np.where(h0 >= 4, 4.2, .4), 4.2); f = np.clip(d / lar, 0, 1); hv = h * (.68 + .32 * np.sqrt(1 - (1 - f) ** 2)) if h0 >= 4 else h * (.93 + .07 * f); V.tri('tun_voute', X(P, y + hv)[tri][:, [0, 2, 1]], np.stack([a, d], 1)[tri][:, [0, 2, 1]], G.clarte(P, a, .5)[tri][:, [0, 2, 1]]); hm = .68 if h0 >= 4 else .93
+            P, tri = o; y, h, a, e = G.lit(P); d = shapely.distance(G.F.boundary, shapely.points(P)); lar = np.minimum(np.where(h0 >= 4, 4.2, .4), 4.2); f = np.clip(d / lar, 0, 1); hv = h * (.68 + .32 * np.sqrt(1 - (1 - f) ** 2)) if h0 >= 4 else h * (.93 + .07 * f); uv_ = G.uv(P[tri]); uv_[..., 1] += np.sign(uv_[..., 1] - 16) * (h - hv)[tri]; V.tri('tun_voute', X(P, y + hv)[tri][:, [0, 2, 1]], uv_[:, [0, 2, 1]], G.clarte(P, a, .5)[tri][:, [0, 2, 1]]); hm = .68 if h0 >= 4 else .93
         # murs : tout le contour, sauf les bouches et les bords de tuile
         W = G.F.boundary.intersection(B); bo = shapely.union_all([b.buffer(.3) for b in G.bouches]) if G.bouches else Polygon(); W = W.difference(bo)
         for l in lignes(shapely.line_merge(W) if W.geom_type != 'LineString' else W):

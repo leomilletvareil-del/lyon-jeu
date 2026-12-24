@@ -1,0 +1,53 @@
+01 sceptical, low
+02 dry, confident
+03 lost
+04 dry, looking around
+05 on the phone, self-important
+06 on the phone, falsely obsequious
+07 on the phone, brisk
+08 on the phone, tempting
+09 on the phone, shouting, running
+10 public speech, out of breath, exalted
+11 whispering, incredulous
+12 whispering, order
+13 public speech, pompous, building up
+53 public speech, lost, searching
+14 public speech, triumphant discovery
+15 public speech, delighted with himself
+16 public speech, moved by emptiness
+17 formal, quick, handing a register
+18 pompous, not reading
+19 casual, sly
+20 proud, delighted
+21 reading, dry satisfaction
+22 surprised
+23 dry, honest
+24 suspicious, slow guard
+25 innocent
+26 suspicious
+27 solemn lie
+28 suspicious, slow
+29 solemn, deadpan
+30 moved, solemn
+31 embarrassed explanation
+32 alarmed
+33 sincere absurdity
+34 after a long silence, giving up
+35 honest, simple
+36 -
+37 touched, slow
+38 complicit, gruff
+39 on the phone, practical
+40 raising his voice, driving a crane
+41 on the phone, calm
+42 worried
+43 on the phone, dry
+44 shouting in fear, then relieved
+45 on the phone, one word, reproach
+46 amazed, laughing
+47 satisfied, low
+48 dry
+49 philosophical
+50 sheepish
+51 dry eulogy
+52 reading minutes, breathless, wistful

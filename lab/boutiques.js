@@ -18,7 +18,7 @@ const LOTS = [ // vue, nom, distance, décalage, champ
 labo({}, async (L) => {
   const { scene, R, params: P, camera } = L, relief = await chargeRelief('/ville/'), monde = relief, sans = (P.get('sans') || '').split(',');
   const ctx = { ...L, monde, renderer: R.renderer, boutiques: true, secteurs: (P.get('secteurs') || '1_3,1_4,2_3,2_4').split(',') };
-  const modules = []; let F = null, S = null; if (!sans.includes('sol')) { S = await creerSol(ctx).catch((e) => (console.warn('sol :', e.message), null)); if (S) modules.push(S); } if (!sans.includes('facades')) { F = await creerFacades(ctx).catch((e) => (console.warn('façades :', e.message), null)); if (F) modules.push(F); }
+  const modules = []; let F = null, S = null; if (!sans.includes('sol')) { S = await creerSol(ctx).catch((e) => (console.warn('sol :', e.message), null)); if (S) modules.push(S); } if (!sans.includes('facades')) { F = await creerFacades(ctx).catch((e) => (console.warn('façades :', e.message), null)); if (F) { modules.push(F); ctx.facades = F; } }
   const t = performance.now(), B = await creer(ctx); modules.push(B); window.__B = B; console.log(`boutiques prêtes en ${((performance.now() - t) / 1000).toFixed(1)} s`);
   // annuaire des lots, pour viser un commerce par son nom
   const lots = new Map(); for (const s of ctx.secteurs) { const pk = await chargePaquet(`/ville/facades/s_${s}.pk`).catch(() => null); if (!pk) continue; for (const k in pk.index) if (k.startsWith('t_')) for (const b of (await pk.json(k)).im) for (const f of b.f) if (f.c === 0 && f.rd) for (const l of f.rd.lots) if (l.nom || l.t !== 'boutique') { const n = l.nom || l.t + ' ' + b.id; if (!lots.has(n)) lots.set(n, { f, l, b }); } }

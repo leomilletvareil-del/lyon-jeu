@@ -62,3 +62,21 @@ Vrais intérieurs cuits (planque, Chez Mado, supérette, atelier de Fine, quinca
 - **Teintes des pièces** : parquet, brique, tomette et bois moins orangés.
 - **Vitres** : cassables aussi en qualité légère.
 **Si l'on s'arrête ici** : (1) `python3 -I /tmp/bq_prend.py` ou `gh run download` pour l'envoi `interieurs-213347`, puis `python3 tools/interieurs/recolte.py <dossier du lot>`, puis `python3 tools/boutiques/pieces.py` ; (2) `tools/verrou.sh node tools/interieurs/lumieres.mjs --manque` (lumière des pièces simples).
+
+### 24 décembre, 1 h 25 à 2 h 15
+- **Cinq vrais intérieurs en service** (`reels.json`, plus d'erreur 404) : planque, Chez Mado, supérette des Pentes, quincaillerie (armurerie cachée), atelier de Fine. Quatorze textures par programme au lieu de dix-sept (un Mac et un iPhone en lisent seize) : trois lumières et deux panoramas en deux tableaux de couches (`couches`, `reel.js`). Points gênés replacés tout seuls (`tools/interieurs/place.mjs`), toiles à carreaux refaites (`matieres.py`).
+- **Lumières des 69 pièces simples** : rangées et contrôlées (empreintes justes). La Ficelle (castelet, marionnettes, fauteuils, rideau) et la cave (tonneaux, casier, trou de l'escalier bouché) refaites depuis.
+- **38 pièces de vitrine** au lieu de 22 (`vitrines.pk`, 1,7 Mo) : primeur, tabac, antiquaire, galerie, hôtel, musique, jouets, atelier, décoration, caviste, chocolatier, cosmétique, mode vive, pizzeria, asiatique, banque.
+- **Photos de DEVANTURES** : dessinées jusqu'à `photo.y1`, 3 cm devant le mur ; enseignes entières.
+- **Nuit** : vitrines éclairées jusqu'à 300, 220 et 160 m (`lointaine`), lueur au sol de quatre mètres qui passe devant les bosses du trottoir (elle était cachée dessous), rideaux baissés cinq fois plus rares, vitrines fermées plus claires.
+- **Figements** : réserve de formes à intervalles recollés (`Place`, `Lot`) : plus jamais rangée ni renvoyée en entier ; deux mégaoctets de formes par image au plus ; pages de photos découpées avant l'envoi, deux devantures par appel.
+- **Ombres** : au-delà de la première cascade, seulement ce qui dépasse de la façade ; rien dans la plus grande.
+- Le dossier `raw/eq_boutiques/glb` (266 Mo de modèles, retéléchargeables) a été vidé pour libérer le disque : une scène Blender relancée ici les reprend un à un.
+- **Lueur au sol, deux causes** : elle était cachée sous le trottoir, et la part de lumière la nuit (`code`) manquait à la nouvelle version : `X.mat(T.LUEUR, …, { code: 255 })`, force `LUEURF` .14 dans `nuanceurs.js`. Elle est aussi posée près du joueur, plus faible, en plus des vraies lampes.
+- **Vitrines éteintes sans rideau** : un relevé sans rideau (`dv.rideau` nul) gardait la règle « rideau baissé, donc éteinte » : `a.baisse` dit maintenant si le tablier est vraiment dessiné.
+- **Correctif de FAÇADES-3D** posé sur les murs de près (`tools/kit-facades/pour_boutiques.diff`) : pierre et enduit plus unis à quelques pas, joints jamais noirs, grain fin à moins de 4 m.
+- **Approche d'un vrai intérieur** : une texture par image du jeu (`souffle`, `reel.js`), tout d'un coup seulement derrière le fondu (`e.presse`).
+- **Affiches qui disparaissaient** des murs mitoyens (`cachee`, `formes.js`) : seules les faces au ras du mur ou derrière lui sont retirées.
+- **Meubles nouveaux** : bureau de ministre, bibliothèque de registres, cheminée à trumeau, tapis d'Orient, tentures (notaire, hôtel Aubépin, appartement, banque, commissariat), postes de travail, classeurs.
+- Vus pour la première fois, et bons : le marché du quai Saint-Antoine (`/home/claude/raw/eq_boutiques/recu/fin8/lot-3/marche.jpg`), un kiosque (`kiosque.jpg`).
+**Si l'on s'arrête ici** : (1) `node /tmp/bq_perim.mjs` ou `tools/verrou.sh node tools/interieurs/lumieres.mjs --manque` dit et refait les lumières périmées ; (2) images de contrôle en attente sur la ferme : `tools/ferme/reprend.sh boutiques-ok-023153 <dossier> boutiques-vraies-023324 <dossier>`.

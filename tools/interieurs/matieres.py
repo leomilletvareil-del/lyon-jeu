@@ -12,6 +12,7 @@ def webp(im, q): return cv2.imencode('.webp', im, [cv2.IMWRITE_WEBP_QUALITY, q])
 def matiere(t):
     a, b = f'{PUB}mat/{t}_c.webp', f'{PUB}mat/{t}_n.webp'
     if os.path.exists(a) and os.path.exists(b): return False
+    if acg.fichier(t, 'Color') is None and t.startswith('Vichy'): import re; src = open(RAC + '/tools/interieurs/bouchon.py').read(); d = {'np': np}; exec(src[src.index('def vichy('):].split('\ndef ')[0].split('\n@')[0], d); cv2.imwrite(f'{acg.TEX}{t}_Color.jpg', d['vichy'](*(((36, 74, 128),) if 'Bleu' in t else ()))[..., ::-1])   # toiles à carreaux dessinées par les scènes
     r = lambda im: cv2.resize(im, (COTE, COTE), interpolation=cv2.INTER_AREA); c, n, g = acg.carte(t, 'Color'), acg.carte(t, 'NormalGL'), acg.carte(t, 'Roughness'); n = r(n) if n is not None else np.full((COTE, COTE, 3), (255, 128, 128), np.uint8); g = r(g)[..., 0] if g is not None else np.full((COTE, COTE), 150, np.uint8)
     for p, d in ((a, webp(r(c), 76)), (b, webp(np.stack([g, n[..., 1], n[..., 2]], -1), 80))): open(p + '.tmp', 'wb').write(d); os.replace(p + '.tmp', p)
     return True

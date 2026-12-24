@@ -27,17 +27,24 @@ export class Photos {
   place(zone, d) { const C = this.z[zone].cases; let k = C.indexOf(null); if (k >= 0) return k; let m = d + 6; k = -1; C.forEach((c, i) => { if (c.d > m) { m = c.d; k = i; } }); if (k >= 0) { const c = C[k]; c.k = -1; this.par.delete(c.id); C[k] = null; c.perdu?.(); } return k; }
   async image(cle, zone, p) {
     const n = cle + '/' + zone + '/' + p; let q = this.pages.get(n); if (q) { this.pages.delete(n); this.pages.set(n, q); return q; }
-    q = this.page(cle, zone, p).then((b) => { if (!b) return null; const t = new THREE.Texture(b); t.flipY = false; t.premultiplyAlpha = false; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; }).catch(() => null); this.pages.set(n, q);
-    while (this.pages.size > this.a.pages) { const v = this.pages.keys().next().value; if (v === n) break; this.pages.get(v).then((t) => { if (!t) return; t.dispose(); t.image?.close?.(); }); this.pages.delete(v); } return q;
+    q = this.page(cle, zone, p).catch(() => null); this.pages.set(n, q);
+    while (this.pages.size > this.a.pages) { const v = this.pages.keys().next().value; if (v === n) break; this.pages.get(v).then((b) => b?.close?.()); this.pages.delete(v); } return q;
   }
-  maj() {
-    if (!this.file.length || this.occupe) return; this.file = this.file.filter((e) => !e.mort); if (!this.file.length) return; this.file.sort((a, b) => a.d - b.d); const e0 = this.file[0], L = []; // une page à la fois : toutes les cases qui la demandent, les plus proches d'abord
+  /** la page décodée reste en mémoire ordinaire : seules les devantures voulues partent à la carte, deux par appel (un à deux mégaoctets), jamais les seize de la page d'un coup */
+  maj(vite = false) {
+    if (this.lot) return this.suite(vite ? 12 : 2); if (!this.file.length || this.occupe) return; this.file = this.file.filter((e) => !e.mort); if (!this.file.length) return; this.file.sort((a, b) => a.d - b.d); const e0 = this.file[0], L = []; // une page à la fois : toutes les cases qui la demandent, les plus proches d'abord
     this.file = this.file.filter((e) => { if (L.length < 12 && e.cle === e0.cle && e.zone === e0.zone && e.tex[0] === e0.tex[0]) { L.push(e); return false; } return true; }); this.occupe = 1;
-    this.image(e0.cle, e0.zone, e0.tex[0]).then((t) => {
-      if (!t) { for (const e of L) this.par.delete(e.id); return; } const r = this.r, av = r.getRenderTarget(), Z = this.z[e0.zone], W = t.image.width, H = t.image.height; let n = 0;
-      for (const e of L) { if (e.mort) continue; const k = this.place(e.zone, e.d); if (k < 0) { this.par.delete(e.id); continue; } const [, x, y, l, h] = e.tex; this.u.c.value = t; this.u.z.value.set((x + .5) / W, (y + .5) / H, (l - 1) / W, (h - 1) / H); this.u.g.value.set(M / Z.l, M / Z.h, 0, 0); this.rt.viewport.set((k % Z.nx) * Z.l, Z.y + Math.floor(k / Z.nx) * Z.h, Z.l, Z.h); this.rt.scissor.copy(this.rt.viewport); this.rt.scissorTest = true; r.setRenderTarget(this.rt); this.q.rend(r); Z.cases[k] = e; e.k = k; n++; }
-      r.setRenderTarget(av); if (n) { const gl = r.getContext(), w = r.properties.get(this.texture).__webglTexture; r.state.bindTexture(gl.TEXTURE_2D, w); gl.generateMipmap(gl.TEXTURE_2D); r.state.unbindTexture(); this.vues += n; for (const e of L) if (e.k >= 0 && !e.mort) e.pret(e.k + Z.n0); }
-    }).catch((e) => console.warn('boutiques, photos :', e.message)).finally(() => { this.occupe = 0; });
+    this.image(e0.cle, e0.zone, e0.tex[0]).then((b) => { if (b) { this.lot = { L, b, i: 0, faits: [], attend: false }; return; } for (const e of L) this.par.delete(e.id); this.occupe = 0; }).catch((e) => { console.warn('boutiques, photos :', e.message); this.occupe = 0; });
   }
-  dispose() { this.rt.dispose(); this.q.dispose(); for (const p of this.pages.values()) p.then((t) => t?.dispose()); this.pages.clear(); this.par.clear(); }
+  suite(n) {
+    const Q = this.lot; if (Q.attend) return; const E = Q.L.slice(Q.i, Q.i + n).filter((e) => !e.mort); Q.i += n; Q.attend = true;
+    Promise.all(E.map(({ tex: [, x, y, l, h] }) => createImageBitmap(Q.b, x, y, l, h, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }))).then((C) => {
+      const r = this.r, av = r.getRenderTarget(); E.forEach((e, i) => {
+        const b = C[i], Z = this.z[e.zone], k = e.mort ? -1 : this.place(e.zone, e.d); if (k < 0) { this.par.delete(e.id); b.close?.(); return; } const W = b.width, H = b.height, t = new THREE.Texture(b); t.flipY = false; t.premultiplyAlpha = false; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true;
+        this.u.c.value = t; this.u.z.value.set(.5 / W, .5 / H, (W - 1) / W, (H - 1) / H); this.u.g.value.set(M / Z.l, M / Z.h, 0, 0); this.rt.viewport.set((k % Z.nx) * Z.l, Z.y + Math.floor(k / Z.nx) * Z.h, Z.l, Z.h); this.rt.scissor.copy(this.rt.viewport); this.rt.scissorTest = true; r.setRenderTarget(this.rt); this.q.rend(r); t.dispose(); b.close?.(); Z.cases[k] = e; e.k = k; Q.faits.push(e); });
+      r.setRenderTarget(av); if (Q.i < Q.L.length) { Q.attend = false; return; }
+      if (Q.faits.length) { const gl = r.getContext(), w = r.properties.get(this.texture).__webglTexture; r.state.bindTexture(gl.TEXTURE_2D, w); gl.generateMipmap(gl.TEXTURE_2D); r.state.unbindTexture(); this.vues += Q.faits.length; for (const e of Q.faits) if (e.k >= 0 && !e.mort) e.pret(e.k + this.z[e.zone].n0); } this.lot = null; this.occupe = 0;
+    }).catch((e) => { console.warn('boutiques, photos :', e.message); for (const q of Q.L) if (q.k < 0) this.par.delete(q.id); this.lot = null; this.occupe = 0; });
+  }
+  dispose() { this.rt.dispose(); this.q.dispose(); for (const p of this.pages.values()) p.then((b) => b?.close?.()); this.pages.clear(); this.par.clear(); }
 }

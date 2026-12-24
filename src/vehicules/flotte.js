@@ -11,14 +11,14 @@ const SEUILS = { haute: [20, 58, 420, 75], moyenne: [12, 38, 300, 45], legere: [
 const _e = new THREE.Euler(0, 0, 0, 'YXZ'), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _m = new THREE.Matrix4(), _f = new THREE.Frustum(), _sp = new THREE.Sphere(), _t = new THREE.Matrix4();
 const hz = (g, k) => { const x = Math.sin(g * 1271.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 /** transports dont la salle est éclairée la nuit, quand ils roulent */
-const ECLAIRES = /^(bus|trolleybus|tram_|metro|funiculaire)/;
+const ECLAIRES = /^(bus|trolleybus|tram_|train_|metro|funiculaire)/;
 /** écrit la ligne fixe d'un véhicule : peinture, identité, gabarit, roues, articulations */
 export function ecritIdentite(reg, l, v, d = MODELES[v.modele] || {}) {
   const f = v.fiche, T = FIXE; metsPeinture(reg, l, v); let bits = 0; for (const o of v.options) if (OPTIONS[o]) bits += 2 ** OPTIONS[o]; reg.met(l, T.IDENT, v.graine, d.livree || 0, bits, v.usure || 0);
   const j = v.teinteJante; reg.met(l, T.ROUES, f.rouesW || .22, j ? j[0] : -1, j ? j[1] : 0, j ? j[2] : 0); reg.met(l, T.GABARIT, f.largeur, f.hauteur, f.longueur, 0); { const e = ECLAIRES.test(v.modele); reg.met(l, T.NEON, e ? .95 : 0, e ? .90 : 0, e ? .80 : 0, e ? 1 + (v.girouette === undefined ? 0 : 1 + v.girouette) : 0); } for (let i = 0; i < 8; i++) { const r = f.roues?.[i]; if (r) reg.met(l, T.ROUE + i, r[0], r[1], r[2], r[3] || f.rayonRoue); else reg.met(l, T.ROUE + i, 0, 0, 0, 0); }
   if (f.deuxRoues) reg.met(l, T.CASSE, 0, 0, 0, 1); if (f.pedalier) reg.met(l, T.ROUE + 6, ...f.pedalier); // « roue » 7 : manivelles, qui tournent avec le développement du vélo
   if (d.toit && f.toit) reg.met(l, T.ROUE + 7, f.toit[0], f.toit[1], f.toit[2], .33);
-  for (let i = 0; i < PIECES.length; i++) { const p = f.pieces?.[PIECES[i]], k = texelPiece(i); if (p) { reg.met(l, k, p.pivot[0], p.pivot[1], p.pivot[2], i === 11 ? p.rapport ?? -5.5 : i === 13 && f.deuxRoues ? p.angle : 0); reg.met(l, k + 1, p.axe[0], p.axe[1], p.axe[2], f.helico && PIECES[i] === 'mobile4' ? 0 : glisse(f, PIECES[i]) ? 2 : 1); } else { reg.met(l, k, 0, 0, 0, 0); reg.met(l, k + 1, 0, 1, 0, 1); } }
+  for (let i = 0; i < PIECES.length; i++) { const p = f.pieces?.[PIECES[i]], k = texelPiece(i); if (p) { reg.met(l, k, p.pivot[0], p.pivot[1], p.pivot[2], i === 11 ? p.rapport ?? -5.5 : i === 13 && f.deuxRoues ? p.angle : 0); reg.met(l, k + 1, p.axe[0], p.axe[1], p.axe[2], f.helico && PIECES[i] === 'mobile4' ? 0 : glisse(f, PIECES[i])); } else { reg.met(l, k, 0, 0, 0, 0); reg.met(l, k + 1, 0, 1, 0, 1); } }
 }
 /** tire au sort ce qui distingue un véhicule de son voisin : jantes, options, usure */
 export function personnalise(modele, graine, fiche, o = {}) {
@@ -46,6 +46,8 @@ export class Flotte {
     if (opts.tuning) habille(v, opts.tuning); if (l >= 0) { ecritIdentite(this.reg, l, v); if (v.casse) v.casse.lie(v, this.reg); }
     if (!v.mod) { v.doublure = doublure(this.charge, v); if (v.doublure && l >= 0) ecritIdentite(this.reg, l, v.doublure, d); this.charge.demande(d.fichier, opts.priorite || 0).then((m) => { if (this.v[id] !== v) return; v.mod = m; if (v.doublure) { v.doublure = null; if (l >= 0) { ecritIdentite(this.reg, l, v); v.casse?.lie(v, this.reg); } } }, () => {}); } v.D[2] = v.salete; this.nombre++; if (d.suite) v.traine = new Traine(this, modele, couleur, v); return id;
   }
+  /** vantaux coulissants d'une rame : c = 'g' ou 'd', k = 0 fermés … 1 ouverts */
+  coulisse(id, c, k) { const v = this.v[id], P = v?.fiche.pieces; if (!P || v.l < 0) return; for (const n of ['porte_av', 'porte_ar']) { const p = P[n + c]; if (p) this.reg.met(v.l, texelPiece(PIECES.indexOf(n + c)), p.pivot[0], p.pivot[1], p.pivot[2], p.angle * k); } }
   /** change les réglages de garage (atelier.js) d'un véhicule déjà posé */
   rhabille(id, T) { const v = this.v[id]; if (!v) return; habille(v, T, false); if (v.l < 0) return; ecritIdentite(this.reg, v.l, v); if (v.casse) v.casse.lie(v, this.reg); }
   /** ce véhicule a-t-il une carrosserie à l'écran ? Tant que c'est non, personne ne doit s'asseoir dedans. */
@@ -78,7 +80,12 @@ export class Flotte {
       if (!mort && (D[4] > 1.5 && nuit > .2 || D[5])) this.eclaire(v, d, nuit, m.lampes);
     }
     for (const j of joueurs || []) if (j.D?.[7] > 1.5 && j.groupe?.visible && !j.casse?.mort) { const g = j.groupe; this.urg.push([0, j, g.position.x, g.position.y, g.position.z, g.rotation.y]); } this.gyros(nuit, cx, cz);
-    for (const x of this.debris) x.dessine(this, cx, cy, cz, dt); for (const p of P) p.fin(); this.V.fin(); this.O?.fin(); this.stats = { proches: n0, moyens: n1, lointains: n2, caches, triangles: P[0].tri + P[1].tri + P[2].tri + this.V.tri };
+    for (const x of this.debris) x.dessine(this, cx, cy, cz, dt); if (this.chauffe > 0) this.rode(cx, cy, cz); for (const p of P) p.fin(); this.V.fin(); this.O?.fin(); this.stats = { proches: n0, moyens: n1, lointains: n2, caches, triangles: P[0].tri + P[1].tri + P[2].tri + this.V.tri };
+  }
+  /** pendant le chargement : chaque matière dessine un triangle minuscule, pour que la carte graphique prépare tout d'avance */
+  rode(cx, cy, cz) {
+    this.chauffe--; const g = this.charge.M.values().next().value, e = this.effets; if (!g?.pret) return; const un = { debut: g.L2.debut, nombre: 3 }, v = g.V0 && { debut: g.V0.debut, nombre: 3 }; for (const l of [...this.P, ...(this.O ? [this.O] : [])]) if (!l.n) l.met(un, 0); if (v && !this.V.n) this.V.met(v, 0);
+    for (const q of this.reserveJoueur || []) { if (!q.res.i) { q.res.v = q.res.i = 0; } q.lot.debut(); q.lot.met({ debut: 0, nombre: 3 }, 0); q.lot.fin(); q.lotV.debut(); q.lotV.met({ debut: 0, nombre: 3 }, 0); q.lotV.fin(); if (this.chauffe === 0) for (const l of [q.lot, q.lotV]) { l.debut(); l.fin(); } } e.poseHalo(cx, cy - 60, cz, .001, 0, 0, 0, 0, 1, 0); e.poseOmbre(cx, cy - 60, cz, 0, .001, .001, 0, 0); e.poseSol(cx, cy - 60, cz, 0, 0, 0, 0);
   }
   /** lumière bleue que les gyrophares jettent sur la rue, au rythme exact de leurs éclats : les trois véhicules d'urgence les plus proches */
   gyros(nuit, cx, cz) {

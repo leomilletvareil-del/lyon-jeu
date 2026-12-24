@@ -1,0 +1,21 @@
+[seul] thinking aloud, very soft
+[fourviere] thinking aloud, soft, precise
+[pluie] listening, soft, precise
+[nuit] very soft, mysterious
+[matin] soft, observant
+[coin_pentes] soft, curious
+[coin_vieux] soft, tender, at home
+[coin_presquile] soft, disapproving
+[choc] startled, dry
+[blesse] in pain, controlled, breath short
+[vole] calling, polite, hurried
+[explosion] shaken, precise, soft
+[vitesse] tense, concentrated
+[attente] very soft, attentive
+[vu] whispering, precise
+[recharge] tense, dry
+[flanc] low, quick
+[perdu] whispering, worried
+[repli] tense, commanding
+[esquive] shouting in alarm
+[grenade] loud warning, dry

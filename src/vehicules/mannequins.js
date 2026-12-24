@@ -42,6 +42,8 @@ const rangs = (zf, zr, pas, y, portes, ecart, X) => { const l = []; for (let z =
 const T4 = [.90, .44, -.90, -.44], SALLES = {
   bus: () => rangs(3.075, -5.2, .80, .95, [4.675, .425, -4.375], 1, [.92, .47, -.92]), trolleybus: (f) => rangs(f.longueur / 2 - 2.9, -f.longueur / 2 + .75, .80, .95, [f.longueur / 2 - 1.3, f.longueur / 2 - 5.55], 1, [.92, .47, -.92]), trolleybus_ar: (f) => rangs(f.longueur / 2 - .75, -f.longueur / 2 + .75, .80, .95, [f.longueur / 2 - 1.1, f.longueur / 2 - 5.25], 1, [.92, .47, -.92]),
   tram_tete: () => rangs(.30, -2.85, .86, .95, [.25], 1.05, T4), tram_nacelle: () => rangs(3.0, -3.1, .86, .95, [1.95, -1.95], 1.05, T4), tram_bogie: () => rangs(1.3, -1.4, .86, .95, [], 1.05, T4),
+  train_tete: () => rangs(7.15, -10.2, .94, 1.85, [4.6, -5.1], 1.05, [1.12, .66, -1.12, -.66]), train_inter: () => rangs(9.7, -9.8, .94, 1.85, [5.6, -5.6], 1.05, [1.12, .66, -1.12, -.66]),
+  metro: () => rangs(6.35, -8.15, .92, 1.75, [5.05, -.05, -5.15], 1.05, [1.12, .66, -1.12, -.66]), metro_inter: () => rangs(8.0, -8.15, .92, 1.75, [5.1, 0, -5.1], 1.05, [1.12, .66, -1.12, -.66]), funiculaire: () => rangs(3.95, -4.05, .90, 1.39, [2.25, -2.25], 1.05, [.94, .48, -.94, -.48]),
 };
 /** ceux qui l'accompagnent : à l'avant droit d'une voiture ; un siège sur deux, et quelques-uns debout, dans un bus ou un tram */
 export function passagers(f) {

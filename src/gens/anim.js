@@ -93,7 +93,7 @@ const Q3 = new Float32Array(NBMAX * 4), T3 = new Float32Array(3), LN2x2 = 4 * 0.
  *  haut() pose une couche sur le haut du corps ; source : fournisseur de pose à la place d'un clip ({ lit(Q, T, nb) }), utilisé par les allures du joueur et des acteurs. */
 export class Etat {
   constructor(anims, sq) {
-    this.A = anims; this.sq = sq; this.a = null; this.ta = 0; this.va = 1; this.h = null; this.th = 0; this.vh = 1; this.ph = 0; this.ch = 0; this.mh = MASQUES.haut; this.lacet = 0; this.tangage = 0; this.oeilX = 0; this.oeilY = 0; this.cligne = 0; this.bouche = 0; this.ik = null; this.pente = [0, 0]; this.fini = false; this.poings = null; this.racine = null;
+    this.A = anims; this.sq = sq; this.a = null; this.ta = 0; this.va = 1; this.h = null; this.th = 0; this.vh = 1; this.ph = 0; this.ch = 0; this.mh = MASQUES.haut; this.lacet = 0; this.tangage = 0; this.oeilX = 0; this.oeilY = 0; this.regardX = 0; this.regardY = 0; this.cligne = 0; this.bouche = 0; this.ik = null; this.pente = [0, 0]; this.fini = false; this.poings = null; this.racine = null;
     this.source = null; this.apres = null; this.fige = null;                       // apres(Q, T) : retouche de la pose avant l'enchaînement des os ; fige(Q, P) : pose imposée (corps inerte)
     this.P = null; this.P0 = null; this.tr = new Float32Array(6); this.dtP = 0; this.age = 9; this.off = null; this.vof = null; this.ofT = new Float32Array(6); this.demi = 0.1; this.raccord = 0; this.vif = false; this.tours = 0;
   }

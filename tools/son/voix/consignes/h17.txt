@@ -1,0 +1,119 @@
+01 whispering in an earpiece, happy, nostalgic
+02 whispering, dry
+03 whispering in an earpiece, serious
+04 whispering, obedient, soft
+05 whispering in an earpiece, precise
+06 whispering, professional
+07 whispering in an earpiece, wise
+08 whispering, curious
+09 whispering in an earpiece, opera lover
+10 whispering, dry
+11 whispering in an earpiece, dry
+12 whispering in an earpiece, a law
+13 whispering, dry memory
+14 whispering in an earpiece, countdown then urgent
+15 whispering in an earpiece, quick, elegant
+16 whispering in an earpiece, excited
+17 whispering in an earpiece, quick
+18 whispering in an earpiece, delighted
+19 whispering in an earpiece, quick
+20 sharp whisper, stopping her
+21 barely audible whisper
+22 barely audible whisper
+23 barely audible whisper, suffering
+24 barely audible whisper, moved
+25 barely audible whisper, spiteful
+26 whispering in an earpiece, reproach
+27 whispering in an earpiece, breath cut
+28 whispering in an earpiece, embarrassed
+29 whispering in an earpiece, defeated, dry
+30 whispering in an earpiece, defeated, dry
+31 whispering in an earpiece, fond
+32 one breath, whispering
+33 whispering in an earpiece, patient
+34 crying fireman, ashamed, low
+35 crying fireman, to himself, low
+36 crying fireman, low, admiring
+37 official, sniffing, firm
+38 whispering, reading
+39 whispering in an earpiece, amused
+40 whispering, terrified, controlled
+41 whispering in an earpiece, reassuring
+42 whispering, terrified, dry
+43 whispering, terrified, almost saying a word
+44 whispered scream, horrified
+45 whispering, trapped, dry
+46 whispering in an earpiece, relieved
+47 whispering, terrified, dry
+48 whispering, terrified, step by step
+49 whispering, terrified, then regret
+50 whispering in an earpiece, kind, wise
+51 whispering in an earpiece, kind
+52 whispering, terrified, dry
+53 whispering, giving up, honest
+54 whispering in an earpiece, alarmed then embarrassed
+55 opera singer, lyrical declamation, grand
+56 whispering, frozen
+57 whispering in an earpiece, admiring
+58 whispering, deducing by touch
+59 whispering, by smell, chilled
+60 whispering, worried
+61 whispering, reading, slowing down
+62 whispering, stunned
+63 behind a wall, pompous, low
+64 behind a wall, round, amused, cynical
+65 behind a wall, worried
+66 behind a wall, round, sure
+67 behind a wall, worried
+68 behind a wall, round, amused
+69 behind a wall, intrigued
+70 behind a wall, evasive, round
+71 behind a wall, worried
+72 behind a wall, slow, almost sad
+73 whispering, alarmed
+74 a second too late, whispering, lying badly
+75 whispering, cold
+76 whispering, caught
+77 whispering, letting go, hurt
+78 whispering, task done
+79 whispering in an earpiece, empty voice
+80 whispering in an earpiece, urgent
+81 whispering, urgent
+82 whispering in an earpiece, amused in spite of himself
+83 between her teeth, smiling, amused diva
+84 between her teeth, smiling, panicked
+85 between her teeth, smiling, complicit diva
+86 calling out, radiant, pompous
+87 slow, admiring, dangerous
+88 low, chilled
+89 curious, soft
+90 tired, proud, shy
+91 expecting more
+92 tired, bitter, factual
+93 disbelief, hurt
+94 dry
+95 trying to convince himself
+96 soft, tired
+97 defending him, hurt
+98 soft, precise
+99 trying, weak
+100 bitter, soft
+101 low, reading, chilled
+102 low, alarmed
+103 low, checking
+104 low, realising
+105 low, exact
+106 low, uneasy
+107 low, exact, grim
+108 weak objection
+109 low, painful
+110 low, pleading
+111 low, sad, honest
+112 soft
+113 honest, shaken
+114 wry, tender
+115 soft, a rare warmth
+116 reading minutes, breathless, admiring
+117 -
+118 on the phone, hushed, rushed, guilty
+119 hushed, guilty

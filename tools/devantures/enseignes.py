@@ -31,6 +31,36 @@ def lire(r, f):
             if j is None: T.append(k)
             elif len(t) * c > len(T[j][4]) * T[j][5]: T[j] = k
     r['textes'] = sorted(T); return r
+def lignes(g, ppm):
+    """lignes d'écriture probables d'un bandeau, sans réseau (lettres en relief, écriture liée) -> [(x0, y0, x1, y1)]"""
+    z = cv2.GaussianBlur(cv2.cvtColor(g, cv2.COLOR_BGR2GRAY), (0, 0), max(.8, .006 * ppm)).astype(np.float32); e = np.abs(cv2.Sobel(z, cv2.CV_32F, 1, 0)) + .5 * np.abs(cv2.Sobel(z, cv2.CV_32F, 0, 1)); m = (e > max(18., np.percentile(e, 88))).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((max(3, int(.05 * ppm)), max(5, int(.22 * ppm))), np.uint8)); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((max(3, int(.05 * ppm)), max(5, int(.18 * ppm))), np.uint8)); n, _, st, _ = cv2.connectedComponentsWithStats(m); L = []
+    for x, y, w, h, a in st[1:]:
+        if .07 * ppm < h < .75 * ppm and w > 1.6 * h and w > .3 * ppm: L.append((a, x, y, x + w, y + h))
+    return [l[1:] for l in sorted(L, reverse=True)[:7]]
+def relire(r, f, noms, dens=None, d=0., sc=1.):
+    """seconde lecture des enseignes attendues et pas encore lues, sur la photo d'origine en pleine définition (150 px par mètre) -> textes en plus. noms : [(u0, u1, nom)] ; d, sc : recalage déjà appliqué à la bande"""
+    import pano
+    s = max(f['s']); L = f['L']; T = list(r['textes']); W, Q = 150, 0; ori = lambda u: (u - L / 2) * sc + L / 2 + d; inv = lambda u: (u - d - L / 2) / sc + L / 2
+    for u0, u1, nom in noms:
+        a, b = max(-.4, ori(u0 - 1.0)), min(L + .4, ori(u1 + 1.0)); m = (a + b) / 2; V = sorted((v for v in r['vues'] if (dens or {}).get(v['id'])), key=lambda v: math.hypot(m - v['uc'], v['w']) * (1 + .5 * (max(q['t'] for q in r['vues']) - v['t'] > 4e7))); best = 0.
+        if b - a < .8: continue
+        for v in V[:2]:
+            if abs(m - v['uc']) > 1.9 * v['w']: continue
+            z, n = pano.redresse_hd(v['id'], dens[v['id']], f, v['pose'], a, b, s + 2.0, min(f['v1'], s + 5.0), W)
+            if z is None: continue
+            Q += 1; N = []; h = z.shape[0]; pos = lambda x0, y0, x1, y1: (inv(a + x0 / W), inv(a + x1 / W), min(f['v1'], s + 5.0) - y1 / W, min(f['v1'], s + 5.0) - y0 / W)
+            for t, c, q in lecteur.textes(z, .4): N.append((*pos(q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()), t, float(max(c, .56))))
+            v_, i = accord(nom, N)
+            if v_ < .7:
+                for x0, y0, x1, y1 in lignes(z, W):
+                    e = int(.12 * (y1 - y0)) + 2; q = z[max(0, y0 - e):y1 + e, max(0, x0 - e):x1 + e]
+                    for q in (q, 255 - q):
+                        t, c = lecteur.lit(q)
+                        if t and accord(nom, [(0, 0, 0, 0, t, c)])[0] >= .7: N.append((*pos(x0, y0, x1, y1), t, .6)); break
+                v_, i = accord(nom, N)
+            if v_ >= .7 and v_ > best: best = v_; T += [N[k] for k in i]
+            if best > .85: break
+    r['textes'] = sorted(T, key=lambda t: t[:4]); return r
 def ressemble(a, b):
     """0 à 1 : mêmes lettres dans le même ordre (distance d'édition), un mot peut être coupé"""
     if not a or not b: return 0.
@@ -56,13 +86,14 @@ def accord(nom, T):
     """combien du nom est écrit dans ces textes (0 à 1), et lesquels"""
     N = mots(nom); X = [(w, k) for k, t in enumerate(T) for w in mots(t[4])]
     if not N or not X: return 0., []
-    P = [len(w) * (.25 if w in VIDES else 1.) for w in N]; s, qui = 0., []
+    P = [len(w) * (.25 if w in VIDES else 1.) for w in N]; s, qui, mot = 0., [], False
     for w, p in zip(N, P):
         q, k = max((ressemble(w, x) if len(x) > 1 else .8 * (x == w[0] and len(w) > 2), k) for x, k in X)
-        if q >= (.74 if len(w) > 4 or q == .8 else .99): s += p * q; qui.append(k)
+        if q >= (.74 if len(w) > 4 or q == .8 else .99): s += p * q; qui.append(k); mot |= q != .8 or len(mots(T[k][4])[0]) > 1
+    if not mot: s, qui = 0., []                                   # une initiale seule ne prouve rien
     v = s / sum(P); tout = ''.join(N)                             # nom écrit d'un trait, ou coupé autrement
     for k, t in enumerate(T):
-        c = ''.join(mots(t[4])); q = ressemble(tout, c) if len(c) >= 3 else 0
+        c = ''.join(mots(t[4])); q = ressemble(tout, c) if len(c) >= 3 else float(len(c) == 2 and c == tout)      # H&M, SG
         if q > max(v, .56): v, qui = q, [k]
     if v < .74 and len(tout) >= 5:                                # bout de nom lu (lettres cachées, pliées dans un store, mal lues)
         for k, t in enumerate(T):

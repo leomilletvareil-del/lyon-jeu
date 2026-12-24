@@ -1,0 +1,72 @@
+@ h19 « Vis-à-vis » — Jeudi 26 novembre, 21 h. Fine et Ondine, à la longue-vue à pièces du Gros Caillou. À deux kilomètres, la tour de Bienveillance, ses quatre derniers étages, douze fenêtres allumées. Une minute par euro.
+
+== annonce [sms:leon] | En fin d'après-midi. Le facteur a repris du service.
+1 leon : Un mot pour vous, mademoiselle, sans timbre. « Gros Caillou, vingt et une heures, apportez des pièces. » On ne m'avait plus fait porter un mot depuis 2004.
+
+== belvedere | L'esplanade du Gros Caillou, la nuit. La ville en bas ; au loin, la tour. Ondine essuie l'oculaire avec sa manche.
+2 ondine : Vous avez des pièces ?
+3 fine : Onze.
+4 ondine : Une minute chacune. C'est plus cher qu'un avocat, mais ça ment moins.
+5 philomene (surgit, un dossier sous le bras) : Bonsoir ! C'est pour le studio ?
+6 fine : Quel studio ?
+7 philomene (elle montre un banc) : Plein est, vue imprenable, sans plafond. Je l'ai loué hier.
+8 ondine : On regarde les étoiles.
+9 philomene : Elles ne sont pas encore sur le marché. Laissez-moi vos coordonnées.
+
+== regarde | L'œil à la longue-vue. Douze fenêtres, douze vies qui continuent.
+10 ondine : Il me faut trois choses. Qui ouvre la boîte. Où est rangée la clé. Et à quelle heure ça sort.
+11 fine : Il y a un monsieur qui danse.
+12 ondine : Le veilleur. Tous les soirs, tout seul. C'est lui qui mène.
+
+== vies [variantes] | Ce qu'on voit en cherchant autre chose.
+13 fine : Deux hommes, un étage d'écart. Ils ont le même front.
+14 ondine : Deux frères. Fâchés. Ils s'écrivent avec accusé de réception.
+15 fine : Elle écrit, elle froisse, elle recommence.
+16 ondine : Sa lettre de démission. Depuis mars.
+17 fine : La dame à l'aspirateur. Personne ne la regarde.
+18 ondine : Si. Moi. C'est la seule qui éteint en partant.
+19 fine : Celui-là parle à un poisson.
+20 ondine : C'est le service juridique.
+21 fine : Une fenêtre noire. Quelqu'un fume. Il regarde, lui aussi.
+
+== volet [variantes] | Le volet de la longue-vue retombe. Noir.
+22 ondine : C'est comme les gens : ça se ferme quand ça devient intéressant.
+23 fine : Encore une pièce.
+24 ondine : La machine nous remercie de notre confiance.
+
+== zef_aide [tel:zef] | Zef est au pied de la tour, dans Gisèle.
+25 zef : Je suis en bas. Je sers à quoi ?
+26 fine : Fais-les bouger.
+27 zef : Comment on fait bouger des gens qui méditent ?
+
+== pizzas | Zef a eu une idée.
+28 zef : J'ai fait monter douze pizzas au nom de leur chef. Il a dit : « Accueillons-les. »
+== sonnette | Zef a eu une idée.
+29 zef : J'ai sonné et je me suis caché. J'ai trente-trois ans.
+== alarme | Zef a eu une idée.
+30 zef : C'est moi, l'alarme. Y descendent pas. Y respirent. Tous ensemble.
+
+== qui | Première photographie : une femme passe un badge devant une boîte. La boîte s'allume en vert.
+31 fine : Clarisse Doucet. Le badge est à son cou.
+32 ondine : Il n'y en a qu'un. J'avais dit à Côme que c'était plus sûr. Je m'en veux beaucoup.
+
+== sac | Deuxième photographie : un sac de sport bleu, une serviette.
+33 fine : Elle le range dans un sac de sport. Bleu.
+34 ondine : Son cours de respiration. Sept heures, tous les matins, rue Ferrandière.
+
+== heure | Troisième photographie : quelqu'un colle des lettres sur une vitre, de l'intérieur.
+35 fine (elle déchiffre) : « Ruecuod al reso. » C'est du danois ?
+36 ondine : On est du mauvais côté de la vitre.
+37 fine : « Oser la douceur. » Demain, dix-huit heures.
+
+== terrasse | Une heure du matin. La dernière pièce. Tout en haut, trois personnes sont sorties sur la terrasse.
+38 fine : Côme Altier. …Monsieur Valfleury.
+39 ondine : Et elle ?
+40 fine (longtemps) : Elle baisse la tête.
+41 ondine : Vous la connaissez.
+42 fine : La capitaine Vallon.
+43 ondine : Elle est avec eux ?
+44 fine (le volet tombe) : C'est ce que dit l'image.
+
+== bilan [variantes] | Procès-verbal, B. Mermet.
+45 basile : Dépenses : onze euros. Recettes : trois photographies et une certitude. Le secrétaire se méfie des certitudes à onze euros.
