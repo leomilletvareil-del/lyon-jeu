@@ -1,0 +1,51 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 08:05:38 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o013", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+937 répliques restent, ce lot en prend 31
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 08:06:59.927045048 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 81
+h24_12_zef BON 4.168 {'prises': 3, 'duree': np.float64(0.93), 'per': 0.0, 'mos': 4.38, 'sim': 0.611, 'f0': 105.1, 's': 225.4} 
+h26_03_fine BON 3.978 {'prises': 9, 'duree': np.float64(2.96), 'per': 0.0, 'mos': 3.85, 'sim': 0.766, 'f0': 182.1, 's': 253.3} 
+h23_07_leon BON 3.779 {'prises': 9, 'duree': np.float64(2.19), 'per': 0.0, 'mos': 3.73, 'sim': 0.558, 'f0': 101.2, 's': 219.9} 
+h24_89_durance BON 4.215 {'prises': 9, 'duree': np.float64(2.36), 'per': 0.0, 'mos': 3.88, 'sim': 0.789, 'f0': 214.5, 's': 226.0} 
+h23_18_fine BON 3.641 {'prises': 9, 'duree': np.float64(1.54), 'per': 0.0, 'mos': 3.17, 'sim': 0.635, 'f0': 244.7, 's': 214.4} 
+h34_12_basile BON 3.991 {'prises': 9, 'duree': np.float64(5.38), 'per': 0.092, 'mos': 4.57, 'sim': 0.695, 'f0': 131.1, 's': 419.9} Passage public, ouvert de 7h à 19h. Merci de respecter la tranquillité des river
+h34_56_mado BON 3.794 {'prises': 9, 'duree': np.float64(2.04), 'per': 0.08, 'mos': 4.06, 'sim': 0.705, 'f0': 165.5, 's': 159.3} Il disait qu'il mangeait quoi déjà à Rouen ?
+h26_04_fine BON 3.861 {'prises': 9, 'duree': np.float64(4.12), 'per': 0.0, 'mos': 4.42, 'sim': 0.683, 'f0': 184.2, 's': 330.9} 
+h24_106_durance BON 4.111 {'prises': 6, 'duree': np.float64(2.28), 'per': 0.0, 'mos': 4.48, 'sim': 0.576, 'f0': 192.7, 's': 100.2} 
+h34_28_zef BON 3.79 {'prises': 9, 'duree': np.float64(0.45), 'per': 0.0, 'mos': 4.27, 'sim': 0.437, 'f0': 125.7, 's': 121.5} 
+h34_55_helene BON 4.091 {'prises': 3, 'duree': np.float64(1.16), 'per': 0.0, 'mos': 3.99, 'sim': 0.746, 'f0': 194.1, 's': 62.1} 
+h24_54_marinier BON 3.847 {'prises': 9, 'duree': np.float64(0.67), 'per': 0.0, 'mos': 3.53, 'sim': 0.639, 'f0': 116.1, 's': 123.0} 
+h24_92_durance BON 4.303 {'prises': 9, 'duree': np.float64(1.56), 'per': 0.0, 'mos': 4.29, 'sim': 0.656, 'f0': 234.6, 's': 196.5} 
+temps écoulé
+temps moteur {'langue': 803, 'dit': 1442, 'vae': 113} audio 29 s
+fini en 2737 s
+Thu Dec 24 08:51:44 UTC 2026
