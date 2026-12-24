@@ -1,0 +1,22 @@
+     4 s kit déballé 6 secteurs
+    31 s dalle 18435_51740 24.6 Mpoints 13 + 12 s
+    31 s dalle 18435_51750 24.3 Mpoints 11 + 14 s
+    31 s dalle 18435_51745 24.3 Mpoints 11 + 15 s
+    44 s dalle 18440_51750 24.1 Mpoints 9 + 4 s
+    49 s dalle 18440_51745 25.1 Mpoints 13 + 4 s
+    58 s dalle 18445_51740 25.9 Mpoints 9 + 5 s
+    62 s dalle 18445_51745 23.9 Mpoints 8 + 4 s
+    73 s dalle 18445_51750 23.5 Mpoints 9 + 6 s
+    76 s dalle 18450_51740 26.9 Mpoints 7 + 8 s
+    78 s dalle 18440_51740 26.5 Mpoints 42 + 6 s
+    95 s dalle 18450_51745 26.6 Mpoints 15 + 7 s
+    96 s dalle 18450_51750 26.1 Mpoints 13 + 6 s
+    96 s 12 dalles sur 12
+    98 s neufs (7, 3) 3 neufs (les plus hauts : [('Le Constellation', 24.4, 744), ('', 21.7, 821), ('', 9.4, 59)]), 2 à retirer 1 s
+    98 s neufs (5, 4) 4 neufs (les plus hauts : [('', 16.9, 128), ('', 4.7, 98), ('', 3.6, 414), ('', 2.9, 38)]), 1 à retirer 2 s
+    98 s neufs (7, 4) 11 neufs (les plus hauts : [('Orange Lyon Lumière - Nord', 35.6, 2481), ('Orange Lyon Lumière - Sud', 32.9, 2207), ('', 18.1, 32), ('', 14.3, 36)]), 10 à retirer 2 s
+    98 s neufs (6, 3) 11 neufs (les plus hauts : [('Tour To-Lyon', 170.4, 1810), ('Tour Silex 2', 36.0, 3326), ('Hôtel Pullman', 34.9, 2002), ('', 34.4, 216)]), 13 à retirer 2 s
+    99 s neufs (6, 4) 4 neufs (les plus hauts : [('', 32.9, 518), ('Parking loueurs', 28.8, 2765), ('', 5.0, 972), ('', 4.0, 126)]), 6 à retirer 1 s
+    99 s neufs (5, 3) 4 neufs (les plus hauts : [("Cité Administrative d'État", 28.6, 2999), ('', 18.3, 141), ('', 7.8, 725), ('', 4.2, 196)]), 4 à retirer 1 s
+    99 s neufs 6 sur 6
+    99 s fini
