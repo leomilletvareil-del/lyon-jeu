@@ -1,0 +1,48 @@
+outils à jour : outils du son 24/12 01:29
+Thu Dec 24 00:32:08 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "rv1", "etape": "vox", "faire": "voix.prod:casting", "moteur": "vox", "B": 4, "graine": 31, "minutes": 40, "voix": ["come", "ambroise", "agent.2", "passante.4"]}
+[0;93m2026-12-24 00:32:30.223665466 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+come~vox310 3.884 {'duree': np.float64(13.0), 'per': 0.01, 'mos': 3.43, 'f0': 121.4, 'f0_etendue': 8.4, 'voise': 0.37, 'trou': 0.75} Déjà, merci d'être là, vraiment. Je dis pas à tout le monde, ici on est une famille, et da
+come~vox311 4.32 {'duree': np.float64(9.22), 'per': 0.0, 'mos': 4.05, 'f0': 121.8, 'f0_etendue': 4.5, 'voise': 0.53, 'trou': 0.01} Déjà merci d'être là, vraiment. Je le dis pas à tout le monde. Ici on est une famille et d
+come~vox312 4.148 {'duree': np.float64(9.28), 'per': 0.01, 'mos': 3.79, 'f0': 107.2, 'f0_etendue': 6.8, 'voise': 0.54, 'trou': 0.02} Déjà merci d'être là. Vraiment, je dis pas à tout le monde, ici on est une famille, et dan
+come~vox313 3.378 {'duree': np.float64(8.36), 'per': 0.01, 'mos': 3.05, 'f0': 124.7, 'f0_etendue': 6.3, 'voise': 0.63, 'trou': 0.47} Déjà merci d'être là. Vraiment, je ne le dis pas à tout le monde. Ici on est une famille. 
+ambroise~vox310 1.705 {'duree': np.float64(9.02), 'per': 0.057, 'mos': 2.74, 'f0': 88.2, 'f0_etendue': 2.0, 'voise': 0.34, 'trou': 0.02} La net en métier, monsieur, 30 ans. J'ai pleuré sur des oignons, j'ai pleuré sur des criti
+ambroise~vox311 2.175 {'duree': np.float64(7.54), 'per': 0.08, 'mos': 3.58, 'f0': 80.0, 'f0_etendue': 10.7, 'voise': 0.55, 'trou': 0.13} Trente ans de métier, monsieur. J'ai pleuré sur des oignons, j'ai pleuré sur des critiques
+ambroise~vox312 3.742 {'duree': np.float64(10.33), 'per': 0.0, 'mos': 3.55, 'f0': 96.6, 'f0_etendue': 7.2, 'voise': 0.25, 'trou': 0.62} Trente ans de métier, monsieur. Trente ans. J'ai pleuré sur des oignons, j'ai pleuré sur d
+ambroise~vox313 3.2 {'duree': np.float64(10.66), 'per': 0.0, 'mos': 3.53, 'f0': 88.2, 'f0_etendue': 14.7, 'voise': 0.26, 'trou': 0.72} Trente ans de métier, monsieur. Trente ans. J'ai pleuré sur des oignons, j'ai pleuré sur d
+agent.2~vox310 1.294 {'duree': np.float64(6.33), 'per': 0.111, 'mos': 2.71, 'f0': 202.0, 'f0_etendue': 15.4, 'voise': 0.61, 'trou': 0.07} Sontrage en visuel, il l'a pris à gauche vers le quai. Il roule sans lumière, on le suit d
+agent.2~vox311 4.306 {'duree': np.float64(7.04), 'per': 0.022, 'mos': 3.99, 'f0': 150.0, 'f0_etendue': 7.1, 'voise': 0.71, 'trou': 0.0} Centra, je l'ai en visuel, il a pris à gauche, vers le quai, il roule sans lumière, on le 
+agent.2~vox312 0.886 {'duree': np.float64(5.28), 'per': 0.111, 'mos': 2.76, 'f0': 207.0, 'f0_etendue': 6.4, 'voise': 0.81, 'trou': 0.01} Je l'ai en visuel, il a pris à gauche vers le quai, il roule sans lumière, on le suit de l
+agent.2~vox313 3.988 {'duree': np.float64(6.07), 'per': 0.033, 'mos': 3.77, 'f0': 156.7, 'f0_etendue': 6.6, 'voise': 0.78, 'trou': 0.01} centrale, je l'ai en visuel, il a pris à gauche vers le quai, roule sans lumière, on le su
+passante.4~vox310 3.883 {'duree': np.float64(5.43), 'per': 0.0, 'mos': 3.63, 'f0': 218.9, 'f0_etendue': 10.9, 'voise': 0.63, 'trou': 0.38} Allez, un euro le bouquet, et je vous mets le sourire avec Faites pas cette tête, il va fa
+passante.4~vox311 3.574 {'duree': np.float64(4.78), 'per': 0.016, 'mos': 3.83, 'f0': 231.0, 'f0_etendue': 9.1, 'voise': 0.69, 'trou': 0.07} Allez, 1 euro le bouquet et je vous mets le sourire avec faites pas cette tête, il va fair
+passante.4~vox312 4.352 {'duree': np.float64(7.77), 'per': 0.0, 'mos': 4.16, 'f0': 174.4, 'f0_etendue': 6.0, 'voise': 0.42, 'trou': 1.18} Allez, un euro le bouquet. Et je vous mets le sourire avec. Faites pas cette tête, il va f
+passante.4~vox313 4.668 {'duree': np.float64(5.61), 'per': 0.0, 'mos': 4.38, 'f0': 179.6, 'f0_etendue': 4.8, 'voise': 0.59, 'trou': 0.3} Allez, un euro le bouquet, et je vous mets le sourire avec, faites pas cette tête, il va f
+fini en 759 s
+Thu Dec 24 00:45:10 UTC 2026
