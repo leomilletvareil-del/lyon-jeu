@@ -1,0 +1,7 @@
+#!/bin/bash
+# Vitesse réelle sur un Mac de GitHub (puce Apple) : ouvre le site en ligne, ou une autre adresse, et mesure cinq lieux et une conduite.
+#   tools/ferme/mac.sh <dossier de sortie> [adresse] [niveau] [1512x945] [chromium,webkit]
+set -e; cd "$(dirname "$0")/../.."; S="$1"; U="${2:-https://lyon-jeu.leo-millet-vareil.workers.dev/}"; N="mesure-$(date +%H%M%S)"; D=$(python3 -c "import json; print(json.load(open('package.json'))['repository']['depot'])")
+I=$(mktemp -u /tmp/ferme-idx-XXXX); export GIT_INDEX_FILE=$I; git read-tree --empty; git add package.json package-lock.json tools/ferme/mac.mjs tools/ferme/temoin_gl.js .github/workflows/mac.yml; B=$(echo "$U ${3:-haute} ${4:-1512x945} ${5:-chromium,webkit}" | git hash-object -w --stdin); git update-index --add --cacheinfo 100644,$B,tools/ferme/mac.txt; T=$(git write-tree); rm -f $I; unset GIT_INDEX_FILE
+C=$(git -c user.name=Claude -c user.email=noreply@anthropic.com commit-tree $T -m "mesure : $N"); git push -q origin "$C:refs/heads/mac/$N"; echo "$(date +%T) envoyé : $N"
+for k in $(seq 1 160); do sleep 15; id=$(gh api "repos/$D/actions/runs?branch=mac/$N&per_page=1" --jq '.workflow_runs[0] | select(.status=="completed") | .id' 2>/dev/null); [ -n "$id" ] || continue; mkdir -p "$S"; t=$(mktemp -d /tmp/mac-XXXX); gh run download "$id" -R "$D" -D "$t" && cp -r "$t"/lot-0/. "$S"/; rm -rf "$t"; echo "$(date +%T) reçu dans $S"; exit 0; done; echo "rien reçu"; exit 1
