@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        lot: [{"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00,h01"]}, {"fumee": ["--q", "haute", "--joue", "h02"]}, {"vues": "terreaux,saint_jean,republique,quai_saint_antoine,bellecour_nuit,fourviere"}, {"vues": "republique_nuit,jacobins,bellecour,terreaux", "q": "legere"}]
+        lot: [{"page": "lab/interieurs.js", "q": "haute", "t": "960x540", "vues": "rep,vhn,vhj,pim,sel", "p": "v=rep:274.5,2.2,-452,278,2,-640,62,nuit;vhn:-61,1.65,164,-79,2.4,208,60,nuit;vhj:-61,1.65,164,-79,2.4,208,60,apresmidi;pim:277,1.7,-488,263,2.4,-494.5,66,apresmidi;sel:-60,1.65,160,-48,1.8,163,64,apresmidi"}, {"page": "lab/interieurs.js", "q": "legere", "t": "960x540", "vues": "rep,vhn,sel", "p": "v=rep:274.5,2.2,-452,278,2,-640,62,nuit;vhn:-61,1.65,164,-79,2.4,208,60,nuit;vhj:-61,1.65,164,-79,2.4,208,60,apresmidi;pim:277,1.7,-488,263,2.4,-494.5,66,apresmidi;sel:-60,1.65,160,-48,1.8,163,64,apresmidi"}, {"fumee": ["--memoire", "--q", "haute"]}, {"fumee": ["--mobile", "--iphone", "--q", "legere", "--joue", "h00"]}]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
@@ -31,26 +31,3 @@ jobs:
           tail -40 sortie/journal_${{ strategy.job-index }}.txt
       - uses: actions/upload-artifact@v4
         with: { name: 'lot-${{ strategy.job-index }}', path: sortie, retention-days: 1 }
-  range:
-    needs: photo
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/ferme, fetch-depth: 1 }
-      - uses: actions/download-artifact@v4
-        with: { path: /tmp/r, merge-multiple: true }
-      - name: renvoi des images sur une branche de résultats
-        run: |
-          N="${GITHUB_REF_NAME#images/}"
-          mkdir -p /tmp/g && cd /tmp/g && git init -q && cp -r /tmp/r/. . && git add -A
-          git -c user.name=ferme -c user.email=ferme@users.noreply.github.com commit -qm "images $N"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/resultats/$N"
-      - name: ménage des branches temporaires (celles de plus de deux heures, et celle de cet envoi)
-        run: |
-          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; M=$(TZ=Europe/Paris date +%H:%M | awk -F: '{print $1*60+$2}')
-          git push -q "$U" --delete "$GITHUB_REF_NAME" || true
-          for b in $(git ls-remote --heads "$U" 'refs/heads/images/*' 'refs/heads/resultats/*' | sed 's#.*refs/heads/##'); do
-            case "$b" in resultats/facades-*|resultats/sol-*|resultats/devantures-*|resultats/voix-*|resultats/calcul-*) continue;; esac   # longs calculs : gardés jusqu'à leur récolte
-            h=${b##*-}; case "$h" in [0-9][0-9][0-9][0-9][0-9][0-9]) a=$(( (M - (10#${h:0:2}*60 + 10#${h:2:2}) + 1440) % 1440 )); [ $a -gt 120 ] && [ $a -lt 1430 ] && git push -q "$U" --delete "$b" || true;; esac
-          done

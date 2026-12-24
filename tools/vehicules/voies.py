@@ -94,10 +94,53 @@ def couvert(O, genres={'tram': 'tram', 'funi': 'funicular'}):
                 for cle, v in (('tunnels', 1), ('ponts', 2)):
                     m = np.r_[0, (k == v).astype(int), 0]; a, b = np.flatnonzero(np.diff(m) == 1), np.flatnonzero(np.diff(m) == -1); R = [[float(u[i]), float(min(s[-1], u[j-1]+2))] for i, j in zip(a, b) if j-i >= 3]; t.pop(cle, None)
                     if R: t[cle] = [[round(x, 1) for x in y] for y in R]; print(n, t['arrets'][-1][1], cle, t[cle])
+GARES = {'Gare de Vaise': (4.8048, 45.7803), 'Gare de Perrache': (4.8262, 45.7488), 'Gare Jean Macé': (4.8427, 45.7447), 'Gare Part-Dieu': (4.8603, 45.7606), 'Nord': (4.8595, 45.8060), 'Sud': (4.8560, 45.7060)}
+def trains(O):
+    """Trains régionaux : chemins sur les voies principales, sans jamais rebrousser à un aiguillage, dans le sens préférentiel quand il est connu. grep -aE '"railway": ?"rail"' sur l'extrait complet -> train.geojsonseq"""
+    N, P, E = {}, [], collections.defaultdict(list); G = {n: jeu(*c) for n, c in GARES.items()}
+    def nd(q):
+        k = (round(q[0]*4), round(q[1]*4))
+        if k not in N: N[k] = len(P); P.append(q)
+        return N[k]
+    for l in open(os.path.dirname(EXTRAIT)+'/train.geojsonseq', 'rb'):
+        d = json.loads(l.strip(b'\x1e \n')); p = d['properties']; g = d['geometry']
+        if g['type'] != 'LineString' or p.get('service') in ('spur', 'yard') or p.get('usage') == 'industrial': continue
+        w = (1 if p.get('usage') in ('main', 'branch') else 1.6)*({'crossover': 2.5, 'siding': 1.8}.get(p.get('service'), 1)); o = {'forward': 1, 'backward': -1}.get(p.get('railway:preferred_direction'), 0); I = [nd(q) for q in jeu(*np.array(g['coordinates'])[:, :2].T)]; t = 1 if p.get('tunnel') == 'yes' else 0
+        VOIES.append((dict(p, railway='rail'), np.array([P[i] for i in I])))
+        for a, b in zip(I, I[1:]): d_ = float(np.hypot(*(P[a]-P[b]))); E[a].append((b, d_*w*(2.2 if o < 0 else 1))); E[b].append((a, d_*w*(2.2 if o > 0 else 1)))
+    Q = np.array(P); u = lambda a, b: math.atan2(*(Q[b]-Q[a]))
+    def va(A, B):  # d'une gare à l'autre : état = arc orienté
+        D, V, H = {}, {}, []; near = lambda x: np.flatnonzero((h := np.hypot(*(Q-x).T)) < h.min()+45).tolist(); F = set(near(B))
+        for a in A if isinstance(A, list) else [(i, b) for i in near(A) for b, _ in E[i]]: D[a] = 0; heapq.heappush(H, (0, a))
+        while H:
+            d, (a, b) = heapq.heappop(H)
+            if d > D.get((a, b), 1e18): continue
+            if b in F and d > 200: o = [(a, b)]; [o.append(V[o[-1]]) for _ in iter(lambda: o[-1] in V, False)]; return o[::-1]
+            k = u(a, b)
+            for c, w in E[b]:
+                if c == a or abs(math.atan2(math.sin(u(b, c)-k), math.cos(u(b, c)-k))) > .30: continue
+                n = d+w
+                if n < D.get((b, c), 1e18): D[(b, c)] = n; V[(b, c)] = (a, b); heapq.heappush(H, (n, (b, c)))
+    O['train'] = {}
+    for nom, L in {'R1': ['Gare de Vaise', 'Gare de Perrache', 'Gare Jean Macé', 'Gare Part-Dieu'], 'R2': ['Sud', 'Gare Part-Dieu', 'Nord']}.items():
+        T_ = []
+        for G_ in (L, L[::-1]):
+            A = G[G_[0]]; C = []
+            for x in G_[1:]:
+                r = va(A, G[x])
+                if not r: C = None; break
+                C += r; A = [r[-1]]
+            T_.append(lisse(Q[[C[0][0]]+[b for _, b in C]], 6.0) if C else None)
+        for k in (0, 1):  # un sens introuvable : la voie d'à côté, 3,9 m à droite de l'autre
+            if T_[k] is None and T_[1-k] is not None: a = T_[1-k]; t = np.gradient(a, axis=0); t /= np.hypot(*t.T)[:, None]; T_[k] = (a+np.stack([-t[:, 1], t[:, 0]], 1)*3.9)[::-1]
+        O['train'][nom] = []
+        for G_, q in zip((L, L[::-1]), T_): s0 = long_(q); z = simplifie(q, .08); A_ = [[round(pose(z, q[int(np.abs(s0-pose(q, G[n])[1]).argmin())])[1], 1), n] for n in G_ if n.startswith('Gare')]; O['train'][nom].append(dict(pts=[int(round(v*10)) for v in z.ravel()], arrets=A_)); print(nom, round(s0[-1]), 'm', len(z), 'points', A_)
+    couvert(O, {'train': 'rail'})
+if __name__ == '__main__' and sys.argv[1:] == ['--trains']: O = json.load(open(SOR)); trains(O); json.dump(O, open(SOR+'.neuf', 'w'), ensure_ascii=False, separators=(',', ':')); os.replace(SOR+'.neuf', SOR); print(round(os.path.getsize(SOR)/1e3), 'Ko'); sys.exit()
 if __name__ == '__main__' and sys.argv[1:] == ['--tunnels']: O = json.load(open(SOR)); couvert(O); json.dump(O, open(SOR+'.neuf', 'w'), ensure_ascii=False, separators=(',', ':')); os.replace(SOR+'.neuf', SOR); sys.exit()
 if __name__ == '__main__':
     O = dict(tram={}, metro={}, funi={}, bus=[])
     for n in ('T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'): O['tram'][n] = lignes(n, 'tram')
     for n in 'ABCD': O['metro'][n] = lignes(n, 'subway', 70, True)
     for n in ('F1', 'F2'): O['funi'][n] = lignes(n, 'funicular', 90, True)
-    O['bus'] = [[int(round(x[0]*10)), int(round(x[1]*10)), n, ' '.join(b[:6])] for n, x, b in BUS.values()]; couvert(O); json.dump(O, open(SOR+'.neuf', 'w'), ensure_ascii=False, separators=(',', ':')); os.replace(SOR+'.neuf', SOR); print('arrêts de bus', len(O['bus']), round(os.path.getsize(SOR)/1e3), 'Ko')
+    trains(O); O['bus'] = [[int(round(x[0]*10)), int(round(x[1]*10)), n, ' '.join(b[:6])] for n, x, b in BUS.values()]; couvert(O); json.dump(O, open(SOR+'.neuf', 'w'), ensure_ascii=False, separators=(',', ':')); os.replace(SOR+'.neuf', SOR); print('arrêts de bus', len(O['bus']), round(os.path.getsize(SOR)/1e3), 'Ko')

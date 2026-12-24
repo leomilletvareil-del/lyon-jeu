@@ -25,10 +25,10 @@ export class Musique {
   /** ce qu'il faudrait entendre maintenant : [morceau, volume] */
   choix() {
     const j = this.jeu, n = j.police?.etoiles || j.loi?.n || 0, H = this.som.histoire; if (n > 0) return [n >= 4 ? 'poursuite_3' : n >= 2 ? 'poursuite_2' : 'poursuite_1', n >= 2 ? 0.85 : 0.55]; if (this.voulue === 'poursuite') return ['poursuite_2', 0.8]; if (this.voulue && H[this.voulue]) return [this.voulue, 0.7];
-    const m = this.mission && MISSIONS[this.mission]; if (!m) return [null, 0]; const feu = j.temps - (this.tFeu ?? -99) < 14; if (feu && m[1]) return [m[1], 0.75]; if (!j.J.pied && !j.sceneActive) return [null, 0]; return [m[0], j.sceneActive ? 0.42 : 0.5];
+    const M = this.mission && MISSIONS[this.mission]; if (!M) return [null, 0]; const m = M.map((c) => (c && !H[c] ? SECOURS[c] || c : c)); const feu = j.temps - (this.tFeu ?? -99) < 14; if (feu && m[1]) return [m[1], 0.75]; if (!j.J.pied && !j.sceneActive) return [null, 0]; return [m[0], j.sceneActive ? 0.42 : 0.5];
   }
   maj(dt) {
-    if (!this.som || !this.l) return; if (this.lr.url) { const p = this.sys.mix.parle > 0; this.gRadio.gain.setTargetAtTime(this.cle && this.v > 0.5 ? 0 : p ? 0.3 : 1, this.sys.mix.ac.currentTime, p ? 0.12 : 0.6); } if ((this.t -= dt) > 0) return; this.t = 0.5; const [c, v] = this.choix(); this.v = v;
+    if (!this.som || !this.l) return; if (this.lr.url) { this.gRadio.gain.setTargetAtTime(this.cle && this.v > 0.5 ? 0 : 1, this.sys.mix.ac.currentTime, 0.6); } if ((this.t -= dt) > 0) return; this.t = 0.5; const [c, v] = this.choix(); this.v = v;
     if (c === this.cle) { if (c) { const L = this.l[this.i], q = this.som.histoire[c]; if (L.url && q.s > 20 && L.a.currentTime > q.s - 2.4) { L.baisse(1.7); this.i ^= 1; this.l[this.i].joue(this.base + q.f, { v, boucle: true, fondu: 1.4 }); } /* reprise en fondu : on n’entend pas la boucle */ else L.volume(v); } return; } const d = c && this.som.histoire[c]; if (c && !d) return; const av = this.som.histoire[this.cle], a = this.l[this.i]; let ou = 0; if (d && av && d.bpm === av.bpm && a.url) ou = a.a.currentTime % d.s;                              // poursuites : même tempo, on change d'orchestre sans perdre la mesure
     this.cle = c; if (a.url) a.baisse(c ? 1.6 : 3.2); if (d) { this.i ^= 1; this.l[this.i].joue(this.base + d.f, { v, boucle: true, a: ou, fondu: c.startsWith('poursuite') ? 0.7 : 2.4 }); }
   }
@@ -38,4 +38,5 @@ export class Musique {
   deverrouille() { if (this.libre || !this.l) return; this.libre = true; for (const l of [...this.l, this.lr]) if (!l.url) { l.a.src = MUET; l.a.play().then(() => { if (!l.url) l.a.pause(); }).catch(() => {}); } }
   dispose() { for (const f of this.fins) f(); for (const l of [...(this.l || []), this.lr]) l?.a.pause(); }
 }
+const SECOURS = { tension: 'infiltration', interrogatoire: 'enquete', casse_matinee: 'infiltration', casse_artistes: 'infiltration', combat: 'poursuite_2', toits: 'poursuite_2', deuil: 'theme_nuit', final: 'theme' };      // un thème pas encore composé
 const MUET = 'data:audio/mpeg;base64,//MUxAAAAANIAAAAAExBTUUzLjEwMFVV//MUxAsAAANIAAAAAFVVVVVVVVVVVVVV//MUxBYAAANIAAAAAFVVVVVVVVVVVVVV//MUxCEAAANIAAAAAFVVVVVVVVVVVVVV//MUxCwAAANIAAAAAFVVVVVVVVVVVVVV//MUxDcAAANIAAAAAFVVVVVVVVVVVVVV//MUxEIAAANIAAAAAFVVVVVVVVVVVVVV';

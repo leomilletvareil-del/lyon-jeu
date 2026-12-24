@@ -99,6 +99,10 @@ def bibliotheque():
         for de in (3, 2):
             L = Lot(); w = roue(st, .33, Rj, .22, de); 
             if st == 'retro': cabochon(w, .40*.22, Rj, 28 if de == 3 else 12)
-            L.verse(w); L.verse(etrier(.33, Rj, .22, de, mat='acier' if d['teinte'] in ('acier', 'satin') else 'etrier' if st in ('sport', 'gt', 'multi') else 'acier')); f = L.fond(); f['C'][:, 1] = 1; m = np.abs(f['B'][:, 1]-.0) > .5; f['C'][m & (f['T'][:, 0] > .5), 3] = 33; O.append(objet(f'{st}_{de}', _ao_roue(f))); info[st] = dict(Rj=Rj)
+            L.verse(w); L.verse(etrier(.33, Rj, .22, de, mat='acier' if d['teinte'] in ('acier', 'satin') else 'etrier' if st in ('sport', 'gt', 'multi') else 'acier')); f = L.fond(); f['C'][:, 1] = 1
+            # ce que l'atelier du garage repeint : la jante elle-même (sur une jante à deux tons, ses faces claires), jamais le disque ni l'étrier
+            te = d['teinte']; m = np.zeros(len(f['P']), bool)
+            for g in {'bicolore': ['alu'], 'gris': ['satin']}.get(te, [te]): m |= (np.abs(f['B'][:, :3] - np.array(MAT[g][1:4], float)) < .004).all(1)
+            f['C'][m & (f['C'][:, 2] > .5), 3] = 33; O.append(objet(f'{st}_{de}', _ao_roue(f))); info[st] = dict(Rj=Rj)
     ecrire(TMP + 'roues.glb', O, extras=info); print({o['nom']: len(o['F']) for o in O})
 if __name__ == '__main__': bibliotheque()
