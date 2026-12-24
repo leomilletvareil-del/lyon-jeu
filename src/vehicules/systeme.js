@@ -21,6 +21,12 @@ export async function creer(jeu) {
   /** bateaux à quai : créés quand on approche, gardés ensuite */
   const veille = () => { const { x, z } = jeu.J; for (const a of AMARRES) { if (a.fait || !D[a.modele] || Math.hypot(a.x - x, a.z - z) > 420) continue; a.fait = true; const d = D[a.modele], p = amarre(W, a.x, a.z, d.largeur, d.longueur, amarres); if (!p) continue; try { const v = jeu.vehicules.cree({ modele: a.modele, couleur: a.couleur, x: p.x, z: p.z, y: W.YEAU, cap: p.cap + (a.sens ? Math.PI : 0), garde: true, verrou: false }); amarres.push({ x: p.x, z: p.z, long: d.longueur, v }); } catch (e) { console.warn('[vehicules] amarre', a.modele, e.message); } } }; for (const a of AMARRES) a.fait = false; let tv = 0;
   if (M.flotte) M.flotte.cache = (x0, z0, x1, z1, h) => !!jeu.M.facades?.cache?.(x0, z0, x1, z1, h); // derrière les murs de la rue : pas dessiné, mais son ombre reste
+  /** montgolfières : v.bruleur (0 à 1, écrit par la mission) allume les deux brûleurs, et la toile luit par en dessous */
+  let tb = 0; const ballons = new Map(), ballon = (b, q, dt) => {
+    const f = b.id >= 0 ? M.flotte?.v?.[b.id] : null, k = f ? Math.min(1, Math.max(0, b.bruleur || 0)) : 0, R = jeu.ctx.R, P = R?.particules; q.k += (k - q.k) * Math.min(1, dt * (k > q.k ? 9 : 4)); if (f) f.D[3] = q.k * (.92 + .08 * Math.sin(t * 23)); const s = Math.sin(b.cap), c = Math.cos(b.cap), y = (b.y || 0) + 2.62;
+    if (q.k > .03 && f) { if (!q.s && P?.source && P.recettes?.flammes) q.s = [.22, -.22].map((x) => ({ x, e: P.source('flammes', { x: b.x, y: -90, z: b.z, debit: 0, taille: 1 }) })); if (!q.l && R?.lampes?.ajoute) q.l = R.lampes.ajoute([{ x: b.x, y: y + 3, z: b.z, couleur: 0xffa24c, portee: 24, intensite: 0, halo: 0, jour: .2 }]); for (const u of q.s || []) { u.e.x = b.x + c * u.x; u.e.y = y; u.e.z = b.z - s * u.x; u.e.debit = 30 * q.k; u.e.taille = .5 + .8 * q.k; } if (q.l) { const p = q.l.lampes[0]; p.x = b.x; p.y = y + 3; p.z = b.z; p.intensite = q.k * (2.4 + .4 * Math.sin(t * 19)); q.l.change(); } }
+    else { for (const u of q.s || []) u.e.arrete(); q.s = null; q.l?.retire(); q.l = null; if (!f) ballons.delete(b); }
+  };
   const rails = new Rails(jeu); if (M.flotte?.pose && M.flotte.dessine) rails.charge().catch((e) => console.warn('[vehicules] rails', e.message));
   // ---------- quelqu'un au volant de tout ce qui roule : silhouettes (mannequins.js) là où le jeu n'assoit pas un vrai personnage
   const occ = new Map(), forces = new Set(); let to = 0; if (M.flotte) M.flotte.occupes = occ;
@@ -34,6 +40,7 @@ export async function creer(jeu) {
     nom: 'vehicules', rails, atelier, occupes: forces, amarres, amarre: (modele, x, z, o = {}) => { const d = D[modele]; if (!d) return null; const p = amarre(W, x, z, d.largeur, d.longueur, amarres); return p && jeu.vehicules.cree({ modele, x: p.x, z: p.z, y: W.YEAU, cap: p.cap, garde: true, ...o }); }, houle: (x, z) => bateau.houle(x, z, t, W.vent ?? .35).y,
     maj(dt) {
       t += dt; rails.maj(dt); atelier.maj(dt); if ((to -= dt) <= 0 && M.flotte) { to = .1; occupe(); } if ((tv -= dt) <= 0) { tv = 1.5; veille(); } const J = jeu.J, V = jeu.V, v = jeu.vehicules.joueur, o = jeu.vis?.o, H = (x, z) => W.YEAU + bateau.houle(x, z, V.tEau || t, W.vent ?? .35).y;
+      if ((tb -= dt) <= 0) { tb = .7; for (const b of jeu.vehicules.tous?.() || []) if (b.modele === 'montgolfiere' && !ballons.has(b)) ballons.set(b, { k: 0, s: null, l: null }); } for (const [b, q] of ballons) ballon(b, q, dt);
       // ceux qui dorment à quai se balancent
       for (const c of G?.l || []) { if (!estBateau(c.modele) || c === v) continue; const d = Math.hypot(c.x - J.x, c.z - J.z); if (d > 160 || c.id < 0) continue; const s = Math.sin(c.cap), k = Math.cos(c.cap), a = c.L * .33, b = c.l * .4, q = Math.min(1, 7 / c.L), n = bateau.niveauEau(W, c.x, c.z) ?? c.y, w = W.vent ?? .35, y1 = bateau.houle(c.x + s * a, c.z + k * a, t, w).y, y2 = bateau.houle(c.x - s * a, c.z - k * a, t, w).y, y3 = bateau.houle(c.x + k * b, c.z - s * b, t, w).y, y4 = bateau.houle(c.x - k * b, c.z + s * b, t, w).y; c.y = n + (y1 + y2 + y3 + y4) * .25 * q; c.tang = Math.atan2(y1 - y2, 2 * a) * q; c.roul = Math.atan2(y3 - y4, 2 * b) * q * .8; jeu.parc.pose(c.id, c); }
       if (!v) { dernier = null; if (sillage?.m.visible) sillage.maj(dt, 1e6, 1e6, 0, 0, 1, H); return; } if (v !== dernier) { dernier = v; if (!estHelico(v.modele) && o) o.rotor = 0; }
@@ -46,8 +53,8 @@ export async function creer(jeu) {
       if (estHelico(v.modele) && o) { o.rotor = V.rotor || 0; if (J.pied) { V.arret = true; V.rotor = Math.max(0, (V.rotor || 0) - dt / 7); if (V.rotor < .05) V.pret = false; } else V.arret = false; const E = jeu.ctx.R?.particules; if (E && V.rotor > .6 && (V.altitude ?? 9) < 7 && (S.ts = (S.ts || 0) - dt) <= 0) { S.ts = .06; const a = Math.random() * 6.283, r = 3.5 + Math.random() * 2; E.emet(W.surEau(V.x, V.z) ? 'ecume' : 'poussiere', { x: V.x + Math.cos(a) * r, y: (V.pl ?? V.y) + .15, z: V.z + Math.sin(a) * r, vx: Math.cos(a) * 6, vy: .6, vz: Math.sin(a) * 6, n: 1 }); } }
     },
     /** scènes préparées pour le tour de photos : essai: ['vehicules', 'quai' | 'rue' | 'moto' | 'helico' | 'zodiac' | 'casse'] ; rend { de, vers, fov, avant } */
-    async essai(nom, o = {}) { jeu.cameraPrise = null; const { essais } = await import('./essais.js'), r = await essais[nom]?.(jeu, S, o); if (r?.de) { const h = W.h(r.de[0], r.de[1]); jeu.cameraPrise = (c) => { c.position.set(r.de[0], h + r.de[2], r.de[1]); c.fov = r.fov || 58; c.lookAt(r.vers[0], h + r.vers[2], r.vers[1]); c.updateMatrixWorld(true); }; } return r; },
-    sauve: () => null, dispose() { rails.dispose(); atelier.dispose(); sillage?.dispose(); },
+    async essai(nom, o = {}) { if (!rails.dans && !rails.sousTerre?.bord) jeu.cameraPrise = null; const { essais } = await import('./essais.js'), r = await essais[nom]?.(jeu, S, o); if (r?.de) { const h = W.h(r.de[0], r.de[1]); jeu.cameraPrise = (c) => { c.position.set(r.de[0], h + r.de[2], r.de[1]); c.fov = r.fov || 58; c.lookAt(r.vers[0], h + r.vers[2], r.vers[1]); c.updateMatrixWorld(true); }; } return r; },
+    sauve: () => null, dispose() { for (const [b, q] of ballons) { b.id = -1; ballon(b, q, 0); } rails.dispose(); atelier.dispose(); sillage?.dispose(); },
   };
   return S;
 }
