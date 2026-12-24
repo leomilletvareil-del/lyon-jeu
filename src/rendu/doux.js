@@ -53,12 +53,12 @@ export function creerDoux(renderer, scene, camera) {
     return { L, rends() { for (const f of remet) f(); } };
   };
   /** répétition générale : passes = [(liste, lumières) => dessine], chacune refaite jusqu'à ce que tous ses programmes soient faits et employés une fois */
-  D.repete = async (passes, max = 40) => {
+  D.repete = async (passes, avance = rien, max = 40) => {
     const t0 = performance.now(), avant = D.actif, { L, rends } = doubles(scene), enfants = scene.children, auto = scene.matrixWorldAutoUpdate, lum = []; scene.traverse((o) => { if (o.isLight) lum.push(o); });
     const file = passes.map(() => L); D.stats.repetes = L.length;
     try { while (file.some((l) => l.length) && performance.now() - t0 < max * 1000) {
       for (let i = 0; i < passes.length; i++) if (file[i].length) { manques = []; D.image(); D.actif = D.charge = true; scene.matrixWorldAutoUpdate = false; try { passes[i](file[i], lum); } finally { scene.children = enfants; scene.matrixWorldAutoUpdate = auto; D.actif = avant; D.charge = false; } file[i] = [...new Set(manques)]; manques = null; }
-      if (file.some((l) => l.length)) await pause(12); }
+      avance(1 - file.reduce((n, l) => n + l.length, 0) / Math.max(1, L.length * passes.length)); if (file.some((l) => l.length)) await pause(12); }
     } finally { rends(); D.stats.duree = Math.round(performance.now() - t0); }
     return file.every((l) => !l.length);
   };

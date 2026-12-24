@@ -11,7 +11,7 @@ const SEUILS = { haute: [20, 58, 420, 75], moyenne: [12, 38, 300, 45], legere: [
 const _e = new THREE.Euler(0, 0, 0, 'YXZ'), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _m = new THREE.Matrix4(), _f = new THREE.Frustum(), _sp = new THREE.Sphere(), _t = new THREE.Matrix4();
 const hz = (g, k) => { const x = Math.sin(g * 1271.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 /** transports dont la salle est éclairée la nuit, quand ils roulent */
-const ECLAIRES = /^(bus|trolleybus|tram_|metro|funiculaire)/;
+const ECLAIRES = /^(bus|trolleybus|tram_|train_|metro|funiculaire)/;
 /** écrit la ligne fixe d'un véhicule : peinture, identité, gabarit, roues, articulations */
 export function ecritIdentite(reg, l, v, d = MODELES[v.modele] || {}) {
   const f = v.fiche, T = FIXE; metsPeinture(reg, l, v); let bits = 0; for (const o of v.options) if (OPTIONS[o]) bits += 2 ** OPTIONS[o]; reg.met(l, T.IDENT, v.graine, d.livree || 0, bits, v.usure || 0);
