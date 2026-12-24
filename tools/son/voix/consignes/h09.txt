@@ -1,0 +1,112 @@
+01 after a long silence, very low, slow, calm
+02 nervous politeness
+03 flat correction, low
+04 getting lost, nervous
+05 slow interrogation, low
+06 falsely innocent, buying time
+07 slow, repeating while typing, mouth full
+08 too casual, lying
+09 dreamy, lying badly
+10 quick, relieved to find an answer
+11 flat, low
+12 alarmed, childish
+13 deadpan, low
+14 calm, patient
+15 voice-over storytelling, falsely serene
+16 radiant exaggerated praise, musical-like
+17 exaggerated emotion, moved to tears, crying out
+18 voice-over storytelling, modest pride
+19 flat correction, low
+20 disappointed, then adjusting
+21 flat, low
+22 improvising, confident
+23 placid, helpful, slow
+24 dry, low, almost amused
+25 storytelling, launching
+26 flat, low, exact
+27 catching himself, nervous improvisation
+28 placid, sincere question
+29 calm, suspicious
+30 falsely casual
+31 reading a report, flat
+32 improvising, sincere
+33 dry, low
+34 proud of his answer
+35 excited storytelling, dramatic
+36 flat, doubtful, one word
+37 after a pause, giving in
+38 placid, helpful
+39 low, precise question
+40 quick invention
+41 invention, correcting himself
+42 suddenly serious, regretting it
+43 confident, logical
+44 dry, almost approving
+45 pleased with himself
+46 sincere, placid, thoughtful
+47 low, slow, dangerous
+48 hasty correction, small
+49 storytelling, triumphant
+50 heroic, exalted, melodramatic, calling out
+51 low, flat, a tiny hesitation
+52 heroic, cut off
+53 protesting, sincere
+54 slow, reading a file, troubling
+55 after thinking, absurd logic
+56 cool action hero, low
+57 placid deduction
+58 low, thoughtful, sadder than expected
+59 quiet, wry
+60 pleased conclusion
+61 naive hope
+62 innocent, simple
+63 storytelling, admiring
+64 superhero voice, heroic, resonant
+65 low, dry
+66 clever, quick
+67 simple, sincere
+68 polite thug, contrite
+69 polite thug, courteous
+70 placid admiration
+71 announcing simply
+72 low, dry
+73 poetic excuse
+74 slow, typing, one word
+75 calm, patient, low
+76 calm, dry, low
+77 low, deadpan
+78 low, dry advice
+79 low, closing a file
+80 modest, joking
+81 low, casual offer
+82 pleased, then stops, troubled
+83 low, careful
+84 soft, moved
+85 low, evasive, too quick
+86 low, casual but too precise
+87 tender
+88 slowly realising, suspicious
+89 low, quick lie
+90 low, lyonnais dryness, letting go
+91 smiling, warm, surprised
+92 low, distant
+93 lower, almost human
+94 -
+95 very low, almost pleading
+96 low, honest
+97 low, soft
+98 gentle, direct
+99 after a very long silence, very low, honest
+100 low, standing up, closing herself
+101 placid question
+102 low, from the door, melancholic
+103 low, dry sentence
+104 placid, kind
+105 reading minutes, breathless, dry
+106 on the phone, low, awkward excuse
+107 on the phone, touched
+108 on the phone, too quick, catching herself
+109 on the phone, puzzled
+110 on the phone, immediate, low
+111 on the phone, gentle insistence
+112 on the phone, absurd lie, low

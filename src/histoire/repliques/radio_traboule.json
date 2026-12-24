@@ -1,0 +1,21 @@
+[
+{"cle":"radio_traboule_01_mika","qui":"mika","texte":"Radio Traboule. Entrez par derrière.","jeu":"","contexte":"Une porte qui grince, un pas, une basse très ronde.","bloc":"jingle","genre":"variantes"},
+{"cle":"radio_traboule_02_mika","qui":"mika","texte":"Traboule. Chut.","jeu":"","contexte":"Une porte qui grince, un pas, une basse très ronde.","bloc":"jingle","genre":"variantes"},
+{"cle":"radio_traboule_03_mika","qui":"mika","texte":"Radio Traboule. Refermez doucement.","jeu":"","contexte":"Une porte qui grince, un pas, une basse très ronde.","bloc":"jingle","genre":"variantes"},
+{"cle":"radio_traboule_04_mika","qui":"mika","texte":"Vous êtes sur Radio Traboule, il est tard, et madame Perrier a le sommeil léger. On monte le son dans nos têtes.","jeu":"","contexte":"Entre deux morceaux. Il chuchote toujours.","bloc":"nuit","genre":"variantes"},
+{"cle":"radio_traboule_05_mika","qui":"mika","texte":"Ce morceau, je l’ai enregistré au deuxième étage. Au troisième, il y avait trop d’aigus.","jeu":"","contexte":"Entre deux morceaux. Il chuchote toujours.","bloc":"nuit","genre":"variantes"},
+{"cle":"radio_traboule_06_mika","qui":"mika","texte":"On m’a demandé de parler normalement. J’ai essayé. Quelqu’un a tapé au mur.","jeu":"","contexte":"Entre deux morceaux. Il chuchote toujours.","bloc":"nuit","genre":"variantes"},
+{"cle":"radio_traboule_07_mika","qui":"mika","texte":"Pour ceux qui marchent : ralentissez. Pour ceux qui courent : c’est quoi, ce bruit derrière vous ?","jeu":"","contexte":"Entre deux morceaux. Il chuchote toujours.","bloc":"nuit","genre":"variantes"},
+{"cle":"radio_traboule_08_mika","qui":"mika","texte":"La minuterie va s’éteindre. Voilà. On continue dans le noir, c’est meilleur.","jeu":"","contexte":"Entre deux morceaux. Il chuchote toujours.","bloc":"nuit","genre":"variantes"},
+{"cle":"radio_traboule_09_mika","qui":"mika","texte":"Un message de Sabrina, du cinquième : « Descends la poubelle. » C’est pour moi. Après celui-là.","jeu":"","contexte":"Entre deux morceaux. Il chuchote toujours.","bloc":"nuit","genre":"variantes"},
+{"cle":"radio_traboule_10_mika","qui":"mika","texte":"Attendez. Des pas. … C’est bon. C’était le chien de madame Perrier. Il aime la basse.","jeu":"","contexte":"Entre deux morceaux. Il chuchote toujours.","bloc":"nuit","genre":"variantes"},
+{"cle":"radio_traboule_11_mika","qui":"mika","texte":"Si vous nous entendez mal, c’est que vous êtes du bon côté de la porte.","jeu":"","contexte":"Entre deux morceaux. Il chuchote toujours.","bloc":"nuit","genre":"variantes"},
+{"cle":"radio_traboule_12_mika","qui":"mika","texte":"Un titre pour les gens qui ont une clé et qui ne savent pas de quoi.","jeu":"","contexte":"Entre deux morceaux. Il chuchote toujours.","bloc":"nuit","genre":"variantes"},
+{"cle":"radio_traboule_13_mika","qui":"mika","texte":"La rue est à tout le monde. L’escalier, c’est autre chose.","jeu":"","contexte":"Entre deux morceaux. Il chuchote toujours.","bloc":"nuit","genre":"variantes"},
+{"cle":"radio_traboule_14_auditrice","qui":"auditrice","texte":"C’est vous, le bruit ?","jeu":"à travers une porte","contexte":"Une nuit, madame Perrier s’est réveillée.","bloc":"perrier","nom":"Madame Perrier"},
+{"cle":"radio_traboule_15_mika","qui":"mika","texte":"Pardon, madame Perrier.","jeu":"toujours en chuchotant","contexte":"Une nuit, madame Perrier s’est réveillée.","bloc":"perrier"},
+{"cle":"radio_traboule_16_auditrice","qui":"auditrice","texte":"Remettez-la, celle d’avant.","jeu":"","contexte":"Une nuit, madame Perrier s’est réveillée.","bloc":"perrier","nom":"Madame Perrier"},
+{"cle":"radio_traboule_17_mika","qui":"mika","texte":"…La trois ?","jeu":"","contexte":"Une nuit, madame Perrier s’est réveillée.","bloc":"perrier"},
+{"cle":"radio_traboule_18_auditrice","qui":"auditrice","texte":"La trois.","jeu":"","contexte":"Une nuit, madame Perrier s’est réveillée.","bloc":"perrier","nom":"Madame Perrier"},
+{"cle":"radio_traboule_19_mika","qui":"mika","texte":"Le mardi, vers onze heures moins le quart, il y avait quelqu’un qui passait en sifflant. Je baissais la musique pour lui. Ce soir, je l’ai baissée. Y a personne qui est passé.","jeu":"","contexte":"Un mardi de novembre.","bloc":"navette"}
+]

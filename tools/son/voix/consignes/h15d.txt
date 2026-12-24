@@ -1,0 +1,121 @@
+01 low, order
+02 low, reluctant
+03 low, insisting, dry
+04 suspicious lady, brisk
+05 hesitating, trapped
+06 proud, firm
+07 whispered despair
+08 proud, precise
+09 exam question, brisk
+10 satisfied, brisk
+11 exam question, suspicious
+12 agreeing, brisk
+13 exam question, sharp
+14 touched, brisk
+15 exam question, sharp
+16 very dignified, satisfied
+17 suspicious, brisk
+18 triumphant, brisk
+19 suspicious, putting on glasses
+20 warm at last, solemn
+21 calling from afar, sober
+22 screaming to the whole square
+23 dry, resigned
+24 whispering, technical
+25 whispering, nervous
+26 whispering, dry
+27 whispering, exasperated
+28 whispering, technical
+29 whispering, tender
+30 whispering, reverent
+31 whispering, alarmed policewoman
+32 chewing, unconcerned
+33 whispering, lost
+34 chewing, firm
+35 slow, placid, precise
+36 dry, not looking at him
+37 evasive
+38 low, hard, grieving
+39 loud, enthusiastic
+40 evasive
+41 loud, delighted, conspiratorial
+42 evasive, guilty
+43 moved, low
+44 amazed, whispering
+45 soft, moved
+46 extremely slow, fragile, heartbroken
+47 guilty, gentle
+48 extremely slow, tender, farewell
+49 whispering in an earpiece, white with horror
+50 innocent, panicked
+51 flat, guilty
+52 whispering in an earpiece, horrified
+53 low alarm
+54 low, controlled panic
+55 rising panic
+56 sharp, louder
+57 yelling an order
+58 yelling out of a van window
+59 yelling directions
+60 yelling, indignant
+61 raising her voice, dry, driving fast
+62 yelling from a window, deaf
+63 yelling cheerfully, driving
+64 yelling, delighted
+65 radio dispatcher, velvet, perplexed
+66 stunned passer-by
+67 stunned, doubting
+68 raising her voice, dry
+69 raising his voice, philosophical
+70 yelling, protective
+71 yelling directions, excited
+72 straining, tender
+116 yelling, triumphant
+117 straining, tender
+118 yelling, then doubting
+119 yelling, alarmed
+120 icy whisper, each word separated
+121 yelling, practical
+73 yelling excuses
+74 raising her voice, dry
+75 yelling from a balcony, horrified
+76 out of breath, polite
+77 calm old lady, not looking up
+78 out of breath, polite, dry
+79 stunned, contemplative
+80 stunned, dry
+81 dry, offended
+82 tired, thoughtful
+83 factual
+84 soft, troubled
+85 silky, frail, fascinated
+86 formal, moved
+87 silky, frail, old revenge, moved
+88 silky, tiny voice, victorious
+89 silky, frail, fascinated
+90 -
+91 silky, doubtful
+92 formal, protective lie
+93 formal, low, a warning
+94 silky, uneasy
+95 formal, impeccable lie
+96 brisk, suspicious
+97 loud, enthusiastic
+98 after a very long silence, extremely slow, moved
+99 surprised, soft
+100 extremely slow, tender
+101 -
+102 worried, soft
+103 extremely slow, sad, knowing
+104 gentle lie
+105 extremely slow, forgiving
+106 low, moved, a key turning
+107 low, frightened, from above
+108 low, surprised
+109 low, moved, discovering
+110 low, puzzled
+111 low, very tender
+112 -
+113 reading minutes, breathless, proud
+114 -
+115 -
