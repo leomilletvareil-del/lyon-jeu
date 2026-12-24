@@ -71,3 +71,20 @@
 
 **Après une coupure** : `ps aux | grep sol_` ; si `sol_attend.sh` ne tourne plus, le relancer (`nohup setsid tools/ferme/sol_attend.sh > /tmp/sol_attend.log 2>&1 &`) ; pour un envoi déjà parti, `tools/ferme/sol_recolte.sh sol/<nom-heure>` reprend la récolte où elle en était. Rien ne se perd : les lots restent chez GitHub.
 **Ensuite** : images des six lieux et des tunnels, « publiable » au chef, `arbres_secteur.py --loin`, `index_ville.py`, `exactitude.py --ecrit`, ménage (anciens `s_*.pk`, `arbres.pk`, `mobilier.pk`, `raw/eq_rues/ortho/`).
+
+## 24 décembre, 2 h 40
+**État** : le centre est en ligne depuis 1 h 24. Toute la ville est repartie sur la ferme avec le relief définitif de LASER : `sol/ponts-020655` (centre, 34 secteurs) et `sol/ville-023056` (210 secteurs). Récoltes et suite automatiques : `/tmp/recolte_ponts.log`, `/tmp/recolte_ville.log`, `/tmp/sol_suite.log`.
+
+| Fait cette nuit | Où |
+|---|---|
+| **rues barrées** : contrôle au calcul de toutes les files sur le sol dessiné (179 endroits au centre au départ) ; le tablier rejoint la terre, la rue monte jusqu'à lui, les ressauts sont remis en pente douce, les rampes descendent jusqu'aux bouches de tunnel | `rues_libres.mjs`, `tuiles.jonctions`, `tuiles.rubans` |
+| murs, murets et clôtures en travers d'une rue ouverts ; garde-corps sans dents de scie | `tuiles.Passages`, `niveaux`, `lisse` |
+| axes écartés des vrais mâts, bornes en pleine file ôtées (136 gênes au centre, il en reste 5) | `files_libres.mjs`, `files_libres.py` |
+| faux tunnels écartés (traboules, porches, dessous de ponts), voûte et lignes droites | `souterrains.py` |
+| dalles des Terreaux (une place claire est en pierre), pierre moins blanche au soleil, reflets de bordure pris pour de la peinture | `tuiles.pierre`, `matiere.js`, `tuiles.marques` |
+| feuilles qui fondent près de la caméra, ombres de feuillage éclaircies au loin, secteur du joueur chargé d'abord | `src/vegetation/ville.js`, `src/sol/ville.js` |
+| envoi de toute la ville en deux minutes, sans refaire le kit | `tools/ferme/sol_vite.sh` |
+| lots bloqués trois heures : une demande de photo aérienne sans limite de temps ; un lot qui n'a pas sa photo échoue et se relance ailleurs | `ortho5.py`, `sol_lot.py`, `sol_recolte.sh` |
+
+**Après une coupure** : `tools/ferme/sol_recolte.sh sol/ponts-020655`, `tools/ferme/sol_recolte.sh sol/ville-023056`, puis `tools/ferme/sol_suite.sh sol/ponts-020655 sol/ville-023056` (rien ne se perd chez GitHub pendant un jour). Lire ensuite `/tmp/rues_barrees.json`.
+**Reste** : échangeur de Perrache et montée de Choulans à revoir après la récolte ; JEU doit refaire `reseau.pk` ; fente d'un demi-mètre aux bouches de tunnel (corrigée dans `souterrains.py` après l'envoi) ; ménage des anciens fichiers.

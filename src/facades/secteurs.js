@@ -37,7 +37,7 @@ export class Secteurs {
       const lu = await X.flux.telecharge(url, ici); mort(); const buf = lu.slice(0), q = await X.atelier.fais(s.k, 'ouvre', { cle, buf }, { ...o, passe: [buf] });   // une copie : le même tampon est rendu aux boutiques quand elles demandent ce fichier en même temps
       s.ouvert = true; mort();
       s.n = q.n; s.idx0 = this.plages.prend(q.n); if (s.idx0 < 0 || this.libres.length < q.nlo) { if (s.idx0 < 0) s.n = 0; throw new Error('réserve pleine'); } this.nImm += q.n; for (let k = 0; k < q.nlo; k++) s.lo.push(this.libres.pop());
-      for (let i = s.idx0; i < s.idx0 + s.n; i++) X.ecrit(i, 0, 0, 0);
+      for (let i = s.idx0; i < s.idx0 + s.n; i++) { X.ecrit(i, 0, 0, 0); X.ecritOmbre(i, false); }
       const images = s.lo.map(async (c, k) => { const r = await X.atelier.fais(s.k, 'pageLoin', { cle, k, page: X.Q.page }, o); await X.porte(); await X.pose(() => { if (s.etat === 'arrive') X.atlas.envoie(c, r.L); }, ici.x, ici.z, 'image'); });
       const formes = q.morceaux.map(async (m) => { const r = await X.atelier.fais(s.k, 'morceau', { cle, m, idx0: s.idx0, lo: s.lo, sans: X.sans }, o); await X.porte(); await X.pose(() => { if (s.etat === 'arrive') this.montre(s, r); }, ici.x, ici.z, 'lointain'); });
       const F = await Promise.allSettled([...images, ...formes]); const e = F.find((f) => f.status === 'rejected'); if (e) throw e.reason; mort(); s.etat = 'la'; X.st.secteurs++;
@@ -54,7 +54,7 @@ export class Secteurs {
       for (let i = 0, a = 0; i < na; i++, a += 11) if (VU[i]) { const d = Math.hypot((A[a] + A[a + 3]) / 2 - X.cam.x, (A[a + 2] + A[a + 5]) / 2 - X.cam.z) - 40; if (d < pres && A[a + 9] > A[a + 8]) trace(m, gros + A[a + 8], A[a + 9] - A[a + 8]); if (d < det && A[a + 10] > A[a + 9]) trace(m, gros + A[a + 9], A[a + 10] - A[a + 9]); }
     };
     m.onBeforeShadow = (rd, o, cam, sc) => { m._multiDrawCount = 0; champ(sc); for (let a = 0; a < A.length; a += 11) if (dansChamp(A[a], A[a + 1], A[a + 2], A[a + 3], A[a + 4], A[a + 5])) trace(m, A[a + 6], A[a + 7] - A[a + 6]); };   // l'ombre se contente du volume
-    X.gr.add(m); s.mailles.push(m);
+    X.pousse(m.geometry); X.gr.add(m); s.mailles.push(m);                     // sur la carte dès maintenant : rien à envoyer quand il apparaîtra
   }
   renvoie(s) { const { X } = this; const a = s.etat; s.etat = 'part'; if (a === 'la') X.st.secteurs--; else { X.flux.annule(s.url); X.atelier.annule(s.cle); } }
   libere(s) {

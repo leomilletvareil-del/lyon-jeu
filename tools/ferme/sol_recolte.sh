@@ -1,6 +1,6 @@
 #!/bin/bash
 # Range les lots d'un envoi du sol au fur et à mesure qu'ils sont finis, sans attendre la fin ni passer par git. Reprend où il en était après un arrêt du serveur.
-#   tools/ferme/sol_recolte.sh sol/ville-164721        (nom de la branche envoyée, écrit par sol.sh)
+#   tools/ferme/sol_recolte.sh sol/ville-164721        (nom de la branche envoyée, écrit par sol.sh ; SANS_RELANCE=1 : ne pas relancer les lots échoués)
 cd "$(dirname "$0")/../.."; B=$1; [ -n "$B" ] || { sed -n 2,4p "$0"; exit 2; }; D=$(python3 -c "import json; print(json.load(open('package.json'))['repository']['depot'])"); E=/home/claude/raw/eq_rues/ferme; V=$E/recus_$(echo "$B" | tr / _).txt; touch "$V"; R=$E/recolte_$$; mkdir -p $R
 N=$(gh api "repos/$D/actions/runs?branch=$B&per_page=1" --jq '.workflow_runs[0].id'); [ -n "$N" ] || { echo "envoi inconnu : $B"; exit 1; }
 exec 6>/tmp/lyon-sol-range
@@ -15,7 +15,7 @@ for k in $(seq 1 400); do
   done
   if [ "$ETAT" = completed ]; then      # un lot dont la photo aérienne n'a pas répondu a échoué exprès : on le relance sur une autre machine, trois fois au plus
     F=$(gh api "repos/$D/actions/runs/$N/jobs?per_page=100" --jq '[.jobs[] | select(.conclusion == "failure" and (.name | startswith("secteurs")))] | length' 2>/dev/null); X=$((${X:-0} + 1))
-    [ "${F:-0}" -gt 0 ] && [ $X -le 3 ] && gh api -X POST "repos/$D/actions/runs/$N/rerun-failed-jobs" >/dev/null 2>&1 && echo "$(date +%H:%M:%S) $F lots relancés (essai $X)" && { sleep 90; continue; }; break
+    [ -z "$SANS_RELANCE" ] && [ "${F:-0}" -gt 0 ] && [ $X -le 3 ] && gh api -X POST "repos/$D/actions/runs/$N/rerun-failed-jobs" >/dev/null 2>&1 && echo "$(date +%H:%M:%S) $F lots relancés (essai $X)" && { sleep 90; continue; }; break
   fi; sleep 45
 done
 rm -rf $R; echo "$(date +%H:%M:%S) récolte finie : $B ($ETAT), $(wc -l < "$V") lots"

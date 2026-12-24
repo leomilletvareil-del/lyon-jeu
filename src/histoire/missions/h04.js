@@ -5,7 +5,7 @@ import { accorde } from '../epreuves.js';
 export default {
   id: 'h04', ossature: 'infiltration musicale', titre: 'L’accordeuse', icone: 'P', de: 'hortense', genre: 'histoire', une: true, apres: ['h03'], depart: 'aubepin', desc: 'Fine. Un dimanche chez les Aubépin, à Ainay. Un grand queue muet depuis neuf ans, vingt invités, et un registre dans une pièce fermée.',
   *recit(m) {
-    const h = aide(m, 'h04'), J = m.P.J, H = (p) => 'hotel_aubepin:' + p; yield* h.devient('fine', { texte: 'Dimanche 8 novembre, 15 h', lieu: 'aubepin', heure: 15, ambiance: 'apresmidi' }); h.range(); h.huisClos();
+    const h = aide(m, 'h04'), J = m.P.J, H = (p) => 'hotel_aubepin:' + p; yield* h.devient('fine', { texte: 'Dimanche 8 novembre, 15 h', lieu: 'aubepin', heure: 15, ambiance: 'apresmidi' }); m.decor({ foule: 0.15 }); h.range(); h.huisClos();
     const edmond = h.acteur('edmond', h.pres('aubepin', 1.4)); yield* h.scene('arrivee', { plans: { 0: { cadre: 'duo', sur: edmond, avec: h.moi() }, 3: { cadre: 'face', sur: edmond, avec: h.moi() } } }); yield* h.entre('hotel_aubepin', 'Entre chez les Aubépin'); edmond.place?.(...xz(h.pt(H('couloir'))));
 
     // le salon
@@ -23,7 +23,7 @@ export default {
 
     // le couloir, le cabinet, le registre
     const G = [h.acteur('portegant', H('office'), { nom: 'Un maître d’hôtel' })]; h.ronde(G[0], [H('office'), H('couloir'), H('bibliotheque')], { pause: 6 }); let excuses = 0; const D = h.discret({ gardes: [G[0], edmond], vue: 5.5, ouie: 2.6, assomme: false, dur: 0.8, vu: () => { if (excuses++ < 2) { h.un('rencontre'); D.niveau = 0; D.actif = true; D.fin = h.chaque((dt) => D.maj(dt)); } else h.rate('echec_bureau'); } }); if (!m.rapide) h.ronde(edmond, [H('couloir'), H('office')], { pause: 9 });
-    m.ligne = 'Trouve le cabinet de feu Monsieur. Reviens tendre une corde avant que le silence s’installe'; yield* h.agit(H('bureau'), 'Crocheter le secrétaire', { ligne: 'Le cabinet est au bout du couloir. Le piano ne doit pas se taire trente secondes', r: 1.8 }); h.joue('bureau'); if (!(yield* m.epreuve('serrure', { niveau: 1, titre: 'Le secrétaire' }))) h.rate('echec_bureau');
+    m.ligne = 'Trouve le cabinet. Reviens tendre une corde avant le silence'; yield* h.agit(H('bureau'), 'Crocheter le secrétaire', { ligne: 'Au bout du couloir. Le piano ne doit pas se taire', r: 1.8 }); h.joue('bureau'); if (!(yield* m.epreuve('serrure', { niveau: 1, titre: 'Le secrétaire' }))) h.rate('echec_bureau');
     yield* h.point('registre'); h.moi().joue('photo', { duree: 1.6 }); m.jeu.son?.('photo'); yield* h.joue('registre'); h.save('coffre', 69);
 
     // derrière la cloison

@@ -4,7 +4,9 @@ import { Reserves } from './reserve.js';
 const DUREE = .45;
 export class Proches {
   constructor(X) { this.X = X; this.actifs = new Set(); this.pages = new Map(); this.libres = Array.from({ length: X.Q.px }, (_, i) => X.Q.lo + i); this.tic = 0; this.t = 9; this.enCours = 0; this.manque = 0; this.octets = 0;
-    this.R = { mur: new Reserves(X.gr, X.M.mur, X.Q.place[0], 'proches_mur', X, X.Q.simple ? null : X.M.ombreP), vitre: new Reserves(X.gr, X.M.vitre, X.Q.place[1], 'proches_vitre', X) }; }   // réserves communes : quelques appels de dessin pour tous les immeubles proches
+    this.R = { mur: new Reserves(X.gr, X.M.mur, X.Q.place[0], 'proches_mur', X, X.Q.simple ? null : X.M.ombreP), vitre: new Reserves(X.gr, X.M.vitre, X.Q.place[1], 'proches_vitre', X) }; for (const [k, n] of [['mur', X.Q.simple ? 1 : 3], ['vitre', 1]]) for (let i = 0; i < n; i++) X.pousse(this.R[k].cree().b); }   // réserves communes : quelques appels de dessin pour tous les immeubles proches ; les premières sont prêtes dès le chargement
+  /** pendant un chargement : envoie au fur et à mesure ce qui vient d'être posé */
+  pousse() { for (const R of Object.values(this.R)) for (const r of R.L) if (r.neuf) { r.neuf = false; this.X.pousse(r.b); return; } }
   get reste() { return this.manque + this.enCours; }
   distance(b, dx, dz) { const { cam } = this.X, q = b.bb, x = cam.x + dx, z = cam.z + dz, a = Math.max(q[0] - x, 0, x - q[3]), y = Math.max(q[1] - cam.y, 0, cam.y - q[4]) * .8, c = Math.max(q[2] - z, 0, z - q[5]); return Math.sqrt(a * a + y * y + c * c); }
   maj(dt) { this.t += dt; if (this.t > .12) { this.t = 0; this.choisit(this.X.vite ? 5 : 3); } this.anime(this.X.vite ? 1e3 : dt); }
@@ -13,11 +15,11 @@ export class Proches {
     this.presse = v > 12 && !X.vite; for (const s of X.secteurs.S.values()) {                          // en voiture : pas d'images rapprochées, on les pose quand on ralentit
       if (s.etat !== 'la' || s.app < .5) continue; const d = X.secteurs.loin(s); if (d > Q.r2 * 1.7 + 80) { if (s.px && !s.bats.some((b) => b.att)) this.oublieImages(s); continue; }
       for (const b of s.bats) {
-        if (b.cache) continue; let d = this.distance(b, 0, 0); if (k && d > Q.r1) d = Math.min(d, this.distance(b, ax, az) + 6); b.d = d; b.but = d < Q.r1 * (b.but === 1 ? 1.12 : 1) ? 1 : d < Q.r2 * (b.but ? 1.1 : 1) ? 2 : 0;
-        if (b.but || b.v[1] || b.v[2]) this.actifs.add(b); if (b.but && !b.att && !(b.rate > X.horloge)) { const g = b.v[b.but]; if (!g) L.push(b); else if (g.sansPx && v < 8) { b.d += 15; L.push(b); } else if (!Q.simple && Math.hypot(cam.x - g.oeil[0], cam.y - g.oeil[1], cam.z - g.oeil[2]) > (b.but === 1 ? 9 : 24)) { b.d += 25; L.push(b); } }   // grand immeuble : le détail suit l'œil
+        if (b.cache) continue; let d = this.distance(b, 0, 0); b.dm = d; if (k && d > Q.r1) d = Math.min(d, this.distance(b, ax, az) + 6); b.d = d; b.but = d < Q.r1 * (b.but === 1 ? 1.12 : 1) ? 1 : d < Q.r2 * (b.but ? 1.1 : 1) ? 2 : 0;
+        if (b.but || b.v[1] || b.v[2]) this.actifs.add(b); if (b.but && !b.att && !(b.rate > X.horloge)) { const g = b.v[b.but]; if (!g) L.push(b); else if (g.sansPx && v < 8) { b.d += 15; L.push(b); } else if (Math.hypot(cam.x - g.oeil[0], cam.y - g.oeil[1], cam.z - g.oeil[2]) > (b.but === 1 ? 9 : 24)) { b.d += 25; L.push(b); } }   // grand immeuble : le détail suit l'œil
       }
     }
-    L.sort((a, c) => a.d - c.d); this.manque = L.length; for (const b of L) { if (this.enCours >= max) break; this.enCours++; this.manque--; this.monte(b, b.but === 1 && !b.v[1] && !b.v[2] && b.d > 12 && !X.vite ? 2 : b.but).finally(() => { this.enCours--; }); }
+    L.sort((a, c) => a.d - c.d); this.manque = L.length; for (const b of L) { if (this.enCours >= max) break; this.enCours++; this.manque--; this.monte(b, b.but === 1 && !b.v[1] && !b.v[2] && b.d > 12 && !X.vite ? 2 : b.but).finally(() => { this.enCours--; if (this.manque > 4) this.t = 9; }); }                 // en retard : on enchaîne sans attendre le tour suivant
   }
   /** paquet des images proches d'un secteur : demandé au premier immeuble, rendu quand on s'éloigne */
   images(s) { const { X } = this; if (!s.px) s.px = (async () => { if (s.couche !== 's' || !X.index.a('facades/p', s.I, s.J)) return false; const buf = await X.flux.telecharge(`${X.dossier}p_${s.cle}.pk`, { x: X.cam.x, z: X.cam.z, priorite: 1 }); await X.atelier.fais(s.k, 'prendProche', { cle: s.cle, buf }, { prio: 0, cle: s.cle, passe: [buf] }); return true; })().catch((e) => { if (!estAnnule(e)) console.warn('façades :', e.message); return false; }); return s.px; }
@@ -39,7 +41,7 @@ export class Proches {
     } catch (e) { for (const [, p] of P) p.n--; if (!estAnnule(e)) { console.error('façades', b.id, e.message); b.rate = Infinity; } } b.att = 0;
   }
   pose(b, niv, x, P, oeil, sansPx) {
-    if (b.v[niv]) this.retire(b, niv); const v = { lots: [], tri: x.tri, P, oeil, sign: x.sign, sansPx, visible: true, ombre: b.f[0] >= .5 === (niv === 1), vitres: x.vitres, vitre: null, base: 0 };
+    if (b.v[niv]) this.retire(b, niv); const v = { lots: [], tri: x.tri, P, oeil, sign: x.sign, sansPx, visible: true, ombre: b.f[0] >= .5 === (niv === 1), b, vitres: x.vitres, vitre: null, base: 0 };
     for (const k of ['mur', 'vitre']) if (x[k]) { const e = this.R[k].pose(x[k], b.bb, v); if (e) { v.lots.push([e.r, e]); if (k === 'vitre') { v.vitre = e.r.m; v.base = e.a; } } else { for (const [r, q] of v.lots) r.retire(q); for (const [, p] of P) p.n--; b.rate = this.X.horloge + 5; if (!this.plein) { this.plein = true; console.info('façades : réserve des immeubles proches pleine'); } return; } }
     b.v[niv] = v; this.X.vie.monte(b, v);
   }
@@ -52,6 +54,7 @@ export class Proches {
       if (n1 !== a || n2 !== c) { b.f[0] = n1; b.f[1] = n2; this.X.ecrit(b.idx, n1, Math.max(n1, n2), 1); }
       if (g1) { g1.visible = n1 > 0; g1.ombre = n1 >= .5; if (!n1 && b.but !== 1) this.retire(b, 1); }
       if (g2) { g2.visible = n2 > n1; g2.ombre = n1 < .5; if (!b.but && !n2) this.retire(b, 2); }
+      const om = !this.X.Q.simple && Math.max(n1, n2) > .5 && b.dm < (b.om ? 52 : 44); if (om !== !!b.om) { b.om = om; this.X.ecritOmbre(b.idx, om); }                     // ombres fines : au-delà de quelques dizaines de mètres, le volume du lointain suffit
       if (!b.but && !b.v[1] && !b.v[2] && !b.att && !n1 && !n2) this.actifs.delete(b);
     }
   }
