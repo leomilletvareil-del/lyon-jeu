@@ -1,0 +1,17 @@
+[
+{"cle":"radio_quatre_01_q4","qui":"q4","texte":"Quatre Heures. Il est quatre heures. Il est toujours quatre heures.","jeu":"","contexte":"Une impulsion, un silence, une voix parfaitement placée.","bloc":"jingle","genre":"variantes"},
+{"cle":"radio_quatre_02_q4","qui":"q4","texte":"Quatre Heures. Je suis Q4. J’ai des mains.","jeu":"","contexte":"Une impulsion, un silence, une voix parfaitement placée.","bloc":"jingle","genre":"variantes"},
+{"cle":"radio_quatre_03_q4","qui":"q4","texte":"Bonsoir. Je suis fatigué, comme vous. J’ai marché. Avec mes jambes.","jeu":"","contexte":"Entre deux morceaux. Chaleur très bien imitée.","bloc":"antenne","genre":"variantes"},
+{"cle":"radio_quatre_04_q4","qui":"q4","texte":"On me demande si je suis une vraie personne. J’ai ri. Voilà comment je ris : ha.","jeu":"","contexte":"Entre deux morceaux. Chaleur très bien imitée.","bloc":"antenne","genre":"variantes"},
+{"cle":"radio_quatre_05_q4","qui":"q4","texte":"Ce titre me rappelle mon enfance, que j’ai passée quelque part.","jeu":"","contexte":"Entre deux morceaux. Chaleur très bien imitée.","bloc":"antenne","genre":"variantes"},
+{"cle":"radio_quatre_06_q4","qui":"q4","texte":"J’ai mangé un sandwich. Il contenait du pain. J’étais satisfait.","jeu":"","contexte":"Entre deux morceaux. Chaleur très bien imitée.","bloc":"antenne","genre":"variantes"},
+{"cle":"radio_quatre_07_q4","qui":"q4","texte":"Il pleut sur les quais. Je le sais parce que je suis mouillé. Je suis mouillé, n’est-ce pas ?","jeu":"","contexte":"Entre deux morceaux. Chaleur très bien imitée.","bloc":"antenne","genre":"variantes"},
+{"cle":"radio_quatre_08_q4","qui":"q4","texte":"Vous dansez ? Moi aussi. Je déplace mon poids d’un point vers un autre point.","jeu":"","contexte":"Entre deux morceaux. Chaleur très bien imitée.","bloc":"antenne","genre":"variantes"},
+{"cle":"radio_quatre_09_q4","qui":"q4","texte":"Hier, j’ai rencontré quelqu’un. Elle m’a dit d’accepter les conditions générales. J’ai accepté.","jeu":"","contexte":"Entre deux morceaux. Chaleur très bien imitée.","bloc":"antenne","genre":"variantes"},
+{"cle":"radio_quatre_10_q4","qui":"q4","texte":"Je pense à la mer. Trois cent vingt kilomètres. Deux cent neuf minutes sans trafic. C’est beau, la mer.","jeu":"","contexte":"Entre deux morceaux. Chaleur très bien imitée.","bloc":"antenne","genre":"variantes"},
+{"cle":"radio_quatre_11_q4","qui":"q4","texte":"On me signale un mardi. J’éprouve quelque chose pour les mardis. Je ne trouve pas le dossier.","jeu":"","contexte":"Entre deux morceaux. Chaleur très bien imitée.","bloc":"antenne","genre":"variantes"},
+{"cle":"radio_quatre_12_q4","qui":"q4","texte":"Si vous êtes seul ce soir, sachez que je suis là. Je ne peux pas être ailleurs.","jeu":"","contexte":"Entre deux morceaux. Chaleur très bien imitée.","bloc":"antenne","genre":"variantes"},
+{"cle":"radio_quatre_13_q4","qui":"q4","texte":"Bonsoir. Bonsoir. Bonsoir. Je suis Q4, j’ai trente-huit ans, j’ai trente-huit ans depuis onze mois.","jeu":"","contexte":"Un soir, quelque chose s’enraye.","bloc":"panne"},
+{"cle":"radio_quatre_14_q4","qui":"q4","texte":"Est-ce que vous m’entendez quand je ne parle pas ?","jeu":"","contexte":"Un soir, quelque chose s’enraye.","bloc":"panne"},
+{"cle":"radio_quatre_15_q4","qui":"q4","texte":"…Merci. Voici de la musique.","jeu":"","contexte":"Un soir, quelque chose s’enraye.","bloc":"panne"}
+]

@@ -1,0 +1,57 @@
+01 awkward password at a closed shop window, low
+02 from inside, wary, short
+03 whispering to his sister, panicked
+04 cool, sure
+05 opening the door, jovial and dangerous
+06 short order, motherly
+07 polite, stiff
+08 firm, kind, gruff
+09 serving food, observing them, tender
+10 mouth full, curious
+11 fond memory, amused
+12 getting up, brisk, ceremonious
+13 gourmand lesson, relishing
+14 delicate, then dark humour
+15 gourmand lesson, precise
+16 gourmand lesson, satisfied growl
+17 gourmand lesson, almost religious, slow
+18 gourmand lesson, playful
+19 one word, merciless
+20 dry, merciless
+21 ironic
+22 satisfied, short
+23 pleased, warming up
+24 fond insult
+25 disappointed, motherly
+26 shouting over gunfire noise, scolding
+27 observing, straight to the point
+28 observing, wise, amused
+29 calling down from upstairs, smug, drawling
+30 shouting, mouth full, annoyed
+31 calling, proud, drawling
+32 blunt
+33 excited sales pitch, drawling
+34 suspicious
+35 inspired, patronising
+36 very calm, dangerous
+37 bragging, suddenly less sure
+38 shouting in a gunfight, protective of her furniture
+39 whining in a gunfight
+40 shouting tactical orders
+41 shouting, scared
+42 cold precise count, listening
+43 screaming, heartbroken for her dish
+44 shouting, formal in panic
+45 shouting corporate jargon in panic
+46 shouting with relish
+47 hysterical, high-pitched, humiliated
+48 shaken, very low, unfinished
+49 very low, shaken
+50 very low, honest
+51 after a long silence, haunted, very low
+52 soft, grave
+53 low, empty
+54 soft, knowing, compassionate
+55 deeply offended, low
+56 weak, dry last joke
+57 reading minutes, breathless, embarrassed
