@@ -1,0 +1,59 @@
+outils à jour : outils du son 24/12 07:43
+Thu Dec 24 09:48:45 UTC 2026
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+/dev/root       145G   67G   78G  47% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o046", "etape": "vox", "faire": "voix.prod:ouvrier", "garde": "refs"}
+428 répliques restent, ce lot en prend 49
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+[0;93m2026-12-24 09:50:04.053095504 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 80
+h03_93_zef BON 2.786 {'prises': 9, 'duree': np.float64(0.47), 'per': 0.0, 'mos': 2.64, 'sim': 0.379, 'f0': 158.1, 's': 241.5} 
+h01_101_zef BON 2.531 {'prises': 9, 'duree': np.float64(0.75), 'per': 0.182, 'mos': 3.43, 'sim': 0.643, 'f0': 108.1, 's': 129.0} Il y en a une de trop.
+h15d_44_zef BON 2.337 {'prises': 9, 'duree': np.float64(0.59), 'per': 0.0, 'mos': 3.18, 'sim': 0.299, 'f0': 96.6, 's': 122.1} 
+h07_41_zef BON 4.01 {'prises': 9, 'duree': np.float64(1.27), 'per': 0.0, 'mos': 3.85, 'sim': 0.633, 'f0': 252.9, 's': 131.2} 
+s20_22_dede BON 2.406 {'prises': 9, 'duree': np.float64(0.54), 'per': 0.0, 'mos': 2.78, 'sim': 0.313, 'f0': 188.4, 's': 144.6} 
+s20_04_zef BON 2.348 {'prises': 9, 'duree': np.float64(0.32), 'per': 0.0, 'mos': 2.97, 'sim': 0.133, 'f0': 173.6, 's': 154.8} 
+s18_23_fine BON 2.676 {'prises': 9, 'duree': np.float64(0.38), 'per': 0.0, 'mos': 2.66, 'sim': 0.397, 'f0': 221.1, 's': 125.4} 
+h15b_24_zef BON 3.223 {'prises': 3, 'duree': np.float64(0.65), 'per': 0.0, 'mos': 3.38, 'sim': 0.46, 'f0': 89.0, 's': 42.1} 
+h17_06_fine BON 3.078 {'prises': 9, 'duree': np.float64(0.66), 'per': 0.0, 'mos': 3.57, 'sim': 0.54, 'f0': 227.5, 's': 171.4} 
+h11a_22_zef BON 2.864 {'prises': 9, 'duree': np.float64(1.12), 'per': 0.0, 'mos': 3.13, 'sim': 0.292, 'f0': 228.4, 's': 176.3} 
+s20_15_zef FAIBLE 2.76 {'prises': 9, 'duree': np.float64(0.52), 'per': 0.143, 'mos': 4.3, 'sim': 0.461, 'f0': 150.5, 's': 144.1} Et s'il pleut
+h17_115_fine BON 2.836 {'prises': 9, 'duree': np.float64(0.39), 'per': 0.0, 'mos': 2.97, 'sim': 0.526, 'f0': 179.2, 's': 124.9} 
+s22_39_passant BON 3.285 {'prises': 6, 'duree': np.float64(0.44), 'per': 0.0, 'mos': 2.88, 'sim': 0.58, 'f0': 166.2, 's': 83.3} 
+h11a_19_aime BON 3.322 {'prises': 6, 'duree': np.float64(2.09), 'per': 0.0, 'mos': 3.51, 'sim': 0.512, 'f0': 144.0, 's': 126.9} 
+h07_52_grenaille BON 2.96 {'prises': 9, 'duree': np.float64(0.33), 'per': 0.0, 'mos': 3.1, 'sim': 0.562, 'f0': 193.6, 's': 94.8} 
+s23_04_karim BON 4.271 {'prises': 3, 'duree': np.float64(0.77), 'per': 0.0, 'mos': 3.91, 'sim': 0.748, 'f0': 90.3, 's': 54.6} 
+h27_59_bebert BON 3.293 {'prises': 3, 'duree': np.float64(0.64), 'per': 0.0, 'mos': 3.07, 'sim': 0.665, 'f0': 80.9, 's': 65.1} 
+h01_06_zef BON 2.544 {'prises': 9, 'duree': np.float64(0.25), 'per': 0.0, 'mos': 2.84, 'sim': 0.3, 'f0': 88.9, 's': 117.0} 
+s24_05_ines BON 3.278 {'prises': 9, 'duree': np.float64(1.46), 'per': 0.0, 'mos': 3.97, 'sim': 0.322, 'f0': 277.2, 's': 125.1} 
+h01_99_zef BON 3.355 {'prises': 3, 'duree': np.float64(0.68), 'per': 0.0, 'mos': 3.24, 'sim': 0.559, 'f0': 154.7, 's': 46.5} 
+h14_161_zef BON 3.089 {'prises': 9, 'duree': np.float64(2.35), 'per': 0.111, 'mos': 3.77, 'sim': 0.644, 'f0': 97.0, 's': 260.8} C'est une horloge.
+temps écoulé
+temps moteur {'langue': 862, 'dit': 1256, 'vae': 94} audio 20 s
+fini en 2766 s
+Thu Dec 24 10:35:17 UTC 2026
