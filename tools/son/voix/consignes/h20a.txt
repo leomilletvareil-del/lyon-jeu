@@ -1,0 +1,24 @@
+02 flat, ironic, briefing
+03 focused
+04 deadpan
+05 sceptical
+06 low, planning
+07 briefing, deadpan
+08 curious
+09 briefing, bitter wisdom
+10 dry
+11 flat, honest
+12 deadpan
+13 worried
+14 deadpan, wise
+15 sceptical, quiet
+16 tired, quietly angry, moved
+17 thoughtful
+18 whispering on the phone, frightened, excited
+19 on the phone, brief
+20 on the phone, stunned, moved
+21 on the phone, sleepy then overexcited
+22 on the phone, suspicious
+23 on the phone, cheerful
+24 on the phone, firm
+25 dignified clerk, a little offended

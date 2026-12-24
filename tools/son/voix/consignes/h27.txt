@@ -1,0 +1,86 @@
+02 gruff, wary, sizing her up
+03 cool, brief, intimidated
+04 slow, recognizing, moved
+05 polite, uneasy
+06 gruff, tender, commanding
+07 reproachful, sulky
+08 dry
+09 insisting, hurt
+10 quiet, sincere
+11 flat, revealing
+12 angry, faltering, hurt
+13 calm, sad humour
+14 very small voice, ashamed
+15 quiet, embarrassed, vulnerable
+16 painful memory, slow
+17 quiet, controlled pain
+18 voice breaking, realizing
+19 simple, quiet grief
+20 very low, crushed with regret
+21 tender, quoting, smile
+23 awkward, very fast apology
+24 flat, incredulous
+25 professional, then shy tenderness
+26 stunned
+27 shy, awkward, sincere
+28 professional, determined
+29 naive
+30 dry, clever
+31 humble, low
+32 icy, exhausted
+33 awkward, sincere, faltering
+34 contemptuous, cold order
+35 solemn, icy threat
+36 humble, firm
+37 distrustful
+38 quiet, simple
+39 gruff, forgiving
+40 gruff, teasing, moved
+41 old lady, sly, annoyed
+42 polite, raising her voice
+43 old lady, vague, pretending
+44 shouting to a deaf person
+45 old lady, dignified, dry
+46 butler, impeccably polite, suspicious
+47 butler, impeccably polite, menacing
+48 butler, impeccably polite, dry
+49 butler, murmuring without moving his lips
+51 butler, murmuring, secretly kind
+52 solemn, pompous, reading, out loud
+53 chairing a meeting, energetic, very fast
+54 firm, projecting, tense
+55 principled, firm
+56 indignant, shouting proudly
+57 chairing, strict, a little moved
+58 solemn, projecting, ironic
+59 stunned, faltering
+60 solemn, clever
+61 amused, hiding a smile, projecting
+62 shouting with joy
+63 low, friendly, amused
+64 quiet, small proud smile
+65 whispering, worried, respectful intern
+66 guru voice, serene, falsely calm
+67 direct, weary
+68 guru voice, serene, slow
+69 practical, mischievous
+70 strained, pretending calm, freezing
+71 strained, teeth chattering, pretending calm
+72 shivering violently, stuttering with cold
+73 panicking, very fast, shouting
+74 shy, proud, soft
+75 warm, amused
+76 moved, shy
+77 focused, listing
+78 thinking, simple
+79 sharp, focused
+80 sharp discovery
+81 excited discovery
+82 excited, low
+83 grave, slow
+84 disgusted, understanding
+85 focused, whispering
+86 reading, icy
+87 stunned, disgusted
+88 slow, horrified, low
+89 dignified clerk, proud

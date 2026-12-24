@@ -1,0 +1,94 @@
+03 opening a meeting, clear, public
+04 standing up, thunderous proposal
+05 instant, flat
+06 reading accounts, dry, quick
+07 from very far, extremely slow
+08 instant, dry
+09 grave, public
+10 polite, intimidated by the crowd
+11 firm, almost amused
+12 reading solemnly, booming
+13 alarmed
+14 thunderous, enthusiastic
+15 patient, scolding a colleague
+16 timid, conscientious
+17 fast counting, public, then practical
+18 lost, low
+19 hushed, helpful
+20 hushed, quick, conspiratorial
+21 sincere, moved
+22 surprised, touched
+23 admiring
+24 wheezing badly, panicked, short of breath
+25 speaking with a sore jaw, resentful and polite
+26 tired pharmacist, closing
+27 simple, sincere
+28 professional curiosity
+29 honest
+30 decided, warm
+31 breathing deeply, amazed, moved
+32 fast practical orders
+33 disbelief
+34 fast warning, tender
+35 shocked, loud
+36 perfectly natural
+37 polite, to a sleeping man, straining
+38 amazed, low laugh, out of breath
+39 shouting to pedestrians, cheerful
+40 hopeful, dry lady
+41 simple
+42 satisfied, wicked calm
+43 worried, then relieved disbelief
+44 outraged, thunderous
+45 bargaining, clever
+46 solemn, hand on heart
+47 calm, resigned man
+48 firm, friendly
+49 slow, fair, ironic
+50 confidential, weary
+51 furious, dramatic
+52 lying with imagination
+53 grim, noble, slow
+54 dry accounts, angry inside
+55 counting her failures, dry
+56 wary
+57 dry, looking him up and down
+58 sly old player, amused
+59 firm, simple
+60 calm provocation
+61 embarrassed generosity
+62 taken aback, softened
+63 friendly threat, tired
+64 enumerating horrors calmly
+65 pale, suddenly cooperative
+66 falsely innocent
+67 dry regret
+68 innocent, quick
+69 very slow, solemn, stopping between words
+70 surprised
+71 very slow, conspiratorial
+72 very slow, haunted
+73 very slow, metaphysical
+74 very slow, building a terrible secret
+75 very slow, whispering a revelation
+76 very low, leaning in, terrible conclusion
+77 very slow, moved
+78 gentle, lost
+79 very slow, close to tears
+83 public, clear, quick
+84 recounting, then radiant, breathless
+85 official, slightly smiling
+86 grand, generous, thunderous
+87 warm at last, simple
+88 confused, embarrassed counting
+89 very slow, innocent
+90 official, dry humour
+91 thunderous, magnanimous
+92 shouting while climbing out of a window, grateful
+93 quiet, night, confiding
+94 curious, low
+95 quiet, remembering
+96 dry smile
+97 curious
+98 soft, nostalgic
+99 reading minutes, breathless, administrative

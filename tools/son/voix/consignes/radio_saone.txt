@@ -1,0 +1,6 @@
+[jingle] morning radio host, overexcited, smiling
+[duo_un] morning radio host, overexcited, laughing
+[duo_deux] morning radio host, overexcited, cheerful
+[duo_trois] morning radio host, falsely serious, cheerful
+[liaisons] morning radio host, overexcited, shouting
+[meteo] morning radio host, cheerful, bad faith

@@ -1,0 +1,42 @@
+01 hushed, craftsman pride
+02 amazed
+03 hushed, dignified
+04 puppet, impatient, proud, loud
+05 careful, disturbed
+06 puppet, offended, loud
+07 dry
+08 puppet, deeply moved
+09 practical, warning, raising her voice in the wind
+10 confident, mocking
+11 dry, warning
+12 shouting in the wind
+13 shouting in the wind, alarmed
+14 shouting, panicking, faster and faster
+15 shouting in the wind, straining
+16 shouting in the wind, warning
+17 shouting, then answering himself angrily
+18 raising his voice, driving
+19 raising her voice, dry
+20 teasing, casual
+21 caught off guard
+22 teasing, innocent
+23 after a pause, teasing back
+24 resigned
+25 precise, grammar joke
+26 resigned, sad
+27 dry, kind
+28 casual, joyful announcement
+29 shocked
+30 laughing, correcting quickly
+31 softer, moved
+32 soft
+33 wry, moved
+34 smiling, moved
+35 fascinated, unfinished sentences
+36 amused
+37 embarrassed, unfinished sentences
+38 puzzled
+39 resigned
+40 sheepish, contemplative
+41 dry, solemn
+42 reading minutes, breathless, precise

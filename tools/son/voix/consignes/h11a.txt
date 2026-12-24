@@ -1,0 +1,48 @@
+01 photographer, gentle order, focused
+02 playful, precise
+03 formal, wary
+04 smiling, curious, playful
+05 brief lie, calm
+06 perceptive, softer, looking at her
+07 close, teaching, gentle
+08 dry, amused at herself
+09 pleased, softly impressed
+10 light tease, warm
+11 admiring, light
+12 low, professional, dry humour
+13 low, dry observation
+14 low, precise observation
+15 light, hoping
+16 surprised
+17 low, flirting gently, sincere
+18 hushed introduction, precise rules
+19 hushed, grave
+20 innocent
+21 hushed, patient
+22 delighted to guess, blurting it out
+23 icy whisper, terrible calm
+24 hushed lecture, precise, gourmand of theatre
+25 dry, deducing
+26 hushed, solemn law
+27 lost
+28 hushed, stunned, staring
+29 hushed, precise, warning
+30 hushed, director presenting a plan
+31 hushed, director presenting a second plan
+32 hushed, dry warning
+33 confident, charming
+34 dry, immediate
+35 hushed, practical
+36 hushed, admiring in spite of himself
+37 hushed, disapproving
+38 defending a friend
+39 hushed, flat
+40 hushed, impressed
+41 hushed, sceptical
+42 tiny voice from the last row, coughing, helpful
+43 hushed, solemn
+44 curious
+45 whispering, final
+46 discreet servant, courteous threat
+47 improvising brightly, then giving up
+48 reading minutes, breathless, dry

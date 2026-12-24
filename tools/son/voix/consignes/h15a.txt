@@ -1,0 +1,69 @@
+01 following a silk thread, thoughtful, precise
+02 curious, low
+03 absent, obvious
+04 disbelief, low
+05 simple
+06 scandalised, reverent
+07 dry
+08 pleading with religious respect
+09 reading a key, intrigued
+10 low, discreet, without moving, formal
+11 polite, resigned
+12 low, formal, exquisite
+13 dry, amused
+14 low, formal, slow
+15 whisper-shouting, scandalised
+16 formal, serene
+17 formal, a figure
+18 counting, absurdly interested
+19 formal, exact
+20 formal, mysterious, parting
+21 practical, thinking aloud
+22 worried, sincere, attached to the stone
+23 idea, calm
+24 lost
+25 precise, decided
+26 panting, exhausted, polite
+27 cheerful, casual
+28 panting, puzzled
+29 amused, kind
+30 breathless, precise, pressed against a rock
+31 wheezing, storyteller, mysterious
+32 wheezing, storyteller, amazed
+33 wheezing, polite question
+34 wheezing, worried
+35 extremely slow, deep, observing
+36 casual lie
+37 extremely slow, solemn
+38 extremely slow, confiding
+39 gentle
+40 extremely slow, honest
+41 extremely slow, a secret
+42 respectful, curious
+43 extremely slow, after thinking, moving
+44 hushed, proud theatre lecture
+45 naive, curious
+46 hushed, proud, deadpan
+47 factual
+48 impressed
+49 hushed, modest
+50 surprised, loud
+51 hushed, correcting
+52 hushed, director presenting a plan
+53 hushed, director presenting a plan, dry
+54 enthusiastic, boyish
+55 dry, amused
+56 hushed, professional pride
+57 puppet jumping in, outraged, loud
+58 hushed, contempt
+59 puppet, offended, shouting
+60 hushed, practical, dry
+61 hushed, practical, amused
+62 curious
+63 hushed, dry
+64 hushed, solemn
+65 innocent
+66 hushed, trapped, reluctant
+67 innocent, dry
+68 icy whisper, desperate
+69 reading minutes, breathless, regretful

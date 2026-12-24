@@ -1,0 +1,1 @@
+{"phases": [[{"n": "paquets", "etape": "paquets", "faire": "voix.paquets:lot"}, {"n": "musiques", "etape": "paquets", "faire": "musique.banque:lot", "envois": ["musique-012839"]}]]}

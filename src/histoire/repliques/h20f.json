@@ -1,0 +1,21 @@
+[
+{"cle":"h20f_01_ondine","qui":"ondine","texte":"Deux cent mille personnes. Je peux les effacer. J’en rêve depuis dix-huit mois.","jeu":"","contexte":"La boîte sur la nappe à carreaux. Ondine y a branché une vieille machine, une seule touche éclairée.","bloc":"boite"},
+{"cle":"h20f_02_zef","qui":"zef","texte":"Même ma mère ?","jeu":"","contexte":"La boîte sur la nappe à carreaux. Ondine y a branché une vieille machine, une seule touche éclairée.","bloc":"boite"},
+{"cle":"h20f_03_ondine","qui":"ondine","texte":"Même ses œufs.","jeu":"","contexte":"La boîte sur la nappe à carreaux. Ondine y a branché une vieille machine, une seule touche éclairée.","bloc":"boite"},
+{"cle":"h20f_04_ondine","qui":"ondine","texte":"…Voilà. On n’écoute plus personne.","jeu":"elle appuie ; il ne se passe rien, et c’est très beau","contexte":"La boîte sur la nappe à carreaux. Ondine y a branché une vieille machine, une seule touche éclairée.","bloc":"boite"},
+{"cle":"h20f_05_ondine","qui":"ondine","texte":"Le 3 novembre.","jeu":"","contexte":"Il reste un dossier.","bloc":"dossier"},
+{"cle":"h20f_06_fine","qui":"fine","texte":"Il est vide.","jeu":"","contexte":"Il reste un dossier.","bloc":"dossier"},
+{"cle":"h20f_07_ondine","qui":"ondine","texte":"Il était plein hier. Quelqu’un l’a vidé ce matin, à cinq heures. Il a laissé l’étiquette.","jeu":"","contexte":"Il reste un dossier.","bloc":"dossier"},
+{"cle":"h20f_08_zef","qui":"zef","texte":"C’est écrit quoi ?","jeu":"","contexte":"Il reste un dossier.","bloc":"dossier"},
+{"cle":"h20f_09_ondine","qui":"ondine","texte":"« Escalier des Chazeaux, 22 h 46. Original. »","jeu":"","contexte":"Il reste un dossier.","bloc":"dossier"},
+{"cle":"h20f_10_zef","qui":"zef","texte":"Donc quelqu’un a une image. De ce soir-là.","jeu":"longtemps","contexte":"Il reste un dossier.","bloc":"dossier"},
+{"cle":"h20f_11_fine","qui":"fine","texte":"Quelqu’un était sur l’escalier.","jeu":"","contexte":"Il reste un dossier.","bloc":"dossier"},
+{"cle":"h20f_12_zef","qui":"zef","texte":"Quelqu’un l’a regardé tomber.","jeu":"","contexte":"Il reste un dossier.","bloc":"dossier"},
+{"cle":"h20f_13_ondine","qui":"ondine","texte":"C’était Côme. Il offre trois cent cinquante mille euros pour ravoir sa boîte.","jeu":"elle raccroche","contexte":"Le téléphone d’Ondine, sorti de sa glacière, sonne.","bloc":"prix"},
+{"cle":"h20f_14_zef","qui":"zef","texte":"Elle est vide.","jeu":"","contexte":"Le téléphone d’Ondine, sorti de sa glacière, sonne.","bloc":"prix"},
+{"cle":"h20f_15_ondine","qui":"ondine","texte":"Je le lui ai dit. Il a répondu : « Le vide est plein. »","jeu":"","contexte":"Le téléphone d’Ondine, sorti de sa glacière, sonne.","bloc":"prix"},
+{"cle":"h20f_16_mado","qui":"mado","texte":"Y manque quelqu’un ?","jeu":"","contexte":"Mado pose trois assiettes. Elle en a sorti une de trop, elle la garde à la main.","bloc":"mado"},
+{"cle":"h20f_17_fine","qui":"fine","texte":"Non, madame.","jeu":"","contexte":"Mado pose trois assiettes. Elle en a sorti une de trop, elle la garde à la main.","bloc":"mado"},
+{"cle":"h20f_18_mado","qui":"mado","texte":"J’ai cru.","jeu":"elle range l’assiette","contexte":"Mado pose trois assiettes. Elle en a sorti une de trop, elle la garde à la main.","bloc":"mado"},
+{"cle":"h20f_19_basile","qui":"basile","texte":"Deux cent mille silences rendus à leurs propriétaires. Un seul manque : celui de 22 h 46.","jeu":"","contexte":"Procès-verbal, B. Mermet.","bloc":"bilan","genre":"variantes"}
+]

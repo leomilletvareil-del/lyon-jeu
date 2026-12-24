@@ -1,0 +1,42 @@
+01 intimate, warm, moved, storyteller
+02 intimate, amused, storyteller
+03 intimate, joking, storyteller
+04 intimate, listing, tender
+05 intimate, tender humour
+06 intimate, mysterious
+07 intimate, soft, private memory
+08 intimate, brief, amused
+09 intimate, amused
+10 intimate, savouring, mischievous
+11 intimate, respectful, amused
+12 intimate, mysterious
+13 intimate, sad irony
+14 intimate, very tender
+15 intimate, sly
+16 intimate, mysterious
+17 intimate, self mocking
+18 whispering, amused
+19 intimate, tender, a bit wistful
+20 intimate, amused
+21 intimate, peaceful
+22 intimate, respectful
+23 intimate, savouring
+24 intimate, dreamy
+25 intimate, elegant, amused
+26 intimate, very tender
+27 intimate, grumpy humour
+28 intimate, soft, secretive, moved
+29 intimate, amused
+30 intimate, thoughtful, moved
+31 intimate, ironic
+32 intimate, soft
+33 intimate, ironic
+34 intimate, amused, nostalgic
+35 intimate, philosophical
+36 intimate, dreamy
+37 intimate, very tender, regretful
+38 intimate, proud, mischievous
+39 intimate, peaceful, wondering
+40 intimate, very tender, moved
+44 thoughtful
+45 dry humour

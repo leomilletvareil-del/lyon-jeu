@@ -1,0 +1,92 @@
+01 dignified, holding back tears
+02 gruff, tired, tender
+03 polite, firm decision
+04 proud, tough, then curious
+05 matter of fact, dignified
+06 impatient
+07 calm pride, deadpan
+08 low voice, conspiratorial, serious
+09 surprised, polite
+10 low, puzzled, thoughtful
+11 guessing, small pained smile
+12 flat, understanding
+13 hurt, dignified
+14 soft, gruff kindness
+15 polite dismay
+16 deadpan, affectionate
+17 formal, polite, to a car
+18 casual, jealous curiosity
+19 calm, wistful
+20 blunt, certain
+21 stunned, slow, dignified
+22 remembering, amused and bitter
+23 soft, realizing
+24 pretending indifference
+25 innocent, precise
+26 delighted, hiding it
+27 polite warning
+28 polite, anxious
+29 grumpy, sure of herself
+30 polite reproach, tense
+31 determined, brisk
+32 cool, precise, determined
+33 surprised
+34 dignified, modest
+35 stern warning
+36 offended, very dignified
+37 satisfied, tender, low voice
+38 whispering a prayer, apologetic
+39 confused, angry shouting
+40 sobbing, eyes stinging
+41 sniffling, placid
+42 exasperated, crying
+43 sniffling, admiring, slow
+44 crying out, panicked, sobbing
+45 satisfied, cool, low voice
+46 cool, slightly amused
+47 very calm, casual
+48 dry, proud
+49 annoyed, dignified
+50 bad faith, dignified
+51 whispering to herself, breathing slowly
+52 dismayed, very polite
+53 ashamed, solemn
+54 embarrassed, very polite
+55 brisk, motherly order
+56 stunned, like a child
+57 casual, motherly
+58 amazed
+59 perfectly polite, casual
+60 dumbfounded, polite
+61 motherly order
+62 weary, childish protest
+63 gruff, motherly
+64 panicked, shouting
+65 unmoved, grumpy
+66 polite, attentive
+67 grumpy
+68 quiet, clever
+69 exasperated, trying to stay polite
+70 calm, sly, sensible
+71 serene, dignified
+72 broken, very soft
+73 grave, tender, soft
+75 very gentle
+76 tense, polite
+77 grumpy, tense
+78 alarmed, childish
+79 wise, dignified
+80 bad faith, shouting
+81 polite, scandalized
+82 bitter, resigned
+83 dignified regret
+84 ashamed, faltering
+85 gruff, tender
+86 moved, voice breaking
+87 gruff, holding back tears
+88 gentle, careful
+89 worried
+90 sad, dignified
+91 soft, tender, moved
+92 dignified clerk, moved, embarrassed
+74 speechless

@@ -1,0 +1,102 @@
+103 looking up, curious
+104 dry, cultured
+105 ironic
+03 unimpressed
+04 low, factual
+05 quick joke
+06 dry, instant
+07 sniffing, happy
+08 low, tense, dry
+09 whispering, amazed
+10 calling from afar, delighted host
+11 low, stunned
+12 round, teacherly, calling
+13 lost, uneasy
+14 proud, soft, almost tender
+15 direct, uneasy
+16 smooth, too quick
+17 reading a street plate, voice dropping
+18 smiling threat, light
+19 jovial, tying an apron, fond memory
+20 cautious, polite
+21 nostalgic, sincere
+22 sharp question
+23 delighted, admiring
+24 gourmand lesson, slow, sensual about food
+25 pleased, amused
+26 nostalgic, moved, storytelling
+27 nostalgic, a bitter smile
+28 nostalgic, soft, something chilling underneath
+29 gourmand maxim, slow
+30 scolding gently, amused
+31 dismissive, amused
+32 low, meaningful, slow
+33 amused reproach
+34 indulgent, gourmand
+35 after a long silence, very soft, fascinated
+36 low, struck
+37 very soft, melancholic
+38 pouring wine, light, dismissive
+39 calm offer, generous, a chill at the end
+40 wary
+41 light, falsely careless
+42 cold, exact
+43 smiling, a beat too late, praising
+44 smooth, paternal, commanding
+45 falsely tender, compassionate
+102 soft, precise
+46 polite, noticing something
+47 smooth, quick explanation
+48 low, trying to joke
+49 light, final
+50 slow, staring, dangerous curiosity
+51 full, guilty
+52 low, worried
+53 pleading, tired, hopeful
+54 low, deducing
+55 weak defence
+56 low, certain
+57 low, worried
+58 thoughtful
+59 ashamed
+60 low, resigned
+61 lower, troubled, fond
+62 alarmed
+63 quick, precise, tense
+64 alarmed, then shouting
+65 calm order, cold
+66 shouting, shaken by cobblestones
+67 raising her voice, dry
+68 concentrated order
+69 concentrated, irritated
+70 concentrated, whispering, then sharp
+71 concentrated, then shouting
+72 concentrated, almost serene
+73 dry, annoyed at herself
+74 shouting, exasperated
+75 dry, raising her voice
+76 dry, raising her voice
+77 precise, cold satisfaction
+78 amazed, shouting
+79 cold, counting
+80 amazed, nervous laugh
+81 on a boat radio, very calm, terrible
+82 pleading, shocked
+83 on a boat radio, cold, controlled grief
+84 defensive, desperate
+85 on a boat radio, low, contemptuous
+86 on a boat radio, flat, final
+87 yelling, grieving rage
+88 yelling orders in a car chase
+89 yelling, furious
+90 yelling, outraged grief
+91 out of breath, gentle
+92 blank, dry, shaken
+93 laughing nervously, then breaking
+94 low, defending herself
+95 low, gentle
+96 after a pause, very low, confession
+97 heartbroken, joking weakly
+98 dignified, cold sweat
+99 amused reproach
+100 reading minutes, breathless, embarrassed

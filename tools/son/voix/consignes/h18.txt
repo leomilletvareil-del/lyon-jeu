@@ -1,0 +1,56 @@
+03 flat, tired, deadpan
+04 polite, puzzled
+05 flat, tired, commanding
+06 puzzled, gentle joke
+07 flat, deadpan
+08 baffled
+09 flat, deadpan, weary
+10 low, flat, confessing
+11 low, surprised
+12 low, deadpan
+13 low, tired, explaining
+14 low, worried
+15 low, listing, flat
+16 low, defensive
+17 low, deadpan
+18 low, serious
+19 low, attentive
+20 low, slow, serious
+21 through a megaphone, sugary, worried, calling
+22 tense, low
+23 stunned, flat
+24 deadpan, ashamed
+25 through a megaphone, sugary, menacing, calling
+26 breathless, curious
+27 breathless, deadpan
+28 through a megaphone, caring, calling
+29 breathless, worried
+30 breathless, deadpan
+31 shouting from far away, friendly, in pain
+32 through a megaphone, soothing, calling
+33 breathless, tense
+34 breathless, flat
+35 breathless, ironic
+36 through a megaphone, sweetly menacing, calling
+37 breathless, bitter, deadpan
+[mollets] exhausted, breathless, funny
+41 low, breathless, deadpan
+42 worried, breathless
+43 deadpan, tender
+44 shouting through a megaphone, cheerful, sporty
+45 breathless, embarrassed
+46 flat, deadpan, ironic
+47 exhausted, breathless
+48 exhausted, deadpan
+49 breathless, giving up, then icy determination
+50 shouting from far away, dramatic, exhausted
+51 breathless, sugary, stubborn
+52 breathless, worried
+53 breathless, deadpan
+54 breathless, serious, low
+55 breathless, serious
+56 low, serious
+57 low, impatient
+58 low, slow, mysterious
+[echec_rattrape] sugary, soothing, menacing
+61 dignified clerk, deadpan
