@@ -36,10 +36,10 @@ export class Circulation {
     }
     for (const n of this.R.nodes) { n.dedans = []; n.approche = []; }
   }
-  // ---------- feux : 34 s par cycle, comme avant, avec un orange de 3 s
+  // ---------- feux : cycle de 27 s (10 s de vert, 2,5 s d'orange, 1 s tout au rouge, pour chaque axe) : attente moyenne de 5 s, au lieu de 7 avec 36 s
   feux(dt) {
-    this.tFeux = (this.tFeux + dt) % 36; const t = this.tFeux;
-    this.vert = t < 13 ? 0 : t < 18 ? -1 : t < 31 ? 1 : -1; this.orange = (t >= 13 && t < 16) || t >= 31 && t < 34; this.axeOrange = t < 18 ? 0 : 1;
+    this.tFeux = (this.tFeux + dt) % 27; const t = this.tFeux;
+    this.vert = t < 10 ? 0 : t < 13.5 ? -1 : t < 23.5 ? 1 : -1; this.orange = (t >= 10 && t < 12.5) || (t >= 23.5 && t < 26); this.axeOrange = t < 13.5 ? 0 : 1;
   }
   etatFeu(phase) { return this.vert === phase ? 'vert' : this.orange && this.axeOrange === phase ? 'orange' : 'rouge'; }
 
@@ -135,7 +135,7 @@ export class Circulation {
         if (n.out.length + n.deg > 3 && !affole && !this.libre(c, n, D)) { const d = D - av - 0.4; c.cede = true; if (d > -1.5 && d < gap) { gap = Math.max(0.05, d); vd = 0; c.gene = 'priorite'; } }
       }
       // arrêt de bus
-      if (c.modele === 'bus' && P.e.arrets) for (const q of P.e.arrets) if (q.dir === P.dir && c.vuArret !== q) { const d = (P.dir > 0 ? q.s - P.ra : P.e.len - q.s - P.rb) - c.s; if (d > -1 && d < 40) { if (d < 1.2 && v < 0.6) { c.vuArret = q; c.arret = 7 + this.r() * 6; } else vl = Math.min(vl, approche(d - 0.6, 0, 1.3)); } }
+      if (c.modele === 'bus' && P.e.arrets) for (const q of P.e.arrets) if (q.dir === P.dir && !c.vusArrets?.includes(q)) { const d = (P.dir > 0 ? q.s - P.ra : P.e.len - q.s - P.rb) - c.s; if (d > -1 && d < 40) { if (d < 1.2 && v < 0.6) { (c.vusArrets ||= []).push(q); if (c.vusArrets.length > 6) c.vusArrets.shift(); /* deux poteaux côte à côte : le bus ne repartait jamais, il s'arrêtait à l'un puis à l'autre */ c.arret = 7 + this.r() * 6; } else vl = Math.min(vl, approche(d - 0.6, 0, 1.3)); } }
     }
     if (c.arret > 0) { c.lim = 0; c.gap = 1e9; return; }
     // obstacles sur le chemin

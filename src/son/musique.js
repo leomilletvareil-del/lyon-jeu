@@ -25,7 +25,7 @@ export class Musique {
   /** ce qu'il faudrait entendre maintenant : [morceau, volume] */
   choix() {
     const j = this.jeu, n = j.police?.etoiles || j.loi?.n || 0, H = this.som.histoire; if (n > 0) return [n >= 4 ? 'poursuite_3' : n >= 2 ? 'poursuite_2' : 'poursuite_1', n >= 2 ? 0.85 : 0.55]; if (this.voulue === 'poursuite') return ['poursuite_2', 0.8]; if (this.voulue && H[this.voulue]) return [this.voulue, 0.7];
-    const M = this.mission && MISSIONS[this.mission]; if (!M) return [null, 0]; const m = M.map((c) => (c && !H[c] ? SECOURS[c] || c : c)); const feu = j.temps - (this.tFeu ?? -99) < 14; if (feu && m[1]) return [m[1], 0.75]; if (!j.J.pied && !j.sceneActive) return [null, 0]; return [m[0], j.sceneActive ? 0.42 : 0.5];
+    const M = this.mission && MISSIONS[this.mission]; if (!M) return [null, 0]; const m = M.map((c) => (c && !H[c] ? SECOURS[c] || c : c)); const feu = j.temps - (this.tFeu ?? -99) < 14; if (feu && m[1]) return [m[1], 0.75]; if (!j.J.pied && !j.sceneActive) return [null, 0]; return [m[0], j.sceneActive ? 0.3 : 0.38];
   }
   maj(dt) {
     if (!this.som || !this.l) return; if ((this.tL = (this.tL || 0) - dt) <= 0) { this.tL = 0.6; this.lieu(); } if (this.lr.url) { this.gRadio.gain.setTargetAtTime(this.cle && this.v > 0.5 ? 0 : 1, this.sys.mix.ac.currentTime, 0.6); } if ((this.t -= dt) > 0) return; this.t = 0.5; const [c, v] = this.choix(); this.v = v;

@@ -4,7 +4,7 @@
 
 ## 24 décembre, 6 h 50
 - **En ligne : version 11 réparée** (publiée à 6 h 32). Cinq des six immeubles manquants du centre remis à 2 h 38 (`eq_photo/qual/remet6.py`, puis `greffe.py`) ; le sixième, 69382AK50, est une fiche vide de la maquette.
-- **Version 12 partie : `ville-064609`** (toute la ville) et l'essai `essai12b-064134` (2_4, 8_2, 6_3). **Ne récolter la ville qu'après avoir regardé les planches de l'essai** (`tools/ferme/facades.sh recolte ville-064609`). `ville-021523` et `essai12-020955` sont abandonnés (erreur dans `prepare_vues` : aucune façade complétée depuis la rue ; annulé par moi à 2 h 40).
+- **Version 12 partie : `ville-071556`** (toute la ville) et l'essai `essai12b-064134` (2_4, 8_2, 6_3). **Ne récolter la ville qu'après avoir regardé les planches de l'essai** (`tools/ferme/facades.sh recolte ville-071556`). `ville-021523` et `essai12-020955` sont abandonnés (erreur dans `prepare_vues` : aucune façade complétée depuis la rue ; annulé par moi à 2 h 40).
 - **Murs sales : corrigés à la source** (`propre._detail`, `_longues`) : l'image proche ne garde que la couleur, les zones de matière et les longues lignes (6 m, ou deux étages, d'accord sur les trois quarts de leur longueur). Avant, un trait de 75 cm suffisait : halos de fenêtres, bords d'ombre et fenêtres mal lues devenaient des taches et des arcs fantômes, que le moteur creusait encore. Comparer : `eq_photo/qual/avap.py`.
 - Volumes du laser : chaque mur est orienté d'après le toit qu'il porte (`immeubles.oriente`) ; marques `hors` (commune voisine) et `mo` (monument) prises en compte ; un immeuble « refait » ancien (avant 2016, écart de moins de 8 m) garde sa photo.
 
