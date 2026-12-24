@@ -1,0 +1,78 @@
+outils à jour : outils du son 24/12 02:33
+Thu Dec 24 04:46:10 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+CPU(s) scaling MHz:                      157%
+amx_bf16 amx_tile avx512_bf16 avx512_vnni avx512f 
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   59G   86G  41% /
++ E=vox
++ '[' vox = rien ']'
++ pip install -q uv
++ P='uv pip install --system -q'
++ sudo apt-get install -y -qq espeak-ng
++ [[ vox == *paquets* ]]
++ which ffmpeg
++ sudo apt-get install -y -qq ffmpeg
++ uv pip install --system -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
++ uv pip install --system -q numpy soundfile librosa scipy einops pyloudnorm huggingface_hub safetensors soxr
++ case "$E" in
++ uv pip install --system -q 'onnx-asr[cpu,hub]' praat-parselmouth distillmos pydantic tqdm 'transformers<5' sentencepiece
++ uv pip install --system -q --no-deps voxcpm==2.0.3
++ python3 -c 'import torch; print('\''torch'\'', torch.__version__)'
+torch 2.8.0+cpu
+lot {"n": "o077", "etape": "vox", "faire": "voix.prod:ouvrier"}
+1102 répliques restent, ce lot en prend 38
+1103 répliques restent, ce lot en prend 38
+The tokenizer class you load from this checkpoint is not the same type as the class this function is called from. It may result in unexpected tokenization. 
+The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. 
+The class this function is called from is 'LlamaTokenizerFast'.
+Loading AudioVAE from pytorch: /tmp/vox/audiovae.pth
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /tmp/vox/model.safetensors
+calcul en bf16
+[0;93m2026-12-24 04:47:43.286068452 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+DistillMOS variant 7 weights loaded from: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/distillmos/weights/distill_mos_v7.pt
+prêt en 74
+ambiance_police_92_agent BON 4.071 {'prises': 2, 'duree': np.float64(3.46), 'per': 0.0, 'mos': 3.88, 'sim': 0.686, 'f0': 108.6, 's': 38.7} 
+ambiance_police_93_agente BON 4.059 {'prises': 2, 'duree': np.float64(1.64), 'per': 0.0, 'mos': 3.95, 'sim': 0.63, 'f0': 251.5, 's': 14.0} 
+ambiance_police_94_agent BON 4.391 {'prises': 2, 'duree': np.float64(4.39), 'per': 0.0, 'mos': 4.45, 'sim': 0.722, 'f0': 95.7, 's': 20.4} 
+ambiance_police_95_agente BON 4.121 {'prises': 2, 'duree': np.float64(4.39), 'per': 0.023, 'mos': 4.33, 'sim': 0.692, 'f0': 160.2, 's': 27.0} 
+ambiance_police_96_agent BON 3.763 {'prises': 2, 'duree': np.float64(2.4), 'per': 0.042, 'mos': 3.61, 'sim': 0.72, 'f0': 74.3, 's': 13.0} 
+ambiance_police_97_agente BON 4.147 {'prises': 2, 'duree': np.float64(3.28), 'per': 0.026, 'mos': 3.93, 'sim': 0.746, 'f0': 263.2, 's': 16.5} 
+ambiance_police_98_agent BON 3.492 {'prises': 2, 'duree': np.float64(2.43), 'per': 0.0, 'mos': 3.2, 'sim': 0.676, 'f0': 110.8, 's': 10.7} 
+ambiance_police_99_agente BON 4.322 {'prises': 2, 'duree': np.float64(5.31), 'per': 0.022, 'mos': 4.33, 'sim': 0.76, 'f0': 191.3, 's': 23.0} 
+ambiance_police_100_agent BON 4.324 {'prises': 2, 'duree': np.float64(4.64), 'per': 0.0, 'mos': 4.22, 'sim': 0.79, 'f0': 81.8, 's': 20.2} 
+ambiance_police_101_agente BON 4.01 {'prises': 2, 'duree': np.float64(3.78), 'per': 0.039, 'mos': 4.04, 'sim': 0.692, 'f0': 194.9, 's': 25.2} 
+ambiance_police_102_agent BON 3.377 {'prises': 2, 'duree': np.float64(2.75), 'per': 0.043, 'mos': 3.51, 'sim': 0.668, 'f0': 69.5, 's': 13.8} 
+ambiance_police_103_agente BON 4.068 {'prises': 2, 'duree': np.float64(4.49), 'per': 0.0, 'mos': 3.95, 'sim': 0.664, 'f0': 151.2, 's': 20.9} 
+ambiance_police_104_agent BON 4.124 {'prises': 2, 'duree': np.float64(3.3), 'per': 0.0, 'mos': 4.18, 'sim': 0.666, 'f0': 71.0, 's': 15.7} 
+ambiance_police_105_agente BON 4.486 {'prises': 2, 'duree': np.float64(3.18), 'per': 0.0, 'mos': 4.29, 'sim': 0.78, 'f0': 182.5, 's': 15.5} 
+ambiance_police_106_agent BON 4.148 {'prises': 2, 'duree': np.float64(4.52), 'per': 0.0, 'mos': 4.24, 'sim': 0.598, 'f0': 96.8, 's': 20.0} 
+ambiance_police_107_agente BON 4.292 {'prises': 2, 'duree': np.float64(2.68), 'per': 0.0, 'mos': 3.87, 'sim': 0.756, 'f0': 210.4, 's': 13.1} 
+ambiance_police_108_agent BON 3.854 {'prises': 2, 'duree': np.float64(4.35), 'per': 0.057, 'mos': 4.14, 'sim': 0.711, 'f0': 90.5, 's': 18.3} Circuler, y'a rien à voir, enfin si, mais circuler.
+ambiance_police_109_agente BON 4.463 {'prises': 2, 'duree': np.float64(3.06), 'per': 0.0, 'mos': 4.33, 'sim': 0.728, 'f0': 190.4, 's': 19.8} 
+ambiance_police_110_agent BON 4.152 {'prises': 2, 'duree': np.float64(4.02), 'per': 0.053, 'mos': 4.37, 'sim': 0.741, 'f0': 103.2, 's': 22.8} Vous avez vu quelque chose ? Non ? Personne ne voit jamais rien ici.
+ambiance_police_111_agente BON 4.37 {'prises': 2, 'duree': np.float64(4.04), 'per': 0.0, 'mos': 4.3, 'sim': 0.718, 'f0': 170.5, 's': 17.4} 
+ambiance_police_112_agent BON 3.678 {'prises': 2, 'duree': np.float64(4.59), 'per': 0.028, 'mos': 4.22, 'sim': 0.466, 'f0': 134.2, 's': 23.8} 
+ambiance_police_113_agente BON 3.902 {'prises': 2, 'duree': np.float64(2.56), 'per': 0.0, 'mos': 3.45, 'sim': 0.756, 'f0': 157.8, 's': 14.3} 
+ambiance_police_114_agent BON 3.439 {'prises': 2, 'duree': np.float64(2.79), 'per': 0.071, 'mos': 3.87, 'sim': 0.562, 'f0': 128.3, 's': 12.8} Non, on ne donne pas l'heure. Il est 18h12.
+ambiance_police_115_agente BON 4.381 {'prises': 2, 'duree': np.float64(2.95), 'per': 0.0, 'mos': 4.0, 'sim': 0.764, 'f0': 180.8, 's': 13.3} 
+ambiance_police_116_agent BON 4.01 {'prises': 2, 'duree': np.float64(2.48), 'per': 0.0, 'mos': 3.87, 'sim': 0.644, 'f0': 100.0, 's': 13.7} 
+ambiance_police_117_agente BON 4.173 {'prises': 2, 'duree': np.float64(3.04), 'per': 0.051, 'mos': 4.33, 'sim': 0.737, 'f0': 148.9, 's': 14.5} Personne n'a rien entendu. Il y a un trou dans leur armoire.
+ambiance_police_118_agent BON 3.904 {'prises': 4, 'duree': np.float64(2.74), 'per': 0.043, 'mos': 4.09, 'sim': 0.642, 'f0': 94.6, 's': 25.9} 
+ambiance_police_119_agente BON 4.27 {'prises': 2, 'duree': np.float64(2.31), 'per': 0.0, 'mos': 4.11, 'sim': 0.693, 'f0': 160.2, 's': 11.9} 
+ambiance_police_120_agent BON 4.256 {'prises': 2, 'duree': np.float64(4.0), 'per': 0.0, 'mos': 4.0, 'sim': 0.737, 'f0': 85.7, 's': 17.5} 
+ambiance_police_121_agente BON 4.327 {'prises': 2, 'duree': np.float64(2.77), 'per': 0.0, 'mos': 4.25, 'sim': 0.695, 'f0': 215.7, 's': 14.0} 
+ambiance_police_122_agent BON 4.448 {'prises': 2, 'duree': np.float64(4.13), 'per': 0.0, 'mos': 4.09, 'sim': 0.772, 'f0': 98.5, 's': 17.3} 
+ambiance_police_123_agente BON 4.181 {'prises': 2, 'duree': np.float64(2.74), 'per': 0.03, 'mos': 4.26, 'sim': 0.69, 'f0': 210.0, 's': 16.5} 
+ambiance_police_124_agent BON 4.07 {'prises': 2, 'duree': np.float64(3.63), 'per': 0.026, 'mos': 4.15, 'sim': 0.713, 'f0': 91.5, 's': 15.8} 
+ambiance_police_125_agente BON 4.239 {'prises': 2, 'duree': np.float64(3.35), 'per': 0.0, 'mos': 4.3, 'sim': 0.736, 'f0': 175.8, 's': 15.4} 
+ambiance_police_126_agent BON 3.836 {'prises': 2, 'duree': np.float64(2.67), 'per': 0.0, 'mos': 3.76, 'sim': 0.706, 'f0': 74.0, 's': 12.8} 
+ambiance_police_127_agente BON 4.202 {'prises': 2, 'duree': np.float64(3.44), 'per': 0.0, 'mos': 4.53, 'sim': 0.636, 'f0': 182.8, 's': 16.0} 
+ambiance_police_128_agent BON 4.007 {'prises': 2, 'duree': np.float64(3.39), 'per': 0.0, 'mos': 4.0, 'sim': 0.66, 'f0': 78.3, 's': 17.1} 
+ambiance_police_129_agente BON 3.431 {'prises': 2, 'duree': np.float64(4.51), 'per': 0.0, 'mos': 3.82, 'sim': 0.572, 'f0': 218.2, 's': 20.4} 
+temps moteur {'langue': 249, 'dit': 275, 'vae': 60} audio 136 s
+fini en 759 s
+Thu Dec 24 04:59:17 UTC 2026
