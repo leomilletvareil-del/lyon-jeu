@@ -4,6 +4,7 @@
 import { decorDe } from './decor.js';
 import { ecart, borne, lisse } from './corps.js';
 import { axes } from './anim.js';
+import { parachute } from './parachute.js';
 const G = 11.8, LN2 = 0.69314718, VIDE = { avance: 0, cote: 0 }, doux = (h, dt) => 1 - Math.exp((-LN2 * dt) / h);
 const SERRE = { d: axes([0.95, 0.1, -0.25], [0.1, 0.9, 0.2]), g: axes([-0.6, 0.5, 0.6], [0, -0.4, 0.9]), ld: axes([0.35, 0.9, 0.2], [0.8, -0.3, -0.4]), lg: axes([-0.35, 0.9, 0.2], [0.8, 0.3, 0.4]) }, REPOS = { v: 0, px: [0, 0, 0], pz: [0, 0, 0], dx: [0, 0, 0], dz: [1, 1, 1] };
 const POSEE = axes([0, -0.12, 1], [1, 0, 0]), HAUT = { g: axes([0.05, 0.75, 0.65], [1, 0, 0]), d: axes([-0.05, 0.75, 0.65], [1, 0, 0]) }; // main à plat, doigts devant ; main accrochée
@@ -36,6 +37,8 @@ export class Actions {
   bouge(dx, dz, o) { const c = this.c, p = this.p; p.x = c.x; p.y = c.y; p.z = c.z; if (this.D.salle && c.joueur) { const q = c.collision(c.x + dx, c.z + dz, 0.3); p.mur = Math.hypot(q.x - c.x - dx, q.z - c.z - dz) > 0.004; p.x = q.x; p.z = q.z; } else this.D.bouge(p, dx, dz, 0.3, o); c.x = p.x; c.z = p.z; return p.mur; }
   vit(vx, vz) { const c = this.c; c.vx = vx; c.vz = vz; c.v = c.vr = Math.hypot(vx, vz); c.acx = c.acz = c.vcap = 0; }
   // ---------- saut et chute
+  /** saut en parachute (parachute.js) ; la voile se dessine d'après `this.voile` */
+  parachute(o) { return parachute(this, o); }
   /** touche « saut » : esquive en garde, enjambe, grimpe ou saute selon ce qu'il y a devant */
   saute(e = VIDE) {
     const c = this.c, [ux, uz] = this.voulu(e), m = Math.hypot(ux, uz); if (c.vis.oui || c.enGarde) return this.roule(m ? Math.atan2(ux, uz) : c.cap + Math.PI, m > 0); if (c.boite > 0 && c.v < 2) { /* blessé : il essaie quand même */ }
